@@ -1323,7 +1323,7 @@ mod tests {
             if let Some(active) = declared {
                 let attacker = if own { this } else { other };
                 let (serial, turn) = (game.log.len() as u32, game.state.turn.number);
-                let event = Event::Attacks { attacker, defender: Target::Player(PlayerId(1)), known: 0, defending: PlayerId(1) };
+                let event = Event::Attacks { attacker, defender: Target::Player(PlayerId(1)), known: 0, defending: PlayerId(1), required: false };
                 game.log.push(history::Record { serial, turn, step: Step::DeclareAttackers, active, cause: Cause::Turn, event });
             }
             let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithThis(this));
@@ -1351,7 +1351,7 @@ mod tests {
             let creatures = [0; 3].map(|_| put(&mut game, &BEAR));
             for &n in declared {
                 let (serial, turn) = (game.log.len() as u32, game.state.turn.number);
-                let event = Event::Attacks { attacker: creatures[n], defender: Target::Player(them), known: 0, defending: them };
+                let event = Event::Attacks { attacker: creatures[n], defender: Target::Player(them), known: 0, defending: them, required: false };
                 game.log.push(history::Record { serial, turn, step: Step::DeclareAttackers, active, cause: Cause::Turn, event });
             }
             if !now {
@@ -1392,7 +1392,7 @@ mod tests {
             let known = game.state.last_known_push(row);
             commander(&mut game, still);
             let (serial, turn) = (game.log.len() as u32, game.state.turn.number);
-            let event = Event::Attacks { attacker, defender: Target::Player(them), known, defending: them };
+            let event = Event::Attacks { attacker, defender: Target::Player(them), known, defending: them, required: false };
             game.log.push(history::Record { serial, turn, step: Step::DeclareAttackers, active, cause: Cause::Turn, event });
             if !now {
                 game.state.turn.number += 1;

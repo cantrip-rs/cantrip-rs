@@ -43,7 +43,7 @@ impl Log {
     /// In the turn being taken, `attacker` is declared attacking `defender`.
     fn attack(&mut self, attacker: ObjectId, defender: PlayerId) -> &mut Log {
         let last = *self.game.log.last().expect("a turn began");
-        let event = Event::Attacks { attacker, defender: Target::Player(defender), known: 0, defending: defender };
+        let event = Event::Attacks { attacker, defender: Target::Player(defender), known: 0, defending: defender, required: false };
         self.record(last.turn, Step::DeclareAttackers, last.active, event);
         self
     }

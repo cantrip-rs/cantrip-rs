@@ -1584,6 +1584,11 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
         let mark = cx.s().mark();
         let log_mark = cx.g.log.len();
         let since = crate::takeback::action_begins(cx.g);
+        // The creatures a requirement to attack applies to as they are declared (CR 506.7, 508.1d), for the record of each.
+        let had_to: Vec<ObjectId> = match &kind {
+            RequestKind::DeclareAttackers { requirements: r, .. } => r.required.iter().chain(&r.if_any).map(|r| r.attacker).collect(),
+            _ => Vec::new(),
+        };
         // The creatures that could attack are kept before anything is declared.
         if !could.is_empty() {
             cx.record_batch(&could);
@@ -1642,9 +1647,9 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
             }
         }
         crate::takeback::action_over(cx.g, since);
-        break (attacks, bands, options);
+        break (attacks, bands, options, had_to);
     };
-    let (attacks, bands, options) = attacks;
+    let (attacks, bands, options, had_to) = attacks;
     let mut attackers = Vec::new();
     for ((id, target), band) in attacks.into_iter().zip(bands) {
         // Paying may sacrifice an attacking land creature or move/control a
@@ -1669,7 +1674,7 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
         let chars = cx.chars(a.id);
         let known = ops::last_known_from(cx, a.id, &chars);
         let known = cx.st().last_known_push(known);
-        events.push(Event::Attacks { attacker: a.id, defender: a.target, known, defending: a.defending });
+        events.push(Event::Attacks { attacker: a.id, defender: a.target, known, defending: a.defending, required: had_to.contains(&a.id) });
     }
     // The optional costs paid (CR 508.1g, 508.1j): what their linked "when you do" abilities trigger on (CR 607.2h), in the
     // same batch, so they go on the stack with the attack triggers, before blockers are declared.

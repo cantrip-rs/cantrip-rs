@@ -365,7 +365,7 @@ fn defending_of(cx: &Cx, attacker: ObjectId, _walker: ObjectId) -> Option<Player
 fn the_defending_player_is_the_one_attacked_though_the_planeswalker_changes_controller() {
     let (mut game, attacker, walker) = game(2, &WALKER, THEM, None, THEM);
     let mut cx = cx(&mut game);
-    cx.emit(Event::Attacks { attacker, defender: Target::Object(walker), known: 0, defending: THEM });
+    cx.emit(Event::Attacks { attacker, defender: Target::Object(walker), known: 0, defending: THEM, required: false });
     assert_eq!(defending_of(&cx, attacker, walker), Some(THEM));
     effect(&mut cx, walker, EffectKind::Control(YOU));
     assert_eq!(cx.s().obj(walker).controller, YOU);

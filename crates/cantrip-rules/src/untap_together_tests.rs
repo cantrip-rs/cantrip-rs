@@ -184,7 +184,7 @@ fn attacked_this_turn_recipe_uses_pre_event_legality_across_controllers_and_orde
             let chars = g.chars(id);
             let row = ops::last_known_from(&mut cx(&mut g), id, &chars);
             let known = g.state.last_known_push(row);
-            cx(&mut g).record(Event::Attacks { attacker: id, defender: Target::Player(them), known, defending: them });
+            cx(&mut g).record(Event::Attacks { attacker: id, defender: Target::Player(them), known, defending: them, required: false });
         }
         cantrip_mechanics::effects::untap_creatures_that_attacked_this_turn(&mut cx(&mut g));
         assert!(!g.state.obj(gate).tapped, "Own the Day/World at War recipe selects the prior attacker");

@@ -4730,6 +4730,11 @@ back so it is not recorded twice; a combat with no creature able to attack recor
 declaration. A card asks `History::could_attack_this_turn(creature)`: any combat of the turn, the object as it was (CR
 400.7). The benchmark: 29.28 us per decision before, 29.30 us after (2026-11-29).
 
+Whether an attacker had to attack (CR 506.7; Firkraag, Cunning Instigator's "if that creature had to attack this combat") is such a fact
+too: `Event::Attacks::required` says that some requirement on the creature itself (`AttackRules::required`, or `if_any`, which any
+attack brings in) applied to it as it was declared, obeyed or not, whatever else it could have attacked. One on its controller
+(`demanded`: Trove of Temptation) is none of the creature's, though it alone could have met it (the 2022-06-10 ruling).
+
 Optional costs to attack (CR 508.1g) are a static ability of the attacker and the "when you do" ability linked to it (CR
 607.2h), kept as one triggered ability (`paid_as_it_attacks`, `TriggeredDef::attack_option`: `AttackOption::Enlist`, CR
 702.154; `AttackOption::Exert`, CR 701.43d), so each instance has its own cost and its own trigger (CR 702.154d). Once the

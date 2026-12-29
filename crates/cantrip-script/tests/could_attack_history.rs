@@ -5,6 +5,8 @@
 //! nothing (Propaganda, Ghostly Prison), whether or not it could have been paid; it is per defender, so in a multiplayer
 //! game a creature free to attack another player could attack; a restriction in force then (Moat, summoning sickness,
 //! defender, tapped) makes one that couldn't, whatever happens to it later; any combat of the turn counts.
+//! And the attackers that had to attack (`Event::Attacks::required`): those a requirement applied to as they were declared
+//! (CR 506.7, 508.1d), by the 2022-06-10 ruling on Firkraag, Cunning Instigator.
 
 use std::sync::OnceLock;
 
@@ -244,6 +246,57 @@ fn a_creature_that_entered_after_the_declaration_could_not_attack() {
     let late = g.state.battlefield().iter().copied().find(|&id| id != bears && g.state.obj(id).card == g.state.obj(bears).card).expect("cast after combat");
     assert!(could(&g, bears));
     assert!(!could(&g, late));
+}
+
+/// Each attacker declared this turn, and whether it had to attack.
+fn had_to(game: &Game) -> Vec<(ObjectId, bool)> {
+    game.log.iter().filter_map(|r| match r.event { Event::Attacks { attacker, required, .. } => Some((attacker, required)), _ => None }).collect()
+}
+
+/// CR 508.1d: a creature an ability of its own (Juggernaut) or an effect (a goad, "attacks that player if able") says attacks had
+/// to; one beside it that nothing says so of did not.
+#[test]
+fn an_attacker_a_requirement_applied_to_as_it_was_declared_had_to_attack() {
+    let mut g = game(3);
+    let juggernaut = put(&mut g, "Juggernaut", P0);
+    let bears = put(&mut g, "Grizzly Bears", P0);
+    let goaded = put(&mut g, "Grizzly Bears", P0);
+    let aimed = put(&mut g, "Grizzly Bears", P0);
+    for (creature, controller, kind) in [(goaded, P1, EffectKind::Goaded), (aimed, P1, EffectKind::MustAttackAt(Target::Player(P2)))] {
+        let timestamp = g.state.timestamp();
+        g.state.effect_push(ContinuousEffect { source: juggernaut, controller, timestamp, affected: creature, kind, duration: Duration::Indefinite, words: Words::NONE });
+    }
+    let attacks = [(juggernaut, P1), (bears, P1), (goaded, P2), (aimed, P2)].map(|(id, at)| (id, Target::Player(at)));
+    to_end_step(&mut g, |_| attacks.to_vec(), nothing);
+    assert_eq!(had_to(&g), vec![(juggernaut, true), (bears, false), (goaded, true), (aimed, true)]);
+}
+
+/// CR 506.7: what counts is that a requirement applied to it, not that it was obeyed or that it bound: a creature told to attack a
+/// player behind a Ghostly Prison, which nobody need pay for (CR 508.1d), had to attack though it attacks another player.
+#[test]
+fn a_requirement_left_unobeyed_for_a_cost_still_made_it_have_to_attack() {
+    let mut g = game(3);
+    let aimed = put(&mut g, "Grizzly Bears", P0);
+    let prison = put(&mut g, "Ghostly Prison", P2);
+    let timestamp = g.state.timestamp();
+    let kind = EffectKind::MustAttackAt(Target::Player(P2));
+    g.state.effect_push(ContinuousEffect { source: prison, controller: P2, timestamp, affected: aimed, kind, duration: Duration::Indefinite, words: Words::NONE });
+    to_end_step(&mut g, |_| vec![(aimed, Target::Player(P1))], nothing);
+    assert_eq!(had_to(&g), vec![(aimed, true)]);
+}
+
+/// The ruling: "each opponent must attack ... with at least one creature" (Trove of Temptation) requires a player to attack, and
+/// the only creature that could have met it didn't have to. "If a creature an opponent controls attacks, all creatures that
+/// opponent controls attack if able" (War's Toll) is about each creature, and applies to any declaration with an attacker.
+#[test]
+fn a_requirement_on_the_player_is_none_of_the_creatures() {
+    for (permanent, required) in [("Trove of Temptation", false), ("War's Toll", true)] {
+        let mut g = game(2);
+        let bears = put(&mut g, "Grizzly Bears", P0);
+        put(&mut g, permanent, P1);
+        to_end_step(&mut g, |_| vec![(bears, Target::Player(P1))], nothing);
+        assert_eq!(had_to(&g), vec![(bears, required)], "{permanent}");
+    }
 }
 
 /// Two combats in a turn (Aurelia, the Warleader): each declaration records what could attack then, and a creature that

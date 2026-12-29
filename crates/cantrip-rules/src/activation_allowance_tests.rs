@@ -112,7 +112,7 @@ fn attacked(g: &mut RulesGame, creature: ObjectId) {
     let chars = g.chars(creature);
     let row = ops::last_known_from(&mut cx(g), creature, &chars);
     let known = g.state.last_known_push(row);
-    cx(g).record(Event::Attacks { attacker: creature, defender: Target::Player(defending), known, defending });
+    cx(g).record(Event::Attacks { attacker: creature, defender: Target::Player(defending), known, defending, required: false });
 }
 fn offered(g: &mut RulesGame, player: PlayerId, source: ObjectId, index: u8) -> bool {
     priority_options(&mut cx(g), player).into_iter().any(|o| o.source == Some(source) && o.index == index)

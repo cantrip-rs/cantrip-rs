@@ -3717,7 +3717,7 @@ fn contract_history(cards: &'static CardTable, state: GameState, permanents: &[O
             let row = crate::ops::last_known_from(&mut cx, id, &chars);
             let defending = PlayerId(1 - row.controller.0);
             let known = cx.st().last_known_push(row);
-            events.push(Event::Attacks { attacker: id, defender: Target::Player(defending), known, defending });
+            events.push(Event::Attacks { attacker: id, defender: Target::Player(defending), known, defending, required: false });
         }
     }
     for event in events {
