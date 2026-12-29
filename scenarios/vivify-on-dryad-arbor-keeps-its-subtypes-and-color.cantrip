@@ -1,0 +1,40 @@
+# Vivify on Dryad Arbor, a 1/1 green Land Creature - Forest Dryad: it becomes a 3/3 and keeps its types, its subtypes and its color,
+# since the text of Vivify names none (CR 205.1b).
+
+[Variant]
+Bot1: hand 5; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Dryad Arbor
+Vivify
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vivify.Cast(Bot1.Battlefield.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Dryad Arbor.Power = 3
+Bot1.Battlefield.Dryad Arbor.Toughness = 3
+Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Forest
+Bot1.Battlefield.Dryad Arbor.Colors = Green
+Bot1.Library.Count = 19
