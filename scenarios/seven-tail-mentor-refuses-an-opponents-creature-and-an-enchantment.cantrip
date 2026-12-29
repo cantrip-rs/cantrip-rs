@@ -1,0 +1,38 @@
+# Seven-Tail Mentor: "target creature or Vehicle you control" refuses Bot2's Memnite and Bot1's own Omniscience, and takes Grizzly Bears.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Seven-Tail Mentor
+Grizzly Bears
+Island
+Island
+Island x20
+[Bot2 Deck]
+Memnite
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Seven-Tail Mentor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Omniscience)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Seven-Tail Mentor.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0

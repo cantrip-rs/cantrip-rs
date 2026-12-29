@@ -1,0 +1,60 @@
+# Seven-Tail Mentor (2/3) is cast on turn 7. Its enters trigger targets Bot1's Memnite, not itself, so the Mentor stays 2/3 and the Memnite is 2/2.
+# On turn 9 Bot1 Bolts the Mentor (3 damage kills it). Its dies trigger puts a counter on the Memnite (its only creature): the Memnite is a 3/3.
+
+[Bot1 Deck]
+Plains
+Plains
+Mountain
+Memnite
+Seven-Tail Mentor
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Seven-Tail Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Seven-Tail Mentor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Seven-Tail Mentor = (absent)
+Stack.Count = 0
