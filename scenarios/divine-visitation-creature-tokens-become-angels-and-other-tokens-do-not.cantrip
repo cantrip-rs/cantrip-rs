@@ -1,0 +1,53 @@
+# Bot1's Dragon Fodder creates two 4/4 white Angels with flying and vigilance instead of Goblins. Strike It Rich's
+# Treasure isn't a creature token and stays one. On turn 2 Bot2's Dragon Fodder makes Goblins.
+
+[Bot1 Deck]
+Black Lotus x3
+Divine Visitation
+Dragon Fodder
+Strike It Rich
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Divine Visitation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Divine Visitation; Angel Token; Angel Token; Treasure Token
+Bot1.Battlefield.Angel Token#2.Power = 4
+Bot1.Battlefield.Angel Token#2.Toughness = 4
+Bot1.Battlefield.Angel Token#2.Keywords = Flying; Vigilance
+Bot1.Battlefield.Angel Token#2.Colors = White
+Bot2.Battlefield = Goblin Token; Goblin Token
