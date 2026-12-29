@@ -1,0 +1,8 @@
+{
+  "name": "Lightwalker",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature has flying as long as it has a +1/+1 counter on it."
+}
