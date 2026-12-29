@@ -1,0 +1,25 @@
+# "Any number" includes none: with a white Ajani's Welcome in hand Bot1 reveals nothing, and gains nothing.
+
+[Bot1 Deck]
+Plains
+Scent of Jasmine
+Ajani's Welcome
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Scent of Jasmine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Revealed = (absent)
+Bot1.Graveyard = Scent of Jasmine
