@@ -1,0 +1,39 @@
+# Kruphix, God of Horizons: "If you would lose unspent mana, that mana becomes colorless instead" (CR 106.4, 614.1a). On turn 1 Bot1
+# has six mana (Forest {G}, Black Lotus {U}{U}{U}, Mox Sapphire {U}, Mox Pearl {W}) and casts Kruphix ({3}{G}{U}, five): one mana is
+# left unspent, and as the main phase ends it becomes {C}, not the {U} or {W} it was. Kruphix is not a creature (devotion 2).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Kruphix, God of Horizons
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kruphix, God of Horizons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Mana = {C}
+Bot1.Battlefield.Kruphix, God of Horizons.Types = Enchantment
