@@ -1,0 +1,5 @@
+{
+  "name": "Archway Commons",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you pay {1}.\n{T}: Add one mana of any color."
+}
