@@ -1,0 +1,54 @@
+# Makindi Shieldmate: "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter on this creature." On turn 3
+# Bot1 casts Makindi and declines its own counter, so it stays a 0/3. It then casts
+# Expedition Envoy (a 2/1 Ally, {W}, paid with Gleemox) and accepts the counter from Makindi's trigger for the other Ally. Makindi is 1/4
+# with one counter; the Envoy has no counter and stays 2/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gleemox
+Makindi Shieldmate
+Expedition Envoy
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Makindi Shieldmate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Expedition Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Makindi Shieldmate.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Makindi Shieldmate.Power = 1
+Bot1.Battlefield.Makindi Shieldmate.Toughness = 4
+Bot1.Battlefield.Expedition Envoy.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Expedition Envoy.Power = 2
