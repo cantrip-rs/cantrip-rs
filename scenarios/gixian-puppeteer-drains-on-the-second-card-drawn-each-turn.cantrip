@@ -1,0 +1,70 @@
+# Gixian Puppeteer (CR 121.1): turn 3's draw step is the first card, drawn before the Puppeteer came; Ancestral Recall then
+# draws the second and it drains once. In Bot2's turn 4 a second Recall draws three and it drains once more, at Bot1's second
+# card of that turn. Sacrificed to Ashnod's Altar it returns another creature card of mana value 3 or less: the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Memnite
+Gixian Puppeteer
+Island
+Ancestral Recall
+Ancestral Recall
+Black Lotus
+Ashnod's Altar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gixian Puppeteer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Gixian Puppeteer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Gixian Puppeteer.Power = 4

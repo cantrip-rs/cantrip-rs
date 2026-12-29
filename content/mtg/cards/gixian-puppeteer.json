@@ -1,0 +1,8 @@
+{
+  "name": "Gixian Puppeteer",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Phyrexian Warlock",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Whenever you draw your second card each turn, each opponent loses 2 life and you gain 2 life.\nWhen this creature dies, return another target creature card with mana value 3 or less from your graveyard to the battlefield."
+}
