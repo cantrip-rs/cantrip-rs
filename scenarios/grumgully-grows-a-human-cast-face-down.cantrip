@@ -1,0 +1,34 @@
+# Grumgully: Abzan Guide, a Human Warrior card, is cast face down. It enters as a 2/2 with no creature type (CR 614.12, 708.2a), so
+# it is a non-Human creature and gets the counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Grumgully, the Generous
+Abzan Guide
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grumgully, the Generous.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Abzan Guide.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield..FaceDownName = Abzan Guide
+Bot1.Battlefield..Counters.PlusOnePlusOne = 1
+Bot1.Battlefield..Power = 3

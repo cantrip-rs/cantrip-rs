@@ -1,0 +1,8 @@
+{
+  "name": "Grumgully, the Generous",
+  "manaCost": "{1}{R}{G}",
+  "type": "Legendary Creature — Goblin Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Each other non-Human creature you control enters with an additional +1/+1 counter on it."
+}
