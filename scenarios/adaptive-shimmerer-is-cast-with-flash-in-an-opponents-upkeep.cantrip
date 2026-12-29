@@ -1,0 +1,41 @@
+# Adaptive Shimmerer has flash (CR 702.8a): Bot1 casts it in Bot2's upkeep on turn 2, while Memnite, a creature without flash, is refused
+# there. It enters with its three counters.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Adaptive Shimmerer
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Memnite.Cast
+Bot1.Hand.Adaptive Shimmerer.Cast
+? Turn = 2
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Step = Upkeep
+Bot1.Battlefield.Adaptive Shimmerer.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Adaptive Shimmerer.Power = 3
