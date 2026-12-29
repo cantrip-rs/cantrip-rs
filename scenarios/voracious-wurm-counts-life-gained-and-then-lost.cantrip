@@ -1,0 +1,37 @@
+# Voracious Wurm: Bot1 gains 5 life and then loses 2 to Shock. X is the life gained, whatever was lost since, so it enters with five
+# counters.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chaplain's Blessing
+Shock
+Voracious Wurm
+Island
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chaplain's Blessing.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Voracious Wurm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Voracious Wurm.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Voracious Wurm.Power = 7
+Bot1.Life = 23
+Stack.Count = 0
