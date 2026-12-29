@@ -1,0 +1,6 @@
+{
+  "name": "Chastise",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target attacking creature. You gain life equal to its power."
+}
