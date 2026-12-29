@@ -1,0 +1,11 @@
+{
+  "name": "Daraja Griffin",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Griffin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nSacrifice this creature: Destroy target black creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
