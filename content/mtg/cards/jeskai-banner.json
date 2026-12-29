@@ -1,0 +1,6 @@
+{
+  "name": "Jeskai Banner",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {U}, {R}, or {W}.\n{U}{R}{W}, {T}, Sacrifice this artifact: Draw a card."
+}
