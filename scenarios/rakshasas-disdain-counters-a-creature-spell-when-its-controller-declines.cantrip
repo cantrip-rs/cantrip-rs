@@ -1,0 +1,51 @@
+# "Counter target spell unless its controller pays {1} for each card in your graveyard." (CR 701.6a, 118.12a): Bot1 first casts Lightning
+# Bolt at Bot2 on turn 1, so one card is in its graveyard. On turn 4 Bot2 casts Grizzly Bears with its two Forests and declines to pay
+# {1}, so the Bears is countered. Bot1 keeps 20 life.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mox Sapphire
+Island
+Rakshasa's Disdain
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest
+Forest x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Rakshasa's Disdain.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Grizzly Bears
