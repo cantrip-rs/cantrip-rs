@@ -1,0 +1,6 @@
+{
+  "name": "Epiphany Storm",
+  "manaCost": "{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has \"{R}, {T}, Discard a card: Draw a card.\""
+}
