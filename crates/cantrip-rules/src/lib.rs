@@ -5798,6 +5798,10 @@ impl cantrip_api::Game for Cx<'_> {
         resolve::counter_to(self, spell, to);
     }
 
+    fn counter_onto_battlefield(&mut self, spell: ObjectId, player: PlayerId) -> Result<(), Suspend> {
+        resolve::counter_onto_battlefield(self, spell, player).map_err(|_| Suspend)
+    }
+
     fn change_controller(&mut self, spell: ObjectId, player: PlayerId) {
         // One change, though the "for as long as" durations it ends are settled with it.
         self.instruction(|cx| ops::change_spell_controller(cx, spell, player), |_| true);

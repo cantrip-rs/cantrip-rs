@@ -133,14 +133,15 @@ const PLOT_EXILE_HINT: &str = "exile it instead of putting it into the graveyard
 /// What the bottom-of-library rider of a spell says it does (Kylox's Voltstrider's cast; CR 616.1).
 const BOTTOM_OF_LIBRARY_HINT: &str = "put it on the bottom of its owner's library instead of the graveyard";
 
-/// What a counterspell's "put it [there] instead of into that player's graveyard" says it does (Remand, Memory Lapse, Force of
-/// Negation), by where it puts the spell.
-fn countered_to_hint(to: Option<CounterTo>) -> &'static str {
+/// What a counterspell's "put it [there] instead of into that player's graveyard" says it does (Remand, Memory Lapse,
+/// Desertion), by where it puts the spell.
+fn countered_to_hint(to: Option<CounteredTo>) -> &'static str {
     match to {
-        Some(CounterTo::Hand) => "put it into its owner's hand instead of the graveyard, as the spell countering it says",
-        Some(CounterTo::LibraryTop) => "put it on top of its owner's library instead of the graveyard, as the spell countering it says",
-        Some(CounterTo::LibraryBottom) => "put it on the bottom of its owner's library instead of the graveyard, as the spell countering it says",
-        Some(CounterTo::Exile) | None => "exile it instead of putting it into the graveyard, as the spell countering it says",
+        Some(CounteredTo::Zone(CounterTo::Hand)) => "put it into its owner's hand instead of the graveyard, as the spell countering it says",
+        Some(CounteredTo::Zone(CounterTo::LibraryTop)) => "put it on top of its owner's library instead of the graveyard, as the spell countering it says",
+        Some(CounteredTo::Zone(CounterTo::LibraryBottom)) => "put it on the bottom of its owner's library instead of the graveyard, as the spell countering it says",
+        Some(CounteredTo::Battlefield(_)) => "put it onto the battlefield instead of into the graveyard, as the spell countering it says",
+        Some(CounteredTo::Zone(CounterTo::Exile)) | None => "exile it instead of putting it into the graveyard, as the spell countering it says",
     }
 }
 
@@ -2407,6 +2408,16 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     && let Some(to) = z.countered_to
                 {
                     let owner = cx.s().obj(z.object).owner;
+                    let to = match to {
+                        CounteredTo::Zone(to) => to,
+                        // What else would change its entry is worked out for the permanent it enters as
+                        // (`ops::countered_onto_battlefield`, CR 614.12).
+                        CounteredTo::Battlefield(player) => {
+                            z.to = Zone::BATTLEFIELD;
+                            z.controller = player;
+                            return None;
+                        }
+                    };
                     z.to = match to {
                         CounterTo::Hand => Zone::hand(owner),
                         CounterTo::LibraryTop | CounterTo::LibraryBottom => Zone::library(owner),
