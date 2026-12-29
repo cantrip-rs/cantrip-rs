@@ -1,0 +1,67 @@
+# Slash the Ranks: "except for commanders". Bot1 takes Bot2's commander, Llanowar Elves, with Threaten. It is a
+# commander still, though Bot1 is not its owner (CR 903.3), and stays; Bot1's own commander, Elvish Mystic, stays
+# too. Bot2's Memnite is no commander, and dies.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Elvish Mystic
+
+[Bot2 Commander]
+Llanowar Elves
+
+[Bot1 Deck]
+Slash the Ranks
+Mox Emerald
+Mox Ruby
+Black Lotus
+Mox Pearl
+Threaten
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Elvish Mystic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Command.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Threaten.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Elvish Mystic.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Slash the Ranks.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield = Mox Emerald
+Bot2.Graveyard = Memnite
