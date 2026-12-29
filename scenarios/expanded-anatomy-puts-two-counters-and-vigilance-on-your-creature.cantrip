@@ -1,0 +1,31 @@
+# Expanded Anatomy (CR 611.2a): a Lesson sorcery, two +1/+1 counters on target creature and vigilance until end of turn. Black Lotus pays {3} on
+# turn 1 after Memnite is cast; the Memnite is a 3/3 with vigilance for the turn.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Expanded Anatomy
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Expanded Anatomy.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3

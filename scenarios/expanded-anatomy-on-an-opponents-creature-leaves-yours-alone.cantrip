@@ -1,0 +1,34 @@
+# Expanded Anatomy (CR 115.1): Bot1 targets Bot2's Memnite on turn 3, paid by Black Lotus (blue). Bot2's Memnite becomes a 3/3; Bot1's Memnite stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Expanded Anatomy
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Expanded Anatomy.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
