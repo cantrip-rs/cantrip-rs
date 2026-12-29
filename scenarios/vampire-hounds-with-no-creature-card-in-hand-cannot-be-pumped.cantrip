@@ -1,0 +1,27 @@
+# Vampire Hounds with only land cards in hand: the discard of a creature card cannot be paid (CR 118.3), so the ability cannot be
+# activated and the Hounds stay 2/2. Bot1's hand is Swamps only, so the Hounds' pump is refused.
+
+[Bot1 Deck]
+Black Lotus
+Vampire Hounds
+Swamp x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Hounds.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vampire Hounds.Activate(Cost: short)
+? Bot1.Battlefield.Vampire Hounds.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vampire Hounds.Power = 2
+Bot1.Battlefield.Vampire Hounds.Toughness = 2
