@@ -1,0 +1,69 @@
+# Haste lets Iroh attack on turn 1; on turn 3 mentor (CR 702.134a) puts a +1/+1 counter on Memnite. At the beginning of turn 7's
+# combat Memnite (+1/+1) and Skyshroud Ridgeback (a fade counter) gain firebending 2 and Iroh, with no counter, does not.
+# Vampire Hexmage takes the counter off Memnite afterwards and it keeps firebending (CR 611.2c), so both add {R}{R}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Iroh, Dragon of the West
+Memnite
+Skyshroud Ridgeback
+Mox Emerald
+Mox Jet
+Black Lotus
+Vampire Hexmage
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Iroh, Dragon of the West.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Iroh, Dragon of the West > Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Iroh, Dragon of the West > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skyshroud Ridgeback.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+? Bot1.Battlefield.Skyshroud Ridgeback.Counters.Fade = 1
+[T7 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Skyshroud Ridgeback > Bot2)
+Bot1.Triggers(Memnite; Skyshroud Ridgeback)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R} lasting {R}{R}{R}{R}
+
+[Expect]
+Bot1.Battlefield.Iroh, Dragon of the West.Tapped = false
