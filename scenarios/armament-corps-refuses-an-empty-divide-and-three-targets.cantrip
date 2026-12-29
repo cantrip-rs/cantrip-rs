@@ -1,0 +1,69 @@
+# Armament Corps ({2}{W}{B}{G}, 4/4) is cast on turn 9 with Memnite and Ornithopter already on the battlefield. Its enters trigger divides two
+# counters among one or two creatures you control, so it needs at least one target and refuses three (CR 601.2d). The divide prompt comes straight
+# after the cast. Bot1 first refuses an empty divide and a three-creature divide, then puts both counters on the Corps alone: Corps 6/6.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Plains
+Forest
+Swamp
+Armament Corps
+Plains
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Armament Corps.Cast
+! Bot1.Divide()
+! Bot1.Divide(Armament Corps: 1; Memnite: 1; Ornithopter: 1)
+Bot1.Divide(Armament Corps: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Armament Corps.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Armament Corps.Power = 6
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0
