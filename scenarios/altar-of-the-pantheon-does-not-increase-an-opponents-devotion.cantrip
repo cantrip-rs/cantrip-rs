@@ -1,0 +1,55 @@
+# Altar of the Pantheon increases only its controller's devotion. Bot1 controls one when Bot2's Gray Merchant of Asphodel
+# enters: Bot2's devotion to black is the Merchant's own two, so Bot1 loses 2 and Bot2 gains 2. The Altar and an
+# opponent's Erebos, God of the Dead, a legendary enchantment Bot1 does not control, give Bot1 no life.
+
+[Bot1 Deck]
+Black Lotus
+Altar of the Pantheon
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gray Merchant of Asphodel
+Erebos, God of the Dead
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Altar of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gray Merchant of Asphodel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+? Bot2.Life = 22
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Erebos, God of the Dead.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Altar of the Pantheon.Activate(Color: Red)
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Life = 18
+Bot2.Life = 22

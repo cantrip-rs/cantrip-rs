@@ -1,0 +1,54 @@
+# Altar of the Pantheon and "your devotion to white and blue": increased by one, not by two or three (the ruling of
+# 2020-01-24). Ephara, God of the Polis ({2}{W}{U}: two), White Knight ({W}{W}) and one Savannah Lions ({W}) are five
+# symbols, six with the Altar: Ephara is no creature, as it would be at seven were each color increased. A second Savannah
+# Lions makes it seven.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Altar of the Pantheon
+Ephara, God of the Polis
+White Knight
+Savannah Lions
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Altar of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Altar of the Pantheon.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ephara, God of the Polis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ephara, God of the Polis.Types = Enchantment
+[T3 Bot1.Main1]
+Bot1.Battlefield.Altar of the Pantheon.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ephara, God of the Polis.Types = Enchantment; Creature

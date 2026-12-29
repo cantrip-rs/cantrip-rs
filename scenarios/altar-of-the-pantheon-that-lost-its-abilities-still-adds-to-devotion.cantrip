@@ -1,0 +1,53 @@
+# An Altar of the Pantheon that Oko, Thief of Crowns turned into an Elk without abilities still increases devotion (the
+# ruling of 2020-01-24; CR 700.5a). Callaphe, Beloved of the Sea's power is Bot1's devotion to blue: its own {U}{U} and
+# Oko's {U}, four with the Altar, before and after. The Elk can't be tapped for mana.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Altar of the Pantheon
+Oko, Thief of Crowns
+Callaphe, Beloved of the Sea
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Altar of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callaphe, Beloved of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Oko, Thief of Crowns.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 4
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Elk; Altar of the Pantheon)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Altar of the Pantheon.Activate(Color: Blue)
+
+[Expect]
+Bot1.Battlefield.Altar of the Pantheon.Subtypes = Elk
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 4
