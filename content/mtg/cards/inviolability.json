@@ -1,0 +1,6 @@
+{
+  "name": "Inviolability",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nPrevent all damage that would be dealt to enchanted creature."
+}
