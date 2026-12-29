@@ -1,0 +1,8 @@
+{
+  "name": "Hamza, Guardian of Arashin",
+  "manaCost": "{4}{G}{W}",
+  "type": "Legendary Creature — Elephant Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "This spell costs {1} less to cast for each creature you control with a +1/+1 counter on it.\nCreature spells you cast cost {1} less to cast for each creature you control with a +1/+1 counter on it."
+}

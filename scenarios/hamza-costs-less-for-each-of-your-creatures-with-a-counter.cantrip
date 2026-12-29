@@ -1,0 +1,72 @@
+# Hamza, Guardian of Arashin: "costs {1} less to cast for each creature you control with a +1/+1 counter on it", and creature
+# spells you cast do too. With Bot1's two Arcbound Workers (Bot2's does not count) Hamza ({4}{G}{W}) is cast for {2}{G}{W}
+# leaving one {R} of the Lotus floating, a Hill Giant ({3}{R}) then for {1}{R}, and a second Hamza for {G}{W} alone: its own
+# reduction and the first's both apply. The legend rule then keeps the second. On turn 7 an artifact spell, Mind Stone ({2}), is
+# not reduced: one mana is not enough.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Arcbound Worker
+Arcbound Worker
+Hamza, Guardian of Arashin
+Hill Giant
+Mox Ruby
+Hamza, Guardian of Arashin
+Mind Stone
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Arcbound Worker
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hamza, Guardian of Arashin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hamza, Guardian of Arashin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hamza, Guardian of Arashin#2)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T7 Bot1.Main1]
+! Bot1.Hand.Mind Stone.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Hamza, Guardian of Arashin.Power = 5
+Bot1.Graveyard = Hamza, Guardian of Arashin; Black Lotus
