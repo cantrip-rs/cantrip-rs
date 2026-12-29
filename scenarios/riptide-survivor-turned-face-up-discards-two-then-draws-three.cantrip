@@ -1,0 +1,54 @@
+# Riptide Survivor (Morph {1}{U}{U}; "When this creature is turned face up, discard two cards, then draw three cards"). Cast face down on turn 1
+# with Black Lotus. On turn 3 Bot1 has Island, Island and Mox Sapphire untapped (U, U and U for {1}{U}{U}), and it turns the Survivor face up. Its hand
+# is then Plains, Plains and the turn-3 draw, Forest: Bot1 discards both Plains and draws Mountain, Swamp and Forest, so its hand is Forest, Forest,
+# Mountain and Swamp, and its graveyard is Black Lotus and the two Plains.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Riptide Survivor
+Island
+Island
+Plains
+Plains
+Forest
+Mountain
+Swamp
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Riptide Survivor.Cast(Ability: Morph)
+? Stack..FaceDown = true
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Choose(Plains; Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Forest; Mountain; Swamp
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Riptide Survivor.Power = 2
+Bot1.Battlefield.Riptide Survivor.Toughness = 1
