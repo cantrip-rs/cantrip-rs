@@ -1,0 +1,50 @@
+# Gloomshrieker (CR 603.3d, 614.1a): its ETB returns a permanent card from your graveyard to hand; Bile Urchin, sacrificed earlier, returns. Lightning Bolt then kills the 2/1 Gloomshrieker and it is exiled instead of dying.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bile Urchin
+Lightning Bolt
+Gloomshrieker
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Battlefield.Bile Urchin.Activate(Ability: loses 1 life; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Bile Urchin
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gloomshrieker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Bile Urchin; Lightning Bolt
+? Bot1.Battlefield.Gloomshrieker.Power = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gloomshrieker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Gloomshrieker
+Bot1.Hand = Bile Urchin
+Bot1.Graveyard = Lightning Bolt
+Bot2.Life = 19
