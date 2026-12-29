@@ -1,0 +1,51 @@
+# War Priest of Thune: "When this creature enters, you may destroy target enchantment." Bot2 has two enchantments. Llanowar Elves is
+# refused; Bot1 chooses Ghostly Prison and accepts, and Glorious Anthem stays.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+War Priest of Thune
+Island x30
+
+[Bot2 Deck]
+Forest
+Black Lotus x2
+Llanowar Elves
+Ghostly Prison
+Glorious Anthem
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ghostly Prison.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.War Priest of Thune.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Ghostly Prison)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Battlefield = Forest; Llanowar Elves; Glorious Anthem
+Bot2.Graveyard = Ghostly Prison; Black Lotus; Black Lotus
+Turn = 3
