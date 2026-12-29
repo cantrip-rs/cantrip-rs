@@ -4579,8 +4579,10 @@ pub fn can_target_with_x(cards: &CardTable, state: &GameState, log: &[Record], a
             let opponent = p != asker.controller;
             let mut hexproof_from = HexproofFrom::NONE;
             let mut hexproof = false;
+            let mut protected_from = ColorSet::NONE;
             for e in state.effects.iter().filter(|e| e.controller == p) {
                 match e.kind {
+                    EffectKind::PlayerProtection(colors) => protected_from.0 |= colors.0,
                     EffectKind::PlayerProtectionFromEverything => return false,
                     EffectKind::PlayerProtectionFromPlayer(from) if from == asker.controller => return false,
                     EffectKind::PlayerShroud => return false,
@@ -4603,12 +4605,12 @@ pub fn can_target_with_x(cards: &CardTable, state: &GameState, log: &[Record], a
             if player_statics_forbid_targeting(cards, state, log, p, asker, cast, x) {
                 return false;
             }
-            if hexproof_from == HexproofFrom::NONE || !cast {
+            if (hexproof_from == HexproofFrom::NONE && protected_from.is_empty()) || !cast {
                 return true;
             }
             // The spell, or the ability's source as it is now or as it last was (CR 608.2b).
             let source_chars = source_chars(cards, state, log, asker.source);
-            !hexproof_from.stops(source_chars.colors, source_chars.types, !asker.is_spell())
+            !source_chars.colors.intersects(protected_from) && !hexproof_from.stops(source_chars.colors, source_chars.types, !asker.is_spell())
         }
         Target::Object(id) => {
             if !live(state, id) {
@@ -4662,8 +4664,8 @@ pub fn can_target_with_x(cards: &CardTable, state: &GameState, log: &[Record], a
 
 /// What now could refuse a target for what the spell or ability targeting it is (`can_target`): `None` where nothing could;
 /// otherwise the permanents with a hexproof from a quality (CR 702.11d) or a protection (CR 702.16) and the players with a
-/// hexproof from a quality (`EffectKind::PlayerHexproofFrom`) or a protection from one (`CardDef::player_protection`),
-/// which only they could be refused for, or every object
+/// hexproof from a quality (`EffectKind::PlayerHexproofFrom`) or a protection from one (`CardDef::player_protection`,
+/// `EffectKind::PlayerProtection`), which only they could be refused for, or every object
 /// (`Readers::Any`) where a permanent's static ability says what can't target what (`TargetingRuleKind::Forbid`). Where
 /// nothing could, a spell not yet cast is judged on all there is by `can_target` where its card is, and need not be judged on
 /// the stack (`actions::priority_options`).
@@ -4682,7 +4684,7 @@ pub fn targeting_readers(cards: &CardTable, state: &GameState, log: &[Record]) -
             c.hexproof_from != HexproofFrom::NONE || c.has_protection()
         })
         .map(Target::Object)
-        .chain(state.effects.iter().filter(|e| matches!(e.kind, EffectKind::PlayerHexproofFrom(_))).map(|e| Target::Player(e.controller)))
+        .chain(state.effects.iter().filter(|e| matches!(e.kind, EffectKind::PlayerHexproofFrom(_) | EffectKind::PlayerProtection(_))).map(|e| Target::Player(e.controller)))
         .chain(
             state
                 .seats()
@@ -5028,8 +5030,8 @@ pub fn player_protection_names(cards: &CardTable, state: &GameState, log: &[Reco
 }
 
 /// What gives `player` protection from an object (CR 702.16), if anything: a resolved effect giving them protection from
-/// everything (CR 702.16j: Teferi's Protection, The One Ring) or from who controls it (CR 702.16k: Eon Frolicker, Guardian Archon), or
-/// a static ability giving them protection from what the object is (CR 702.16a) or from who controls it (Absolute Virtue). The
+/// everything (CR 702.16j: Teferi's Protection, The One Ring), from who controls it (CR 702.16k: Eon Frolicker, Guardian Archon) or
+/// from a color it is (CR 702.16a: Seht's Tiger), or a static ability giving them protection from what the object is (CR 702.16a) or from who controls it (Absolute Virtue). The
 /// one question damage (CR 702.16e) and enchanting (CR 702.16c) ask, and targeting asks in its look at the battlefield (`player_statics_forbid_targeting`). The
 /// answer is the object whose protection it is, for ordering it with replacement effects (CR 616.1) and recording a
 /// prevention.
@@ -5039,8 +5041,16 @@ pub fn player_protection_names(cards: &CardTable, state: &GameState, log: &[Reco
 /// (`Object::controller`). `read` gives the object's characteristics, as a source of what it does, and its mana value: asked
 /// only where a protection reads them.
 pub fn player_protection(cards: &CardTable, state: &GameState, log: &[Record], player: PlayerId, controller: PlayerId, read: impl Fn() -> (Chars, u32)) -> Option<ObjectId> {
+    let known = std::cell::OnceCell::new();
+    let read = || *known.get_or_init(&read);
     if let Some(e) = state.effects.iter().find(|e| {
-        e.controller == player && (e.kind == EffectKind::PlayerProtectionFromEverything || e.kind == EffectKind::PlayerProtectionFromPlayer(controller))
+        e.controller == player
+            && match e.kind {
+                EffectKind::PlayerProtectionFromEverything => true,
+                EffectKind::PlayerProtectionFromPlayer(from) => from == controller,
+                EffectKind::PlayerProtection(colors) => colors.intersects(read().0.colors),
+                _ => false,
+            }
     }) {
         return Some(e.source);
     }

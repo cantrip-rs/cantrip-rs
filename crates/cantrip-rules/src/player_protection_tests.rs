@@ -662,3 +662,32 @@ fn a_player_can_gain_protection_from_a_player() {
     let ask = until(&mut g, |_, r| r.player == P1 && matches!(r.kind, RequestKind::Priority { .. }));
     assert_eq!(players(&options_of(&g, &ask, ActionKind::CastSpell, &INSTANT)[0]), [P1]);
 }
+
+/// "You gain protection from [a color] until end of turn" (CR 702.16a-c, 702.16e): no spell of that color, a red one still in
+/// a hand and their own included, targets them, nor an ability of a source of it; an Aura of it can't enchant them; its damage
+/// to them is prevented; what is of another color, or colorless, does as before, and so does anything to another player.
+#[test]
+fn a_player_can_gain_protection_from_a_color() {
+    for (from, stopped) in [(Color::Red, true), (Color::Blue, false)] {
+        let mut g = game([&[&RED_INSTANT, &INSTANT], &[]]);
+        let source = put(&mut g, &BEAR, P0);
+        let bomb = put(&mut g, &BOMB, P0);
+        let curse = put(&mut g, &CURSE, P1);
+        g.state.update_obj(curse, |o| o.attached_player = Some(P0));
+        for red in [bomb, curse] {
+            cantrip_api::Game::add_effect(&mut cx(&mut g), red, red, EffectKind::SetColors(ColorSet::of(Color::Red)), Duration::Indefinite);
+        }
+        assert!(crate::attach::player_allows(&cx(&mut g), curse, P0));
+        cantrip_api::Game::add_player_effect(&mut cx(&mut g), P0, source, EffectKind::PlayerProtection(ColorSet::of(from)), Duration::EndOfTurn);
+        assert_eq!(crate::attach::player_allows(&cx(&mut g), curse, P0), !stopped);
+        assert!(crate::attach::player_allows(&cx(&mut g), curse, P1), "only the effect's player has it");
+        let ask = priority(&mut g, 1, P0);
+        let allowed = if stopped { vec![P1] } else { vec![P0, P1] };
+        assert_eq!(players(&options_of(&g, &ask, ActionKind::CastSpell, &RED_INSTANT)[0]), allowed, "from {from:?}");
+        assert_eq!(players(&options_of(&g, &ask, ActionKind::ActivateAbility, &BOMB)[0]), allowed, "from {from:?}");
+        assert_eq!(players(&options_of(&g, &ask, ActionKind::CastSpell, &INSTANT)[0]), [P0, P1]);
+        assert_eq!(crate::ops::damage(&mut cx(&mut g), bomb, Target::Player(P0), 2, false), if stopped { 0 } else { 2 });
+        assert_eq!(crate::ops::damage(&mut cx(&mut g), bomb, Target::Player(P1), 2, false), 2);
+        assert_eq!(crate::ops::damage(&mut cx(&mut g), source, Target::Player(P0), 1, false), 1, "a colorless source's");
+    }
+}

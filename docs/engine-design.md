@@ -764,8 +764,9 @@ searches only the values those players have. An activated ability's defined X is
   decides what either covers. A source's characteristics are read only where a protection reads them
   (`Chars::protection_reads_source`), and such a player is one of `layers::targeting_readers`, so a spell not yet cast is
   judged as the spell it would be on the stack. Boards with no such permanent pay a table lookup a permanent. A resolved
-  effect's protection of a player is an `EffectKind` about them: `PlayerProtectionFromEverything`, or
-  `PlayerProtectionFromPlayer`, from all that one player controls (702.16k, Eon Frolicker).
+  effect's protection of a player is an `EffectKind` about them: `PlayerProtectionFromEverything`,
+  `PlayerProtectionFromPlayer`, from all that one player controls (702.16k, Eon Frolicker), or `PlayerProtection`, from
+  colors (Seht's Tiger), which reads the source as the static ones do.
 - **The order of a permanent's entering replacements (CR 616.1b-e)**: a replacement that has it enter under another player's
   control applies first (`CardDef::enters_under`, Captive Audience), then one that has it enter as a copy, whose new text may have
   one of the first kind to apply before the next, then one that has it enter back face up (daybound at night, judged on the copy, `ops::enters_by_daybound`), then

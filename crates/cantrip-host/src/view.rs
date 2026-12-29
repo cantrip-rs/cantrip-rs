@@ -1186,6 +1186,11 @@ impl<'a> Projector<'a> {
             let text = match e.kind {
                 EffectKind::PlayerProtectionFromEverything if e.controller == p => format!("{you} have protection from everything"),
                 EffectKind::PlayerProtectionFromPlayer(from) if e.controller == p => format!("{you} have protection from {}", self.player_name(from)),
+                // "Protection from red" (CR 702.16a: Seht's Tiger), as its words named the color or the player chose it.
+                EffectKind::PlayerProtection(colors) if e.controller == p => {
+                    let from: Vec<_> = Color::ALL.iter().filter(|&&c| colors.has(c)).map(|c| format!("from {}", c.name().to_lowercase())).collect();
+                    format!("{you} have protection {}", from.join(" and "))
+                }
                 EffectKind::PlayerHexproof if e.controller == p => format!("{you} have hexproof"),
                 EffectKind::PlayerShroud if e.controller == p => format!("{you} have shroud"),
                 // "Hexproof from blue and from black" (CR 702.11d, 702.11f: Veil of Summer), as its words named the colors.
@@ -2848,6 +2853,29 @@ mod tests {
             assert!(mine.iter().any(|s| s.starts_with(line)), "{mine:?}");
             let theirs = projector.summarise(PlayerId(1), &mut handles).pending_effects;
             assert!(!theirs.iter().any(|s| s.contains("hexproof")), "{theirs:?}");
+        }
+    }
+
+    /// A player's protection from a color a resolved effect gave them (CR 702.16a: Seht's Tiger) is said beside their life, to each
+    /// seat.
+    #[test]
+    fn a_players_protection_from_a_color_is_shown_beside_them() {
+        static TIGER: CardDef = CardDef { name: "Protection Projection Tiger", types: TypeSet::of(&[CardType::Creature]), ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&TIGER])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let tiger = game.state.push_obj(Obj::new(cards.id_of(&TIGER), PlayerId(0), Zone::graveyard(PlayerId(0))));
+        game.state.zone_push(Zone::graveyard(PlayerId(0)), tiger);
+        let timestamp = game.state.timestamp();
+        let kind = EffectKind::PlayerProtection(ColorSet::of(Color::Red));
+        game.state.effect_push(ContinuousEffect { source: tiger, controller: PlayerId(0), timestamp, affected: tiger, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        for (viewer, line) in [(PlayerId(0), "You have protection from red"), (PlayerId(1), "They have protection from red")] {
+            let projector = Projector { game: &game, viewer, names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let mine = projector.summarise(PlayerId(0), &mut handles).pending_effects;
+            assert!(mine.iter().any(|s| s.starts_with(line)), "{mine:?}");
+            assert!(!projector.summarise(PlayerId(1), &mut handles).pending_effects.iter().any(|s| s.contains("protection")));
         }
     }
 

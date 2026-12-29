@@ -2516,6 +2516,11 @@ pub enum EffectKind {
     /// the source. A permanent's static ability gives it by `CardDef::player_protection`; a permanent's own protection is
     /// `ProtectionFromPlayer`.
     PlayerProtectionFromPlayer(PlayerId),
+    /// The effect's controller has protection from these colors (CR 702.16a-c, 702.16e): no spell of one of them nor ability of a
+    /// source of one of them can target them, whoever controls it, nothing of one of them can enchant them, and damage from
+    /// sources of them is prevented. About the player, not its `affected` object, which is only the source. A permanent's static
+    /// ability gives it by `CardDef::player_protection`; a permanent's own is `Protection`. Seht's Tiger prints it.
+    PlayerProtection(ColorSet),
     /// "You don't lose unspent [type] mana as steps and phases end" (CR 106.4, 500.5) for as long as the effect lasts: the
     /// effect's controller's mana of that type, restricted or not, stays in their pool as `CardDef::mana_kept` keeps it for a
     /// permanent's static ability (`static_rules::mana_kept`). About the player, not its `affected` object, which is only the
@@ -2853,6 +2858,7 @@ impl EffectKind {
             EffectKind::ProtectionFromSubtype(s) => EffectKind::ProtectionFromSubtype(words.subtype(s)),
             EffectKind::ProtectionFromCreaturesWithout(s) => EffectKind::ProtectionFromCreaturesWithout(words.subtype(s)),
             EffectKind::Protection(colors) => EffectKind::Protection(words.colors(colors)),
+            EffectKind::PlayerProtection(colors) => EffectKind::PlayerProtection(words.colors(colors)),
             EffectKind::SetColors(colors) => EffectKind::SetColors(words.colors(colors)),
             EffectKind::AddColors(colors) => EffectKind::AddColors(words.colors(colors)),
             EffectKind::HexproofFrom(h) => EffectKind::HexproofFrom(h.with_colors(words.colors(h.colors()))),
@@ -2876,6 +2882,7 @@ impl EffectKind {
                 | EffectKind::DamageCantBePrevented
                 | EffectKind::PlayerProtectionFromEverything
                 | EffectKind::PlayerProtectionFromPlayer(_)
+                | EffectKind::PlayerProtection(_)
                 | EffectKind::ManaKept(_)
                 | EffectKind::CastAsThoughFlash(_)
                 | EffectKind::NextSpellAsThoughFlash(_)
