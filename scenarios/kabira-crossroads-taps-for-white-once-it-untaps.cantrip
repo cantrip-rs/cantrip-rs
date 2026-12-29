@@ -1,0 +1,24 @@
+# Kabira Crossroads: "{T}: Add {W}." (CR 605.1a). It enters tapped on turn 1 and untaps in Bot1's turn-3 untap step, when its
+# mana ability taps it for {W}.
+
+[Bot1 Deck]
+Kabira Crossroads
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Kabira Crossroads.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kabira Crossroads.Activate
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Kabira Crossroads.Tapped = True
+
+[Expect]
+Bot1.Battlefield.Kabira Crossroads.Tapped = true
+Bot1.Life = 22
