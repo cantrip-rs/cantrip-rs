@@ -5170,6 +5170,16 @@ pub fn modified_creature_you_control_deals_combat_damage_to_player(q: &dyn Query
     }
 }
 
+/// "Whenever a spell or ability you control counters a spell" (CR 701.6a, 603.2): the spell or ability whose instructions are being
+/// carried out as the spell is countered (`Query::instructing`) is yours, a ward trigger's included; a spell that fails to resolve
+/// with no legal target is not countered by anything. A countered ability is no countered spell, and each spell countered triggers
+/// it on its own (CR 603.2c). The countered spell is the subject. Listens to `EventMask::COUNTERED`. Lullmage Mentor and Baral,
+/// Chief of Compliance print it.
+pub fn yours_counters_a_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Countered { spell } = event else { return None };
+    if q.instructing().is_some_and(|item| item.controller == me.controller) { Fired::about(Target::Object(*spell)) } else { None }
+}
+
 /// "Whenever one or more [subtype]s you control deal combat damage to a player" (CR 510.2, 603.2c): the subtype is the
 /// number `lands::sub` gives, read as a word of the source's own text (CR 612.2), so a text-changing effect changes it. One
 /// trigger for each player the batch damaged, with that player the trigger's subject (the ability uses `sums_per_subject`).

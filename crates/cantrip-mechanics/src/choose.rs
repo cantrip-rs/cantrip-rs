@@ -318,6 +318,20 @@ pub fn a_player_as_enters(g: &mut dyn Game, entering: &mut Entering, verb: &'sta
     Ok(())
 }
 
+/// "As this permanent enters, choose two players" (CR 614.12a, 607.2d): its controller chooses two different players of those still
+/// in the game, themselves among them if they like, and they are remembered as the permanent's chosen pair
+/// (`Entering::chosen_player_pair`). With one player left there is no second to choose, and no pair. `verb` says what the choice
+/// does, as hint text. Bitter Feud and Sower of Discord print it.
+pub fn two_players_as_enters(g: &mut dyn Game, entering: &mut Entering, verb: &'static str) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    let Some(first) = player(g, entering.controller, entering.object, players.clone(), verb, 0)? else { return Ok(()) };
+    let others = players.into_iter().filter(|&p| p != first).collect();
+    if let Some(second) = player(g, entering.controller, entering.object, others, verb, 0)? {
+        entering.chosen_player_pair = Some([first, second]);
+    }
+    Ok(())
+}
+
 /// "As this creature enters, secretly choose an opponent." (CR 614.12a, 607.2d): chosen by the player it enters under, who alone is
 /// shown the choice until it is revealed as a cost. Guardian Archon and Emissary of Grudges print it.
 pub fn secretly_choose_an_opponent(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {

@@ -2,18 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, replacements};
 use cantrip_oracle as oracle;
 
-const VERB: &str = "is one of the two chosen players";
-
-/// "As this enchantment enters, choose two players" (CR 614.12a, 607.2d): its controller chooses two different players of those in
-/// the game, themselves among them if they like.
+/// "As this enchantment enters, choose two players" (`choose::two_players_as_enters`).
 fn choose_two_players(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    let players: Vec<PlayerId> = g.state().apnap().collect();
-    let Some(first) = choose::player(g, entering.controller, entering.object, players.clone(), VERB, 0)? else { return Ok(()) };
-    let others = players.into_iter().filter(|&p| p != first).collect();
-    if let Some(second) = choose::player(g, entering.controller, entering.object, others, VERB, 0)? {
-        entering.chosen_player_pair = Some([first, second]);
-    }
-    Ok(())
+    choose::two_players_as_enters(g, entering, "is one of the two chosen players")
 }
 
 /// "If a source controlled by one of the chosen players would deal damage to the other chosen player or a permanent that player
