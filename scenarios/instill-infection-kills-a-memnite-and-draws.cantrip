@@ -1,0 +1,33 @@
+# Instill Infection, instant {3}{B}: a -1/-1 counter on Bot2's Memnite (1/1) makes it 0/0, so state-based actions put it into
+# Bot2's graveyard (CR 704.5f, CR 122.1). The spell still draws Bot1 a card (CR 121.1).
+
+[Bot1 Deck]
+Black Lotus
+Instill Infection
+Swamp
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Instill Infection.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 2
