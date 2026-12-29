@@ -1,0 +1,36 @@
+# Disperse is an instant: Bot1 casts it on Bot2's Mox Ruby, a noncreature nonland permanent, during Bot1's own turn.
+# The Mox returns to Bot2's hand (CR 400.3), and Disperse goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Island
+Disperse
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Disperse.Cast(Bot2.Battlefield.Mox Ruby)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Mox Ruby = (absent)
+Bot2.Hand.Mox Ruby.Colors =
+Bot1.Graveyard = Disperse
