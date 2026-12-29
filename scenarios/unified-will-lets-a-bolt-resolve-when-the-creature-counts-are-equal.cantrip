@@ -1,0 +1,45 @@
+# Unified Will {1}{U}: "Counter target spell if you control more creatures than that spell's controller." Neither player has a creature
+# on turn 4, so the counts are equal (0 to 0), the condition is false, and Bot2's Lightning Bolt resolves: Bot1 goes from 20 to 17.
+
+[Bot1 Deck]
+Island
+Unified Will
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Unified Will.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Unified Will
+Bot2.Graveyard = Lightning Bolt
