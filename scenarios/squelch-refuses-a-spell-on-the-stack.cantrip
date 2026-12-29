@@ -1,0 +1,42 @@
+# Squelch: "Counter target activated ability" (CR 115.1, 602.2a). A spell on the stack is not an activated ability, so Bot1 cannot
+# target Mind Stone while Bot2 casts it. Bot1 holds Squelch and the spell resolves; Mind Stone stays on Bot2's battlefield.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Squelch
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mind Stone
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mind Stone.Cast
+! Bot1.Hand.Squelch.Cast(Stack.Mind Stone)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Mind Stone.Tapped = false
+Bot1.Hand.Count = 5
