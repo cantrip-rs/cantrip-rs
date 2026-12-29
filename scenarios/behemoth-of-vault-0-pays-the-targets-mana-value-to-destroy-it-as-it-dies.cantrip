@@ -1,0 +1,52 @@
+# Behemoth of Vault 0 gives four energy. When Murder kills it, its trigger can't target Bot2's Island; Bot1 pays three for Gray Ogre (mana value 3),
+# and a second, reflexive trigger destroys it (CR 603.12, 202.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Behemoth of Vault 0
+Black Lotus
+Murder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gray Ogre
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Behemoth of Vault 0.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Behemoth of Vault 0)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Gray Ogre)
+Bot1.Accept
+? Bot1.Energy = 1
+? Stack.Count = 1
+? Bot2.Battlefield.Gray Ogre.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Island; Memnite
+Bot1.Energy = 1

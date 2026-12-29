@@ -1,0 +1,38 @@
+# Memnite's mana value is 0: Bot1 may pay no energy at all, which is a payment (CR 118.5), and Memnite is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Behemoth of Vault 0
+Black Lotus
+Murder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gray Ogre
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Behemoth of Vault 0.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Behemoth of Vault 0)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Gray Ogre
+Bot1.Energy = 4
