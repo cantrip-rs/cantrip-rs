@@ -1,0 +1,37 @@
+# Reshape the Earth: "Search your library for up to ten land cards, put them onto the battlefield tapped, then shuffle." (CR 701.23.)
+# Bot1 finds ten lands, a Bayou and a Forest among them, not eleven and not the Grizzly Bears, and all arrive tapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Reshape the Earth
+Island x3
+Bayou
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Reshape the Earth.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Bayou; Forest; Island#1; Island#2; Island#3; Island#4; Island#5; Island#6; Island#7; Island#8; Island#9)
+Bot1.Search(Bayou; Forest; Island#1; Island#2; Island#3; Island#4; Island#5; Island#6; Island#7; Island#8)
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Bayou.Tapped = true
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Island#8.Tapped = true
+Bot1.Shuffles = 1

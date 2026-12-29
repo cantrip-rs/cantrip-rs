@@ -1,0 +1,6 @@
+{
+  "name": "Reshape the Earth",
+  "manaCost": "{6}{G}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for up to ten land cards, put them onto the battlefield tapped, then shuffle."
+}
