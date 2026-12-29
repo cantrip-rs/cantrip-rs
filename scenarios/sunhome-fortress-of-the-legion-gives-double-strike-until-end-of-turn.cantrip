@@ -1,0 +1,50 @@
+# Sunhome, Fortress of the Legion (CR 702.4): Savannah Lions attacks, and before combat damage the land, paid with {C}{C}
+# from Sol Ring, {R} and {W}, gives it double strike: Bot2 takes 4. Next turn the keyword is gone. The {C} ability is used
+# on turn 5.
+
+[Bot1 Deck]
+Sunhome, Fortress of the Legion
+Mox Pearl
+Mox Ruby
+Sol Ring
+Savannah Lions
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sunhome, Fortress of the Legion.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sunhome, Fortress of the Legion.Activate(Ability: double strike; Bot1.Battlefield.Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = DoubleStrike
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sunhome, Fortress of the Legion.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot2.Life = 16

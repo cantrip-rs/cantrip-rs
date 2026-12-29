@@ -1,0 +1,5 @@
+{
+  "name": "Sunhome, Fortress of the Legion",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}{R}{W}, {T}: Target creature gains double strike until end of turn."
+}
