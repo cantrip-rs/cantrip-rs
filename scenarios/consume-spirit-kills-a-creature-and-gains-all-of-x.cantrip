@@ -1,0 +1,36 @@
+# Consume Spirit cast by Bot1 on turn 5 with X 3 at Bot2's Memnite (1/1): the Memnite takes 3 and dies, and Bot1 gains all 3, not only
+# the 1 its toughness needed (20 -> 23). Black Lotus (BBB) and two Swamps pay {X}{1}{B}.
+
+[Bot1 Deck]
+Swamp x3
+Black Lotus
+Consume Spirit
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+? Bot2.Battlefield = Island; Memnite
+Bot1.Hand.Consume Spirit.Cast(Memnite; X: 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 23
+Bot2.Life = 20
+Bot2.Battlefield = Island
+Bot1.Graveyard = Consume Spirit; Black Lotus

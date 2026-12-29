@@ -1,0 +1,6 @@
+{
+  "name": "Consume Spirit",
+  "manaCost": "{X}{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Spend only black mana on X.\nConsume Spirit deals X damage to any target and you gain X life."
+}
