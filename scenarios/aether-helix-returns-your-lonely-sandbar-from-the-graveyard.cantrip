@@ -1,0 +1,54 @@
+# Aether Helix {3}{G}{U}: Bot1 cycles Lonely Sandbar on turn 5, so the Sandbar is a land card in the graveyard; Helix returns it on turn 9 (CR 404.1, 608.2b). Only the Land type covers it.
+[Bot1 Deck]
+Island
+Forest
+Lonely Sandbar
+Aether Helix
+Island
+Island
+Forest
+Island x16
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Lonely Sandbar.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Graveyard.Count = 1
+Bot1.Hand.Aether Helix.Cast
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Graveyard.Lonely Sandbar)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Graveyard = Aether Helix
+Bot1.Hand.Lonely Sandbar.Colors =
