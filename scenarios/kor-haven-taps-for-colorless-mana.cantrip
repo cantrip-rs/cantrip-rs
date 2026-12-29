@@ -1,0 +1,22 @@
+# Kor Haven: "{T}: Add {C}." It is a mana ability (CR 605.1a): the mana is there at once, and nothing uses the stack.
+
+[Variant]
+Bot1: hand 1; maximum 40
+Bot2: hand 0; maximum 40
+
+[Bot1 Deck]
+Kor Haven
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Kor Haven.Play
+Bot1.Battlefield.Kor Haven.Activate(Ability: {T}: Add)
+? Bot1.Mana = {C}
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Kor Haven.Tapped = true
