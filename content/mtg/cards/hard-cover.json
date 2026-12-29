@@ -1,0 +1,6 @@
+{
+  "name": "Hard Cover",
+  "manaCost": "{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +0/+2 and has \"{T}: Draw a card, then discard a card.\""
+}
