@@ -1,0 +1,6 @@
+{
+  "name": "Suffocating Blast",
+  "manaCost": "{1}{U}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Counter target spell and Suffocating Blast deals 3 damage to target creature."
+}
