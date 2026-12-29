@@ -1,0 +1,35 @@
+# Pegasus Refuge's ability costs {2} as well as a discard: with Black Lotus and Mox Pearl spent on the cast, only Plains is left
+# untapped on turn 1, one mana short, so the ability cannot be activated and the hand keeps its cards.
+
+[Bot1 Deck]
+Black Lotus
+Pegasus Refuge
+Mox Pearl
+Mox Sapphire
+Plains
+Island
+Island
+Plains x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pegasus Refuge.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Pegasus Refuge.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
