@@ -1,0 +1,35 @@
+# Golden Argosy: a Necron Warrior token of Night Scythe crews it and is exiled, where it ceases to exist (CR 111.7), so nothing returns.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Golden Argosy
+Night Scythe
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Night Scythe.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Golden Argosy.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Golden Argosy; Necron Warrior Token; Night Scythe
+Bot1.Battlefield.Golden Argosy.Activate(Ability: Crew)
+Bot1.Choose(Necron Warrior Token)
+[Bot1.BeginCombat]
+Bot1.Attack(Golden Argosy > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield = Golden Argosy; Night Scythe

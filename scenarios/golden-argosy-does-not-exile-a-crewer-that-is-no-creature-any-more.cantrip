@@ -1,0 +1,40 @@
+# Golden Argosy, "exile each creature that crewed it this turn": Memnite and Ornithopter crew it, and Imprisoned in the Moon then makes
+# Memnite a land that is no creature. As the Argosy attacks, Ornithopter is exiled and Memnite stays.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Golden Argosy
+Mox Sapphire
+Memnite
+Ornithopter
+Imprisoned in the Moon
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Golden Argosy.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Golden Argosy.Activate(Ability: Crew)
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imprisoned in the Moon.Cast(Memnite)
+[Bot1.BeginCombat]
+Bot1.Attack(Golden Argosy > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Ornithopter
+Bot1.Battlefield.Memnite.Types = Land
