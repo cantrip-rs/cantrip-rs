@@ -1,0 +1,113 @@
+# Summon: Valefor (CR 101.4, 202.3, 714.4): chapter I - each opponent chooses a creature with the greatest mana value among
+# creatures they control; they return together. Bot2's Hill Giant (4) goes, its Grizzly Bears (2) stays; Bot3 has two Bears
+# tied and picks one; Bot1's own creatures are untouched. II: the Bears of Bot2 is tapped and stunned. III: up to one, none
+# chosen. IV: the Bears, untapped since, is tapped and stunned again; then the Saga is sacrificed.
+
+[Bot1 Deck]
+Summon: Valefor
+Black Lotus
+Black Lotus
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Hill Giant
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Grizzly Bears.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Summon: Valefor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Choose(Grizzly Bears#1)
+Bot3.Pass
+? Bot2.Battlefield.Hill Giant = (absent)
+? Bot2.Battlefield.Count = 1
+? Bot3.Battlefield.Count = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T7 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.Counters.Stun = 1
+[T10 Bot1.Main1]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T13 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Summon: Valefor = (absent)
+Bot1.Graveyard = Summon: Valefor; Black Lotus; Black Lotus
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Counters.Stun = 1
