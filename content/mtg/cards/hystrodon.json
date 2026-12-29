@@ -1,0 +1,11 @@
+{
+  "name": "Hystrodon",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Trample\nWhenever this creature deals combat damage to a player, you may draw a card.\nMorph {1}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "keywords": [
+    "Trample"
+  ]
+}
