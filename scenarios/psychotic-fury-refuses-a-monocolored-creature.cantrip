@@ -1,0 +1,33 @@
+# Psychotic Fury targets only a multicolored creature (CR 115.1, 105.2b): Grizzly Bears (green alone) is refused with the mana for
+# Fury in the pool, and the card stays in hand. Bot1 pays for Bears with Black Lotus (GGG) on turn 3. Library: 21 cards, 7 opening,
+# natural draws on turns 3 and 5 leave 12 and Fury draws nothing.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Psychotic Fury
+Mountain
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Psychotic Fury.Cast(Bot1.Battlefield.Grizzly Bears)
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 1

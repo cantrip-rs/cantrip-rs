@@ -1,0 +1,40 @@
+# Psychotic Fury, {1}{R} instant: "Target multicolored creature gains double strike until end of turn. Draw a card." Bot1 casts Acidic
+# Sliver ({B}{R}, two colors) on turn 3 with Black Lotus (B) and a Mountain (R), then Psychotic Fury on turn 5 with two Mountains and an Island.
+# The Sliver has double strike until the turn ends (CR 514.2). Library: 21 cards, 7 opening, natural draws on turns 3 and 5 leave 12; Fury
+# draws one and leaves 11.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Acidic Sliver
+Psychotic Fury
+Mountain
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Acidic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Psychotic Fury.Cast(Bot1.Battlefield.Acidic Sliver)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Acidic Sliver.Keywords = DoubleStrike
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Acidic Sliver.Keywords = (absent)
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 2
