@@ -1,0 +1,8 @@
+{
+  "name": "Feral Hydra",
+  "manaCost": "{X}{G}",
+  "type": "Creature — Hydra Beast",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with X +1/+1 counters on it.\n{3}: Put a +1/+1 counter on this creature. Any player may activate this ability."
+}

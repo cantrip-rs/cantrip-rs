@@ -1,0 +1,44 @@
+# Feral Hydra: "enters with X +1/+1 counters" and "{3}: Put a +1/+1 counter on this creature. Any player may activate this
+# ability." Bot1 casts it with X = 2; Bot2 pays {3} on their turn to grow it, then Bot1 does.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Feral Hydra
+Black Lotus
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Feral Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Feral Hydra.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Feral Hydra.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Feral Hydra.Counters.PlusOnePlusOne = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Feral Hydra.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Feral Hydra.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Feral Hydra.Power = 4
