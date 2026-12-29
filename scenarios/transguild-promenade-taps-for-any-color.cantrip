@@ -1,0 +1,47 @@
+# Transguild Promenade: "{T}: Add one mana of any color." (CR 106.1, 605.1a). Bot1 pays its {1} with the Island on turn 3, then taps the Promenade for red
+# on turn 5 and for black on turn 7. Colorless is refused, since it is not a color, and each pool holds exactly the one mana.
+
+[Bot1 Deck]
+Transguild Promenade
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Transguild Promenade.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Transguild Promenade.Activate(Color: Colorless)
+Bot1.Battlefield.Transguild Promenade.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Transguild Promenade.Activate(Color: Black)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Transguild Promenade.Tapped = true
+Bot1.Battlefield.Count = 2
+Stack.Count = 0
