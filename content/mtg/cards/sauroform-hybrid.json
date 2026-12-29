@@ -1,0 +1,8 @@
+{
+  "name": "Sauroform Hybrid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Lizard Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{4}{G}{G}: Adapt 4. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)"
+}

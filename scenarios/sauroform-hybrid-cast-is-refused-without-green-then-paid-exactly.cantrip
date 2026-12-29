@@ -1,0 +1,32 @@
+# Sauroform Hybrid {1}{G}: with two Islands in play the cast is refused, since neither can make the {G} (CR 601.2h). Once a
+# Forest comes into play it is cast with the Forest for {G} and one Island for {1}, and the pool is empty after it resolves.
+
+[Bot1 Deck]
+Sauroform Hybrid
+Island x2
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Sauroform Hybrid.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sauroform Hybrid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Sauroform Hybrid.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Sauroform Hybrid.Power = 2

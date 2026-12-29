@@ -1,0 +1,70 @@
+# Sauroform Hybrid: adapt looks for +1/+1 counters each time it resolves (CR 701.46a). It adapts to 6/6; Vampire Hexmage removes its
+# four counters, and the next adapt puts four on it again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Sauroform Hybrid
+Vampire Hexmage
+Black Lotus x4
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Sauroform Hybrid.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vampire Hexmage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sauroform Hybrid.Activate(Ability: Adapt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sauroform Hybrid.Power = 6
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Sauroform Hybrid)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sauroform Hybrid.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Sauroform Hybrid.Power = 2
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sauroform Hybrid.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sauroform Hybrid.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Sauroform Hybrid.Power = 6
+Bot1.Battlefield.Sauroform Hybrid.Toughness = 6
