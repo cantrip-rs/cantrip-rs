@@ -1,0 +1,6 @@
+{
+  "name": "Pay No Heed",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Prevent all damage a source of your choice would deal this turn."
+}
