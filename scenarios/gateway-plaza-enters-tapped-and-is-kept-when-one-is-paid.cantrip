@@ -1,0 +1,27 @@
+# "This land enters tapped" and "sacrifice it unless you pay {1}" (CR 614.1d, 608.2c). Bot1 casts Mox Jet, plays Gateway Plaza, which is tapped
+# on entry (the refusal of its mana ability) and whose trigger is on the stack. Mox Jet's {B} floats while the trigger is still on the stack,
+# then the question is answered with the payment: Gateway Plaza stays on the battlefield, tapped, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Gateway Plaza
+Mox Jet
+Island x19
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Gateway Plaza.Play
+? Bot1.Battlefield.Gateway Plaza.Tapped = true
+! Bot1.Battlefield.Gateway Plaza.Activate(Ability: Add; Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Gateway Plaza.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Mana =

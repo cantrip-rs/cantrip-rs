@@ -1,0 +1,21 @@
+# "Sacrifice it unless you pay {1}" (CR 608.2c, 118.12, 701.21a): with no mana source, the question offers no payment (the refusal of
+# `PayCost`), Bot1 declines, and Gateway Plaza goes to the graveyard.
+
+[Bot1 Deck]
+Gateway Plaza
+Island x19
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Gateway Plaza.Play
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Gateway Plaza = (absent)
+Bot1.Graveyard = Gateway Plaza
