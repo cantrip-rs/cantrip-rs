@@ -1,0 +1,58 @@
+# With two energy Bot1 declines on turn 3: no counter and Gray Ogre stays untapped. On turn 5, with one energy left after Aether Hub's mana, the
+# attack trigger still has its target but no payment is offered (CR 118.12).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Aetherstorm Roc
+Aether Hub
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gray Ogre
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aetherstorm Roc.Cast
+Bot1.Hand.Aether Hub.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aetherstorm Roc > Bot2)
+Bot1.Target(Bot2.Battlefield.Gray Ogre)
+Bot1.Decline
+? Bot2.Battlefield.Gray Ogre.Tapped = false
+? Bot1.Energy = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Aether Hub.Activate(Color: Red; Ability: Pay)
+? Bot1.Energy = 1
+Bot1.Hand.Shock.Cast(Bot2)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aetherstorm Roc > Bot2)
+Bot1.Target(Bot2.Battlefield.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Life = 12
+Bot2.Battlefield.Gray Ogre.Tapped = false
+Bot1.Battlefield.Aetherstorm Roc.Counters.PlusOnePlusOne = (absent)

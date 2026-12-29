@@ -1,0 +1,11 @@
+{
+  "name": "Aetherstorm Roc",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Bird",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature or another creature you control enters, you get {E} (an energy counter).\nWhenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it and tap up to one target creature defending player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
