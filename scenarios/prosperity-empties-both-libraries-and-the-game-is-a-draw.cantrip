@@ -1,0 +1,30 @@
+# Both libraries hold three cards. X = 4 makes both players draw from an empty library, and both lose at the same time: the game
+# is a draw (CR 104.4a).
+
+[Bot1 Deck]
+Gleemox x5
+Prosperity
+Island x4
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Prosperity.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Result = Draw
+DrawReason = AllLost

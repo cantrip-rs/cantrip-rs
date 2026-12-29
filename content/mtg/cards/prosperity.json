@@ -1,0 +1,6 @@
+{
+  "name": "Prosperity",
+  "manaCost": "{X}{U}",
+  "type": "Sorcery",
+  "oracleText": "Each player draws X cards."
+}
