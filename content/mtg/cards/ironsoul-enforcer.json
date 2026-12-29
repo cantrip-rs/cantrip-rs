@@ -1,0 +1,8 @@
+{
+  "name": "Ironsoul Enforcer",
+  "manaCost": "{4}{W}",
+  "type": "Artifact Creature — Human Samurai",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield."
+}

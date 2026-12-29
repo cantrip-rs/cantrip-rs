@@ -1,0 +1,69 @@
+# "Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the
+# battlefield." (CR 506.5, 903.3): the lone commander Isamaru returns one Lotus, the lone Memnite nothing, and the lone Enforcer
+# the other. Bot2's Lotus in its graveyard is never a target.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ironsoul Enforcer
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ironsoul Enforcer.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Black Lotus#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Lotus.Types = Artifact
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+? Stack.Count = 0
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ironsoul Enforcer > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Island; Island; Black Lotus
+Bot2.Life = 33
