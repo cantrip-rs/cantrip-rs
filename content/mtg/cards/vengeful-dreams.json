@@ -1,0 +1,6 @@
+{
+  "name": "Vengeful Dreams",
+  "manaCost": "{W}{W}",
+  "type": "Instant",
+  "oracleText": "As an additional cost to cast this spell, discard X cards.\nExile X target attacking creatures."
+}

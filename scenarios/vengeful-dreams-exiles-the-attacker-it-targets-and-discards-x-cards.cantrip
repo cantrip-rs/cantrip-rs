@@ -1,0 +1,41 @@
+# Vengeful Dreams: "As an additional cost to cast this spell, discard X cards. Exile X target attacking creatures." (CR 601.2b, 701.13a,
+# 107.3i). On turn 3 Bot1's Grizzly Bears attacks Bot2; with X 1 Bot1 discards a Forest and exiles its own attacker, so Bot2 takes no damage.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Grizzly Bears
+Vengeful Dreams
+Forest
+Forest
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vengeful Dreams.Cast(X: 1)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot2.Life = 20
+Bot1.Hand.Count = 2
