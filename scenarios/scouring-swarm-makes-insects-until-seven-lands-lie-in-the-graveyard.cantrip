@@ -1,0 +1,71 @@
+# Scouring Swarm: Zuran Orb sacrifices an Island with six land cards then in Bot1's graveyard: a tapped 1/1 black Insect with
+# flying. On turn 3 the seventh makes a tapped copy of the Swarm instead (CR 608.2c, 707.2), and on turn 5 one Island
+# sacrificed sets off both. The Swarm attacks in the air, where Bot2's Memnite can't block it (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Scouring Swarm
+Zuran Orb
+One with Nothing
+Island x26
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Variant]
+Bot1: hand 12; maximum 12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Scouring Swarm.Cast
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Insect Token.Tapped = true
+? Bot1.Battlefield.Insect Token.Power = 1
+? Bot1.Battlefield.Insect Token.Toughness = 1
+? Bot1.Battlefield.Insect Token.Colors = Black
+? Bot1.Battlefield.Insect Token.Keywords = Flying
+? Bot1.Battlefield.Scouring Swarm#2 = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scouring Swarm#2.Tapped = true
+? Bot1.Battlefield.Scouring Swarm#2.Token = true
+? Bot1.Battlefield.Insect Token#2 = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Scouring Swarm#1 > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Scouring Swarm#1)
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+Bot1.Triggers(Scouring Swarm; Scouring Swarm)
+? Stack.Count = 3
+
+[Expect]
+Bot1.Battlefield.Scouring Swarm#4.Token = true
+Bot1.Battlefield.Insect Token#2 = (absent)
