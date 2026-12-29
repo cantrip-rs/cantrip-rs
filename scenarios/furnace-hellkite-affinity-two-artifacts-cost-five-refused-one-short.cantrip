@@ -1,0 +1,51 @@
+# Furnace Hellkite: "Affinity for artifacts" (CR 702.41a) costs {1} less for each artifact its caster controls: {5}{R}{R} less two = {3}{R}{R}.
+# Turn 3 has Mox Ruby and Mox Pearl in play: the cost is {3}{R}{R}, five in all, and the sources are four (two Mountains, two Moxen): refused.
+# Bot2's Bonesplitter does not count (with it the cost would be four, payable). Mox Sapphire, a third artifact, makes the cost four,
+# paid by the two Mountains (red) and the two other Moxen; pool empty. Mox Ruby stays untapped.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Furnace Hellkite
+Mountain
+Island
+Island x18
+
+[Bot2 Deck]
+Island
+Bonesplitter
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Furnace Hellkite.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Furnace Hellkite.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Furnace Hellkite.Types = Artifact; Creature
+Bot1.Battlefield.Furnace Hellkite.Power = 5
+Bot1.Battlefield.Furnace Hellkite.Toughness = 5
+Bot1.Battlefield.Furnace Hellkite.Keywords = Flying
