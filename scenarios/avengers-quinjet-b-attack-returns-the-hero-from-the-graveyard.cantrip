@@ -1,0 +1,89 @@
+# Avengers Quinjet: "Whenever this Vehicle enters or attacks, choose one - ... or return target Hero creature card from your graveyard to
+# your hand." (CR 700.2, 115.1, 603.2) Turn 1 Bot1 casts Black Widow, Super Spy; Bot2 Lightning Bolts it on turn 2. Turn 3 Bot1 casts the
+# Quinjet and puts Amateur Hero from its hand onto the battlefield with the enters trigger. On turn 4 Bot2 casts Goblin Piker, a ground
+# 2/1. On turn 5 Amateur Hero (power 3) crews the Quinjet, which attacks; the attack trigger's second mode returns Black Widow from the
+# graveyard to Bot1's hand. The Quinjet has flying (CR 702.9b), so the ground Piker may not block it: the refused block is checked.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Plains
+Avengers Quinjet
+Black Widow, Super Spy
+Amateur Hero
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Goblin Piker
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Widow, Super Spy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Black Widow, Super Spy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Avengers Quinjet.Cast
+Bot1.Pass
+Bot1.Modes(You may put a Hero creature card from your hand onto the battlefield)
+Bot1.Choose(Amateur Hero)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Avengers Quinjet.Activate(Ability: Crew)
+Bot1.Choose(Amateur Hero)
+[Bot1.BeginCombat]
+Bot1.Attack(Avengers Quinjet > Bot2)
+Bot1.Modes(Return target Hero creature card from your graveyard to your hand)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Goblin Piker > Avengers Quinjet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 1
+Bot1.Graveyard.Count = 0

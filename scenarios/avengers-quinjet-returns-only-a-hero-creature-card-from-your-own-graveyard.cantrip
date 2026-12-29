@@ -1,0 +1,49 @@
+# Avengers Quinjet, "return target Hero creature card from your graveyard to your hand": Memnite in Bot1's graveyard is no Hero, and the
+# Universal Automaton in Bot2's graveyard, every creature type, is not in Bot1's. Both are refused, and Bot1's own Automaton is returned.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Avengers Quinjet
+Buried Alive
+Universal Automaton
+Amateur Hero
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Entomb
+Swamp
+Universal Automaton
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Memnite; Universal Automaton; Amateur Hero)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Universal Automaton)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avengers Quinjet.Cast
+Bot1.Modes(Return target Hero creature card from your graveyard to your hand)
+! Bot1.Target(Memnite)
+! Bot1.Target(Bot2.Graveyard.Universal Automaton)
+Bot1.Target(Universal Automaton)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Universal Automaton; Island
+Bot1.Graveyard.Count = 6
+Bot2.Graveyard = Entomb; Universal Automaton; Black Lotus
