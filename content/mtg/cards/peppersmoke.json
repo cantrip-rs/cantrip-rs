@@ -1,0 +1,6 @@
+{
+  "name": "Peppersmoke",
+  "manaCost": "{B}",
+  "type": "Kindred Instant — Faerie",
+  "oracleText": "Target creature gets -1/-1 until end of turn. If you control a Faerie, draw a card."
+}

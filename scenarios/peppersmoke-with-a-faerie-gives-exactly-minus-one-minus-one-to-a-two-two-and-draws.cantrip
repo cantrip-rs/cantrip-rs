@@ -1,0 +1,43 @@
+# Peppersmoke, instant {B}: "Target creature gets -1/-1 until end of turn. If you control a Faerie, draw a card." Bot1 casts Animating
+# Faerie (2/2) on turn 3 with Black Lotus (UUU), then on turn 5 casts Peppersmoke on that Faerie with its Swamp. The Faerie becomes exactly
+# 1/1 until end of turn and survives; Bot1 controls a Faerie, so Peppersmoke draws. Library: 21 cards, 7 opening, natural draws on turns 3 and 5
+# and Peppersmoke's draw leave 11. Graveyard: Black Lotus and Peppersmoke = 2.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Island
+Animating Faerie
+Peppersmoke
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Animating Faerie.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Peppersmoke.Cast(Bot1.Battlefield.Animating Faerie)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Animating Faerie.Power = 1
+? Bot1.Battlefield.Animating Faerie.Toughness = 1
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Animating Faerie.Power = 1
+Bot1.Battlefield.Animating Faerie.Toughness = 1
