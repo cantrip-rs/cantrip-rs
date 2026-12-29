@@ -1,0 +1,59 @@
+# Brooding Saurian after an exchange: Bot1 has Bot2's Memnite by Control Magic and Bot2 has Bot1's Gleemox by Steal Artifact. At
+# the end step both go back, each to its owner.
+
+[Bot1 Deck]
+Gleemox x5
+Control Magic
+Brooding Saurian
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Steal Artifact
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Gleemox#1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 6
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Brooding Saurian.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Brooding Saurian; Control Magic
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite; Steal Artifact

@@ -1,0 +1,73 @@
+# Brooding Saurian stolen with Control Magic: at the end step its ability triggers under Bot2's control and Bot1, its owner,
+# regains control of it. Killed by Swords to Plowshares in response at the next end step of Bot1, the ability still resolves and
+# gives Bot2's stolen Memnite back.
+
+[Bot1 Deck]
+Gleemox x6
+Brooding Saurian
+Control Magic
+Island x30
+
+[Bot2 Deck]
+Gleemox x5
+Control Magic
+Memnite
+Swords to Plowshares
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Brooding Saurian.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Brooding Saurian)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Brooding Saurian.Power = 4
+[T4 Bot2.End]
+? Stack.Brooding Saurian.Controller = Bot2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Brooding Saurian.Power = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Brooding Saurian)
+Bot2.Pass
+Bot1.Pass
+? Exile = Brooding Saurian
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite = (absent)
