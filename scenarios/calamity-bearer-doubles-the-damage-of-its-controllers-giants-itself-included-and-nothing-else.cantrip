@@ -1,0 +1,75 @@
+# Three players. Bot1's Lightning Bolt isn't a Giant source: 3 to Bot2 (17). On turn 2 Bot2 casts a Hill Giant. On
+# turn 4 Calamity Bearer and Bot1's Hill Giant, power 3 each, deal 6 each to Bot3 (8). On turn 5 Bot2's Hill Giant
+# deals 3 to Bot1 (17).
+
+[Bot1 Deck]
+Black Lotus x3
+Calamity Bearer
+Hill Giant
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Calamity Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Calamity Bearer > Bot3; Hill Giant > Bot3)
+[T4 Bot1.Main2]
+? Bot3.Life = 8
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 17
+Bot3.Life = 8

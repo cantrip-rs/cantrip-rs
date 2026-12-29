@@ -1,0 +1,8 @@
+{
+  "name": "Calamity Bearer",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Giant Berserker",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "If a Giant source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead."
+}

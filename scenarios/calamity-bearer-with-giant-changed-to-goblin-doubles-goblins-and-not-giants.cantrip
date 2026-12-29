@@ -1,0 +1,56 @@
+# Artificial Evolution changes Calamity Bearer's word "Giant" to "Goblin" (CR 612.2), in its type line too. Raging
+# Goblin deals 2 and Hill Giant 3: Bot2 has 15 life.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Calamity Bearer
+Artificial Evolution
+Raging Goblin
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Calamity Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Calamity Bearer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Giant)
+Bot1.Modes(Goblin)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Calamity Bearer.Subtypes = Berserker; Goblin
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2; Hill Giant > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
