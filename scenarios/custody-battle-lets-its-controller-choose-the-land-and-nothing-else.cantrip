@@ -1,0 +1,39 @@
+# Custody Battle: "unless you sacrifice a land". Bot2 controls two lands and a Gleemox and chooses which land; the Gleemox is
+# refused.
+
+[Bot1 Deck]
+Gleemox x2
+Custody Battle
+Island x30
+
+[Bot2 Deck]
+Forest
+Memnite
+Gleemox
+Swamp
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Custody Battle.Cast(Bot2.Battlefield.Memnite)
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+! Bot2.Choose(Gleemox)
+! Bot2.Choose(Forest; Swamp)
+Bot2.Choose(Swamp)
+
+[Expect]
+Bot2.Battlefield = Forest; Memnite; Gleemox
+Bot2.Graveyard = Swamp

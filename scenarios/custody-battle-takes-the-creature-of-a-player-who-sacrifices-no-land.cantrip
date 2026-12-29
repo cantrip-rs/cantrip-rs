@@ -1,0 +1,56 @@
+# Custody Battle on Bot2's Memnite gives the Memnite the ability, so it is Bot2's upkeep that triggers it and Bot2 who may
+# sacrifice a land (CR 118.12a). On turn 4 Bot2 sacrifices one of its lands and keeps the Memnite; on turn 6 Bot2 declines and
+# Bot1 gains control. On turn 7 the Memnite is Bot1's, who controls no land and isn't asked: it goes back to Bot2.
+
+[Bot1 Deck]
+Gleemox x3
+Custody Battle
+Island x30
+
+[Bot2 Deck]
+Forest
+Memnite
+Swamp
+Gleemox
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Custody Battle.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Choose(Forest)
+? Bot2.Graveyard = Forest
+[T4 Bot2.Main1]
+? Bot2.Battlefield = Gleemox; Memnite
+Bot2.Hand.Swamp.Play
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield = Gleemox; Swamp
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot2.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Battlefield = Gleemox; Swamp; Memnite
+Bot1.Battlefield.Custody Battle.AttachedTo = Memnite
