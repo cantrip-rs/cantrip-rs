@@ -1,0 +1,6 @@
+{
+  "name": "Steel Sabotage",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Counter target artifact spell.\n• Return target artifact to its owner's hand."
+}

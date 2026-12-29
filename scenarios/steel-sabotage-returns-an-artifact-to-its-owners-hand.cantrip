@@ -1,0 +1,44 @@
+# Steel Sabotage {U}, second mode: "Return target artifact to its owner's hand." Bot2 casts Mox Pearl on turn 2 and it resolves; Bot1
+# then answers with Steel Sabotage on the Mox on the battlefield. It returns to Bot2's hand (7 cards: the Mox is back, none is lost).
+
+[Bot1 Deck]
+Steel Sabotage
+Island
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Steel Sabotage.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 7
+Bot1.Graveyard = Steel Sabotage
