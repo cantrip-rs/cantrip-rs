@@ -1,0 +1,17 @@
+# Daru Encampment: "{T}: Add {C}." (CR 605.1a). A land played on turn 1 is untapped and its mana ability taps it for {C}.
+
+[Bot1 Deck]
+Daru Encampment
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Daru Encampment.Play
+Bot1.Battlefield.Daru Encampment.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Daru Encampment.Tapped = true
+Bot1.Life = 20

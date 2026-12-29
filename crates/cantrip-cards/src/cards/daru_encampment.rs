@@ -1,0 +1,13 @@
+use cantrip_api::*;
+use cantrip_mechanics::{effects, lands, targets};
+use cantrip_oracle as oracle;
+
+/// "{T}: Add {C}." "{W}, {T}: Target Soldier creature gets +1/+1 until end of turn." (CR 613.4c)
+pub static CARD: CardDef = CardDef {
+    abilities: &[
+        mana_ability(TAP, add(Mana::C), "{T}: Add {C}."),
+        ability(cost("{W}").and(TAP), effects::target_creature_gets::<1, 1>, "{W}, {T}: Target Soldier creature gets +1/+1 until end of turn.")
+            .targets(&[target(targets::creature_of_subtype::<{ lands::sub(Subtype::Soldier) }>)]),
+    ],
+    ..oracle::DARU_ENCAMPMENT
+};

@@ -1,0 +1,5 @@
+{
+  "name": "Daru Encampment",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{W}, {T}: Target Soldier creature gets +1/+1 until end of turn."
+}
