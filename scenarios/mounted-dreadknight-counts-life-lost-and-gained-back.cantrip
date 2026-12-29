@@ -1,0 +1,38 @@
+# Mounted Dreadknight: Bot2 loses 3 life to Lightning Bolt and then gains 5 from Swords to Plowshares on its Shivan Dragon. It still lost
+# life this turn, so the Dreadknight enters with a counter.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lightning Bolt
+Swords to Plowshares
+Mounted Dreadknight
+Island
+Island x20
+[Bot2 Deck]
+Shivan Dragon
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Shivan Dragon)
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Shivan Dragon; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mounted Dreadknight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Mounted Dreadknight.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mounted Dreadknight.Power = 6
+Bot2.Life = 22
+Stack.Count = 0

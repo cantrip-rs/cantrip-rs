@@ -1,0 +1,72 @@
+# Mounted Dreadknight (5/4, trample) is cast on turn 9 with five Mountains. It attacks on turn 11 and Bot2's Memnite (1/1) blocks: trample assigns
+# lethal (1) to the Memnite and 4 damage goes through: Bot2 20 to 16. The Dreadknight enters with no counter (no life was lost that turn).
+
+[Bot1 Deck]
+Mountain x5
+Mounted Dreadknight
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Hand.Mounted Dreadknight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+[T11 Bot1.Attackers]
+Bot1.Attack(Mounted Dreadknight > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Mounted Dreadknight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot2.Life = 16
+Bot2.Battlefield.Memnite = (absent)
+Stack.Count = 0
