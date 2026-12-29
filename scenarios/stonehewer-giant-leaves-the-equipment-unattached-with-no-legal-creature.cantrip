@@ -1,0 +1,58 @@
+# Stonehewer Giant destroyed in response to its search: the only creature left has protection from artifacts, so Bonesplitter stays on
+# the battlefield unattached (the rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Stonehewer Giant
+Tel-Jilad Chosen
+Island
+Island
+Island
+Island
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Doom Blade
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Tel-Jilad Chosen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stonehewer Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Stonehewer Giant.Activate
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Doom Blade.Cast(Stonehewer Giant)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bonesplitter)
+
+[Expect]
+Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
+Bot1.Battlefield.Tel-Jilad Chosen.Power = 2
