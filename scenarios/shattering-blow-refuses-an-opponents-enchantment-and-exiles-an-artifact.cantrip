@@ -1,0 +1,34 @@
+# Shattering Blow {1}{R/W} (instant): "Exile target artifact." Bot2 has Fastbond (an enchantment) and Memnite (an artifact
+# creature) on turn 2. On turn 3 Bot1 pays with two Plains: Fastbond is refused because it is not an artifact, then Memnite is exiled.
+
+[Bot1 Deck]
+Plains
+Shattering Blow
+Plains x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Memnite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Shattering Blow.Cast(Bot2.Battlefield.Fastbond)
+Bot1.Hand.Shattering Blow.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Stack.Count = 0
+Exile = Memnite
+Bot1.Graveyard = Shattering Blow
+Bot2.Battlefield = Fastbond; Forest
