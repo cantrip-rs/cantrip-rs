@@ -1,0 +1,46 @@
+# Selesnya Charm, second mode: Bot2 answers with Polymorphist's Jest on itself, so its Juggernaut is a 1/1 as the Charm would
+# resolve, no longer a legal target (CR 608.2b), and stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Selesnya Charm
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Juggernaut
+Polymorphist's Jest
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Juggernaut.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Selesnya Charm.Cast
+Bot1.Modes(2)
+Bot1.Target(Juggernaut)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Polymorphist's Jest.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Juggernaut.Power = 1
+Exile.Count = 0
