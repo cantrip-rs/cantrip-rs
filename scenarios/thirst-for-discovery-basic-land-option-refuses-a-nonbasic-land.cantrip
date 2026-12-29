@@ -1,0 +1,33 @@
+# Thirst for Discovery: Bayou is a land card but no basic one, so it can't be the one card discarded instead of two. Bot1, with no basic
+# land card in hand after the draw, picks that way out and still discards two cards, Bayou and Grizzly Bears.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thirst for Discovery
+Bayou
+Grizzly Bears
+Memnite
+Memnite
+Memnite
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Thirst for Discovery.Cast
+Bot1.Modes(Discard a basic land card)
+Bot1.Choose(Bayou; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Thirst for Discovery; Grizzly Bears; Bayou
