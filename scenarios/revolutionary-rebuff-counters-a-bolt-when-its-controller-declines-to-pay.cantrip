@@ -1,0 +1,46 @@
+# "Counter target nonartifact spell unless its controller pays {2}." (CR 701.6a, 118.12a, 115.1): Bot1 has two Islands untapped on
+# turn 4 and casts Revolutionary Rebuff on the Lightning Bolt Bot2 aims at it. Bot2 has three untapped sources but declines to pay
+# {2}, so the Bolt is countered: Bot1 keeps its life total at 20.
+
+[Bot1 Deck]
+Island
+Island
+Revolutionary Rebuff
+Island x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Revolutionary Rebuff.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Revolutionary Rebuff
+Bot2.Graveyard = Lightning Bolt
