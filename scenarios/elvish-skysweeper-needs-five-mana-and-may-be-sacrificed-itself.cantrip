@@ -1,0 +1,42 @@
+# Elvish Skysweeper: "{4}{G}, Sacrifice a creature: Destroy target creature with flying." With four sources untapped the ability is
+# one mana short; with a fifth Bot1 pays it and sacrifices the Skysweeper itself, its only creature.
+
+[Bot1 Deck]
+Forest
+Mountain
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Elvish Skysweeper
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Skysweeper.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Elvish Skysweeper.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Elvish Skysweeper.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Elvish Skysweeper
+Turn = 3
