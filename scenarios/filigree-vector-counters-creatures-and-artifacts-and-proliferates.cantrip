@@ -1,0 +1,50 @@
+# Filigree Vector: as it enters, a +1/+1 counter on each of any number of creatures and a charge counter on each of any number of
+# artifacts; itself, an artifact creature, is named as both. Memnite is named as a creature alone and gets no charge counter.
+# Later Vector sacrifices a Mox, not itself, to proliferate.
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Black Lotus
+Memnite
+Filigree Vector
+Mox Jet
+Plains x14
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Filigree Vector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Filigree Vector; Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Filigree Vector; Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Filigree Vector.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Filigree Vector.Counters.Charge = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Counters.Charge = (absent)
+? Bot1.Battlefield.Mox Pearl.Counters.Charge = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Filigree Vector.Activate
+! Bot1.Choose(Filigree Vector)
+Bot1.Choose(Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Filigree Vector; Bot1.Battlefield.Memnite; Bot1.Battlefield.Mox Pearl)
+
+[Expect]
+Bot1.Battlefield.Filigree Vector.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Filigree Vector.Counters.Charge = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Pearl.Counters.Charge = 2
