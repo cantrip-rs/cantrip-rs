@@ -1,0 +1,56 @@
+# Flowstone Channeler, a 2/2: "{1}{R}, {T}, Discard a card: Target creature gets +1/-1 and gains haste until end of turn." Bot2's
+# 0/2 Ornithopter is the target on turn 3: it becomes a 1/1 with haste. The mana is two Moxes; the tap and the discard are the rest
+# of the cost. On turn 4 it is a 0/2 without haste again (CR 514.2).
+
+[Bot1 Deck]
+Mox Ruby x2
+Black Lotus
+Flowstone Channeler
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Flowstone Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Flowstone Channeler.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Keywords = Flying; Haste
+? Bot1.Battlefield.Flowstone Channeler.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Hand.Count = 3
