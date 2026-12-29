@@ -1,0 +1,58 @@
+# Bot2's Wall of Junk blocks and goes back to Bot2's hand at end of combat (CR 509.3a, 603.7). Recast and blocking again,
+# it is blinked with Cloudshift before end of combat: the new Wall is not the one that blocked, and stays (CR 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Wall of Junk
+Cloudshift
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wall of Junk.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wall of Junk.Types = Artifact; Creature
+? Bot2.Battlefield.Wall of Junk.Subtypes = Wall
+? Bot2.Battlefield.Wall of Junk.Power = 0
+? Bot2.Battlefield.Wall of Junk.Toughness = 7
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+Bot2.Block(Wall of Junk > Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot2.Hand.Wall of Junk.Toughness = 7
+? Bot2.Battlefield.Wall of Junk = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wall of Junk.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+Bot2.Block(Wall of Junk > Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Cloudshift.Cast(Bot2.Battlefield.Wall of Junk)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Wall of Junk.Toughness = 7
+Bot2.Graveyard = Cloudshift
+Bot2.Life = 20
