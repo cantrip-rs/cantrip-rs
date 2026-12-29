@@ -1,0 +1,6 @@
+{
+  "name": "Sage's Dousing",
+  "manaCost": "{2}{U}",
+  "type": "Kindred Instant — Wizard",
+  "oracleText": "Counter target spell unless its controller pays {3}. If you control a Wizard, draw a card."
+}
