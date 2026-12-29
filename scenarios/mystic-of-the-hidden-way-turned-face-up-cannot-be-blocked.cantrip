@@ -1,0 +1,63 @@
+# Mystic of the Hidden Way (Morph {2}{U}), cast face down on turn 1 with Black Lotus; the Moxes are cast first. Turned face up on turn 3 for
+# {2}{U} from Mox Sapphire, Mox Ruby and Mox Pearl. "This creature can't be blocked" (CR 509.1b): a 3/2 that Grizzly Bears (cast from
+# Forest and Mox Emerald on turn 2) cannot block. The refused block is marked "!"; Bot2 takes three.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mystic of the Hidden Way
+Forest
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mystic of the Hidden Way.Cast(Ability: Morph)
+? Stack..FaceDown = true
+? Stack..FaceDownName = Mystic of the Hidden Way
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mystic of the Hidden Way > Bot2)
+! Bot2.Block(Grizzly Bears > Mystic of the Hidden Way)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Mystic of the Hidden Way.Power = 3
+Bot1.Battlefield.Mystic of the Hidden Way.Keywords = CantBeBlocked; Morph
