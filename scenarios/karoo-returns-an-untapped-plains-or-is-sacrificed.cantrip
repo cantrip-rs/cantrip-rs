@@ -1,0 +1,41 @@
+# Karoo (CR 118.12, 603.6a): with two untapped Plains, one is chosen and returned, so Karoo stays and taps for {C}{W}. Later,
+# with the only Plains left tapped, a second Karoo is sacrificed: the first Karoo, untapped then, is no Plains.
+
+[Bot1 Deck]
+Plains
+Snow-Covered Plains
+Karoo
+Karoo
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Karoo.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Snow-Covered Plains)
+? Bot1.Battlefield.Karoo.Tapped = true
+? Bot1.Battlefield.Snow-Covered Plains = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Karoo.Activate
+? Bot1.Mana = {W}{C}
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Karoo.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 2
+
+[Expect]
+Bot1.Battlefield = Karoo; Plains
+Bot1.Battlefield.Plains.Tapped = true
