@@ -1,0 +1,51 @@
+# "Counter target creature spell. Create a 1/1 blue Spirit creature token with flying." (CR 701.6a, 111.1, 702.9): on turn 4 Bot2 casts
+# Grizzly Bears, and Bot1 counters it with Geist Snatch paid by two Islands and two Moxen. The Bears go to Bot2's graveyard, and Bot1
+# gets a 1/1 flying Spirit.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Geist Snatch
+Island
+Island x25
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest
+Forest x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Geist Snatch.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+? Bot1.Battlefield.Spirit Token.Colors = Blue
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Grizzly Bears
