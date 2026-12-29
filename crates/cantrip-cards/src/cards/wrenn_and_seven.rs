@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{hand, lands, select, targets, tokens, top_of_library};
+use cantrip_mechanics::{hand, lands, library, select, targets, tokens};
 use cantrip_oracle as oracle;
 
 const TREEFOLK_TEXT: &str = "Reach\nThis token's power and toughness are each equal to the number of lands you control.";
@@ -25,12 +25,7 @@ pub static EMBLEM: CardDef = CardDef {
 /// +1: "Reveal the top four cards of your library. Put all land cards revealed this way into your hand and the rest into your
 /// graveyard." (CR 701.20a, 404.3)
 fn reveal_four_for_lands(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let revealed = top_of_library(g, you, 4);
-    g.reveal(you, &revealed);
-    let (lands, rest): (Vec<ObjectId>, Vec<ObjectId>) = revealed.iter().partition(|&&card| g.chars(card).is(CardType::Land));
-    g.return_to_hand_revealed(&lands);
-    g.put_into_graveyard(&rest);
+    library::reveal_top_all_to_hand_rest_to_graveyard(g, item.controller, 4, |c| c.is(CardType::Land));
     Ok(())
 }
 

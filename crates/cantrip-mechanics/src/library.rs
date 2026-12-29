@@ -1821,6 +1821,17 @@ pub fn ask_library_order(
     })
 }
 
+/// "Reveal the top [`count`] cards of your library. Put all [`qualifies`] cards revealed this way into your hand and the rest into your
+/// graveyard" (CR 701.20a, 404.3): every card revealed is shown, all that qualify go to the hand together with nothing chosen, and
+/// then the rest are put into the graveyard. Wrenn and Seven (four, land) and Chromescale Drake (three, artifact) print it.
+pub fn reveal_top_all_to_hand_rest_to_graveyard(g: &mut dyn Game, player: PlayerId, count: usize, qualifies: impl Fn(&Chars) -> bool) {
+    let revealed = top_of_library(g, player, count);
+    g.reveal(player, &revealed);
+    let (taken, rest): (Vec<ObjectId>, Vec<ObjectId>) = revealed.iter().partition(|&&card| qualifies(&g.chars(card)));
+    g.return_to_hand_revealed(&taken);
+    g.put_into_graveyard(&rest);
+}
+
 /// "Reveal the top [`count`] cards of your library. Put all [`qualifies`] cards revealed this way into your hand and the rest on the
 /// bottom of your library in any order" (CR 701.20a, 401.4), for the controller of the ability: every card revealed is shown, all
 /// that qualify go to the hand together with nothing chosen (none may be left), and the player orders the rest, as
