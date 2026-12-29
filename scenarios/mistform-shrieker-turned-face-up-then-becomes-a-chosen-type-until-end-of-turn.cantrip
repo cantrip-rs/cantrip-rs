@@ -1,0 +1,49 @@
+# Mistform Shrieker (Morph {3}{U}{U}; a 3/3 flyer; "{1}: This creature becomes the creature type of your choice until end of turn"). Cast face down
+# on turn 1 for {3} from Black Lotus (blue). On turn 3 it is turned face up for {3}{U}{U} from Mox Sapphire, Mox Pearl, Mox Emerald, Mox Ruby and an
+# Island, then the {1} ability is paid from the second Island and Bot1 chooses Goblin. It is a Goblin on turn 3 and an Illusion again on turn 4.
+
+[Bot1 Deck]
+Mistform Shrieker
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Island x16
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mistform Shrieker.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mistform Shrieker.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Mistform Shrieker.Subtypes = Goblin
+? Bot1.Battlefield.Mistform Shrieker.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Mistform Shrieker.Subtypes = Illusion
+Bot1.Battlefield.Mistform Shrieker.Keywords = Flying; Morph
+Bot1.Battlefield.Mistform Shrieker.Power = 3
