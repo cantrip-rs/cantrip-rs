@@ -1,0 +1,52 @@
+# Sky Cycle, "X is twice the number of Vehicles you control": Bot1 has Sky Cycle and Smuggler's Copter as it targets Bot2's Phyrexian
+# Walker (0/3). In response Bot2 destroys the Copter with Shatter, so X is 2 as the ability resolves and the Walker lives.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Smuggler's Copter
+Sky Cycle
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Ruby
+Mountain
+Shatter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sky Cycle.Cast
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Smuggler's Copter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Graveyard = Smuggler's Copter; Black Lotus
