@@ -1,0 +1,6 @@
+{
+  "name": "Life's Legacy",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nDraw cards equal to the sacrificed creature's power."
+}

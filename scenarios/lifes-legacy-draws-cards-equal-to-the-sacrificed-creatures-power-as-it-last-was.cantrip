@@ -1,0 +1,50 @@
+# Life's Legacy: "As an additional cost to cast this spell, sacrifice a creature. Draw cards equal to the sacrificed creature's
+# power." (CR 118.8, 608.2h.) The first sacrifices a Grizzly Bears Giant Growth has made 5/5: five cards, not the printed two; the Ornithopter can't be
+# sacrificed with it. The
+# second sacrifices an Ornithopter of power 0: none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Ornithopter
+Giant Growth
+Life's Legacy
+Life's Legacy
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Life's Legacy.Cast
+! Bot1.Choose(Grizzly Bears; Ornithopter)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Life's Legacy.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
