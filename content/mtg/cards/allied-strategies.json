@@ -1,0 +1,6 @@
+{
+  "name": "Allied Strategies",
+  "manaCost": "{4}{U}",
+  "type": "Sorcery",
+  "oracleText": "Domain — Target player draws a card for each basic land type among lands they control."
+}
