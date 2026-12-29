@@ -1,0 +1,49 @@
+# On turn 2 Bot2 casts Plagiarize on Bot1 and Bot1 casts one on Bot2. A draw of Bot2 becomes one of Bot1, which
+# becomes one of Bot2, and an effect applies only once to an event (CR 614.5). Vision Skeins gives each player two
+# cards.
+
+[Bot1 Deck]
+Black Lotus x2
+Plagiarize
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Plagiarize
+Vision Skeins
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Plagiarize.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Plagiarize.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 5
+Bot2.Hand.Vision Skeins.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 6

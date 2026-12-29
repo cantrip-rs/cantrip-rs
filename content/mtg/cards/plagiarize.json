@@ -1,0 +1,6 @@
+{
+  "name": "Plagiarize",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, if target player would draw a card, instead that player skips that draw and you draw a card."
+}

@@ -1,0 +1,32 @@
+# Bot2's library is empty. Bot1 casts Plagiarize on it in its upkeep, so in its draw step Bot2 draws nothing and
+# doesn't lose the game (CR 704.5b), and Bot1 draws a card.
+
+[Bot1 Deck]
+Black Lotus x2
+Plagiarize
+Island x20
+
+[Bot2 Deck]
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Plagiarize.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot2.Hand.Count = 7
+Bot1.Hand.Count = 5
+Result = InProgress
