@@ -1,0 +1,6 @@
+{
+  "name": "Rescue",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Return target permanent you control to its owner's hand."
+}
