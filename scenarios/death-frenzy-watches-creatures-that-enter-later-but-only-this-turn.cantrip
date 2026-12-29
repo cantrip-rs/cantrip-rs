@@ -1,0 +1,56 @@
+# Death Frenzy shrinks only the creatures on the battlefield as it resolves: the Memnite Bot1 casts after it is still a 1/1. When Lightning
+# Bolt kills that Memnite the same turn, Bot1 gains 1 (20 -> 21), since "whenever a creature dies this turn" is any creature. Bot2's Memnite,
+# killed on turn 4, gives nothing: the turn is over.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Emerald
+Mox Ruby
+Death Frenzy
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death Frenzy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+[Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 21
+Bot2.Graveyard = Memnite; Lightning Bolt
