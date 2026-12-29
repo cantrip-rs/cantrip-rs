@@ -1,0 +1,40 @@
+# Bot2 has no card in hand. The first draw of Ancestral Recall is replaced all the same, with nothing discarded: Bot1 draws two.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 0; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Words of Waste
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Words of Waste.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Words of Waste.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 18
+Bot2.Graveyard.Count = 0

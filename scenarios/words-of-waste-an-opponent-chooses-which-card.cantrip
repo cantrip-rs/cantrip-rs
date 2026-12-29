@@ -1,0 +1,47 @@
+# Words of Waste: "{1}: The next time you would draw a card this turn, each opponent discards a card instead." Bot1 activates
+# it and casts Ancestral Recall: for the first draw Bot2 chooses among three different cards and discards the one it chose (CR
+# 701.9b), and Bot1 draws two.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 3; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Words of Waste
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Memnite
+Shock
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Words of Waste.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Words of Waste.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot2.Graveyard = Shock
+Bot2.Hand = Memnite; Ornithopter
+Bot1.Library.Count = 18
+Bot1.Hand.Count = 2
