@@ -1,0 +1,69 @@
+# Star of Extinction destroys Bot2's Island and deals 20 damage to each creature and planeswalker on both sides: Bot1's
+# Memnite, Bot2's Gigantosaurus (10/10) and Bot1's Jace Beleren die, Bot2's indestructible Darksteel Myr stays with 20 damage,
+# and no player is dealt damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Memnite
+Jace Beleren
+Star of Extinction
+Island x10
+
+[Bot2 Deck]
+Island
+Black Lotus
+Black Lotus
+Black Lotus
+Gigantosaurus
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Gigantosaurus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Star of Extinction.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Darksteel Myr
+Bot2.Battlefield.Darksteel Myr.Damage = 20
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Jace Beleren = (absent)
+Bot1.Life = 20
+Bot2.Life = 20

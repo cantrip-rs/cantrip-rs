@@ -1,0 +1,6 @@
+{
+  "name": "Star of Extinction",
+  "manaCost": "{5}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Star of Extinction deals 20 damage to each creature and each planeswalker."
+}
