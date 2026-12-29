@@ -1,0 +1,61 @@
+# Body of Knowledge: P/T are the cards in Bot1's hand (CR 604.3); damage draws that many, damage dealt at once by two
+# blockers is one trigger (CR 603.2c); Bot1 has no maximum hand size, and ends turn 3 with eight cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Body of Knowledge
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Memnite
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Body of Knowledge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Body of Knowledge.Power = 3
+? Bot1.Battlefield.Body of Knowledge.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Body of Knowledge)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Body of Knowledge.Power = 5
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Attack(Body of Knowledge > Bot2)
+Bot2.Block(Memnite#1 > Body of Knowledge; Memnite#2 > Body of Knowledge)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Bot1.Hand.Count = 8
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Battlefield.Body of Knowledge.Power = 8
+Bot1.Battlefield.Body of Knowledge.Damage = 0
