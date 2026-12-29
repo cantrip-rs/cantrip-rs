@@ -1,0 +1,8 @@
+{
+  "name": "Diamond Lion",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Cat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Discard your hand, Sacrifice this creature: Add three mana of any one color. Activate only as an instant."
+}
