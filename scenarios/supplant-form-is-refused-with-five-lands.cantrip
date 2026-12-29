@@ -1,0 +1,43 @@
+# Supplant Form is refused with five Islands: it costs six, so the cast is not made and the Bears stay on the battlefield (CR 601.2f).
+
+[Bot1 Deck]
+Island x6
+Supplant Form
+Island x13
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+! Bot1.Hand.Supplant Form.Cast(Target: Bot2.Battlefield.Grizzly Bears; Cost: short)
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Count = 6
