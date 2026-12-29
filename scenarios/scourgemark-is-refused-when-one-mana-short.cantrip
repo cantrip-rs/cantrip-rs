@@ -1,0 +1,35 @@
+# Scourgemark costs {1}{B}: with Mox Jet as its only mana source, the cast must not be offered and no card is drawn.
+# Bot1 has no land in hand, so no land drop can add the missing mana.
+
+[Bot1 Deck]
+Mox Jet
+Scourgemark
+Lightning Bolt x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Scourgemark.Cast(Grizzly Bears; Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
