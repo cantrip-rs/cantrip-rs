@@ -1,0 +1,35 @@
+# Orzhova, the Church of Deals (CR 119.3, 602.1): on turn 5 Bot1 activates {3}{W}{B}, {T} at Bot2 in a two-player game: Bot2 loses 1 (20 -> 19)
+# and Bot1 gains 1 (20 -> 21). The {3}{W}{B} is paid from Black Lotus (WWW), a Plains and a Swamp; Orzhova itself taps for the {T}.
+
+[Bot1 Deck]
+Orzhova, the Church of Deals
+Plains
+Swamp
+Black Lotus
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Orzhova, the Church of Deals.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Orzhova, the Church of Deals.Activate(Bot2; Ability: loses)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
