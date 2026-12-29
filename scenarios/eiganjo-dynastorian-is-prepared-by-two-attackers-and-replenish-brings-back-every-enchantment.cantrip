@@ -1,0 +1,78 @@
+# "Whenever you attack with two or more creatures, this creature becomes prepared." One attacker does not; two do, and again while
+# prepared makes no second copy. Replenish returns all enchantment cards at once; the Pacifism that can enchant something does,
+# and the Wild Growth with no land to enchant stays in the graveyard (CR 303.4f).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Eiganjo Dynastorian
+Memnite
+Faithless Looting
+Pacifism
+Gleemox
+Wild Growth
+Honor of the Pure
+Plains
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eiganjo Dynastorian.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Eiganjo Dynastorian > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pacifism; Wild Growth)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Honor of the Pure; Plains)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Eiganjo Dynastorian > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Faithless Looting; Replenish
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Eiganjo Dynastorian > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Faithless Looting; Replenish
+[T7 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Exile.Replenish.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Eiganjo Dynastorian)
+
+[Expect]
+Bot1.Battlefield.Pacifism.AttachedTo = Eiganjo Dynastorian
+Bot1.Battlefield.Honor of the Pure.Types = Enchantment
+Bot1.Battlefield.Eiganjo Dynastorian.Power = 3
+Bot1.Battlefield.Wild Growth = (absent)
+Exile = Faithless Looting
