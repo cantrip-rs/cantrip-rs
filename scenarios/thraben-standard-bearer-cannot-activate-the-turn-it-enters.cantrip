@@ -1,0 +1,28 @@
+# Thraben Standard Bearer came under Bot1's control this turn, so its {T} cost can't be paid (CR 302.6), though {1}{W} is in the pool and
+# there are cards to discard: Bot1 makes no Human Soldier and discards nothing.
+
+[Bot1 Deck]
+Thraben Standard Bearer
+Plains
+Mox Pearl
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Standard Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Battlefield.Thraben Standard Bearer.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Thraben Standard Bearer.Power = 1
+Bot1.Hand.Count = 3
