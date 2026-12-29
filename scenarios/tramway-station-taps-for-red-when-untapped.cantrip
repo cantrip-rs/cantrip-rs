@@ -1,0 +1,17 @@
+# Turn 3: the untapped Station taps for {R}, the other of its two colours. The pool holds exactly {R} and nothing else.
+
+[Bot1 Deck]
+Tramway Station
+Island x19
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Tramway Station.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tramway Station.Activate(Ability: Add; Color: Red)
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Tramway Station.Tapped = true
