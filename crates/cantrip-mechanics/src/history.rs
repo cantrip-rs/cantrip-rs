@@ -828,6 +828,17 @@ pub fn life_lost_by_opponents_this_turn(state: &GameState, history: History<'_>,
     state.opponents_ever(player).map(|p| history.life_lost(p)).sum()
 }
 
+/// "This mana" spent to cast the spell `spell` this turn (CR 106.6, 601.2h): the mana that the text of a `maker` made with a rider of
+/// its own (`Adds::when_spent`, which `Event::ManaSpent` names in `rides`), whichever permanent had that text and wherever it has gone,
+/// and not mana another ability of the same permanent made. Each payment of it by the player who spent it. Opal Palace and Biophagus
+/// count the counters a creature enters with by it.
+pub fn riding_mana_spent_to_cast(q: &dyn Query, spell: ObjectId, maker: CardId) -> impl Iterator<Item = (PlayerId, u32)> + '_ {
+    q.history().this_turn().iter().filter_map(move |r| match r.event {
+        Event::ManaSpent { player, on, cast: true, mana, rider: 1.., rides, .. } if on == spell && rides == maker => Some((player, mana.total())),
+        _ => None,
+    })
+}
+
 /// How many of `player`'s opponents have lost life this turn (spectacle's "an opponent lost life this turn", Drill
 /// Bit; Kaito, Bane of Nightmares counts them), one who has left the game since included (CR 800.4i; Kaito's ruling).
 pub fn opponents_who_lost_life_this_turn(q: &dyn Query, player: PlayerId) -> usize {

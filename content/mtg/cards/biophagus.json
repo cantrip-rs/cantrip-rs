@@ -1,0 +1,8 @@
+{
+  "name": "Biophagus",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Tyranid Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Genomic Enhancement — {T}: Add one mana of any color. If this mana is spent to cast a creature spell, that creature enters with an additional +1/+1 counter on it."
+}

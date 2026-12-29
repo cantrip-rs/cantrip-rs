@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::commander;
+use cantrip_mechanics::{commander, history};
 use cantrip_oracle as oracle;
 
 /// Your commander (CR 903.3) entering from the stack (CR 614.12), with "this mana" spent to cast it, having been cast from the
@@ -15,18 +15,8 @@ fn your_commander_enters_having_used_its_mana(q: &dyn Query, me: &Asker, _: Obje
 fn counters_for(q: &dyn Query, me: &Asker, spell: ObjectId) -> u32 {
     let obj = q.state().obj(spell);
     let Some(identity) = obj.commander_id.filter(|_| obj.owner == me.controller) else { return 0 };
-    let palace = q.card_id(&CARD);
-    let this_mana: u32 = q
-        .history()
-        .this_turn()
-        .iter()
-        .filter_map(|r| match r.event {
-            Event::ManaSpent { player, on, cast: true, mana, rider: 1.., rides, .. } if on == spell && player == me.controller && rides == palace => {
-                Some(mana.total())
-            }
-            _ => None,
-        })
-        .sum();
+    let spent = history::riding_mana_spent_to_cast(q, spell, q.card_id(&CARD));
+    let this_mana: u32 = spent.filter(|&(player, _)| player == me.controller).map(|(_, mana)| mana).sum();
     this_mana * q.history().commander_casts_from_command_zone(q.state(), identity)
 }
 

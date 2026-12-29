@@ -1,0 +1,52 @@
+# Mana from two Biophagus spent on one Grizzly Bears: two counters. One Biophagus mana spent on an artifact (Sol Ring) gives
+# nothing, and neither does a Memnite that no such mana paid for.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Biophagus
+Biophagus
+Grizzly Bears
+Sol Ring
+Memnite
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Biophagus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Biophagus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Biophagus#1.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Biophagus#1.Activate(Color: Green)
+Bot1.Battlefield.Biophagus#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Biophagus#1.Types = Creature
+Bot1.Battlefield.Biophagus#1.Subtypes = Human; Tyranid; Wizard
+Bot1.Battlefield.Biophagus#1.Power = 1
+Bot1.Battlefield.Biophagus#1.Toughness = 3
