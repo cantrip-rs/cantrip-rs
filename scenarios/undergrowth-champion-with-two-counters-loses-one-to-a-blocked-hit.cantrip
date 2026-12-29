@@ -1,0 +1,54 @@
+# Undergrowth Champion with two +1/+1 counters (4/4 after its turn-3 and turn-5 Forests): Bot2's Memnite blocks and deals 1
+# damage. That damage is prevented and ONE counter is removed, not two (CR 615.5), leaving one counter and a 3/3. The Memnite
+# dies to 4 damage.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Undergrowth Champion
+Forest
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Undergrowth Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Undergrowth Champion > Bot2)
+Bot2.Block(Memnite > Undergrowth Champion)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Undergrowth Champion.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Undergrowth Champion.Power = 3
+Bot1.Battlefield.Undergrowth Champion.Toughness = 3
+Bot1.Battlefield.Undergrowth Champion.Damage = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20
