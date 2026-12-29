@@ -1,0 +1,36 @@
+# Erase {W}: "Exile target enchantment." Bot2 has Fastbond (an enchantment) on turn 2 beside Memnite (an artifact creature,
+# not an enchantment) and a Forest. On turn 3 Bot1 pays {W} with one Plains: Memnite and the Forest are refused, Fastbond is
+# exiled (not put into Bot2's graveyard, so it is not destroyed), and Erase goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Plains
+Erase
+Plains x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Memnite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Erase.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Hand.Erase.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Erase.Cast(Bot2.Battlefield.Fastbond)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Erase
+Exile = Fastbond
+Bot2.Battlefield = Forest; Memnite
+Bot1.Hand.Count = 5
