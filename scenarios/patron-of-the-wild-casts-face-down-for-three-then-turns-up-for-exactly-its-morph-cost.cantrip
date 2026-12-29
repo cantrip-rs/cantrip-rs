@@ -1,0 +1,49 @@
+# CR 702.37c, 702.37e, 708.2a. Patron of the Wild is cast face down for {3} from a Black Lotus: a nameless 2/2 with no
+# keywords and no creature types. With 3 red mana in the pool the morph cost {2}{G} can't be paid for want of one {G};
+# the Forest then played gives it, and 1 red mana stays in the pool, so the cost took no more than it says. Face up it
+# is a 1/1 Elf. Then its trigger resolves, with +3/+3 on itself: 4/4.
+
+[Bot1 Deck]
+Patron of the Wild
+Black Lotus x2
+Forest
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Patron of the Wild.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Subtypes = (absent)
+? Bot1.Battlefield..ProtectionFromSubtypes = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = {R}
+? Stack.Count = 1
+? Bot1.Battlefield.Patron of the Wild.Power = 1
+? Bot1.Battlefield.Patron of the Wild.Toughness = 1
+? Bot1.Battlefield.Patron of the Wild.Subtypes = Elf
+? Bot1.Battlefield.Patron of the Wild.Keywords = Morph
+? Bot1.Battlefield.Patron of the Wild.FaceDown = (absent)
+? Bot1.Battlefield.Patron of the Wild.FaceDownName = (absent)
+
+[Expect]
+Bot1.Battlefield.Patron of the Wild.Power = 4
+Bot1.Battlefield.Patron of the Wild.Toughness = 4
+Bot1.Battlefield.Patron of the Wild.Subtypes = Elf
+Bot1.Battlefield.Patron of the Wild.Keywords = Morph
+Bot1.Battlefield.Patron of the Wild.FaceDown = (absent)
+Bot1.Battlefield.Patron of the Wild.FaceDownName = (absent)
