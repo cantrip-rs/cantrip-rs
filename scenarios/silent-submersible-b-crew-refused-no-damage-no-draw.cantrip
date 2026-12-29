@@ -1,0 +1,33 @@
+# Silent Submersible, Crew 2: its only creature is Ornithopter (power 0), so the crew activation is refused (CR 702.122a). It never
+# attacks, so no combat damage happens and its draw trigger does not fire. Bot2 stays at 20 and Bot1 holds only the turn-3 draw.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Silent Submersible
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silent Submersible.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Silent Submersible.Activate(Ability: Crew; Cost: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Silent Submersible.Tapped = false
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 12
