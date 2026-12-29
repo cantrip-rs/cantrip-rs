@@ -1,0 +1,6 @@
+{
+  "name": "Eliminate",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature or planeswalker with mana value 3 or less."
+}
