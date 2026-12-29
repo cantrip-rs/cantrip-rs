@@ -1,0 +1,33 @@
+# Explore the Vastlands, Wandering Archaic's back face: each player looks at their top five, may reveal a land card and/or an
+# instant or sorcery card and puts them in their hand, the rest on the bottom; each gains 3 life. Bot1 takes both, refused two
+# lands; Bot2, with no card left in its library, looks at none.
+
+[Bot1 Deck]
+Black Lotus
+Wandering Archaic
+Island x5
+Forest
+Island
+Memnite
+Lightning Bolt
+Mountain
+Island x8
+
+[Bot2 Deck]
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wandering Archaic.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest; Island)
+Bot1.Choose(Forest; Lightning Bolt)
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 23
+Bot1.Hand = Island; Island; Island; Island; Island; Forest; Lightning Bolt
+Bot1.Library.Count = 11
+Bot2.Library.Count = 0

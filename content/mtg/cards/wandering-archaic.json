@@ -1,0 +1,14 @@
+{
+  "name": "Wandering Archaic",
+  "manaCost": "{5}",
+  "type": "Creature — Avatar",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever an opponent casts an instant or sorcery spell, they may pay {2}. If they don't, you may copy that spell. You may choose new targets for the copy.",
+  "backFace": {
+    "name": "Explore the Vastlands",
+    "manaCost": "{3}",
+    "type": "Sorcery",
+    "oracleText": "Each player looks at the top five cards of their library and may reveal a land card and/or an instant or sorcery card from among them. Each player puts the cards they revealed this way into their hand and the rest on the bottom of their library in a random order. Each player gains 3 life."
+  }
+}
