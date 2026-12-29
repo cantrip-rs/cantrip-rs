@@ -1,0 +1,51 @@
+# Seraph of the Masses counts six creatures and Holy Strength makes it 7/8. Merfolk Trickster makes it lose all abilities until end of
+# turn: without its characteristic-defining ability it is 0/0 before the Aura's +1/+2 (CR 107.2, 208.2), so a 1/2 without flying.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Memnite x5
+Seraph of the Masses
+Holy Strength
+Island x18
+
+[Bot2 Deck]
+Island x2
+Merfolk Trickster
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seraph of the Masses.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4, Memnite#5)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Strength.Cast(Seraph of the Masses)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Seraph of the Masses.Power = 7
+? Bot1.Battlefield.Seraph of the Masses.Toughness = 8
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Merfolk Trickster.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Seraph of the Masses)
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Battlefield.Seraph of the Masses.Power = 1
+Bot1.Battlefield.Seraph of the Masses.Toughness = 2
+Bot1.Battlefield.Seraph of the Masses.Keywords = (absent)
