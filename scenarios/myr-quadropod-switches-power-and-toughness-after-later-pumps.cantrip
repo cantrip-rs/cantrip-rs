@@ -1,0 +1,47 @@
+# Myr Quadropod (1/4): "{3}: Switch this creature's power and toughness until end of turn." Giant Growth cast afterwards is applied
+# first (CR 613.4d): 4/7 switched is 7/4. The switch ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Myr Quadropod
+Mox Emerald
+Mox Jet
+Mox Ruby
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Myr Quadropod.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Myr Quadropod.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myr Quadropod.Power = 4
+? Bot1.Battlefield.Myr Quadropod.Toughness = 1
+Bot1.Hand.Giant Growth.Cast(Myr Quadropod)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myr Quadropod.Power = 7
+? Bot1.Battlefield.Myr Quadropod.Toughness = 4
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Myr Quadropod.Power = 1
+Bot1.Battlefield.Myr Quadropod.Toughness = 4

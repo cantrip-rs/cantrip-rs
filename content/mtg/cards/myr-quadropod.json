@@ -1,0 +1,8 @@
+{
+  "name": "Myr Quadropod",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Myr",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{3}: Switch this creature's power and toughness until end of turn."
+}
