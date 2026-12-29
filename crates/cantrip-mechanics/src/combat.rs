@@ -493,14 +493,36 @@ pub fn swap_blocks(g: &mut dyn Game, first: Option<ObjectId>, second: Option<Obj
 /// declared as an attacker, so nothing triggers on attacking. `source` is the spell or ability asking. Tuvok, Chief Tactical
 /// Officer and Misleading Signpost print it.
 pub fn may_reselect_what_it_attacks(g: &mut dyn Game, item: &StackItem, creature: ObjectId) -> Result<(), Suspend> {
+    may_reselect_among(
+        g,
+        item,
+        creature,
+        "Reselect which player or permanent that creature is attacking (choose none to leave it attacking what it was).",
+        |_| true,
+    )
+}
+
+/// `may_reselect_what_it_attacks` among the candidates `keep` keeps, asked with `label`: Capricopian's "reselect which player"
+/// offers players alone, the one it already attacks left out. Nothing is asked when `keep` leaves nothing.
+pub fn may_reselect_among(
+    g: &mut dyn Game,
+    item: &StackItem,
+    creature: ObjectId,
+    label: &'static str,
+    keep: impl Fn(Target) -> bool,
+) -> Result<(), Suspend> {
     if !g.is_attacking(creature) {
         return Ok(());
     }
-    let candidates = g.enter_attacking_targets(g.obj(creature).controller);
+    let mut candidates = g.enter_attacking_targets(g.obj(creature).controller);
+    candidates.retain(|&t| keep(t));
+    if candidates.is_empty() {
+        return Ok(());
+    }
     let ask = RequestKind::ChooseTarget {
         replacing: None,
         ability: None,
-        label: "Reselect which player or permanent that creature is attacking (choose none to leave it attacking what it was).",
+        label,
         slot_player: None,
         together: None,
         source: item.object,
