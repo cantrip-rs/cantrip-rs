@@ -1,0 +1,6 @@
+{
+  "name": "Inspiring Statuary",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Nonartifact spells you cast have improvise. (Your artifacts can help cast those spells. Each artifact you tap after you're done activating mana abilities pays for {1}.)"
+}
