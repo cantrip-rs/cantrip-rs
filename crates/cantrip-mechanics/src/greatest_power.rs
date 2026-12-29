@@ -63,7 +63,16 @@ pub fn draw_if_you_control_a_greatest_power_creature(g: &mut dyn Game, item: &St
 /// What was sacrificed is returned, as `sacrifice_chosen` returns it: nothing where the greatest can't be sacrificed (CR 101.2).
 /// Gix's Command (each opponent) and Consumed by Greed (target opponent) ask it; Consume reads the sacrificed creature's power.
 pub fn sacrifice_one_with_the_greatest_power(g: &mut dyn Game, source: ObjectId, players: &[PlayerId]) -> Result<LeftBattlefield, Suspend> {
-    let mut doomed: Vec<(PlayerId, ObjectId)> = Vec::new();
+    let doomed = each_picks_one_with_the_greatest_power(g, source, players, Purpose::Sacrifice)?;
+    Ok(g.sacrifice_each(&doomed))
+}
+
+/// Each of `players`, in the order given, picks one of the creatures they control tied for the greatest power among creatures they
+/// control (CR 208.1, 101.4), each knowing the picks before theirs (CR 101.4b); a creature that has left reads its last known
+/// power, and a player with no creature picks nothing. The picks, for the caller to act on all at once: what is sacrificed by
+/// `sacrifice_one_with_the_greatest_power`, what Olórin's Searing Light exiles.
+pub fn each_picks_one_with_the_greatest_power(g: &mut dyn Game, source: ObjectId, players: &[PlayerId], purpose: Purpose) -> Result<Vec<(PlayerId, ObjectId)>, Suspend> {
+    let mut picks: Vec<(PlayerId, ObjectId)> = Vec::new();
     crate::players::each_in_turn(g, players, |g, who| {
         let mine: Vec<(ObjectId, i32)> = g
             .permanents_of(who)
@@ -73,13 +82,13 @@ pub fn sacrifice_one_with_the_greatest_power(g: &mut dyn Game, source: ObjectId,
             .collect();
         let Some(greatest) = mine.iter().map(|&(_, p)| p).max() else { return Ok(()) };
         let eligible: Vec<ObjectId> = mine.iter().filter(|&&(_, p)| p == greatest).map(|&(id, _)| id).collect();
-        let picked = crate::choose::select(g, who, source, Purpose::Sacrifice, eligible, crate::select::Selection::new(crate::select::Count::Exactly(1)))?;
+        let picked = crate::choose::select(g, who, source, purpose, eligible, crate::select::Selection::new(crate::select::Count::Exactly(1)))?;
         if let Some(&card) = picked.first() {
-            doomed.push((who, card));
+            picks.push((who, card));
         }
         Ok(())
     })?;
-    Ok(g.sacrifice_each(&doomed))
+    Ok(picks)
 }
 
 /// "Creatures you control gain trample and get +X/+X until end of turn, where X is the greatest power among creatures you
