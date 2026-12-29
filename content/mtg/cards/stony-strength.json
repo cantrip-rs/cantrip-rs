@@ -1,0 +1,6 @@
+{
+  "name": "Stony Strength",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Put a +1/+1 counter on target creature you control. Untap that creature."
+}
