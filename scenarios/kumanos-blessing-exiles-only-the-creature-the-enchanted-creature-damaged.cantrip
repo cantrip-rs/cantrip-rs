@@ -1,0 +1,57 @@
+# Kumano's Blessing, cast during combat on Bot1's attacking Grizzly Bears (2/2), exiles the Dawnhand Dissident (1/2) that blocks
+# them and is dealt their damage. Memnite, dealt no damage by them, is killed by Disfigure the same turn and goes to the
+# graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Kumano's Blessing
+Swamp
+Disfigure
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Dawnhand Dissident
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dawnhand Dissident.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Dawnhand Dissident > Grizzly Bears)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kumano's Blessing.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Disfigure.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dawnhand Dissident
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Grizzly Bears; Swamp; Kumano's Blessing
