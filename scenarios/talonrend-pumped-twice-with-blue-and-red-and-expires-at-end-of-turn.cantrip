@@ -1,0 +1,48 @@
+# Talonrend (0/5, flying, {U/R}: +1/-1). Five lands cast it on turn 9. On turn 11 one Island and one Mountain pump it twice: 2/3. On turn 12 it is 0/5 again.
+[Bot1 Deck]
+Island x3
+Mountain x3
+Talonrend
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Talonrend.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Talonrend.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Talonrend.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Talonrend.Power = 2
+? Bot1.Battlefield.Talonrend.Toughness = 3
+[T12 Bot2.Main1]
+? Bot1.Battlefield.Talonrend.Power = 0
+? Bot1.Battlefield.Talonrend.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Talonrend.Power = 0
+Bot1.Battlefield.Talonrend.Toughness = 5
+Bot1.Battlefield.Talonrend.Keywords = Flying

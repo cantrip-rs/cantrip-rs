@@ -1,0 +1,11 @@
+{
+  "name": "Talonrend",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Elemental",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Flying\n{U/R}: This creature gets +1/-1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
