@@ -1,0 +1,72 @@
+# Master Apothecary with "Cleric" changed to "Elf" by Artificial Evolution (CR 612.1), in its ability and in its type line:
+# Bot1 taps Llanowar Elves and then the Apothecary, now an Elf, for its ability, and can't activate it again, though Beloved
+# Chaplain, a Cleric, is untapped. Of 5 damage, 4 is prevented.
+
+[Variant]
+Bot1: hand 11; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Master Apothecary
+Llanowar Elves
+Beloved Chaplain
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Master Apothecary.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Beloved Chaplain.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Master Apothecary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cleric)
+Bot1.Modes(Elf)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Master Apothecary.Activate(Bot1)
+Bot1.Choose(Llanowar Elves)
+? Bot1.Battlefield.Master Apothecary.Tapped = false
+Bot1.Battlefield.Master Apothecary.Activate(Bot1)
+Bot1.Choose(Master Apothecary)
+? Bot1.Battlefield.Master Apothecary.Tapped = true
+! Bot1.Battlefield.Master Apothecary.Activate(Bot1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Shock.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 19
+Bot1.Battlefield.Beloved Chaplain.Tapped = false
