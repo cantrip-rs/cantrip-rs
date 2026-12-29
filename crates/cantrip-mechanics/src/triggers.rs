@@ -5398,7 +5398,7 @@ pub const A_PLAYER_DISCARDS: Trigger = when_asked(EventMask::DISCARDED, a_player
 /// source itself is the creature that tapped to saddle or crew (`Event::Saddled`, `Event::Crewed`), in a main phase of a turn of
 /// its controller's; the trigger is about the Mount or Vehicle (`StackItem::subject`). Reckless Velocitaur prints it.
 pub fn this_saddles_or_crews_in_your_main_phase(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let (Event::Saddled { creature, mount: permanent } | Event::Crewed { creature, vehicle: permanent }) = event else { return None };
+    let (Event::Saddled { creature, mount: permanent } | Event::Crewed { creature, vehicle: permanent, .. }) = event else { return None };
     let turn = q.state().turn;
     if *creature != me.source || turn.active != me.controller || !turn.step().is_main() {
         return None;
