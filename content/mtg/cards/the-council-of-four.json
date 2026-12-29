@@ -1,0 +1,8 @@
+{
+  "name": "The Council of Four",
+  "manaCost": "{3}{W}{U}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 0,
+  "toughness": 8,
+  "oracleText": "Whenever a player draws their second card during their turn, you draw a card.\nWhenever a player casts their second spell during their turn, you create a 2/2 white Knight creature token."
+}
