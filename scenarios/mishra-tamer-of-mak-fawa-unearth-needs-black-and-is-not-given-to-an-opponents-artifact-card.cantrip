@@ -1,0 +1,76 @@
+# Mishra, Tamer of Mak Fawa: {R}{R}{R} does not pay the unearth {1}{B}{R} of Memnite; with {B} from Mox Jet it does. "In your graveyard" is
+# the graveyard of Mishra's controller: Bot2's Ornithopter, killed on turn 1, has no unearth on Bot2's own turn with {B}{R} and
+# {W} in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Mishra, Tamer of Mak Fawa
+Memnite
+Murder x2
+Black Lotus
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot2.Battlefield.Ornithopter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra, Tamer of Mak Fawa.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Graveyard.Memnite.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mox Jet.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Memnite.Activate(Ability: Unearth)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+? Bot2.Mana = {W}{B}{R}
+! Bot2.Graveyard.Ornithopter.Activate(Ability: Unearth)
+
+[Expect]
+Exile = Memnite
+Bot2.Graveyard = Ornithopter

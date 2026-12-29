@@ -1,0 +1,67 @@
+# Mishra, Tamer of Mak Fawa: "Each artifact card in your graveyard has unearth", a noncreature one too. {B}{B}{B} does not pay
+# {1}{B}{R}; with {R} beside it Sol Ring comes back and {B} is left. Mishra then dies, and Sol Ring is still exiled when Disenchant
+# would destroy it (CR 702.84a: the replacement does not need the ability any more).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Mishra, Tamer of Mak Fawa
+Sol Ring
+Disenchant x2
+Black Lotus
+Mox Ruby
+Murder
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Sol Ring; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra, Tamer of Mak Fawa.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Graveyard.Sol Ring.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mox Ruby.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Sol Ring.Activate(Ability: Unearth)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Mishra, Tamer of Mak Fawa; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Sol Ring; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Sol Ring

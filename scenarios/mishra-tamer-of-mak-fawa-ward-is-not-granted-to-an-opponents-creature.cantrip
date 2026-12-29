@@ -1,0 +1,55 @@
+# Mishra's ward ("permanents you control have ward--sacrifice a permanent") reaches only Bot1's permanents (CR 109.4, 613.1f). Bot2's Acolyte of
+# Xathrid is not Bot1's, so Bot1's Lightning Bolt on turn 11 is not countered by a ward: Bot1 is not asked to sacrifice, the Bolt resolves and the
+# Acolyte leaves Bot2's battlefield (Bot2 keeps only its Swamp).
+
+[Bot1 Deck]
+Mishra, Tamer of Mak Fawa
+Mountain
+Swamp
+Swamp
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Swamp
+Acolyte of Xathrid
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Acolyte of Xathrid.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mishra, Tamer of Mak Fawa.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Acolyte of Xathrid)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 1

@@ -1,0 +1,54 @@
+# Mishra, Tamer of Mak Fawa {3}{B}{R} (4/4). Acolyte of Xathrid (a creature that is not an artifact) is cast for {B} on turn 1 and Bolted
+# on turn 3. Mishra is cast on turn 9 with five lands; "each artifact card in your graveyard has unearth {1}{B}{R}" does not reach the
+# Acolyte, so on turn 11, with six untapped lands, it has no unearth ability to activate: the activation is refused and it stays in the
+# graveyard.
+
+[Bot1 Deck]
+Mishra, Tamer of Mak Fawa
+Acolyte of Xathrid
+Lightning Bolt
+Mountain
+Swamp
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Acolyte of Xathrid.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Acolyte of Xathrid)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mishra, Tamer of Mak Fawa.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Graveyard.Acolyte of Xathrid.Activate(Ability: Unearth)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Acolyte of Xathrid; Lightning Bolt
