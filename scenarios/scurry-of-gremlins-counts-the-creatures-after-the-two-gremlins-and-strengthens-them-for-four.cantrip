@@ -1,0 +1,70 @@
+# With Memnite there are three creatures, so three energy: one short of the ability; Bot2's Memnite doesn't count. After Tune the Narrative Bot1
+# pays four: Memnite, the Gremlins and the fresh Ornithopter get +1/+0 and haste and deal 7; Bot2's Memnite and Phyrexian Walker, cast later, get
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Scurry of Gremlins
+Memnite
+Ornithopter
+Phyrexian Walker
+Mox Sapphire
+Tune the Narrative
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scurry of Gremlins.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+? Bot1.Battlefield.Gremlin Token#1.Power = 1
+? Bot1.Battlefield.Gremlin Token#1.Toughness = 1
+? Bot1.Battlefield.Gremlin Token#1.Colors = Red
+? Bot1.Battlefield.Gremlin Token#1.Subtypes = Gremlin
+! Bot1.Battlefield.Scurry of Gremlins.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 5
+Bot1.Battlefield.Scurry of Gremlins.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2; Gremlin Token#1 > Bot2; Gremlin Token#2 > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 13
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Count = 8
