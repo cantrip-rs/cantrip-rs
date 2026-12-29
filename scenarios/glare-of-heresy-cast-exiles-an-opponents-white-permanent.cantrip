@@ -1,0 +1,35 @@
+# Glare of Heresy {1}{W} (sorcery): "Exile target white permanent." Bot2's Savannah Lions is white and is exiled; Bot2's Memnite
+# (colorless) and its Plains (colorless) are refused beside it. Bot1 pays with two Plains on turn 3.
+
+[Bot1 Deck]
+Plains
+Glare of Heresy
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Memnite
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Glare of Heresy.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Hand.Glare of Heresy.Cast(Bot2.Battlefield.Plains)
+Bot1.Hand.Glare of Heresy.Cast(Bot2.Battlefield.Savannah Lions)
+
+[Expect]
+Stack.Count = 0
+Exile = Savannah Lions
+Bot1.Graveyard = Glare of Heresy
+Bot2.Battlefield = Memnite; Plains
