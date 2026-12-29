@@ -1,0 +1,75 @@
+# Brainstealer Dragon: at your end step, exile the top card of each opponent's library; you may play them while they stay
+# exiled, with mana of any color. Bot2's Grizzly Bears is cast with red and blue mana and enters under Bot1: Bot2, who owns it,
+# loses 2 (its mana value). Bot3's Forest is played as Bot1's land, costing nobody life, nor does Bot1's own Glory Seeker.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Brainstealer Dragon
+Mox Ruby
+Mox Sapphire
+Glory Seeker
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Forest x7
+Grizzly Bears
+Forest x20
+
+[Bot3 Deck]
+Mountain x7
+Forest
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Brainstealer Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Forest; Grizzly Bears
+[T4 Bot1.Main1]
+Bot1.Exile.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glory Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Brainstealer Dragon.Keywords = Flying

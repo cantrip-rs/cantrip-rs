@@ -1,0 +1,62 @@
+# Brainstealer Dragon exiles Bot2's Grizzly Bears, and Bot2 exiles the Dragon with Swords to Plowshares: Bot1 may still cast the Bears,
+# with red and blue mana, which its own Grizzly Bears in hand can't be cast with. With the Dragon gone, Bot2 loses no life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Brainstealer Dragon
+Mox Ruby
+Mox Sapphire
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Forest x5
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Brainstealer Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Exile = Grizzly Bears
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Brainstealer Dragon)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Grizzly Bears
+Exile = Brainstealer Dragon
+Bot2.Life = 20
