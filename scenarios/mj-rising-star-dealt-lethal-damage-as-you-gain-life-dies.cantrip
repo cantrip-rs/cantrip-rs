@@ -1,0 +1,47 @@
+# MJ, Rising Star, official ruling: dealt lethal damage at the same time as you gain life, she gets no counter in time. On turn 3 MJ (2/3) and Healer's
+# Hawk attack. Bot2's Frenzied Baloth (3/2) blocks MJ while the Hawk's lifelink gains Bot1 1 life (21): MJ dies.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+MJ, Rising Star
+Healer's Hawk
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Frenzied Baloth
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.MJ, Rising Star.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healer's Hawk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Frenzied Baloth.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(MJ, Rising Star > Bot2; Healer's Hawk > Bot2)
+Bot2.Block(Frenzied Baloth > MJ, Rising Star)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield.MJ, Rising Star = (absent)
+Bot1.Battlefield.Healer's Hawk.Power = 1

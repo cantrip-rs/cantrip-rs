@@ -1,0 +1,40 @@
+# MJ, Rising Star, official ruling: each creature with lifelink that deals combat damage is a life gain of its own. On turn 3 two Healer's Hawks (1/1,
+# flying, lifelink) hit Bot2 at the same time: Bot1 gains 1 life twice (22), and MJ gets two counters.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+MJ, Rising Star
+Healer's Hawk
+Healer's Hawk
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.MJ, Rising Star.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healer's Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healer's Hawk.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Healer's Hawk#1 > Bot2; Healer's Hawk#2 > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.MJ, Rising Star.Counters.PlusOnePlusOne = 2
