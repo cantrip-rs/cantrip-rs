@@ -1,0 +1,28 @@
+# Lucky Offering: "Destroy target artifact with mana value 3 or less. You gain 3 life." (CR 701.8a, 119.3) Bot2's Memnite (mana value 0)
+# is destroyed and Bot1 gains 3. Bot1 pays {W} with its own Mox Pearl; Bot1's Mox is never targeted.
+
+[Bot1 Deck]
+Mox Pearl
+Lucky Offering
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lucky Offering.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Graveyard = Memnite

@@ -1,0 +1,43 @@
+# Lucky Offering: "target artifact with mana value 3 or less". Bot2's Sisay's Ring (mana value 4) and its Island (no artifact) are
+# refused; its Seashell Cameo (mana value 3) is destroyed and Bot1 gains 3 (20 -> 23).
+
+[Bot1 Deck]
+Mox Pearl
+Lucky Offering
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Sisay's Ring
+Seashell Cameo
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Seashell Cameo.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sisay's Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Lucky Offering.Cast(Bot2.Battlefield.Sisay's Ring)
+! Bot1.Hand.Lucky Offering.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Lucky Offering.Cast(Bot2.Battlefield.Seashell Cameo)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot2.Battlefield = Island; Mox Jet; Sisay's Ring
