@@ -1,0 +1,51 @@
+# Obstinate Baloth, put onto the battlefield instead of into the graveyard as Bot2's Thoughtseize has it discarded, enters as any
+# creature Bot1 controls does: as a copy of Bot1's Essence of the Wild (CR 614.12, 616.1f). It is no Baloth, so Bot1 gains no life.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Essence of the Wild
+Obstinate Baloth
+Island x30
+
+[Bot2 Deck]
+Gleemox x1
+Thoughtseize
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Essence of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Thoughtseize.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Obstinate Baloth)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Essence of the Wild#2.Power = 6
+Bot1.Battlefield.Obstinate Baloth = (absent)
+Bot1.Graveyard.Count = 0
+Bot1.Life = 20

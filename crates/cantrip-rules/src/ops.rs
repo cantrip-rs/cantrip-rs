@@ -430,6 +430,37 @@ fn entry_judged(cx: &mut Cx, mut entering: Entering, proposed: ZoneChange) -> (O
     (Some(entering).filter(|e| change.to.is(ZoneKind::Battlefield) && e.instead.is_none()), change)
 }
 
+/// The replacements of a move no entry was prepared for, of `moves`, all made at one time: what it enters as, where one has it enter
+/// the battlefield instead of going where it was to (Obstinate Baloth, in place of its discard), and the change left.
+fn move_judged(cx: &mut Cx, proposed: ZoneChange, moves: &[Moving]) -> (Option<Entering>, ZoneChange) {
+    match replace::zone_change_or_entry(cx, proposed) {
+        (change, Some(applied)) => entry_in_place(cx, change, applied, moves),
+        (change, None) => (None, change),
+    }
+}
+
+/// The entry an effect made of a move to elsewhere, `applied` the effects that have had their opportunity (CR 614.5): from then on
+/// it is a permanent entering (CR 614.12, 616.1f), so it is prepared as any is - under whose control, as a copy (CR 616.1b-c), its
+/// own "as this enters" - and every effect that modifies how it enters applies.
+fn entry_in_place(cx: &mut Cx, change: ZoneChange, applied: Vec<replace::Applied>, moves: &[Moving]) -> (Option<Entering>, ZoneChange) {
+    let mut entering = Entering { tapped: change.tapped, ..Entering::new(change.object, change.controller) };
+    let outer = std::mem::replace(&mut cx.lineage, applied);
+    // What modifies how it enters can't choose what moves with it (CR 614.13a).
+    let listed = cx.s().moving_together.borrow().len();
+    cx.s().moving_together.borrow_mut().extend(moves.iter().map(|m| m.id));
+    // A run a question stops is redone with its answer.
+    let _ = prepare_entry(cx, &mut entering);
+    cx.s().moving_together.borrow_mut().truncate(listed);
+    let judged = if entry_forbidden(cx, &entering) {
+        cx.record(Event::EntryAttemptFailed { entering: change.object });
+        (None, ZoneChange { replaced: true, ..change })
+    } else {
+        entry_judged(cx, entering, ZoneChange { controller: entering.controller, tapped: entering.tapped, ..change })
+    };
+    cx.lineage = outer;
+    judged
+}
+
 /// Begins the working out of permanents that enter at one time: where they are `several`, what each one's devour ability sacrifices
 /// waits until all of them have chosen ("all creatures devoured this way are sacrificed at the same time", Mycoloth's ruling,
 /// 2008-10-01), on its way meanwhile, so that nothing else can choose it (`moves_already`). What an outer event had waiting is
@@ -467,7 +498,10 @@ fn judge_moves(cx: &mut Cx, moves: &[Moving], reason: ZoneReason, judged: &mut V
                 let (entering, change) = entry_judged(cx, e, proposed);
                 Judged { id: m.id, entering, change: Some(change) }
             }
-            None => Judged { id: m.id, entering: None, change: Some(replace::zone_change(cx, proposed)) },
+            None => {
+                let (entering, change) = move_judged(cx, proposed, moves);
+                Judged { id: m.id, entering, change: Some(change) }
+            }
         });
     }
 }
@@ -547,6 +581,7 @@ fn move_together_entering_moves(
         let o = cx.s().obj(m.id);
         o.commander && o.owner != o.controller
     }) && moves.iter().all(|m| m.entering.is_none());
+    let mut entries_in_place = Vec::new();
     let mut mixed = if with.changes.is_empty() && !another_owns { None } else {
         let mut proposals: Vec<Proposal> = moves.iter().map(|m| {
             Proposal::ZoneChange(moving_proposal(cx, *m, m.reason.unwrap_or(reason)).1)
@@ -575,7 +610,7 @@ fn move_together_entering_moves(
                 }));
             }
         }
-        let replacements_possible = replace::mixed_life_and_zone(cx, &mut proposals, &dependencies, &applied);
+        let replacements_possible = replace::mixed_life_and_zone(cx, &mut proposals, &dependencies, &applied, &mut entries_in_place);
         Some((proposals, component_indices, replacements_possible))
     };
     // A player may have conceded at a question of it, and what is theirs left with them (CR 800.4a). The look-back view of the
@@ -597,7 +632,7 @@ fn move_together_entering_moves(
     // Each is asked about in its controller's turn (CR 101.4, 616.1): whose it is, or whom it enters under.
     let mover = |cx: &Cx, m: &Moving| m.entering.map_or_else(|| cx.s().obj(m.id).controller, |e| e.controller);
     let order = if mixed.is_some() { None } else { replace::in_turn_order(cx, moves.iter().map(|m| mover(cx, m))) };
-    let outer_devouring = devours_begin(cx, moves.iter().filter(|m| m.entering.is_some()).count() > 1);
+    let outer_devouring = devours_begin(cx, moves.len() > 1);
     for n in 0..moves.len() {
         let move_index = order.as_ref().map_or(n, |order| order[n]);
         let selected = moves[move_index];
@@ -624,9 +659,15 @@ fn move_together_entering_moves(
         // components' are judged together (CR 731.3d-e, `replace::mixed_life_and_zone`).
         let mut cards_judged = None;
         let change = if let Some((proposals, _, _)) = mixed.as_mut() {
-            match proposals[move_index] {
-                Proposal::ZoneChange(z) => z,
-                _ => unreachable!("mixed move proposal remains a zone change"),
+            let Proposal::ZoneChange(z) = proposals[move_index] else { unreachable!("mixed move proposal remains a zone change") };
+            match entries_in_place.iter().position(|&(at, _)| at == move_index) {
+                Some(at) => {
+                    let (_, applied) = entries_in_place.swap_remove(at);
+                    let (entering, change) = entry_in_place(cx, z, applied, moves);
+                    m.entering = entering;
+                    change
+                }
+                None => z,
             }
         } else if let Some(&Judged { entering, change: Some(change), .. }) = judged {
             m.entering = entering;
@@ -643,12 +684,16 @@ fn move_together_entering_moves(
                     && crate::merge::components(cx, m.id).is_some_and(|all| all.iter().any(|c| !c.token)) =>
                 {
                     let mut pair = [Proposal::ZoneChange(proposed), Proposal::ZoneChange(ZoneChange { is_card: true, ..proposed })];
-                    replace::mixed_life_and_zone(cx, &mut pair, &[(1, 0)], &[]);
+                    replace::mixed_life_and_zone(cx, &mut pair, &[(1, 0)], &[], &mut Vec::new());
                     let [Proposal::ZoneChange(change), Proposal::ZoneChange(cards)] = pair else { unreachable!("move proposals") };
                     cards_judged = Some(cards);
                     change
                 }
-                None => replace::zone_change(cx, proposed),
+                None => {
+                    let (entering, change) = move_judged(cx, proposed, moves);
+                    m.entering = entering;
+                    change
+                }
             }
         };
         // If an entry attempt is stopped without a move, close that attempt in the history. The same old object can
@@ -699,11 +744,9 @@ fn move_together_entering_moves(
         // created, reads once it is gone.
         let last_known = if from.is(ZoneKind::Battlefield) { departure_known_of(cx, m.id) } else { last_known_of(cx, m.id) };
         let turn = cx.s().turn.number;
-        // A permanent is what its entry makes it (`arrive`). A discarded card a replacement puts onto the battlefield instead had no
-        // entry prepared, nothing being about to enter: it has what its card's intrinsic ability gives (`Origin::Intrinsic` is
-        // an entry's).
+        // A permanent is what its entry makes it (`arrive`).
         let entry = to.is(ZoneKind::Battlefield).then(|| {
-            let entry = m.entering.unwrap_or_else(|| unprepared_entry(cx, m.id, change.controller));
+            let entry = m.entering.unwrap_or_else(|| Entering::new(m.id, change.controller));
             as_replaced(cx, entry, &change)
         });
         let mut new = Obj::new(old.card, old.owner, to);
@@ -2625,13 +2668,6 @@ fn entry_replacements(cx: &mut Cx, entering: &mut Entering, proposed: ZoneChange
     ordered_entry(cx, entering, proposed)
 }
 
-/// How `id` enters where no entry was prepared, a replacement effect having put it onto the battlefield in place of its discard:
-/// with what its card's intrinsic ability gives it.
-fn unprepared_entry(cx: &Cx, id: ObjectId, controller: PlayerId) -> Entering {
-    let entering = Entering::new(id, controller);
-    Entering { counters: counters::intrinsic(cx.card(entering_card(cx, &entering)), None, None, None), ..entering }
-}
-
 /// `entry_replacements` where more than one effect could apply: each judged on the permanent as it would exist with the ones
 /// before it, from the start, whatever its own replacements make of it (CR 614.12).
 fn ordered_entry(cx: &mut Cx, entering: &mut Entering, proposed: ZoneChange) -> ZoneChange {
@@ -3252,8 +3288,8 @@ pub(crate) fn judged_entry_forbidden(cx: &Cx, object: ObjectId) -> bool {
 /// replacement of a zone change.
 ///
 /// One that isn't judged yet, as nothing could make it other than the object it is where it is (`may_differ_there`), is from the
-/// moment a replacement adds a subtype to it: as `enters_as`, how it was about to enter, or for a move no entry was prepared for
-/// `unprepared_entry`. What put it in `cx.entering` first is left to the caller to take back (`replace::zone_change_of`).
+/// moment a replacement adds a subtype to it: as `enters_as`, how it was about to enter. What put it in `cx.entering` first is left to the
+/// caller to take back (`replace::zone_change_of`).
 pub(crate) fn rejudge_entering(cx: &mut Cx, change: &ZoneChange, enters_as: Option<&Entering>) {
     let arrives = change.to.is(ZoneKind::Battlefield);
     let (as_judged, given) = match cx.entering.as_ref().filter(|w| w.object == change.object) {
@@ -3262,11 +3298,10 @@ pub(crate) fn rejudge_entering(cx: &mut Cx, change: &ZoneChange, enters_as: Opti
             return;
         }
         Some(would) => (would.entering, would.given),
-        None if arrives && !change.subtypes.is_empty() => {
-            let before = enters_as.copied().unwrap_or_else(|| unprepared_entry(cx, change.object, change.controller));
-            (before, [0; CounterKind::COUNT])
-        }
-        None => return,
+        None => match enters_as {
+            Some(&before) if arrives && !change.subtypes.is_empty() => (before, [0; CounterKind::COUNT]),
+            _ => return,
+        },
     };
     if change.controller != as_judged.controller || change.tapped != as_judged.tapped || change.subtypes != as_judged.subtypes || change.counters != given {
         let mut entering = Entering { controller: change.controller, tapped: change.tapped, subtypes: change.subtypes, ..as_judged };

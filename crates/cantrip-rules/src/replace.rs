@@ -1988,8 +1988,15 @@ fn apply_to(cx: &mut Cx, proposal: &mut Proposal, entry: Option<&mut Entering>) 
 /// An optional receipt of actual applications, not value comparisons: replacing an instruction with the same count
 /// still replaces it (CR 121.6c), while declining an optional replacement leaves the instruction's own draws intact.
 fn apply_to_observed(cx: &mut Cx, proposal: &mut Proposal, entry: Option<&mut Entering>, enters_as: Option<&Entering>, observed: Option<&mut bool>) {
+    let _ = apply_while(cx, proposal, entry, enters_as, observed);
+}
+
+/// `apply_to_observed`; the effects applied, where one had what was to go elsewhere enter the battlefield (`begins_an_entry`) and
+/// those that modify its entry are still to apply.
+fn apply_while(cx: &mut Cx, proposal: &mut Proposal, entry: Option<&mut Entering>, enters_as: Option<&Entering>, observed: Option<&mut bool>) -> Option<Vec<Applied>> {
     // Damage is formed with its whole event (`damage_event_inner`); what an effect adds to damage reaches here never.
-    let _ = cx.instruction(|cx| cx.own_text(false, |cx| apply_each(cx, proposal, entry, enters_as, false, None, &mut [None; 8], observed)), |_| true);
+    let progress = cx.instruction(|cx| cx.own_text(false, |cx| apply_each(cx, proposal, entry, enters_as, false, None, &mut [None; 8], observed)), |_| true);
+    progress.map(|DamageProgress::Expanded { applied, .. }| applied)
 }
 
 enum DamageProgress {
@@ -2425,8 +2432,17 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                 }
             }
         }
-        if group_once || !added.is_empty() { return Some(DamageProgress::Expanded { added, applied }); }
+        if group_once || !added.is_empty() || (entry.is_none() && enters_as.is_none() && begins_an_entry(&start, proposal)) {
+            return Some(DamageProgress::Expanded { added, applied });
+        }
     }
+}
+
+/// Whether an effect just applied has an object enter the battlefield that was to go elsewhere (Obstinate Baloth, in place of its
+/// discard). What applies to it next is what modifies how a permanent enters, which its entry has to be prepared for
+/// (`ops::entry_in_place`).
+fn begins_an_entry(before: &Proposal, after: &Proposal) -> bool {
+    matches!((before, after), (Proposal::ZoneChange(b), Proposal::ZoneChange(a)) if !b.to.is(ZoneKind::Battlefield) && a.to.is(ZoneKind::Battlefield) && !a.replaced)
 }
 
 /// A single pending mixed life or zone-change occurrence. Each keeps its own replacement history and declined
@@ -2441,6 +2457,8 @@ struct MixedOccurrence {
     /// The card components have been moved by an effect for cards alone, and no longer go as the permanent does.
     cards_moved: bool,
     done: bool,
+    /// An effect has it enter the battlefield instead: the rest is its entry's to apply (`begins_an_entry`).
+    enters: bool,
 }
 
 /// The occurrence of the card components of the merged token whose move is at `at`, if it has cards among its components.
@@ -2489,9 +2507,10 @@ fn mixed_occurrence(cx: &Cx, proposal: Proposal, occurrence: usize) -> Replaceme
 /// Prepare the replacements of simultaneous life and zone events together. Choose one replacement at a time and then
 /// re-evaluate APNAP, so what it made of its occurrence, or a concession, can introduce an earlier player's next choice (CR 101.4d).
 /// `applied` names, by its place, each one that is the doing of an effect on another event, with the effects that had their
-/// opportunity at that one (CR 614.5, `Doing`).
-pub(crate) fn mixed_life_and_zone(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usize)], applied: &[(usize, &[Applied])]) -> bool {
-    schedule(cx, proposals, dependencies, applied, false)
+/// opportunity at that one (CR 614.5, `Doing`). `entering` is given, by its place, each move an effect turned into an entry, with the
+/// effects applied to it so far: what else modifies it is still to apply (`ops::entry_in_place`).
+pub(crate) fn mixed_life_and_zone(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usize)], applied: &[(usize, &[Applied])], entering: &mut Vec<(usize, Vec<Applied>)>) -> bool {
+    schedule(cx, proposals, dependencies, applied, false, entering)
 }
 
 /// Prepare the life results of one damage event (CR 120.4c): the loss its damage causes a player (`LifeChange::damage`),
@@ -2500,7 +2519,7 @@ pub(crate) fn mixed_life_and_zone(cx: &mut Cx, proposals: &mut [Proposal], depen
 /// even a single mandatory one on each of two results, since applying one can change whether the other applies - and
 /// each result is judged with the others as they now stand (`LifeChange::alongside`). Whether any replacement was possible.
 pub(crate) fn damage_life_results(cx: &mut Cx, proposals: &mut [Proposal]) -> bool {
-    schedule(cx, proposals, &[], &[], true)
+    schedule(cx, proposals, &[], &[], true, &mut Vec::new())
 }
 
 /// Each pending life change of a damage event sees the net of its player's other results (`LifeChange::alongside`).
@@ -2520,7 +2539,7 @@ fn see_alongside(pending: &mut [MixedOccurrence]) {
     }
 }
 
-fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usize)], applied: &[(usize, &[Applied])], one_event: bool) -> bool {
+fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usize)], applied: &[(usize, &[Applied])], one_event: bool, entering: &mut Vec<(usize, Vec<Applied>)>) -> bool {
     // In the common case with no applicable replacement machinery, avoid building or scanning pending lineages.
     if !proposals.iter().any(|p| match p {
         Proposal::ZoneChange(z) => zone_change_possible(cx, z),
@@ -2531,7 +2550,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
     let mut pending: Vec<_> = proposals.iter().copied().enumerate().map(|(at, proposal)| MixedOccurrence {
         proposal, declined: [None; 8], selected: None,
         applied: applied.iter().find(|&&(its, _)| its == at).map_or_else(|| cx.lineage.clone(), |(_, applied)| applied.to_vec()),
-        dependency: dependencies.iter().find_map(|&(child, parent)| (child == at).then_some(parent)), cards_moved: false, done: false,
+        dependency: dependencies.iter().find_map(|&(child, parent)| (child == at).then_some(parent)), cards_moved: false, done: false, enters: false,
     }).collect();
     loop {
         // A concession may remove a recipient or change who controls a pending permanent.
@@ -2559,8 +2578,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
         let mut options = Vec::new();
         for at in 0..pending.len() {
             // Card components are judged with their permanent's move.
-            if pending[at].done || pending[at].dependency.is_some() { continue; }
-            judge_as_given(cx, &pending[at].proposal);
+            if pending[at].done || pending[at].enters || pending[at].dependency.is_some() { continue; }
             let part = &pending[at];
             if matches!(part.proposal, Proposal::LifeChange(l) if l.amount == 0) { pending[at].done = true; continue; }
             let found = occurrence_candidates(cx, &pending, at);
@@ -2598,7 +2616,6 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
                 }
             }
         };
-        judge_as_given(cx, &pending[chosen_at].proposal);
         let found = occurrence_candidates(cx, &pending, chosen_at);
         let cards = cards_of(&pending, chosen_at);
         // Which of the two a merged token's chosen effect applies to: the permanent's move if it applies to that.
@@ -2634,6 +2651,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
             Some(DamageProgress::Expanded { added, applied }) => {
                 debug_assert!(added.is_empty());
                 part.applied = applied;
+                part.enters = begins_an_entry(&before, &part.proposal);
                 true
             }
             // A concession removed it before application; it has not had its opportunity yet.
@@ -2657,17 +2675,13 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
         }
     }
     cx.entering = outer_entering;
-    for (out, part) in proposals.iter_mut().zip(pending) { *out = part.proposal; }
-    true
-}
-
-/// A card a replacement effect puts onto the battlefield in place of its discard, and another has enter with a subtype besides, is
-/// judged with it by the effects still to apply (CR 614.12, `ops::rejudge_entering`): among the occurrences of `schedule`, which
-/// finds the effects that apply to each apart from applying them.
-fn judge_as_given(cx: &mut Cx, proposal: &Proposal) {
-    if let Proposal::ZoneChange(z) = proposal {
-        crate::ops::rejudge_entering(cx, z, None);
+    for (at, (out, part)) in proposals.iter_mut().zip(pending).enumerate() {
+        *out = part.proposal;
+        if part.enters {
+            entering.push((at, part.applied));
+        }
     }
+    true
 }
 
 /// Whether an effect is a static ability's replacement effect of its source: one it prints, or one it was given.
@@ -3788,6 +3802,20 @@ pub(crate) fn damage_prevented(cx: &mut Cx) {
 /// An object about to change zones (CR 614.1a, 614.1c): what remains of the move once every effect has applied.
 pub fn zone_change(cx: &mut Cx, change: ZoneChange) -> ZoneChange {
     zone_change_of(cx, change, None)
+}
+
+/// `zone_change` of an object no entry was prepared for. Where an effect has it enter the battlefield instead, the change as that
+/// effect left it, with the effects applied so far: what modifies its entry is still to apply (`ops::entry_in_place`).
+pub(crate) fn zone_change_or_entry(cx: &mut Cx, change: ZoneChange) -> (ZoneChange, Option<Vec<Applied>>) {
+    if !zone_change_possible(cx, &change) {
+        return (change, None);
+    }
+    let mut proposal = Proposal::ZoneChange(change);
+    let applied = apply_while(cx, &mut proposal, None, None, None);
+    match proposal {
+        Proposal::ZoneChange(change) => (change, applied),
+        _ => unreachable!("an effect cannot change the kind of the event"),
+    }
 }
 
 /// `zone_change` of a permanent about to enter as `enters_as` says, its own replacements applied already.
