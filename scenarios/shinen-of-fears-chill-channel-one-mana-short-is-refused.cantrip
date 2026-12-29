@@ -1,0 +1,32 @@
+# The channel costs {1}{B}: one Mox Jet pays only one mana, so the activation is refused, the Ornithopter can still block,
+# and the Shinen stays in hand (CR 602.2). The Plains stays in hand, so the Moxen-only mana is the only source.
+
+[Bot1 Deck]
+Mox Jet
+Shinen of Fear's Chill
+Plains x20
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Shinen of Fear's Chill.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Graveyard =
+Stack.Count = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Shinen of Fear's Chill",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This creature can't block.\nChannel — {1}{B}, Discard this card: Target creature can't block this turn."
+}
