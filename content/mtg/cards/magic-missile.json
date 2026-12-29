@@ -1,0 +1,9 @@
+{
+  "name": "Magic Missile",
+  "manaCost": "{1}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "This spell can't be countered.\nMagic Missile deals 3 damage divided as you choose among one, two, or three targets.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}

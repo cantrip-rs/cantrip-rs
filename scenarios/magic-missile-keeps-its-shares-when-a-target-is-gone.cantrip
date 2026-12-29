@@ -1,0 +1,38 @@
+# Magic Missile: 2 damage to Memnite and 1 to Bot2, with the Memnite returned in response: its share is lost, and Bot2 still takes
+# only 1 (the 2021 ruling, CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Magic Missile
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Memnite
+Unsummon
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magic Missile.Cast
+Bot1.Divide(Bot2.Battlefield.Memnite: 2; Bot2: 1)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
