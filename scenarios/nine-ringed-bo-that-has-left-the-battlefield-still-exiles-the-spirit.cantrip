@@ -1,0 +1,55 @@
+# Nine-Ringed Bo's effect lasts the turn without it (CR 611.2a): it deals 1 damage to Kami of Ancient Law, Shatter destroys the
+# Bo, and the Kami Disfigure then kills is still exiled.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Nine-Ringed Bo
+Shatter
+Disfigure
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Kami of Ancient Law
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nine-Ringed Bo.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Kami of Ancient Law.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nine-Ringed Bo.Activate(Bot2.Battlefield.Kami of Ancient Law)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Nine-Ringed Bo)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nine-Ringed Bo = (absent)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Disfigure.Cast(Bot2.Battlefield.Kami of Ancient Law)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Kami of Ancient Law
+Bot2.Graveyard.Count = 0
