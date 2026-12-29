@@ -1,0 +1,44 @@
+# Captain America's Motorcycle, "target creature or Vehicle gets +2/+0 until end of turn": Mox Ruby is neither and is refused. Bot2's
+# Smuggler's Copter, a Vehicle and no creature, is the target, and once Memnite crews it that turn it is 5/3.
+
+[Variant]
+Bot1: hand 2; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Captain America's Motorcycle
+Mox Ruby
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Smuggler's Copter
+Memnite
+Plains x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Smuggler's Copter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Captain America's Motorcycle.Cast
+! Bot1.Target(Mox Ruby)
+? Bot2.Battlefield.Smuggler's Copter.Types = Artifact
+Bot1.Target(Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot2.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Smuggler's Copter.Power = 5
+Bot2.Battlefield.Smuggler's Copter.Toughness = 3

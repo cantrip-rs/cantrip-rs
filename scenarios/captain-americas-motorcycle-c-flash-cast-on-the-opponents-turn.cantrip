@@ -1,0 +1,44 @@
+# Captain America's Motorcycle has flash (CR 702.8a): it may be cast in Bot2's turn. Bot1 casts it on turn 2 with two Moxes untapped, and
+# its enters trigger (CR 603.6a) pumps the Ornithopter to 2/2 until end of turn (CR 611.2), while the Motorcycle is on the battlefield
+# during Bot2's turn. The pump ends at the cleanup step, so on turn 3 the Ornithopter is 0/2 again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Ornithopter
+Captain America's Motorcycle
+Juggernaut
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captain America's Motorcycle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Captain America's Motorcycle.Tapped = false
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Captain America's Motorcycle.Tapped = false
