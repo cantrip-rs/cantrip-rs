@@ -1,0 +1,6 @@
+{
+  "name": "Shamble Back",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Exile target creature card from a graveyard. Create a 2/2 black Zombie creature token. You gain 2 life."
+}
