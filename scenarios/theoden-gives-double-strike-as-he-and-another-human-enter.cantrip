@@ -1,0 +1,63 @@
+# Théoden, King of Rohan (CR 603.6a). Théoden entering gives a creature (Bot2's Grizzly Bears, "target creature") double strike; the Human Elite Vanguard entering
+# does too, on Théoden; the Hill Giant entering and Bot2's Human do not trigger it. The double strike ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Théoden, King of Rohan
+Elite Vanguard
+Hill Giant
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Elite Vanguard
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Théoden, King of Rohan.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Keywords = DoubleStrike
+Bot1.Hand.Elite Vanguard.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Théoden, King of Rohan)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Théoden, King of Rohan.Keywords = DoubleStrike
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Elite Vanguard.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Théoden, King of Rohan.Keywords = (absent)
+Bot1.Battlefield.Théoden, King of Rohan.Power = 2
