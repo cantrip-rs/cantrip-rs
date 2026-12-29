@@ -1,0 +1,99 @@
+# Colossal Dreadmaw, a 6/6 with trample, and Hill Giant attack Bot2, whose Darksteel Myr blocks the Dreadmaw. After
+# Blind Fury the Dreadmaw doesn't trample and deals 12 to the Myr; the unblocked Giant deals 3 to Bot2 (17). A Gut
+# Shot of Bot2's then deals 1 more to the Myr: it isn't combat damage.
+
+[Bot1 Deck]
+Black Lotus x5
+Colossal Dreadmaw
+Hill Giant
+Blind Fury
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Mox Ruby
+Gut Shot
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Colossal Dreadmaw > Bot2; Hill Giant > Bot2)
+Bot2.Block(Darksteel Myr > Colossal Dreadmaw)
+[T4 Bot1.Blockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blind Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Colossal Dreadmaw.Keywords = (absent)
+[T4 Bot1.Main2]
+? Bot2.Battlefield.Darksteel Myr.Damage = 12
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gut Shot.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Darksteel Myr.Damage = 13
+[T5 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Colossal Dreadmaw.Keywords = Trample
