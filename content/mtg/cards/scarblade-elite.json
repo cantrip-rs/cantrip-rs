@@ -1,0 +1,8 @@
+{
+  "name": "Scarblade Elite",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Elf Assassin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Exile an Assassin card from your graveyard: Destroy target creature."
+}

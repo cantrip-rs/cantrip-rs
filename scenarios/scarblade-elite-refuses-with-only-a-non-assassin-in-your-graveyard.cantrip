@@ -1,0 +1,59 @@
+# Scarblade Elite: "{T}, Exile an Assassin card from your graveyard: Destroy target creature." The only card in Bot1's graveyard is
+# Memnite, no Assassin: the cost cannot be paid.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Memnite
+Scarblade Elite
+Island x30
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Llanowar Elves > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scarblade Elite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Scarblade Elite.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Life = 20
+Bot1.Graveyard.Count = 1
+Turn = 5
