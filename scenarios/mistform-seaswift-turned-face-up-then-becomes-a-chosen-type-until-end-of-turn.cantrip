@@ -1,0 +1,40 @@
+# Mistform Seaswift (Morph {1}{U}; a 3/1 flyer; "{1}: This creature becomes the creature type of your choice until end of turn"). Cast face down on
+# turn 1 for {3} from Black Lotus (blue). On turn 3 it is turned face up for {1}{U} (Mox Sapphire and an Island), then the {1} ability is paid
+# from the second Island and Bot1 chooses Goblin. It is a Goblin on turn 3 and back to an Illusion on turn 4 (the effect lasts until end of turn).
+
+[Bot1 Deck]
+Mistform Seaswift
+Black Lotus
+Mox Sapphire
+Island x16
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mistform Seaswift.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mistform Seaswift.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Mistform Seaswift.Subtypes = Goblin
+? Bot1.Battlefield.Mistform Seaswift.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Mistform Seaswift.Subtypes = Illusion
+Bot1.Battlefield.Mistform Seaswift.Keywords = Flying; Morph
+Bot1.Battlefield.Mistform Seaswift.Power = 3
