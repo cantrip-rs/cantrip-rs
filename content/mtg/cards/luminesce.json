@@ -1,0 +1,6 @@
+{
+  "name": "Luminesce",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Prevent all damage that black sources and red sources would deal this turn."
+}

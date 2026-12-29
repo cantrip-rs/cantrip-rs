@@ -1,0 +1,79 @@
+# Luminesce: "Prevent all damage that black sources and red sources would deal this turn." Bot1's Boros Swiftblade (red and
+# white, 1/2, double strike) attacks Bot2, one Memnite attacks Ajani Resolute (loyalty 2) and a second Memnite attacks Bot2
+# and is blocked by Grizzly Bears. The Swiftblade, red as well as white, deals nothing; the colorless Memnites and the green
+# Bears deal their damage. After combat the blue Prodigal Sorcerer deals 1, and the red Lightning Bolt nothing. On turn 5 the
+# effect is over and the Swiftblade deals its 2 (CR 514.2).
+
+[Variant]
+Bot1: hand 10; maximum 40
+Bot2: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Boros Swiftblade
+Memnite
+Memnite
+Prodigal Sorcerer
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Gleemox x5
+Ajani Resolute
+Grizzly Bears
+Luminesce
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Boros Swiftblade.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Boros Swiftblade > Bot2; Memnite > Ajani Resolute; Memnite#2 > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Luminesce.Cast
+Bot2.Block(Grizzly Bears > Memnite#2)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Bot1.Graveyard = Memnite
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.End]
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Attack(Boros Swiftblade > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
