@@ -1,0 +1,45 @@
+# CR 702.37c, 702.37e, 708.2a. Icefeather Aven is cast face down for {3} from a Black Lotus: a nameless 2/2 with no
+# keywords and no creature types. With 3 red mana and {G} in the pool the morph cost {1}{G}{U} can't be paid for want of
+# one {U}; the Island then played gives it, and 2 red mana stay in the pool, so the cost took no more than it says. Face
+# up it is a 2/2 Bird Shaman with flying.
+
+[Bot1 Deck]
+Icefeather Aven
+Black Lotus x2
+Mox Emerald
+Island
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Icefeather Aven.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Subtypes = (absent)
+? Bot1.Battlefield..ProtectionFromSubtypes = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Battlefield.Icefeather Aven.Power = 2
+Bot1.Battlefield.Icefeather Aven.Toughness = 2
+Bot1.Battlefield.Icefeather Aven.Subtypes = Bird; Shaman
+Bot1.Battlefield.Icefeather Aven.Keywords = Flying; Morph
+Bot1.Battlefield.Icefeather Aven.FaceDown = (absent)
+Bot1.Battlefield.Icefeather Aven.FaceDownName = (absent)
