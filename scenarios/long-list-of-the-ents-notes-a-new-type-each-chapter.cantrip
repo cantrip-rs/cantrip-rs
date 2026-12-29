@@ -1,0 +1,73 @@
+# Long List of the Ents (CR 715.2, 603.7b): chapter I notes Bear; the next Bear spell this turn gets a counter, the second doesn't, nor
+# does the Memnite before it. Chapter II can't note Bear again; it notes Construct, and the Memnite that enters is 2/2. A
+# second Long List has noted nothing yet, so it can note Bear.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Mox Ruby
+Long List of the Ents
+Memnite
+Grizzly Bears
+Grizzly Bears
+Memnite
+Long List of the Ents
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Long List of the Ents.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears#1.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#2.Power = 2
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(Bear)
+Bot1.Modes(Construct)
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Long List of the Ents.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+
+[Expect]
+Bot1.Battlefield.Memnite#2.Power = 2
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Long List of the Ents#1.Counters.Lore = 3
+Bot1.Battlefield.Long List of the Ents#2.Counters.Lore = 1
