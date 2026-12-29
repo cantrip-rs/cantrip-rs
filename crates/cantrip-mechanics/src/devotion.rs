@@ -24,11 +24,27 @@ pub fn devotion(q: &dyn Query, player: PlayerId, color: Color) -> u32 {
     devotion_to_colors(q, player, ColorSet::of(color))
 }
 
+/// How much a permanent, `card` being the definition it has now, adds to each count of its controller's devotion besides its mana cost:
+/// "Your devotion to each color and each combination of colors is increased by one" (`PlayRule::DevotionIncreased`; Altar of the
+/// Pantheon). Read from its text, whatever has become of its abilities (CR 700.5a; the Altar's ruling of 2020-01-24: "If Altar of the
+/// Pantheon loses its abilities, you'll still get a bonus to your devotion").
+fn increase(cards: &CardTable, state: &GameState, id: ObjectId, card: CardId) -> u32 {
+    if !cards.any_play_rules {
+        return 0;
+    }
+    let rules = cards.texts_of(state, state.obj(id), card).flat_map(|text| cards.get(text).play_rules);
+    rules.map(|rule| if let PlayRule::DevotionIncreased(n) = rule { u32::from(*n) } else { 0 }).sum()
+}
+
 /// "Your devotion to [color 1] and [color 2]" (CR 700.5): the mana symbols that are any of `colors` among the mana costs of
-/// permanents `player` controls, counted now; a hybrid symbol of two of them ({W/B}) is one symbol and counts once. March of the
-/// Canonized prints it, and `devotion` is it for one color.
+/// permanents `player` controls, counted now, and what an effect increases it by (`increase`), once however many colors; a hybrid symbol
+/// of two of them ({W/B}) is one symbol and counts once. March of the Canonized prints it, and `devotion` is it for one color.
 pub fn devotion_to_colors(q: &dyn Query, player: PlayerId, colors: ColorSet) -> u32 {
-    q.permanents_of(player).into_iter().filter(|&id| counted(q.state(), id)).map(|id| q.mana_cost(id).symbols_among(colors)).sum()
+    q.permanents_of(player)
+        .into_iter()
+        .filter(|&id| counted(q.state(), id))
+        .map(|id| q.mana_cost(id).symbols_among(colors) + increase(q.card_table(), q.state(), id, q.chars(id).card))
+        .sum()
 }
 
 /// "Your devotion to [color]" or "to [color 1] and [color 2]" (CR 700.5) read by a static ability while the layers are applied:
@@ -44,7 +60,10 @@ pub fn devotion_in_layers(q: &dyn LayerQuery, player: PlayerId, colors: ColorSet
         .battlefield()
         .iter()
         .filter(|&&id| q.controller(id) == player && counted(state, id))
-        .map(|&id| mana_cost_of(&|card| q.cards().get(card), state.obj(id), &q.chars(id)).symbols_among(colors))
+        .map(|&id| {
+            let chars = q.chars(id);
+            mana_cost_of(&|card| q.cards().get(card), state.obj(id), &chars).symbols_among(colors) + increase(q.cards(), state, id, chars.card)
+        })
         .sum()
 }
 
