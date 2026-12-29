@@ -1,0 +1,8 @@
+{
+  "name": "Sporemound",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Fungus",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Landfall — Whenever a land you control enters, create a 1/1 green Saproling creature token."
+}
