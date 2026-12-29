@@ -1,0 +1,50 @@
+# Righteous Fury: Bot1's Memnite is tapped from attacking and Bot2's Diregraf Ghoul entered tapped; both are destroyed. Bot2's
+# Ornithopter is untapped and stays, and the tapped Moxes are no creatures. Two creatures: Bot1 gains 4 (20 -> 24).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Memnite
+Righteous Fury
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Diregraf Ghoul
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot2.Battlefield.Diregraf Ghoul.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Righteous Fury.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 19
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Sapphire
+Bot2.Battlefield = Mox Jet; Ornithopter
+Bot2.Graveyard = Diregraf Ghoul
