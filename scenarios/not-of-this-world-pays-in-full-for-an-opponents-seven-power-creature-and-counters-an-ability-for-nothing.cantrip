@@ -1,0 +1,88 @@
+# Not of This World (CR 601.2f, 701.6). Turn 4: Bot2's Electrolyze targets Bot1's Memnite and Bot2's own 7/7 Nezahal: a permanent
+# Bot1 controls, but no creature Bot1 controls with power 7, so the full {7} is owed. Turn 8: Bot2's Prodigal Sorcerer has its
+# ability target Bot1's 7/7 Nezahal: the ability is countered for nothing.
+
+[Bot1 Deck]
+Not of This World
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Nezahal, Primal Tide
+Island x20
+
+[Bot2 Deck]
+Nezahal, Primal Tide
+Black Lotus
+Black Lotus
+Black Lotus
+Electrolyze
+Prodigal Sorcerer
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Nezahal, Primal Tide.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Electrolyze.Cast
+Bot2.Divide(Bot1.Battlefield.Memnite: 1; Bot2.Battlefield.Nezahal, Primal Tide: 1)
+Bot2.Pass
+! Bot1.Hand.Not of This World.Cast(Mana: short)
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nezahal, Primal Tide.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Nezahal, Primal Tide)
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Not of This World.Cast(Stack.Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Nezahal, Primal Tide.Damage = 0
+Bot2.Battlefield.Prodigal Sorcerer.Tapped = true
