@@ -1,0 +1,5 @@
+{
+  "name": "Crypt of the Eternals",
+  "type": "Land",
+  "oracleText": "When this land enters, you gain 1 life.\n{T}: Add {C}.\n{1}, {T}: Add {U}, {B}, or {R}."
+}
