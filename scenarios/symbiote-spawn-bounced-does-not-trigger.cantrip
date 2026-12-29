@@ -1,0 +1,44 @@
+# Symbiote Spawn: its dies trigger does not happen when it leaves the battlefield another way (CR 700.4). Narrow Escape returns it to
+# hand instead; Bot1 gains 4 from Narrow Escape and Bot2 is not drained. Symbiote is paid by Black Lotus (three black) and Narrow Escape by
+# Mox Jet, Mox Pearl and Mox Sapphire.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Symbiote Spawn
+Narrow Escape
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Symbiote Spawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Narrow Escape.Cast(Bot1.Battlefield.Symbiote Spawn)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire
