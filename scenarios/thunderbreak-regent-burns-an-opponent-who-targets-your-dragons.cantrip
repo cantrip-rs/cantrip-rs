@@ -1,0 +1,67 @@
+# Thunderbreak Regent: "Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this
+# creature deals 3 damage to that player." Bot1's own Giant Growth does nothing; Bot2's Shock on the Regent and on Dragon
+# Whelp each deal 3, and a third Shock on the Regent 3 more.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Thunderbreak Regent
+Dragon Whelp
+Giant Growth
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Shock
+Shock
+Shock
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thunderbreak Regent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Thunderbreak Regent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Thunderbreak Regent)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Dragon Whelp)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 14
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Thunderbreak Regent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 11
