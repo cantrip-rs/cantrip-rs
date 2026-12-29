@@ -1,0 +1,43 @@
+# Planar Incision: an artifact is a legal target and returns with a +1/+1 counter; a Zombie token exiled by a second one
+# ceases to exist and does not return (CR 111.7).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Planar Incision
+Planar Incision
+Moan of the Unhallowed
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Moan of the Unhallowed.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token#2.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Planar Incision.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Planar Incision.Cast(Bot1.Battlefield.Zombie Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Mox Sapphire.Counters.PlusOnePlusOne = 1
+Exile =

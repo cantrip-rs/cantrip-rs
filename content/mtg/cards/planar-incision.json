@@ -1,0 +1,6 @@
+{
+  "name": "Planar Incision",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Exile target artifact or creature, then return it to the battlefield under its owner's control with a +1/+1 counter on it."
+}
