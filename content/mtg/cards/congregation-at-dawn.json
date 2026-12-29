@@ -1,0 +1,6 @@
+{
+  "name": "Congregation at Dawn",
+  "manaCost": "{G}{G}{W}",
+  "type": "Instant",
+  "oracleText": "Search your library for up to three creature cards, reveal them, then shuffle and put those cards on top in any order."
+}

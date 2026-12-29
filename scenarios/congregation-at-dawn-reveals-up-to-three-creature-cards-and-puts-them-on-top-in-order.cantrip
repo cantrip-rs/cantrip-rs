@@ -1,0 +1,36 @@
+# Congregation at Dawn: "Search your library for up to three creature cards, reveal them, then shuffle and put those cards on top in any
+# order." (CR 701.23, 401.4.) Bot1 is offered no noncreature card and no fourth; it takes three creatures and orders them.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Congregation at Dawn
+Mox Pearl
+Island x3
+Grizzly Bears
+Hill Giant
+Memnite
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Congregation at Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Grizzly Bears; Hill Giant; Memnite; Ornithopter)
+Bot1.Search(Grizzly Bears; Hill Giant; Memnite)
+Bot1.Arrange(Memnite; Grizzly Bears; Hill Giant)
+
+[Expect]
+Bot1.Library.Top = Memnite
+Bot1.Revealed = Grizzly Bears; Hill Giant; Memnite
+Bot1.Shuffles = 1
