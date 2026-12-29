@@ -1,0 +1,40 @@
+# Hada Freeblade declines its own counter on turn 1. On turn 3 Thalia, Guardian of Thraben (a Human Soldier, not an Ally) enters: Hada's "another
+# Ally you control enters" trigger must not fire, so Hada stays a 0/1 with no counter and nothing is left on the stack.
+
+[Bot1 Deck]
+Plains
+Hada Freeblade
+Thalia, Guardian of Thraben
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hada Freeblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Hada Freeblade.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Hada Freeblade.Power = 0
+Bot1.Battlefield.Thalia, Guardian of Thraben.Power = 2
+Stack.Count = 0
