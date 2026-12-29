@@ -1,0 +1,6 @@
+{
+  "name": "Call to Heel",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature to its owner's hand. Its controller draws a card."
+}
