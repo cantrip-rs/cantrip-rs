@@ -1,0 +1,6 @@
+{
+  "name": "Soul Read",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Counter target spell unless its controller pays {4}.\n• Draw two cards."
+}
