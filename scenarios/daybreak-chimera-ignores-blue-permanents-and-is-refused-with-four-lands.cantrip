@@ -1,0 +1,45 @@
+# Daybreak Chimera's cost falls only by your white devotion (CR 700.5). Bot1's Spectral Sailor is blue, so it does not count: the
+# Chimera still costs five. A break that counts blue devotion would make it cost four, and four lands (Island and three Plains
+# on turn seven) would then pay it. The refusal is the check.
+
+[Bot1 Deck]
+Island
+Spectral Sailor
+Daybreak Chimera
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Daybreak Chimera.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
