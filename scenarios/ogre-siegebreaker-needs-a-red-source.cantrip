@@ -1,0 +1,45 @@
+# Ogre Siegebreaker's ability costs {2}{B}{R}. Wall of Stone was dealt 4 damage in combat and Bot1 has four untapped sources, none of
+# them red: the ability cannot be paid.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Ogre Siegebreaker
+Swamp
+Island x30
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Wall of Stone
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ogre Siegebreaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ogre Siegebreaker)
+Bot2.Block(Wall of Stone > Ogre Siegebreaker)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Wall of Stone.Damage = 4
+! Bot1.Battlefield.Ogre Siegebreaker.Activate(Bot2.Battlefield.Wall of Stone; Mana: short)
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Toughness = 8
+Turn = 3
