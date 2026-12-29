@@ -1,0 +1,36 @@
+# "Target player" may be Bot1 itself. Whetwheel, turned face up on turn 1, is an artifact and no creature, so its {T}
+# ability may be used at once (CR 302.6); with X = 1 it mills one card. Of 20 cards 7 were in the opening hand, so 12
+# are left.
+
+[Bot1 Deck]
+Whetwheel
+Black Lotus x2
+Mox Ruby
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Whetwheel.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Whetwheel.Activate(X: 1; Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Graveyard = Island; Black Lotus; Black Lotus
+Bot2.Library.Count = 13
+Bot1.Mana =
