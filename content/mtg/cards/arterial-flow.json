@@ -1,0 +1,6 @@
+{
+  "name": "Arterial Flow",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life."
+}
