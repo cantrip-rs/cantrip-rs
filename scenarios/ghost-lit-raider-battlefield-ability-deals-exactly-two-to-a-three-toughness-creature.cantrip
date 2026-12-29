@@ -1,0 +1,51 @@
+# Ghost-Lit Raider's {2}{R}, {T} ability deals exactly 2 to the 0/3 Phyrexian Walker: it survives with 2 damage marked, and the
+# Raider is tapped by the ability (CR 120.3, 602.2). Three Moxen pay the three mana, the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Ghost-Lit Raider
+Phyrexian Walker
+Plains x20
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ghost-Lit Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Ghost-Lit Raider.Activate(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Ghost-Lit Raider.Tapped = true
+Bot1.Graveyard =
+Stack.Count = 0
