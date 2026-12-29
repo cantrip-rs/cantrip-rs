@@ -1,0 +1,62 @@
+# Kavu Monarch ({2}{R}{R}, 3/3) is cast on turn 7. On turn 9 Kavu Glider ({2}{R}, 2/1 Kavu) enters: the Monarch's trigger puts a +1/+1 counter on it
+# (3/3 to 4/4). The Glider has trample from the Monarch's static ability.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Swamp
+Kavu Monarch
+Kavu Glider
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kavu Monarch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Kavu Glider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kavu Monarch.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kavu Monarch.Power = 4
+Bot1.Battlefield.Kavu Glider.Power = 2
+Bot1.Battlefield.Kavu Glider.Keywords = Trample
+Stack.Count = 0
