@@ -1,0 +1,49 @@
+# Root-Kin Ally's pump ("Tap two untapped creatures you control") is refused on turn 7 while only Root-Kin Ally itself is untapped: both Memnites were
+# tapped to convoke it. Every other part of the activation is legal (no mana), so the refusal tests only the two-creature tap cost (CR 602.2b).
+
+[Bot1 Deck]
+Root-Kin Ally
+Forest
+Forest
+Island
+Island
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Root-Kin Ally.Cast(Convoke: Memnite#1, Memnite#2)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Root-Kin Ally.Activate(Cost: short)
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Root-Kin Ally.Power = 3
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true

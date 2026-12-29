@@ -1,0 +1,59 @@
+# Root-Kin Ally ({4}{G}{G}, convoke; "Tap two untapped creatures you control: this creature gets +2/+2 until end of turn"): on turn 9 Bot1 pays GG
+# with two Forests, three generic with Islands and one with Memnite#1 (CR 702.51a). Only Root-Kin Ally and Memnite#2 are untapped, so exactly two
+# creatures can pay the tap cost, and Root-Kin Ally is 5/5 until end of turn.
+
+[Bot1 Deck]
+Root-Kin Ally
+Forest
+Forest
+Island
+Island
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Root-Kin Ally.Cast(Convoke: Memnite#1)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Root-Kin Ally.Activate
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Battlefield.Root-Kin Ally.Power = 5
+Bot1.Battlefield.Root-Kin Ally.Toughness = 5
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot2.Life = 20
