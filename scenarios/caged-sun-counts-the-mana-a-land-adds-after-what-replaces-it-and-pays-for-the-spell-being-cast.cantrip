@@ -1,0 +1,59 @@
+# Caged Sun sees the mana a land's ability adds, whatever replaced what it would have produced (CR 106.12b, 605.1b): with black chosen and
+# Infernal Darkness ("If a land is tapped for mana, it produces {B} instead of any other type"), an Island adds {B} and the Sun one more,
+# at once (CR 605.4a), so an Island tapped while Night's Whisper, {1}{B}, is being cast pays for all of it. The upkeep of turn 5 takes 1 life.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Caged Sun
+Infernal Darkness
+Island
+Night's Whisper
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Caged Sun.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Infernal Darkness.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.PayCost
+[T5 Bot1.Main1]
+? Bot1.Mana =
+Bot1.Hand.Island.Play
+Bot1.Hand.Night's Whisper.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Mana =
+Bot1.Graveyard = Night's Whisper; Black Lotus
+Bot1.Life = 17

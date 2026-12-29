@@ -1,0 +1,47 @@
+# Caged Sun and a land's ability that used the stack: Crumbling Vestige's "When this land enters, add one mana of any color" is no mana
+# ability, but Caged Sun's trigger, which triggers "from mana being added to a player's mana pool", is one (CR 605.1b): it resolves at once (CR
+# 605.4a), so with green chosen Bot1 has {G}{G} and nothing is on the stack. The second Vestige, on turn 3, adds {R}, not the chosen color,
+# and Caged Sun adds nothing.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Caged Sun
+Crumbling Vestige
+Crumbling Vestige
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Caged Sun.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Hand.Crumbling Vestige.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+? Bot1.Mana = {G}{G}
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Crumbling Vestige.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+
+[Expect]
+Bot1.Mana = {R}
+Stack.Count = 0

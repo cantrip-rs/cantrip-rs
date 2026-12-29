@@ -1,0 +1,77 @@
+# Caged Sun: "As this artifact enters, choose a color. Creatures you control of the chosen color get +1/+1. Whenever a land's ability causes you
+# to add one or more mana of the chosen color, add an additional one mana of that color." Bot1 chooses green: Llanowar Elves is a 2/2, Memnite
+# (colorless) and Bot2's Llanowar Elves stay as they are. A Gleemox, no land, adds {G} alone, and so do the Elves. Gaea's Cradle adds {G}{G}
+# for two creatures and one more for both; Forest enchanted by Utopia Sprawl adds {G}, the Sun one, and the Aura's {G} is no land's; a Plains
+# adds {W}. All of it is there with nothing on the stack (the ruling of 2022-06-10; CR 605.4a). Bot2's Forest adds Bot2 {G} and nobody more.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Caged Sun
+Gaea's Cradle
+Memnite
+Llanowar Elves
+Utopia Sprawl
+Forest
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Caged Sun.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gaea's Cradle.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {G}
+? Bot1.Mana =
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Gaea's Cradle.Activate
+? Bot1.Mana = {G}{G}{G}
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Utopia Sprawl.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}{G}
+[T7 Bot1.Main2]
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Mana = {G}
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+
+[Expect]
+Bot1.Mana = {W}
+Bot1.Battlefield.Caged Sun.ChosenColor = Green

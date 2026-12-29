@@ -1,0 +1,73 @@
+# "A land's ability" is any ability of a permanent that is a land. Ashaya makes Bot1's creatures Forest lands, so when Blood Pet
+# sacrifices itself for {B}, its ability is a land's as it last was on the battlefield (CR 608.2h): Caged Sun, which chose black, adds one
+# more. Turn 9: March of the Machines makes the Sun a creature, so a land too, and now its own ability is a land's that adds {B}: the
+# next Blood Pet's {B} triggers it, and each {B} it adds triggers it again. Nobody has priority between them and nothing ends it: a loop
+# of mandatory actions, a draw (CR 104.4b), here at a low event limit (docs/rules-exceptions.md, RX-1).
+
+[Event Limit]
+10000
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Black Lotus
+Caged Sun
+Blood Pet
+Ashaya, Soul of the Wild
+Blood Pet
+March of the Machines
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Caged Sun.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Blood Pet.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Ashaya, Soul of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Blood Pet.Activate(Ability: Sacrifice)
+? Bot1.Mana = {B}{B}
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Blood Pet.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.March of the Machines.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caged Sun.Types = Artifact; Land; Creature
+Bot1.Battlefield.Blood Pet.Activate(Ability: Sacrifice)
+
+[Expect]
+Result = Draw
+DrawReason = EventLimit
+Turn = 9
