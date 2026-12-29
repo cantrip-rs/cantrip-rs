@@ -1,0 +1,74 @@
+# Go-Shintai of Ancient Wars with two Shrines deals 2 to Bot2; a creature is not a legal target. At turn 3 Bot2 destroys
+# Bot1's other Shrine in response to the reflexive ability, so only 1 is dealt: X is counted as it resolves. At turn 7 Bot1 declines to pay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Ruby
+Go-Shintai of Ancient Wars
+Sanctum of Tranquil Light
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Disenchant
+Plains x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Go-Shintai of Ancient Wars.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanctum of Tranquil Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+! Bot1.Target(Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Sanctum of Tranquil Light)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Go-Shintai of Ancient Wars.Keywords = FirstStrike
