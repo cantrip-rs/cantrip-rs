@@ -1,0 +1,37 @@
+# Artificial Evolution (CR 612.2) turns "Wolf" into "Elf" in Packsong Pup's text: a Llanowar Elves now satisfies "another Elf
+# or Werewolf" and the Pup gets its counter at Bot1's combat.
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Black Lotus
+Mox Sapphire
+Packsong Pup
+Llanowar Elves
+Artificial Evolution
+Forest x14
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Packsong Pup.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Packsong Pup)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wolf)
+Bot1.Modes(Elf)
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Packsong Pup.Counters.PlusOnePlusOne = 1

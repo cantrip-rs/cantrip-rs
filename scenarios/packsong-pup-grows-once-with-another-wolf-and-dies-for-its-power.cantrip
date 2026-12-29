@@ -1,0 +1,46 @@
+# Packsong Pup: "At the beginning of combat on your turn, if you control another Wolf or Werewolf, put a +1/+1 counter" - one counter
+# even with two other Wolves (its ruling) - and not on Bot2's turn. "When this creature dies, you gain life equal to its
+# power": a 2/2 Pup killed by Shock gains 2.
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Black Lotus
+Packsong Pup
+Timber Wolves
+Timber Wolves
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Packsong Pup.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Timber Wolves#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Timber Wolves.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Packsong Pup.Power = 2
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Packsong Pup.Counters.PlusOnePlusOne = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Packsong Pup)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Packsong Pup; Black Lotus; Black Lotus
+Bot1.Life = 22

@@ -1,0 +1,32 @@
+# Packsong Pup's "another Wolf or Werewolf" you control: the Pup is a Wolf itself and Bot2 has a Wolf, but Bot1 controls no other
+# (CR 603.4), so nothing triggers at Bot1's combat.
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Packsong Pup
+Forest x14
+
+[Bot2 Deck]
+Mox Emerald
+Timber Wolves
+Forest x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Timber Wolves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Packsong Pup.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Packsong Pup.Counters.PlusOnePlusOne = (absent)
