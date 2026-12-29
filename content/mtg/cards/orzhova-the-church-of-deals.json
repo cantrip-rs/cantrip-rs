@@ -1,0 +1,5 @@
+{
+  "name": "Orzhova, the Church of Deals",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{3}{W}{B}, {T}: Target player loses 1 life and you gain 1 life."
+}
