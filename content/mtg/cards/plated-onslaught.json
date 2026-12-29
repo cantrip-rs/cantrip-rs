@@ -1,0 +1,6 @@
+{
+  "name": "Plated Onslaught",
+  "manaCost": "{3}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nCreatures you control get +2/+1 until end of turn."
+}

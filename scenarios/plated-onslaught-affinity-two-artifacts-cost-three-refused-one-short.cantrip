@@ -1,0 +1,58 @@
+# Plated Onslaught: "Affinity for artifacts" (CR 702.41a) and "Creatures you control get +2/+1 until end of turn" (CR 611.2a).
+# Turn 1 Bot1 casts two Moxen and taps one for the {W} of Crowd of True Believers. Turn 3 two Moxen are in play: the cost is
+# {3}{W}{W} less two, {1}{W}{W}, three in all, and the two Moxen are refused. A Plains makes three, paid exactly (pool empty).
+# Bot1's Crowd becomes 3/3 until end of turn and is back to 1/2 on turn 5; Bot2's Crowd (Bot2's, so not counted) stays 1/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Crowd of True Believers
+Plated Onslaught
+Plains
+Plains
+Plains
+Plains x18
+
+[Bot2 Deck]
+Plains
+Crowd of True Believers
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crowd of True Believers.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Crowd of True Believers.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Plated Onslaught.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Plated Onslaught.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crowd of True Believers.Power = 3
+? Bot1.Battlefield.Crowd of True Believers.Toughness = 3
+? Bot2.Battlefield.Crowd of True Believers.Power = 1
+? Bot2.Battlefield.Crowd of True Believers.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Crowd of True Believers.Power = 1
+? Bot1.Battlefield.Crowd of True Believers.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Crowd of True Believers.Power = 1
+Bot1.Battlefield.Crowd of True Believers.Toughness = 2
+Bot2.Battlefield.Crowd of True Believers.Power = 1
