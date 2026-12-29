@@ -1,0 +1,47 @@
+# Stromkirk Mentor: "another target Vampire you control" refuses Bot2's Child of Night, Bot1's Grizzly Bears and the Mentor itself, and
+# takes one of Bot1's two other Vampires.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Stromkirk Mentor
+Vampire Nighthawk
+Child of Night
+Grizzly Bears
+Island x20
+[Bot2 Deck]
+Child of Night
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Child of Night)
+Bot1.Hand.Vampire Nighthawk.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Child of Night.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Stromkirk Mentor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Child of Night)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Stromkirk Mentor)
+Bot1.Target(Bot1.Battlefield.Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Vampire Nighthawk.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Stromkirk Mentor.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Child of Night.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0

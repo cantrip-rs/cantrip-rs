@@ -1,0 +1,74 @@
+# Mounted Dreadknight (5/4) is on the battlefield from turn 9. Stromkirk Mentor enters on turn 11 and its trigger gives the Dreadknight its one
+# counter (6/5). Then Bot1 Bolts its own Mentor (4/2): the Mentor dies, and its dying does nothing, so the Dreadknight keeps exactly one counter.
+
+[Bot1 Deck]
+Mountain x5
+Mounted Dreadknight
+Swamp
+Stromkirk Mentor
+Lightning Bolt
+Swamp x19
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Hand.Mounted Dreadknight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Stromkirk Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Stromkirk Mentor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mounted Dreadknight.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mounted Dreadknight.Power = 6
+Bot1.Battlefield.Stromkirk Mentor = (absent)
+Stack.Count = 0

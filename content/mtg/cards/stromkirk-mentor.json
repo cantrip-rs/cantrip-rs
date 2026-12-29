@@ -1,0 +1,8 @@
+{
+  "name": "Stromkirk Mentor",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Vampire Soldier",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, put a +1/+1 counter on another target Vampire you control."
+}

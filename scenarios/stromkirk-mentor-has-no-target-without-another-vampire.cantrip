@@ -1,0 +1,46 @@
+# Stromkirk Mentor ({3}{B}, 4/2) is cast on turn 7 with no other Vampire under Bot1's control. Its enters trigger has no legal target and
+# is removed (CR 603.3d): no counter is placed on anything, and the Mentor is a 4/2.
+
+[Bot1 Deck]
+Swamp x4
+Stromkirk Mentor
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Stromkirk Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stromkirk Mentor.Power = 4
+Bot1.Battlefield.Stromkirk Mentor.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0
