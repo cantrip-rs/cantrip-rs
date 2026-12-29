@@ -1,0 +1,8 @@
+{
+  "name": "Expendable Lackey",
+  "manaCost": "{U}",
+  "type": "Creature — Human Citizen",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{U}, Exile this card from your graveyard: Create a 1/1 blue Fish creature token with \"This token can't be blocked.\" Activate only as a sorcery."
+}
