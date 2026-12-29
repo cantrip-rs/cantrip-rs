@@ -1,0 +1,6 @@
+{
+  "name": "Narrow Escape",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Return target permanent you control to its owner's hand. You gain 4 life."
+}
