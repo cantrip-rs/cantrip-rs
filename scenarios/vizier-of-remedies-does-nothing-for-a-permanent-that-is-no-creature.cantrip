@@ -1,0 +1,55 @@
+# Soul Snuffers puts a -1/-1 counter on Mutavault, animated that turn, and on itself. On turn 3 Bot1 has Vizier of
+# Remedies and proliferates with Steady Progress: Mutavault is no creature then and gets a second counter, Soul
+# Snuffers gets none.
+
+[Bot1 Deck]
+Black Lotus x4
+Mutavault
+Soul Snuffers
+Vizier of Remedies
+Steady Progress
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Soul Snuffers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mutavault.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mutavault.Counters.MinusOneMinusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vizier of Remedies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Steady Progress.Cast
+Bot1.Target(Bot1.Battlefield.Mutavault; Bot1.Battlefield.Soul Snuffers)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mutavault.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Soul Snuffers.Counters.MinusOneMinusOne = 1

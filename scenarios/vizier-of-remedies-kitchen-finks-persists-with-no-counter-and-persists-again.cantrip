@@ -1,0 +1,56 @@
+# Kitchen Finks dies to a Lightning Bolt twice. Persist returns it with a -1/-1 counter, and Vizier of Remedies
+# applies as it enters: it has none, so the second death returns it too. It gained 2 life three times: 26.
+
+[Bot1 Deck]
+Black Lotus x3
+Vizier of Remedies
+Kitchen Finks
+Lightning Bolt x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vizier of Remedies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kitchen Finks.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kitchen Finks)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot1.Battlefield.Kitchen Finks.Counters.MinusOneMinusOne = (absent)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kitchen Finks)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Kitchen Finks.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Kitchen Finks.Power = 3

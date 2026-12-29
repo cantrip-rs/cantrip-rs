@@ -1,0 +1,39 @@
+# Vizier of Remedies is a creature you control too. Bot2's Soul Snuffers would put one -1/-1 counter on it, and it
+# gets none; Bot2's own Soul Snuffers get theirs.
+
+[Bot1 Deck]
+Black Lotus
+Vizier of Remedies
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Soul Snuffers
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vizier of Remedies.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Soul Snuffers.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Vizier of Remedies.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Soul Snuffers.Counters.MinusOneMinusOne = 1
