@@ -1,0 +1,57 @@
+# Citizen V, Helmut Zemo: "Villain" is a creature type a text change reaches (CR 612.2). Artificial Evolution changes Villain to Goblin on
+# Citizen V, so the life from Ajani's Welcome puts a counter on Raging Goblin, which is no Villain. Citizen V is a Goblin itself then.
+
+[Bot1 Deck]
+Black Lotus
+Citizen V, Helmut Zemo
+Mox Sapphire
+Artificial Evolution
+Mox Pearl
+Ajani's Welcome
+Mountain
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Citizen V, Helmut Zemo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Citizen V, Helmut Zemo)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Villain)
+Bot1.Modes(Goblin)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 2
+Bot1.Battlefield.Raging Goblin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Citizen V, Helmut Zemo.Power = 3
+Bot1.Battlefield.Citizen V, Helmut Zemo.Toughness = 3
+Bot1.Battlefield.Citizen V, Helmut Zemo.Counters.PlusOnePlusOne = 1

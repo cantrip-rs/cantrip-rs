@@ -1,0 +1,71 @@
+# Citizen V, Helmut Zemo (CR 109.2): "each Villain you control". Bot1 gains 1 life from Ajani's Welcome as Ornithopter enters: Citizen V and
+# Bot1's Common Crook (a Villain) get a counter each; Ornithopter (no Villain) and Bot2's Common Crook get none.
+
+[Bot1 Deck]
+Black Lotus
+Citizen V, Helmut Zemo
+Black Lotus
+Common Crook
+Mox Pearl
+Ajani's Welcome
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Common Crook
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Citizen V, Helmut Zemo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Common Crook.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Common Crook.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Citizen V, Helmut Zemo.Power = 3
+Bot1.Battlefield.Citizen V, Helmut Zemo.Toughness = 3
+Bot1.Battlefield.Citizen V, Helmut Zemo.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Common Crook.Power = 3
+Bot1.Battlefield.Common Crook.Toughness = 3
+Bot1.Battlefield.Common Crook.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Common Crook.Power = 2
+Bot2.Battlefield.Common Crook.Toughness = 2
+Bot2.Battlefield.Common Crook.Counters.PlusOnePlusOne = (absent)
