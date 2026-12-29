@@ -1,0 +1,37 @@
+# Persecute (2BB) is cast on turn 1 with a Swamp, Black Lotus (BBB) and one more Swamp mana. Bot1 chooses red as it resolves; Bot2's
+# hand of seven holds two red Pardic Swordsmiths, which are revealed and discarded together (CR 105.1, 701.9b). Bot2 keeps the
+# colorless Memnite and four Islands: five cards; the graveyard holds the two discards.
+
+[Bot1 Deck]
+Black Lotus
+Persecute
+Swamp
+Island x4
+Island x30
+
+[Bot2 Deck]
+Pardic Swordsmith
+Pardic Swordsmith
+Memnite
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Persecute.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Revealed = Island; Island; Island; Island; Memnite; Pardic Swordsmith; Pardic Swordsmith
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2
