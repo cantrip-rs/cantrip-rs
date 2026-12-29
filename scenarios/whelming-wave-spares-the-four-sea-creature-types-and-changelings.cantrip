@@ -1,0 +1,98 @@
+# Whelming Wave: "Return all creatures to their owners' hands except for Krakens, Leviathans, Octopuses, and Serpents." Bot1's
+# Memnite and Bot2's Grizzly Bears go back; a Kraken Hatchling, Caelorna (Octopus), a Biolume Egg (Serpent), Charix
+# (Leviathan) and a Universal Automaton (a changeling has all four types, CR 702.73a) stay.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Kraken Hatchling
+Caelorna, Coral Tyrant
+Biolume Egg
+Mox Sapphire
+Memnite
+Island
+Island
+Island
+Whelming Wave
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Charix, the Raging Isle
+Universal Automaton
+Grizzly Bears
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kraken Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Caelorna, Coral Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Biolume Egg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Charix, the Raging Isle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whelming Wave.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Hand = Grizzly Bears; Island; Island; Island; Island
+Bot1.Battlefield.Kraken Hatchling.Power = 0
+Bot1.Battlefield.Caelorna, Coral Tyrant.Power = 0
+Bot1.Battlefield.Biolume Egg.Power = 0
+Bot2.Battlefield = Charix, the Raging Isle; Universal Automaton

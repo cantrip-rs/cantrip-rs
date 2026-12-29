@@ -1,0 +1,6 @@
+{
+  "name": "Whelming Wave",
+  "manaCost": "{2}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return all creatures to their owners' hands except for Krakens, Leviathans, Octopuses, and Serpents."
+}
