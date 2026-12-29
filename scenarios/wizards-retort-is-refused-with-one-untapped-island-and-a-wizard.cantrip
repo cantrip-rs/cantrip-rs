@@ -1,0 +1,42 @@
+# Wizard's Retort {1}{U}{U} with a Wizard costs {1}{U}: with only one untapped Island Bot1 cannot cast it, so Bot2's Lightning Bolt resolves and Bot1 goes to 17.
+
+[Bot1 Deck]
+Island
+Ceta Disciple
+Wizard's Retort
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Hand.Wizard's Retort.Cast(Stack.Lightning Bolt; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
