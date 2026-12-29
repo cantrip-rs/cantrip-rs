@@ -1,0 +1,80 @@
+# Generous Pup: "Whenever one or more +1/+1 counters are put on this creature, put a +1/+1 counter on each other creature you
+# control. This ability triggers only once each turn." Abzan Charm puts two at once on the Pup: one trigger, one counter each on
+# the others (ruling). A Bond Beetle's counter the same turn triggers nothing; the next turn's Beetle triggers again. Bot2's
+# creature is never affected, and the Pup stays untapped as it attacks (vigilance).
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Generous Pup
+Grizzly Bears
+Abzan Charm
+Bond Beetle
+Bond Beetle
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Generous Pup.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abzan Charm.Cast
+Bot1.Modes(Distribute two)
+Bot1.Target(Bot1.Battlefield.Generous Pup)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Generous Pup.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Generous Pup > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Generous Pup.Tapped = false
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bond Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Generous Pup)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bond Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Generous Pup)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Generous Pup.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Generous Pup.Keywords = Vigilance
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

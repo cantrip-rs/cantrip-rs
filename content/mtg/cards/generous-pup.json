@@ -1,0 +1,11 @@
+{
+  "name": "Generous Pup",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhenever one or more +1/+1 counters are put on this creature, put a +1/+1 counter on each other creature you control. This ability triggers only once each turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
