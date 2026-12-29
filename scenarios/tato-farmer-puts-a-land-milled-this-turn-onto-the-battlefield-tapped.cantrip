@@ -1,0 +1,67 @@
+# Tato Farmer: Forest's landfall rad counters are declined. Thought Scour mills Bot2's Island and Mountain on turn 1 and its Swamp
+# and Memnite on turn 3: only this turn's are targets, and only the land. Bot1's Mountain, put into the graveyard by
+# Consider's surveil, was not milled (ruling). The Swamp comes in tapped under Bot1's control; its landfall gives two rad
+# counters.
+
+[Bot1 Deck]
+Gleemox x4
+Tato Farmer
+Forest
+Thought Scour
+Thought Scour
+Consider
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x7
+Island
+Mountain
+Island
+Swamp
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Tato Farmer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Rad = (absent)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Mountain)
+! Bot1.Battlefield.Tato Farmer.Activate(Bot1.Graveyard.Mountain)
+! Bot1.Battlefield.Tato Farmer.Activate(Bot2.Graveyard.Mountain)
+! Bot1.Battlefield.Tato Farmer.Activate(Bot2.Graveyard.Memnite)
+Bot1.Battlefield.Tato Farmer.Activate(Bot2.Graveyard.Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Battlefield.Tato Farmer.Tapped = true
+Bot1.Battlefield.Tato Farmer.Toughness = 4
+Bot1.Rad = 2
+Bot2.Graveyard.Count = 4
