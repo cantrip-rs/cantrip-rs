@@ -1,0 +1,52 @@
+# Burning Sun's Fury ({1}{R}, convoke, up to two target creatures each get +2/+0 and gain haste): on turn 3 Bot1 pays R with the Mountain and
+# the {1} with Memnite#2 tapped for convoke (CR 702.51a). Memnite#3 was cast this turn and gets haste, so it attacks alone for 3 (20 to 17);
+# Memnite#1 is the other target and becomes a 3/1 too.
+
+[Bot1 Deck]
+Burning Sun's Fury
+Mountain
+Memnite
+Memnite
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Burning Sun's Fury.Cast(Convoke: Memnite#2)
+! Bot1.Target(Bot1.Battlefield.Memnite#1; Bot1.Battlefield.Memnite#2; Bot1.Battlefield.Memnite#3)
+Bot1.Target(Bot1.Battlefield.Memnite#3; Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#3 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Memnite#1.Power = 3
+Bot1.Battlefield.Memnite#1.Toughness = 1
+Bot1.Battlefield.Memnite#2.Tapped = true
