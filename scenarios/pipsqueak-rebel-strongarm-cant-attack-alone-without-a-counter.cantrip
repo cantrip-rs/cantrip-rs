@@ -1,0 +1,33 @@
+# Pipsqueak, Rebel Strongarm ({2}{W}, 4/4): "can't attack alone unless he has a +1/+1 counter on him." Pipsqueak has no counter, so
+# attacking with him alone is refused (CR 508.1c); with Ornithopter (0/2 flying, no power) attacking too it is legal, and Bot2 takes 4.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Pipsqueak, Rebel Strongarm
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pipsqueak, Rebel Strongarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Pipsqueak, Rebel Strongarm > Bot2; Alone: yes)
+Bot1.Attack(Pipsqueak, Rebel Strongarm > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pipsqueak, Rebel Strongarm.Tapped = true
+Bot1.Battlefield.Pipsqueak, Rebel Strongarm.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 16

@@ -1,0 +1,45 @@
+# Pipsqueak, Rebel Strongarm: with a +1/+1 counter on him the restriction does not apply, so he attacks alone. Basri's Solidarity
+# ({1}{W}) on turn 3 puts one counter on him (5/5), and he attacks by himself for 5; Bot2 has no creature to block with.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Pipsqueak, Rebel Strongarm
+Basri's Solidarity
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pipsqueak, Rebel Strongarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Basri's Solidarity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pipsqueak, Rebel Strongarm > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pipsqueak, Rebel Strongarm.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Pipsqueak, Rebel Strongarm.Power = 5
+Bot2.Life = 15
