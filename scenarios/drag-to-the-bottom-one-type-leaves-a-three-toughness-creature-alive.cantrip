@@ -1,0 +1,52 @@
+# Drag to the Bottom: Bot1 has only Swamps, one basic land type, so each creature gets -2/-2 and Bot2's Spectral Bears (3/3) is 1/1.
+# Bot2 has a Forest and an Island. On turn 8 the Bears are 3/3 again.
+
+[Bot1 Deck]
+Drag to the Bottom
+Swamp x10
+
+[Bot2 Deck]
+Spectral Bears
+Forest
+Island
+Forest x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest#1.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Drag to the Bottom.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Spectral Bears.Power = 1
+? Bot2.Battlefield.Spectral Bears.Toughness = 1
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Spectral Bears.Power = 3
+Bot2.Battlefield.Spectral Bears.Toughness = 3
