@@ -1,0 +1,8 @@
+{
+  "name": "Flowstone Giant",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Giant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{R}: This creature gets +2/-2 until end of turn."
+}
