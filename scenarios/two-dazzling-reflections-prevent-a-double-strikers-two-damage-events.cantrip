@@ -1,0 +1,46 @@
+# Two Dazzling Reflections on the same creature (the ruling): only one applies to the next damage, the other to the damage
+# after it. Bot2's Fencing Ace deals none of its two, and Bot1 gains 1 twice: 22.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dazzling Reflection
+Dazzling Reflection
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Fencing Ace
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Fencing Ace.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fencing Ace > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Dazzling Reflection#1.Cast(Fencing Ace)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dazzling Reflection.Cast(Fencing Ace)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 22

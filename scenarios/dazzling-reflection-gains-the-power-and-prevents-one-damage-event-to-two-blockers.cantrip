@@ -1,0 +1,46 @@
+# Dazzling Reflection: "You gain life equal to target creature's power. The next time that creature would deal damage this
+# turn, prevent that damage." Bot2's Trained Armodon (3/3) is blocked by two Memnites; Bot1 gains 3, and the Armodon's one combat
+# damage event, to both Memnites at once, is all prevented: both live.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Black Lotus
+Dazzling Reflection
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Trained Armodon
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Trained Armodon > Bot1)
+Bot1.Block(Memnite#1 > Trained Armodon; Memnite#2 > Trained Armodon)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dazzling Reflection.Cast(Trained Armodon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot2.Battlefield = Trained Armodon

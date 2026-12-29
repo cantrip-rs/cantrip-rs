@@ -1,0 +1,54 @@
+# Dazzling Reflection prevents the next damage of any kind, this turn only. Cast on Bot2's Prodigal Sorcerer (1/1) on turn 3 it
+# gains 1 (21), and its unused effect ends with the turn: on turn 4 the Sorcerer's ability deals Bot1 1 (20). On turn 6 a second
+# Reflection, in response to the ability, gains 1 and prevents its damage (21).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dazzling Reflection
+Dazzling Reflection
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Dazzling Reflection#1.Cast(Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T6 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dazzling Reflection.Cast(Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
