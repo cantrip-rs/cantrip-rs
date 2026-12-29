@@ -1,0 +1,44 @@
+# Mysterious Egg, "Whenever this creature mutates, put a +1/+1 counter on it.": on turn 1 the Egg is cast with Mox Pearl's mana.
+# Ornithopter (cost 0) is the second creature, so "each creature" would reach it. On turn 5 Cubwarden mutates onto it for {2}{W}{W}, paid exactly by four sources (the pool is empty after), and the merged
+# creature's trigger (the Egg's ability) puts a counter on the merged permanent (CR 702.140d).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Plains
+Plains
+Mysterious Egg
+Cubwarden
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mysterious Egg.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cubwarden.Cast(Mysterious Egg; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cubwarden.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
