@@ -1,0 +1,8 @@
+{
+  "name": "Imperial Subduer",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Samurai",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever a Samurai or Warrior you control attacks alone, tap target creature you don't control."
+}
