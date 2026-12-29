@@ -1,0 +1,43 @@
+# Cradle to Grave: "nonblack" is read as the spell now says it. Bot2 changes black to white with Sleight of Mind, so
+# "nonwhite" no longer fits its Savannah Lions, and the spell does nothing (CR 612.1, 608.2b).
+
+[Bot1 Deck]
+Cradle to Grave
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Mox Pearl
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cradle to Grave.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sleight of Mind.Cast(Stack.Cradle to Grave)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(Black)
+Bot2.Colors(White)
+[T2 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot1.Graveyard = Cradle to Grave
