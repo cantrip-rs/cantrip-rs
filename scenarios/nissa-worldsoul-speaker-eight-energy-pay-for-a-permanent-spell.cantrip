@@ -1,0 +1,60 @@
+# With seven energy Colossal Dreadmaw is refused: one short. With nine it is refused on Bot2's turn (CR 307.1), and an instant is refused on turn 7,
+# when Colossal Dreadmaw is cast for eight without any mana (CR 118.9).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Nissa, Worldsoul Speaker
+Aether Hub
+Mox Sapphire
+Tune the Narrative
+Tune the Narrative
+Tune the Narrative
+Colossal Dreadmaw
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nissa, Worldsoul Speaker.Cast
+Bot1.Hand.Aether Hub.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 7
+! Bot1.Hand.Colossal Dreadmaw.Cast(Ability: Pay eight; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 9
+[T6 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Colossal Dreadmaw.Cast(Ability: Pay eight)
+[T7 Bot1.Main1]
+! Bot1.Hand.Shock.Cast(Bot2; Ability: Pay eight)
+Bot1.Hand.Colossal Dreadmaw.Cast(Ability: Pay eight)
+? Bot1.Energy = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Colossal Dreadmaw.Power = 6
+Bot1.Mana =
