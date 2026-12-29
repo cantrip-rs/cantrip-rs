@@ -1,0 +1,8 @@
+{
+  "name": "Zurzoth, Chaos Rider",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Devil",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever an opponent draws their first card each turn, if it's not their turn, you create a 1/1 red Devil creature token with \"When this token dies, it deals 1 damage to any target.\"\nWhenever one or more Devils you control attack one or more players, you and those players each draw a card, then discard a card at random."
+}

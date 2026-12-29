@@ -1,0 +1,65 @@
+# Zurzoth: Artificial Evolution changes "Devil" to "Goblin" on it (CR 612.2): Bot2's first card drawn on Bot1's turn makes a
+# Goblin token, and Raging Goblin attacking is one of the Goblins that makes both players draw and discard. On turn 5 it attacks
+# Bot2's planeswalker, no player: nothing triggers (ruling).
+
+[Bot1 Deck]
+Gleemox x3
+Zurzoth, Chaos Rider
+Artificial Evolution
+Raging Goblin
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Thought Scour
+Black Lotus
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Zurzoth, Chaos Rider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Zurzoth, Chaos Rider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Devil)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Attack(Raging Goblin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+? Bot2.Graveyard.Count = 5
+[T5 Bot1.Main1]
+Bot1.Attack(Raging Goblin > Bot2.Battlefield.Jace Beleren)
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Raging Goblin.Tapped = true

@@ -1,0 +1,76 @@
+# Zurzoth, Chaos Rider, three players: an opponent's first card drawn on a turn not theirs makes a Devil (a second that turn does
+# not; a draw step is on their own turn; an opponent's attack is no trigger). Zurzoth and a Devil attacking two players trigger once: Bot1, Bot2 and Bot3 each draw a
+# card and discard one at random.
+
+[Bot1 Deck]
+Gleemox x3
+Zurzoth, Chaos Rider
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Raging Goblin
+Thought Scour
+Thought Scour
+Island x20
+
+[Bot3 Deck]
+Gleemox x2
+Thought Scour
+Thought Scour
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Zurzoth, Chaos Rider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin > Bot3)
+? Stack.Count = 0
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Devil Token.Power = 1
+Bot1.Pass
+Bot3.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot3.Hand.Thought Scour.Cast(Bot3)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devil Token#2.Power = 1
+Bot1.Pass
+Bot3.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot3.Hand.Thought Scour.Cast(Bot3)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 6
+Bot1.Attack(Zurzoth, Chaos Rider > Bot2; Devil Token#1 > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 4
+Bot3.Graveyard.Count = 7
