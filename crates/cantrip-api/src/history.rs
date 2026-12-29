@@ -140,6 +140,11 @@ impl Attacked {
     pub fn was_commander(&self, q: &dyn crate::Query) -> bool {
         q.state().last_known.get(self.known as usize).is_some_and(|row| row.commander_ids.iter().any(|&id| id != ObjectId::NONE))
     }
+
+    /// Whether it was a token as it was declared (CR 111.1, 731.2d), whatever has been merged with it since.
+    pub fn was_token(&self, q: &dyn crate::Query) -> bool {
+        q.state().last_known.get(self.known as usize).is_some_and(|row| row.token)
+    }
 }
 
 /// Damage a source dealt (CR 120.3), as `History::damage_dealt` gives it: its `Event::Damage`, and the last-known row that

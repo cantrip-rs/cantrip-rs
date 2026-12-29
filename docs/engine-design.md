@@ -3962,7 +3962,9 @@ offered, or not, as the game is then: `PlayCondition::AttackedWithThisTurn(subty
 a Rogue", Robber of the Rich) asks this turn's history; `PlayCondition::ControlsSubtype(subtype)` ("you may play them if
 you control a Wizard", Gandalf, Goblins' Bane's Flameshape; Possibility Technician's Kavu) asks whether the holder controls
 a permanent with that subtype now, its characteristics through the layers (a changeling counts). Losing the last one stops
-the permission until another arrives; a spell already cast stays cast. The card in exile keeps the permission all along -
+the permission until another arrives; a spell already cast stays cast. What an attacker was as it was declared - a subtype, a
+commander, a token (`AttackedWithATokenThisTurn`, Neyali, Suns' Vanguard) - is read from the last-known row its `Event::Attacks` names.
+The card in exile keeps the permission all along -
 only a zone change ends it (CR 400.7). The host says the condition beside the permission ("Playable while it stays here,
 if you control a Wizard").
 

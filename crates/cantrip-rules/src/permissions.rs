@@ -88,6 +88,7 @@ fn play_condition_holds(cx: &Cx, player: PlayerId, when: PlayCondition) -> bool 
         PlayCondition::AttackedWithThis(object) => cx.history().attacked_with(player).any(|a| a.attacker == object),
         PlayCondition::AttackedWithAtLeastThisTurn(count) => cx.history().creatures_attacked_with(player) >= usize::from(count),
         PlayCondition::AttackedWithACommanderThisTurn => cx.history().attacked_with(player).any(|a| a.was_commander(cx)),
+        PlayCondition::AttackedWithATokenThisTurn => cx.history().attacked_with(player).any(|a| a.was_token(cx)),
         // "During your turn" (CR 500.1): the player is the turn's active player, asked as the card would be cast.
         PlayCondition::DuringYourTurn => cx.s().turn.active == player,
         // Asked before the card itself is cast (CR 601.2i), so a spell cast is another spell.
@@ -1399,6 +1400,37 @@ mod tests {
             }
             let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithACommanderThisTurn);
             assert_eq!(held, holds, "{owner:?}'s, a commander then: {declared_as}, now: {still}, declared by {active:?}, this turn: {now}");
+        }
+    }
+
+    /// "During any turn you attacked with a token" (Neyali, Suns' Vanguard): a token as it was declared (CR 508.1, 731.2d), by the
+    /// permitted player, this turn, whatever it has become since.
+    #[test]
+    fn a_permission_for_a_turn_you_attacked_with_a_token_looks_for_a_token_declared() {
+        let them = PlayerId(1);
+        // Whether the attacker is a token as it is declared and then, who declared it, whether on this turn.
+        for (declared_as, still, active, now, holds) in [
+            (true, true, YOU, true, true),
+            (true, false, YOU, true, true),
+            (false, true, YOU, true, false),
+            (false, false, YOU, true, false),
+            (true, true, them, true, false),
+            (true, true, YOU, false, false),
+        ] {
+            let mut game = game_with(&[]);
+            let attacker = put(&mut game, &BEAR);
+            game.state.update_obj(attacker, |o| o.token = declared_as);
+            let row = crate::ops::last_known_of(&mut cx(&mut game), attacker);
+            let known = game.state.last_known_push(row);
+            game.state.update_obj(attacker, |o| o.token = still);
+            let (serial, turn) = (game.log.len() as u32, game.state.turn.number);
+            let event = Event::Attacks { attacker, defender: Target::Player(them), known, defending: them, required: false };
+            game.log.push(history::Record { serial, turn, step: Step::DeclareAttackers, active, cause: Cause::Turn, event });
+            if !now {
+                game.state.turn.number += 1;
+            }
+            let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithATokenThisTurn);
+            assert_eq!(held, holds, "a token then: {declared_as}, now: {still}, declared by {active:?}, this turn: {now}");
         }
     }
 }

@@ -3434,6 +3434,11 @@ pub enum PlayCondition {
     /// (CR 508.1): Neriv, Crackling Vanguard's "during any turn you attacked with a commander". Asked of this turn's history, so
     /// the commander dying or changing controllers later that turn does not undo it.
     AttackedWithACommanderThisTurn,
+    /// A creature that was a token then (CR 111.1) was declared as an attacker by the permitted player this turn (CR 508.1), of a
+    /// player or anything else: Neyali, Suns' Vanguard's "during any turn you attacked with a token". Asked of this turn's history,
+    /// so the token leaving combat or the battlefield later that turn does not undo it (the ruling); one put onto the battlefield
+    /// attacking was never declared (CR 508.4).
+    AttackedWithATokenThisTurn,
     /// It is the permitted player's own turn (CR 500.1): Hama, the Bloodbender's "you may cast the exiled card during your turn".
     DuringYourTurn,
     /// The permitted player has cast a spell this turn (CR 601.2i): the "as long as you've cast another spell this turn" of the
@@ -3853,6 +3858,9 @@ pub struct LastKnown {
     pub commander_ids: [ObjectId; 8],
     pub card: CardId,
     pub controller: PlayerId,
+    /// It was a token (CR 111.1). A merged permanent is one only while its topmost component is (CR 731.2d), so "you attacked with a
+    /// token" asks this of the row its attack names, not the object as it is now.
+    pub token: bool,
     /// Its name as it last had it (CR 201.2): a copy's, a face-down permanent's none, or one an effect set (CR 612.8).
     pub name: &'static str,
     /// An effect set its name (`Chars::name_set`).

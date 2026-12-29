@@ -4382,6 +4382,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         commander_ids: crate::merge::commander_ids(cx.s(), id),
         card: c.card,
         controller: cx.controller(id),
+        token: cx.s().obj(id).token,
         name: c.name,
         name_set: c.name_set,
         supertypes: c.supertypes,

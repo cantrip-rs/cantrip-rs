@@ -1697,6 +1697,7 @@ impl Game {
                     commander_ids: self.state.obj(id).commander_id.map_or([ObjectId::NONE; 8], |id| [id, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE]),
                     card: c.card,
                     controller: self.state.obj(id).controller,
+                    token: self.state.obj(id).token,
                     name: c.name,
                     name_set: false,
                     supertypes: c.supertypes,
