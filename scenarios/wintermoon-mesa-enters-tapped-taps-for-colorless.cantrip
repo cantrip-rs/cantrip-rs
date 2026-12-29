@@ -1,0 +1,32 @@
+# Wintermoon Mesa: "This land enters tapped. {T}: Add {C}." It is played on turn one, so it is tapped; on turn three
+# its untap step has happened and its tap adds {C}.
+
+[Bot1 Deck]
+Wintermoon Mesa
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Wintermoon Mesa.Play
+? Bot1.Battlefield.Wintermoon Mesa.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wintermoon Mesa.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Mana = {C}
+Bot1.Battlefield.Wintermoon Mesa.Tapped = true
