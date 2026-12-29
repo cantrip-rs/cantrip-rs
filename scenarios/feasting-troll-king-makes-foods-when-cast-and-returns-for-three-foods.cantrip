@@ -1,0 +1,61 @@
+# Cast from hand, Troll King makes three Foods (CR 603.4). Terror kills it on Bot2's turn, where the return ability is not
+# offered (only during your turn). On Bot1's turn it sacrifices the three Foods and returns to the battlefield, not cast,
+# so no new Foods are made.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Feasting Troll King
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Terror
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Feasting Troll King.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Feasting Troll King; Food Token; Food Token; Food Token; Mox Emerald; Mox Jet; Mox Ruby
+? Bot1.Battlefield.Feasting Troll King.Keywords = Trample; Vigilance
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Feasting Troll King)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Feasting Troll King; Black Lotus
+Bot2.Pass
+! Bot1.Graveyard.Feasting Troll King.Activate
+[T3 Bot1.Main1]
+Bot1.Graveyard.Feasting Troll King.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Feasting Troll King; Mox Emerald; Mox Jet; Mox Ruby
+Bot1.Graveyard = Black Lotus
