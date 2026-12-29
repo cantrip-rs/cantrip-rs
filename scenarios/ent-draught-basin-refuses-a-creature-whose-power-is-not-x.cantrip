@@ -1,0 +1,59 @@
+# Ent-Draught Basin (CR 107.3a): "target creature with power X". With X = 1, a creature with power 2 and one with power 0 are both refused;
+# of the two creatures with power 1, Norwood Ranger is taken and gets the counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ent-Draught Basin
+Grizzly Bears
+Norwood Ranger
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Norwood Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ent-Draught Basin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ent-Draught Basin.Activate(X: 1)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Norwood Ranger)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Norwood Ranger.Power = 2
+Bot1.Battlefield.Norwood Ranger.Toughness = 3
+Bot1.Battlefield.Norwood Ranger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
