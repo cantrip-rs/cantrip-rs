@@ -1,0 +1,54 @@
+# Deepwood Elder ({X}{G}{G}, {T}, discard a card: X target lands become Forests). With X = 2 the cost {2}{G}{G} is paid from Black Lotus
+# (GGG) and a Forest; both targets, a Mountain and an Island, become Forests until end of turn, not just the first target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Deepwood Elder
+Forest
+Mountain
+Island
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deepwood Elder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Deepwood Elder.Activate(X: 2)
+Bot1.Target(Bot1.Battlefield.Mountain; Bot1.Battlefield.Island)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mountain.Subtypes = Forest
+Bot1.Battlefield.Island.Subtypes = Forest
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 3
