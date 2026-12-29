@@ -1,0 +1,45 @@
+# Overwhelm ({5}{G}{G}, convoke): on turn 3 Bot1 has two Forests (GG in the pool) and four creatures (three Memnites and an Ornithopter), six
+# mana in all, one short of seven (CR 702.51a). The cast is refused, nothing is tapped, and no creature gets +3/+3.
+
+[Bot1 Deck]
+Overwhelm
+Forest
+Forest
+Memnite
+Memnite
+Memnite
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Hand.Overwhelm.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Ornithopter; Mana: short)
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#1.Tapped = false
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Hand = Overwhelm; Ornithopter

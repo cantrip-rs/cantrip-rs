@@ -1,0 +1,56 @@
+# Overwhelm ({5}{G}{G}, convoke, sorcery): on turn 3 Bot1 taps two Forests for {G}{G} into the pool and five creatures (three Memnites and
+# two Ornithopters) for the five generic: seven mana, all paid (CR 702.51a). Each creature gets +3/+3 until end of turn: Memnite#1 is 4/4 and
+# Ornithopter#1 is 3/5. The pool is empty after the cast.
+
+[Bot1 Deck]
+Overwhelm
+Forest
+Forest
+Memnite
+Memnite
+Memnite
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Overwhelm.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Ornithopter#1, Ornithopter#2)
+Bot1.Pass
+? Bot1.Mana =
+? Stack.Count = 1
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 4
+? Bot1.Battlefield.Ornithopter#1.Toughness = 5
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Ornithopter#2.Tapped = true
+Bot1.Battlefield.Forest#1.Tapped = true
+Bot1.Battlefield.Forest#2.Tapped = true
