@@ -1,0 +1,11 @@
+{
+  "name": "The Lord of Pain",
+  "manaCost": "{3}{B}{R}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Menace\nYour opponents can't gain life.\nWhenever a player casts their first spell each turn, choose another target player. The Lord of Pain deals damage equal to that spell's mana value to the chosen player.",
+  "keywords": [
+    "Menace"
+  ]
+}

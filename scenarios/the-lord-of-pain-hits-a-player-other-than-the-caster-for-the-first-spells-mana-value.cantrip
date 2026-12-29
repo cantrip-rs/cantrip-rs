@@ -1,0 +1,67 @@
+# The Lord of Pain: on a player's first spell each turn, it deals damage equal to that spell's mana value to another player.
+# Bot2's Revitalize (mana value 2), its first spell, makes it hit Bot1, and gains Bot2 no life; its second spell, Mox Ruby,
+# does nothing. On Bot1's turn, Walking Ballista with X = 2 (mana value 4) hits Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+The Lord of Pain
+Walking Ballista
+Island x15
+
+[Bot2 Deck]
+Plains
+Mountain
+Revitalize
+Mox Ruby
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Lord of Pain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Revitalize.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+Bot2.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16
