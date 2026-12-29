@@ -1,0 +1,80 @@
+# Resplendent Marshal: entering, it exiles an Elvish Warrior card from your graveyard and puts a counter on your other
+# Warrior, not on itself, though it is a Warrior, nor your Ornithopter or the opponent's Warrior; when it dies, its own card is
+# not "another" and you decline to exile the Memnite card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Elvish Warrior
+Elvish Warrior
+Memnite
+Lightning Bolt
+Lightning Bolt
+Ornithopter
+Black Lotus
+Resplendent Marshal
+Lightning Bolt
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Elvish Warrior
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Warrior)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Warrior.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Warrior.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Resplendent Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Elvish Warrior)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Warrior.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Resplendent Marshal.Power = 3
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Resplendent Marshal)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Resplendent Marshal)
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Elvish Warrior.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Elvish Warrior.Power = 2
+Bot1.Graveyard.Memnite.Colors.Count = 0
+Bot1.Graveyard.Resplendent Marshal.Colors = White
+Exile = Elvish Warrior

@@ -1,0 +1,46 @@
+# Resplendent Marshal killed with its enters trigger on the stack: the dies trigger may not take its own card (CR 400.7e,
+# 700.7), but the enters trigger's "another" is other than the permanent that entered, so the card in the graveyard may be
+# exiled, and your Elvish Warrior, sharing Warrior with it, gets the counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Elvish Warrior
+Resplendent Marshal
+Lightning Bolt
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Resplendent Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Resplendent Marshal)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Resplendent Marshal)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Warrior.Counters.PlusOnePlusOne = 1
+Exile = Resplendent Marshal
