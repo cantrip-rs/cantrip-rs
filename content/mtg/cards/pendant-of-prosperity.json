@@ -1,0 +1,6 @@
+{
+  "name": "Pendant of Prosperity",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters under the control of an opponent of your choice.\n{2}, {T}: Draw a card, then you may put a land card from your hand onto the battlefield. This artifact's owner draws a card, then that player may put a land card from their hand onto the battlefield."
+}

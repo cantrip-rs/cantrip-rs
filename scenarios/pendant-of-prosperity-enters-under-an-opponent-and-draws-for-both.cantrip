@@ -1,0 +1,67 @@
+# Pendant of Prosperity in a three-player game: it enters under the control of an opponent of Bot1's choice, not Bot1 (CR
+# 110.2a, 614.12), so Bot1's Reckless Fireweaver sees no artifact enter under Bot1's control. Bot3 activates it, having played a
+# land already: Bot3 draws and puts the land it drew onto the battlefield, no nonland; then Bot1, its owner, does the same in
+# Bot3's turn.
+
+[Bot1 Deck]
+Gleemox x5
+Reckless Fireweaver
+Pendant of Prosperity
+Memnite
+Plains x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Swamp
+Gleemox x2
+Shock x5
+Forest
+Shock x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Reckless Fireweaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 20
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Pendant of Prosperity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+? Bot3.Battlefield = Pendant of Prosperity
+? Stack.Count = 0
+[T3 Bot3.Main1]
+? Bot3.Life = 20
+Bot3.Hand.Swamp.Play
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Battlefield.Pendant of Prosperity.Activate
+? Bot3.Battlefield.Pendant of Prosperity.Tapped = true
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot3.Choose(Shock)
+Bot3.Choose(Forest)
+Bot1.Choose(Plains)
+
+[Expect]
+Bot3.Battlefield = Pendant of Prosperity; Swamp; Gleemox; Gleemox; Forest
+Bot1.Battlefield.Plains.Tapped = false
+Bot3.Hand.Count = 5
+Bot1.Hand.Count = 1
