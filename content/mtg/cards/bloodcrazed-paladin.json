@@ -1,0 +1,11 @@
+{
+  "name": "Bloodcrazed Paladin",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nThis creature enters with a +1/+1 counter on it for each creature that died this turn.",
+  "keywords": [
+    "Flash"
+  ]
+}

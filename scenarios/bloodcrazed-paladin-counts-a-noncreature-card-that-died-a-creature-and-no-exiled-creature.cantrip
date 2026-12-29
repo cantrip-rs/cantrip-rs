@@ -1,0 +1,48 @@
+# The rulings of 2017-09-29. March of the Machines makes Mox Sapphire a 0/0 creature that dies as it enters, and it counts. Grizzly Bears,
+# exiled by Swords to Plowshares, don't: Bloodcrazed Paladin enters with one counter.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+March of the Machines
+Grizzly Bears
+Mox Sapphire
+Swords to Plowshares
+Bloodcrazed Paladin
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.March of the Machines.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bloodcrazed Paladin.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Swords to Plowshares; Mox Sapphire; Show and Tell; Black Lotus
+Exile = Grizzly Bears
+Bot1.Battlefield.Bloodcrazed Paladin.Counters.PlusOnePlusOne = 1
