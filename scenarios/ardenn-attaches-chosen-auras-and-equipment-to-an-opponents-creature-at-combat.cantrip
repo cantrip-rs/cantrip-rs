@@ -1,0 +1,70 @@
+# Ardenn, Intrepid Archaeologist: "At the beginning of combat on your turn, you may attach any number of Auras and Equipment
+# you control to target permanent or player." On turn 3 Bot1 moves Lightning Greaves and Holy Strength onto Bot2's Grizzly
+# Bears (the official ruling); on turn 5 it attaches nothing to Ardenn, and on turn 7 Bot2 removes the target in response.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ardenn, Intrepid Archaeologist
+Lightning Greaves
+Holy Strength
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ardenn, Intrepid Archaeologist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Ardenn, Intrepid Archaeologist)
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Greaves; Holy Strength)
+? Bot2.Battlefield.Grizzly Bears.Power = 3
+? Bot2.Battlefield.Grizzly Bears.Toughness = 4
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Ardenn, Intrepid Archaeologist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T7 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Ardenn, Intrepid Archaeologist)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Ardenn, Intrepid Archaeologist)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+
+[Expect]
+Bot1.Battlefield.Lightning Greaves.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Holy Strength.AttachedTo = Grizzly Bears
+Exile = Ardenn, Intrepid Archaeologist
+Stack.Count = 0

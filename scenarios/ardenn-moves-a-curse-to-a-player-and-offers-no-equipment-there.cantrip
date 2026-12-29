@@ -1,0 +1,53 @@
+# Ardenn: a player is a legal target, and only what can be attached to it is offered (CR 301.5, 303.4): Curse of Thirst on
+# Bot1 moves to Bot2, Lightning Greaves cannot. Without the move, the Curse would still be on Bot1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ardenn, Intrepid Archaeologist
+Lightning Greaves
+Curse of Thirst
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ardenn, Intrepid Archaeologist.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curse of Thirst.Cast(Bot1)
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Greaves)
+Bot1.Choose(Curse of Thirst)
+
+[Expect]
+Bot1.Battlefield.Curse of Thirst.AttachedTo = Bot2
+Bot1.Battlefield.Lightning Greaves.AttachedTo = (absent)

@@ -1,0 +1,49 @@
+# Ardenn: only what can legally be attached is offered (CR 702.16c, 701.3b): White Knight has protection from black, so
+# Unholy Strength cannot move to it, and Lightning Greaves can. Bot2's own Bone Saw is no Equipment Bot1 controls.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ardenn, Intrepid Archaeologist
+Unholy Strength
+Lightning Greaves
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+White Knight
+Bone Saw
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ardenn, Intrepid Archaeologist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.White Knight.Cast
+Bot2.Hand.Bone Saw.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Ardenn, Intrepid Archaeologist)
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot2.Battlefield.White Knight)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Unholy Strength)
+! Bot1.Choose(Bone Saw)
+Bot1.Choose(Lightning Greaves)
+
+[Expect]
+Bot1.Battlefield.Unholy Strength.AttachedTo = Ardenn, Intrepid Archaeologist
+Bot1.Battlefield.Lightning Greaves.AttachedTo = White Knight
+Bot2.Battlefield.White Knight.Power = 2
