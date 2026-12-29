@@ -1,0 +1,5 @@
+{
+  "name": "Encroaching Wastes",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{4}, {T}, Sacrifice this land: Destroy target nonbasic land."
+}
