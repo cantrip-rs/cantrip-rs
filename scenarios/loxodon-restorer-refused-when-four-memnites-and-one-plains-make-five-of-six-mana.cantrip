@@ -1,0 +1,40 @@
+# Loxodon Restorer ({4}{W}{W}, convoke): Bot1 has four Memnites (colourless, each pays {1}) and one Plains. The Plains is tapped into the
+# pool, so the four creatures and that white make five mana, one short of {4}{W}{W} (CR 702.51a). The cast is refused and nothing is spent,
+# and the Restorer never reaches the battlefield, so Bot1 gains no life.
+
+[Bot1 Deck]
+Loxodon Restorer
+Plains
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Loxodon Restorer.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4; Mana: short)
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot1.Hand = Loxodon Restorer; Island
+Bot1.Battlefield.Memnite#4.Tapped = false
+Stack.Count = 0
