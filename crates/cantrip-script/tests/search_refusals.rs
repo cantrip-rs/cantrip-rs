@@ -70,6 +70,49 @@ fn play_around(tutor: &str, refusal: &str, after: &str, hand: u32) -> Result<(),
     run_on(&GameScript::parse(&text, "search-refusal").unwrap(), table).map(|_| ())
 }
 
+/// "If a player would search a library, that player searches the top four cards of that library instead" (CR 701.23f), on a land.
+static CENSOR: CardDef = CardDef { name: "Probe Censor", search_portions: &[|_, _, _, _| Some(4)], ..FILLER };
+
+/// A search that shows the library's top four cards though no effect replaces it with a search of those: the question alone
+/// leaves the rest out.
+fn shows_four(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
+    let library: Vec<ObjectId> = g.state().zone(Zone::library(item.controller)).iter().take(4).copied().collect();
+    let zones = ZoneKinds::of(&[ZoneKind::Library]);
+    let question = RequestKind::SearchLibrary { source: item.object, library, rule: Box::new(select::CARD), destination: SearchDestination::Hand, zones };
+    g.ask(item.controller, question)?;
+    Ok(())
+}
+static FOUR_SHOWN: CardDef = CardDef { name: "Probe Four Shown", spell: spell(&[], shows_four), ..TUTOR };
+
+/// `tutor` cast after a Probe Censor or a filler `land` was played, with Probe Bear the library's fifth card, and `refusal` said of
+/// its search.
+fn play_the_bear_fifth(tutor: &str, land: &str, refusal: &str) -> Result<(), ScriptFailure> {
+    static TABLE: OnceLock<CardTable> = OnceLock::new();
+    let table = TABLE.get_or_init(|| CardTable::new([&TUTOR, &FOUR_SHOWN, &CENSOR, &BEAR, &FILLER]));
+    let text = format!(
+        "[Bot1 Deck]\n{tutor}\nProbe Censor\nSearch Filler x9\nProbe Bear\nSearch Filler x8\n\n[Bot2 Deck]\nSearch Filler x20\n\n[Actions]\nBot1.Hand.{land}.Play\nBot1.Hand.{tutor}.Cast\nBot1.Pass\nBot2.Pass\n{refusal}\nBot1.Search(Search Filler)\n[T1 Bot1.Main2]\n\n[Expect]\nTurn = 1\n"
+    );
+    run_on(&GameScript::parse(&text, "search-refusal").unwrap(), table).map(|_| ())
+}
+
+/// A card below the cards searched instead of the whole library (CR 701.23f) is refused; one that is nowhere in the library still
+/// proves nothing.
+#[test]
+fn a_card_below_the_cards_searched_instead_of_the_library_is_refused() {
+    play_the_bear_fifth("Probe Tutor", "Probe Censor", "! Bot1.Search(Probe Bear)").unwrap();
+    let failure = play_the_bear_fifth("Probe Tutor", "Probe Censor", "! Bot1.Search(Probe Tutor)").expect_err("it is not in the library");
+    assert!(failure.message.contains("proves nothing"), "{}", failure.report);
+}
+
+/// Without such an effect the refusal stays strict: a card of the library that the question does not show proves nothing.
+#[test]
+fn a_library_card_the_question_does_not_show_proves_nothing_without_an_effect_that_limits_the_search() {
+    let failure = play_the_bear_fifth("Probe Tutor", "Search Filler", "! Bot1.Search(Probe Bear)").expect_err("the whole library is searched");
+    assert!(failure.message.contains("must not be findable"), "{}", failure.report);
+    let failure = play_the_bear_fifth("Probe Four Shown", "Search Filler", "! Bot1.Search(Probe Bear)").expect_err("no effect limits the search");
+    assert!(failure.message.contains("proves nothing"), "{}", failure.report);
+}
+
 #[test]
 fn a_search_for_a_card_refuses_finding_nothing() {
     play("Probe Tutor", "! Bot1.Search()").unwrap();

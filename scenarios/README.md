@@ -602,7 +602,8 @@ because Pet Sehlat may attack beside another creature. The refusal also holds wh
 the pairs named fall short of a requirement (a creature that must attack, CR 508.1d), as a refusal of blocks does.
 
 A search, `! Bot1.Search(Plains)`, is checked at that player's next library search, and fails if a Plains is among
-the cards it may find. The card must be in the library searched, or the refusal fails as proving nothing. A search for
+the cards it may find. The card must be in the library searched, or the refusal fails as proving nothing; where only the
+library's top cards are searched instead (Aven Mindcensor, CR 701.23f), a card below them counts as refused. A search for
 a quality may always find nothing (CR 701.23b), so this is the only way to show a card is not one; the search itself
 is still answered by the next line, `Bot1.Search()` or another card. Several names that are all among the cards it may
 find are instead one answer, which the search's rule must refuse: `! Bot1.Search(A; B; C)` for "up to two", or two cards
