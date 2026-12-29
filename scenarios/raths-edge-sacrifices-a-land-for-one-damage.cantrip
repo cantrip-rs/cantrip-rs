@@ -1,0 +1,40 @@
+# Rath's Edge: "{4}, {T}, Sacrifice a land: Rath's Edge deals 1 damage to any target." (CR 602.2, 701.21a). Four Moxes pay {4} on turn 3;
+# Bot1 sacrifices its Plains (chosen) and Bot2 takes 1 (20 to 19).
+
+[Bot1 Deck]
+Rath's Edge
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rath's Edge.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Rath's Edge.Activate(Ability: Sacrifice a land; Bot2)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Plains
+Bot1.Battlefield.Rath's Edge.Tapped = true

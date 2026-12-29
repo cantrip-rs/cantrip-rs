@@ -1,0 +1,61 @@
+# Rath's Edge's "{4}, {T}, Sacrifice a land: Rath's Edge deals 1 damage to any target." (CR 118.3, 701.21a, 115.4). On turn 3
+# three Moxes are one mana short and it is refused. On turn 5 four Moxes pay; Bot2's Swamp and Bot1's Memnite cannot be
+# sacrificed for it, Rath's Edge itself can, though it was tapped for the same cost. Bot2's Phyrexian Walker, a 0/3, has 1
+# damage marked on it.
+
+[Bot1 Deck]
+Rath's Edge
+Mox Pearl
+Mox Ruby
+Mox Jet
+Memnite
+Plains
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Swamp
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Rath's Edge.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Rath's Edge.Activate(Ability: Sacrifice a land; Bot2.Battlefield.Phyrexian Walker; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Rath's Edge.Activate(Ability: Sacrifice a land; Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Choose(Swamp)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Rath's Edge)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Rath's Edge
+Bot1.Battlefield.Plains.Tapped = false
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot2.Life = 20

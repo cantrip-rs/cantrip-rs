@@ -1,0 +1,17 @@
+# Rath's Edge: "{T}: Add {C}." (CR 605.1a). A legendary land played on turn 1 taps for {C}.
+
+[Bot1 Deck]
+Rath's Edge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rath's Edge.Play
+Bot1.Battlefield.Rath's Edge.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Rath's Edge.Tapped = true
+Bot1.Life = 20
