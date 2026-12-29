@@ -1,0 +1,69 @@
+# Pharika, God of Affliction: "{B}{G}: Exile target creature card from a graveyard. Its owner creates a 1/1 black and green Snake enchantment
+# creature token with deathtouch." Turn 1: Bot1 casts Pharika (Black Lotus for black and a Forest for green); Bot2 casts Memnite on
+# turn 2. Turn 3: Bot1's Lightning Bolt kills Bot2's Memnite. Then the ability is refused while only green is available (one black
+# short), and refused for a Lightning Bolt, a noncreature card in Bot1's own graveyard. It is taken with a Swamp and a Forest, the
+# pool empty after paying, and Memnite is exiled and the Snake made for Bot2, its owner, not for Bot1. Bot1 keeps the Pharika, Bot2 gets
+# the 1/1 Snake with deathtouch.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Pharika, God of Affliction
+Mox Ruby
+Lightning Bolt
+Swamp
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pharika, God of Affliction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+! Bot1.Battlefield.Pharika, God of Affliction.Activate(Bot2.Graveyard.Memnite; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Pharika, God of Affliction.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot1.Battlefield.Pharika, God of Affliction.Activate(Bot2.Graveyard.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 2
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Snake Token.Power = 1
+Bot2.Battlefield.Snake Token.Toughness = 1
+Bot2.Battlefield.Snake Token.Types = Enchantment; Creature
+Bot2.Battlefield.Snake Token.Keywords = Deathtouch
+Bot2.Battlefield.Snake Token.Token = true
+Bot2.Life = 20

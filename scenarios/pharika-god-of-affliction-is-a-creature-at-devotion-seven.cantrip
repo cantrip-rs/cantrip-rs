@@ -1,0 +1,73 @@
+# Pharika, God of Affliction is a 5/5 creature at devotion seven: Pharika's {B}{G} (2, turn 1), Llanowar Elves' {G} (1, turn 5) and
+# Oakhame Ranger's four hybrid {G/W} symbols (4, turn 7). Devotion counts black and green together: green alone is six, black alone is
+# one, and only the sum is seven. Bot2 has only Islands.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Pharika, God of Affliction
+Forest
+Oakhame Ranger
+Llanowar Elves
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pharika, God of Affliction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Oakhame Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pharika, God of Affliction.Types = Enchantment; Creature
+Bot1.Battlefield.Pharika, God of Affliction.Power = 5
+Bot1.Battlefield.Pharika, God of Affliction.Toughness = 5
+Bot1.Battlefield.Pharika, God of Affliction.Keywords = Indestructible
+Bot1.Hand.Count = 2
+Bot2.Life = 20
