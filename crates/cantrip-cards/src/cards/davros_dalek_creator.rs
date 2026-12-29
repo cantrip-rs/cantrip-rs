@@ -2,16 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, tokens, triggers, villainous};
 use cantrip_oracle as oracle;
 
-/// The 3/3 black Dalek artifact creature token with menace (CR 111.4, 702.111).
-pub static DALEK: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
-    power: Some(3),
-    toughness: Some(3),
-    keywords: Keywords::of(&[Keyword::Menace]),
-    ..token!(Dalek)
-};
-
 /// The two options of the villainous choice, as the player facing it reads them (`labels`).
 const ITS_CONTROLLER_DRAWS: u8 = 0;
 const DISCARD: u8 = 1;
@@ -29,7 +19,7 @@ fn davros_end_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !g.state().opponents_ever(item.controller).any(|p| lost_three_or_more_life_this_turn(g, p)) {
         return Ok(());
     }
-    tokens::create(g, item.controller, &DALEK, 1)?;
+    tokens::create(g, item.controller, &tokens::DALEK, 1)?;
     g.end_sentence();
     let facing: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller && lost_three_or_more_life_this_turn(g, p)).collect();
     let card = item.ability.card;
@@ -54,4 +44,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::DAVROS_DALEK_CREATOR
 };
 
-pub static EXTRA: &[&CardDef] = &[&DALEK];
+pub static EXTRA: &[&CardDef] = &[&tokens::DALEK];

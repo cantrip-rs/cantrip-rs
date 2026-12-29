@@ -21,7 +21,7 @@ fn caan_draw_two_cards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 
 /// "Sec - Create a 3/3 black Dalek artifact creature token with menace" (CR 111.4): made under the controller of the trigger.
 fn sec_create_a_menace_dalek(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &DALEK, 1).map(|_| ())
+    tokens::create(g, item.controller, &tokens::DALEK, 1).map(|_| ())
 }
 
 /// "Jast - Each opponent loses 4 life" (CR 119.3): every opponent still in the game loses it together.
@@ -40,18 +40,7 @@ static MODES: ModalDef = modes(&[
 ])
 .chosen_at_random();
 
-/// A 3/3 black Dalek artifact creature token with menace (CR 111.4).
-pub static DALEK: CardDef = CardDef {
-    has_cost: false,
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
-    power: Some(3),
-    toughness: Some(3),
-    keywords: Keywords::of(&[Keyword::Menace]),
-    ..token!(Dalek)
-};
-
-pub static EXTRA: &[&CardDef] = &[&DALEK];
+pub static EXTRA: &[&CardDef] = &[&tokens::DALEK];
 
 pub static CARD: CardDef = CardDef {
     abilities: &[modal_triggered(
