@@ -1,0 +1,50 @@
+# Spire Golem: affinity for Islands (CR 702.41a) costs {1} less for each Island you control: {6} less three = {3}.
+# Bot1 has two Islands and Mox Pearl when it is cast, so three sources against four needed: refused one mana short.
+# A third Island is played and three lands pay the cost exactly, so the pool is empty. Bot2's two Islands do not count.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Mox Pearl
+Spire Golem
+Plains
+Plains
+Plains x17
+
+[Bot2 Deck]
+Island
+Island
+Plains x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Spire Golem.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spire Golem.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spire Golem.Types = Artifact; Creature
+Bot1.Battlefield.Spire Golem.Power = 2
+Bot1.Battlefield.Spire Golem.Toughness = 4
+Bot1.Battlefield.Spire Golem.Keywords = Flying
