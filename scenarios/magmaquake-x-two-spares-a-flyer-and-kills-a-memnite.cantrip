@@ -1,0 +1,35 @@
+# Magmaquake, X = 2: Bot2's Memnite (no flying, 1/1) dies; Bot2's Ornithopter (flying, 0/2) is not dealt damage. Black Lotus (red) and
+# Mox Ruby pay {2}{R}{R}.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Magmaquake
+Mountain x20
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Magmaquake.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Ornithopter.Damage = 0
