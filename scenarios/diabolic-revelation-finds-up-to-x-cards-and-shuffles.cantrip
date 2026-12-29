@@ -1,0 +1,44 @@
+# Diabolic Revelation: with X = 2 two cards go to hand, unrevealed, and the library is shuffled. With X = 0 it still searches and
+# shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Black Lotus
+Black Lotus
+Diabolic Revelation
+Diabolic Revelation
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diabolic Revelation.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears; Hill Giant; Island)
+Bot1.Search(Grizzly Bears; Hill Giant)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Diabolic Revelation.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Hill Giant
+Bot1.Revealed = (absent)
+Bot1.Searches = 2
+Bot1.Shuffles = 2
+Bot2.Shuffles = 0

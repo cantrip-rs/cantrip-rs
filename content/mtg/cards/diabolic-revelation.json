@@ -1,0 +1,6 @@
+{
+  "name": "Diabolic Revelation",
+  "manaCost": "{X}{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for up to X cards, put those cards into your hand, then shuffle."
+}
