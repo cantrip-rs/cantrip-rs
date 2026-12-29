@@ -1,0 +1,57 @@
+# Thalisse, Reverent Medium: "At the beginning of each end step, create X 1/1 white Spirit creature tokens with flying, where X
+# is the number of tokens you created this turn." Blade Splicer's Golem dies to Doom Blade and still counts: one Spirit at
+# Bot1's end step. On Bot2's turn Bot1 makes two Warriors with Secure the Wastes: two more Spirits at Bot2's end step.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Thalisse, Reverent Medium
+Blade Splicer
+Doom Blade
+Secure the Wastes
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thalisse, Reverent Medium.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Thalisse, Reverent Medium
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blade Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doom Blade.Cast(Bot1.Battlefield.Phyrexian Golem Token)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Thalisse, Reverent Medium; Blade Splicer; Spirit Token
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Thalisse, Reverent Medium; Blade Splicer; Spirit Token; Warrior Token; Warrior Token
