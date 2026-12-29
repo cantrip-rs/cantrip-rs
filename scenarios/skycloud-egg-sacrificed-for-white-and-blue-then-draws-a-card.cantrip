@@ -1,0 +1,42 @@
+# Skycloud Egg's mana ability costs {2}, {T} and a sacrifice (CR 605.1a), and adds {W}{U} and draws a card as it resolves (CR 605.3b).
+# On turn three Bot1 taps Mox Ruby and Mox Emerald for {R}{G}, which pays the {2}; the Egg is sacrificed, the pool is left holding {W}{U},
+# and the card drawn is the Plains, the ninth card of the deck: the opening hand, then the turn-three draw of the Forest come first.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Skycloud Egg
+Island
+Forest
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skycloud Egg.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {R}{G}
+Bot1.Battlefield.Skycloud Egg.Activate
+? Bot1.Mana = {W}{U}
+
+[Expect]
+Bot1.Mana = {W}{U}
+Bot1.Graveyard = Skycloud Egg
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Hand = Forest; Island; Plains
+Bot1.Life = 20
