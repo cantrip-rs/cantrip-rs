@@ -1,0 +1,42 @@
+# CR 708.8. "Untap that creature" is the one turned face up: the attacking Riptide Pilferer is turned face up and
+# untapped, and the Pine Walker attacking beside it stays tapped.
+
+[Bot1 Deck]
+Pine Walker
+Riptide Pilferer
+Black Lotus x3
+Mox Emerald
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pine Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Riptide Pilferer.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2; Pine Walker > Bot2)
+? Bot1.Battlefield..Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Riptide Pilferer.Tapped = false
+Bot1.Battlefield.Pine Walker.Tapped = true

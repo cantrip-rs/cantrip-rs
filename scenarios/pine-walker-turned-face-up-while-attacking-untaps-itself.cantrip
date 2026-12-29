@@ -1,0 +1,46 @@
+# Pine Walker (Morph {4}{G}, a 5/5; "Whenever this creature or another creature you control is turned face up, untap that creature"). Cast face
+# down on turn 1 for {3} from Black Lotus. On turn 3 the face-down creature attacks (tapped by attacking), then is turned up for {4}{G} from two
+# Forests and three Moxen. The trigger untaps it, so it is still attacking but no longer tapped, and it deals 5 damage to Bot2.
+
+[Bot1 Deck]
+Pine Walker
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pine Walker.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pine Walker.Tapped = false
+? Bot1.Battlefield.Pine Walker.Power = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Pine Walker.Tapped = false

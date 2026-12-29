@@ -1,0 +1,42 @@
+# CR 603.2, 708.8. An attacking face-down Zoetic Cavern turned face up is a land and no creature, so Pine Walker's
+# "another creature you control" does not trigger and the Cavern stays tapped.
+
+[Bot1 Deck]
+Pine Walker
+Zoetic Cavern
+Black Lotus x3
+Mox Emerald
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pine Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Zoetic Cavern.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zoetic Cavern.Tapped = true
+Bot1.Battlefield.Zoetic Cavern.FaceDown = (absent)
