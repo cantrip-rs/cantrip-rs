@@ -1,0 +1,32 @@
+# Snapback: "exile a blue card from your hand". With Opt, Brainstorm and Lightning Bolt in hand the red card is refused (CR 118.9), and
+# Brainstorm is exiled.
+
+[Bot1 Deck]
+Snapback
+Opt
+Brainstorm
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snapback.Cast(Bot2.Battlefield.Memnite; Ability: exile a blue card)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Brainstorm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Hand.Memnite.Colors =
+Exile = Brainstorm
+Bot1.Graveyard = Snapback
