@@ -1,0 +1,50 @@
+# Cobbled Lancer's graveyard ability {3}{U}, Exile this card from your graveyard: Draw a card. Entomb puts the Lancer itself into
+# Bot1's graveyard; four mana from Mox Sapphire ({U}), Mox Ruby, Mox Pearl and an Island pays {3}{U} exactly. The Lancer is exiled
+# as a cost, the draw resolves (hand 1 + 1 = 2), and the Mana pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Entomb
+Island
+Island
+Cobbled Lancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Cobbled Lancer)
+? Bot1.Graveyard = Entomb; Cobbled Lancer
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Cobbled Lancer.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Entomb
+? Bot1.Hand.Count = 2
+
+[Expect]
+Exile = Cobbled Lancer
