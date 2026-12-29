@@ -1,0 +1,54 @@
+# "You may attach": nothing goes to the first Rebel. The second takes Bone Saw, which was on Memnite; it was the only Equipment, so nothing is
+# asked for the other three.
+
+[Bot1 Deck]
+Bone Saw
+Memnite
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Goldwardens' Gambit
+Mountain
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bone Saw.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bone Saw.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goldwardens' Gambit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Choose(Bone Saw)
+! Bot1.Choose
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Rebel Token#1.Power = 2
+Bot1.Battlefield.Rebel Token#2.Power = 3
+Bot1.Battlefield.Rebel Token#3.Power = 2

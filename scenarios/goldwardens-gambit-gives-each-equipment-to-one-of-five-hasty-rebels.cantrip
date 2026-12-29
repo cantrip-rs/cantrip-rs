@@ -1,0 +1,64 @@
+# With two Equipment Goldwardens' Gambit costs {4}{R}{R}: refused with five mana, cast with six. Bot2's Accorder's Shield can't be chosen,
+# nor two Equipment for one Rebel. Bone Saw goes to the first Rebel and can't also go to the second, which takes Kite Shield; no Equipment is
+# left, so nothing more is asked.
+# All five attack at once (haste) for 3 + 4 x 2, and the haste is gone the turn after.
+
+[Bot1 Deck]
+Bone Saw
+Kite Shield
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Goldwardens' Gambit
+Island x15
+
+[Bot2 Deck]
+Accorder's Shield
+Island x20
+
+[Actions]
+Bot1.Hand.Bone Saw.Cast
+Bot1.Hand.Kite Shield.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Accorder's Shield.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Goldwardens' Gambit.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goldwardens' Gambit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Accorder's Shield)
+! Bot1.Choose(Bone Saw; Kite Shield)
+Bot1.Choose(Bone Saw)
+! Bot1.Choose(Bone Saw)
+Bot1.Choose(Kite Shield)
+! Bot1.Choose
+? Bot1.Battlefield.Rebel Token#1.Power = 3
+? Bot1.Battlefield.Rebel Token#1.Toughness = 2
+? Bot1.Battlefield.Rebel Token#2.Power = 2
+? Bot1.Battlefield.Rebel Token#2.Toughness = 5
+? Bot1.Battlefield.Rebel Token#5.Colors = Red
+? Bot1.Battlefield.Rebel Token#5.Subtypes = Rebel
+? Bot1.Battlefield.Rebel Token#5.Keywords = Haste
+Bot1.Attack(Rebel Token#1 > Bot2; Rebel Token#2 > Bot2; Rebel Token#3 > Bot2; Rebel Token#4 > Bot2; Rebel Token#5 > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 9
+Bot1.Battlefield.Rebel Token#1.Keywords = (absent)
+Bot1.Battlefield.Rebel Token#5.Keywords = (absent)
+Bot1.Battlefield.Rebel Token#5.Power = 2
+Bot1.Battlefield.Rebel Token#5.Toughness = 2
+Bot1.Battlefield.Rebel Token#6 = (absent)
