@@ -1,0 +1,6 @@
+{
+  "name": "Mana Cannons",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a multicolored spell, this enchantment deals X damage to any target, where X is the number of colors that spell is."
+}

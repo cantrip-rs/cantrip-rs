@@ -1,0 +1,40 @@
+# Mana Cannons: Lightning Helix is countered while the trigger waits on the stack. X is the colors the spell had as it last was on
+# the stack (CR 608.2h): 2, to Bot2.
+
+[Bot1 Deck]
+Gleemox x2
+Black Lotus
+Black Lotus
+Mana Cannons
+Lightning Helix
+Counterspell
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Mana Cannons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Stack.Lightning Helix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

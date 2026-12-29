@@ -1,0 +1,58 @@
+# Mana Cannons: a mono-colored Lightning Bolt triggers nothing. Lightning Helix (two colors) triggers and Mana Cannons deals 2 to
+# Bot2; Void Rend (three colors) deals 3 to Bot1, its own controller being a legal target. A Mox is no "any target". Void Rend is drawn on turn 3.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Mana Cannons
+Lightning Bolt
+Lightning Helix
+Void Rend
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mana Cannons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+! Bot1.Target(Bot1.Battlefield.Gleemox#1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Void Rend.Cast(Bot1.Battlefield.Gleemox#1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 12
+Bot1.Battlefield.Gleemox#2.Tapped = true
