@@ -1,0 +1,38 @@
+# Two energy are one short of three. After the attack of turn 3 Bot1 has four, and on turn 5 it deals 3 damage to Yotian Soldier, a 1/4.
+
+[Bot1 Deck]
+Black Lotus
+Synth Eradicator
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Yotian Soldier
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Synth Eradicator.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Synth Eradicator > Bot2)
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Yotian Soldier.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Synth Eradicator.Activate(Bot2.Battlefield.Yotian Soldier; Cost: short)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Synth Eradicator > Bot2)
+Bot1.Accept
+? Bot1.Energy = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Synth Eradicator.Activate(Bot2.Battlefield.Yotian Soldier)
+? Bot1.Battlefield.Synth Eradicator.Tapped = true
+? Bot1.Energy = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yotian Soldier.Damage = 3

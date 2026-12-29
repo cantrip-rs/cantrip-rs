@@ -1,0 +1,62 @@
+# On turn 1 Bot1 takes two energy, so Memnite stays in exile. On turn 3 it declines and may play Ornithopter this turn. On turn 5 it declines again,
+# plays the exiled Island, and on turn 7 the Shock exiled then can be cast in that turn only.
+
+[Bot1 Deck]
+Black Lotus
+Synth Eradicator
+Mox Ruby
+Island
+Island
+Island
+Island
+Memnite
+Island
+Ornithopter
+Island
+Mountain
+Island
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Synth Eradicator.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Synth Eradicator > Bot2)
+Bot1.Accept
+? Bot1.Energy = 2
+? Exile = Memnite
+[T1 Bot1.Main2]
+! Bot1.Exile.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Synth Eradicator > Bot2)
+Bot1.Decline
+? Bot1.Energy = 2
+[T3 Bot1.Main2]
+! Bot1.Exile.Memnite.Cast
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Synth Eradicator > Bot2)
+Bot1.Decline
+[T5 Bot1.Main2]
+Bot1.Exile.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Synth Eradicator > Bot2)
+Bot1.Decline
+[T8 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Shock.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 8
+Exile = Memnite; Shock
+Bot1.Battlefield = Mountain; Mox Ruby; Ornithopter; Synth Eradicator

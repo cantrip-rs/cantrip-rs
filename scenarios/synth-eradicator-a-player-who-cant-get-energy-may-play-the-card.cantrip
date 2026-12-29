@@ -1,0 +1,49 @@
+# Bot2's Solemnity keeps players from getting counters, so Bot1 can't choose the two energy (CR 101.2, 608.2d): it isn't asked, and may play the
+# exiled Memnite.
+
+[Bot1 Deck]
+Gleemox x3
+Synth Eradicator
+Island
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Solemnity
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Solemnity.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Synth Eradicator.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Synth Eradicator > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Exile = Memnite
+[T3 Bot1.Main2]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield.Memnite.Power = 1
