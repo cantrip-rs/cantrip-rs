@@ -1,0 +1,41 @@
+# Deranged Outcast's ability (CR 602.2) costs {1}{G} and the sacrifice of a Human, here the Outcast itself (CR 701.21a); it puts
+# two +1/+1 counters on target creature (CR 122.1a), so Bot1's Memnite goes from 1/1 to 3/3 on turn 5.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Deranged Outcast
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Deranged Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Deranged Outcast.Activate(Bot1.Battlefield.Memnite; Sacrifice: Deranged Outcast)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Deranged Outcast
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
