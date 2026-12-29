@@ -1,0 +1,31 @@
+# Appetite for the Unnatural takes an enchantment as well as an artifact: Bot2's Darkest Hour is destroyed and Bot1 gains 2 (20 -> 22).
+
+[Bot1 Deck]
+Black Lotus
+Appetite for the Unnatural
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Darkest Hour
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Darkest Hour.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Appetite for the Unnatural.Cast(Bot2.Battlefield.Darkest Hour)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Graveyard = Darkest Hour
+Bot2.Battlefield = Mox Jet

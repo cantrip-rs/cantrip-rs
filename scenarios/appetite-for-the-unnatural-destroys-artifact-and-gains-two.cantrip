@@ -1,0 +1,28 @@
+# Appetite for the Unnatural: "Destroy target artifact or enchantment. You gain 2 life." (CR 701.8a, 119.3) Bot2's Memnite (an artifact)
+# is destroyed and Bot1 gains 2. Black Lotus pays {2}{G} with green mana.
+
+[Bot1 Deck]
+Black Lotus
+Appetite for the Unnatural
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Appetite for the Unnatural.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Graveyard = Memnite
