@@ -1,0 +1,11 @@
+{
+  "name": "Thor, Asgard's Avenger",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — God Warrior Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nIf another source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.",
+  "keywords": [
+    "Flying"
+  ]
+}
