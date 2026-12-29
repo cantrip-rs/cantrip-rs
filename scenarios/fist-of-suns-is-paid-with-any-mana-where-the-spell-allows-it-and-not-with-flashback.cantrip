@@ -1,0 +1,64 @@
+# Fist of Suns (the rulings). Hostage Taker lets Bot1 cast Bot2's Grizzly Bears spending mana of any type: Bot1 casts it for {W}{U}{B}{R}{G} with {U}{U}{U}{C}{C}. A card
+# in the graveyard can be cast only for its flashback cost, another alternative cost (CR 118.9a): Think Twice is not offered for {W}{U}{B}{R}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Hostage Taker
+Sol Ring
+Fist of Suns
+Think Twice
+Island
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hostage Taker)
+Bot2.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Fist of Suns.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Exile.Grizzly Bears.Cast(Ability: Pay {W}{U}{B}{R}{G})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Think Twice.Cast(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Think Twice.Cast(Ability: Pay {W}{U}{B}{R}{G})
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Exile = Think Twice
