@@ -1,0 +1,8 @@
+{
+  "name": "Bolrac-Clan Crusher",
+  "manaCost": "{3}{R}{G}",
+  "type": "Creature — Ogre Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{T}, Remove a +1/+1 counter from a creature you control: This creature deals 2 damage to any target."
+}
