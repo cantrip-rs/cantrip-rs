@@ -1,0 +1,53 @@
+# Shock kills Llanowar Elves. One energy is one short; after Tune the Narrative Bot1 exiles them with a brain counter, and Rex taps for {G}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rex, Cyber-Hound
+Mox Emerald
+Llanowar Elves
+Mox Ruby
+Shock
+Aether Hub
+Tune the Narrative
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rex, Cyber-Hound.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Aether Hub.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+! Bot1.Battlefield.Rex, Cyber-Hound.Activate(Bot1.Graveyard.Llanowar Elves; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Rex, Cyber-Hound.Activate(Bot1.Graveyard.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Battlefield.Rex, Cyber-Hound.Activate(Ability: Add {G})
+
+[Expect]
+Bot1.Mana = {G}
+Exile = Llanowar Elves

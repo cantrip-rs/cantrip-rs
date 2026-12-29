@@ -1,0 +1,64 @@
+# Rex deals combat damage to Bot2, who mills Prodigal Sorcerer and Shock, and Bot1 gets two energy beside Aether Hub's one. The ability is refused
+# outside a main phase and for Shock. With one energy left it is one short. Swords to Plowshares exiles Llanowar Elves without a brain counter, so
+# Rex has no {T}: Add {G}. On turn 5 Rex deals 1 damage with the Sorcerer's ability.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rex, Cyber-Hound
+Aether Hub
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x5
+Memnite
+Prodigal Sorcerer
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aether Hub.Play
+Bot1.Hand.Rex, Cyber-Hound.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 21
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rex, Cyber-Hound > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Graveyard = Shock; Prodigal Sorcerer
+? Bot1.Energy = 3
+! Bot1.Battlefield.Rex, Cyber-Hound.Activate(Bot2.Graveyard.Prodigal Sorcerer)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Rex, Cyber-Hound.Activate(Bot2.Graveyard.Shock)
+Bot1.Battlefield.Rex, Cyber-Hound.Activate(Bot2.Graveyard.Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+? Exile = Llanowar Elves; Prodigal Sorcerer
+? Bot2.Exile.Prodigal Sorcerer.Counters.Brain = 1
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Rex, Cyber-Hound.Activate(Ability: Add {G})
+Bot1.Battlefield.Rex, Cyber-Hound.Activate(Bot2; Ability: damage)
+? Bot1.Battlefield.Rex, Cyber-Hound.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
