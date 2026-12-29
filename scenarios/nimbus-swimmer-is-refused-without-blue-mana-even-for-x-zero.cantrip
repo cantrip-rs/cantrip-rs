@@ -1,0 +1,30 @@
+# Nimbus Swimmer costs {X}{G}{U}: X may be 0, but {U} is still owed. With a Mox Emerald and a Mox Jet tapped it is refused for X = 0,
+# though two mana are in the pool; Mox Sapphire's mana pays the {U}, and the other two pay for X = 1 and the {G}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Nimbus Swimmer
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Nimbus Swimmer.Cast(X: 0; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nimbus Swimmer.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Nimbus Swimmer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Nimbus Swimmer.Power = 1
