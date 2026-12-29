@@ -1,0 +1,62 @@
+# Interdisciplinary Mascot {6}{U}{U} with two Ornithopters convoking: it looks at the top four, takes Hill Giant and bottoms the rest.
+# Bot2's Lightning Bolt has no {3} left for ward and is countered.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Ornithopter
+Ornithopter
+Interdisciplinary Mascot
+Grizzly Bears
+Hill Giant
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Interdisciplinary Mascot.Cast(Convoke: Ornithopter#1, Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Hill Giant | Grizzly Bears; Swamp; Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Interdisciplinary Mascot)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Hill Giant
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#2.Tapped = true
+Bot1.Battlefield.Interdisciplinary Mascot.Damage = 0
+Bot1.Battlefield.Interdisciplinary Mascot.Power = 5
+Bot2.Graveyard = Lightning Bolt
+Stack.Count = 0

@@ -1,0 +1,66 @@
+# Renewing Dawn ({1}{W}, sorcery): "You gain 2 life for each Mountain target opponent controls." Bot2 controls no Mountains. Bot3 plays
+# three. On turn 10 Bot1 targets Bot2, which controls none, so Bot1 gains 0 and stays at 20 even though Bot3 has Mountains.
+
+[Bot1 Deck]
+Plains
+Plains
+Renewing Dawn
+Mountain
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T9 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Renewing Dawn.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0

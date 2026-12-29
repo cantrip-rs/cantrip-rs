@@ -1,0 +1,74 @@
+# After Overmaster, a creature spell is no instant or sorcery: Bot2 counters the Memnite. Think Twice cast from the graveyard
+# by its flashback is the next one (a cast from any zone counts) and can't be countered; the Opt after it can.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Think Twice
+Overmaster
+Memnite
+Opt
+Island x20
+
+[Bot2 Deck]
+Counterspell x3
+Gleemox x6
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Overmaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 9
+Bot1.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Overmaster; Think Twice
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Think Twice)
+Bot1.Pass
+Bot2.Pass
+? Exile = Think Twice
+? Bot1.Hand.Count = 9
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Opt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Opt; Memnite; Overmaster
+Bot1.Hand.Count = 8

@@ -1,0 +1,6 @@
+{
+  "name": "Molten Nursery",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Devoid (This card has no color.)\nWhenever you cast a colorless spell, this enchantment deals 1 damage to any target."
+}

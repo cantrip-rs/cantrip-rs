@@ -1,0 +1,6 @@
+{
+  "name": "Lay Bare",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Look at its controller's hand."
+}

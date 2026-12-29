@@ -1,0 +1,11 @@
+{
+  "name": "Mindwrack Harpy",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment Creature — Harpy",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nAt the beginning of combat on your turn, each player mills three cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,15 @@
+# Dust Bowl taps for {C} as its first ability.
+[Bot1 Deck]
+Dust Bowl
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dust Bowl.Play
+Bot1.Battlefield.Dust Bowl.Activate(Ability: {T})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Dust Bowl

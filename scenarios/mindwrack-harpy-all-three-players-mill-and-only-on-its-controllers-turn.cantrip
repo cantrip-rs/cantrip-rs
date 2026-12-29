@@ -1,0 +1,32 @@
+# Mindwrack Harpy: "At the beginning of combat on your turn, each player mills three cards." In a three-player game all three
+# players mill three on Bot1's turn 1. The combats of Bot2 and Bot3 on turns 2 and 3 mill nothing: each library is 20 cards less
+# a hand of seven, one draw and three milled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mindwrack Harpy
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mindwrack Harpy.Cast
+[T1 Bot1.Main2]
+? Bot1.Library.Count = 9
+? Bot2.Library.Count = 10
+? Bot3.Library.Count = 10
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Library.Count = 9
+Bot2.Library.Count = 9
+Bot3.Library.Count = 9

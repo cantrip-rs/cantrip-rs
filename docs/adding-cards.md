@@ -552,7 +552,10 @@ shapes have an example:
   ability applies to other spells or abilities ("spells cost an additional 'Sacrifice a Swamp' to cast for each black mana
   symbol in their mana costs": Drought) is `CardDef.cost_additions`, each returning the `Cost` it adds
   (`Cost::sacrifice(n, filter)`) or `None`; its filter is asked as the card's own permanent, so it reads its
-  words through `q.words(asker.source)`. A change a resolving spell or ability makes
+  words through `q.words(asker.source)`. An optional additional cost a static ability lets other spells' caster pay for a cheaper
+  spell ("as an additional cost to cast green permanent spells, you may pay 2 life. Those spells cost {G} less to cast if you paid
+  life this way": the Defilers, `cost_reduction::may_pay_two_life_for_one_mana`) is `CardDef.cost_options`, worded by the card's first
+  two `labels`. A change a resolving spell or ability makes
   for the turn ("artifact spells you cast this turn cost {1} less to cast": Armor Wars, Urza, Planeswalker, Academy
   Loremaster's "spells they cast this turn cost {2} more") is a `LastingCostChange { text, change }` in the card's
   `lasting_cost_changes`, made with `g.spells_cost_this_turn(item, player, index)`: it changes `player`'s spells (only

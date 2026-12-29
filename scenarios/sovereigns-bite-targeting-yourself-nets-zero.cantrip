@@ -1,0 +1,26 @@
+# Sovereign's Bite aimed at Bot1: Bot1 loses 3 and gains 3, so it stays at 20; Bot2 is untouched at 20.
+
+[Bot1 Deck]
+Swamp
+Sovereign's Bite
+Swamp x2
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sovereign's Bite.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,6 @@
+{
+  "name": "Steelclaw Lance",
+  "manaCost": "{B}{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +2/+2.\nEquip Knight {1}\nEquip {3}"
+}

@@ -994,6 +994,7 @@ impl Way {
             any_color: route.terms.any_color,
             colorless_as_any_color: route.terms.colorless_as_any_color,
             more: u32::from(route.terms.more),
+            reduced: u32::from(route.terms.less),
             // A flashback a permission gives (Snapcaster Mage, CR 702.34a).
             flashback: route.terms.flashback,
             // A harmonize a permission gives (Songcrafter Mage, CR 702.180a).
@@ -1647,6 +1648,29 @@ pub(crate) mod tests {
     /// A permission an effect gave.
     fn permission(card: ObjectId, grant: PlayGrant) -> PlayPermission {
         PlayPermission { what: Playable::Card(card), player: ME, grant, by: Grant::new(card, AbilityRef::default()), turn: 2, timestamp: 0 }
+    }
+
+    /// CR 601.2f, 118.7a: what a permission takes off a spell (`PlayGrant::less`) comes off the spells cast by it alone, and only their
+    /// generic mana. Of two permissions for one card the row of each says its own total and looks payable by it: with six mana the
+    /// Dragon's {6}{R}{R} does by the one that takes {2} off, and not by the other.
+    #[test]
+    fn what_a_permission_takes_off_a_spell_is_its_own_casts_alone() {
+        for (reduced, held, castable) in [(true, 6, true), (true, 5, false), (false, 6, false), (false, 8, true)] {
+            let (mut game, ids) = table(&[(&DRAGON, Zone::exile(ME), ME), (&FORGE, Zone::BATTLEFIELD, ME), (&FORGE, Zone::BATTLEFIELD, ME)]);
+            let dragon = ids[0];
+            let by = |n: usize| Grant::new(ids[n], AbilityRef::default());
+            for (n, less) in [(1, 0), (2, 2)] {
+                game.state.permission_push(PlayPermission { by: by(n), ..permission(dragon, PlayGrant { less, ..PlayGrant::CAST }) });
+            }
+            cantrip_api::Game::add_mana(&mut cx(&mut game), ME, Mana::R, held);
+            let grant = by(if reduced { 2 } else { 1 });
+            let options = crate::actions::payable_options(&mut cx(&mut game), ME);
+            let payable = options.iter().any(|o| o.source == Some(dragon) && o.granted_by == Some(grant));
+            assert_eq!(payable, castable, "reduced: {reduced}, {held} mana");
+            let option = ActionOption { granted_by: Some(grant), ..ActionOption::on(ActionKind::CastSpell, dragon, 0) };
+            let total = crate::advice::cast_total(&crate::advice::Advice::new(&game), ME, &option).map(|(_, total, _)| total);
+            assert_eq!(total, reduced.then_some(mana("{4}{R}{R}")));
+        }
     }
 
     /// CR 118.9, 601.2b: a Dragon in hand that no mana could pay for is offered without paying its mana cost, and only that;

@@ -1,0 +1,6 @@
+{
+  "name": "Bargain",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent draws a card.\nYou gain 7 life."
+}

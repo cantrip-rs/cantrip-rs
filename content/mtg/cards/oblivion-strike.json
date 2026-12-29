@@ -1,0 +1,6 @@
+{
+  "name": "Oblivion Strike",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Devoid (This card has no color.)\nExile target creature."
+}

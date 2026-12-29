@@ -1,0 +1,36 @@
+# Horrifying Revelation: "Target player discards a card, then mills a card." Each half happens without the other. Bot2 has no
+# library: it discards an Island and mills nothing. Bot1 then targets itself with an empty hand: it discards nothing and mills
+# its Swamp.
+
+[Bot1 Deck]
+Mox Jet
+Horrifying Revelation x2
+Mox Ruby
+Ornithopter x2
+Black Lotus
+Swamp
+Plains
+Island x11
+
+[Bot2 Deck]
+Island x7
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horrifying Revelation#1.Cast(Bot2)
+Bot2.Choose(Island)
+? Bot2.Graveyard = Island
+? Bot2.Hand.Count = 6
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Horrifying Revelation.Cast(Bot1)
+
+[Expect]
+Result = InProgress
+Bot2.Graveyard = Island
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Horrifying Revelation; Swamp; Black Lotus; Horrifying Revelation

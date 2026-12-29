@@ -1,0 +1,81 @@
+# Obsidian Battle-Axe {3}, Equip {3}: equipped creature gets +2/+1 and has haste. Whenever a Warrior creature enters, its controller may attach
+# the Axe to it, under any player's control (CR 603.6a, 701.3a). Turn 1 Memnite (not a Warrior) enters with no trigger. Turn 2 Bot2's Aven
+# Skirmisher (a Bird Warrior) enters, Bot1 accepts, and the Axe goes onto it: 3/2 flying haste. Turn 3 Bot1's own Aven Skirmisher enters, the Axe
+# moves to it (CR 701.3c), and Bot2's Aven is back to a 1/1 flier.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Plains
+Plains
+Obsidian Battle-Axe
+Memnite
+Aven Skirmisher
+Plains x13
+
+[Bot2 Deck]
+Aven Skirmisher
+Plains x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Obsidian Battle-Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Obsidian Battle-Axe.AttachedTo = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Aven Skirmisher.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Aven Skirmisher.Power = 3
+? Bot2.Battlefield.Aven Skirmisher.Toughness = 2
+? Bot2.Battlefield.Aven Skirmisher.Keywords = Flying; Haste
+? Bot1.Battlefield.Obsidian Battle-Axe.AttachedTo = Aven Skirmisher
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aven Skirmisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aven Skirmisher.Power = 3
+? Bot1.Battlefield.Aven Skirmisher.Toughness = 2
+? Bot1.Battlefield.Aven Skirmisher.Keywords = Flying; Haste
+? Bot2.Battlefield.Aven Skirmisher.Power = 1
+? Bot2.Battlefield.Aven Skirmisher.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Obsidian Battle-Axe.AttachedTo = Aven Skirmisher
+Bot1.Battlefield.Aven Skirmisher.Power = 3
+Bot1.Battlefield.Aven Skirmisher.Toughness = 2
+Bot1.Battlefield.Aven Skirmisher.Keywords = Flying; Haste
+Bot2.Battlefield.Aven Skirmisher.Power = 1
+Bot2.Battlefield.Aven Skirmisher.Keywords = Flying
+Bot1.Battlefield.Memnite.Power = 1

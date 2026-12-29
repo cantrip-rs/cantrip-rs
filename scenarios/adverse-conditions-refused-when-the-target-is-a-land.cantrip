@@ -1,0 +1,40 @@
+# Adverse Conditions "Tap up to two target creatures" (CR 115.1): Bot2's Forest is a land and not a creature, so Bot1 cannot target it.
+# The cast is refused with four mana in hand; nothing is tapped and no Scion is made.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Adverse Conditions
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Adverse Conditions.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot2.Battlefield.Forest.Tapped = false
+Bot2.Life = 20

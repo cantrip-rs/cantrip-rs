@@ -1,0 +1,6 @@
+{
+  "name": "Angel's Mercy",
+  "manaCost": "{2}{W}{W}",
+  "type": "Instant",
+  "oracleText": "You gain 7 life."
+}

@@ -1,0 +1,42 @@
+# Tempting Witch's drain needs a Food to sacrifice: after Bot1 uses the Food's own ability (gain 3 life) there is none, so the Witch's ability is refused even with {2} open.
+
+[Bot1 Deck]
+Tempting Witch
+Mox Emerald
+Plains
+Swamp
+Forest x5
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tempting Witch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Tempting Witch.Activate(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield = Forest; Mox Emerald; Plains; Swamp; Tempting Witch

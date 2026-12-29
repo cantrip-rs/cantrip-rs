@@ -1,0 +1,47 @@
+# Dismal Failure: Abrupt Decay can't be countered, and its controller still discards a card (CR 608.2c). Abrupt Decay goes on to
+# destroy Ornithopter.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Ornithopter
+Dismal Failure
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Abrupt Decay
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Abrupt Decay.Cast(Ornithopter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dismal Failure.Cast(Abrupt Decay)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mountain)
+? Bot2.Graveyard = Mountain
+? Stack.Abrupt Decay.Controller = Bot2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Ornithopter; Dismal Failure

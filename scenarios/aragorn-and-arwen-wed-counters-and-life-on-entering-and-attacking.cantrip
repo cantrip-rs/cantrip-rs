@@ -1,0 +1,43 @@
+# Aragorn and Arwen, Wed (3/6 vigilance): "Whenever Aragorn and Arwen enters or attacks, put a +1/+1 counter on each other
+# creature you control. You gain 1 life for each other creature you control." Bot1 casts two Ornithopters and then Aragorn and
+# Arwen: a counter on each Ornithopter and 2 life. Bot2's Ornithopter is not "you control". On turn 3 it attacks: again a counter
+# each and 2 life.
+
+[Bot1 Deck]
+Black Lotus x2
+Ornithopter
+Ornithopter
+Aragorn and Arwen, Wed
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Aragorn and Arwen, Wed.Cast
+[T1 Bot1.Main2]
+? Bot1.Life = 22
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aragorn and Arwen, Wed > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Ornithopter#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter#2.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Aragorn and Arwen, Wed.Power = 3
+Bot1.Battlefield.Aragorn and Arwen, Wed.Keywords = Vigilance
+Bot1.Battlefield.Aragorn and Arwen, Wed.Tapped = false
+Bot2.Life = 17

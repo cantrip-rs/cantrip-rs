@@ -1,0 +1,6 @@
+{
+  "name": "Rebuff the Wicked",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Counter target spell that targets a permanent you control."
+}

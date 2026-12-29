@@ -1,0 +1,64 @@
+# Laquatus's Disdain ({1}{U}): Bot1 flashes back Artful Dodge from its graveyard on T5; Disdain counters the flashback cast and Bot1 draws a card.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Artful Dodge
+Laquatus's Disdain
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Lightning Bolt
+Duress
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artful Dodge.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Artful Dodge.Cast(Bot1.Battlefield.Ornithopter; Ability: Flashback)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Laquatus's Disdain.Cast(Artful Dodge)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Artful Dodge
+Bot1.Graveyard = Laquatus's Disdain
+Bot1.Hand.Count = 2

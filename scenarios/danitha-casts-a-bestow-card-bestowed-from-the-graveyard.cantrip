@@ -1,0 +1,52 @@
+# Cast for its bestow cost Boon Satyr is an Aura spell (CR 702.103b), and what it would be as it is cast decides whether Danitha's
+# permission covers it (CR 601.3e): it is cast bestowed from the graveyard, and Danitha is 6/4.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+Entomb
+Danitha, New Benalia's Light
+Island x8
+Boon Satyr
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Boon Satyr)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Danitha, New Benalia's Light.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.Boon Satyr.Cast(Danitha, New Benalia's Light; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Boon Satyr.AttachedTo = Danitha, New Benalia's Light
+Bot1.Battlefield.Danitha, New Benalia's Light.Power = 6
+Bot1.Battlefield.Danitha, New Benalia's Light.Toughness = 4

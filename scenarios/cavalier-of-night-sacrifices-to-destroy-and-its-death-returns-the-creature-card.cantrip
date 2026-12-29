@@ -1,0 +1,52 @@
+# Cavalier of Night (CR 603.12, 700.4): the creature sacrificed is Bot1's Memnite, the reflexive ability then destroys Bot2's
+# creature. Sacrificed to Ashnod's Altar, the Cavalier returns a creature card of mana value 3 or less (the Memnite) to the
+# battlefield. Lifelink is the core's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ashnod's Altar
+Memnite
+Cavalier of Night
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Cavalier of Night.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cavalier of Night.Keywords = Lifelink
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Cavalier of Night)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Ashnod's Altar; Memnite
+Bot1.Graveyard = Cavalier of Night; Black Lotus; Black Lotus; Black Lotus

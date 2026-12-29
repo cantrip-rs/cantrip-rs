@@ -1,0 +1,6 @@
+{
+  "name": "Prosthetic Injector",
+  "manaCost": "{1}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +0/+2 and has toxic 1. (Players dealt combat damage by equipped creature also get a poison counter.)\nEquip {1}"
+}

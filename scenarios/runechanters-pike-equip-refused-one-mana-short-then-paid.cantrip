@@ -1,0 +1,50 @@
+# Runechanter's Pike {2}, Equip {2} (CR 601.2f, 602.2b): turn 1 Pike is cast with Pearl and a Plains, leaving Mox Ruby, so an equip onto Memnite is
+# one mana short and refused. Turn 3 Mox Ruby and Mox Pearl pay for the equip. X is 0 (no instant or sorcery in the graveyard),
+# so Memnite is a 1/1 with first strike.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Plains
+Plains
+Runechanter's Pike
+Memnite
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Runechanter's Pike.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Runechanter's Pike.Activate(Ability: Equip {2}; Memnite; Mana: short)
+? Bot1.Battlefield.Runechanter's Pike.AttachedTo = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Runechanter's Pike.Activate(Ability: Equip {2}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Runechanter's Pike.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+
+[Expect]
+Bot1.Battlefield.Runechanter's Pike.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = FirstStrike

@@ -1,0 +1,48 @@
+# Bag End Banquet (CR 111.1, 605.1a, 106.4): "When this artifact enters, create three Food tokens." and "{T}: Add {C} for each Food
+# you control." Bot1 pays its {6} with four Moxen and two Forests on turn 3, so the three Foods exist. On turn 5 the Banquet taps
+# for exactly three colorless, which casts Ashnod's Altar ({3}) from its own mana alone; a count of two would leave it uncast.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Bag End Banquet
+Ashnod's Altar
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Bag End Banquet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Bag End Banquet.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Ashnod's Altar; Bag End Banquet; Food Token; Food Token; Food Token; Forest; Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby

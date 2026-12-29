@@ -1,0 +1,30 @@
+# Ferocious Pup {2}{G}: when it enters, a 2/2 green Wolf creature token; the Pup itself is a 0/1 Wolf.
+
+[Bot1 Deck]
+Black Lotus
+Ferocious Pup
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ferocious Pup.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ferocious Pup.Power = 0
+Bot1.Battlefield.Ferocious Pup.Toughness = 1
+Bot1.Battlefield.Ferocious Pup.Subtypes = Wolf
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Wolf Token.Toughness = 2
+Bot1.Battlefield.Wolf Token.Colors = Green
+Bot1.Battlefield.Wolf Token.Subtypes = Wolf

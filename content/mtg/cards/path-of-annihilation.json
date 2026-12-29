@@ -1,0 +1,6 @@
+{
+  "name": "Path of Annihilation",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment",
+  "oracleText": "Devoid (This card has no color.)\nWhen this enchantment enters, create two 0/1 colorless Eldrazi Spawn creature tokens with \"Sacrifice this token: Add {C}.\"\nEldrazi you control have \"{T}: Add one mana of any color.\"\nWhenever you cast a creature spell with mana value 7 or greater, you gain 4 life."
+}

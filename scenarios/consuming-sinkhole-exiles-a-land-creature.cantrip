@@ -1,0 +1,44 @@
+# Consuming Sinkhole ({3}{R}, instant, devoid CR 702.114a), mode one: "Exile target land creature." (CR 115.1). Bot2's Dryad Arbor is a Land Creature (CR 205.2),
+# so it is a legal target and is exiled. Bot1 pays with four Moxes, Mox Ruby supplying the {R}. Mode two is not eligible, so mode one is chosen by default.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Consuming Sinkhole
+Island x15
+
+[Bot2 Deck]
+Dryad Arbor
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Consuming Sinkhole.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Dryad Arbor = (absent)
+Exile = Dryad Arbor
+Bot2.Graveyard.Dryad Arbor = (absent)
+Bot2.Life = 20
+Bot1.Graveyard.Consuming Sinkhole.Colors =
+Bot1.Battlefield.Count = 4

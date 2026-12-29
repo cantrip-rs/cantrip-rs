@@ -1,0 +1,8 @@
+{
+  "name": "Stone Haven Outfitter",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Artificer Ally",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Equipped creatures you control get +1/+1.\nWhenever an equipped creature you control dies, draw a card."
+}

@@ -1,0 +1,45 @@
+# Catacomb Sifter: "Whenever another creature you control dies, scry 1." The Scion made on entering is sacrificed for {C}, so it dies (CR 700.4),
+# and Bot1 is asked to arrange the top card. The Scion dying is the event; the Sifter is not the creature that dies here.
+# Mox Sapphire goes to the bottom, so the card drawn on turn 3 is an Island (CR 701.22a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Island
+Catacomb Sifter
+Island
+Island
+Island
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Catacomb Sifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Scion Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mox Sapphire)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot1.Battlefield.Catacomb Sifter.Power = 2

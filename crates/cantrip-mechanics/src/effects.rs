@@ -143,6 +143,26 @@ pub fn gain_control_of_targets_for_good(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+/// "Each player gains control of all creatures they own." (CR 613.1b, 108.3): for each player in turn order from the
+/// controller, every creature that player owns on the battlefield comes back to them, all as one instruction, with no duration
+/// (CR 611.2a). Sense the Good (Alicia Masters, Skilled Sculptor's end-step trigger) and Homeward Path's {T} ability print it.
+pub fn each_player_gains_control_of_the_creatures_they_own(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().turn_order_from(item.controller).collect();
+    g.one_instruction(&mut |g| {
+        for &player in &players {
+            let owned: Vec<ObjectId> = g
+                .state()
+                .battlefield()
+                .iter()
+                .copied()
+                .filter(|&id| g.obj(id).owner == player && g.chars(id).is(CardType::Creature))
+                .collect();
+            g.gain_control_of_all(item.object, &owned, player, Duration::Indefinite);
+        }
+        Ok(())
+    })
+}
+
 /// "Gain control of target creature. It becomes a [creature type] in addition to its other types." Two sentences, two
 /// continuous effects: the control change (layer 2, CR 613.1b) and then, at a later timestamp, the added type `TYPE`
 /// (`lands::sub(..)`; layer 4, CR 613.1d, 205.1b), read through the words of the source's text (CR 612.2). Neither has a
@@ -4296,6 +4316,19 @@ pub fn counter_first_target_unless_pays<const N: u8>(g: &mut dyn Game, item: &St
     Ok(())
 }
 
+/// "Counter target spell. Its controller loses N life." (CR 701.6, 119.3, 608.2h): the spell in the first target slot is countered,
+/// and the player who controlled it on the stack loses N life, read before it is countered, so a stolen spell's controller loses
+/// life and not its owner. A spell that can't be countered is still a legal target and its controller still loses life; a target
+/// that is no longer legal does nothing at all (CR 608.2b). Undermine, Countersquall and Psychic Barrier print it.
+pub fn counter_first_target_then_its_controller_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let its_controller = g.controller(spell);
+    g.counter(spell);
+    g.end_sentence();
+    g.lose_life(its_controller, N);
+    Ok(())
+}
+
 /// "Counter target spell unless its controller pays {X}" (CR 107.3, 118.12a, 701.6): X as it was announced for this spell or ability, asked
 /// even when it is 0 (`counter_unless_pays_x`). Logic Knot, Spectral Denial and Martyr of Frost print it.
 pub fn counter_first_target_unless_pays_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -6855,13 +6888,16 @@ pub fn that_player_loses_life_you_gain_life<const N: i32>(g: &mut dyn Game, item
     Ok(())
 }
 
-/// "Remove all counters from `permanent`" (CR 122.1, 122.8): every kind it has, all of each. Vampire Hexmage (a target) and
-/// Enchanted River's Grasp (the enchanted creature) print it.
-pub fn remove_all_counters(g: &mut dyn Game, permanent: ObjectId) {
+/// "Remove all counters from `permanent`" (CR 122.1, 122.8): every kind it has, all of each; how many came off, for "for each
+/// counter removed this way". Vampire Hexmage (a target), Enchanted River's Grasp (the enchanted creature) and Sin, Unending
+/// Cataclysm (the permanents chosen as it enters) print it.
+pub fn remove_all_counters(g: &mut dyn Game, permanent: ObjectId) -> i32 {
+    let mut removed = 0;
     for kind in CounterKind::ALL {
         let n = g.obj(permanent).counters(kind);
-        g.remove_counters(permanent, kind, n);
+        removed += g.remove_counters(permanent, kind, n);
     }
+    removed
 }
 
 /// "Remove all [kind] counters from this [permanent]" (CR 122.1), the kind `CounterKind::ALL[KIND]`: from the source as it is now; one

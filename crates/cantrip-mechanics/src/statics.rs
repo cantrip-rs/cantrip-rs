@@ -1052,6 +1052,12 @@ pub fn have_nonbasic_landwalk(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars
     chars.keywords = chars.keywords.with(Keyword::NonbasicLandwalk);
 }
 
+/// "... has artifact landwalk" (CR 702.14, layer 6) as a static ability's `StaticDef::apply`: it can't be blocked as long as the
+/// defending player controls an artifact land (CR 702.14c). Vectis Gloves prints it.
+pub fn have_artifact_landwalk(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::ArtifactLandwalk);
+}
+
 /// "... has menace" (CR 702.111, layer 6) as a static ability's `StaticDef::apply`. Carnage Interpreter, Elenda, Saint of Dusk
 /// and Great Ugly-Looking Goblin's creatures with +1/+1 counters print it.
 pub fn have_menace(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
@@ -1171,7 +1177,8 @@ pub fn have_vigilance(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 }
 
 /// "... has toxic N" (CR 702.164a, 702.164b, layer 6) as a static ability's `StaticDef::apply`: one more instance of toxic, its
-/// `N` added to the permanent's total toxic value. Necrogen Communion prints it (toxic 2).
+/// `N` added to the permanent's total toxic value. Necrogen Communion (toxic 2) and Prosthetic
+/// Injector (toxic 1) print it.
 pub fn have_toxic<const N: u16>(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.toxic += N;
 }
@@ -1251,8 +1258,8 @@ pub fn plus_one_plus_one_per_enchantment_you_control(view: &dyn LayerQuery, sour
 
 /// "[This creature / Enchanted creature / Equipped creature] gets +1/+1 for each creature you control" (CR 613.4c, layer 7c): "you" is
 /// the controller of the source (CR 109.5), whoever controls the creature that gets it; the creatures are counted as the earlier
-/// layers made them, the one that gets it among them if it is yours. Crown of Gondor, Horn of Valhalla, Kemba's Banner, Shanna,
-/// Sisay's Legacy and Sigil of the Nayan Gods print it.
+/// layers made them, the one that gets it among them if it is yours. Crown of Gondor, Horn of Valhalla, Kemba's Banner, Pennon
+/// Blade, Shanna, Sisay's Legacy and Sigil of the Nayan Gods print it.
 pub fn plus_one_plus_one_per_creature_you_control(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let n = crate::lands::count_you_control(view, source, &|c| c.is(CardType::Creature));
     chars.power = chars.power.map(|v| v + n);

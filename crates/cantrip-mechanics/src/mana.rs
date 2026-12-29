@@ -732,7 +732,7 @@ pub fn add_of_any_one_color<const N: u32>(g: &mut dyn Game, item: &StackItem) ->
 }
 
 /// "Two mana of different colors" (CR 105.1, 106.1a): the ten pairs of two colors, for `add_one_bundle_of` with a card's `labels`
-/// being `TWO_DIFFERENT_COLORS_LABELS`. Component Pouch and Interplanar Beacon print it.
+/// being `TWO_DIFFERENT_COLORS_LABELS`. Component Pouch, Interplanar Beacon and Firemind Vessel print it.
 pub const TWO_DIFFERENT_COLORS: &[ManaPool] = &[
     ManaPool([1, 1, 0, 0, 0, 0]),
     ManaPool([1, 0, 1, 0, 0, 0]),

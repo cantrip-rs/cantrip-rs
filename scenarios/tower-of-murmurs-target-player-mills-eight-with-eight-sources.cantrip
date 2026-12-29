@@ -1,0 +1,70 @@
+# Tower of Murmurs: "{8}, {T}: Target player mills eight cards." Cast on turn 1 for {4} from four Moxen. Moxen untap each Bot1
+# turn. Turn 3 draws Mox Opal, turn 5 draws an Island, turn 7 draws a Forest. On turn 7 the sources are six moxen that make mana,
+# the Island and the Forest: eight mana, so the Tower mills eight cards from Bot2, which drew on turns 2, 4 and 6.
+
+[Bot1 Deck]
+Tower of Murmurs
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Amber
+Mox Opal
+Island
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Amber.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tower of Murmurs.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Opal.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Opal.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Tower of Murmurs.Activate(Bot2)
+? Bot1.Battlefield.Tower of Murmurs.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 12
+Result = InProgress

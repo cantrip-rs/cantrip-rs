@@ -1,0 +1,44 @@
+# Blighted Cataract's "{5}{U}, {T}, Sacrifice this land: Draw two cards.": five mana with blue among it (Black Lotus, Mox
+# Sapphire, Mox Pearl) is one short, for the Cataract's own {C} cannot help when its {T} is part of the cost (CR 118.3). Mox
+# Ruby makes six, and two cards are drawn.
+
+[Bot1 Deck]
+Blighted Cataract
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blighted Cataract.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Blighted Cataract.Activate(Ability: Draw two cards.; Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Blighted Cataract.Activate(Ability: Draw two cards.)
+? Bot1.Battlefield.Blighted Cataract = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Blighted Cataract; Black Lotus

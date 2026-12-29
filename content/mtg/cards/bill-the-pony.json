@@ -1,0 +1,8 @@
+{
+  "name": "Bill the Pony",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Horse",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "When Bill the Pony enters, create two Food tokens. (They're artifacts with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nSacrifice a Food: Until end of turn, target creature you control assigns combat damage equal to its toughness rather than its power."
+}

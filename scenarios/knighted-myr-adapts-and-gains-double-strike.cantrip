@@ -1,0 +1,45 @@
+# Knighted Myr (CR 701.46a, 603.2): adapt puts a counter on it and it gains double strike until end of turn (6 combat damage
+# from a 3/3 attacking). Adapting again with a counter on it does nothing, so no double strike.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Knighted Myr
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Knighted Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Knighted Myr.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knighted Myr.Keywords = DoubleStrike
+Bot1.Attack(Knighted Myr > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Knighted Myr.Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Knighted Myr.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Knighted Myr.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Knighted Myr.Keywords = (absent)
+Bot2.Life = 14

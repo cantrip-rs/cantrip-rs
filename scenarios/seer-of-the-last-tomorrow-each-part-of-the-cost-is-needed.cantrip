@@ -1,0 +1,39 @@
+# Seer of the Last Tomorrow: "{U}, {T}, Discard a card: Target player mills three cards." On turn 1 it is summoning sick (CR
+# 302.6) and refused with {U} ready. On turn 3 it can be tapped and {U} is ready, but Bot1's hand is empty and it is refused
+# again. Bot2 mills nothing.
+
+[Bot1 Deck]
+Black Lotus
+Seer of the Last Tomorrow
+Mox Sapphire
+Mox Ruby
+Ornithopter x3
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Seer of the Last Tomorrow.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Seer of the Last Tomorrow.Activate(Bot2; Cost: short)
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand = Ornithopter
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Seer of the Last Tomorrow.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot2.Library.Count = 12
+Bot1.Battlefield.Seer of the Last Tomorrow.Tapped = false

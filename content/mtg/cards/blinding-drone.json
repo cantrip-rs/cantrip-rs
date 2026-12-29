@@ -1,0 +1,8 @@
+{
+  "name": "Blinding Drone",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\n{C}, {T}: Tap target creature. ({C} represents colorless mana.)"
+}

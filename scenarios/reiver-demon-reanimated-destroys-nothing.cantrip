@@ -1,0 +1,38 @@
+# Reiver Demon put onto the battlefield by Reanimate was not cast from a hand: no trigger, Savannah Lions survives.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Savannah Lions
+Entomb
+Reanimate
+Swamp
+Reiver Demon
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Reiver Demon)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Reiver Demon)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Reiver Demon.Power = 6

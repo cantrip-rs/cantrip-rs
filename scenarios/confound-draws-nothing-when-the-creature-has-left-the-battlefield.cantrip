@@ -1,0 +1,46 @@
+# Confound doesn't resolve if its target no longer targets a creature on the battlefield (the ruling): Bot1 returns Ornithopter to hand in
+# response to its own Confound, so no card is drawn. Bot2's Lightning Bolt then has no target either.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Ornithopter
+Confound
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Confound.Cast(Lightning Bolt)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Lightning Bolt.Controller = Bot2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Ornithopter
+Bot1.Graveyard = Confound; Unsummon

@@ -1,0 +1,8 @@
+{
+  "name": "Flint Golem",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever this creature becomes blocked, defending player mills three cards."
+}

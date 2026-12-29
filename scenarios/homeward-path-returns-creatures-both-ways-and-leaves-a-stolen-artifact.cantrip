@@ -1,0 +1,89 @@
+# Homeward Path with creatures stolen both ways: Bot2 has Bot1's Memnite (Control Magic) and Bot1 has Bot2's Ornithopter (Act of
+# Treason) and Mox Pearl (Steal Artifact). Each creature goes to its owner (CR 108.3) and stays there on the next turn, a later
+# control effect than Control Magic's, which is still attached (CR 613.7); Judge's Familiar, Bot2's own, stays put; Mox Pearl is
+# no creature and Bot1 keeps it.
+
+[Bot1 Deck]
+Homeward Path
+Memnite
+Black Lotus
+Black Lotus
+Mox Sapphire
+Act of Treason
+Steal Artifact
+Forest x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Ornithopter
+Control Magic
+Mox Pearl
+Judge's Familiar
+Island x20
+
+[Actions]
+Bot1.Hand.Homeward Path.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Judge's Familiar.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steal Artifact.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Homeward Path.Activate(Ability: gains control)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Judge's Familiar.Power = 1
+Bot2.Battlefield.Control Magic.AttachedTo = Memnite
+Bot1.Battlefield.Mox Pearl.Types = Artifact

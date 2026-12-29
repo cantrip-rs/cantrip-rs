@@ -1,0 +1,56 @@
+# Forsaken Drifters: "When this creature dies, mill four cards." Four Moxen pay its {3}{B} on turn 1. On turn 3 Bot1 draws Swamp,
+# then Lightning Bolt (paid by Mox Ruby, which untapped) kills it. The trigger mills four from an eight-card library, leaving four.
+# Before the Bolt the library still has eight cards, so the Drifters itself does not mill. Bot2 (drawing from turn 2) keeps twelve cards: the trigger mills only its controller.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Forsaken Drifters
+Lightning Bolt
+Island
+Swamp
+Plains
+Forest
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forsaken Drifters.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 8
+? Bot1.Battlefield.Forsaken Drifters.Tapped = false
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Forsaken Drifters)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 4
+Bot2.Library.Count = 12
+Bot1.Graveyard.Count = 6
+Result = InProgress

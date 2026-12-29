@@ -1,0 +1,53 @@
+# Deny Entry ({2}{U}): counters Ornithopter; Bot1 draws an Island, then discards the Mountain it had, keeping the Island.
+
+[Bot1 Deck]
+Island
+Mountain
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Deny Entry
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Lightning Bolt
+Duress
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deny Entry.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Deny Entry; Mountain
+Bot1.Hand = Island

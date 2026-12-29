@@ -1,0 +1,58 @@
+# Miscast: Bot2 taps Black Lotus for {3} and pays, so Lightning Bolt resolves and deals 3 to Bot1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Miscast
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Lightning Bolt
+Duress
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Miscast.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.PayCost
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Miscast

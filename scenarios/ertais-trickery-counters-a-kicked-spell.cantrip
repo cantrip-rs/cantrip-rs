@@ -1,0 +1,62 @@
+# Ertai's Trickery ({U} instant): "Counter target spell if it was kicked" (CR 115.1a, 702.33). Bot2 casts Highly Illogical kicked
+# for {2}{U}{U} (Island and Black Lotus) to counter Bot1's Ornithopter; Bot1 counters the kicked Highly Illogical for {U}.
+# Highly Illogical goes to Bot2's graveyard and Bot1's Ornithopter resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Ertai's Trickery
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Lightning Bolt
+Duress
+Highly Illogical
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Highly Illogical.Cast(Kicked: 1)
+Bot2.Target(Stack.Ornithopter)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ertai's Trickery.Cast(Highly Illogical)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Ertai's Trickery
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield = Island; Mox Sapphire; Mox Pearl; Mox Ruby; Mox Jet; Ornithopter

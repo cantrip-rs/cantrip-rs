@@ -1,0 +1,48 @@
+# White Glove Gourmand: "if another Human died under your control this turn". On turn 3 Bot2's Elite Vanguard, a Human Soldier, dies under
+# Bot2's control, so nothing triggers at Bot1's end step and no Food is made.
+
+[Bot1 Deck]
+Gleemox x4
+White Glove Gourmand
+Lightning Bolt
+Mountain
+Plains x15
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Plains x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.White Glove Gourmand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Elite Vanguard
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Human Soldier Token; Human Soldier Token; Mountain; White Glove Gourmand

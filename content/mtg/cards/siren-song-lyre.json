@@ -1,0 +1,6 @@
+{
+  "name": "Siren Song Lyre",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature has \"{2}, {T}: Tap target creature.\"\nEquip {2}"
+}

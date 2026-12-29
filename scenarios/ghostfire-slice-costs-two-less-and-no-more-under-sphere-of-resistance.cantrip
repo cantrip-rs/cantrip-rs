@@ -1,0 +1,57 @@
+# Ghostfire Slice costs {2} less, once, however many multicolored permanents opponents control (CR 601.2f). Bot2 has two
+# Baleful Strixes. Under Bot1's Sphere of Resistance the Slice costs {3}{R} less {2}: one Mountain is refused on turn 3,
+# and {1}{R} pays on turn 5. "Any target" may be a creature (CR 115.4): one Strix dies.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Sphere of Resistance
+Ghostfire Slice
+Island x20
+
+[Bot2 Deck]
+Underground Sea
+Mox Sapphire
+Mox Jet
+Black Lotus
+Baleful Strix
+Baleful Strix
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Underground Sea.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Baleful Strix.Cast
+Bot2.Battlefield.Underground Sea.Activate(Ability: {B})
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Baleful Strix.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sphere of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sphere of Resistance.Tapped = false
+! Bot1.Hand.Ghostfire Slice.Cast(Bot2; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghostfire Slice.Cast(Bot2.Battlefield.Baleful Strix)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Baleful Strix.Power = 1
+Bot2.Battlefield.Baleful Strix#2 = (absent)
+Bot1.Graveyard = Ghostfire Slice

@@ -1,0 +1,11 @@
+{
+  "name": "Rot Hulk",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Menace\nWhen this creature enters, return up to X target Zombie cards from your graveyard to the battlefield, where X is the number of opponents you have.",
+  "keywords": [
+    "Menace"
+  ]
+}

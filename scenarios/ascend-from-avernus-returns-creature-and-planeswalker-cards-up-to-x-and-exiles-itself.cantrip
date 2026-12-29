@@ -1,0 +1,55 @@
+# Ascend from Avernus at X = 3: the Memnite (0), Grizzly Bears (2) and Liliana of the Veil (3) cards return together; the Hill
+# Giant (4) stays, as do the other cards. Ascend exiles itself (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Buried Alive
+Entomb
+Ascend from Avernus
+Island x10
+Memnite
+Grizzly Bears
+Hill Giant
+Liliana of the Veil
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite; Grizzly Bears; Hill Giant)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Liliana of the Veil)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Ascend from Avernus.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Ascend from Avernus
+Bot1.Battlefield = Grizzly Bears; Liliana of the Veil; Memnite; Mox Jet
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+Bot1.Graveyard.Hill Giant.Power = 3
+Bot1.Graveyard.Count = 7

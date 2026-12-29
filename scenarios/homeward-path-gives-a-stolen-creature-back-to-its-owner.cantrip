@@ -1,0 +1,42 @@
+# Homeward Path's "{T}: Each player gains control of all creatures they own.": Bot1 takes Bot2's Ornithopter with Act of Treason
+# on turn 7, and the Path then gives it back to Bot2, who owns it (CR 108.3, 613.1b).
+
+[Bot1 Deck]
+Homeward Path
+Act of Treason
+Mountain x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Homeward Path.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Homeward Path.Tapped = false
+Bot1.Battlefield.Homeward Path.Activate(Ability: gains control)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Homeward Path.Tapped = true

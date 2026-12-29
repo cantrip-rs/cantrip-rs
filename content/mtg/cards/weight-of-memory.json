@@ -1,0 +1,6 @@
+{
+  "name": "Weight of Memory",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw three cards. Target player mills three cards."
+}

@@ -1,0 +1,63 @@
+# Leering Emblem: "Whenever you cast a spell, equipped creature gets +2/+2 until end of turn." (CR 603.2, 613.4c, 514.2). Bot1 equips
+# Memnite on turn 3, then casts two Ornithopters: each cast is one trigger, so Memnite goes 1/1 -> 3/3 -> 5/5. On turn 4 Bot2 casts
+# an Ornithopter: the Emblem does not trigger for an opponent's spell, and the pump has ended, so Memnite is 1/1 again.
+
+[Bot1 Deck]
+Memnite x2
+Ornithopter x2
+Mox Jet
+Mox Pearl
+Leering Emblem
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Plains x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Leering Emblem.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Leering Emblem.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Power = 5
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Leering Emblem.AttachedTo = Memnite

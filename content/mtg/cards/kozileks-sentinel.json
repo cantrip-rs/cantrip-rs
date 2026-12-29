@@ -1,0 +1,8 @@
+{
+  "name": "Kozilek's Sentinel",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Devoid (This card has no color.)\nWhenever you cast a colorless spell, this creature gets +1/+0 until end of turn."
+}

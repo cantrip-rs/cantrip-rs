@@ -1,0 +1,40 @@
+# Consuming Sinkhole, mode two: "deals 4 damage to target player or planeswalker." Bot2 has no land creature, so only mode two is eligible and Bot2
+# takes 4 (20 to 16). Bot1 pays {3}{R} with four Moxes; Mox Ruby is the red source. The card is devoid, so it is colorless in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Consuming Sinkhole
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Consuming Sinkhole.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard.Consuming Sinkhole.Colors =
+Bot1.Battlefield.Count = 4

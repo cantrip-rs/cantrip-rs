@@ -1,0 +1,49 @@
+# Three players. Bargain cannot target its own caster; Bot1 targets Bot3, who draws a card (7 to 8), while Bot2 does not. Bot1
+# gains 7 life.
+
+[Bot1 Deck]
+Bargain
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island
+Island
+Island
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Bot3 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Bargain.Cast(Bot1)
+Bot1.Hand.Bargain.Cast(Bot3)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 27
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 8

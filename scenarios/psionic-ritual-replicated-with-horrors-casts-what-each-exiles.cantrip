@@ -1,0 +1,87 @@
+# Replicate is paid twice by tapping two Horrors, one of them summoning sick (no tap symbol, CR 302.6). Each copy takes a new target
+# and resolves first: the Shock copy's Shock is cast at Bot2, the Lightning Bolt copy's cast is declined, and each copy exiles only
+# itself. The original then exiles Divination, casts it to draw two, and exiles itself.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Nether Horror x2
+Tome Scour
+Psionic Ritual
+Island x20
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Divination
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Nether Horror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Nether Horror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psionic Ritual.Cast(Bot2.Graveyard.Divination; Kicked: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot2.Graveyard.Shock)
+? Bot1.Battlefield.Nether Horror#1.Tapped = true
+? Bot1.Battlefield.Nether Horror#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack = Psionic Ritual
+? Exile = Shock; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 4
+Bot2.Life = 18
+Bot1.Graveyard = Tome Scour

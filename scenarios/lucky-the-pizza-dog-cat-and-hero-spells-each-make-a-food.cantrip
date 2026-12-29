@@ -1,0 +1,48 @@
+# Lucky the Pizza Dog makes a Food whenever Bot1 casts a Cat, Dog, or Hero spell (CR 603.2). Black Cat (a Cat) and Agent Maria Hill
+# (a Hero) each make one, so there are two Foods at the end. Lucky itself is cast first, and casting it makes no Food (it is not
+# on the battlefield to see its own cast). Each cast puts Lucky's trigger on the stack above the spell (CR 603.2, 601.2i).
+
+[Bot1 Deck]
+Forest
+Mountain
+Swamp
+Plains
+Lucky the Pizza Dog
+Black Cat
+Agent Maria Hill
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lucky the Pizza Dog.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Cat.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Agent Maria Hill.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mountain; Swamp; Plains; Lucky the Pizza Dog; Black Cat; Agent Maria Hill; Food Token; Food Token

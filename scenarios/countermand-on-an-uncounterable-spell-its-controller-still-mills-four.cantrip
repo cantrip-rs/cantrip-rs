@@ -1,0 +1,39 @@
+# Countermand can target Supreme Verdict, which can't be countered. The Verdict stays on the stack, but its controller still
+# mills four cards (ruling, CR 609.3). Then the Verdict resolves and destroys Bot1's Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Ornithopter
+Countermand
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Supreme Verdict
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Supreme Verdict.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Countermand.Cast(Supreme Verdict)
+Bot1.Pass
+Bot2.Pass
+? Stack = Supreme Verdict
+? Bot2.Library.Count = 8
+
+[Expect]
+Bot2.Library.Count = 8
+Bot2.Graveyard.Count = 6
+Bot1.Battlefield = Mox Sapphire
+Bot1.Library.Count = 13

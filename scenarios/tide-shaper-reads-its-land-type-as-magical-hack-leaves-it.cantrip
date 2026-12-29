@@ -1,0 +1,46 @@
+# Magical Hack (Island to Forest, CR 612.2) on the Tide Shaper spell, which stays with the permanent (CR 400.7a): the Shaper no
+# longer counts Bot2's Island, and its trigger makes Strip Mine a Forest, which it then counts.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Tide Shaper
+Magical Hack
+Plains x20
+
+[Bot2 Deck]
+Island
+Strip Mine
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tide Shaper.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Tide Shaper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Strip Mine)
+? Bot1.Battlefield.Tide Shaper.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Strip Mine.Subtypes = Forest
+Bot1.Battlefield.Tide Shaper.Power = 2
+Bot1.Battlefield.Tide Shaper.Toughness = 2

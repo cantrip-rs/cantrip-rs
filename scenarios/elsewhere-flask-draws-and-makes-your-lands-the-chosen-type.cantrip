@@ -1,0 +1,45 @@
+# Elsewhere Flask draws a card. Sacrificed, Bot1's Taiga and Island become Swamps only (CR 305.7): Bot2's Mountain keeps its
+# type, and a Plains played afterwards is not affected (CR 611.2c). It ends at cleanup.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Elsewhere Flask
+Taiga
+Island
+Plains
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Taiga.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Elsewhere Flask.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Elsewhere Flask.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+? Bot1.Battlefield.Taiga.Subtypes = Swamp
+? Bot1.Battlefield.Island.Subtypes = Swamp
+? Bot2.Battlefield.Mountain.Subtypes = Mountain
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Plains.Subtypes = Plains
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Taiga.Subtypes = Forest; Mountain
+Bot1.Battlefield.Island.Subtypes = Island

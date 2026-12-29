@@ -1,0 +1,36 @@
+# Kozilek's Translator: "Pay 1 life: Add {C}" has no {T} in its cost, so summoning sickness does not stop it (CR 302.6).
+# Bot1 uses it on the turn it is cast.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island
+Kozilek's Translator
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kozilek's Translator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kozilek's Translator.Activate
+
+[Expect]
+Turn = 1
+Bot1.Mana = {C}
+Bot1.Life = 19
+Bot1.Battlefield.Kozilek's Translator.Tapped = false

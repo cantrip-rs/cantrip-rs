@@ -1,0 +1,79 @@
+# Runechanter's Pike {2}, Equip {2}: equipped creature has first strike and gets +X/+0, X the instant and sorcery cards in your graveyard. Turn 1
+# Pike is cast with Pearl and a Plains (Memnite enters, no equip yet). Turn 2 Bot2's Lightning Bolt goes to Bot2's graveyard, which doesn't count.
+# Turn 3 Bot1's Lightning Bolt, an instant, goes to the graveyard (X = 1), then Pike is equipped to Memnite: 2/1 first strike. Turn 5 Lava Spike, a
+# sorcery, follows it (X = 2): Memnite is 3/1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Plains
+Plains
+Runechanter's Pike
+Memnite
+Lightning Bolt
+Lava Spike
+Plains x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Runechanter's Pike.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Runechanter's Pike.AttachedTo = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Runechanter's Pike.Activate(Ability: Equip {2}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Runechanter's Pike.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 17
+Bot1.Graveyard = Lava Spike; Lightning Bolt
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Runechanter's Pike.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = FirstStrike

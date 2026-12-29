@@ -1,0 +1,6 @@
+{
+  "name": "Viridian Claw",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+0 and has first strike.\nEquip {1}"
+}

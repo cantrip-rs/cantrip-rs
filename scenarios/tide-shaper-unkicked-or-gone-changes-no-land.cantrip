@@ -1,0 +1,51 @@
+# An unkicked Tide Shaper triggers nothing, and is 2/2 from Bot2's Tundra, an Island by type only (ruling 2021-06-18). A kicked
+# one killed in response to its trigger changes no land: the duration ends before it begins (CR 611.2b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Tide Shaper
+Tide Shaper
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Tundra
+Strip Mine
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tide Shaper.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Tide Shaper.Power = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tide Shaper.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Strip Mine)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tide Shaper#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Strip Mine.Subtypes = (absent)
+Bot1.Graveyard = Tide Shaper; Lightning Bolt

@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets::power_or_last_known, triggers::THIS_ATTACKS};
+use cantrip_mechanics::{combat::players_being_attacked, targets::power_or_last_known, triggers::THIS_ATTACKS};
 use cantrip_oracle as oracle;
-
-/// The players being attacked (CR 508.1b): by any attacking creature, each counted once. One attacking a planeswalker or a battle
-/// attacks no player.
-fn players_being_attacked(q: &dyn Query) -> u32 {
-    q.state().apnap().filter(|&player| q.state().attackers.iter().any(|a| a.target == Target::Player(player))).count() as u32
-}
 
 /// "Roll a d20 for each player being attacked and ignore all but the highest roll. 1—9 | This creature deals damage equal to its power
 /// to you. 10—19 | to defending player. 20 | to each opponent." (CR 706.6, 508.5, 608.2h): with no player being attacked no die is

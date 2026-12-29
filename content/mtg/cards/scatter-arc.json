@@ -1,0 +1,6 @@
+{
+  "name": "Scatter Arc",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target noncreature spell.\nDraw a card."
+}

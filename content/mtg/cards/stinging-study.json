@@ -1,0 +1,6 @@
+{
+  "name": "Stinging Study",
+  "manaCost": "{4}{B}",
+  "type": "Instant",
+  "oracleText": "You draw X cards and you lose X life, where X is the mana value of a commander you own on the battlefield or in the command zone."
+}

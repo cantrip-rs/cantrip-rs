@@ -1,0 +1,6 @@
+{
+  "name": "Nix",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell if no mana was spent to cast it."
+}

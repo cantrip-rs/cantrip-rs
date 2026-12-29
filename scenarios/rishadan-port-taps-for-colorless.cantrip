@@ -1,0 +1,15 @@
+# Rishadan Port taps for {C} with its own {T} ability alone.
+[Bot1 Deck]
+Rishadan Port
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rishadan Port.Play
+Bot1.Battlefield.Rishadan Port.Activate(Ability: {T})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Rishadan Port

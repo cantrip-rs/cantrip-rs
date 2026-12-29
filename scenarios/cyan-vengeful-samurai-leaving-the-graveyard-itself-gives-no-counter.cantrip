@@ -1,0 +1,36 @@
+# Cyan, Vengeful Samurai (CR 603.10a): its ability works only on the battlefield, so Cyan returning from the graveyard is no
+# creature card it sees leave.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Entomb
+Zombify
+Mox Jet
+Forest
+Forest
+Cyan, Vengeful Samurai
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Cyan, Vengeful Samurai)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombify.Cast(Bot1.Graveyard.Cyan, Vengeful Samurai)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Cyan, Vengeful Samurai.Power = 3
+Bot1.Battlefield.Cyan, Vengeful Samurai.Counters.PlusOnePlusOne = (absent)

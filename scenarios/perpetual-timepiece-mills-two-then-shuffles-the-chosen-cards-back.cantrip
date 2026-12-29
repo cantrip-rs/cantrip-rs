@@ -1,0 +1,43 @@
+# Perpetual Timepiece: {T} mills two. {2}, exile: two of the three graveyard cards are shuffled in (CR 115.1c, 701.24a) and the
+# Timepiece is exiled as the cost.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Perpetual Timepiece
+Island x3
+Hill Giant
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Perpetual Timepiece.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Perpetual Timepiece.Activate(Ability: Mill)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Grizzly Bears; Hill Giant; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Perpetual Timepiece.Activate(Ability: Shuffle)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant)
+? Exile = Perpetual Timepiece
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus
+Exile = Perpetual Timepiece

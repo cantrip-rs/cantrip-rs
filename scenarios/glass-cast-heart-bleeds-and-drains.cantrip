@@ -1,0 +1,48 @@
+# Glass-Cast Heart: "Whenever one or more Vampires you control attack, create a Blood token. {B}, {T}, Pay 1 life: Create a 1/1
+# white and black Vampire creature token with lifelink. {B}{B}, {T}, Sacrifice this artifact and thirteen Blood tokens: Each
+# opponent loses 13 life and you gain 13 life." Two Vampires attacking make one Blood token. The token maker costs 1 life.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Glass-Cast Heart
+Vampire of the Dire Moon
+Vampire Cutthroat
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Glass-Cast Heart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vampire Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Glass-Cast Heart.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire of the Dire Moon; Vampire Cutthroat > Bot2)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Blood Token.Tapped = false
+Bot1.Battlefield.Vampire Token.Keywords = Lifelink
+Bot1.Battlefield.Vampire Token.Colors = Black; White
+Bot2.Life = 18
+Bot1.Life = 21

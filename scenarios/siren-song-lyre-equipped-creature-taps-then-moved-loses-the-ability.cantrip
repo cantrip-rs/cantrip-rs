@@ -1,0 +1,70 @@
+# Siren Song Lyre: "Equipped creature has '{2}, {T}: Tap target creature.'" (CR 613.1f, 113.8). Bot1 equips Memnite#1 on turn 3;
+# on turn 5 Memnite#1 pays {2} and taps Bot2's Ornithopter, then the Lyre is moved to Memnite#2 for {2}. On turn 7 Memnite#1
+# (untapped, with mana ready and a legal target) is refused the ability, and Memnite#2 has it instead.
+
+[Bot1 Deck]
+Memnite x2
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Siren Song Lyre
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Plains x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Siren Song Lyre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Siren Song Lyre.Activate(Ability: Equip; Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Memnite#1.Activate(Ability: Tap target; Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Siren Song Lyre.Activate(Ability: Equip; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite#1.Tapped = false
+! Bot1.Battlefield.Memnite#1.Activate(Ability: Tap target; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Memnite#2.Activate(Ability: Tap target; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Battlefield.Memnite#1.Tapped = false

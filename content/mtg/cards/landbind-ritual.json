@@ -1,0 +1,6 @@
+{
+  "name": "Landbind Ritual",
+  "manaCost": "{3}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain 2 life for each Plains you control."
+}

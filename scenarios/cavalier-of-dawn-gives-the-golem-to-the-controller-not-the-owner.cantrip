@@ -1,0 +1,51 @@
+# Bot2 controls Bot1's Memnite with Control Magic. Cavalier of Dawn can't target Bot2's Island ("nonland") and destroys the Memnite:
+# the card goes to Bot1's graveyard, and Bot2, who controlled it, creates the Golem (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+Cavalier of Dawn
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Cavalier of Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Cavalier of Dawn
+Bot1.Graveyard.Memnite.Power = 1
+Bot2.Battlefield = Golem Token; Island; Mox Sapphire

@@ -1,0 +1,40 @@
+# Doors of Durin's reveal is a "may", and a card that is no creature stays on top: on turn 3 Bot1 declines with a Grizzly Bears on
+# top, on turn 5 reveals an Island.
+
+[Bot1 Deck]
+Black Lotus x2
+Doors of Durin
+Ornithopter
+Island x4
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Doors of Durin.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Hand.Count = 5

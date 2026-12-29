@@ -1,0 +1,51 @@
+# Model of Unity in a game of three: Bot1 and Bot2 vote for time and Bot3 for knowledge in Plea for Power. Bot1 and Bot2 may scry 2, which both
+# decline, and Bot3, who voted for a choice Bot1 didn't, is not asked (CR 701.38a). Model of Unity's own mana paid for Plea for Power.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Model of Unity
+Plea for Power
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Model of Unity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Model of Unity.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Plea for Power.Cast
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(time)
+Bot2.Modes(time)
+Bot3.Modes(knowledge)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+Bot2.Decline
+! Bot3.Accept
+
+[Expect]
+Stack.Count = 0

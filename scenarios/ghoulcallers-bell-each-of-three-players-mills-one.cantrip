@@ -1,0 +1,30 @@
+# Ghoulcaller's Bell: "{T}: Each player mills a card." In a three-player game each of the three players mills the top card of
+# their own library.
+
+[Bot1 Deck]
+Mox Jet
+Ghoulcaller's Bell
+Island x6
+Swamp
+Island x11
+
+[Bot2 Deck]
+Island x7
+Plains
+Island x12
+
+[Bot3 Deck]
+Island x7
+Forest
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghoulcaller's Bell.Cast
+Bot1.Battlefield.Ghoulcaller's Bell.Activate
+
+[Expect]
+Bot1.Graveyard = Swamp
+Bot2.Graveyard = Plains
+Bot3.Graveyard = Forest

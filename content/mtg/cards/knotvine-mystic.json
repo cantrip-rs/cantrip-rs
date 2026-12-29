@@ -1,0 +1,8 @@
+{
+  "name": "Knotvine Mystic",
+  "manaCost": "{R}{G}{W}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}, {T}: Add {R}{G}{W}."
+}

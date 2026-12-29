@@ -1,0 +1,32 @@
+# Outwit: the target spell may target other things too, as long as it also targets a player (the ruling). Forked Bolt targets Bot1 and
+# Ornithopter.
+
+[Bot1 Deck]
+Island
+Ornithopter
+Outwit
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Forked Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Forked Bolt.Cast
+Bot2.Divide(Bot1: 1; Bot1.Battlefield.Ornithopter: 1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Outwit.Cast(Forked Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield = Island; Ornithopter
+Bot2.Graveyard = Forked Bolt

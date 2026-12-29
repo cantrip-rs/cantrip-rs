@@ -1,0 +1,44 @@
+# SOLDIER Military Program (CR 612.2): Artificial Evolution changes "Soldier" to "Goblin" in its text, so the second mode's counters
+# go to Goblins (Raging Goblin), not the Soldier Paragon.
+
+[Bot1 Deck]
+Black Lotus
+SOLDIER Military Program
+Black Lotus
+Artificial Evolution
+Black Lotus
+Raging Goblin
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.SOLDIER Military Program.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.SOLDIER Military Program)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Soldier)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Soldier Token.Power = 1

@@ -1269,7 +1269,9 @@ hand, graveyard and exile, its owner activating (CR 602.2) - an activation, neve
 `CardTable::functions_elsewhere` says per card which other zones to look in - and the rules' own abilities the layers give
 for a keyword are looked for where that keyword's object can trigger: suspend's two (CR 702.62a), which function in exile,
 on a card in exile that has a time counter or that the event took its last from, whether it prints suspend or gained it
-(Delay, Epochrasite; a keyword an effect gives a card in exile applies there, as an ability does) - and
+(Delay, Epochrasite; a keyword an effect gives a card in exile applies there, as an ability does). A triggered ability an effect
+gives a card outside the battlefield that functions where the card is (`EffectKind::AddAbility`: the exiled Cosima, God of the
+Voyage's) is found from the effects, once for a batch of events (`settle::given_elsewhere`) - and
 `cantrip-cards/tests/functioning_zones_match_text.rs` holds every ability's zones, declared or derived, to its words and
 its card's Oracle text. "Leaves the battlefield" look-back (CR 603.10) reads the frozen last-known rows. Whether a triggering
 looks back is the rules' to say from the event it matched (`CardTable::looks_back`), never a card's: a zone change
@@ -2056,7 +2058,10 @@ permission as much as a cast - and so are its other terms (`permissions::permiss
 A permission may also be for the card's Adventure alone (`PlayGrant::adventure_only`, CR 716.3: Mosswood Dreadknight's "cast it
 from your graveyard as an Adventure"): neither the card itself nor another face of it is cast by it.
 It may be for some spells (`PlayGrant::spells`, CR 601.3e: Chandra, Dressed to Kill's "red spells", Chandra, Hope's Beacon's "an instant
-or sorcery spell", Arvinox, the Mind Flail's "permanent spells", Vivien, Champion of the Wilds' "if it's a creature spell"), judged of the spell the card would be cast as - the face, a bestowed creature, one cast face down - and not of the card.
+or sorcery spell", Arvinox, the Mind Flail's "permanent spells", Vivien, Champion of the Wilds' "if it's a creature spell", and none at all for The Omenkeel's "you may play lands from
+among those cards"), judged of the spell the card would be cast as - the face, a bestowed creature, one cast face down - and not of the card.
+The spells it casts may cost less generic mana (`PlayGrant::less`, CR 601.2f, 118.7a: Urianger Augurelt's "spells you cast this way cost
+{2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone.
 A spell cast by a permission may be paid for with life equal to its mana value rather than its mana cost
 (`PlayGrant::life_for_mana_value`, CR 118.9, 119.4: Inside Information), as Bolas's Citadel's rule pays for the top of a library
 (`cast::cost::life_for_mana_value`, the face cast, X as 0); no other alternative cost goes with it (CR 118.9a). The {X} of
@@ -2692,7 +2697,7 @@ every X and every other number a cost has. So:
   determines the total (CR 601.2f), and each is only sacrificed or tapped as the total is paid; and the cards exiled from a hand
   to cost less (March of Otherworldly Light's), whose number does. Each is a part that takes something off the total
   (`PayRule::less`, an amount of generic mana; `PayRule::less_mana`, mana of each type: offering's sacrificed permanent's mana
-  cost, one more of the spell's cost changes from then on, `Game::offered`), chosen as its cost is announced (`cast::announce::announce_less`, before X and the targets) and paid with the
+  cost, one more of the spell's cost changes from then on, `Game::cast_changes`), chosen as its cost is announced (`cast::announce::announce_less`, before X and the targets) and paid with the
   rest (the step's `objects`); one whose number alone was announced (`Less::fixed` false) is chosen again as it is paid where
   what may pay it changed meanwhile.
 - **Chosen as the cost is paid, after the mana abilities:** every other permanent, card or counter - an additional cost's
@@ -2958,6 +2963,15 @@ so it reads the words of that permanent's text (CR 612.2: a Magical Hack on Drou
 advice offers no cast or activation whose payer controls too few permanents that could pay it (`imposed_payable`): nothing
 before payment (CR 601.2a-g) can give them more, so it refuses only what could never be paid. The mana and life a static
 ability adds stay `CostDelta`'s.
+
+A static ability may instead offer an optional additional cost and a cheaper spell for it (CR 601.2b, 601.2f, `CardDef::cost_options`,
+a `CostOption`): the Defilers' "as an additional cost to cast green permanent spells, you may pay 2 life. Those spells cost {G} less to
+cast if you paid life this way". Each such ability that applies to the spell on the stack asks its caster once, right after the
+spell's own optional costs and whatever the spell is cast for (`cast::cost::cost_options`), unless what it asks could not be paid
+beside the life owed already (CR 118.3). One paid is a part of the total of its own (`CostOrigin::Imposed`), and its `change` is an
+effect of its own among the spell's (`Game::cast_changes`), so two Defilers' reductions are ordered as any others are. It is found
+with the other permanents that change costs (`cost_change_sources`). The hint of what looks payable judges the spell with the
+largest choices its caster could pay when it is not payable without (`cast::cost::looks_payable_by_options`).
 
 A cost change may be made by a resolving spell or ability for a duration rather than be a static ability (CR 611.2a/c:
 Armor Wars's "artifact spells you cast this turn cost {1} less to cast", Urza, Planeswalker's +2, Academy Loremaster's
@@ -5087,14 +5101,14 @@ after its attacker left. New incarnations and a later combat do not inherit the 
 Landwalk (CR 702.14) is an evasion ability, represented by exact core keywords: a landwalk of each of the seventeen
 land types (CR 205.3i; `Keyword::LAND_TYPE_LANDWALKS`, `landwalk_of`; the five basic ones, `Keyword::LANDWALKS`, are
 what a text change of a basic land type word moves between), a snow landwalk of each of them (`Keyword::SNOW_LANDWALKS`,
-`snow_landwalk_of`), snow landwalk, nonbasic landwalk and legendary landwalk. Rime Dryad and
+`snow_landwalk_of`), snow landwalk, nonbasic landwalk, legendary landwalk and artifact landwalk (Vectis Gloves). Rime Dryad and
 Legions of Lim-Dûl print snow forestwalk and snow swampwalk; Barbarian Guides gives "snow landwalk of the chosen type"
 and Illusionary Presence "landwalk of the chosen type" for any land type chosen, and a snow land can have any land type
 (Glittering Frost's "enchanted land is snow" on a Gate);
 Zombie Musher prints snow landwalk, Desert Nomads
 desertwalk, Dryad Sophisticate nonbasic landwalk, and Livonya Silone and Ayumi, the Last Visitor legendary landwalk.
 `turn::can_block` reads the defending player's current lands (CR 702.14c), including their current land type,
-controller and basic, snow or legendary supertypes. A non-snow Forest does not qualify for snow forestwalk; a
+controller, whether it is also an artifact, and basic, snow or legendary supertypes. A non-snow Forest does not qualify for snow forestwalk; a
 blocker's own landwalk never cancels the attacker's (CR 702.14d). The scan is guarded on the attacker's landwalk bits.
 
 `Keywords::has` remains exact. `Keywords::matches` and `Keywords::for_effect` interpret an effect's named keyword

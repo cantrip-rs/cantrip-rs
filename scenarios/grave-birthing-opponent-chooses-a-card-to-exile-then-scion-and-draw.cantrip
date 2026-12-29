@@ -1,0 +1,60 @@
+# Grave Birthing ({2}{B}, instant, devoid CR 702.114a): "Target opponent exiles a card from their graveyard. You create a 1/1 colorless
+# Eldrazi Scion token. Draw a card." Bot2 has Lightning Bolt and Shock in its graveyard; Bot2 (not Bot1) chooses which is exiled.
+# Bot1 keeps Grave Birthing's three mana from its Moxes, gets the Scion and draws; Bot2 exiles the Bolt and keeps Shock.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Grave Birthing
+Island x16
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Shock
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grave Birthing.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Shock
+Bot2.Graveyard.Count = 1
+Exile = Lightning Bolt
+Bot2.Life = 20
+Bot1.Life = 15
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot1.Hand.Count = 6

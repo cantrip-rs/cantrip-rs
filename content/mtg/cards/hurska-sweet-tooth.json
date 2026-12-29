@@ -1,0 +1,8 @@
+{
+  "name": "Hurska Sweet-Tooth",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Bear",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever Hurska attacks, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nWhenever you gain life, you may pay {G/W}. When you do, target creature gets +X/+X until end of turn, where X is the amount of life you gained."
+}

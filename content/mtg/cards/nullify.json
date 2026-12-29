@@ -1,0 +1,6 @@
+{
+  "name": "Nullify",
+  "manaCost": "{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature or Aura spell."
+}

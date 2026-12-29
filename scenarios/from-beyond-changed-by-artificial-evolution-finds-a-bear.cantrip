@@ -1,0 +1,48 @@
+# Artificial Evolution changes Eldrazi to Bear in From Beyond's text (CR 612.2): the search is for a Bear card. Essence
+# Depleter, an Eldrazi, is refused, and Grizzly Bears is found.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+From Beyond
+Mox Sapphire
+Artificial Evolution
+Island
+Essence Depleter
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.From Beyond.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(From Beyond)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eldrazi)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.From Beyond.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Essence Depleter)
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Revealed = Grizzly Bears
+Bot1.Hand = Grizzly Bears; Island

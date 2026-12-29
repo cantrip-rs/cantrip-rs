@@ -1,0 +1,68 @@
+# Bot2's graveyard holds nineteen cards (Visions of Beyond itself is still on the stack), so it draws one; Bot2's Shock makes
+# twenty, and the second Visions draws three.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Tome Scour x3
+Thought Scour x2
+Visions of Beyond x2
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+? Bot2.Graveyard.Count = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Visions of Beyond.Cast
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 20
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Visions of Beyond.Cast
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 9

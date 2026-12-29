@@ -1,0 +1,46 @@
+# Decimator Web: "Target opponent loses 2 life, gets a poison counter, then mills six cards." In a three-player game Bot1 can't
+# target itself. It targets Bot3, who loses 2 life, gets one poison counter and mills six. Bot2 is left alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Decimator Web
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Decimator Web.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Decimator Web.Activate(Bot1)
+Bot1.Battlefield.Decimator Web.Activate(Bot3)
+
+[Expect]
+Bot3.Life = 18
+Bot3.Poison = 1
+Bot3.Graveyard.Count = 6
+Bot2.Life = 20
+Bot2.Poison = 0
+Bot2.Graveyard.Count = 0

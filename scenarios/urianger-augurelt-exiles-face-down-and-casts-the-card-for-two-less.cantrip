@@ -1,0 +1,78 @@
+# Urianger Augurelt. "Draw Arcanum - {T}: Look at the top card of your library. You may exile it face down" (CR 406.3): on turn 3 Bot1 exiles a Hill
+# Giant ({3}{R}), which it may look at and Bot2 may not; on turn 5 it leaves the Swamp, drawn on turn 7, when it exiles a Plains. On turn 9 the Giant
+# is refused before "Play Arcanum", and after it is cast for {1}{R} (CR 601.2f), where one in hand is not payable. Its 2 life resolves first; the
+# Plains is the land drop of the turn and gains 2 more.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Urianger Augurelt
+Hill Giant
+Island
+Island
+Island
+Hill Giant
+Island
+Swamp
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Urianger Augurelt.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Urianger Augurelt.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Looked = Hill Giant; Hill Giant
+? Bot2.Looked = (absent)
+? Exile.FaceDown = Hill Giant
+[T5 Bot1.Main1]
+Bot1.Battlefield.Urianger Augurelt.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Exile.Count = 1
+? Bot1.Hand = Hill Giant; Island; Island; Island; Island
+[T7 Bot1.Main1]
+? Bot1.Hand = Hill Giant; Island; Island; Island; Island; Swamp
+Bot1.Battlefield.Urianger Augurelt.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Hill Giant.Cast
+! Bot1.Exile.Plains.Play
+Bot1.Battlefield.Urianger Augurelt.Activate(Ability: #3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hill Giant.Cast(Mana: short)
+Bot1.Exile.Hill Giant.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Stack = Hill Giant
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Plains.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 24
+Bot1.Battlefield = Hill Giant; Mox Pearl; Mox Ruby; Mox Sapphire; Plains; Urianger Augurelt
+Exile.Count = 0

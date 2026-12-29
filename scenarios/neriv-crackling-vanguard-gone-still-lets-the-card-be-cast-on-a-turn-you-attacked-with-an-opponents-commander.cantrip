@@ -1,0 +1,83 @@
+# Neriv, Crackling Vanguard, no commander here, attacks on turn 3 and exiles Lightning Bolt for the one name of its two Goblins: Bot1 attacked with no
+# commander, so the Bolt is refused with {R} ready. Neriv is exiled by Swords to Plowshares on turn 4, on which Bot2 attacks with its commander Raging
+# Goblin: Bot1 didn't, and is refused. On turn 5 Bot1 attacks with that commander, taken by Act of Treason, and casts the Bolt (CR 903.3, 611.2).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Neriv, Crackling Vanguard
+Mountain
+Act of Treason
+Mountain
+Lightning Bolt
+Swamp x30
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Swords to Plowshares
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Neriv, Crackling Vanguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neriv, Crackling Vanguard > Bot2)
+[T3 Bot1.Main2]
+? Exile = Lightning Bolt
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Neriv, Crackling Vanguard)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T4 Bot2.Main2]
+Bot2.Pass
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Act of Treason; Black Lotus
+Bot1.Battlefield.Neriv, Crackling Vanguard = (absent)
+Bot2.Life = 33

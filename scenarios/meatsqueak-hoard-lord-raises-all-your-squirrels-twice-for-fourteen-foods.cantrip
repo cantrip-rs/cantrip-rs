@@ -1,0 +1,89 @@
+# Meatsqueak, Hoard Lord: "For every seven Foods you control, Squirrels you control get +3/+3". Tippy-Toe, a 2/4 Squirrel, adds a Food to
+# each one Oko makes, so the Foods come two a turn. Twelve Foods hold one seven (+3/+3), fourteen hold two (+6/+6). Both of Bot1's
+# Squirrels are raised; Bot2's Squirrel Sovereign stays 2/2.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Tippy-Toe, Terrific Partner
+Oko, Thief of Crowns
+Meatsqueak, Hoard Lord
+Forest x15
+
+[Bot2 Deck]
+Forest
+Forest
+Squirrel Sovereign
+Forest x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Tippy-Toe, Terrific Partner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Oko, Thief of Crowns.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Squirrel Sovereign.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Meatsqueak, Hoard Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Meatsqueak, Hoard Lord.Power = 5
+? Bot1.Battlefield.Tippy-Toe, Terrific Partner.Power = 5
+[T15 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Meatsqueak, Hoard Lord.Power = 8
+Bot1.Battlefield.Meatsqueak, Hoard Lord.Toughness = 9
+Bot1.Battlefield.Tippy-Toe, Terrific Partner.Power = 8
+Bot1.Battlefield.Tippy-Toe, Terrific Partner.Toughness = 10
+Bot2.Battlefield.Squirrel Sovereign.Power = 2
+Bot2.Battlefield.Squirrel Sovereign.Toughness = 2

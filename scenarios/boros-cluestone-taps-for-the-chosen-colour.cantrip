@@ -1,0 +1,30 @@
+# Boros Cluestone is cast for three mana from two Moxes and a Forest, then taps for Red (chosen).
+[Bot1 Deck]
+Boros Cluestone
+Mox Ruby
+Mox Pearl
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Boros Cluestone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Boros Cluestone.Activate(Ability: {T}; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Boros Cluestone; Mox Ruby; Mox Pearl; Forest

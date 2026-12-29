@@ -1,0 +1,42 @@
+# With partner commanders in the command zone, one is chosen as the spell resolves: Armix (mana value 3), not Halana (4).
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Commander]
+Halana, Kessig Ranger
+Armix, Filigree Thrasher
+
+[Bot1 Deck]
+Gleemox x5
+Stinging Study
+Island x20
+
+[Bot2 Commander]
+Juggernaut
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Stinging Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Armix, Filigree Thrasher)
+
+[Expect]
+Bot1.Hand.Count = 11
+Bot1.Life = 37

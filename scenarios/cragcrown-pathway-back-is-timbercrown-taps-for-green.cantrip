@@ -1,0 +1,15 @@
+# Cragcrown Pathway played as its back face, Timbercrown Pathway, taps for {G}.
+[Bot1 Deck]
+Cragcrown Pathway
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cragcrown Pathway.Play(Ability: back face)
+Bot1.Battlefield.Timbercrown Pathway.Activate(Ability: {T})
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield = Timbercrown Pathway

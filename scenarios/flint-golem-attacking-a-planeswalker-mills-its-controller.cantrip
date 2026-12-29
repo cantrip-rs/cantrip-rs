@@ -1,0 +1,38 @@
+# Flint Golem attacks Liliana of the Veil, a planeswalker Bot2 controls, and Bot2's Memnite blocks it. The defending player of a
+# creature attacking a planeswalker is that planeswalker's controller (CR 508.5), so Bot2 mills three cards. Bot1 mills nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Flint Golem
+Island x17
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Liliana of the Veil
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flint Golem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot2.Library.Count = 12
+? Bot2.Graveyard.Count = 1
+Bot1.Attack(Flint Golem > Bot2.Battlefield.Liliana of the Veil)
+Bot2.Block(Memnite > Flint Golem)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 9
+Bot2.Graveyard.Count = 5
+Bot1.Library.Count = 12
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3

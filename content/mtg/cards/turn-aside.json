@@ -1,0 +1,6 @@
+{
+  "name": "Turn Aside",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell that targets a permanent you control."
+}

@@ -1,0 +1,28 @@
+# Ceremonious Rejection: a spell with devoid is colorless whatever its mana cost (CR 702.114a), so Bot2's Blisterpod, cast for {G}, is a
+# legal target and is countered.
+
+[Bot1 Deck]
+Island
+Ceremonious Rejection
+Island x20
+
+[Bot2 Deck]
+Forest
+Blisterpod
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Blisterpod.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ceremonious Rejection.Cast(Blisterpod)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Blisterpod
+Bot1.Graveyard = Ceremonious Rejection

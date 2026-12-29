@@ -1,0 +1,49 @@
+# Kozilek's Unsealing {2}{U} (devoid, turn 1): "Whenever you cast a creature spell with mana value 4, 5, or 6, create two 0/1 colorless
+# Eldrazi Spawn tokens" (CR 603.2, 202.3). Turn 1 Bot1 casts four Moxen and pays the Unsealing with three of them. On turn 3 Bot1 casts
+# Cogwork Librarian ({4}, colorless artifact creature, mana value 4) from the four Moxen: the trigger resolves first, so two spawns are on
+# the battlefield while the Librarian is still on the stack (8 permanents), and the Librarian resolves to make 9. Bot1 draws the Island on
+# turn 3 and keeps it in hand, so one card is left.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Kozilek's Unsealing
+Cogwork Librarian
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kozilek's Unsealing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cogwork Librarian.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Cogwork Librarian.Power = 3
+Bot1.Battlefield.Kozilek's Unsealing.Colors = (absent)
+Bot1.Hand.Count = 1
+Bot2.Life = 20

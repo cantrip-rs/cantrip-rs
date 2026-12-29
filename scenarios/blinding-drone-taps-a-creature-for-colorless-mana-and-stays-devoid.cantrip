@@ -1,0 +1,47 @@
+# Blinding Drone ({C}, {T}: Tap target creature). Devoid (CR 702.114a): the Drone is colorless. Bot1 casts it on turn 1 with Island and Mox Sapphire,
+# and on turn 3 Wastes pays the {C} (Wastes makes colorless mana) and the Drone taps Bot2's Grizzly Bears. The pool is empty afterwards.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Blinding Drone
+Wastes
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blinding Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Blinding Drone.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Blinding Drone.Tapped = true
+Bot1.Battlefield.Blinding Drone.Colors = (absent)
+Bot2.Life = 20

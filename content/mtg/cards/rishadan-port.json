@@ -1,0 +1,5 @@
+{
+  "name": "Rishadan Port",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Tap target land."
+}

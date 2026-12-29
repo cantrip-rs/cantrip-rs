@@ -1,0 +1,8 @@
+{
+  "name": "Returned Reveler",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Satyr",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature dies, each player mills three cards."
+}

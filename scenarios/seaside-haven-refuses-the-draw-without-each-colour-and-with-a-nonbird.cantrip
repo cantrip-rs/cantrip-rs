@@ -1,0 +1,59 @@
+# Seaside Haven's "{W}{U}, {T}, Sacrifice a Bird: Draw a card." is refused for {W}{G} on turn 3 and for {U}{G} on turn 5 (CR
+# 118.3). On turn 7 {W}{U} pays, but Ornithopter, a Thopter, is no Bird and is refused; Judge's Familiar, a Bird, is sacrificed
+# and a card is drawn.
+
+[Bot1 Deck]
+Judge's Familiar
+Seaside Haven
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Judge's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Seaside Haven.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Seaside Haven.Activate(Ability: Draw a card.; Cost: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Seaside Haven.Activate(Ability: Draw a card.; Cost: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Seaside Haven.Activate(Ability: Draw a card.)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Judge's Familiar)
+? Bot1.Graveyard = Judge's Familiar
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Ornithopter.Tapped = false

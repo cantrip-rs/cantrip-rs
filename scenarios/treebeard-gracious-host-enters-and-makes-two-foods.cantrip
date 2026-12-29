@@ -1,0 +1,38 @@
+# Treebeard, Gracious Host enters on turn 7 and its "When Treebeard enters, create two Food tokens" trigger (CR 603.2, 111.10b) makes two
+# Food artifacts together (CR 111.1). The battlefield then holds four lands, Treebeard and two Foods, and no third Food; Treebeard
+# is still a 0/5 with no counters.
+
+[Bot1 Deck]
+Forest
+Plains
+Island
+Island
+Treebeard, Gracious Host
+Island x16
+[Bot2 Deck]
+Forest x21
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Treebeard, Gracious Host.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Count = 7
+? Bot1.Battlefield.Food Token#2.Types = Artifact
+? Bot1.Battlefield.Food Token#3 = (absent)
+? Bot1.Battlefield.Treebeard, Gracious Host.Power = 0

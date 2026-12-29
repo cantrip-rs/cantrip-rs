@@ -1,0 +1,32 @@
+# Meriadoc Brandybuck triggers only for Halflings. Llanowar Elves (cast on turn 1, an Elf) attacks Bot2 alone on turn 5 while
+# Meriadoc is on Bot1's battlefield: no trigger, no Food (CR 508.1, 603.2). Bot2 takes 1 and is at 19.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Meriadoc Brandybuck
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Meriadoc Brandybuck.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Forest; Forest; Llanowar Elves; Meriadoc Brandybuck

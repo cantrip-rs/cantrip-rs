@@ -23,7 +23,7 @@ use crate::pay::mana::{
 use crate::pay::offer::{
     activating, activation_takes, can_pay_other, imposed_takes, life_payable_fed, mana_feed, spell_takes,
 };
-use crate::cast::cost::{lessens_mana, mana_less, most_less, offered, tapped_less};
+use crate::cast::cost::{lessens_mana, mana_less, most_less, cast_change, tapped_less};
 use crate::pay::window::ManaWindow;
 use crate::permissions::MOST_MANA_VALUE_TRIED;
 use crate::targets::{
@@ -784,7 +784,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         _ => paid.any,
     };
     let changes = !a.changers.is_empty()
-        || spell && (lasting_changes(cx) || cx.g.offered.get().is_some())
+        || spell && (lasting_changes(cx) || !cx.g.cast_changes.borrow().is_empty())
         || card.is_some_and(|d| d.changes_its_cost())
         || ability.is_some_and(|d| d.cost_change.is_some());
     let share = match card {
@@ -1329,7 +1329,7 @@ pub(crate) fn cast_looks_covered(cx: &Cx, a: &Available, player: PlayerId, card:
     if let Some(optional) = face.optional_cost.filter(|o| lessens_mana(&o.cost)) {
         return !cast.owed && looks_covered(cx, a, player, card, face, cast, targets, false)
             || mana_less(cx, player, card, &optional.cost).into_iter().any(|(less, with)| {
-                let _offered = offered(cx, card, less);
+                let _offered = cast_change(cx, card, CostDelta::less_mana(less));
                 let covered = |a: &Available| looks_covered(cx, a, player, card, face, cast, targets, true);
                 // One sacrificed to make mana is no longer there to be offered (CR 601.2g-h), so it is judged without the mana it
                 // would go for. One that may be tapped first is offered all the same.

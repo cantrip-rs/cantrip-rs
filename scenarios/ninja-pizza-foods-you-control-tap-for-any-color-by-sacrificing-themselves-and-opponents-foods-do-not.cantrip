@@ -1,0 +1,56 @@
+# Ninja Pizza: "Foods you control have '{T}, Sacrifice this artifact: Add one mana of any color.'" (CR 613.1f, 111.10b, 113.7). Bot1's
+# Food from turn 1 gets the ability: it taps for one mana of the chosen color and is sacrificed as the cost, so it is gone afterwards.
+# Bot2's Hot Dog Cart Food is not Bot1's Food, so it keeps only its own abilities and cannot be activated for mana (refused).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Ninja Pizza
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Hot Dog Cart
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ninja Pizza.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hot Dog Cart.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Food Token; Hot Dog Cart; Mox Jet; Mox Pearl; Mox Ruby
+! Bot2.Battlefield.Food Token.Activate(Ability: Add)
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Food Token; Mox Emerald; Mox Jet; Mox Ruby; Ninja Pizza
+Bot1.Battlefield.Food Token.Activate(Ability: #2; Color: Blue)
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Ninja Pizza
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Ninja Pizza
+Bot2.Battlefield = Food Token; Hot Dog Cart; Mox Jet; Mox Pearl; Mox Ruby

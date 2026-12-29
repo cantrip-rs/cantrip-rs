@@ -1,0 +1,6 @@
+{
+  "name": "Silverskin Armor",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+1 and is an artifact in addition to its other types.\nEquip {2}"
+}

@@ -1,0 +1,30 @@
+# Sifter of Skulls costs {3}{B} (CR 117.1, 118.3). Bot1 has four mana from Mox Pearl, Mox Emerald, Mox Ruby and an Island, none black, so the cast is
+# refused and the Sifter stays in hand.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Sifter of Skulls
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Sifter of Skulls.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Sifter of Skulls.Colors =
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot2.Life = 20

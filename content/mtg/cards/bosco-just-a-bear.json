@@ -1,0 +1,8 @@
+{
+  "name": "Bosco, Just a Bear",
+  "manaCost": "{4}{G}",
+  "type": "Legendary Creature — Bear",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When Bosco enters, create a Food token for each legendary creature you control. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\n{2}{G}, Sacrifice a Food: Put two +1/+1 counters on Bosco. He gains trample until end of turn."
+}

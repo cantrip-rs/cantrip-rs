@@ -1,0 +1,5 @@
+{
+  "name": "Gingerbread Cabin",
+  "type": "Land — Forest",
+  "oracleText": "({T}: Add {G}.)\nThis land enters tapped unless you control three or more other Forests.\nWhen this land enters untapped, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")"
+}

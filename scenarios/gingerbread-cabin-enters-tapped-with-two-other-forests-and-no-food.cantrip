@@ -1,0 +1,27 @@
+# Gingerbread Cabin enters tapped unless you control three or more OTHER Forests (CR 614.12). Bot1 has two Forests, and Bot2's two
+# Forests do not count, so the Cabin enters tapped and its "enters untapped" trigger never fires: no Food.
+
+[Bot1 Deck]
+Forest
+Forest
+Gingerbread Cabin
+Island x20
+[Bot2 Deck]
+Forest
+Forest
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Gingerbread Cabin.Play
+
+[Expect]
+Bot1.Battlefield.Gingerbread Cabin.Tapped = true
+Bot1.Battlefield.Food Token = (absent)
+Bot1.Battlefield.Count = 3

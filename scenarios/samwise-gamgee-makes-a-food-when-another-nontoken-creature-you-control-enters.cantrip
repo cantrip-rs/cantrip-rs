@@ -1,0 +1,52 @@
+# Samwise Gamgee: "Whenever another nontoken creature you control enters, create a Food token" (CR 603.6a). Samwise entering
+# makes no Food (it is not another creature), Bot2's Llanowar Elves makes none (not yours), and Ornithopter, a nontoken creature
+# you control, makes one. Bot2's second Elves entering later still makes none.
+
+[Bot1 Deck]
+Forest
+Plains
+Samwise Gamgee
+Ornithopter
+Ornithopter
+Ornithopter
+Lotus Petal
+Forest x10
+
+[Bot2 Deck]
+Llanowar Elves
+Llanowar Elves
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Samwise Gamgee.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; Plains; Samwise Gamgee
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; Plains; Samwise Gamgee; Ornithopter; Food Token
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Forest; Plains; Samwise Gamgee; Ornithopter; Food Token
+? Bot2.Battlefield = Forest; Llanowar Elves; Llanowar Elves
+
+[Expect]
+Bot1.Battlefield = Forest; Plains; Samwise Gamgee; Ornithopter; Food Token
+Bot2.Battlefield = Forest; Llanowar Elves; Llanowar Elves

@@ -1,0 +1,39 @@
+# Eyeless Watcher's enters trigger (CR 603.6a, 111.1): with four mana Bot1 casts it on turn 1 for {3}{G}, the trigger makes two 1/1 colorless Scions, and
+# the Watcher is colorless (devoid, CR 702.114a). Seven permanents at the end: four Moxes, the Watcher and its two Scions.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Eyeless Watcher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eyeless Watcher.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Eyeless Watcher.Power = 1
+Bot1.Battlefield.Eyeless Watcher.Toughness = 1
+Bot1.Battlefield.Eyeless Watcher.Colors = (absent)
+Bot1.Battlefield.Eldrazi Scion Token#1.Power = 1
+Bot1.Battlefield.Eldrazi Scion Token#2.Power = 1
+Bot1.Battlefield.Eldrazi Scion Token#2.Colors = (absent)

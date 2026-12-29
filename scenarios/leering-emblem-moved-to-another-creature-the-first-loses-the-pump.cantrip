@@ -1,0 +1,56 @@
+# Leering Emblem: "Whenever you cast a spell, equipped creature gets +2/+2 until end of turn." (CR 603.2, 613.4c). Bot1 equips Memnite on
+# turn 3, then moves the Emblem to Ornithopter on turn 5 for {2}. A spell cast after the move pumps Ornithopter only; Memnite stays 1/1.
+
+[Bot1 Deck]
+Memnite x2
+Ornithopter x2
+Mox Jet
+Mox Pearl
+Leering Emblem
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Leering Emblem.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Leering Emblem.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Leering Emblem.Activate(Ability: Equip; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Ornithopter#1.Power = 2
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter#1.Power = 2
+Bot1.Battlefield.Ornithopter#1.Toughness = 4

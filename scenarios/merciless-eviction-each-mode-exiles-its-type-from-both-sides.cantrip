@@ -1,0 +1,101 @@
+# Four Merciless Evictions, one mode each. Creatures: both players' creatures, the artifact creature among them, while the
+# Gleemoxes (artifacts) stay. Enchantments: Bot1's Glorious Anthem and Bot2's Honor of the Pure. Planeswalkers: Jace.
+# Artifacts, last (the mana comes from them first): every Gleemox and the Ornithopter cast after the creatures were exiled.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Grizzly Bears
+Glorious Anthem
+Jace Beleren
+Merciless Eviction x4
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Honor of the Pure
+Ornithopter
+Island x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Honor of the Pure.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Merciless Eviction.Cast
+Bot1.Modes(Exile all creatures.)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Merciless Eviction.Cast
+Bot1.Modes(Exile all enchantments.)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 4
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Merciless Eviction.Cast
+Bot1.Modes(Exile all planeswalkers.)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 5
+[T11 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Merciless Eviction.Cast
+Bot1.Modes(Exile all artifacts.)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 13
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield.Count = 0

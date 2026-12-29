@@ -1,0 +1,47 @@
+# Phyrexia's Core's "{1}, {T}, Sacrifice an artifact: You gain 1 life.": on turn 3, with {G} to pay but only Bot2's Mox Jet for
+# an artifact, its cost can't be paid (CR 118.3). On turn 5, with an Ornithopter, it is refused while nothing can pay the {1},
+# then activated: a Forest and Bot2's Mox Jet are refused as the sacrifice (CR 701.21a), the Ornithopter is gone as a cost,
+# before Bot2 can respond (CR 602.2b, 601.2h), and the life comes as the ability resolves.
+
+[Bot1 Deck]
+Phyrexia's Core
+Ornithopter
+Mox Pearl
+Forest x15
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexia's Core.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Phyrexia's Core.Activate(Ability: You gain 1 life.; Cost: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Phyrexia's Core.Activate(Ability: You gain 1 life.; Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Phyrexia's Core.Activate(Ability: You gain 1 life.)
+! Bot1.Choose(Forest)
+! Bot1.Choose(Bot2.Battlefield.Mox Jet)
+Bot1.Choose(Ornithopter)
+? Bot1.Graveyard = Ornithopter
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 21
+Bot2.Battlefield.Mox Jet.Types = Artifact

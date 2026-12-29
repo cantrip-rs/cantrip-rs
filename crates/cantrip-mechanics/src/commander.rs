@@ -21,6 +21,19 @@ pub fn owned_by(state: &GameState, player: PlayerId) -> impl Iterator<Item = Obj
     })
 }
 
+/// "A commander you own on the battlefield or in the command zone" (CR 903.3): `owned_by` in those two zones, whoever controls
+/// one on the battlefield; a commander anywhere else counts for nothing. Stinging Study chooses among them.
+pub fn on_battlefield_or_in_command_zone<'a>(q: &'a dyn Query, player: PlayerId) -> impl Iterator<Item = ObjectId> + 'a {
+    owned_by(q.state(), player).filter(|&id| matches!(q.obj(id).zone.kind(), ZoneKind::Battlefield | ZoneKind::Command))
+}
+
+/// "The greatest mana value of a commander you own on the battlefield or in the command zone" (CR 903.3, 202.3): 0 without one.
+/// Visions of Dread, Visions of Duplicity and Visions of Glory reduce their flashback costs by it, and Majestic Genesis reveals
+/// that many cards.
+pub fn greatest_mana_value_on_battlefield_or_in_command_zone(q: &dyn Query, player: PlayerId) -> u32 {
+    on_battlefield_or_in_command_zone(q, player).map(|id| q.mana_value(id)).max().unwrap_or(0)
+}
+
 /// "If you control your commander" (CR 903.3, 903.3d): a permanent on the battlefield, under your control, that is
 /// your commander - a card designated as a commander that you own (the deck's commander is its owner's), or the
 /// merged permanent one is part of (CR 903.3c, `Obj::commander`). Another player's commander you control does not
@@ -47,8 +60,7 @@ pub fn you_control_a_commander(q: &dyn Query, asker: &Asker) -> bool {
 /// it there; 0 without one, and a commander anywhere else counts for nothing. Visions of Dread, Visions of Duplicity and Visions of
 /// Glory print it of their flashback.
 pub fn less_by_your_greatest_commander(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
-    let there = |&id: &ObjectId| matches!(q.obj(id).zone.kind(), ZoneKind::Battlefield | ZoneKind::Command);
-    CostDelta::less(owned_by(q.state(), player).filter(there).map(|id| q.mana_value(id)).max().unwrap_or(0))
+    CostDelta::less(greatest_mana_value_on_battlefield_or_in_command_zone(q, player))
 }
 
 /// Eminence (an ability word, CR 207.2c): "if [this] is in the command zone or on the battlefield" (CR 603.4), the intervening "if" of

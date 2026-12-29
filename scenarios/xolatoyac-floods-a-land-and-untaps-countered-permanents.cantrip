@@ -1,0 +1,57 @@
+# Xolatoyac, the Smiling Flood (6/6): "Whenever Xolatoyac enters or attacks, put a flood counter on target land. That land is an
+# Island in addition to its other types for as long as it has a flood counter on it. At the beginning of your end step, untap each
+# permanent you control with a counter on it." Bot1 floods its Forest, which now is a Forest Island and taps for {U}. Bot1 floods
+# Bot2's Mountain with the attack on turn 3 (still an Island after Xolatoyac leaves: Swords to Plowshares). At Bot1's end step the
+# tapped Forest, which has the counter, untaps, a tapped Mox without one does not.
+
+[Bot1 Deck]
+Black Lotus x2
+Forest
+Xolatoyac, the Smiling Flood
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Xolatoyac, the Smiling Flood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Subtypes = Forest; Island
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate(Ability: {U})
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Forest.Tapped = false
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xolatoyac, the Smiling Flood > Bot2)
+Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Xolatoyac, the Smiling Flood)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Mountain.Subtypes = Island; Mountain
+Bot2.Battlefield.Mountain.Counters.Flood = 1
+Bot1.Battlefield.Xolatoyac, the Smiling Flood = (absent)

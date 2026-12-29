@@ -1,0 +1,62 @@
+# Witch-king, Sky Scourge (5/5 flying): "Whenever you attack with one or more Wraiths, exile the top X cards of your library,
+# where X is their total power. You may play those cards this turn." Witch-king, Bog Wraith (3 power) and Memnite (no Wraith)
+# attack. Bot2 exiles Bog Wraith with Swords to Plowshares in response: its power as it last existed still counts (the ruling),
+# so X is 8 and the Memnite adds nothing. A Forest among the exiled cards is played this turn.
+
+[Bot1 Deck]
+Black Lotus x3
+Witch-king, Sky Scourge
+Bog Wraith
+Mox Jet
+Mox Ruby
+Memnite
+Island x2
+Forest
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Witch-king, Sky Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bog Wraith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Witch-king, Sky Scourge; Bog Wraith; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Bog Wraith)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 9
+[T5 Bot1.Main2]
+Bot1.Exile.Forest.Play
+
+[Expect]
+Exile.Count = 8
+Bot1.Battlefield.Forest.Tapped = false
+Bot2.Life = 14

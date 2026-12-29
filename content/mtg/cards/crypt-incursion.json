@@ -1,0 +1,6 @@
+{
+  "name": "Crypt Incursion",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Exile all creature cards from target player's graveyard. You gain 3 life for each card exiled this way."
+}

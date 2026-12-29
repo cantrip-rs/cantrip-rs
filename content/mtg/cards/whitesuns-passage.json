@@ -1,0 +1,6 @@
+{
+  "name": "Whitesun's Passage",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "You gain 5 life."
+}

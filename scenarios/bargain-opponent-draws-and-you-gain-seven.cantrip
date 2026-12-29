@@ -1,0 +1,34 @@
+# Bargain ({2}{W}): Target opponent draws a card, then you gain 7 life. Bot2 plays an Island on turns two and four and draws
+# one card from Bargain on turn five (hand 7 -> 8); Bot1 goes from 20 to 27 with three Plains.
+
+[Bot1 Deck]
+Plains
+Bargain
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Bargain.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 27
+Bot2.Hand.Count = 8

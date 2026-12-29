@@ -1,0 +1,47 @@
+# The first spell creates two 1/1 red Goblins; the second gives Bot1's creatures +2/+0, not Bot2's Memnite, until end of turn.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+You See a Pair of Goblins x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.You See a Pair of Goblins.Cast
+Bot1.Modes(Befriend Them — Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.You See a Pair of Goblins.Cast
+Bot1.Modes(Charge Them — Creatures you control get +2/+0 until end of turn.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Power = 3
+? Bot1.Battlefield.Goblin Token#2.Power = 3
+? Bot1.Battlefield.Goblin Token#2.Toughness = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#1.Colors = Red

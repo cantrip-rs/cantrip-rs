@@ -1,0 +1,6 @@
+{
+  "name": "Into the Story",
+  "manaCost": "{5}{U}{U}",
+  "type": "Instant",
+  "oracleText": "This spell costs {3} less to cast if an opponent has seven or more cards in their graveyard.\nDraw four cards."
+}

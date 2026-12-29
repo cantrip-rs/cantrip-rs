@@ -1,0 +1,40 @@
+# Siren Song Lyre: "Equip {2}" (CR 702.6, 601.2f). Turn 3: one Mox is spent, the other is the only source left, so the equip is one
+# mana short and refused. Turn 5: both Moxen pay {2} and the Lyre is attached to Memnite. The Lyre is cast for {2} on turn 1.
+
+[Bot1 Deck]
+Memnite x4
+Mox Jet
+Mox Pearl
+Siren Song Lyre
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Siren Song Lyre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Siren Song Lyre.Activate(Ability: Equip; Memnite; Mana: short)
+? Bot1.Battlefield.Siren Song Lyre.AttachedTo = (absent)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Siren Song Lyre.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Siren Song Lyre.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

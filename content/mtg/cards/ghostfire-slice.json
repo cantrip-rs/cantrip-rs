@@ -1,0 +1,6 @@
+{
+  "name": "Ghostfire Slice",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nThis spell costs {2} less to cast if an opponent controls a multicolored permanent.\nGhostfire Slice deals 4 damage to any target."
+}

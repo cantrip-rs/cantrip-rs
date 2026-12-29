@@ -1,0 +1,83 @@
+# Owlbear Cub (3/3): "Whenever this creature attacks a player who controls eight or more lands, look at the top eight cards of
+# your library. You may put a creature card from among them onto the battlefield tapped and attacking that player. Put the rest on
+# the bottom of your library in a random order." Bot2 plays lands with Fastbond (which also hurts Bot2): six on turn 2 and a
+# seventh on turn 4, so the Cub's attacks on turns 3 and 5 trigger nothing; the eighth on turn 6, so on turn 7 it does, and Grizzly
+# Bears enter tapped and attacking. On turn 9 it attacks Bot2's Garruk Wildspeaker, a planeswalker and no player, and nothing
+# triggers. On turn 11 the controller puts none.
+
+[Bot1 Deck]
+Black Lotus
+Owlbear Cub
+Island x5
+Island x5
+Grizzly Bears
+Island x7
+Island x1
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Fastbond
+Forest x5
+Forest x3
+Garruk Wildspeaker
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Owlbear Cub.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Hand.Forest.Play
+Bot2.Hand.Forest.Play
+Bot2.Hand.Forest.Play
+Bot2.Hand.Forest.Play
+Bot2.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Owlbear Cub > Bot2)
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Owlbear Cub > Bot2)
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Owlbear Cub > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+[T8 Bot2.Main1]
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Battlefield.Forest#4.Activate
+Bot2.Hand.Garruk Wildspeaker.Cast
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Owlbear Cub > Garruk Wildspeaker)
+? Stack.Count = 0
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Owlbear Cub > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 1
+Bot1.Battlefield.Grizzly Bears#2 = (absent)
+Bot1.Battlefield.Owlbear Cub.Power = 3

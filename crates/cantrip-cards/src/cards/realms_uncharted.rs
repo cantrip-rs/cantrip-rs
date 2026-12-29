@@ -11,9 +11,8 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let found = library::search(g, you, you, item.object, SearchDestination::Found, land_cards(up_to(4)).with(DIFFERENT_NAMES))?;
     g.reveal(you, &found);
     let chosen = choose::opponent_chooses(g, you, item.object, Purpose::PutIntoGraveyard, found.clone(), 2)?;
-    g.put_into_graveyard(&chosen);
     let rest: Vec<ObjectId> = found.into_iter().filter(|card| !chosen.contains(card)).collect();
-    library::put_found_into_hand(g, you, &rest, true);
+    library::found_into_graveyard_and_hand(g, you, &chosen, &rest, true);
     g.shuffle(you);
     Ok(())
 }

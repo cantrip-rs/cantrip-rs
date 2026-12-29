@@ -1,0 +1,41 @@
+# Ghoulcaller's Bell: "{T}: Each player mills a card." It is an artifact, so it can be tapped the turn it comes in. Bot1 mills
+# its Forest and Bot2 its Swamp, and the second activation in the same turn is refused because the Bell is tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Ghoulcaller's Bell
+Island
+Island
+Island
+Island
+Island
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x7
+Swamp
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ghoulcaller's Bell.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ghoulcaller's Bell.Activate
+? Bot1.Battlefield.Ghoulcaller's Bell.Tapped = true
+! Bot1.Battlefield.Ghoulcaller's Bell.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Forest
+Bot1.Library.Count = 11
+Bot2.Graveyard = Swamp
+Bot2.Library.Count = 11
+Result = InProgress

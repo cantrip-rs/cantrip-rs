@@ -1,0 +1,6 @@
+{
+  "name": "Chaplain's Blessing",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain 5 life."
+}

@@ -1,0 +1,42 @@
+# Fruition ({G}, sorcery): "You gain 1 life for each Forest on the battlefield." On turn 5 Bot1 has three Forests and Bot2 has one.
+# Fruition counts all four, whoever controls them, so Bot1 gains 4 life.
+
+[Bot1 Deck]
+Forest
+Forest
+Fruition
+Plains
+Island
+Island
+Island
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fruition.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Stack.Count = 0

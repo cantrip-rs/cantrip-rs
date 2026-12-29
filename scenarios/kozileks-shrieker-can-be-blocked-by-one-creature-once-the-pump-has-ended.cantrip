@@ -1,0 +1,41 @@
+# Kozilek's Shrieker gains menace only until end of turn (CR 611.2a). Bot1 activates it on turn 3 and does not attack.
+# On turn 5 Bot2's Memnite blocks it alone, which menace would forbid (CR 702.111b), and takes 3 damage.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Kozilek's Shrieker
+Wastes
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kozilek's Shrieker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Kozilek's Shrieker.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kozilek's Shrieker.Keywords = Menace
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Kozilek's Shrieker > Bot2)
+Bot2.Block(Memnite > Kozilek's Shrieker)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Kozilek's Shrieker.Power = 3

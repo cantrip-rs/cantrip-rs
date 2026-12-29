@@ -1,0 +1,25 @@
+# Blinkmoth Well's "{2}, {T}: Tap target noncreature artifact." on turn 3, with one Forest as the only other mana source: the Well's own
+# {T} cannot pay for the {2}, so the one mana is one short and the tap is refused (CR 602.2, 118.3). Bot2's Mox Pearl stays untapped.
+[Bot1 Deck]
+Blinkmoth Well
+Forest x15
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Well.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Blinkmoth Well.Activate(Ability: Tap target noncreature artifact.; Bot2.Battlefield.Mox Pearl; Cost: short)
+? Bot2.Battlefield.Mox Pearl.Tapped = false
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Blinkmoth Well.Tapped = false

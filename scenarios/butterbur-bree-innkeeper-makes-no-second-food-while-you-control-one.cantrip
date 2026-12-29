@@ -1,0 +1,28 @@
+# Butterbur, Bree Innkeeper (CR 603.4): "if you don't control a Food" is an intervening if, checked when the end step trigger
+# would go on the stack and again on resolution. Turn 1 makes the first Food (as in the first scenario). On turn 3 Bot1 still
+# controls that Food at its end step, so no second Food token is made; the battlefield holds exactly one Food at turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Butterbur, Bree Innkeeper
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Butterbur, Bree Innkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Butterbur, Bree Innkeeper; Food Token; Plains
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Butterbur, Bree Innkeeper; Food Token; Plains
+
+[Expect]
+Turn = 5

@@ -1,0 +1,8 @@
+{
+  "name": "Radha, Heir to Keld",
+  "manaCost": "{R}{G}",
+  "type": "Legendary Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever Radha attacks, you may add {R}{R}.\n{T}: Add {G}."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Thassa's Bounty",
+  "manaCost": "{5}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw three cards. Target player mills three cards."
+}

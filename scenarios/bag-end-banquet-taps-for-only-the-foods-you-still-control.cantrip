@@ -1,0 +1,55 @@
+# Bag End Banquet (CR 605.1a, 106.4): its mana counts the Foods you control as it resolves, so once Bot1 has sacrificed two of its
+# three Foods (gaining 6 life) the Banquet taps for one colorless, which casts Sol Ring ({1}).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Bag End Banquet
+Sol Ring
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Bag End Banquet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Food Token#1.Activate
+Bot1.Battlefield.Food Token#2.Activate
+Bot1.Battlefield.Bag End Banquet.Activate
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 26
+Bot1.Battlefield = Bag End Banquet; Food Token; Forest; Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Sol Ring

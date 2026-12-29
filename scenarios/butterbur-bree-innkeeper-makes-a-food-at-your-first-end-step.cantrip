@@ -1,0 +1,26 @@
+# Butterbur, Bree Innkeeper (CR 603.4, 111.10b): "At the beginning of your end step, if you don't control a Food, create a
+# Food token." Black Lotus (Green) and Plains pay {2}{G}{W}. Butterbur is on the battlefield at turn 1's end step and Bot1 has no
+# Food, so the trigger makes one Food token. The Lotus is sacrificed by its own activation.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Butterbur, Bree Innkeeper
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Butterbur, Bree Innkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Butterbur, Bree Innkeeper; Food Token; Plains
+
+[Expect]
+Turn = 3

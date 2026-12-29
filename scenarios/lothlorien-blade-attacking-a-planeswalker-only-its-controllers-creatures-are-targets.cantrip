@@ -1,0 +1,103 @@
+# Lothlórien Blade with three players: the attacked planeswalker's controller is the defending player (CR 508.5), so
+# only Bot2's creatures are legal targets. Bot3's Memnite and the attacking Nomadic Elf are refused (CR 601.2c, 603.3d).
+# The Elf's 2 damage destroys Bot2's Ornithopter (0/2), and its combat damage takes Jace Beleren from 3 loyalty to 1.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Lothlórien Blade
+Nomadic Elf
+Plains x13
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Memnite
+Ornithopter
+Island x16
+
+[Bot3 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lothlórien Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nomadic Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Lothlórien Blade.Activate(Ability: Equip Elf {2}; Nomadic Elf)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Nomadic Elf > Jace Beleren)
+! Bot1.Target(Bot3.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Nomadic Elf)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Ornithopter; Black Lotus
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot2.Life = 20
+Bot3.Battlefield.Memnite.Power = 1

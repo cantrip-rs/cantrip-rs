@@ -1,0 +1,6 @@
+{
+  "name": "You See a Pair of Goblins",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Charge Them — Creatures you control get +2/+0 until end of turn.\n• Befriend Them — Create two 1/1 red Goblin creature tokens."
+}

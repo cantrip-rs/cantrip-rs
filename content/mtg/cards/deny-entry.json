@@ -1,0 +1,6 @@
+{
+  "name": "Deny Entry",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature spell. Draw a card, then discard a card."
+}

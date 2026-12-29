@@ -1,0 +1,8 @@
+{
+  "name": "Meatsqueak, Hoard Lord",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Squirrel",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever another creature dies, create a Food token. This ability triggers only once each turn. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nFor every seven Foods you control, Squirrels you control get +3/+3."
+}

@@ -1,0 +1,27 @@
+# Revitalize: {1}{W}, instant: "You gain 3 life. Draw a card." Two Plains pay the cost; Bot1 goes from 20 to 23 and the hand is back to six cards.
+
+[Bot1 Deck]
+Plains
+Revitalize
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Revitalize.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Graveyard = Revitalize
+Bot1.Hand.Count = 6

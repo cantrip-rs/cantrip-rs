@@ -802,6 +802,23 @@ pub type DefinedX = fn(&dyn Query, &Asker, &[Target]) -> u32;
 /// adds are `CostDelta`'s. The cost is its parts of permanents chosen (`Cost::sacrifice`), nothing else.
 pub type CostAddition = fn(&dyn Query, ObjectId, PlayerId, Costed) -> Option<Cost>;
 
+/// A static ability that gives the spells it says an optional additional cost, and changes what a spell costs whose caster paid it
+/// (CR 118.8, 601.2b, 601.2f): "As an additional cost to cast green permanent spells, you may pay 2 life. Those spells cost {G}
+/// less to cast if you paid life this way" (Defiler of Vigor and its cycle). Its caster announces whether they pay it with the
+/// spell's other optional costs, once for each such ability (CR 601.2b), however the spell is cast and whatever it is cast for
+/// (CR 118.9d); it is not asked about a cost they couldn't pay with what they owe already (CR 118.3). It is worded by the first
+/// two `CardDef::labels` of its card: without it, and paying it.
+#[derive(Clone, Copy)]
+pub struct CostOption {
+    /// Whether it is offered to `player` casting `spell`, by the permanent `source` that has it: `(q, source, player, spell)`,
+    /// asked of the spell on the stack (or, for the advice, as the spell it would be).
+    pub applies: fn(&dyn Query, ObjectId, PlayerId, ObjectId) -> bool,
+    /// What is paid: a part of the total cost of its own, paid with the rest (CR 601.2h).
+    pub cost: Cost,
+    /// What the spell's cost is changed by if it was (CR 601.2f): one effect of its own beside the others.
+    pub change: CostDelta,
+}
+
 /// A cost change a resolving spell or ability makes for a duration (CR 611.2a/c, 601.2f): "artifact spells you cast this
 /// turn cost {1} less to cast" (Armor Wars), "artifact, instant, and sorcery spells you cast this turn cost {2} less"
 /// (Urza, Planeswalker), "spells they cast this turn cost {2} more" (Academy Loremaster). The effect
@@ -5134,7 +5151,10 @@ pub struct CardDef {
     /// they function (`cost_changes_function_in`): asked as `cost_changes` are, of every spell cast and every activated
     /// ability, mana abilities included.
     pub cost_additions: &'static [CostAddition],
-    /// The zones its `cost_changes` and `cost_additions` function in (CR 113.6, 113.6b), as a triggered ability's
+    /// Its static abilities that give spells an optional additional cost and a cost change for paying it (CR 601.2b, 118.8), while
+    /// it is where they function (`cost_changes_function_in`): the Defiler cycle.
+    pub cost_options: &'static [CostOption],
+    /// The zones its `cost_changes`, `cost_additions` and `cost_options` function in (CR 113.6, 113.6b), as a triggered ability's
     /// (`Trigger::functions`): the battlefield, unless its text names others. Eminence names the command zone too: "as long
     /// as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast" is
     /// `ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])`. A card in the command zone is controlled by no one, so
@@ -5700,6 +5720,7 @@ impl CardDef {
         cast_limit: 0,
         cost_changes: &[],
         cost_additions: &[],
+        cost_options: &[],
         cost_changes_function_in: crate::ability::ON_THE_BATTLEFIELD,
         own_cost_changes: &[],
         commander_tax_in_life: false,
@@ -6293,6 +6314,7 @@ rule_lists! {
         TriggerRules => |d| d.trigger_rules.len(),
         AdditionalTriggers => |d| d.additional_triggers.len(),
         CostAdditions => |d| d.cost_additions.len(),
+        CostOptions => |d| d.cost_options.len(),
         Replacements => |d| d.replacements.len(),
         Preventions => |d| d.preventions.len(),
         GrantedReplacements => |d| d.granted_replacements.len(),
@@ -7365,7 +7387,7 @@ impl CardTable {
                     AbilityDef::Triggered(t) => t.mana_ability,
                     _ => true,
                 };
-                let could = !c.statics.is_empty() || !c.cost_changes.is_empty() || !c.cost_additions.is_empty() || c.abilities.iter().chain(c.delayed).any(of_mana);
+                let could = !c.statics.is_empty() || !c.cost_changes.is_empty() || !c.cost_additions.is_empty() || !c.cost_options.is_empty() || c.abilities.iter().chain(c.delayed).any(of_mana);
                 could && (says(c.text) || c.abilities.iter().chain(c.delayed).any(|a| says(a.text())) || c.statics.iter().any(|s| says(s.text)))
             })
             .collect();
@@ -7384,7 +7406,7 @@ impl CardTable {
         // Where a card's cost changes function (`CardDef::cost_changes_function_in`): the zones the engine looks for their
         // sources in, the battlefield and the command zone (CR 113.6b: eminence); one said to function anywhere else would
         // never be asked, so none is made.
-        let changes_costs = |c: &CardDef| !c.cost_changes.is_empty() || !c.cost_additions.is_empty();
+        let changes_costs = |c: &CardDef| !c.cost_changes.is_empty() || !c.cost_additions.is_empty() || !c.cost_options.is_empty();
         let cost_zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Command]);
         for c in cards.iter() {
             let zones = c.cost_changes_function_in;

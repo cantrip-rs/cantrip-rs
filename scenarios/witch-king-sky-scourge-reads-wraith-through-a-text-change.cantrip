@@ -1,0 +1,46 @@
+# Artificial Evolution changes "Wraiths" to "Bears" on the Witch-king spell (CR 612.2, 400.7a): Witch-king's own type line says Bear
+# then too, so attacking with it and Grizzly Bears, X is 7 (read as "Wraith" it would find none).
+
+[Bot1 Deck]
+Black Lotus x3
+Witch-king, Sky Scourge
+Artificial Evolution
+Grizzly Bears
+Mox Emerald
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Witch-king, Sky Scourge.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Witch-king, Sky Scourge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wraith)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Witch-king, Sky Scourge; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Exile.Count = 7

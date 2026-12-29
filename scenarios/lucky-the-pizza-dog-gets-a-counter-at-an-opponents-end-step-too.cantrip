@@ -1,0 +1,40 @@
+# Lucky the Pizza Dog: "At the beginning of each end step, if you gained life this turn" (CR 603.4). Bot1 gains 3 life on Bot2's turn 2,
+# so Lucky gets a +1/+1 counter at that turn's end step. On turn 3 no life is gained, and no second counter comes.
+
+[Bot1 Deck]
+Gleemox x3
+Lucky the Pizza Dog
+Healing Salve
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Lucky the Pizza Dog.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Lucky the Pizza Dog.Counters.PlusOnePlusOne = 1
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Lucky the Pizza Dog.Counters.PlusOnePlusOne = 1

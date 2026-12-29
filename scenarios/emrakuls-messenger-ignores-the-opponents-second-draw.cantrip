@@ -1,0 +1,44 @@
+# Emrakul's Messenger counts only its controller's draws ("you draw"): on turn 2 Bot2 draws its draw-step card and then three more from Brainstorm,
+# so Bot2's second card of that turn makes no Spawn for Bot1's Messenger. Bot1 and Bot2 stay at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Emrakul's Messenger
+Island x20
+
+[Bot2 Deck]
+Island
+Brainstorm
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Emrakul's Messenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Brainstorm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island; Island)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Eldrazi Spawn Token = (absent)
+Bot1.Battlefield.Emrakul's Messenger.Power = 2

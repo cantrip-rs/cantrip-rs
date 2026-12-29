@@ -1,0 +1,6 @@
+{
+  "name": "Miscast",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Counter target instant or sorcery spell unless its controller pays {3}."
+}

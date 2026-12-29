@@ -1,0 +1,6 @@
+{
+  "name": "Infiltration Lens",
+  "manaCost": "{1}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Whenever equipped creature becomes blocked by a creature, you may draw two cards.\nEquip {1}"
+}

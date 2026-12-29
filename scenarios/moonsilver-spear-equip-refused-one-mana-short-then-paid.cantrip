@@ -1,0 +1,67 @@
+# Moonsilver Spear cast on turn 1 with the four moxes. On turn 3, Bot1 taps Ruby for Lightning Bolt at Bot2 (20 -> 17),
+# leaving three untapped sources (Pearl, Jet, Sapphire). Equip {4} is refused one mana short.
+# The Plains drawn on turn 3 is then played, making four; Equip {4} is paid onto Memnite, which gains first strike.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Moonsilver Spear
+Memnite
+Lightning Bolt
+Plains
+Plains x12
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Moonsilver Spear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Moonsilver Spear.Activate(Ability: Equip {4}; Memnite; Mana: short)
+? Bot1.Battlefield.Moonsilver Spear.AttachedTo = (absent)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Moonsilver Spear.Activate(Ability: Equip {4}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moonsilver Spear.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+
+[Expect]
+Bot1.Battlefield.Moonsilver Spear.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Keywords = FirstStrike
+Bot2.Life = 17

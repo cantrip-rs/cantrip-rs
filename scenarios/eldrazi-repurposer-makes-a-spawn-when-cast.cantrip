@@ -1,0 +1,36 @@
+# Eldrazi Repurposer ({2}{G}, devoid CR 702.114a): "When you cast this spell and when this creature dies, create a 0/1 colorless Eldrazi Spawn" (CR 603.2, 111.1).
+# Bot1 casts it with three Moxes (Emerald supplies G). The cast trigger resolves first, while the Repurposer is still on the stack (checked),
+# so one Spawn is on the battlefield before the 3/3 Repurposer arrives; the Repurposer itself is colorless.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Eldrazi Repurposer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eldrazi Repurposer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Eldrazi Repurposer = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Eldrazi Repurposer.Power = 3
+Bot1.Battlefield.Eldrazi Repurposer.Toughness = 3
+Bot1.Battlefield.Eldrazi Repurposer.Colors = (absent)
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+Bot1.Battlefield.Count = 5

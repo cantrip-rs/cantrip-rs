@@ -1,0 +1,58 @@
+# Knotvine Mystic ({R}{G}{W}, 2/2): "{1}, {T}: Add {R}{G}{W}." (CR 605.1a). Cast on turn 1, it is summoning sick (CR 302.6),
+# refused though an Island's {U} would pay the {1}. On turn 3 the three Moxen are tapped in the upkeep, and without a source for
+# the {1} it is refused (CR 118.3); a second Island pays, and it adds exactly {W}{R}{G}.
+
+[Bot1 Deck]
+Knotvine Mystic
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knotvine Mystic.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Knotvine Mystic.Activate
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Knotvine Mystic.Activate(Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Knotvine Mystic.Activate
+? Bot1.Mana = {W}{R}{G}
+? Bot1.Battlefield.Knotvine Mystic.Tapped = true
+! Bot1.Battlefield.Knotvine Mystic.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Knotvine Mystic.Tapped = true
+Bot1.Battlefield.Knotvine Mystic.Power = 2
+Bot1.Battlefield.Knotvine Mystic.Toughness = 2
+Bot1.Battlefield.Knotvine Mystic.Types = Creature
+Bot1.Battlefield.Knotvine Mystic.Subtypes = Druid; Elf
+Bot1.Battlefield.Knotvine Mystic.Colors = Green; Red; White

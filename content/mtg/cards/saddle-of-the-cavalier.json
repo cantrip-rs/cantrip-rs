@@ -1,0 +1,6 @@
+{
+  "name": "Saddle of the Cavalier",
+  "manaCost": "{2}{G}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +3/+3 and can't be blocked by creatures with power 3 or less.\nEquip {3}"
+}

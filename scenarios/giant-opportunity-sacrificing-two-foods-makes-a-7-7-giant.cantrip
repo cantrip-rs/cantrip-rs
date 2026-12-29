@@ -1,0 +1,52 @@
+# Giant Opportunity ({2}{G}): on turn 3 Bot1 casts it with no Food to sacrifice, so nothing is asked and three Food tokens are made.
+# On turn 5 Bot1 has three Foods and accepts "sacrifice two Foods?", choosing two of them, so the spell makes a 7/7 green Giant
+# token and the third Food stays.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Forest
+Forest
+Giant Opportunity
+Giant Opportunity
+Swamp
+Swamp x24
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Giant Opportunity.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Giant Opportunity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Food Token#1; Food Token#2)
+
+[Expect]
+Bot1.Battlefield = Food Token; Forest; Forest; Forest; Giant Token; Mox Emerald
+Bot1.Graveyard = Giant Opportunity; Giant Opportunity
+? Bot1.Battlefield.Giant Token.Power = 7
+? Bot1.Battlefield.Giant Token.Toughness = 7
+? Bot1.Battlefield.Giant Token.Colors = Green

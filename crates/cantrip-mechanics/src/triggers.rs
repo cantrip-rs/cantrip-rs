@@ -1766,6 +1766,23 @@ pub fn you_attack_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<F
     }
 }
 
+/// "Whenever one or more [subtype] you control attack a player" (CR 508.1, 603.2c): a creature of the subtype under the ability's
+/// controller's control (`SUBTYPE` a `Subtype` as `u16`, `lands::sub`, read through the words of the source's text, CR 612.2),
+/// declared as an attacker of a player rather than a planeswalker or battle. Each player attacked is a batch of its own
+/// (`batch_by_data` on the defender), so the ability triggers once for each player they attack, whatever their number. A creature
+/// put onto the battlefield attacking was never declared as an attacker (CR 508.4) and triggers nothing. Attuma, Atlantean Warlord
+/// (Merfolk) and Meriadoc Brandybuck (Halflings) print it.
+pub fn one_or_more_of_subtype_you_control_attack_a_player<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, defender: Target::Player(player), .. }
+            if q.controller(*attacker) == me.controller && q.chars(*attacker).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) =>
+        {
+            Some(Fired { subject: Target::Object(*attacker), data: [0, player.0 as u32] })
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a creature deals combat damage to one of your opponents" (CR 510.2, 603.2), whoever controls the creature: one trigger
 /// for each creature that deals combat damage to a player who is an opponent of the ability's controller. The creature is the
 /// subject ("its controller") and the damaged player rides along in `data[0]` ("that opponent"), and in
@@ -1916,6 +1933,19 @@ pub fn an_opponent_makes_you_discard_this(q: &dyn Query, source: ObjectId, event
 
 /// `an_opponent_makes_you_discard_this` as a trigger condition.
 pub const AN_OPPONENT_MAKES_YOU_DISCARD_THIS: Trigger = when(EventMask::DISCARDED, an_opponent_makes_you_discard_this);
+
+/// "When you discard this card" (CR 701.9a, 603.2, 113.6k): this card is discarded, whoever or whatever made its owner
+/// discard it. The event names the card in the zone it ended in, so the ability must function there: `functions_in(WHERE_A_DISCARD_ENDS)`.
+/// Bartered Cow and Titanbones, Towering Heart print it.
+pub fn you_discard_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Discarded { card, .. } if *card == source => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// `you_discard_this` as a trigger condition.
+pub const YOU_DISCARD_THIS: Trigger = when(EventMask::DISCARDED, you_discard_this);
 
 /// "When you cycle this card" (CR 702.29c): "When you discard this card to pay an activation cost of a cycling ability",
 /// typecycling's included (CR 702.29f), from whatever zone the card winds up in (`WHERE_A_DISCARD_ENDS`). `Event::Cycled`
@@ -2985,6 +3015,15 @@ pub fn you_cast_a_spell_of_color<const COLOR: u8>(q: &dyn Query, me: &Asker, eve
     }
 }
 
+/// "Whenever you cast a [color] permanent spell" (CR 603.2, 601.2i, 110.4a): `you_cast_a_spell_of_color` of a spell that is a permanent
+/// spell too. Defiler of Vigor (green) and Defiler of Flesh (black) print it.
+pub fn you_cast_a_permanent_spell_of_color<const COLOR: u8>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && crate::cost_reduction::is_permanent_spell_of_color::<COLOR>(q, me.source, *spell) => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever you cast a [color] spell or a [subtype] you control enters" (CR 603.2, 601.2i, 603.6a): one triggered ability with two
 /// conditions, either a spell of `COLOR` its controller casts (`you_cast_a_spell_of_color`) or a permanent of `SUBTYPE` that enters
 /// under its controller's control (`of_subtype_you_control_enters`, the type read through the source's text, CR 612). `COLOR` is a
@@ -3394,6 +3433,14 @@ pub fn attached_creature_dies(q: &dyn Query, source: ObjectId, event: &Event) ->
 pub fn attached_creature_dies_about_it(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     attached_creature_that_died(q, source, event).and_then(|(old, _)| Fired::about(Target::Object(old)))
 }
+
+/// "Whenever equipped creature dies, if it was a Human" (CR 603.4, 603.10a): the creature is read as it last existed on the
+/// battlefield, and "Human" through the words of the Equipment's text (CR 612.2). Avacyn's Collar and Slayer's Plate print it.
+pub fn attached_human_dies(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let Event::ZoneChange { old, .. } = event else { return None };
+    attached_creature_dies(q, source, event).filter(|_| q.chars(*old).has_subtype(q.words(source).subtype(Subtype::Human)))
+}
+pub const ATTACHED_HUMAN_DIES: Trigger = when(EventMask::ZONE_CHANGE, attached_human_dies);
 
 /// "When enchanted permanent is put into a graveyard", for a permanent of any type, a land included (CR 603.6c, 603.10a).
 /// Only the Aura's host leaving the battlefield counts; the host's card types are not asked. Genju of the Cedars, the Fens,
@@ -4195,14 +4242,28 @@ pub fn creature_enters_about_it(q: &dyn Query, _: ObjectId, event: &Event) -> Op
 
 /// "Whenever a [subtype] creature enters" (CR 603.6a), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): a creature with that subtype
 /// as it entered, under any player's control, the type read through the words of the source's text (CR 612.2). The creature is the
-/// trigger's subject. Cloak and Dagger prints it for Rogues, Diviner's Wand for Wizards and Thornbite Staff for
-/// Shamans.
+/// trigger's subject. Cloak and Dagger prints it for Rogues, Diviner's Wand for Wizards, Thornbite Staff for
+/// Shamans and Obsidian Battle-Axe for Warriors.
 pub fn creature_of_subtype_enters<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. }
             if to.is(ZoneKind::Battlefield)
                 && q.chars(*new).is(CardType::Creature)
                 && q.chars(*new).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) =>
+        {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever a [subtype] enters" (CR 603.6a, 109.2), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): a permanent with that subtype,
+/// a creature or not, under any player's control, this permanent itself included, the type read through the words of the source's
+/// text (CR 612.2). The permanent is the trigger's subject. Totem Speaker prints it for Beasts and Baru, Fist of Krosa for Forests.
+pub fn of_subtype_enters<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. }
+            if to.is(ZoneKind::Battlefield) && q.chars(*new).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) =>
         {
             Fired::about(Target::Object(*new))
         }
@@ -6477,6 +6538,19 @@ pub fn permanent_you_control_targeted_by_an_opponent(q: &dyn Query, me: &Asker, 
                 && q.controller(*t) == me.controller =>
         {
             Fired::about(Target::Object(*t))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever a token you control leaves the battlefield" (CR 603.6c, 603.10a, 111.7): any token, creature or not, leaving for
+/// any zone, looked back on as it last was on the battlefield, under the controller it last had - one trigger for each token,
+/// this permanent leaving beside them still seeing them. A token phasing out does not leave (CR 702.26d). Boomer Scrapper and
+/// Nadier's Nightblade print it. The `listens` mask is `ZONE_CHANGE`.
+pub fn token_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, .. } if from.is(ZoneKind::Battlefield) && q.obj(*old).token && q.obj(*old).controller == me.controller => {
+            Fired::PLAIN
         }
         _ => None,
     }

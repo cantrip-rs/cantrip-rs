@@ -1,0 +1,34 @@
+# Gluttonous Troll in a game of three: the opponents are counted as the trigger resolves (CR 608.2h). Bot3 leaves the game while it is
+# on the stack, so Bot1 has one opponent left and makes one Food token, not two (CR 800.4a).
+
+[Bot1 Deck]
+Gleemox x4
+Gluttonous Troll
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Gluttonous Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot3.Concede
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Food Token; Gleemox; Gleemox; Gleemox; Gleemox; Gluttonous Troll

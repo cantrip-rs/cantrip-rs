@@ -1,0 +1,8 @@
+{
+  "name": "Ferocious Pup",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Wolf",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create a 2/2 green Wolf creature token."
+}

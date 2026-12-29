@@ -1,0 +1,49 @@
+# Faerie Bladecrafter (CR 603.2c): Faeries dealing combat damage together trigger it once (Bladecrafter and Scryb Sprites, the
+# Bears no Faerie); Bears alone trigger nothing. Dying with 3 power it drains the opponent for 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Faerie Bladecrafter
+Scryb Sprites
+Grizzly Bears
+Black Lotus
+Black Lotus
+Murder
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Faerie Bladecrafter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scryb Sprites.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Faerie Bladecrafter > Bot2; Scryb Sprites > Bot2; Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Battlefield.Faerie Bladecrafter.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Faerie Bladecrafter.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Faerie Bladecrafter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 23

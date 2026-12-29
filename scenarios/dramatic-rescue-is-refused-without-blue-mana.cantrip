@@ -1,0 +1,31 @@
+# Dramatic Rescue needs {W}{U}. Bot1 has only Plains, so on turn 3 it cannot pay the blue and the cast is refused. Bot2's Memnite stays on
+# the battlefield and Bot1's life stays at 20 (CR 118.3, 601.2h).
+
+[Bot1 Deck]
+Plains
+Plains
+Dramatic Rescue
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Dramatic Rescue.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.Power = 1
+Stack.Count = 0

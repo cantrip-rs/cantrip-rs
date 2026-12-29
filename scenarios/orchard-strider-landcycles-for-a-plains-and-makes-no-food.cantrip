@@ -1,0 +1,25 @@
+# Orchard Strider's basic landcycling {1}{G}, from hand with two Forests: the Strider goes to the graveyard, a basic land comes to hand, and no Food is made.
+
+[Bot1 Deck]
+Orchard Strider
+Forest x2
+Plains x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Orchard Strider.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Battlefield = Forest; Forest
+Bot1.Graveyard = Orchard Strider
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Plains

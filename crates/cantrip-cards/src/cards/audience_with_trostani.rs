@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// tokens an opponent controls are not counted.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &tokens::PLANT, 1)?;
-    let names = tokens::differently_named_tokens_you_control(g, item.controller, CardType::Creature);
+    let names = tokens::differently_named_tokens_you_control(g, item.controller, Some(CardType::Creature));
     effects::draw(g, item, names as u32)
 }
 

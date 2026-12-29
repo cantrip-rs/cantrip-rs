@@ -1,0 +1,29 @@
+# Mindless Automaton (CR 704.5f, the 2020-11-10 ruling): removing its two counters leaves it 0/0, so it is in the graveyard
+# before the draw, while the ability is still on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mindless Automaton
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mindless Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mindless Automaton.Activate(Ability: Draw)
+? Stack.Count = 1
+? Bot1.Graveyard = Mindless Automaton; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mindless Automaton; Black Lotus
+Bot1.Hand.Count = 5

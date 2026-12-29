@@ -1,0 +1,55 @@
+# Hisoka's Defiance ({1}{U}): "Counter target Spirit or Arcane spell". Bot2 pays {3}{B} for Accursed Spirit (a Spirit) with Black Lotus and Swamp; Bot1 pays {1}{U} and counters it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Hisoka's Defiance
+Island x20
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Accursed Spirit
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Accursed Spirit.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hisoka's Defiance.Cast(Accursed Spirit)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Hisoka's Defiance

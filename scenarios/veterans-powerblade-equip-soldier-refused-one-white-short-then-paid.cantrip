@@ -1,0 +1,57 @@
+# Veteran's Powerblade {3}, Equip Soldier {W} (CR 601.2f, 602.2b): turn 1 the Powerblade is cast with all three sources.
+# On turn 3 Alaborn Trooper (a Human Soldier, 2/3) takes the three white sources, and Equip Soldier {W} is refused with
+# only Mox Ruby's red mana. Turn 5 a Plains pays {W}: the Trooper is a 4/3 with the Powerblade.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Plains
+Plains
+Veteran's Powerblade
+Memnite
+Plains
+Alaborn Trooper
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Veteran's Powerblade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Alaborn Trooper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Veteran's Powerblade.Activate(Ability: Equip Soldier {W}; Alaborn Trooper; Mana: short)
+? Bot1.Battlefield.Veteran's Powerblade.AttachedTo = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Veteran's Powerblade.Activate(Ability: Equip Soldier {W}; Alaborn Trooper)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Veteran's Powerblade.AttachedTo = Alaborn Trooper
+? Bot1.Battlefield.Alaborn Trooper.Power = 4
+? Bot1.Battlefield.Alaborn Trooper.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Veteran's Powerblade.AttachedTo = Alaborn Trooper
+Bot1.Battlefield.Alaborn Trooper.Power = 4

@@ -1,0 +1,39 @@
+# Galadriel, Gift-Giver (4/4, {3}{G}{G}) enters on turn 1 with Black Lotus (three green) plus Mox Emerald (green) and Mox Pearl (white)
+# for the five mana. Her "enters or attacks" trigger is choose one: Bot1 chooses the second mode, a Food token (CR 700.2a, 111.10b).
+# No Treasure is made and Galadriel stays a 4/4 (no counter is put on anything).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Galadriel, Gift-Giver
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Galadriel, Gift-Giver.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(Count: 0)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+? Bot1.Battlefield.Treasure Token = (absent)
+? Bot1.Battlefield.Galadriel, Gift-Giver.Power = 4
+? Bot1.Battlefield.Galadriel, Gift-Giver.Toughness = 4
+? Bot1.Battlefield.Galadriel, Gift-Giver.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Galadriel, Gift-Giver.Power = 4
+Bot1.Life = 20

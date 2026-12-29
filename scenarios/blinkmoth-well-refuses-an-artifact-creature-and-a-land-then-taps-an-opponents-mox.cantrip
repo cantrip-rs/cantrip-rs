@@ -1,0 +1,44 @@
+# Blinkmoth Well's "Tap target noncreature artifact" (CR 115.1): with {2} in the pool, Bot2's Ornithopter, an artifact creature,
+# and Bot2's Island, no artifact, are both refused; Bot2's Mox Pearl is a legal target and is tapped.
+
+[Bot1 Deck]
+Blinkmoth Well
+Mox Ruby
+Mox Emerald
+Forest x15
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Well.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Blinkmoth Well.Activate(Ability: Tap target noncreature artifact.; Bot2.Battlefield.Ornithopter)
+! Bot1.Battlefield.Blinkmoth Well.Activate(Ability: Tap target noncreature artifact.; Bot2.Battlefield.Island)
+Bot1.Battlefield.Blinkmoth Well.Activate(Ability: Tap target noncreature artifact.; Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Mox Pearl.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Blinkmoth Well.Tapped = true

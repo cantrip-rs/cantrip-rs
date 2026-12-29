@@ -1,0 +1,58 @@
+# Cyan, Vengeful Samurai (CR 601.2f, 603.2c): three creature cards in your graveyard take {3} off ({3}{W}). Raise Dead taking one
+# out is one counter; Tormod's Crypt exiling the other two together is one more, not two. Double strike: a 5/5 deals 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Buried Alive
+Cyan, Vengeful Samurai
+Raise Dead
+Tormod's Crypt
+Black Lotus
+Grizzly Bears
+Hill Giant
+Craw Wurm
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Hill Giant; Craw Wurm)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cyan, Vengeful Samurai.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cyan, Vengeful Samurai.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raise Dead.Cast(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cyan, Vengeful Samurai.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cyan, Vengeful Samurai.Counters.PlusOnePlusOne = 2
+Bot1.Attack(Cyan, Vengeful Samurai > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield.Cyan, Vengeful Samurai.Power = 5

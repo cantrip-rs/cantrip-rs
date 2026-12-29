@@ -1,0 +1,6 @@
+{
+  "name": "Zenith Festival",
+  "manaCost": "{X}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top X cards of your library. You may play them until the end of your next turn.\nHarmonize {X}{R}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by an amount of generic mana equal to its power. Then exile this spell.)"
+}

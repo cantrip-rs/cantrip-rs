@@ -1,0 +1,64 @@
+# Apothecary White: a Food token for each PLAYER being attacked, not each attacker (CR 508.1b). In a three-player game turns
+# rotate Bot1, Bot2, Bot3, Bot1 (turn 4), ... Bot1 casts Grizzly Bears on turn 1 and Apothecary White on turn 4, then on turn 7
+# Apothecary attacks Bot2 and Bears attack Bot3: two attacked players, so two Food tokens (one per player, not one per attacker). In the second
+# main phase X=3 is refused with only two Foods to tap, and X=2 taps both for two 1/1 white Humans.
+
+[Bot1 Deck]
+Apothecary White
+Grizzly Bears
+Mox Pearl
+Mox Emerald
+Plains
+Plains
+Forest x6
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Apothecary White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Apothecary White > Bot2; Grizzly Bears > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Apothecary White.Activate(X: 2)
+! Bot1.Battlefield.Apothecary White.Activate(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Food Token#1.Tapped = true
+? Bot1.Battlefield.Food Token#2.Tapped = true
+? Bot1.Battlefield.Human Token#1.Power = 1
+? Bot1.Battlefield.Human Token#1.Toughness = 1
+? Bot1.Battlefield.Human Token#1.Colors = White
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot3.Life = 18
+Bot1.Battlefield = Apothecary White; Food Token; Food Token; Grizzly Bears; Human Token; Human Token; Mox Emerald; Mox Pearl; Plains; Plains

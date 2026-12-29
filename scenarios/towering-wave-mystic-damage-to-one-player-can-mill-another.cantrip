@@ -1,0 +1,39 @@
+# Towering-Wave Mystic: "Whenever this creature deals damage, target player mills that many cards." In a three-player game the
+# 2/1 deals 2 combat damage to Bot2, and Bot1 targets Bot3 with the trigger. Bot3 mills its top two cards, the Swamp and then
+# the Plains. Bot2, the damaged player, mills nothing.
+
+[Bot1 Deck]
+Black Lotus
+Towering-Wave Mystic
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x8
+Swamp
+Plains
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Towering-Wave Mystic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Towering-Wave Mystic > Bot2)
+Bot1.Target(Bot3)
+? Stack.Count = 1
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 0
+Bot3.Life = 20
+Bot3.Graveyard = Plains; Swamp
+Bot1.Graveyard = Black Lotus

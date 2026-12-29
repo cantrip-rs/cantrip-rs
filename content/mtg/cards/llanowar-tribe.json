@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Tribe",
+  "manaCost": "{G}{G}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}: Add {G}{G}{G}."
+}

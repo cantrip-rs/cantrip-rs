@@ -1,0 +1,43 @@
+# Path of Annihilation (devoid, turn 1): "Eldrazi you control have "{T}: Add one mana of any color."" (CR 613.1f, 113.7). Turn 1 Bot1 makes
+# two Eldrazi Spawn tokens with Path. On turn 3 Bot1 draws Lightning Bolt; a Spawn is no longer summoning sick, and its granted ability
+# taps it for red (any color), which pays for Bolt aimed at Bot2: Bot2 goes 20 -> 17. The Spawn's own sacrifice ability is not used.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Path of Annihilation
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Path of Annihilation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Count = 7

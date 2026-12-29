@@ -1,0 +1,39 @@
+# Ninja Pizza: "At the beginning of your second main phase, create a Food token." (CR 505.1, 603.2) Bot1 casts it on turn 1 with three
+# moxes (CR 605.1a). Its trigger makes one Food in turn 1's second main phase, and a second one in turn 3's, and none in the first
+# main phase where it was cast.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Ninja Pizza
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ninja Pizza.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Ninja Pizza
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Mox Emerald; Mox Jet; Mox Ruby; Ninja Pizza
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Food Token; Mox Emerald; Mox Jet; Mox Ruby; Ninja Pizza
+
+[Expect]
+Bot1.Battlefield = Food Token; Food Token; Mox Emerald; Mox Jet; Mox Ruby; Ninja Pizza

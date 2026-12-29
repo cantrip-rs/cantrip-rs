@@ -1,0 +1,46 @@
+# Thrill-Kill Disciple with squad paid twice: {4}{R} and two cards discarded, and two token copies. A token killed by Lightning
+# Bolt leaves a Junk token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Thrill-Kill Disciple
+Swamp
+Forest
+Island
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thrill-Kill Disciple.Cast(Kicked: 2)
+Bot1.Choose(Swamp)
+Bot1.Choose(Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thrill-Kill Disciple#3.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Thrill-Kill Disciple#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Forest; Swamp; Black Lotus
+Bot1.Battlefield = Mox Ruby; Mox Jet; Thrill-Kill Disciple; Thrill-Kill Disciple; Junk Token

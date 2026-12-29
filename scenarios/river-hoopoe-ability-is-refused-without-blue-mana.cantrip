@@ -1,0 +1,45 @@
+# River Hoopoe's ability costs {3}{G}{U}. On turn three Bot1 can make five mana, the right amount, but none of it is blue, so the
+# ability cannot be activated (CR 602.2b).
+
+[Bot1 Deck]
+River Hoopoe
+Black Lotus
+Forest
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.River Hoopoe.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.River Hoopoe.Activate(Cost: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

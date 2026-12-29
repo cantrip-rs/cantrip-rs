@@ -1,0 +1,18 @@
+# Whitesun's Passage: with one fewer Plains than its cost, the cast is refused, so Bot1 stays at 20 life and the spell stays in hand.
+
+[Bot1 Deck]
+Plains
+Whitesun's Passage
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Whitesun's Passage.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

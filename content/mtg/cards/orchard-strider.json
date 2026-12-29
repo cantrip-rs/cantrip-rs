@@ -1,0 +1,8 @@
+{
+  "name": "Orchard Strider",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Treefolk",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "When this creature enters, create two Food tokens. (They're artifacts with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nBasic landcycling {1}{G} ({1}{G}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)"
+}

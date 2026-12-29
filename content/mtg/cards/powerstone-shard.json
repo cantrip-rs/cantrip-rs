@@ -1,0 +1,6 @@
+{
+  "name": "Powerstone Shard",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C} for each artifact you control named Powerstone Shard."
+}

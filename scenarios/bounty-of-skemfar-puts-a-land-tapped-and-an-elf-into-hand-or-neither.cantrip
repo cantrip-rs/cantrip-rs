@@ -1,0 +1,50 @@
+# The first Bounty takes a Forest (entering tapped) and Llanowar Elves (to hand). The second takes neither: both may be declined.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Bounty of Skemfar x2
+Island x6
+Forest
+Llanowar Elves
+Memnite
+Shock
+Island x2
+Forest
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Bounty of Skemfar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Choose(Llanowar Elves)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Hand.Llanowar Elves.Power = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Bounty of Skemfar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard = Bounty of Skemfar; Bounty of Skemfar

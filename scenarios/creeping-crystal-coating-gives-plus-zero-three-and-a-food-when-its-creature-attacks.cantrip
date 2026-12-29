@@ -1,0 +1,34 @@
+# Creeping Crystal Coating (CR 613.4c, 613.1f, 111.10b): "Enchanted creature gets +0/+3 and has 'Whenever this creature attacks,
+# create a Food token.'" Black Lotus (Green) and Forest pay for the Coating on Bot1's own Llanowar Elves on turn 1. On turn 3
+# the 1/1 Elves attacks, so its controller makes one Food token and the Elves is a 1/4 (its power unchanged).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Creeping Crystal Coating
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Creeping Crystal Coating.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Llanowar Elves > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 4
+? Bot1.Battlefield.Food Token.Types = Artifact
+? Bot2.Life = 19
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Llanowar Elves; Creeping Crystal Coating; Food Token

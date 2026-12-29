@@ -1,0 +1,49 @@
+# Infiltration Lens {1} Equip {1} (CR 603.2, 509.1h): the equipped Memnite is blocked by Ornithopter and the trigger asks Bot1.
+# Bot1 accepts: two cards drawn. Library: 11 after the opening hand, 10 after the turn-3 draw, 8 after the two draws.
+
+[Bot1 Deck]
+Memnite x2
+Mox Jet
+Mox Pearl
+Infiltration Lens
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Infiltration Lens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Infiltration Lens.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 8
+Bot2.Life = 20

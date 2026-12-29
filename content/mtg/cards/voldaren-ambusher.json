@@ -1,0 +1,8 @@
+{
+  "name": "Voldaren Ambusher",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Vampire Archer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, if an opponent lost life this turn, it deals X damage to up to one target creature or planeswalker, where X is the number of Vampires you control."
+}

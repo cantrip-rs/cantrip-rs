@@ -1,0 +1,43 @@
+# Apothecary White: "Whenever you attack, you create a Food token for each player being attacked" (CR 508.1m, 111.10b). Apothecary
+# (vigilance) attacks Bot2 alone on turn 5: one player is attacked, so one Food token arrives.
+
+[Bot1 Deck]
+Apothecary White
+Mox Pearl
+Mox Sapphire
+Plains
+Plains
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Apothecary White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Apothecary White > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield = Apothecary White; Food Token; Mox Pearl; Mox Sapphire; Plains; Plains

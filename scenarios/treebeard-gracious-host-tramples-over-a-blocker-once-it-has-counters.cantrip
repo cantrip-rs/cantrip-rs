@@ -1,0 +1,63 @@
+# Treebeard, Gracious Host, trample (a core keyword, CR 702.19): after the Food gains 3 life, Treebeard is 3/8 and attacks. Bot2's Grizzly
+# Bears (2/2) blocks: 2 damage is assigned to the Bears (lethal) and the other 1 tramples over to Bot2, who goes 20 to 19.
+
+[Bot1 Deck]
+Forest
+Plains
+Island
+Island
+Treebeard, Gracious Host
+Island x16
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Treebeard, Gracious Host.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Food Token#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treebeard, Gracious Host.Power = 3
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Treebeard, Gracious Host > Bot2)
+Bot2.Block(Grizzly Bears > Treebeard, Gracious Host)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot2.Life = 19
+? Bot1.Battlefield.Treebeard, Gracious Host.Power = 3

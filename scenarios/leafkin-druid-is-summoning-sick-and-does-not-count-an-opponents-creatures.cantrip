@@ -1,0 +1,48 @@
+# Leafkin Druid's {T} ability is refused on the turn it is cast (CR 302.6). On turn 3 Bot1 controls three creatures and Bot2
+# two: "if you control four or more creatures" counts Bot1's alone, so the Druid adds one {G}.
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Leafkin Druid
+Ornithopter
+Ornithopter
+Forest x15
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Leafkin Druid.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Leafkin Druid.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Leafkin Druid.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Leafkin Druid.Tapped = true
+Bot2.Battlefield.Count = 2

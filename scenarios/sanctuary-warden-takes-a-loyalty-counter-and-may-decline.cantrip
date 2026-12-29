@@ -1,0 +1,45 @@
+# Sanctuary Warden's counter is any kind, from a creature or planeswalker you control (the ruling). Bot1 declines as it enters
+# (the shield counters stay), then on turn 3 removes a loyalty counter from Jace Beleren.
+
+[Bot1 Deck]
+Black Lotus x2
+Sanctuary Warden
+Black Lotus
+Jace Beleren
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Sanctuary Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Sanctuary Warden.Counters.Shield = 2
+[T1 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sanctuary Warden > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.RemoveCounters(Jace Beleren: Loyalty 1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2
+Bot1.Battlefield.Sanctuary Warden.Counters.Shield = 2
+Bot1.Battlefield.Citizen Token.Power = 1

@@ -1,0 +1,42 @@
+# Fall of the Gavel costs {3}{W}{U}. Bot1 can make five mana, the right amount, but none of it is white, so the spell cannot be
+# cast (CR 601.2h) and Ornithopter resolves.
+
+[Bot1 Deck]
+Fall of the Gavel
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+! Bot1.Hand.Fall of the Gavel.Cast(Stack.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard.Count = 0

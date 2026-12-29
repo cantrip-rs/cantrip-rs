@@ -1,0 +1,44 @@
+# Mindless Automaton (CR 122.1, 118.3): enters with two +1/+1 counters; {1}, discard a chosen card: one more; removing two is a
+# cost that draws a card. With one counter left the removal can't be paid.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mindless Automaton
+Grizzly Bears
+Island
+Forest
+Mox Pearl
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mindless Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mindless Automaton.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mindless Automaton.Activate(Ability: Discard)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mindless Automaton.Power = 3
+Bot1.Battlefield.Mindless Automaton.Activate(Ability: Draw)
+? Bot1.Battlefield.Mindless Automaton.Power = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mindless Automaton.Activate(Ability: Draw, Cost: short)
+
+[Expect]
+Bot1.Battlefield.Mindless Automaton.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Hand = Island; Forest; Swamp; Forest

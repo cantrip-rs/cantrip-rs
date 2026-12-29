@@ -1,0 +1,46 @@
+# Sifter of Skulls: "another nontoken creature YOU control" (CR 603.10a). Bot2's Crimson Kobolds dies to Gin'tak Charge from Bot1 on turn 3, and
+# the Sifter does not trigger: no Scion is made for Bot1 and Bot2's Kobolds goes to its graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Sifter of Skulls
+Gin'tak Charge
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sifter of Skulls.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gin'tak Charge.Cast(Bot2.Battlefield.Crimson Kobolds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot2.Battlefield.Crimson Kobolds = (absent)
+Bot2.Life = 20

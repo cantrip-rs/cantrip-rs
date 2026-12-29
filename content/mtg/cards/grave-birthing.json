@@ -1,0 +1,6 @@
+{
+  "name": "Grave Birthing",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nTarget opponent exiles a card from their graveyard. You create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\"\nDraw a card."
+}

@@ -457,7 +457,7 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
 }
 
 /// The keywords as a card's text words them, for the ones an effect gave an object or took from it.
-const KEYWORD_WORDS: [(Keyword, &str); 91] = [
+const KEYWORD_WORDS: [(Keyword, &str); 92] = [
     (Keyword::Flying, "Flying"),
     (Keyword::Haste, "Haste"),
     (Keyword::Vigilance, "Vigilance"),
@@ -511,6 +511,7 @@ const KEYWORD_WORDS: [(Keyword, &str); 91] = [
     (Keyword::Skulk, "Skulk"),
     (Keyword::NonbasicLandwalk, "Nonbasic landwalk"),
     (Keyword::LegendaryLandwalk, "Legendary landwalk"),
+    (Keyword::ArtifactLandwalk, "Artifact landwalk"),
     (Keyword::SnowPlainswalk, "Snow plainswalk"),
     (Keyword::SnowIslandwalk, "Snow islandwalk"),
     (Keyword::SnowSwampwalk, "Snow swampwalk"),
@@ -1733,6 +1734,7 @@ impl<'a> Projector<'a> {
             Some(PlayCondition::AttackedWithAtLeastThisTurn(count)) => {
                 text.push_str(&format!(", during any turn {who} attacked with {count} or more creatures"))
             }
+            Some(PlayCondition::AttackedWithACommanderThisTurn) => text.push_str(&format!(", during any turn {who} attacked with a commander")),
             Some(PlayCondition::DuringYourTurn) => text.push_str(&format!(", during {whose} turn")),
             Some(PlayCondition::CastASpellThisTurn) => text.push_str(&format!(", if {who} cast another spell this turn")),
             None => {}
@@ -1755,6 +1757,7 @@ impl<'a> Projector<'a> {
             SpellsAllowed::InstantOrSorcery => text.push_str(", as an instant or sorcery spell"),
             SpellsAllowed::Permanent => text.push_str(", as a permanent spell"),
             SpellsAllowed::Creature => text.push_str(", as a creature spell"),
+            SpellsAllowed::None => text.push_str(", as a land only"),
         }
         if grant.sorcery_speed {
             text.push_str(", as a sorcery");
@@ -1782,6 +1785,9 @@ impl<'a> Projector<'a> {
         let spell = def.can_be_cast();
         if grant.more > 0 && spell {
             text.push_str(&format!(", a spell costs {{{}}} more", grant.more));
+        }
+        if grant.less > 0 && spell {
+            text.push_str(&format!(", a spell costs {{{}}} less", grant.less));
         }
         if grant.life_for_mana_value && spell {
             text.push_str(", a spell for life equal to its mana value");
@@ -2919,6 +2925,7 @@ mod tests {
             (Keyword::Plainswalk, "Plainswalk"), (Keyword::Islandwalk, "Islandwalk"),
             (Keyword::Swampwalk, "Swampwalk"), (Keyword::Mountainwalk, "Mountainwalk"), (Keyword::Forestwalk, "Forestwalk"),
             (Keyword::NonbasicLandwalk, "Nonbasic landwalk"), (Keyword::LegendaryLandwalk, "Legendary landwalk"),
+            (Keyword::ArtifactLandwalk, "Artifact landwalk"),
             (Keyword::SnowPlainswalk, "Snow plainswalk"), (Keyword::SnowIslandwalk, "Snow islandwalk"),
             (Keyword::SnowSwampwalk, "Snow swampwalk"), (Keyword::SnowMountainwalk, "Snow mountainwalk"),
             (Keyword::SnowForestwalk, "Snow forestwalk"), (Keyword::SnowLandwalk, "Snow landwalk"), (Keyword::Desertwalk, "Desertwalk"),
@@ -3446,7 +3453,7 @@ mod tests {
         }
     }
 
-    /// What a permission has a spell cost more (CR 601.2f: Lightstall Inquisitor's) is said of every card something of which can
+    /// What a permission has a spell cost more or less (CR 601.2f: Lightstall Inquisitor's, Urianger Augurelt's) is said of every card something of which can
     /// be cast, a land cast face down (CR 702.168b) or as its Adventure (CR 716.3) among them, and of no other land.
     #[test]
     fn a_permissions_added_cost_is_said_of_a_land_that_can_be_cast() {
@@ -3456,12 +3463,13 @@ mod tests {
             let you = PlayerId(0);
             let card = game.state.push_obj(Obj::new(cards.find(name).expect("the card"), you, Zone::exile(you)));
             game.state.zone_push(Zone::exile(you), card);
-            let grant = PlayGrant { more: 1, lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+            let grant = PlayGrant { more: 1, less: 2, lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
             game.state.permission_push(PlayPermission { what: Playable::Card(card), player: you, grant, by: Grant::new(card, AbilityRef::default()), turn: 0, timestamp: 0 });
             let mut handles = HandleSpace::new();
             let view = player_view(&game, you, &mut handles, &["Alice".into(), "Bob".into()], &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
             let seen = view.objects.iter().find(|o| o.handle == handles.handle(card)).expect("the card");
             assert_eq!(seen.play_permissions[0].text.contains("a spell costs {1} more"), said, "{name}: {}", seen.play_permissions[0].text);
+            assert_eq!(seen.play_permissions[0].text.contains("a spell costs {2} less"), said, "{name}: {}", seen.play_permissions[0].text);
         }
     }
 

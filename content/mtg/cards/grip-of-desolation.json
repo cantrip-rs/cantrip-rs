@@ -1,0 +1,6 @@
+{
+  "name": "Grip of Desolation",
+  "manaCost": "{4}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nExile target creature and target land."
+}

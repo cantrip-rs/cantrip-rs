@@ -1,0 +1,8 @@
+{
+  "name": "Spitting Dilophosaurus",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Dinosaur",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature enters or attacks, put a -1/-1 counter on up to one target creature.\nCreatures your opponents control with -1/-1 counters on them can't block."
+}

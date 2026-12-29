@@ -1,0 +1,35 @@
+# Joyous Respite costs {3}{G}. Bot1 can make four mana, the right amount, but none of it is green, so the spell cannot be cast (CR
+# 601.2h) and nothing changes.
+
+[Bot1 Deck]
+Joyous Respite
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Joyous Respite.Cast(Mana: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,57 @@
+# Stone Haven Outfitter ("Whenever an equipped creature you control dies, draw a card."): Bot2's Memnite is equipped with Infiltration Lens
+# on turn 4 and Bot1's Lightning Bolt kills it on turn 5. The death is not Bot1's creature, so Bot1 draws only the turn 3 and turn 5 draws
+# (library 9 -> 7; a death draw would make it 6). Stone Haven's +1/+1 is for Bot1's equipped creatures only, so Bot2's Memnite stays 1/1.
+
+[Bot1 Deck]
+Stone Haven Outfitter
+Lightning Bolt
+Mox Ruby
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Infiltration Lens
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stone Haven Outfitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Infiltration Lens.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Infiltration Lens.Activate(Ability: Equip; Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 7
+Bot1.Graveyard = Lightning Bolt
+Bot2.Battlefield.Infiltration Lens.AttachedTo = (absent)

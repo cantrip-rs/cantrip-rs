@@ -1,0 +1,41 @@
+# Contradict: if its target has left the stack, none of its effects happen and no card is drawn (the ruling). Bot1 counters the
+# Lightning Bolt with Counterspell in response to its own Contradict.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Island
+Contradict
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Contradict.Cast(Lightning Bolt)
+Bot1.Hand.Counterspell.Cast(Lightning Bolt)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Contradict; Counterspell; Black Lotus; Black Lotus

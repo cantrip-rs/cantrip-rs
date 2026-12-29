@@ -1,0 +1,11 @@
+{
+  "name": "Cragcrown Pathway",
+  "type": "Land",
+  "oracleText": "{T}: Add {R}.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Timbercrown Pathway",
+    "type": "Land",
+    "oracleText": "{T}: Add {G}."
+  }
+}

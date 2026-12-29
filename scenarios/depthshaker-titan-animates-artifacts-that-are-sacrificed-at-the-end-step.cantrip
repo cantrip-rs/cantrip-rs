@@ -1,0 +1,57 @@
+# Depthshaker Titan (5/5): "When this creature enters, any number of target noncreature artifacts you control become 3/3 artifact
+# creatures. Sacrifice them at the beginning of the next end step. Each artifact creature you control has melee, trample, and
+# haste." Mox Pearl and Mox Jet become 3/3 creatures; Ornithopter (a creature) and Bot2's Mox Sapphire can't be targeted. They
+# attack at once with the Titan: melee makes the Moxen 4/4 and the Titan 6/6 against one opponent, 14 damage. At the end step
+# the Moxen are sacrificed; the Ornithopter was not one of "them".
+
+[Bot1 Deck]
+Black Lotus x2
+Depthshaker Titan
+Mox Ruby
+Mox Pearl
+Mox Jet
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Depthshaker Titan.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+Bot1.Target(Bot1.Battlefield.Mox Pearl; Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Power = 3
+? Bot1.Battlefield.Mox Pearl.Keywords = Haste; Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Depthshaker Titan; Mox Pearl; Mox Jet > Bot2)
+Bot1.Triggers(melee; melee; melee)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Mox Pearl.Power = 4
+? Bot2.Life = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Battlefield.Mox Jet = (absent)
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste; Trample
+Bot1.Battlefield.Depthshaker Titan.Power = 5
+Bot2.Battlefield.Mox Sapphire.Tapped = false

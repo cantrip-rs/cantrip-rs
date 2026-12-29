@@ -1,0 +1,36 @@
+# Gingerbread Cabin: "When this land enters untapped". Bot1 controls three other Forests, so the Cabin's own words let it enter untapped,
+# but Bot2's Kismet makes the lands Bot1 plays enter tapped (CR 614.12): nothing triggers and no Food is made.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Gingerbread Cabin
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Kismet
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Kismet.Cast
+[T7 Bot1.Main1]
+? Bot2.Battlefield = Kismet; Mox Pearl
+Bot1.Hand.Gingerbread Cabin.Play
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Forest; Gingerbread Cabin
+Bot1.Battlefield.Gingerbread Cabin.Tapped = true

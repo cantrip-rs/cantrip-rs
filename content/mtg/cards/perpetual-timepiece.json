@@ -1,0 +1,6 @@
+{
+  "name": "Perpetual Timepiece",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{T}: Mill two cards. (Put the top two cards of your library into your graveyard.)\n{2}, Exile this artifact: Shuffle any number of target cards from your graveyard into your library."
+}

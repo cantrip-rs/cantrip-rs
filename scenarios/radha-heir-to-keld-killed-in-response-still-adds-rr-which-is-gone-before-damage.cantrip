@@ -1,0 +1,50 @@
+# Radha's attack trigger could not be a mana ability: it triggers from attacking (CR 605.1b), so it uses the stack and Bot2 may
+# respond. Lightning Bolt kills Radha, and the trigger still resolves (CR 113.7a) and adds {R}{R}. The mana is lost as the
+# declare attackers step ends (CR 500.5).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Radha, Heir to Keld
+Grizzly Bears
+Forest
+Forest x15
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Radha, Heir to Keld.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Radha, Heir to Keld > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Radha, Heir to Keld)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Radha, Heir to Keld
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {R}{R}
+[Bot1.Main2]
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Life = 20

@@ -1,0 +1,56 @@
+# Wrenn and Seven: +1 puts the two revealed lands into Bot1's hand and the other two cards into the graveyard; 0 puts lands from
+# hand onto the battlefield tapped; -3 makes a green Treefolk with reach whose power and toughness count Bot1's lands (Bot2's
+# land doesn't count).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wrenn and Seven
+Island
+Island
+Island
+Island
+Forest
+Memnite
+Grizzly Bears
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wrenn and Seven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wrenn and Seven.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wrenn and Seven.Counters.Loyalty = 6
+? Bot1.Graveyard.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wrenn and Seven.Activate(Ability: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Mountain)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Mountain.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Wrenn and Seven.Activate(Ability: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treefolk Token.Power = 2
+? Bot1.Battlefield.Treefolk Token.Toughness = 2
+? Bot1.Battlefield.Treefolk Token.Keywords = Reach
+? Bot1.Battlefield.Treefolk Token.Colors = Green
+Bot1.Hand.Island#1.Play
+
+[Expect]
+Bot1.Battlefield.Treefolk Token.Power = 3
+Bot1.Battlefield.Wrenn and Seven.Counters.Loyalty = 3

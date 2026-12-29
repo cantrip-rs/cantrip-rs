@@ -1,0 +1,44 @@
+# Elephant-Mandrill in a three-player game: its enters trigger gives each player a Food. On turn 4 Bot2 and Bot3 control one artifact
+# each, so it gets +2/+2 until end of turn; Bot1's own artifacts are not counted. At Bot2's combat nothing triggers.
+
+[Bot1 Deck]
+Gleemox x3
+Elephant-Mandrill
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Elephant-Mandrill.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield = Food Token
+? Bot3.Battlefield = Food Token
+[T4 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Elephant-Mandrill.Power = 5
+? Bot1.Battlefield.Elephant-Mandrill.Toughness = 4
+[T5 Bot2.BeginCombat]
+? Stack.Count = 0
+? Bot1.Battlefield.Elephant-Mandrill.Power = 3
+? Bot1.Battlefield.Elephant-Mandrill.Toughness = 2
+
+[Expect]
+Bot1.Battlefield = Elephant-Mandrill; Food Token; Gleemox; Gleemox; Gleemox

@@ -1,0 +1,52 @@
+# Bosco's ability costs {2}{G} and sacrifices a Food. The ETB Food is still there, but on turn 7 Bot1 has only white and blue mana left
+# (Forests and Mox Emerald tapped in the main phase; their mana empties when the phase passes). The cost has no green, so it is refused
+# and the Food stays. A {2}{W} cost would be payable from Mox Pearl, Mox Sapphire and two Plains, so this catches a green-to-white change.
+
+[Bot1 Deck]
+Bosco, Just a Bear
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest x3
+Plains x3
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bosco, Just a Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bosco, Just a Bear.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bosco, Just a Bear; Food Token; Forest; Forest; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Plains
+? Bot1.Battlefield.Bosco, Just a Bear.Power = 4

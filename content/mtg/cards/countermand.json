@@ -1,0 +1,6 @@
+{
+  "name": "Countermand",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Its controller mills four cards."
+}

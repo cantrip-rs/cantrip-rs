@@ -1,0 +1,40 @@
+# Neoform (CR 202.3, 701.23b): a Goblin token has mana value 0, so only mana value 1 is found; the search may fail to find, and
+# the token is gone all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Krenko's Command
+Neoform
+Mox Emerald
+Forest
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Krenko's Command.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Neoform.Cast
+Bot1.Choose(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Goblin Token.ManaValue = 0
+Bot1.Graveyard.Count = 4

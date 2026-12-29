@@ -1,0 +1,39 @@
+# Mana Prism costs {3} (Oracle): three Moxen pay it on turn 1. Being an artifact it is not summoning sick, so its {T} ability adds
+# exactly {C} and taps it, and a second {T} activation is refused while it is tapped.
+
+[Bot1 Deck]
+Mana Prism
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mana Prism.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mana Prism.Activate(Ability: {T})
+? Bot1.Mana = {C}
+! Bot1.Battlefield.Mana Prism.Activate(Ability: {T})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mana Prism.Tapped = true
+Bot1.Battlefield.Mana Prism.Types = Artifact

@@ -1,0 +1,26 @@
+# The Underworld Cookbook ({1}): {T}, discard a card: Bot1 makes a Food. The discarded Plains goes to the graveyard.
+
+[Bot1 Deck]
+The Underworld Cookbook
+Forest x3
+Plains x4
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.The Underworld Cookbook.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.The Underworld Cookbook.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Food Token; Forest; Forest; The Underworld Cookbook
+Bot1.Graveyard = Plains

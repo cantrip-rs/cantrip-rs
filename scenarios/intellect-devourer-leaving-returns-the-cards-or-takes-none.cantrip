@@ -1,0 +1,60 @@
+# Intellect Devourer returned to hand after its trigger resolved: the exiled Giant Growth returns to Bot2's hand (CR 610.3). Cast
+# again and returned with its trigger on the stack, it exiles nothing (CR 610.3b, the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Intellect Devourer
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Unsummon
+Unsummon
+Giant Growth
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Intellect Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Giant Growth)
+? Exile.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Intellect Devourer)
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 0
+? Bot2.Hand.Count = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Intellect Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Intellect Devourer)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Stack.Count = 0

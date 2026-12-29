@@ -1,0 +1,41 @@
+# Yuna's Decision, Find Another Way: one or two target permanent cards - the Entomb card (an instant) is none, nor are three;
+# the Black Lotus and the Grizzly Bears cards return.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Entomb
+Yuna's Decision
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yuna's Decision.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Graveyard.Entomb)
+! Bot1.Target(Bot1.Graveyard.Black Lotus#1; Bot1.Graveyard.Black Lotus#2; Bot1.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Black Lotus#1; Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,44 @@
+# Grip of Desolation: "target creature and target land" are two instances of "target", so one land creature may be both
+# (CR 115.3). Bot1's Swamp is refused as the creature; Bot2's Dryad Arbor is chosen twice and exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Swamp
+Swamp
+Grip of Desolation
+Island x13
+
+[Bot2 Deck]
+Dryad Arbor
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Grip of Desolation.Cast
+! Bot1.Target(Bot1.Battlefield.Swamp)
+Bot1.Target(Bot2.Battlefield.Dryad Arbor)
+Bot1.Target(Bot2.Battlefield.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dryad Arbor
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Count = 6

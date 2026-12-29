@@ -1,0 +1,6 @@
+{
+  "name": "Shadowfeed",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Exile target card from a graveyard. You gain 3 life."
+}

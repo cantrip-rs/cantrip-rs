@@ -1,0 +1,45 @@
+# "If you control a Nissa planeswalker, you gain 2 life" (CR 119.1): Vivien, Champion of the Wilds is a planeswalker without the Nissa
+# subtype, so casting her on turn 3 and tapping Avid Reclaimer for blue gains no life; Bot1 stays at 20. Both the planeswalker
+# type and the Nissa subtype must hold together, so a planeswalker alone is not enough.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Forest
+Avid Reclaimer
+Vivien, Champion of the Wilds
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Avid Reclaimer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vivien, Champion of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Avid Reclaimer.Activate(Ability: {T}; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Battlefield.Avid Reclaimer.Tapped = true

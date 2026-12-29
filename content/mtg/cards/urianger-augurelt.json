@@ -1,0 +1,8 @@
+{
+  "name": "Urianger Augurelt",
+  "manaCost": "{W}{U}",
+  "type": "Legendary Creature — Elf Advisor",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you play a land from exile or cast a spell from exile, you gain 2 life.\nDraw Arcanum — {T}: Look at the top card of your library. You may exile it face down.\nPlay Arcanum — {T}: Until end of turn, you may play cards exiled with Urianger Augurelt. Spells you cast this way cost {2} less to cast."
+}

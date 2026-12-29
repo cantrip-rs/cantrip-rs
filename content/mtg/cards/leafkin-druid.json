@@ -1,0 +1,8 @@
+{
+  "name": "Leafkin Druid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elemental Druid",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{T}: Add {G}. If you control four or more creatures, add {G}{G} instead."
+}

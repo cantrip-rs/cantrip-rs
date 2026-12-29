@@ -1,0 +1,46 @@
+# Galadriel (cast on turn 1 as in the enters scenario, its Food made then) attacks on turn 3 unblocked. The attack trigger is choose one,
+# and Bot1 chooses the third mode: a Treasure token (CR 700.2a, 111.10a). Galadriel's 4 damage takes Bot2 from 20 to 16, and the Food
+# from the enters trigger is still there beside the new Treasure.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Galadriel, Gift-Giver
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Galadriel, Gift-Giver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Galadriel, Gift-Giver > Bot2)
+Bot1.Modes(3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.Galadriel, Gift-Giver.Power = 4

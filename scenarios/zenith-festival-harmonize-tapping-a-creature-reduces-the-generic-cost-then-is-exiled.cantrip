@@ -1,0 +1,46 @@
+# Zenith Festival harmonized (CR 702.180): X = 4 makes {4}{R}{R}, the tapped Hill Giant (power 3) takes {3} of it off, and one
+# Black Lotus of red pays the {1}{R}{R} that is left. Four cards are exiled, and then the spell.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Entomb
+Hill Giant
+Island
+Island x5
+Zenith Festival
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Zenith Festival)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Graveyard.Zenith Festival.Cast(Ability: Harmonize; X: 4)
+Bot1.Choose(Hill Giant)
+Bot1.Pass
+? Bot1.Mana = {R}{R}{R}
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 5
+Bot1.Battlefield.Hill Giant.Tapped = true

@@ -1,0 +1,6 @@
+{
+  "name": "Quandrix Command",
+  "manaCost": "{1}{G}{U}",
+  "type": "Instant",
+  "oracleText": "Choose two —\n• Return target creature or planeswalker to its owner's hand.\n• Counter target artifact or enchantment spell.\n• Put two +1/+1 counters on target creature.\n• Target player shuffles up to three target cards from their graveyard into their library."
+}

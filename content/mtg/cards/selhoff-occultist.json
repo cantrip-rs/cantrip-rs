@@ -1,0 +1,8 @@
+{
+  "name": "Selhoff Occultist",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever this creature or another creature dies, target player mills a card."
+}

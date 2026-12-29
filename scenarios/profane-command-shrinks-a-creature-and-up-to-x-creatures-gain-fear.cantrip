@@ -1,0 +1,62 @@
+# Profane Command at X = 2, the last two modes: Bot2's Grizzly Bears gets -2/-2 and dies; up to two creatures (three refused)
+# gain fear, and Bot2's Hill Giant, neither black nor an artifact, can't block them but can block the third.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Memnite
+Memnite
+Memnite
+Profane Command
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Hill Giant
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Profane Command.Cast(X: 2)
+Bot1.Modes(3; 4)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Memnite#1; Bot1.Battlefield.Memnite#2; Bot1.Battlefield.Memnite#3)
+Bot1.Target(Bot1.Battlefield.Memnite#1; Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2)
+! Bot2.Block(Hill Giant > Memnite#1)
+! Bot2.Block(Hill Giant > Memnite#2)
+Bot2.Block(Hill Giant > Memnite#3)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Count = 3

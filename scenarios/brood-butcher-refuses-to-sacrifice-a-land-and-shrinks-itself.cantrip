@@ -1,0 +1,44 @@
+# Brood Butcher: "Sacrifice a creature: Target creature gets -2/-2" (CR 701.21a, 115.1). The Butcher may be the target
+# of its own ability. For the cost Bot1's Swamp, not a creature, is refused, and the Scion is sacrificed: the Butcher is
+# a 1/1 until end of turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Swamp
+Brood Butcher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brood Butcher.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Brood Butcher.Activate(Bot1.Battlefield.Brood Butcher)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Eldrazi Scion Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Brood Butcher.Power = 1
+Bot1.Battlefield.Brood Butcher.Toughness = 1
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot1.Battlefield.Swamp.Tapped = false

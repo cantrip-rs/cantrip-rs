@@ -1,0 +1,43 @@
+# Sifter of Skulls: "another nontoken creature". Bot1's Crimson Kobolds dies and makes a Scion. The Scion is then
+# sacrificed for {C} and dies (CR 700.4), but it is a token (CR 111.1): nothing is put on the stack and there is no
+# second Scion.
+
+[Bot1 Deck]
+Crimson Kobolds
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Sifter of Skulls
+Gin'tak Charge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sifter of Skulls.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gin'tak Charge.Cast(Bot1.Battlefield.Crimson Kobolds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot1.Battlefield.Eldrazi Scion Token.Activate
+? Bot1.Mana = {C}
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot1.Battlefield.Count = 5

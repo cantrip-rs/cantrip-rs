@@ -1,0 +1,40 @@
+# Bot2 exiles Armored Skyhunter with Swords to Plowshares in response to its attack trigger: Short Sword is still put onto the
+# battlefield, and with no creature of Bot1's there is nothing to attach it to.
+
+[Bot1 Deck]
+Black Lotus x2
+Armored Skyhunter
+Island x5
+Short Sword
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Swords to Plowshares
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Armored Skyhunter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Armored Skyhunter > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Armored Skyhunter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Short Sword)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Short Sword.Types = Artifact
+Bot1.Battlefield.Armored Skyhunter = (absent)

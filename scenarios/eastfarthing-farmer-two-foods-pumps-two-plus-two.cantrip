@@ -1,0 +1,44 @@
+# Gingerbread Cabin, entering untapped with three other Forests, makes one Food, and that trigger resolves before Farmer is cast.
+# Eastfarthing Farmer then makes a second Food; its reflexive trigger counts the Foods Bot1 controls as it resolves (two), so Farmer
+# gets +2/+2: 4/5 (CR 608.2h, 611.2a).
+
+[Bot1 Deck]
+Plains
+Forest
+Forest
+Forest
+Gingerbread Cabin
+Eastfarthing Farmer
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Gingerbread Cabin.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Gingerbread Cabin.Tapped = false
+? Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Eastfarthing Farmer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Eastfarthing Farmer.Power = 4
+Bot1.Battlefield.Eastfarthing Farmer.Toughness = 5

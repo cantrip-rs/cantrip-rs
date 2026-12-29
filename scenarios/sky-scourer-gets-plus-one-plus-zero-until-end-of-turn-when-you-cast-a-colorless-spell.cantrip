@@ -1,0 +1,51 @@
+# Sky Scourer ({1}{B} 1/2 flying devoid, CR 702.114a): "Whenever you cast a colorless spell, this creature gets +1/+0 until end of turn." Bot1
+# casts it on turn 1 with two Moxen; its own cast does not pump it (CR 113.6, the ability works only on the battlefield). On turn 3 Bot1 casts
+# colorless Memnite ({0}): the trigger gives it 2/2 for that turn only, so on turn 4 it is back to 1/2 with toughness unchanged.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sky Scourer
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sky Scourer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sky Scourer.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sky Scourer.Power = 2
+? Bot1.Battlefield.Sky Scourer.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Sky Scourer.Power = 1
+
+[Expect]
+Bot1.Battlefield.Sky Scourer.Power = 1
+Bot1.Battlefield.Sky Scourer.Keywords = Flying
+Bot1.Battlefield.Sky Scourer.Toughness = 2
+Bot1.Battlefield.Sky Scourer.Colors = (absent)
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Memnite.Power = 1

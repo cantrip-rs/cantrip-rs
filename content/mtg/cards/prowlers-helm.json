@@ -1,0 +1,6 @@
+{
+  "name": "Prowler's Helm",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature can't be blocked except by Walls.\nEquip {2}"
+}

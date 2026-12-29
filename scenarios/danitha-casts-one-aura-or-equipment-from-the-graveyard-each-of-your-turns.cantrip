@@ -1,0 +1,61 @@
+# Danitha, New Benalia's Light (CR 601.3): Rancor is cast from the graveyard; the Shuko is then refused that turn, and the
+# Celestial Armor (flash) on Bot2's turn. On Bot1's next turn the Shuko is cast. A Black Lotus card is neither.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Danitha, New Benalia's Light
+Entomb
+Entomb
+Entomb
+Island x10
+Rancor
+Shuko
+Celestial Armor
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Entomb#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Rancor)
+Bot1.Hand.Entomb#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Shuko)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Celestial Armor)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Danitha, New Benalia's Light.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Black Lotus#1.Cast
+Bot1.Graveyard.Rancor.Cast(Danitha, New Benalia's Light; Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Shuko.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Graveyard.Celestial Armor.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Shuko.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Celestial Armor.Cast
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Danitha, New Benalia's Light; Mox Pearl; Rancor; Shuko
+Bot1.Battlefield.Danitha, New Benalia's Light.Power = 4

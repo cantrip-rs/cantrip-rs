@@ -1,0 +1,84 @@
+# Defiler of Flesh and Defiler of Vigor: Putrid Leech ({B}{G}) is a black and a green permanent spell, so each offers its 2 life for a mana of its own
+# color, and both paid it costs no mana (CR 601.2b, 601.2f). Shardless Agent ({1}{G}{U}) is offered Vigor's alone. Llanowar Elves, cast for no mana by its
+# cascade, is still offered the additional cost (CR 118.9d), of which nothing comes off, and Bot1 pays it. Flesh's trigger gives a target +1/+1 and menace
+# until end of turn. Dark Ritual, a black spell but no permanent spell, neither asks nor triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Dark Ritual
+Defiler of Flesh
+Defiler of Vigor
+Putrid Leech
+Shardless Agent
+Llanowar Elves
+Dark Ritual
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Defiler of Flesh.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Defiler of Vigor.Cast
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}
+Bot1.Hand.Putrid Leech.Cast
+Bot1.Modes(Pay 2 life: {B} less)
+Bot1.Modes(Pay 2 life: {G} less)
+Bot1.Target(Bot1.Battlefield.Defiler of Vigor)
+? Bot1.Life = 16
+? Bot1.Mana = {B}
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Defiler of Flesh.Power = 5
+? Bot1.Battlefield.Defiler of Vigor.Power = 8
+? Bot1.Battlefield.Defiler of Vigor.Keywords = Menace; Trample
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Defiler of Vigor.Power = 7
+? Bot1.Battlefield.Defiler of Vigor.Keywords = Trample
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shardless Agent.Cast
+Bot1.Modes(Pay 2 life)
+? Bot1.Mana =
+? Bot1.Life = 14
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Pay 2 life)
+? Bot1.Life = 12
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+! Bot1.Modes
+? Stack.Count = 1
+
+[Expect]
+Turn = 7
+Bot1.Life = 12

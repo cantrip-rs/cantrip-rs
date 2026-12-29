@@ -1,0 +1,36 @@
+# Hair-Strung Koto: "Tap an untapped creature you control: Target player mills a card." With no creature it is refused.
+# Ornithopter can pay on the turn it comes in, because the cost has no tap symbol of its own (CR 302.6). Once it is tapped, the
+# Koto is refused again.
+
+[Bot1 Deck]
+Black Lotus x2
+Hair-Strung Koto
+Ornithopter
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hair-Strung Koto.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hair-Strung Koto.Activate(Bot2; Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.SummoningSick = true
+Bot1.Battlefield.Hair-Strung Koto.Activate(Bot2)
+Bot1.Choose(Ornithopter)
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hair-Strung Koto.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot2.Library.Count = 12
+Bot2.Graveyard.Count = 1

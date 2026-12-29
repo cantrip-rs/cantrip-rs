@@ -1,0 +1,56 @@
+# Xolatoyac's end step ability: Everflowing Chalice untaps for its charge counter, a counter of any kind, and Mox Sapphire, without
+# one, stays tapped. Bot2's Mountain, flooded by the attack on turn 3 and tapped for mana, is not Bot1's and stays tapped.
+
+[Bot1 Deck]
+Black Lotus x2
+Forest
+Xolatoyac, the Smiling Flood
+Mox Sapphire
+Mox Emerald
+Everflowing Chalice
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Xolatoyac, the Smiling Flood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Everflowing Chalice.Activate(Ability: charge counter)
+? Bot1.Battlefield.Everflowing Chalice.Tapped = true
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Everflowing Chalice.Tapped = false
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xolatoyac, the Smiling Flood > Bot2)
+Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate(Ability: {R})
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Mountain.Counters.Flood = 1
+Bot2.Battlefield.Mountain.Tapped = true

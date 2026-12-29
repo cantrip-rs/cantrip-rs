@@ -1,0 +1,62 @@
+# Hurska Sweet-Tooth (3/3) attacks on turn 3: its trigger makes a Food token (CR 111.10b). Bot1 eats the Food ({2}, {T}, sacrifice:
+# gain 3 life), which fires Hurska's life-gain trigger. Bot1 pays {G/W} with Mox Emerald's green, and the reflexive trigger gives
+# Hurska +3/+3 until end of turn (X is the 3 life gained, CR 608.2h). Hurska is a 6/6 when the combat damage is dealt: Bot2 20 -> 14.
+# On turn 5 the pump has ended and Hurska is a 3/3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Hurska Sweet-Tooth
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hurska Sweet-Tooth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hurska Sweet-Tooth > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hurska Sweet-Tooth.Power = 6
+? Bot1.Battlefield.Hurska Sweet-Tooth.Toughness = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hurska Sweet-Tooth.Power = 3
+? Bot1.Battlefield.Hurska Sweet-Tooth.Toughness = 3
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 23
+Bot1.Battlefield.Food Token = (absent)
+Bot1.Battlefield.Hurska Sweet-Tooth.Power = 3

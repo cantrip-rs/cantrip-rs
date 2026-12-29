@@ -1,0 +1,35 @@
+# Path of Annihilation {3}{G} (devoid, turn 1): "When this enchantment enters, create two 0/1 colorless Eldrazi Spawn creature tokens"
+# (CR 603.2, 111.1). Turn 1 Bot1 casts four Moxen (free) and taps all four for four mana, paying for Path with Mox Emerald's green. The
+# enter trigger resolves and makes two Spawns, so the battlefield holds four Moxen, Path and two Spawns: seven permanents. Path is colorless.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Path of Annihilation
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Path of Annihilation.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Path of Annihilation.Colors = (absent)
+Bot2.Life = 20

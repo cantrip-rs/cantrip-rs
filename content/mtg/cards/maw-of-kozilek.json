@@ -1,0 +1,8 @@
+{
+  "name": "Maw of Kozilek",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Devoid (This card has no color.)\n{C}: This creature gets +2/-2 until end of turn. ({C} represents colorless mana.)"
+}

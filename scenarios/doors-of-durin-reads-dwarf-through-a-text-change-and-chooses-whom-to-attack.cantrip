@@ -1,0 +1,54 @@
+# Artificial Evolution changes "Dwarf" to "Bear" on the Doors of Durin spell (CR 612.2): the revealed Grizzly Bears gets trample
+# and no hexproof. In a three-player game Ornithopter attacks Bot2 and the controller has the Bears attack Bot3 (CR 508.4).
+
+[Bot1 Deck]
+Black Lotus x3
+Doors of Durin
+Artificial Evolution
+Ornithopter
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Doors of Durin.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Doors of Durin)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Dwarf)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Target(Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+Bot3.Life = 18
+Bot2.Life = 20

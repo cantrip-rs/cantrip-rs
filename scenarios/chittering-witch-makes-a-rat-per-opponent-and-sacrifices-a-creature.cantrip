@@ -1,0 +1,78 @@
+# Chittering Witch in a game of three: two opponents, so two 1/1 black Rats. {1}{B} and a sacrificed Rat give Bot2's Hill Giant
+# -2/-2 until end of turn (CR 514.2: 3/3 again on Bot2's turn). The Witch may then be sacrificed to pay for its own ability
+# (ruling 2019-10-04), which kills the other Rat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Pearl
+Chittering Witch
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Mountain x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chittering Witch.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Rat Token#1.Power = 1
+? Bot1.Battlefield.Rat Token#1.Colors = Black
+? Bot1.Battlefield.Rat Token#2.Toughness = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Chittering Witch.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Choose(Rat Token#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Hill Giant.Power = 1
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+[T5 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Chittering Witch.Activate(Bot1.Battlefield.Rat Token)
+Bot1.Choose(Chittering Witch)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Graveyard.Chittering Witch.Power = 2
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Hill Giant.Power = 3

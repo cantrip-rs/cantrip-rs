@@ -1,0 +1,52 @@
+# Gluttonous Troll's pump costs {1}{G}. On turn 5 Bot1 has three Plains and three moxes: Mox Jet's black, Mox Emerald's green and
+# two Plains pay the Troll's {2}{B}{G}, leaving Mox Pearl and the third Plains: two white mana, no green. The pump is refused for
+# want of {G}, though two white mana would pay {1}{W}; the Troll is still 3/3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Gluttonous Troll
+Plains x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Gluttonous Troll.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gluttonous Troll.Activate(Ability: {1}{G}; Mana: short)
+? Bot1.Battlefield.Gluttonous Troll.Power = 3
+
+[Expect]
+Bot1.Battlefield.Gluttonous Troll.Power = 3

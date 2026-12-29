@@ -1,0 +1,43 @@
+# Elephant-Mandrill: Bot2 eats its Food on turn 4, so at the beginning of combat on turn 5 no opponent controls an artifact. The ability
+# still triggers and resolves, and Elephant-Mandrill stays 3/2; Bot1's own Food and Moxen do not count.
+
+[Bot1 Deck]
+Gleemox x3
+Elephant-Mandrill
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Elephant-Mandrill.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Food Token.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Island; Island
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Elephant-Mandrill.Power = 3
+Bot1.Battlefield.Elephant-Mandrill.Toughness = 2
+Bot1.Battlefield = Elephant-Mandrill; Food Token; Gleemox; Gleemox; Gleemox
