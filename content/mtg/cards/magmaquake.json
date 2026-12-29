@@ -1,0 +1,6 @@
+{
+  "name": "Magmaquake",
+  "manaCost": "{X}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Magmaquake deals X damage to each creature without flying and each planeswalker."
+}
