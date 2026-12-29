@@ -1,0 +1,30 @@
+# Ivy Elemental costs {X}{G}: X may be 0, but {G} is still owed. With a Mox Pearl and a Mox Jet tapped it is refused for X = 0, though two
+# mana are in the pool; Mox Emerald's mana pays the {G}, and the other two pay for X = 2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Ivy Elemental
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Ivy Elemental.Cast(X: 0; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ivy Elemental.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Ivy Elemental.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ivy Elemental.Power = 2
