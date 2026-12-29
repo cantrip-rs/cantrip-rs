@@ -1,0 +1,36 @@
+# Calcite Snapper: damage stays on it when its toughness changes. Memnite blocks it and deals 1 damage to the 1/4. After
+# combat Bot1 plays an Island and accepts the switch: a 4/1 with 1 damage on it is destroyed (CR 704.5g).
+
+[Bot1 Deck]
+Black Lotus
+Calcite Snapper
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Calcite Snapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Calcite Snapper > Bot2)
+Bot2.Block(Memnite > Calcite Snapper)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Calcite Snapper.Damage = 1
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Calcite Snapper = (absent)
+Bot1.Graveyard.Calcite Snapper.Power = 1

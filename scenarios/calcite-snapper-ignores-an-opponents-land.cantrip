@@ -1,0 +1,34 @@
+# Calcite Snapper: "Landfall — Whenever a land you control enters" (CR 603.2): a land Bot2 plays enters under Bot2's control,
+# not the Snapper's controller's, so the trigger does not happen and the Snapper stays 1/4 (CR 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Calcite Snapper
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Calcite Snapper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Calcite Snapper.Power = 1
+? Bot1.Battlefield.Calcite Snapper.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Calcite Snapper.Power = 1
+Bot1.Battlefield.Calcite Snapper.Toughness = 4
