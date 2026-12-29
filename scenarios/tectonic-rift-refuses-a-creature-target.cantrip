@@ -1,0 +1,50 @@
+# Tectonic Rift: "Destroy target land. Creatures without flying can't block this turn." Bot2's Grizzly Bears is refused; its Forest is
+# destroyed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Tectonic Rift
+Island x30
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Tectonic Rift.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Tectonic Rift.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Forest = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Turn = 3
