@@ -1,0 +1,40 @@
+# Bot1 has two Izzet Generatoriums. Attune with Aether gives four energy counters: each adds one to the same event,
+# once.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Izzet Generatorium x2
+Attune with Aether
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Izzet Generatorium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Izzet Generatorium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Attune with Aether.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 4
