@@ -1,0 +1,52 @@
+# Render Inert removes up to five counters of any kinds. Abigale put a flying, a first strike and a lifelink counter on Bot2's
+# Ornithopter; Bot1 takes two of the three and leaves the lifelink counter, then draws.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Abigale, Eloquent First-Year
+Render Inert
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Counters.Flying = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Render Inert.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters(Ornithopter: Flying 1; Ornithopter: FirstStrike 1)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Counters.Flying = (absent)
+Bot2.Battlefield.Ornithopter.Counters.FirstStrike = (absent)
+Bot2.Battlefield.Ornithopter.Counters.Lifelink = 1
+Bot1.Library.Count = 18

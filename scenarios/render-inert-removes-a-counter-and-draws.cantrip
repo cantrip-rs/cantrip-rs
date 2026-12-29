@@ -1,0 +1,53 @@
+# Render Inert, sorcery {2}{B}: "Remove up to five counters from target permanent. Draw a card." Instill Infection puts a -1/-1 counter on
+# Bot1's own Ornithopter (0/2 becomes -1/1, CR 122.1). Render Inert removes that one counter, so the Ornithopter is 0/2 again, and Bot1
+# draws. Library: 21 cards, 7 opening, draws on turns 3, 5 and 7, plus Instill's draw and Render Inert's draw, leaves 9.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Island
+Ornithopter
+Instill Infection
+Island
+Render Inert
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Instill Infection.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = -1
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Render Inert.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters(Ornithopter: 1)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Library.Count = 9
+Bot1.Graveyard.Count = 3

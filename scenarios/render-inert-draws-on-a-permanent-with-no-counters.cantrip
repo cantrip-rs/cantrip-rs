@@ -1,0 +1,25 @@
+# Render Inert, sorcery {2}{B}, on Bot1's Swamp, which has no counters. Nothing is removed, but the spell still resolves and Bot1 draws
+# (CR 121.1). Library: 21 cards, 7 opening, one natural draw on turn 3 and one from Render Inert leaves 12.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Render Inert
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Render Inert.Cast(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 2

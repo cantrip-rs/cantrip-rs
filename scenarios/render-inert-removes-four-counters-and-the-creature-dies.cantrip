@@ -1,0 +1,51 @@
+# Render Inert, sorcery {2}{B}: "Remove up to five counters from target permanent. Draw a card." Bot1 casts Clockwork Hydra ({5}, 0/0 that enters with
+# four +1/+1 counters, so 4/4) on turn 5 with Black Lotus and two Islands. Turn 7 Render Inert removes all four counters (up to five), so the
+# 0/0 Hydra dies (CR 704.5f, CR 122.1). Graveyard: Black Lotus, Render Inert, Clockwork Hydra = 3.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Black Lotus
+Clockwork Hydra
+Swamp
+Render Inert
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Clockwork Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clockwork Hydra.Power = 4
+? Bot1.Battlefield.Clockwork Hydra.Toughness = 4
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Render Inert.Cast(Bot1.Battlefield.Clockwork Hydra)
+Bot1.RemoveCounters(Clockwork Hydra: 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Graveyard.Count = 3
