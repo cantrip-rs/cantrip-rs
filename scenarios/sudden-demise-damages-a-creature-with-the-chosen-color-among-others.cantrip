@@ -1,0 +1,40 @@
+# Sudden Demise: a creature of two colors is a creature of each (CR 105.2). Green is chosen, so Watchwolf, green and white, is dealt 2,
+# and Raging Goblin, red, nothing.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Sudden Demise
+Mountain x20
+[Bot2 Deck]
+Gleemox x3
+Watchwolf
+Raging Goblin
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Watchwolf.Cast
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Sudden Demise.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Watchwolf.Damage = 2
+Bot2.Battlefield.Raging Goblin.Damage = 0
+Turn = 3

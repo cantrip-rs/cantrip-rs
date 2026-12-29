@@ -1,0 +1,6 @@
+{
+  "name": "Sudden Demise",
+  "manaCost": "{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose a color. Sudden Demise deals X damage to each creature of the chosen color."
+}
