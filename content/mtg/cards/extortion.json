@@ -1,0 +1,6 @@
+{
+  "name": "Extortion",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Look at target player's hand and choose up to two cards from it. That player discards those cards."
+}

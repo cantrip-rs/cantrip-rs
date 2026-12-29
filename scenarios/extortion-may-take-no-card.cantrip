@@ -1,0 +1,34 @@
+# "Choose up to two cards from it" (CR 608.2d): Bot1 looks at Bot2's hand and may choose none, so nothing is discarded.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Ruby
+Extortion
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Extortion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Graveyard = Extortion; Black Lotus
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
