@@ -1,0 +1,49 @@
+# Putrid Warrior (cast turn 3) hits Bot2 for 2 on turn 5 with no blockers; its trigger's mode is "Each player loses 1 life": Bot1 19,
+# Bot2 ends at 20 - 2 - 1 = 17.
+
+[Bot1 Deck]
+Plains
+Swamp
+Putrid Warrior
+Island x4
+Island x16
+
+[Bot2 Deck]
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Putrid Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Putrid Warrior > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Each player loses 1 life.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot2.Life = 17
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot2.Life = 17
