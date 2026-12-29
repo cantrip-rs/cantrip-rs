@@ -1,0 +1,66 @@
+# Defy Death: "Return target creature card from your graveyard to the battlefield. If it's an Angel, put two +1/+1 counters on it."
+# Bot1's Buried Alive puts Serra Angel and Grizzly Bears into Bot1's graveyard; Bot2's Memnite in Bot2's is no target. The Angel
+# comes back with two counters, the Bears with none.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Buried Alive
+Defy Death
+Defy Death
+Black Lotus
+Serra Angel
+Grizzly Bears
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Shock
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Serra Angel; Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Defy Death.Cast(Bot2.Graveyard.Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Defy Death.Cast(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serra Angel.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Defy Death.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 6
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard = Memnite; Shock; Black Lotus
