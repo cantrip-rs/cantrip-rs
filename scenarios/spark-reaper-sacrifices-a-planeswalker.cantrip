@@ -1,0 +1,59 @@
+# Spark Reaper: "Sacrifice a creature or planeswalker". Ajani Resolute ({1}{W}, a non-creature planeswalker) is sacrificed for the {3}
+# ability on Bot1's third turn: Bot1 gains 1 (20 -> 21) and Ajani is in the graveyard. Memnite is the other legal choice and stays.
+# Turn 1 pays Ajani with Pearl and Sapphire and the Reaper with Black Lotus; turn 3 pays {3} with Pearl, Sapphire and Jet.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Memnite
+Ajani Resolute
+Spark Reaper
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ajani Resolute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spark Reaper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Spark Reaper.Activate
+Bot1.Choose(Ajani Resolute)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard = Ajani Resolute; Black Lotus
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Memnite; Spark Reaper
+Bot1.Hand = Island; Island
