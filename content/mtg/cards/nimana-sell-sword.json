@@ -1,0 +1,8 @@
+{
+  "name": "Nimana Sell-Sword",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Warrior Ally",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter on this creature."
+}

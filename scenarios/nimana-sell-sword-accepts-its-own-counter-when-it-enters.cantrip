@@ -1,0 +1,45 @@
+# Nimana Sell-Sword (2/2, {3}{B}): "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter on this
+# creature." Bot1 casts five moxen on turn 1. On turn 3 it taps Mox Pearl, Mox Sapphire, Mox Jet and Mox Ruby for {3}{B} (Jet makes the
+# black) and casts Nimana. Its own enter trigger resolves and Bot1 accepts: Nimana is a 3/3 with one counter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gleemox
+Nimana Sell-Sword
+Expedition Envoy
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nimana Sell-Sword.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Nimana Sell-Sword.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Nimana Sell-Sword.Power = 3
+Bot1.Battlefield.Nimana Sell-Sword.Toughness = 3
