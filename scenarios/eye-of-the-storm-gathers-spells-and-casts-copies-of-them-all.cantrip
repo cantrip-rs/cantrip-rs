@@ -1,0 +1,74 @@
+# Eye of the Storm: Bot1's Shock is exiled and a copy of it cast free (CR 707.12), which is no card and sets nothing off. On
+# turn 2 Bot2's Divination is exiled too, and Bot2 casts copies of both, choosing the order; on turn 3 Bot1's Lightning Bolt
+# makes three, of which Bot1 casts two. The cards stay exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Eye of the Storm
+Mox Ruby
+Shock
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Divination
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eye of the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+? Exile = Shock
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Divination)
+Bot2.Choose(Shock)
+Bot2.Target(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+Bot1.Choose()
+? Stack.Count = 2
+
+[Expect]
+Exile.Count = 3
+Bot2.Life = 13
+Bot1.Life = 18

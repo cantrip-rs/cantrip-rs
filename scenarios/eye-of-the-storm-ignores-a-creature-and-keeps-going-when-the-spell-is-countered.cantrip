@@ -1,0 +1,63 @@
+# Eye of the Storm: Memnite, no instant or sorcery, sets nothing off. Bot2's Counterspell on Bot1's Shock is exiled, and its
+# copy, cast by Bot2, counters the Shock. That Shock is no longer there to exile and goes to the graveyard, yet Bot1 still
+# gets a copy of Counterspell (the ruling), with nothing to aim it at.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Eye of the Storm
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eye of the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Shock)
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Counterspell)
+Bot2.Target(Shock)
+? Exile = Counterspell
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 4
+? Stack.Count = 1
+
+[Expect]
+Exile = Counterspell
+Bot2.Life = 20
+Bot1.Graveyard.Count = 4
