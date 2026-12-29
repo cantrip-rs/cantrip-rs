@@ -1,0 +1,6 @@
+{
+  "name": "Biorhythm",
+  "manaCost": "{6}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Each player's life total becomes the number of creatures they control."
+}

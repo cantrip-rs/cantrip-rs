@@ -1,0 +1,32 @@
+# Biorhythm: a player who controls no creatures goes to 0 life and loses as a state-based action (CR 119.5, 704.5a; the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Biorhythm
+Island x3
+Island x19
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Biorhythm.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 0
+Bot1.Life = 1
+Result = Bot1 won
