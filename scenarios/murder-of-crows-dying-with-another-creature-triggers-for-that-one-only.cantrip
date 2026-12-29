@@ -1,0 +1,49 @@
+# Murder of Crows sees "another creature" die with it (CR 603.10a), and not itself: Bot2's Damnation destroys Memnite and Murder of Crows
+# together, and there is one trigger. Bot1 draws an Island and discards one.
+
+[Bot1 Deck]
+Black Lotus x2
+Murder of Crows
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Memnite
+Damnation
+Island x26
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Murder of Crows.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Damnation.Cast
+? Bot1.Hand.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 15
+Bot1.Graveyard = Island; Murder of Crows; Black Lotus; Black Lotus
+Bot2.Graveyard = Damnation; Memnite; Black Lotus
