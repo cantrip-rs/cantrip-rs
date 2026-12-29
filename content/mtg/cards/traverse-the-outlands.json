@@ -1,0 +1,6 @@
+{
+  "name": "Traverse the Outlands",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for up to X basic land cards, where X is the greatest power among creatures you control. Put those cards onto the battlefield tapped, then shuffle."
+}

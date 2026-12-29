@@ -1,0 +1,52 @@
+# Traverse the Outlands: "Search your library for up to X basic land cards, where X is the greatest power among creatures you
+# control. Put those cards onto the battlefield tapped, then shuffle." Bot1's Grizzly Bears make X 2 (Bot2's Trained Armodon does
+# not count). The artifact land Seat of the Synod is no basic; a Forest and an Island come in tapped.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Black Lotus
+Traverse the Outlands
+Island x3
+Seat of the Synod
+Forest
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Trained Armodon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Traverse the Outlands.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Seat of the Synod)
+! Bot1.Search(Forest; Island; Island)
+Bot1.Search(Forest; Island)
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Shuffles = 1
