@@ -1,0 +1,8 @@
+{
+  "name": "Sylvok Replica",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Shaman",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{G}, Sacrifice this creature: Destroy target artifact or enchantment."
+}
