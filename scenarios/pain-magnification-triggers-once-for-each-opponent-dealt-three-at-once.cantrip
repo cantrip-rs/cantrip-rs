@@ -1,0 +1,49 @@
+# "If a source deals 3 or more damage to multiple opponents at the same time, this ability will trigger once for each of those opponents.
+# They will each have to discard a card." (the card's ruling). Flame Rift deals 4 to each of three players: Bot2 and Bot3 discard a
+# card each, and Bot1, no opponent of its own, discards nothing.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Pain Magnification
+Flame Rift
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pain Magnification.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flame Rift.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Island)
+Bot2.Choose(Island)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Flame Rift
+Bot2.Life = 16
+Bot2.Hand.Count = 6
+Bot3.Life = 16
+Bot3.Hand.Count = 6
