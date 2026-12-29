@@ -1,0 +1,48 @@
+# Ridged Kusite, a 1/1 for {B}: "{1}{B}, {T}, Discard a card: Target creature gets +1/+0 and gains first strike until end of turn."
+# Cast on turn 1 with Black Lotus's black; on turn 3 two Swamps pay {1}{B}, and the Ornithopter becomes a 1/2 with first strike
+# until the turn ends; on turn 4 it is a 0/2 without first strike again (CR 514.2).
+
+[Bot1 Deck]
+Swamp x2
+Black Lotus
+Ridged Kusite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ridged Kusite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Ridged Kusite.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Keywords = FirstStrike; Flying
+? Bot1.Battlefield.Ridged Kusite.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Keywords = Flying
