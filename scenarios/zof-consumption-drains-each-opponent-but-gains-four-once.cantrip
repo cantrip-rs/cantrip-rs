@@ -1,0 +1,28 @@
+# Zof Consumption with two opponents: Bot2 and Bot3 each lose 4 (20 -> 16), and Bot1 gains 4 once, not once for each (20 -> 24).
+
+[Bot1 Deck]
+Black Lotus x2
+Zof Consumption
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zof Consumption.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 24
+Bot2.Life = 16
+Bot3.Life = 16
