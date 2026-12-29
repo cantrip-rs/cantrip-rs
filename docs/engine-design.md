@@ -1828,6 +1828,12 @@ the one it replaced (`Cx::lineage`, CR 614.5) - so two Tekuthals make four, and 
 proliferate carried out is recorded, `Event::Proliferated { player }` - one in which nothing was chosen, or nothing had a counter to
 choose, included ("whenever you proliferate" triggers then too); a replaced one is not.
 
+A player losing the game (CR 104.3) is an event as well, `Proposal::GameLoss` (`ReplacementKind::GameLoss`), met at the one place a loss
+is carried out, whatever makes it: a state-based action (CR 704.5a-c), an effect ("loses the game"), but not another player's win
+(CR 104.2b), a concession (CR 104.3a) or a loss that can't happen (CR 101.2), which is no event. "The next time you would lose the
+game this turn, instead ..." (Stunning Reversal) replaces it and does the rest in its `then`; players who would lose at one time are
+asked together, before any leaves. A loss for drawing from an empty library that was replaced is not found again by the next check.
+
 A player searching a library may be limited to a part of it (CR 701.23f): `CardDef::search_portions` ("that player searches the top
 four cards of that library instead", Aven Mindcensor), read by `cantrip_api::search_portion` in the one function that offers the cards of
 a searched library (`cantrip_mechanics::library::searched_portion`). It is still a search, and the whole library is shuffled. Several

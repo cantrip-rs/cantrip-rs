@@ -836,6 +836,7 @@ fn subject_of(proposal: &Proposal) -> Option<ObjectId> {
         Proposal::DrawInstruction(_)
         | Proposal::Draw(_)
         | Proposal::Proliferate(_)
+        | Proposal::GameLoss(_)
         | Proposal::Mill(_)
         | Proposal::SpellCopies(_)
         | Proposal::TokenCreation(_)
@@ -879,6 +880,7 @@ fn affected(cx: &Cx, proposal: &Proposal) -> PlayerId {
         Proposal::Explore(e) => cx.s().obj(e.creature).controller,
         // The player who would proliferate, the one whose action it is.
         Proposal::Proliferate(p) => p.player,
+        Proposal::GameLoss(l) => l.player,
         Proposal::TokenCreation(t) => t.controller,
         Proposal::LifeChange(l) => l.player,
         // "If multiple replacement effects would modify the mana an ability you control produces, choose one to apply"
@@ -951,6 +953,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     // Nor is a proliferate an effect has replaced (CR 614.6): the proliferates it makes instead are events of their own.
     if let Proposal::Proliferate(p) = proposal
         && p.replaced
+    {
+        return Vec::new();
+    }
+    // Nor is a loss an effect has replaced (CR 614.6).
+    if let Proposal::GameLoss(l) = proposal
+        && l.replaced
     {
         return Vec::new();
     }
@@ -2012,7 +2020,7 @@ fn still_happens(cx: &Cx, proposal: &mut Proposal) -> bool {
             *controller = cx.s().obj(*permanent).controller;
             true
         }
-        Proposal::LifeChange(_) | Proposal::DrawInstruction(_) | Proposal::Draw(_) | Proposal::Mill(_) | Proposal::SpellCopies(_) | Proposal::Proliferate(_)
+        Proposal::LifeChange(_) | Proposal::DrawInstruction(_) | Proposal::Draw(_) | Proposal::Mill(_) | Proposal::SpellCopies(_) | Proposal::Proliferate(_) | Proposal::GameLoss(_)
         | Proposal::PlayerCounters(_) | Proposal::TokenCreation(_) | Proposal::ManaProduction(_) => cx.s().in_game(affected(cx, proposal)),
         _ => true,
     }
@@ -3018,7 +3026,9 @@ pub(crate) fn with_the_event(cx: &mut Cx) -> Vec<(Doing, Vec<Together>)> {
 /// modified event (CR 614.6), and then what the prevention effects on it do, "immediately afterward" (CR 615.5). Only the first is
 /// of the event itself, and so destroys none of `spared`.
 fn rest_of(cx: &mut Cx, rest: Vec<Afterward>, spared: &[ObjectId]) {
-    if rest.is_empty() {
+    // Nothing more happens in a game the event has ended (CR 104.1): where every player would lose at once and one loss is
+    // replaced, that player has won.
+    if rest.is_empty() || cx.s().is_over() {
         return;
     }
     // Each effect's rest is its own text, its source's now, though a resolving ability's instructions made the event
@@ -4001,6 +4011,19 @@ pub fn would_proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> boo
     let mut proposal = Proposal::Proliferate(Proliferate { player, source, replaced: false });
     apply(cx, &mut proposal);
     matches!(proposal, Proposal::Proliferate(Proliferate { replaced: true, .. }))
+}
+
+/// A player about to lose the game (CR 104.3b-e, 903.10a): whether an effect has replaced the loss (CR 614.1a), so that they
+/// don't lose (CR 614.6). What the effect does instead is done once the event the loss is a part of is over (`event`): the other
+/// players who would lose with them have lost, and the state-based actions performed at the same time are done (CR 704.3). Asked
+/// only about a loss nothing forbids (CR 614.17c). Nothing is looked at in a game where no replacement effect could apply (`possible`).
+pub(crate) fn would_lose(cx: &mut Cx, player: PlayerId, reason: LossReason) -> bool {
+    if !possible(cx, None) {
+        return false;
+    }
+    let mut proposal = Proposal::GameLoss(GameLoss { player, reason, replaced: false });
+    apply(cx, &mut proposal);
+    matches!(proposal, Proposal::GameLoss(GameLoss { replaced: true, .. }))
 }
 
 /// Whether a lasting replacement effect a spell or ability made watches for events of `kind` (CR 611.2, 614.1): the guard of

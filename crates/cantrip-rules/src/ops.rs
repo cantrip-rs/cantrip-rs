@@ -9166,13 +9166,15 @@ fn become_copy_of(cx: &mut Cx, source: ObjectId, id: ObjectId, values: Copiable,
 
 /// An effect states that a player loses the game (CR 104.3e): they leave it at once, and if one player is left, that player
 /// has won (CR 104.2a).
-/// A player who "can't lose the game" (Platinum Angel, CR 104.3) does not.
+/// A player who "can't lose the game" (Platinum Angel, CR 104.3) does not, and an effect may replace the loss (CR 614.1a: Stunning
+/// Reversal).
 pub fn lose_game(cx: &mut Cx, player: PlayerId) {
     lose_game_together(cx, &[player]);
 }
 
 /// `lose_game` of several players at once: who can't lose is asked of the game before any of them has lost, and the rest leave
-/// it together. If that is every player left, the game is a draw (CR 104.4a).
+/// it together. If that is every player left, the game is a draw (CR 104.4a). The losses are one event: each that an effect
+/// replaces (`replace::would_lose`) does not happen, and what the effect does instead is done once the others have.
 pub fn lose_game_together(cx: &mut Cx, players: &[PlayerId]) {
     if cx.s().is_over() {
         return;
@@ -9183,9 +9185,15 @@ pub fn lose_game_together(cx: &mut Cx, players: &[PlayerId]) {
         .filter(|&p| !cx.s().player(p).lost && !crate::static_rules::doesnt_lose(&*cx, cx.cards(), p, LossReason::Effect))
         .map(|p| (p, LossReason::Effect))
         .collect();
-    if !losses.is_empty() {
-        leave_having_lost(cx, &losses);
+    if losses.is_empty() {
+        return;
     }
+    replace::event(cx, |cx| {
+        let lost: Vec<(PlayerId, LossReason)> = losses.into_iter().filter(|&(p, reason)| !replace::would_lose(cx, p, reason)).collect();
+        if !lost.is_empty() {
+            leave_having_lost(cx, &lost);
+        }
+    });
 }
 
 /// An effect states that the game is a draw (CR 104.4c): it ends at once, with no winner and no loser. Nothing stops it:
