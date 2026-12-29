@@ -448,7 +448,14 @@ pub const SACRIFICE_TO_FETCH_BASIC_TAPPED: AbilityDef = ability(
 /// each player shuffle. A player who has left the game by their turn to choose does not search (CR 800.4a). Winds of Abandon
 /// (the players who lost creatures) and Field of Ruin (each player) print it.
 pub fn each_searches_basic_lands_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], source: ObjectId, tapped: bool) -> Result<(), Suspend> {
-    searches_together(g, searchers, source, tapped, None)
+    each_searches_together(g, searchers, source, tapped, |n| select::basic_land_cards(select::up_to(n)))
+}
+
+/// The procedure of `each_searches_basic_lands_together` for the cards `rule` allows of the number each player is given: the turn
+/// order of the choices, the one event they enter in and the shuffles after it are decided here for both. Pir's Whim (each friend, a
+/// land card of any kind) prints it, and the basic lands of Field of Ruin, Winds of Abandon and Collective Voyage are it.
+pub fn each_searches_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], source: ObjectId, tapped: bool, rule: fn(u32) -> select::Selection) -> Result<(), Suspend> {
+    searches_together(g, searchers, source, tapped, None, rule)
 }
 
 /// `each_searches_basic_lands_together` for "may search": each player in turn order is asked whether to first and then
@@ -458,10 +465,10 @@ pub fn each_searches_basic_lands_together(g: &mut dyn Game, searchers: &[(Player
 /// tapped) print it; it is kept beside `each_searches_basic_lands_together` so the order of the players' choices is decided
 /// in one place.
 pub fn each_may_search_basic_lands_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], source: ObjectId, tapped: bool) -> Result<(), Suspend> {
-    searches_together(g, searchers, source, tapped, Some(if tapped { &FETCH_BASIC_TAPPED } else { &FETCH_BASIC }))
+    searches_together(g, searchers, source, tapped, Some(if tapped { &FETCH_BASIC_TAPPED } else { &FETCH_BASIC }), |n| select::basic_land_cards(select::up_to(n)))
 }
 
-fn searches_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], source: ObjectId, tapped: bool, ask: Option<&'static Question>) -> Result<(), Suspend> {
+fn searches_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], source: ObjectId, tapped: bool, ask: Option<&'static Question>, rule: fn(u32) -> select::Selection) -> Result<(), Suspend> {
     let order: Vec<PlayerId> = g.state().apnap().filter(|p| searchers.iter().any(|&(s, _)| s == *p)).collect();
     let destination = if tapped { SearchDestination::BattlefieldTapped } else { SearchDestination::Battlefield };
     let mut lands: Vec<(ObjectId, PlayerId, bool)> = Vec::new();
@@ -474,7 +481,7 @@ fn searches_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], source: Ob
             }
         }
         let count: u32 = searchers.iter().filter(|&&(s, _)| s == player).map(|&(_, n)| n).sum();
-        let found = crate::library::search(g, player, player, source, destination, select::basic_land_cards(select::up_to(count)))?;
+        let found = crate::library::search(g, player, player, source, destination, rule(count))?;
         lands.extend(found.into_iter().map(|land| (land, player, tapped)));
         searched.push(player);
         Ok(())
