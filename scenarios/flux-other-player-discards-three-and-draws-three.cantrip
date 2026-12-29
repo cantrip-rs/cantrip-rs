@@ -1,0 +1,28 @@
+# Flux where the opponent makes the big choice: Bot1 (caster) discards none and draws only the one card from Flux; Bot2 discards
+# three Mountains (CR 701.9) and draws three (CR 121.1), so Bot2 keeps seven cards and its graveyard holds the three discards.
+
+[Bot1 Deck]
+Black Lotus
+Flux
+Island x30
+
+[Bot2 Deck]
+Mountain x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flux.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Choose(Mountain; Mountain; Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 3
