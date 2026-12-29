@@ -1,0 +1,59 @@
+# Klothys, God of Destiny: "At the beginning of your first main phase, exile target card from a graveyard. If it was a land card, add
+# {R} or {G}." Bot1 sacrifices Strip Mine on turn three to destroy Bot2's Island, so Strip Mine, a land card, is in Bot1's graveyard when
+# the turn-five trigger goes on the stack. Bot1 chooses red, and the pool holds {R}. Nothing is gained and nothing is dealt: a land card
+# adds mana and no life or damage.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Klothys, God of Destiny
+Strip Mine
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Klothys, God of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Strip Mine
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Target(Bot1.Graveyard.Strip Mine)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Exile = Strip Mine
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
