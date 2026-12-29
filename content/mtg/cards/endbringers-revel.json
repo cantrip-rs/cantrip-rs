@@ -1,0 +1,6 @@
+{
+  "name": "Endbringer's Revel",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "{4}: Return target creature card from a graveyard to its owner's hand. Any player may activate this ability but only as a sorcery."
+}

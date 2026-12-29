@@ -1,0 +1,48 @@
+# Endbringer's Revel {4}: Ancient Grudge {1}{R} destroys Bot1's Skullclamp on turn 3, so the Skullclamp is a noncreature artifact card in the graveyard; on turn 7 Revel's activation cannot target it and is refused (CR 115.1, 602.2b, 404.1).
+[Bot1 Deck]
+Swamp
+Skullclamp
+Ancient Grudge
+Endbringer's Revel
+Mountain
+Swamp
+Swamp
+Swamp x16
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skullclamp.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ancient Grudge.Cast(Bot1.Battlefield.Skullclamp)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Endbringer's Revel.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Graveyard.Count = 2
+! Bot1.Battlefield.Endbringer's Revel.Activate(Bot1.Graveyard.Skullclamp)
+? Stack.Count = 0
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
