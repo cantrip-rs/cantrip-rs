@@ -1,0 +1,68 @@
+# Shellshock, X = 1, twice: first Bot2 returns its Memnite in response and only Bot3's Ornithopter is dealt damage, one token; then Bot3
+# returns the only target, and the spell doesn't resolve: "You won't create any Mutagen tokens."
+
+[Bot1 Deck]
+Gleemox x4
+Shellshock
+Shellshock
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Unsummon
+Island x20
+
+[Bot3 Deck]
+Gleemox
+Ornithopter
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Shellshock.Cast(X: 1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Mutagen Token
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Shellshock.Cast(X: 1)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Hand.Unsummon.Cast(Bot3.Battlefield.Ornithopter)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Mutagen Token
+Bot1.Graveyard = Shellshock; Shellshock
