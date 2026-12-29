@@ -1,0 +1,94 @@
+# Sanctum of All: fetch a Shrine each upkeep; a triggered ability of another Shrine you control triggers an additional time
+# while you control six or more. Northern Air Temple drains 2 entering (Bot2 18), then 1 for each Shrine after it: Tranquil
+# Light 17, Southern Air Temple 16, Crescent Island Temple 15 (five Shrines), and the sixth, The Spirit Oasis, twice: 13.
+# At the next upkeep Sanctum of All's own ability triggers once: it is no other Shrine.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sanctum of All
+Northern Air Temple
+Island x6
+Sanctum of Tranquil Light
+Southern Air Temple
+Crescent Island Temple
+The Spirit Oasis
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sanctum of All.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Northern Air Temple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search(Sanctum of Tranquil Light)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search(Southern Air Temple)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search(Crescent Island Temple)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+[T11 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search(The Spirit Oasis)
+[T13 Bot1.Upkeep]
+? Stack.Count = 1
+
+[Expect]
+Bot2.Life = 13
+Bot1.Life = 27
