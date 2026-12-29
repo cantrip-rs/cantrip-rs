@@ -1,0 +1,54 @@
+# Cleansing Ray: "Destroy target Vampire" names no card type, so any Vampire permanent will do (CR 109.2). Artificial Evolution has
+# made Bot2's Bitterblossom, a kindred enchantment, a Vampire instead of a Faerie; it is chosen over Vampire Nighthawk and destroyed.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Artificial Evolution
+Cleansing Ray
+Island x30
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Bitterblossom
+Vampire Nighthawk
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bitterblossom.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot2.Battlefield.Bitterblossom)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Faerie)
+Bot1.Modes(Vampire)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cleansing Ray.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Bitterblossom)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Bitterblossom = (absent)
+Bot2.Battlefield.Vampire Nighthawk.Power = 2
+Turn = 3
