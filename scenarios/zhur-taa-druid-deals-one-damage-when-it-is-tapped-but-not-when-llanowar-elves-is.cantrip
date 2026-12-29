@@ -1,0 +1,54 @@
+# Zhur-Taa Druid: "{T}: Add {G}." and "Whenever you tap this creature for mana, it deals 1 damage to each opponent."
+# Bot1 casts it on turn 1 with two Moxen. On turn 3 its own tap puts the trigger on the stack (Stack.Count 1) and the damage
+# lands when it resolves: Bot2 goes 20 to 19. On turn 5 Llanowar Elves, a different creature, taps for green and nothing
+# triggers (Bot2 still 19); then Zhur-Taa's own tap deals its second point: 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Zhur-Taa Druid
+Llanowar Elves
+Island x26
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zhur-Taa Druid.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Battlefield.Zhur-Taa Druid.Activate
+? Stack.Count = 1
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+? Bot2.Life = 19
+Bot1.Battlefield.Llanowar Elves.Activate
+? Stack.Count = 0
+? Bot2.Life = 19
+? Bot1.Mana = {G}
+Bot1.Battlefield.Zhur-Taa Druid.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Zhur-Taa Druid.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Tapped = true
