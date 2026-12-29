@@ -1,0 +1,6 @@
+{
+  "name": "Cloak of Feathers",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gains flying until end of turn.\nDraw a card."
+}
