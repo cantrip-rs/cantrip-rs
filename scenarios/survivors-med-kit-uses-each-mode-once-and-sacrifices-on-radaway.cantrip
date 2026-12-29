@@ -1,0 +1,66 @@
+# Survivor's Med Kit: each mode once for this object ("choose one that hasn't been chosen"). Draw on turn 1, a Food on turn 3,
+# then on turn 5 Nightkin Ambusher gives Bot2 four rad counters and RadAway takes them all and sacrifices the Kit.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Survivor's Med Kit
+Nightkin Ambusher
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Survivor's Med Kit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Survivor's Med Kit.Activate
+Bot1.Modes(Stimpak)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Survivor's Med Kit.Activate
+! Bot1.Modes(Stimpak)
+Bot1.Modes(Fancy Lads)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nightkin Ambusher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Rad = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Survivor's Med Kit.Activate
+! Bot1.Modes(Stimpak)
+! Bot1.Modes(Fancy Lads)
+Bot1.Modes(RadAway)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Rad = (absent)
+Bot1.Graveyard = Survivor's Med Kit
