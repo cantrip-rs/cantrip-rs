@@ -1,0 +1,6 @@
+{
+  "name": "Reckless Spite",
+  "manaCost": "{1}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy two target nonblack creatures. You lose 5 life."
+}
