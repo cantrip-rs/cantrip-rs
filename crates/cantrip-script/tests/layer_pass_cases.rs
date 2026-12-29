@@ -540,6 +540,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the Treasures its controller controls, and the synthetic boards hold none; its scenarios show the +2/+0 for each, with one and with two of them",
     ),
     (
+        "Filigree Racer (Jump-start)",
+        "the jump-start it gives a card changes no characteristic: the cast it allows looks for it on the card; its scenarios show the cast, the discard, the exile after, and none once the turn has ended",
+    ),
+    (
         "Outcaster Greenblade",
         "its effect counts the Deserts its controller controls, and the synthetic boards hold none; its scenarios show +1/+1 for a Desert it controls, and none for an opponent's Desert or a land that is no Desert",
     ),
