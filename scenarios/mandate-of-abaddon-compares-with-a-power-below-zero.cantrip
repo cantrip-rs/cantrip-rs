@@ -1,0 +1,51 @@
+# Mandate of Abaddon, targeting Char-Rumbler with power -1: Ornithopter's 0 is not less, so nothing is destroyed. Targeting
+# Ornithopter next, Char-Rumbler's -1 is less than 0 and it is destroyed.
+
+[Bot1 Deck]
+Gleemox x4
+Ornithopter
+Char-Rumbler
+Mandate of Abaddon
+Mandate of Abaddon
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Char-Rumbler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Mandate of Abaddon.Cast(Bot1.Battlefield.Char-Rumbler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Char-Rumbler; Ornithopter
+? Bot2.Battlefield = Phyrexian Walker
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Mandate of Abaddon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Ornithopter
+Bot2.Battlefield = Phyrexian Walker
