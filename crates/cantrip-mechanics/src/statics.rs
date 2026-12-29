@@ -1692,7 +1692,8 @@ pub fn artifact_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 }
 
 /// "... is an artifact creature" (CR 205.1b, 613.1d, layer 4): both types are added, whatever an effect applied before it left of
-/// them, and every other type is kept. Living metal, Midnight Mangler, Phoenix Fleet Airship and War Balloon print it.
+/// them, and every other type is kept. Living metal, Midnight Mangler, Phoenix Fleet Airship, War Balloon and Grond, the
+/// Gatebreaker print it.
 pub fn artifact_creature_too(view: &dyn LayerQuery, object: ObjectId, chars: &mut Chars) {
     artifact_too(view, object, chars);
     creature_too(view, object, chars);

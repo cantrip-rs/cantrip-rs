@@ -1,0 +1,57 @@
+# Grond, the Gatebreaker: "As long as it's your turn and you control an Army, Grond is an artifact creature." (CR 604.2, 613.1d) Turn 1
+# Bot1 casts Lazotep Reaver, whose amass Zombies 1 leaves a Zombie Army token. Turn 3 Bot1 plays a Swamp and casts Grond with four
+# mana. On turn 5, with the Army still under its control and no crew, Grond attacks as a creature and deals 5 to Bot2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Lazotep Reaver
+Grond, the Gatebreaker
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lazotep Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grond, the Gatebreaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+[Bot1.BeginCombat]
+Bot1.Attack(Grond, the Gatebreaker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Grond, the Gatebreaker.Types = Artifact; Creature
+Bot1.Battlefield.Grond, the Gatebreaker.Tapped = true
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 1

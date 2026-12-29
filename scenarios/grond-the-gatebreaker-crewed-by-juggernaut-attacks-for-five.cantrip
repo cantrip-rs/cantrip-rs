@@ -1,0 +1,49 @@
+# Grond, the Gatebreaker, Crew 3: with no Army under Bot1's control, Grond is not a creature on Bot1's turn. Bot1 casts it on turn 1
+# with three Moxes and a Swamp. On turn 3 Juggernaut (power 5) crews it, so Grond becomes an artifact creature and attacks Bot2
+# for 5 (20 to 15). Without the crew ability Grond cannot attack (CR 702.122a, 613.1d).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Grond, the Gatebreaker
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grond, the Gatebreaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Grond, the Gatebreaker.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Grond, the Gatebreaker > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Grond, the Gatebreaker.Tapped = true
+Bot1.Battlefield.Juggernaut.Tapped = true
