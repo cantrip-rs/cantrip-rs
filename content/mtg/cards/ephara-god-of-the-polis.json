@@ -1,0 +1,11 @@
+{
+  "name": "Ephara, God of the Polis",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Enchantment Creature — God",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Indestructible\nAs long as your devotion to white and blue is less than seven, Ephara isn't a creature.\nAt the beginning of each upkeep, if you had another creature enter the battlefield under your control last turn, draw a card.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

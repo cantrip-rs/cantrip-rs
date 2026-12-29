@@ -1,0 +1,80 @@
+# Ephara, God of the Polis is a 6/5 creature at devotion seven: Ephara's {W}{U} (2, turn 3), Savannah Lions ({W}, turn 5, 3) and
+# Oakhame Ranger's four hybrid {G/W} (turn 7, 7). Its upkeep ability then has a creature to look for: on turn 4 (Bot2's upkeep) the last
+# turn is turn 3, where only Ephara itself entered, so it does not count and Bot1 draws nothing. On turn 6 (Bot2's upkeep) Savannah Lions
+# entered under Bot1's control on turn 5, so Bot1 draws one card. Bot1 ends with three cards: the turn-6 draw and the turn-7 draw and
+# play leave the hand at three once Lions and Oakhame are cast. Bot2 has only Islands.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Ephara, God of the Polis
+Plains
+Oakhame Ranger
+Savannah Lions
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ephara, God of the Polis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Oakhame Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ephara, God of the Polis.Types = Enchantment; Creature
+Bot1.Battlefield.Ephara, God of the Polis.Power = 6
+Bot1.Battlefield.Ephara, God of the Polis.Toughness = 5
+Bot1.Battlefield.Ephara, God of the Polis.Keywords = Indestructible
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Life = 20

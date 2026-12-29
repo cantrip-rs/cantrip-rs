@@ -1,0 +1,59 @@
+# Ephara, God of the Polis draws "if you had another creature enter the battlefield under your control last turn",
+# whatever has become of it: Bot1's Savannah Lions enters and dies to Lightning Bolt on turn 1, and Bot1 draws in the
+# upkeep of turn 2. On turn 2 only Bot2's Memnite enters, so in the upkeep of turn 3 the ability does not trigger.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Ephara, God of the Polis
+Savannah Lions
+Lightning Bolt
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ephara, God of the Polis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 1

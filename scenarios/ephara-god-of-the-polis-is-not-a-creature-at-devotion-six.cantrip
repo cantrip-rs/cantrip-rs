@@ -1,0 +1,70 @@
+# Ephara, God of the Polis is not a creature while devotion to white and blue is below seven (CR 700.5, 613.1d). Ephara {2}{W}{U}
+# gives 2 (turn 3, paid with Black Lotus for blue and a Plains for white). Oakhame Ranger's four hybrid {G/W} symbols give 4 more
+# (turn 7), for 6. Savannah Lions is kept in hand, so the total stays at six: Ephara is an Enchantment with no power. Nothing enters under
+# Bot1's control on turn 5, so Ephara's upkeep ability has nothing to draw on turn 6, and the hand is three cards at the end. Bot2 has only Islands.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Ephara, God of the Polis
+Plains
+Oakhame Ranger
+Savannah Lions
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ephara, God of the Polis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Oakhame Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ephara, God of the Polis.Types = Enchantment
+Bot1.Battlefield.Ephara, God of the Polis.Power = (absent)
+Bot1.Battlefield.Oakhame Ranger.Power = 2
+Bot1.Hand.Count = 3
+Bot2.Life = 20
