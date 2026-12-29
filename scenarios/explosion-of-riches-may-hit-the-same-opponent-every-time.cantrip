@@ -1,0 +1,56 @@
+# Explosion of Riches: both other players draw as well, so three cards are drawn, and the three targets, each chosen at random by itself, are
+# Bot2, Bot2 and Bot2, dealt 5 damage three times. Bot1 is never a target.
+
+[Dice]
+1; 1; 1
+
+[Bot1 Deck]
+Gleemox x6
+Explosion of Riches
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Explosion of Riches.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+Bot3.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 2
+? Bot2.Life = 15
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 10
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot2.Life = 5
+Bot3.Life = 20
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 8
