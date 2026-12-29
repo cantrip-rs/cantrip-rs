@@ -1,0 +1,5 @@
+{
+  "name": "Riptide Laboratory",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}{U}, {T}: Return target Wizard you control to its owner's hand."
+}

@@ -1,0 +1,33 @@
+# Riptide Laboratory's return costs {1}{U} (CR 118.3): with a Wizard to target and the {W}{R} of two Moxes, which is enough
+# mana but no blue, it is refused.
+
+[Bot1 Deck]
+Riptide Laboratory
+Mox Pearl
+Mox Ruby
+Black Lotus
+Jushi Apprentice
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Riptide Laboratory.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jushi Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Riptide Laboratory.Activate(Ability: {1}{U}, {T}; Bot1.Battlefield.Jushi Apprentice; Cost: short)
+? Bot1.Mana = {W}{R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Riptide Laboratory.Tapped = false
+Bot1.Battlefield.Jushi Apprentice.Types = Creature

@@ -1,0 +1,60 @@
+# Riptide Laboratory's "{1}{U}, {T}: Return target Wizard you control to its owner's hand." (CR 602.2, 115.1): on turn 3
+# Icatian Lieutenant, a Human Soldier, and Bot2's Jushi Apprentice, a Wizard Bot1 does not control, are refused. Bot1's own
+# Jushi Apprentice, a Human Wizard, goes back to Bot1's hand for the {U}{U} of Mox Sapphire and an Island.
+
+[Bot1 Deck]
+Riptide Laboratory
+Mox Sapphire
+Black Lotus
+Black Lotus
+Jushi Apprentice
+Icatian Lieutenant
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Jushi Apprentice
+Island x20
+
+[Actions]
+Bot1.Hand.Riptide Laboratory.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jushi Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Icatian Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jushi Apprentice.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Riptide Laboratory.Activate(Ability: {1}{U}, {T}; Bot1.Battlefield.Icatian Lieutenant)
+! Bot1.Battlefield.Riptide Laboratory.Activate(Ability: {1}{U}, {T}; Bot2.Battlefield.Jushi Apprentice)
+Bot1.Battlefield.Riptide Laboratory.Activate(Ability: {1}{U}, {T}; Bot1.Battlefield.Jushi Apprentice)
+? Bot1.Mana =
+? Bot1.Battlefield.Riptide Laboratory.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Jushi Apprentice = (absent)
+Bot1.Hand.Jushi Apprentice.Subtypes = Human; Wizard
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Icatian Lieutenant.Types = Creature
+Bot2.Battlefield.Jushi Apprentice.Types = Creature
