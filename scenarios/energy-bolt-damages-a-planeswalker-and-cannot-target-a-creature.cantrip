@@ -1,0 +1,43 @@
+# Energy Bolt's first mode aims at a "player or planeswalker". With X = 2, Bot2's Memnite is refused as a target and Gideon Blackblade takes
+# the 2 damage: his loyalty goes from 4 to 2. Neither player's life changes.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Black Lotus
+Energy Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Gideon Blackblade
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Gideon Blackblade.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Energy Bolt.Cast(X: 2)
+Bot1.Modes(Energy Bolt deals X damage to target player or planeswalker.)
+! Bot1.Target(Memnite)
+Bot1.Target(Gideon Blackblade)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Gideon Blackblade.Counters.Loyalty = 2
