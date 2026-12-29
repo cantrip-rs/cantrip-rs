@@ -1,0 +1,71 @@
+# Eye of the Storm: with Bot1's Lightning Bolt exiled, Bot2 casts Stomp, an instant on the stack (CR 716.4). Its card is
+# exiled, and Stomp never resolves. In exile it is a creature card and no more (CR 109.2a, 716.4), so Bot2 copies the
+# Lightning Bolt alone, and so does Bot1 beside the Shock of turn 3. It can't be cast from there (CR 716.3d).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Eye of the Storm
+Mox Ruby
+Lightning Bolt
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Bonecrusher Giant
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eye of the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Exile = Lightning Bolt
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Bonecrusher Giant.Cast(Bot1; Ability: Stomp)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Bonecrusher Giant)
+Bot2.Choose(Lightning Bolt)
+Bot2.Target(Bot1)
+? Stack.Count = 1
+? Exile.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot2.Exile.Bonecrusher Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bonecrusher Giant)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+
+[Expect]
+Exile.Count = 3
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 15
