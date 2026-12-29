@@ -1,4 +1,5 @@
-# Once the active player saves every land, no other player needs a choice.
+# "Unless any player pays 1 life": Bot1 pays for every land, and Bot2 may still pay for one of them (the rulings on Rhystic Cave and
+# Argothian Wurm, of the same words; CR 101.4). It does, for Bot1's Plains.
 [Bot1 Deck]
 Black Lotus
 Cleansing
@@ -16,8 +17,9 @@ Bot1.Hand.Black Lotus.Cast
 Bot1.Battlefield.Black Lotus.Activate(Color: White)
 Bot1.Hand.Cleansing.Cast
 Bot1.Choose(Plains; Forest)
+Bot2.Choose(Plains)
 [Expect]
 Bot1.Life = 18
-Bot2.Life = 20
+Bot2.Life = 19
 Bot1.Battlefield.Plains.Types = Land
 Bot2.Battlefield.Forest.Types = Land
