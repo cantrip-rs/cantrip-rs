@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::cloak::cloak_top_of_library;
-use cantrip_mechanics::triggers::subtype_you_control_deal_combat_damage_to_player;
+use cantrip_mechanics::triggers::subtype_you_control_deal_combat_damage_to_an_opponent;
 use cantrip_mechanics::{choose, effects, lands, statics};
 use cantrip_oracle as oracle;
 
@@ -26,17 +26,6 @@ fn turn_this_face_up_or_exile_and_may_cast_it(g: &mut dyn Game, item: &StackItem
     }
 }
 
-/// "Whenever an Assassin you control deals combat damage to an opponent" (CR 510.2, 603.2): each Assassin's damage to each
-/// opponent, with that opponent the trigger's subject.
-fn assassin_you_control_deals_combat_damage_to_an_opponent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { target: Target::Player(p), .. } if q.state().opponents(me.controller).any(|o| o == *p) => {
-            subtype_you_control_deal_combat_damage_to_player::<{ lands::sub(Subtype::Assassin) }>(q, me, event)
-        }
-        _ => None,
-    }
-}
-
 /// "Cloak the top card of that player's library." (CR 701.58a): the ability's controller cloaks it.
 fn cloak_the_top_card_of_that_players_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Player(player) = item.subject else { return Ok(()) };
@@ -46,7 +35,7 @@ fn cloak_the_top_card_of_that_players_library(g: &mut dyn Game, item: &StackItem
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when_asked(EventMask::DAMAGE, assassin_you_control_deals_combat_damage_to_an_opponent),
+        when_asked(EventMask::DAMAGE, subtype_you_control_deal_combat_damage_to_an_opponent::<{ lands::sub(Subtype::Assassin) }>),
         cloak_the_top_card_of_that_players_library,
         "Whenever an Assassin you control deals combat damage to an opponent, cloak the top card of that player's library.",
     )],

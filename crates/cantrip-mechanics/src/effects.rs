@@ -3351,8 +3351,14 @@ pub fn this_deals_that_much_damage_to_each_other_opponent(g: &mut dyn Game, item
 /// `this_deals_that_much_damage_to_each_other_opponent` with `source` as the object that deals it, as it last existed if it has
 /// left (CR 608.2h): Super State's "it" is the creature the Aura enchants, not the Aura.
 pub fn deals_that_much_damage_to_each_other_opponent(g: &mut dyn Game, item: &StackItem, source: ObjectId) -> Result<(), Suspend> {
+    damage_each_other_opponent(g, item, source, item.matched_damage_amount())
+}
+
+/// "[It] deals `amount` damage to each other opponent" (CR 120.3, 101.4): `source` deals it to every opponent of the ability's
+/// controller but the one the trigger is about, all at once, as the source last existed if it has left (CR 608.2h). Parapet
+/// Thrasher prints it with 4, and `deals_that_much_damage_to_each_other_opponent`'s cards with the damage dealt.
+pub fn damage_each_other_opponent(g: &mut dyn Game, item: &StackItem, source: ObjectId, amount: u32) -> Result<(), Suspend> {
     let Target::Player(hit) = item.subject else { return Ok(()) };
-    let amount = item.matched_damage_amount();
     let hits: Vec<(ObjectId, Target, u32)> = g
         .state()
         .opponents(item.controller)

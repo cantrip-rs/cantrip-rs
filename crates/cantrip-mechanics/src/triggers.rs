@@ -5147,6 +5147,15 @@ pub fn subtype_you_control_deal_combat_damage_to_player<const SUBTYPE: u16>(q: &
     }
 }
 
+/// "Whenever one or more [subtype]s you control deal combat damage to an opponent" (CR 510.2, 603.2c, 102.3):
+/// `subtype_you_control_deal_combat_damage_to_player` of a player who is an opponent of the ability's controller, so not of
+/// damage redirected to that controller (Jade Monolith). Parapet Thrasher (Dragons) prints it, and Etrata, Deadly Fugitive
+/// "whenever an Assassin you control deals combat damage to an opponent", without `sums_per_subject`.
+pub fn subtype_you_control_deal_combat_damage_to_an_opponent<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    subtype_you_control_deal_combat_damage_to_player::<SUBTYPE>(q, me, event)
+        .filter(|fired| matches!(fired.subject, Target::Player(p) if q.state().opponents(me.controller).any(|o| o == p)))
+}
+
 /// `subtype_you_control_deal_combat_damage_to_player` for an ability that refers to the creature ("whenever a Vampire you control
 /// deals combat damage to a player, put a +1/+1 counter on it"): the trigger's subject is the creature that dealt the damage, one
 /// trigger for each creature and player (CR 603.2). Rakish Heir and Stensia Masquerade print it.

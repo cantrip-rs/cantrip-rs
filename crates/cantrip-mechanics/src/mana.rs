@@ -99,6 +99,17 @@ pub fn produce_instead<const M: u8>(_: &dyn Query, _: &Asker, proposal: &mut Pro
     }
 }
 
+/// "It produces three times as much of that mana instead" (CR 614.1a, 106.12b): each type of mana a proposed production would have
+/// made is produced three times over, its recipient and its restrictions kept. Nyxbloom Ancient (a permanent) and Virtue of
+/// Strength (a basic land) print it; the caller supplies which permanent is tapped.
+pub fn produce_three_times_as_much(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ManaProduction(production) = proposal {
+        for amount in production.mana.0.iter_mut() {
+            *amount *= 3;
+        }
+    }
+}
+
 /// "{T}: Add an amount of {G} equal to this creature's power" (CR 106.1, 107.1b): its power as the ability resolves, which adds
 /// nothing if it is 0 or less. A mana ability's `add_by`: Rainveil Rejuvenator and Topiary Lecturer.
 pub fn add_green_equal_to_its_power(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
