@@ -1,0 +1,35 @@
+# Wurmskin Forger's "target creatures" may be an opponent's, and the three counters may be divided unevenly: two on Bot2's Grizzly Bears,
+# one on the Forger. Two targets with only two counters between them are refused, for all three must be distributed (CR 601.2d).
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Wurmskin Forger
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Grizzly Bears
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Wurmskin Forger.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Divide(Wurmskin Forger: 1; Grizzly Bears: 1)
+Bot1.Divide(Wurmskin Forger: 1; Grizzly Bears: 2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Wurmskin Forger.Counters.PlusOnePlusOne = 1
+Stack.Count = 0
