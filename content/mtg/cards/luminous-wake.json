@@ -1,0 +1,6 @@
+{
+  "name": "Luminous Wake",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhenever enchanted creature attacks or blocks, you gain 4 life."
+}
