@@ -1,0 +1,6 @@
+{
+  "name": "Show of Confidence",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "When you cast this spell, copy it for each other instant and sorcery spell you've cast this turn. You may choose new targets for the copies.\nPut a +1/+1 counter on target creature. It gains vigilance until end of turn."
+}
