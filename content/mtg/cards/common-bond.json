@@ -1,0 +1,6 @@
+{
+  "name": "Common Bond",
+  "manaCost": "{1}{G}{W}",
+  "type": "Instant",
+  "oracleText": "Put a +1/+1 counter on target creature.\nPut a +1/+1 counter on target creature."
+}
