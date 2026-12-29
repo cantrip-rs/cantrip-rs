@@ -1,0 +1,81 @@
+# Abomination of Llanowar: "power and toughness are each equal to the number of Elves you control plus the number of Elf cards
+# in your graveyard." (CR 604.3.) Bot1 controls the Abomination (itself) and Elvish Warrior: 2. Prowess of the Fair, a Kindred
+# Enchantment — Elf, is an Elf too: 3. Day of Judgment puts the Warrior and the Abomination into Bot1's graveyard, where the
+# Abomination counts itself and the Warrior's card, plus the Prowess still in play: 3. Bot2's Elves, on the battlefield and in
+# its graveyard, count for nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Abomination of Llanowar
+Elvish Warrior
+Prowess of the Fair
+Mox Pearl
+Day of Judgment
+Plains
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Elvish Warrior
+Elvish Warrior
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abomination of Llanowar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Abomination of Llanowar.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Abomination of Llanowar.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Warrior.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Abomination of Llanowar.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prowess of the Fair.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Abomination of Llanowar.Power = 3
+? Bot1.Battlefield.Abomination of Llanowar.Toughness = 3
+? Bot1.Battlefield.Abomination of Llanowar.Keywords = Menace; Vigilance
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Day of Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Abomination of Llanowar.Power = 3
+Bot1.Graveyard.Abomination of Llanowar.Subtypes = Elf; Horror
