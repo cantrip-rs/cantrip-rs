@@ -1,0 +1,49 @@
+# Primal Growth: "Search your library for a basic land card ... If this spell was kicked, instead search for up to two." Kicker -
+# sacrifice a creature (CR 702.33d). Unkicked, Bot1 may not find two and keeps its Memnite; kicked, it sacrifices the Memnite and
+# finds two basic lands, not the Bayou. All arrive untapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Primal Growth
+Primal Growth
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Bayou
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primal Growth.Cast
+Bot1.Modes(Cast without kicking)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest#1; Forest#2)
+Bot1.Search(Forest)
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primal Growth.Cast
+Bot1.Modes(Kicker—Sacrifice a creature)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bayou)
+Bot1.Search(Forest#1; Forest#2)
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Forest; Mox Emerald
+Bot1.Battlefield.Forest#3.Tapped = false
+Bot1.Graveyard.Count = 5
+Bot1.Shuffles = 2
