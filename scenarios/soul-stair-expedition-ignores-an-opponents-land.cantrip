@@ -1,0 +1,35 @@
+# Soul Stair Expedition: "a land you control enters" (CR 603.2): a Mountain Bot2 plays enters under Bot2's control, so no quest
+# counter.
+
+[Bot1 Deck]
+Mox Jet
+Soul Stair Expedition
+Ornithopter
+Ornithopter
+Island x23
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Stair Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = (absent)

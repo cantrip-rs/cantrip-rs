@@ -1,0 +1,46 @@
+# Soul Stair Expedition: with two quest counters the cost "remove three quest counters and sacrifice it" cannot be paid, so the
+# activation is refused and the enchantment stays on the battlefield with no card returned (CR 118.3, 602.2b).
+
+[Bot1 Deck]
+Mox Jet
+Soul Stair Expedition
+Ornithopter
+Ornithopter
+Island x23
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Stair Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = 2
+! Bot1.Battlefield.Soul Stair Expedition.Activate(Cost: short)
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = 2
+Bot1.Graveyard.Count = 0
