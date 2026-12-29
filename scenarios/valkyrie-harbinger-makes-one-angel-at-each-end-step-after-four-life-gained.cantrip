@@ -1,0 +1,120 @@
+# Valkyrie Harbinger (CR 603.4, 119.3): at each end step, if you gained 4 or more life this turn, one 4/4 flying vigilant Angel.
+# Turn 1: two Healing Salves (6 gained) before the Harbinger enters count, and only one Angel comes (the rulings of 2021-02-05).
+# Turn 2: Bot2's Salve on Bot1 gains Bot1 3, one short: no Angel. Turn 3: the Harbinger's lifelink gains exactly 4: a second Angel. Turn 4:
+# Bot2 gains 6 itself, which is not "you": no Angel. Turn 8, still Bot2's turn: Bot1 gains 6, and "each end step" brings a third.
+
+[Bot1 Deck]
+Valkyrie Harbinger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Healing Salve
+Healing Salve
+Healing Salve
+Healing Salve
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Healing Salve
+Healing Salve
+Healing Salve
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 26
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Valkyrie Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Angel Token.Power = 4
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Life = 29
+? Bot1.Battlefield.Count = 3
+[T3 Bot1.Main1]
+Bot1.Attack(Valkyrie Harbinger > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 33
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Count = 4
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Bot2.Life = 22
+? Bot1.Battlefield.Count = 4
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+? Bot1.Life = 39
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Angel Token#1.Keywords = Flying; Vigilance
+Bot1.Battlefield.Angel Token#2.Power = 4
+Bot1.Battlefield.Angel Token#2.Toughness = 4
+Bot1.Battlefield.Angel Token#2.Colors = White
+Bot2.Battlefield.Count = 2
