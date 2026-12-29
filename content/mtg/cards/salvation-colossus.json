@@ -1,0 +1,13 @@
+{
+  "name": "Salvation Colossus",
+  "manaCost": "{6}{W}{W}",
+  "type": "Artifact Creature — Construct",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "Flying, vigilance, trample\nWhenever you attack, other creatures you control get +2/+2 and gain indestructible until end of turn.\nUnearth—Pay eight {E}. (Pay eight energy counters: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Trample"
+  ]
+}

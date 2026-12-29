@@ -1,0 +1,79 @@
+# Entomb puts it into the graveyard. Seven energy are one short of eight; with nine Bot1 unearths it. It attacks at once beside Memnite, which gets
+# +2/+2 and indestructible while the Colossus itself doesn't. Bot2's Memnite can't block the flier; Ornithopter blocks it and is trampled over, for
+# 7 and 3 damage. Vigilance keeps it untapped, and at the end step it is exiled (CR 702.84a).
+
+[Bot1 Deck]
+Black Lotus
+Tune the Narrative
+Tune the Narrative
+Tune the Narrative
+Mox Jet
+Entomb
+Aether Hub
+Memnite
+Tune the Narrative
+Mox Sapphire
+Island
+Island
+Salvation Colossus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Aether Hub.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 7
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Salvation Colossus)
+! Bot1.Graveyard.Salvation Colossus.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 9
+Bot1.Graveyard.Salvation Colossus.Activate
+? Bot1.Energy = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Salvation Colossus > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+? Bot1.Battlefield.Salvation Colossus.Power = 9
+? Bot1.Battlefield.Salvation Colossus.Tapped = false
+! Bot2.Block(Memnite > Salvation Colossus)
+Bot2.Block(Ornithopter > Salvation Colossus)
+Bot1.AssignDamage(Salvation Colossus > Ornithopter: 2; Salvation Colossus > Bot2: 7)
+[T3 Bot1.Main2]
+? Bot2.Life = 10
+[T4 Bot2.Upkeep]
+
+[Expect]
+Exile = Salvation Colossus
+Bot1.Battlefield.Memnite.Power = 1
