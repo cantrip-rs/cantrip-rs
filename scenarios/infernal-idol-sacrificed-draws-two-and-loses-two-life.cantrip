@@ -1,0 +1,41 @@
+# Infernal Idol: "{1}{B}{B}, {T}, Sacrifice this artifact: You draw two cards and lose 2 life." On turn 3 two Moxen's {R}{U} and the
+# Swamp's {B} can't pay it, for want of a second {B}. Black Lotus's {B}{B}{B} then pays it exactly.
+
+[Bot1 Deck]
+Black Lotus
+Infernal Idol
+Mox Ruby
+Mox Sapphire
+Swamp
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Infernal Idol.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Infernal Idol.Activate(Ability: Sacrifice; Mana: short)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Infernal Idol.Activate(Ability: Sacrifice)
+? Bot1.Mana =
+? Bot1.Graveyard = Infernal Idol; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Hand.Count = 4
