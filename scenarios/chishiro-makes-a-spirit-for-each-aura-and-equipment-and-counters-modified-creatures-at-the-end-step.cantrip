@@ -1,0 +1,76 @@
+# Chishiro, the Shattered Blade (CR 700.9, 111.1): a 2/2 Spirit for Bonesplitter and one for Holy Strength (on Bot2's Memnite), one
+# trigger each; none for Bot2's own Bonesplitter. At Bot1's end step the equipped Memnite gets a counter; Chishiro, the Spirits and Bot2's Memnite - which Bot1's Aura
+# does not make modified - get none.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Memnite
+Chishiro, the Shattered Blade
+Mox Pearl
+Holy Strength
+Bonesplitter
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Bonesplitter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chishiro, the Shattered Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Bonesplitter.ManaValue = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Chishiro, the Shattered Blade.Power = 4
+Bot1.Battlefield.Spirit Token#1.Power = 2
+Bot1.Battlefield.Spirit Token#2.Keywords = Menace
+Bot1.Battlefield.Spirit Token#2.Toughness = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

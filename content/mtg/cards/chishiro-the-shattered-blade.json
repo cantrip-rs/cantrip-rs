@@ -1,0 +1,8 @@
+{
+  "name": "Chishiro, the Shattered Blade",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Creature — Snake Samurai",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever an Aura or Equipment you control enters, create a 2/2 red Spirit creature token with menace.\nAt the beginning of your end step, put a +1/+1 counter on each modified creature you control. (Equipment, Auras you control, and counters are modifications.)"
+}
