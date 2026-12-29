@@ -1,0 +1,58 @@
+# Bot1 controls Honden of Night's Reach and Honden of Cleansing Fire; Bot2 controls a Cleansing Fire of its own. In Bot1's
+# upkeep the only opponent, Bot2, discards two cards of its choosing (CR 701.9a), one for each of Bot1's Shrines and none
+# for its own.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Honden of Night's Reach
+Honden of Cleansing Fire
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Honden of Cleansing Fire
+Mountain
+Forest
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Honden of Night's Reach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honden of Cleansing Fire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Honden of Cleansing Fire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot2.Choose(Mountain; Forest)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Forest; Mountain; Black Lotus
+Bot2.Hand.Count = 3
+Bot1.Battlefield.Honden of Night's Reach.Types = Enchantment
+Bot1.Battlefield.Honden of Night's Reach.Supertypes = Legendary
+Bot1.Battlefield.Honden of Night's Reach.Subtypes = Shrine
