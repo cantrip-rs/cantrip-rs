@@ -1,0 +1,22 @@
+# Encroach against a hand with no nonbasic land (only a basic and a nonland): there is no choice and nothing is discarded (CR 701.9a).
+[Bot1 Deck]
+Swamp
+Encroach
+Swamp x20
+
+[Bot2 Deck]
+Forest x5
+Lightning Bolt x2
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Encroach.Cast(Bot2)
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Encroach
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
