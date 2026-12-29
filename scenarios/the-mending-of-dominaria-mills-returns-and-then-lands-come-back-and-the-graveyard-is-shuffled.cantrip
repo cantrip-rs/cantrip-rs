@@ -1,0 +1,48 @@
+# The Mending of Dominaria (CR 715): chapter I mills Forest and Grizzly Bears and returns the Bears; chapter II mills and
+# returns nothing ("may"); chapter III puts both milled lands onto the battlefield, shuffles the rest of the graveyard into
+# the library, and then the Saga is sacrificed, the only card left there.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+The Mending of Dominaria
+Island
+Island
+Island
+Island
+Forest
+Grizzly Bears
+Island
+Mountain
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.The Mending of Dominaria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Hand.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Graveyard.Hill Giant.Power = 3
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mountain
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Graveyard = The Mending of Dominaria
