@@ -923,11 +923,11 @@ pub trait Query {
     }
 
     /// What the event a triggered ability triggered on carried (`Fired::data`, `StackItem::data`), for the filter of its targets:
-    /// "destroy up to one target artifact or enchantment with mana value X" on "when you cycle this card", where X is the X of
-    /// the cycling cost paid (CR 702.29c, 107.3a). For an activated ability on the stack, whose targets are judged again or changed
-    /// (CR 608.2b, 115.7), the first is the history's head as it was activated: "who has more life than you do as you activate
-    /// this ability" (Keeper of the Light) reads the events since from there. `[u32::MAX; 2]` elsewhere, and while an
-    /// activated ability's targets are first chosen.
+    /// "destroy up to one target artifact or enchantment with mana value X" on "when you cycle this card" (CR 702.29c), where the
+    /// second names the cycling ability, whose X is read as it is then (`triggers::x_of_that_cycling`, CR 107.3e, 608.2h). For an
+    /// activated ability on the stack, whose targets are judged again or changed (CR 608.2b, 115.7), the first is the history's head
+    /// as it was activated: "who has more life than you do as you activate this ability" (Keeper of the Light) reads the events
+    /// since from there. `[u32::MAX; 2]` elsewhere, and while an activated ability's targets are first chosen.
     fn event_data(&self) -> [u32; 2] {
         [u32::MAX; 2]
     }
@@ -2110,6 +2110,10 @@ pub trait Game: Query {
     /// enters abilities (CR 107.3m). What was paid, and how many targets were chosen, stay as they were. Nothing for a spell that
     /// has left the stack. Unbound Flourishing.
     fn double_x(&mut self, spell: ObjectId);
+    /// "Have the value of X become [x]" (CR 107.3) of the spell (`Target::Object`) or ability (`Target::Ability`) on the stack that `of`
+    /// names, whatever reads its X from now on reading that, as `double_x` says; so does what the ability does as it resolves. The X
+    /// that was announced, for what asks about the paying of it, stays in `StackItem::counted`. Glava, Five-Advents Mage.
+    fn set_x(&mut self, of: Target, x: u32);
     /// Copies the activated or triggered ability on the stack that `ability` names (`Target::Ability`) for `copier` (CR
     /// 707.10), with the original's source; an activated one that has left the stack is copied as it last was there. With
     /// `new_targets` the copier may choose new targets (CR 707.10c). The copy's serial, or nothing.

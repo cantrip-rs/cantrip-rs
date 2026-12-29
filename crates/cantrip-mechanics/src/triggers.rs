@@ -1949,18 +1949,29 @@ pub const YOU_DISCARD_THIS: Trigger = when(EventMask::DISCARDED, you_discard_thi
 
 /// "When you cycle this card" (CR 702.29c): "When you discard this card to pay an activation cost of a cycling ability",
 /// typecycling's included (CR 702.29f), from whatever zone the card winds up in (`WHERE_A_DISCARD_ENDS`). `Event::Cycled`
-/// names the card where the discard put it, which is the ability's source. The ability is about the card cycled; `data[0]`
-/// is the X announced for the cycling ability that discarded it (CR 107.3a), read off that ability where it stands on the
-/// stack as the trigger is collected (CR 602.2b, 603.2) - its object is the card as it was in the hand (CR 400.7): the X
-/// of a cycling cost such as Shark Typhoon's {X}{1}{U}, 0 for any other. Shark Typhoon, Krosan Tusker, Renewed Faith and
-/// Decree of Pain print it.
+/// names the card where the discard put it, which is the ability's source. The ability is about the card cycled; `data`
+/// is about the cycling ability that discarded it, found where it stands on the stack as the trigger is collected (CR 602.2b,
+/// 603.2) - its object is the card as it was in the hand (CR 400.7). `data[0]` is its X then, which "up to X target" counts its
+/// targets by (`AbilityDef::counted_by_amount`, CR 603.3d: Rampaging War Mammoth), 0 for a cost without one; `data[1]` names it
+/// (`StackItem::serial`; `u32::MAX` for none), for its X later (`x_of_that_cycling`). Shark Typhoon, Krosan Tusker, Renewed Faith
+/// and Decree of Pain print it.
 pub fn you_cycle_this_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let Event::Cycled { card, player } = *event else { return None };
     if player != me.controller || card != me.source {
         return None;
     }
-    let x = q.state().stack.iter().rev().find(|i| i.kind == StackKind::Activated && q.obj(i.object).became == Some(card)).map_or(0, |i| i.x);
-    Some(Fired { subject: Target::Object(card), data: [x as u32, 0] })
+    let cycling = q.state().stack.iter().rev().find(|i| i.kind == StackKind::Activated && q.obj(i.object).became == Some(card));
+    Some(Fired { subject: Target::Object(card), data: cycling.map_or([0, u32::MAX], |i| [i.x, i.serial]) })
+}
+
+/// The X of the cycling cost paid, for "when you cycle this card" (CR 107.3e: the X of the ability this one refers to), `data` being
+/// what `you_cycle_this_card` carries (`StackItem::data`, `Query::event_data`): the cycling ability's X as it is now, which an effect may
+/// have changed since the cost was paid, or as it last was on the stack (CR 608.2h). None with no cycling ability to read, as where a
+/// target's filter is asked outside a trigger. Shark Typhoon, Valor's Flagship and Webstrike Elite read it.
+pub fn x_of_that_cycling(q: &dyn Query, data: [u32; 2]) -> Option<u32> {
+    let state = q.state();
+    let on_stack = state.stack.iter().find(|i| i.kind == StackKind::Activated && i.serial == data[1]);
+    on_stack.or_else(|| state.left_ability(data[1])).map(|i| i.x)
 }
 
 pub const YOU_CYCLE_THIS_CARD: Trigger = when_asked(EventMask::CYCLED, you_cycle_this_card).functions_in(WHERE_A_DISCARD_ENDS);

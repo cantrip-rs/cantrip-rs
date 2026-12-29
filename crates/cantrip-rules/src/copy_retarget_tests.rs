@@ -951,6 +951,36 @@ fn no_additional_copy_without_a_copy_of_a_spell() {
     assert_eq!(g.state.stack.len(), 3);
 }
 
+/// "Have the value of X become 5" (CR 107.3): of a spell, its object and its stack item; of an ability, its item, its source's own X left
+/// alone. What it was announced with - the X its targets were counted by, the targets - stays. One off the stack is left alone.
+#[test]
+fn setting_x_changes_the_spell_or_ability_named_and_nothing_it_was_announced_with() {
+    let (mut g, spell, [mine, _]) = copying_more(0);
+    let mut item = g.state.stack[0];
+    (item.x, item.counted) = (7, 7);
+    g.state.stack_set(0, item);
+    g.state.update_obj(spell, |o| o.x = 7);
+    let source = put(&mut g, &COPIER, YOU, Zone::BATTLEFIELD);
+    g.state.update_obj(source, |o| o.x = 2);
+    let ability = AbilityRef { card: g.cards.id_of(&COPIER), index: 0 };
+    g.state.stack_push(stack_item(StackKind::Activated, source, ability, YOU, &[]));
+    let of = Target::Ability(g.state.stack[1].serial);
+
+    ops::set_x(&mut cx(&mut g), Target::Object(spell), 5);
+    assert_eq!((g.state.obj(spell).x, g.state.stack[0].x, g.state.stack[0].counted), (5, 5, 7));
+    assert_eq!(g.state.targets(&g.state.stack[0]), &[mine]);
+    assert_eq!(g.state.stack[1].x, 0, "the ability is another object");
+
+    ops::set_x(&mut cx(&mut g), of, 5);
+    assert_eq!((g.state.stack[1].x, g.state.obj(source).x), (5, 2));
+    ops::copy_ability(&mut cx(&mut g), of, YOU, false).unwrap();
+    assert_eq!(g.state.stack[2].x, 5, "a copy made later has it (CR 707.10)");
+
+    let elsewhere = put(&mut g, &SPELL, YOU, Zone::graveyard(YOU));
+    ops::set_x(&mut cx(&mut g), Target::Object(elsewhere), 5);
+    assert_eq!(g.state.obj(elsewhere).x, 0);
+}
+
 /// "Double the value of X" (CR 107.3): the spell on the stack, and so a copy made of it later, has twice the X; one that has left
 /// the stack is left alone.
 #[test]

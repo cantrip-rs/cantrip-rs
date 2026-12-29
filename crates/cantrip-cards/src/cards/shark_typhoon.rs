@@ -30,10 +30,10 @@ fn shark_of_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     shark(g, item, size)
 }
 
-/// "When you cycle this card, create an X/X ...": X is the X of the cycling cost paid (CR 107.3a), `data[0]`
-/// (`triggers::YOU_CYCLE_THIS_CARD`).
+/// "When you cycle this card, create an X/X ...": X is the X of the cycling cost paid (CR 107.3e).
 fn shark_of_cycling(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    shark(g, item, item.data[0])
+    let size = triggers::x_of_that_cycling(g, item.data).unwrap_or(0);
+    shark(g, item, size)
 }
 
 pub static CARD: CardDef = CardDef {

@@ -4903,6 +4903,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::double_x(self, spell)
     }
 
+    fn set_x(&mut self, of: Target, x: u32) {
+        ops::set_x(self, of, x)
+    }
+
     fn copy_targeting_each(&mut self, of: Target, copier: PlayerId, to: &[Target]) -> Result<(), Suspend> {
         ops::copy_targeting_each(self, of, copier, to).map_err(|_| Suspend)
     }

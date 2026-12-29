@@ -5224,11 +5224,26 @@ pub fn things_it_could_target(q: &crate::resolve::Reader, of: Target) -> Vec<Tar
 /// "Double the value of X" of a spell on the stack (CR 107.3): the X its object and its stack item were given as it was cast, which
 /// must stay the same number. A spell that has left the stack has no X to change.
 pub fn double_x(cx: &mut Cx, spell: ObjectId) {
-    let Some(at) = named_on_stack(cx.s(), Target::Object(spell)) else { return };
+    change_x(cx, Target::Object(spell), |x| x * 2);
+}
+
+/// "Have the value of X become [x]" (CR 107.3) for the spell (`Target::Object`) or ability (`Target::Ability`) on the stack that `of`
+/// names.
+pub fn set_x(cx: &mut Cx, of: Target, x: u32) {
+    change_x(cx, of, |_| x);
+}
+
+/// The X of what `of` names on the stack becomes `to` of what it is. Its targets, how many they are (`counted`) and how a total was
+/// divided among them (`shares`) were chosen as it was announced (CR 601.2c-d) and stay. An ability's X is its stack item's alone, a
+/// spell's is its object's too.
+fn change_x(cx: &mut Cx, of: Target, to: impl Fn(u32) -> u32) {
+    let Some(at) = named_on_stack(cx.s(), of) else { return };
     let mut item = cx.s().stack[at];
-    item.x *= 2;
+    item.x = to(item.x);
     cx.st().stack_set(at, item);
-    cx.st().update_obj(spell, |o| o.x = item.x);
+    if item.kind == StackKind::Spell {
+        cx.st().update_obj(item.object, |o| o.x = item.x);
+    }
 }
 
 /// "Copy that spell or ability for each ... Each copy targets a different one of those" (CR 707.10): one instruction,

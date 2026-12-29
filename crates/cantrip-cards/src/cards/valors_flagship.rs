@@ -4,10 +4,10 @@ use cantrip_mechanics::{crew, triggers};
 use cantrip_oracle as oracle;
 
 /// "When you cycle this card, create X 1/1 colorless Pilot creature tokens with \"This token saddles Mounts and crews Vehicles as
-/// though its power were 2 greater.\"" (CR 107.3a, 702.29c, 111.1): X is the X of the cycling cost paid, `data[0]`
-/// (`triggers::YOU_CYCLE_THIS_CARD`); an X of 0 makes none.
+/// though its power were 2 greater.\"" (CR 107.3e, 702.29c, 111.1): X is the X of the cycling cost paid; an X of 0 makes none.
 fn pilots(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &PILOT_SADDLES_AND_CREWS, item.data[0])?;
+    let x = triggers::x_of_that_cycling(g, item.data).unwrap_or(0);
+    tokens::create(g, item.controller, &PILOT_SADDLES_AND_CREWS, x)?;
     Ok(())
 }
 

@@ -26,10 +26,11 @@ fn spent_on_x(q: &dyn Query, item: &StackItem) -> Vec<(Mana, u32, bool)> {
 /// {2}{U} or {G}), an {X} in the card's cost as 0 (CR 107.3g); a card with no mana cost has none to be paid (CR 118.6). Of
 /// mana spent beyond X, where an effect increased the cost, no part is told apart as X's: the card's mana cost is paid by at
 /// most X of the mana spent, in any combination of it (owner ruling 2026-11-27), so with no mana spent beyond X it is any of
-/// it. `serial` names the activation resolving.
+/// it. That X is the one announced and paid (`StackItem::counted`), whatever an effect has made the value of X since. `serial` names
+/// the activation resolving.
 fn creature_payable_by_x_mana(q: &dyn Query, choice: &Choice, serial: u32) -> Verdict {
     let item = q.state().stack.iter().chain(&q.state().left_stack).find(|i| i.serial == serial);
-    let spent = item.map(|item| (spent_on_x(q, item), item.x));
+    let spent = item.map(|item| (spent_on_x(q, item), item.counted));
     Verdict::each(choice, |card| {
         let chars = q.chars(card);
         chars.is(CardType::Creature)
