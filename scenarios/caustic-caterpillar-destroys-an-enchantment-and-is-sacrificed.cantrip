@@ -1,0 +1,39 @@
+# Caustic Caterpillar: "{1}{G}, Sacrifice this creature: Destroy target artifact or enchantment." Bot1 sacrifices it as the cost,
+# while the ability is still on the stack, and destroys Bot2's Ghostly Prison, an enchantment that is no artifact.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Caustic Caterpillar
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Ghostly Prison
+Memnite
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Caustic Caterpillar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ghostly Prison.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Caustic Caterpillar.Activate(Bot2.Battlefield.Ghostly Prison)
+? Stack.Count = 1
+? Bot1.Battlefield.Caustic Caterpillar = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ghostly Prison; Black Lotus
+Bot1.Graveyard = Caustic Caterpillar
+Turn = 3
