@@ -1,0 +1,50 @@
+# Splinter Twin on Bot2's Ornithopter: the ability is the creature's, so Bot2 activates it and gets the token (CR 113.7). In
+# response Shock kills the Ornithopter, which is copied as it last was (CR 608.2h); the token goes at Bot2's end step.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Splinter Twin
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Splinter Twin.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Splinter Twin.Activate
+[T4 Bot2.Main1]
+Bot2.Battlefield.Ornithopter.Activate
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot1.Graveyard = Splinter Twin; Shock; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield = Ornithopter
+? Bot2.Battlefield.Ornithopter.Token = true
+? Bot2.Battlefield.Ornithopter.Keywords = Flying; Haste
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)

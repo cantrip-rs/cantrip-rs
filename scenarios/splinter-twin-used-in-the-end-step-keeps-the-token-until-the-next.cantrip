@@ -1,0 +1,45 @@
+# Splinter Twin on Isamaru, used in Bot1's end step: the token is exiled in the next turn's end step (ruling). Both
+# are legendary, so one goes to the graveyard (CR 704.5j); Bot1 keeps the token.
+
+[Variant]
+Bot1: hand 7; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Isamaru, Hound of Konda
+Splinter Twin
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Splinter Twin.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Battlefield.Isamaru, Hound of Konda.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Isamaru, Hound of Konda#2)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Token = true
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Haste
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda = (absent)
+Bot1.Graveyard = Splinter Twin; Isamaru, Hound of Konda

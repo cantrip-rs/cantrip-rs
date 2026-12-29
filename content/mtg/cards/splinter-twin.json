@@ -1,0 +1,6 @@
+{
+  "name": "Splinter Twin",
+  "manaCost": "{2}{R}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has \"{T}: Create a token that's a copy of this creature, except it has haste. Exile that token at the beginning of the next end step.\""
+}
