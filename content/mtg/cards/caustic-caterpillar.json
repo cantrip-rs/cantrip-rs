@@ -1,0 +1,8 @@
+{
+  "name": "Caustic Caterpillar",
+  "manaCost": "{G}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{G}, Sacrifice this creature: Destroy target artifact or enchantment."
+}
