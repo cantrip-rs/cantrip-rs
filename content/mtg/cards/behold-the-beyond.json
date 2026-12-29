@@ -1,0 +1,6 @@
+{
+  "name": "Behold the Beyond",
+  "manaCost": "{5}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Discard your hand. Search your library for three cards, put them into your hand, then shuffle."
+}

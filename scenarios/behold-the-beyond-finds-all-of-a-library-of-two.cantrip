@@ -1,0 +1,36 @@
+# With two cards in the library Bot1 finds both, as many as it can (CR 101.3), and has them in hand after its old hand is discarded.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Behold the Beyond
+Grizzly Bears
+Llanowar Elves
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Behold the Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Llanowar Elves; Lightning Bolt)
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Llanowar Elves
+Bot1.Library.Count = 0
+Bot1.Graveyard = Behold the Beyond; Grizzly Bears; Black Lotus
