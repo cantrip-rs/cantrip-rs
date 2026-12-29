@@ -1,0 +1,67 @@
+# On turn 2 Bot2's Skinrender puts two -1/-1 counters and not three on Bot1's Hill Giant, which lives as a 1/1. On
+# turn 3 Bot1's Soul Snuffers put a counter on each creature: none on Bot1's three, one on Bot2's Skinrender.
+
+[Bot1 Deck]
+Black Lotus x4
+Vizier of Remedies
+Hill Giant
+Soul Snuffers
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Skinrender
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vizier of Remedies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Skinrender.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hill Giant.Counters.MinusOneMinusOne = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Soul Snuffers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Hill Giant.Power = 1
+Bot1.Battlefield.Vizier of Remedies.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Soul Snuffers.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Skinrender.Counters.MinusOneMinusOne = 1

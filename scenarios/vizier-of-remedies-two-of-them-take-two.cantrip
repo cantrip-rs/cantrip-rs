@@ -1,0 +1,53 @@
+# With two Viziers of Remedies Skinrender's three -1/-1 counters become one.
+
+[Bot1 Deck]
+Black Lotus x3
+Vizier of Remedies x2
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Skinrender
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vizier of Remedies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vizier of Remedies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Skinrender.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Counters.MinusOneMinusOne = 1

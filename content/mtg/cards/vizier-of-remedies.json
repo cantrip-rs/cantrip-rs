@@ -1,0 +1,8 @@
+{
+  "name": "Vizier of Remedies",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "If one or more -1/-1 counters would be put on a creature you control, that many -1/-1 counters minus one are put on it instead."
+}
