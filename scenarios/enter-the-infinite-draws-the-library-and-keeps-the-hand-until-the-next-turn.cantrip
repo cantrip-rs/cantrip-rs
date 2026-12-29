@@ -1,0 +1,39 @@
+# Enter the Infinite (CR 121.1, 514.2): Bot1's library of thirteen cards is drawn, one card (Grizzly Bears) is put back on
+# top, and nothing is discarded at that turn's cleanup. The next turn the effect has ended and Bot1 discards down to seven.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Enter the Infinite
+Grizzly Bears
+Island
+Island x12
+Forest
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Enter the Infinite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Library.Count = 1
+? Bot1.Hand.Count = 14
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 14
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 0
