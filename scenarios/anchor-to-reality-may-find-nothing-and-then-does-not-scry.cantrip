@@ -1,0 +1,37 @@
+# Bot1 sacrifices a Memnite and finds nothing: the library is still shuffled and, with no card to compare, there is no scry.
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Anchor to Reality
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Anchor to Reality.Cast
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+! Bot1.Arrange
+
+[Expect]
+Bot1.Graveyard = Anchor to Reality; Memnite
+Bot1.Shuffles = 1
+Bot1.Hand.Count = 0

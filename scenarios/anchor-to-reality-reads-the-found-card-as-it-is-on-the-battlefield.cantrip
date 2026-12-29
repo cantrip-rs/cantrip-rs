@@ -1,0 +1,54 @@
+# Bot1 sacrifices Grizzly Bears (mana value 2) and finds Masterwork of Ingenuity (1), which enters as a copy of Cobbled Wings
+# (2). "If it has mana value less than ..." is asked once it is on the battlefield (CR 608.2c, 608.2h, 707.2): 2 is not less
+# than 2, so there is no scry.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Grizzly Bears
+Cobbled Wings
+Anchor to Reality
+Island
+Masterwork of Ingenuity
+Island x20
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Cobbled Wings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Anchor to Reality.Cast
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Masterwork of Ingenuity)
+Bot1.Accept
+! Bot1.Arrange
+
+[Expect]
+Bot1.Battlefield.Cobbled Wings#2.ManaValue = 2
+Bot1.Graveyard = Anchor to Reality; Grizzly Bears
+Bot1.Shuffles = 1

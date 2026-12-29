@@ -1,0 +1,66 @@
+# The first Anchor to Reality sacrifices a Grizzly Bears (mana value 2) and puts Bonesplitter (1) onto the battlefield: it is
+# less, so scry 2. The second sacrifices another Bears and finds Smuggler's Copter (2), a Vehicle: equal isn't less, so no
+# scry. It can't find Sol Ring.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Grizzly Bears x2
+Anchor to Reality x2
+Island
+Island
+Bonesplitter
+Sol Ring
+Smuggler's Copter
+Island x20
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Anchor to Reality.Cast
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bonesplitter)
+Bot1.Arrange(Island | Island)
+? Bot1.Battlefield.Bonesplitter.ManaValue = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Anchor to Reality.Cast
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Sol Ring)
+Bot1.Search(Smuggler's Copter)
+! Bot1.Arrange
+
+[Expect]
+Bot1.Battlefield.Smuggler's Copter.ManaValue = 2
+Bot1.Graveyard = Anchor to Reality; Grizzly Bears; Anchor to Reality; Grizzly Bears
+Bot1.Shuffles = 2
