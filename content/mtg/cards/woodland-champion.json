@@ -1,0 +1,8 @@
+{
+  "name": "Woodland Champion",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever one or more tokens you control enter, put that many +1/+1 counters on this creature."
+}
