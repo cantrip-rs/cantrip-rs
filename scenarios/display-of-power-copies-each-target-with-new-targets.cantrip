@@ -1,0 +1,47 @@
+# Display of Power: Bot1's Shock and Bot2's Lightning Bolt, any player's, are both copied (CR 115.1, 707.10), in the order
+# Bot1 likes; Shock first keeps its target and the Bolt's copy, resolving first, is given Bot2 instead (CR 707.10c). All four
+# resolve: Bot2 is dealt 3 + 2 + 2, Bot1 3.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Shock
+Display of Power
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Display of Power.Cast
+Bot1.Target(Stack.Shock; Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Stack.Shock)
+Bot1.Target()
+Bot1.Target(Bot2)
+? Stack = Lightning Bolt; Shock; Lightning Bolt; Shock
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 13
