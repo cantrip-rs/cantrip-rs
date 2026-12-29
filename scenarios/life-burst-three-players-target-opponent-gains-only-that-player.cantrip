@@ -1,0 +1,36 @@
+# Life Burst (CR 115.1, 608.2b) cast by Bot1 on turn 4 at Bot3 in a three-player game: only the chosen target gains, 4 with no copy in any
+# graveyard (20 -> 24). Bot1 and Bot2 stay at 20. Bot1 pays {1}{W} from two Plains tapped before the cast.
+
+[Bot1 Deck]
+Plains
+Plains
+Life Burst
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Life Burst.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 24
+Bot1.Graveyard = Life Burst
