@@ -1,0 +1,11 @@
+{
+  "name": "Slither Blade",
+  "manaCost": "{U}",
+  "type": "Creature — Snake Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "This creature can't be blocked.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
