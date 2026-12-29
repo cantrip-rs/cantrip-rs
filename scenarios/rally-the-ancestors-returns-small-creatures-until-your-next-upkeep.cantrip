@@ -1,0 +1,86 @@
+# Cast in Bot1's upkeep with X = 2: Memnite, Grizzly Bears and Walking Ballista (its {X} counts 0, kept alive by Glorious
+# Anthem) return, Hill Giant stays, Bot2's Bears stay. The Bears are bounced and recast, a new object; at Bot1's next upkeep
+# the other two are exiled, not before.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Rally the Ancestors
+Grizzly Bears
+Hill Giant
+Glorious Anthem
+Plains
+Walking Ballista
+Memnite
+Unsummon
+Plains x20
+
+[Bot2 Deck]
+Plains x7
+Grizzly Bears
+Plains x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rally the Ancestors.Cast(X: 2)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Exile = Rally the Ancestors
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Walking Ballista.Power = 1
+? Bot1.Battlefield.Hill Giant = (absent)
+? Bot2.Battlefield.Grizzly Bears = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+? Exile.Count = 1
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite; Rally the Ancestors; Walking Ballista
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Walking Ballista = (absent)
