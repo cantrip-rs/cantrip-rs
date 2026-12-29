@@ -1,0 +1,57 @@
+# Storm of Forms: two Walking Ballistas with +1/+1 counters and an Everflowing Chalice with a charge counter are two kinds
+# among Bot1's permanents (CR 122.1), so two copies, each given a target of its own (CR 707.10c): three of Bot2's permanents
+# go back. A land is no target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Walking Ballista
+Walking Ballista
+Everflowing Chalice
+Black Lotus
+Mox Sapphire
+Storm of Forms
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Ornithopter
+Mox Pearl
+Mox Jet
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Storm of Forms.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Storm of Forms.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+? Stack.Count = 3
+
+[Expect]
+Bot2.Battlefield = Island; Mox Jet
+Bot2.Hand.Count = 6

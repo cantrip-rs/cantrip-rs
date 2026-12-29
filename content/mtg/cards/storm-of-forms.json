@@ -1,0 +1,6 @@
+{
+  "name": "Storm of Forms",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "When you cast this spell, copy it for each kind of counter among permanents you control. You may choose new targets for the copies.\nReturn target nonland permanent to its owner's hand."
+}
