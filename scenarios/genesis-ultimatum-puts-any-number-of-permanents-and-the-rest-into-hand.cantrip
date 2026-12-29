@@ -1,0 +1,45 @@
+# Genesis Ultimatum: of Grizzly Bears, Pacifism, Lightning Bolt, Forest and Juggernaut, the chosen permanent cards enter together
+# and the rest go to hand. Pacifism goes on the opponent's creature (CR 303.4f). The Ultimatum is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Genesis Ultimatum
+Island
+Island
+Island
+Island
+Grizzly Bears
+Pacifism
+Lightning Bolt
+Forest
+Juggernaut
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Genesis Ultimatum.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Grizzly Bears; Pacifism; Forest)
+
+[Expect]
+Exile = Genesis Ultimatum
+Bot1.Battlefield = Grizzly Bears; Pacifism; Forest
+Bot1.Battlefield.Pacifism.AttachedTo = Ornithopter
+Bot1.Hand = Island; Island; Island; Island; Juggernaut; Lightning Bolt
