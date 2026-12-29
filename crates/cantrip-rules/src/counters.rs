@@ -709,8 +709,8 @@ pub(crate) fn place_players_prepared(cx: &mut Cx, placements: &[PlayerPlacement]
 }
 
 /// `player` removes `amount` counters of `kind` from themselves, or loses them (CR 122.1): as many as they have, if fewer.
-/// How many came off. Losing counters is not getting them: no replacement of counters being put applies, nothing stops it,
-/// and no event records it (`Event::PlayerCountersPut`'s note) - no printed card asks about it.
+/// How many came off. Losing counters is not getting them: no replacement of counters being put applies and nothing stops it.
+/// Every counter a player pays or loses is taken off here, and recorded (`Event::PlayerCountersRemoved`).
 pub fn remove_from_player(cx: &mut Cx, player: PlayerId, kind: PlayerCounter, amount: u32) -> u32 {
     let off = amount.min(kind.on(cx.s().player(player)));
     if off == 0 {
@@ -720,6 +720,8 @@ pub fn remove_from_player(cx: &mut Cx, player: PlayerId, kind: PlayerCounter, am
     let (poison, energy, experience, rad) = (one(PlayerCounter::Poison), one(PlayerCounter::Energy), one(PlayerCounter::Experience), one(PlayerCounter::Rad));
     let contract = one(PlayerCounter::Contract);
     cx.st().update_player(player, |p| p.take_off(poison, energy, experience, rad, contract));
+    let total = kind.on(cx.s().player(player));
+    cx.record(Event::PlayerCountersRemoved { player, kind, amount: off, total });
     off
 }
 
