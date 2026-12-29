@@ -1,0 +1,8 @@
+{
+  "name": "Banewhip Punisher",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may put a -1/-1 counter on target creature.\n{B}, Sacrifice this creature: Destroy target creature that has a -1/-1 counter on it."
+}
