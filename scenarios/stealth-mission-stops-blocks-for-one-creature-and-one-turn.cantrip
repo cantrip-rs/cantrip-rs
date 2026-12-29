@@ -1,0 +1,51 @@
+# Stealth Mission on Scute Mob: Bot2's Hill Giant may not block the Mob that turn but may block Grizzly Bears attacking beside it. On Bot1's
+# next turn the Giant may block the Mob, which keeps its two counters.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Scute Mob
+Grizzly Bears
+Stealth Mission
+Island
+Island x20
+[Bot2 Deck]
+Hill Giant
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Scute Mob.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Stealth Mission.Cast(Bot1.Battlefield.Scute Mob; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Scute Mob > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Hill Giant > Scute Mob)
+Bot2.Block(Hill Giant > Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Attack(Scute Mob > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Hill Giant > Scute Mob)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Scute Mob = (absent)
+Bot2.Battlefield.Hill Giant = (absent)
