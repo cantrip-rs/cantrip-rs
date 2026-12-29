@@ -1,0 +1,6 @@
+{
+  "name": "Burnout",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Counter target instant spell if it's blue.\nDraw a card at the beginning of the next turn's upkeep."
+}
