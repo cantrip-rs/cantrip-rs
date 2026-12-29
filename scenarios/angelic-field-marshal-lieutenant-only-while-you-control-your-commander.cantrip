@@ -1,0 +1,72 @@
+# Angelic Field Marshal: "Lieutenant — As long as you control your commander, this creature gets +2/+2 and creatures you control
+# have vigilance." (CR 903.3d.) Cast before the commander, it is a 3/3 flyer and Memnite has no vigilance. With Elvish Mystic
+# (the commander) cast it is 5/5 and Bot1's creatures have vigilance, Bot2's none. Bot2 takes the Mystic with Control Magic:
+# Bot1 owns it but no longer controls it, and both bonuses end.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Elvish Mystic
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Angelic Field Marshal
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Control Magic
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Angelic Field Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Angelic Field Marshal.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angelic Field Marshal.Power = 5
+? Bot1.Battlefield.Angelic Field Marshal.Toughness = 5
+? Bot1.Battlefield.Angelic Field Marshal.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Elvish Mystic)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Angelic Field Marshal.Power = 3
+Bot1.Battlefield.Angelic Field Marshal.Keywords = Flying
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Angelic Field Marshal.Subtypes = Angel
