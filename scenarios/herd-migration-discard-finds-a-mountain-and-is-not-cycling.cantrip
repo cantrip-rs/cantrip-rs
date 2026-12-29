@@ -1,0 +1,42 @@
+# Herd Migration's {1}{G} ability: Bot1 discards it, puts a Mountain from the library into its hand and gains 3 life. The ability is not cycling
+# (CR 702.29a), so Reptilian Reflection, "Whenever you cycle a card", does not trigger: only the ability is on the stack.
+
+[Bot1 Deck]
+Herd Migration
+Reptilian Reflection
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Forest
+Mountain x5
+Island x10
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reptilian Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Herd Migration.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand = Mountain
+Bot1.Graveyard = Herd Migration
