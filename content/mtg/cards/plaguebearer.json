@@ -1,0 +1,8 @@
+{
+  "name": "Plaguebearer",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{X}{X}{B}: Destroy target nonblack creature with mana value X."
+}
