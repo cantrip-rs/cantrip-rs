@@ -1,0 +1,58 @@
+# Devouring Light ({1}{W}{W}, convoke, instant): Bot1's Memnite attacks on turn 3 and Bot2 blocks it with Ornithopter. In the declare
+# blockers step Bot1 taps its two untapped Savannah Lions by convoke, each paying {W} (CR 702.51a), and Plains#1 pays the {1}. The
+# blocker is exiled, Memnite stays blocked, and Bot2 takes no damage.
+
+[Bot1 Deck]
+Plains
+Plains
+Savannah Lions
+Savannah Lions
+Memnite
+Devouring Light
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Plains x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Devouring Light.Cast(Bot2.Battlefield.Ornithopter; Convoke: Savannah Lions#1, Savannah Lions#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Exile = Ornithopter
+Bot2.Life = 20
+Bot1.Graveyard = Devouring Light
+Bot1.Battlefield.Savannah Lions#1.Tapped = true
+Bot1.Battlefield.Savannah Lions#2.Tapped = true
+Stack.Count = 0
