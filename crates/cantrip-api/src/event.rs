@@ -437,9 +437,10 @@ pub enum Event {
     /// `creature` crewed `vehicle` (CR 702.122b-c): it was tapped to pay the cost of the Vehicle's crew ability (not saddle's, nor
     /// any other cost that taps creatures). Emitted for each creature tapped, after the cost's taps (announced together), as the
     /// ability is activated, so "whenever [this creature] crews a Vehicle" triggers once the activation is complete (Canyon
-    /// Vaulter). It names the creature and copies nothing out of it: what it is now, or was as it last existed, is its row
-    /// (CR 608.2h). "Creatures that crewed it this turn" asks `History::crewed`.
-    Crewed { creature: ObjectId, vehicle: ObjectId },
+    /// Vaulter). `known` is the last-known row that keeps the creature's characteristics as it was tapped, as `Attacks::known` does for an
+    /// attacker: "if an Assassin crewed it this turn" asks what it was then (Adrestia's ruling). "Creatures that crewed it this turn"
+    /// asks `History::crewed`, and `History::crewers` with what each was.
+    Crewed { creature: ObjectId, vehicle: ObjectId, known: u32 },
     /// `creature` saddled `mount` (CR 702.171c): it was tapped to pay the cost of the permanent's saddle ability, the saddle
     /// counterpart of `Crewed`, emitted the same way (Canyon Vaulter). "Creatures that saddled it this turn" asks `History::saddled` (Giant Beaver).
     Saddled { creature: ObjectId, mount: ObjectId },
@@ -1206,7 +1207,7 @@ impl Event {
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
             Event::Fought { creature, other } => creature == object || other == object,
             Event::CumulativeUpkeep { permanent, .. } | Event::EchoPaid { permanent, .. } => permanent == object,
-            Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
+            Event::Crewed { creature, vehicle, .. } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
             Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
         }

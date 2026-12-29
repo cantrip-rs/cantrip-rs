@@ -147,6 +147,28 @@ impl Attacked {
     }
 }
 
+/// A creature that crewed a Vehicle (CR 702.122c): its `Event::Crewed`, as `History::crewers` gives it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Crewer {
+    pub creature: ObjectId,
+    /// The last-known row that keeps it as it was tapped (`Event::Crewed::known`).
+    pub known: u32,
+}
+
+impl Crewer {
+    /// Its characteristics as it was tapped to crew, whatever it has become and wherever it has gone since. The rest - its card -
+    /// is this object's.
+    pub fn chars(&self, q: &dyn crate::Query) -> crate::Chars {
+        let c = q.chars(self.creature);
+        let row = q.state().last_known.get(self.known as usize);
+        debug_assert!(row.is_some_and(|r| r.id == self.creature), "a crewing names its own last-known row");
+        match row {
+            Some(row) => c.as_known(row),
+            None => c,
+        }
+    }
+}
+
 /// Damage a source dealt (CR 120.3), as `History::damage_dealt` gives it: its `Event::Damage`, and the last-known row that
 /// keeps the source as it was when it dealt it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -696,10 +718,19 @@ impl<'a> History<'a> {
     /// The creatures that crewed `vehicle` this turn (CR 702.122c), in the order they were tapped, one entry for each time they
     /// crewed it: a creature that crewed twice is named twice. By id, so a creature that has since left the battlefield
     /// still counts, read as it last existed (CR 608.2h). Getaway Car, Golden Argosy, Luxurious Locomotive, Subterranean
-    /// Schooner and Turtle Van ask it.
+    /// Schooner and Turtle Van ask it; `crewers` keeps what each was as it was tapped.
     pub fn crewed(&self, vehicle: ObjectId) -> impl Iterator<Item = ObjectId> + 'a {
         self.this_turn().iter().filter_map(move |r| match r.event {
-            Event::Crewed { creature, vehicle: v } if v == vehicle => Some(creature),
+            Event::Crewed { creature, vehicle: v, .. } if v == vehicle => Some(creature),
+            _ => None,
+        })
+    }
+
+    /// `crewed`, each creature with what it was as it was tapped (`Crewer::chars`): "if an Assassin crewed it this turn" (CR 702.122c)
+    /// counts a creature that was an Assassin then, whatever it is now (the ruling). Adrestia asks it.
+    pub fn crewers(&self, vehicle: ObjectId) -> impl Iterator<Item = Crewer> + 'a {
+        self.this_turn().iter().filter_map(move |r| match r.event {
+            Event::Crewed { creature, vehicle: v, known } if v == vehicle => Some(Crewer { creature, known }),
             _ => None,
         })
     }

@@ -554,7 +554,7 @@ fn crew_saddle_and_teamwork_take_untapped_creatures_by_their_power() {
     let one = b.creatures[0];
     let source = b.source;
     let p = Payment::new(b.g.ability_asker(source, YOU, 0), None, 1, &[]);
-    assert_eq!((CREW.reports)(&p, &[one]), vec![Event::Crewed { creature: one, vehicle: source }]);
+    assert_eq!((CREW.reports)(&p, &[one]), vec![Event::Crewed { creature: one, vehicle: source, known: 0 }]);
     assert_eq!((SADDLE.reports)(&p, &[one]), vec![Event::Saddled { creature: one, mount: source }]);
     assert_eq!((TEAMWORK.reports)(&p, &[one]), vec![Event::TappedForTeamwork { creature: one, spell: source }]);
     assert_eq!((CREW.pay)(&mut cx(&mut b.g), &p, &[one]), Ok(Some(vec![one])));
