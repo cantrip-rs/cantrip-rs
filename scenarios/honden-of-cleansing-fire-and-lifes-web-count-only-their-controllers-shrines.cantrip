@@ -1,0 +1,60 @@
+# Bot1 has Honden of Cleansing Fire and Honden of Life's Web, two Shrines; Bot2 has Honden of Night's Reach. In Bot1's
+# turn 3 upkeep each of Bot1's counts two, not Bot2's too: 4 life (CR 608.2h) and two 1/1 Spirits.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Honden of Cleansing Fire
+Honden of Life's Web
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Honden of Night's Reach
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honden of Cleansing Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Honden of Life's Web.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Honden of Night's Reach.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#1.Toughness = 1
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Honden of Cleansing Fire.Types = Enchantment
+Bot1.Battlefield.Honden of Cleansing Fire.Supertypes = Legendary
+Bot1.Battlefield.Honden of Cleansing Fire.Subtypes = Shrine
+Bot1.Battlefield.Honden of Life's Web.Types = Enchantment
+Bot1.Battlefield.Honden of Life's Web.Supertypes = Legendary
+Bot1.Battlefield.Honden of Life's Web.Subtypes = Shrine
