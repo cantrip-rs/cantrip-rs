@@ -1,0 +1,42 @@
+# Letter of Acceptance's "{2}, {T}, Sacrifice this artifact: Draw a card." (CR 602.2, 701.21a): on turn 3 one Forest is one
+# mana short and it is refused. With a second Forest it is paid; the Letter is in the graveyard while the ability is on the
+# stack, and Bot1 draws.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Letter of Acceptance
+Swamp
+Swamp
+Swamp
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Letter of Acceptance.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Letter of Acceptance.Activate(Ability: Draw a card; Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Letter of Acceptance.Activate(Ability: Draw a card)
+? Bot1.Mana =
+? Bot1.Graveyard = Letter of Acceptance; Black Lotus
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Mountain; Swamp; Swamp; Swamp; Swamp
+Bot1.Hand.Count = 5
