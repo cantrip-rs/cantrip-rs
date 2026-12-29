@@ -1,0 +1,59 @@
+# Kinetic Ooze, X = 4: Gilded Lotus (mana value 5) can't be chosen, Sol Ring can; no card is drawn. A second Ooze with X = 0 can still
+# destroy a Mox (mana value 0) though it dies at once (CR 704.5f, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Kinetic Ooze
+Kinetic Ooze
+Forest x20
+
+[Bot2 Deck]
+Sol Ring
+Black Lotus
+Black Lotus
+Gilded Lotus
+Mox Pearl
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Gilded Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kinetic Ooze#1.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Gilded Lotus)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kinetic Ooze.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Pearl; Sol Ring; Black Lotus; Black Lotus
+Bot2.Battlefield = Gilded Lotus
+Bot1.Battlefield.Kinetic Ooze.Power = 4

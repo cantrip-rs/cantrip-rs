@@ -1,0 +1,59 @@
+# Kinetic Ooze, X = 10 (CR 107.3m, 701.10e): it destroys Bot2's Sol Ring, Bot1 draws a card, and the counters on Bot1's and Bot2's
+# Walking Ballistas (one each) are doubled; the Ooze itself can't be a target ("other").
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Walking Ballista
+Kinetic Ooze
+Forest
+Forest x20
+
+[Bot2 Deck]
+Sol Ring
+Black Lotus
+Walking Ballista
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kinetic Ooze.Cast(X: 10)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+! Bot1.Target(Bot1.Battlefield.Kinetic Ooze)
+Bot1.Target(Bot1.Battlefield.Walking Ballista; Bot2.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Sol Ring; Black Lotus
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Kinetic Ooze.Counters.PlusOnePlusOne = 10
+Bot1.Hand = Forest; Forest
