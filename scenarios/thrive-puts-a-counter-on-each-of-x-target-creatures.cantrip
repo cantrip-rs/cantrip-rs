@@ -1,0 +1,43 @@
+# Thrive ({X}{G}): "Put a +1/+1 counter on each of X target creatures." (CR 122.1a, 601.2b, 601.2c): X = 2 costs three mana and needs
+# exactly two targets. Bot1's Memnite and Bot2's Ornithopter each get a counter; two players are refused.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Forest
+Memnite
+Thrive
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thrive.Cast(X: 2)
+! Bot1.Target(Bot1; Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Thrive
