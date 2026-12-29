@@ -1,0 +1,72 @@
+# Donal, Herald of Wings: Memnite has no flying and sets nothing off. The first Ornithopter's copy is declined and so not
+# spent; the second's is a 1/1 Thopter Spirit (CR 707.9b), a token when it resolves (CR 707.10f); the third sets nothing off
+# (CR 603.2h). On turn 3 Clone copies the token and is a 1/1 Spirit as well, those being its copiable values.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Donal, Herald of Wings
+Memnite
+Ornithopter
+Ornithopter
+Ornithopter
+Black Lotus
+Clone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Donal, Herald of Wings.Cast
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Token = true
+? Bot1.Battlefield.Ornithopter#2.Power = 1
+? Bot1.Battlefield.Ornithopter#2.Toughness = 1
+? Bot1.Battlefield.Ornithopter#2.Subtypes = Spirit; Thopter
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+? Bot1.Battlefield.Ornithopter#3.Power = 0
+? Bot1.Battlefield.Ornithopter#5 = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Ornithopter#2)
+
+[Expect]
+Bot1.Battlefield.Ornithopter#5.Token = (absent)
+Bot1.Battlefield.Ornithopter#5.Power = 1
+Bot1.Battlefield.Ornithopter#5.Subtypes = Spirit; Thopter
