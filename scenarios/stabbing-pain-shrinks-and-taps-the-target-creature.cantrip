@@ -1,0 +1,39 @@
+# Stabbing Pain ({B} instant): "Target creature gets -1/-1 until end of turn. Tap that creature." On turn 5 Bot1 spends its one Swamp on Bot2's Grizzly Bears: the Bears is 1/1 and tapped, and the spell goes to Bot1's graveyard.
+[Bot1 Deck]
+Swamp
+Stabbing Pain
+Island x20
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Stabbing Pain.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Graveyard = Stabbing Pain
