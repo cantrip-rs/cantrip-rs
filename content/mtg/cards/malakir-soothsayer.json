@@ -1,0 +1,8 @@
+{
+  "name": "Malakir Soothsayer",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Vampire Shaman Ally",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Cohort — {T}, Tap an untapped Ally you control: You draw a card and you lose 1 life."
+}

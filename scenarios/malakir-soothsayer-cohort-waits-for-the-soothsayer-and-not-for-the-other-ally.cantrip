@@ -1,0 +1,61 @@
+# Cohort's {T} is the Soothsayer's: on the turn it enters it can't be activated (CR 302.6), though an untapped Ally stands beside
+# it. On turn 3 the Lookout has just come, and tapping it for the cost is allowed: that is no {T} of its own.
+
+[Variant]
+Bot1: hand 11; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Malakir Soothsayer
+Cliffside Lookout x2
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Malakir Soothsayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Cliffside Lookout.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Malakir Soothsayer.Activate(Ability: Cohort; Cost: short)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cliffside Lookout)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Cliffside Lookout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Malakir Soothsayer.Activate(Ability: Cohort)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 19
+Bot1.Library.Count = 18
+Bot1.Battlefield.Malakir Soothsayer.Tapped = true
+Bot1.Battlefield.Cliffside Lookout.Tapped = true
