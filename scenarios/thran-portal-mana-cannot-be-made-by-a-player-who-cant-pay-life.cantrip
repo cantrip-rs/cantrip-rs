@@ -1,0 +1,40 @@
+# The additional 1 life is a payment (CR 119.4, 118.8): under Platinum Emperion Bot1 can't pay life, so Thran Portal's
+# chosen-type ability can't be activated at all.
+
+[Bot1 Deck]
+Thran Portal
+Black Lotus
+Black Lotus
+Sol Ring
+Mox Pearl
+Platinum Emperion
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thran Portal.Play
+Bot1.Modes(Forest)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Thran Portal.Activate
+
+[Expect]
+Bot1.Battlefield.Thran Portal.Tapped = false
+Bot1.Battlefield.Platinum Emperion.Tapped = false
+Bot1.Life = 20

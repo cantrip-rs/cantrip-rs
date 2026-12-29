@@ -1,0 +1,61 @@
+# Thran Portal (CR 614.1d, 614.12a, 118.8): with no other land it enters untapped; it is a Gate and the chosen Mountain, and
+# its Mountain ability costs 1 life. A Chromatic Lantern's granted ability costs 1 life too. With two other lands a second
+# Portal still enters untapped and each costs only its own 1 life; with three, a third enters tapped.
+# (Turn 9: Portal, Island and Portal are exactly three.)
+
+[Bot1 Deck]
+Thran Portal
+Mox Ruby
+Lightning Bolt
+Island
+Thran Portal
+Island
+Thran Portal
+Mox Sapphire
+Mox Pearl
+Chromatic Lantern
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thran Portal.Play
+Bot1.Modes(Mountain)
+? Bot1.Battlefield.Thran Portal.Tapped = false
+? Bot1.Battlefield.Thran Portal.Subtypes = Gate; Mountain
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Thran Portal.Activate
+? Bot1.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Thran Portal.Play
+Bot1.Modes(Forest)
+? Bot1.Battlefield.Thran Portal#2.Tapped = false
+Bot1.Battlefield.Thran Portal#2.Activate
+? Bot1.Life = 18
+? Bot1.Mana = {G}
+[T9 Bot1.Main1]
+Bot1.Hand.Thran Portal.Play
+Bot1.Modes(Plains)
+? Bot1.Battlefield.Thran Portal#3.Tapped = true
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chromatic Lantern.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Thran Portal#1.Activate(Ability: any color; Color: W)
+? Bot1.Life = 17
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Life = 17

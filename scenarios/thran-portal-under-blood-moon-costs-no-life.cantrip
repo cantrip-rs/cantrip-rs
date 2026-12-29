@@ -1,0 +1,35 @@
+# Blood Moon makes Thran Portal a Mountain, taking every ability of its rules text (CR 305.7): the life its mana abilities
+# cost is one of them, so its {R} costs none.
+
+[Bot1 Deck]
+Thran Portal
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Blood Moon
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thran Portal.Play
+Bot1.Modes(Forest)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blood Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Thran Portal.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Life = 20
