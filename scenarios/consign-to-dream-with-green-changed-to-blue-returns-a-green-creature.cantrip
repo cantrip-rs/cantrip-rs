@@ -1,0 +1,46 @@
+# Sleight of Mind changes "green" to "blue" in Consign to Dream (CR 612.2), so Bot2's green Grizzly Bears are neither red nor blue and
+# return to Bot2's hand.
+
+[Bot1 Deck]
+Gleemox x4
+Consign to Dream
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Consign to Dream.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Stack.Consign to Dream)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Hand.Grizzly Bears.Colors = Green
+Bot2.Library.Top = Forest

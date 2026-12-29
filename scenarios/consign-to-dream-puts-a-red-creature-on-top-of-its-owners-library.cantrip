@@ -1,0 +1,34 @@
+# Consign to Dream {2}{U}: Bot2's Raging Goblin is red and not green, so it goes on top of Bot2's library rather than to hand (CR 608.2c). A red-only creature takes the top-of-library branch.
+[Bot1 Deck]
+Island
+Consign to Dream
+Island x18
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Forest x18
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Consign to Dream.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Raging Goblin = (absent)
+Bot2.Library.Top = Raging Goblin
