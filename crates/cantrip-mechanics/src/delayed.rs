@@ -27,6 +27,31 @@ pub fn at_next_end_step(g: &mut dyn Game, item: &StackItem, ability: u8, subject
     );
 }
 
+/// "At the beginning of your next upkeep, pay [cost]. If you don't, you lose the game" as a resolving spell's last sentence (CR
+/// 603.7): sets up the card's delayed ability 0, which is `pay_or_lose_the_game`, for the first upkeep of its controller's turn
+/// that has not begun yet - the next turn's, when it resolves during that player's own upkeep (CR 503.1). The ability is the card
+/// the resolving spell is, so a copy owes its own payment, controlled by the copy's controller (CR 707.10, 603.7d). Pact of
+/// Negation, Intervention Pact and Summoner's Pact print it.
+pub fn at_your_next_upkeep(g: &mut dyn Game, item: &StackItem) {
+    g.delayed_trigger(
+        DelayedWhen::Step { step: Step::Upkeep, on_turn_of: Some(item.controller) },
+        item.object,
+        item.controller,
+        AbilityRef::delayed(item.ability.card, 0),
+        Target::None,
+    );
+}
+
+/// "Pay [`cost`]. If you don't, you lose the game." (CR 118.12, 104.3e): the ability's controller may pay as it resolves, making
+/// mana while asked (CR 605.3a); one who declines, or cannot pay, loses. Passing never answers it. The Pacts print it.
+pub fn pay_or_lose_the_game(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
+    static QUESTION: Question = Question::new("Pay", "pay {cost}?", "If you don't, you lose the game", "Pay {cost}", "Don't pay").no_default();
+    if !g.may_pay(g.item_asker(item, item.controller), item.object, cost, &QUESTION)? {
+        g.lose_game(item.controller);
+    }
+    Ok(())
+}
+
 /// "Draw a card at the beginning of the next turn's upkeep" (CR 603.7): sets up the card's delayed ability 0, the draw, to trigger
 /// at the beginning of the next turn's upkeep, whoever's turn it is, under the resolving ability's controller. Pyknite and
 /// Carrier Pigeons print it as they enter.
