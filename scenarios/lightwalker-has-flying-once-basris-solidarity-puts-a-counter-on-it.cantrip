@@ -1,0 +1,42 @@
+# Lightwalker, "This creature has flying as long as it has a +1/+1 counter on it.": cast on turn 3 with two Plains, it has no
+# counter and no flying; on turn 5 Basri's Solidarity puts a counter on it, and it is a 3/2 with flying (CR 702.9, 613.1f).
+
+[Bot1 Deck]
+Plains
+Plains
+Lightwalker
+Basri's Solidarity
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Lightwalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Basri's Solidarity.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lightwalker.Power = 3
+Bot1.Battlefield.Lightwalker.Toughness = 2
+Bot1.Battlefield.Lightwalker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Lightwalker.Keywords = Flying
