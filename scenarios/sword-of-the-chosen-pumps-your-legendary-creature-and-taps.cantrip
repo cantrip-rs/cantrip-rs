@@ -1,0 +1,34 @@
+# Sword of the Chosen ({2} legendary artifact): "{T}: Target legendary creature gets +2/+2 until end of turn." On turn 3 Bot1 casts the Sword and taps it to give its own Winter Soldier, Bucky Barnes (2/2) +2/+2: Bucky is 4/4 and the Sword is tapped.
+[Bot1 Deck]
+Plains
+Winter Soldier, Bucky Barnes
+Sword of the Chosen
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Winter Soldier, Bucky Barnes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sword of the Chosen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sword of the Chosen.Activate(Bot1.Battlefield.Winter Soldier, Bucky Barnes)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Winter Soldier, Bucky Barnes.Power = 4
+Bot1.Battlefield.Winter Soldier, Bucky Barnes.Toughness = 4
+Bot1.Battlefield.Sword of the Chosen.Tapped = true
