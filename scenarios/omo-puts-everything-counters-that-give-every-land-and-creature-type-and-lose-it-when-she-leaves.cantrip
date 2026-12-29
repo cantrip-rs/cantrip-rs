@@ -1,0 +1,63 @@
+# Omo's counters: the Island gains every basic land type (it taps for green), the Memnite every creature type - whoever controls
+# it. Her attack trigger reaches Bot2's Mountain. After Swords to Plowshares takes Omo the counters stay and the types are gone.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Omo, Queen of Vesuva
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Omo, Queen of Vesuva.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Island)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Subtypes = Cave; Desert; Forest; Gate; Island; Lair; Locus; Mine; Mountain; Plains; Planet; Power-Plant; Sphere; Swamp; Tower; Town; Urza's
+? Bot1.Battlefield.Memnite.Counters.Everything = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Omo, Queen of Vesuva > Bot2)
+Bot1.Target(Mountain)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mountain.Counters.Everything = 1
+? Bot2.Battlefield.Ornithopter.Counters.Everything = 1
+[T3 Bot1.Main2]
+Bot1.Battlefield.Island.Activate(Ability: {G})
+? Bot1.Mana = {G}
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Omo, Queen of Vesuva)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Island.Subtypes = Island
+Bot1.Battlefield.Memnite.Subtypes = Construct
+Bot1.Battlefield.Memnite.Counters.Everything = 1
+Bot2.Battlefield.Mountain.Subtypes = Mountain
