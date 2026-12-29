@@ -1,0 +1,52 @@
+# Hill Giant has Bonesplitter attached. An Equipment isn't an Aura: Bot2's Murder destroys the Giant, and Bonesplitter
+# stays.
+
+[Bot1 Deck]
+Black Lotus x3
+Umbra Mystic
+Hill Giant
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Umbra Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Bonesplitter; Umbra Mystic

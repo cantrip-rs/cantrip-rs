@@ -1,0 +1,53 @@
+# Lightning Bolt deals 3 damage to Bot1's Hill Giant, 3/3 under Pacifism. It would be destroyed: Pacifism is destroyed
+# instead and all damage is removed from the Giant.
+
+[Bot1 Deck]
+Black Lotus x3
+Umbra Mystic
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Lightning Bolt
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Umbra Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Umbra Mystic; Hill Giant
+Bot1.Battlefield.Hill Giant.Damage = 0
