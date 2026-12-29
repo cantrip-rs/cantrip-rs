@@ -1,0 +1,46 @@
+# Symbiote Spawn: "When this creature dies, each opponent loses 2 life and you gain 2 life." (CR 603.2, 700.4, 119.3) Breathe Your Last
+# destroys it (Bot1 gains 1 for its one colour, black); the dies trigger makes Bot2 lose 2 and Bot1 gain 2. Symbiote is paid by Mox Jet (B),
+# Mox Pearl and Mox Sapphire; Breathe is paid by Black Lotus (three black).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Symbiote Spawn
+Breathe Your Last
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Symbiote Spawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Breathe Your Last.Cast(Bot1.Battlefield.Symbiote Spawn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 18
+Bot1.Graveyard = Breathe Your Last; Symbiote Spawn; Black Lotus
