@@ -1,0 +1,41 @@
+# Skyshroud Vampire ({3}{B}{B}, 3/3 flying) is cast on turn 1 off Black Lotus (BBB) and two Mox Sapphires (generic). On turn 3 it
+# attacks Bot2; Bot2's Memnite has no flying, so it is refused as a blocker (CR 702.9b) and the 3 damage goes through: 17 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Skyshroud Vampire
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Skyshroud Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skyshroud Vampire > Bot2)
+! Bot2.Block(Memnite > Skyshroud Vampire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
