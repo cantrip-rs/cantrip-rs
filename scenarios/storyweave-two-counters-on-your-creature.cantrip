@@ -1,0 +1,40 @@
+# Storyweave, first mode (CR 700.2a, 122.1): two +1/+1 counters on Bot1's Memnite; Bot2's can't be chosen. No replacement comes of
+# it: Courser of Kruphix, cast after it, enters without counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Storyweave
+Courser of Kruphix
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Storyweave.Cast
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Courser of Kruphix.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Courser of Kruphix.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Power = 1
