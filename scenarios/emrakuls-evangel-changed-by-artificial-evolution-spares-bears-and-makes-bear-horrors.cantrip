@@ -1,0 +1,49 @@
+# Artificial Evolution turns Emrakul's Evangel's "Eldrazi" into "Bear" (CR 612.2): Grizzly Bears can't go with it, Memnite can,
+# and the two tokens are Bear Horrors (CR 612.2a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Emrakul's Evangel
+Artificial Evolution
+Memnite
+Grizzly Bears
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Emrakul's Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Emrakul's Evangel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eldrazi)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Emrakul's Evangel.Activate(X: 1)
+Bot1.Choose(Sacrifice 1 permanent)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bear Horror Token#2.Subtypes = Bear; Horror
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Memnite = (absent)

@@ -1,0 +1,51 @@
+# Emrakul's Evangel: "{T}, Sacrifice this creature and any number of other non-Eldrazi creatures: Create a 3/2 colorless Eldrazi Horror
+# creature token for each creature sacrificed this way." Memnite and Ornithopter go with it: three Horrors. The Horror a first
+# Evangel made is Eldrazi and no choice.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Emrakul's Evangel
+Emrakul's Evangel
+Memnite
+Ornithopter
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Emrakul's Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Emrakul's Evangel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Emrakul's Evangel#1.Activate(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Horror Token.Power = 3
+? Bot1.Battlefield.Eldrazi Horror Token.Colors = (absent)
+Bot1.Battlefield.Emrakul's Evangel.Activate(X: 2)
+Bot1.Choose(Sacrifice 2 permanents)
+! Bot1.Choose(Eldrazi Horror Token)
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Memnite.Power = 1
