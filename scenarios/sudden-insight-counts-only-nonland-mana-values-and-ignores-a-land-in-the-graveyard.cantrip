@@ -1,0 +1,64 @@
+# Sudden Insight: "Draw a card for each different mana value among nonland cards in your graveyard." Bot1's own Stone Rain destroys its Island on
+# turn 5, so the graveyard holds an Island (mana value 0, a land) and Stone Rain (mana value 3). Only one nonland mana value is there, so one
+# card is drawn. Counting the land too would make it two. Turn 13: six lands (Mountain and five Islands) pay {4}{U}{U}.
+# Hand at the end: 5; library: 13 minus six turn draws and the Insight draw = 6.
+
+[Bot1 Deck]
+Island
+Mountain
+Island
+Island
+Island
+Stone Rain
+Sudden Insight
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Stone Rain.Cast(Bot1.Battlefield.Island#1)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Sudden Insight.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 13
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 6
+Bot1.Graveyard.Count = 3

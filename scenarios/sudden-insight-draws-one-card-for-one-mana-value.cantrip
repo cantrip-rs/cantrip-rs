@@ -1,0 +1,35 @@
+# Sudden Insight, instant {4}{U}{U}: "Draw a card for each different mana value among nonland cards in your graveyard." On turn 5
+# Bot1 has three Islands and Black Lotus (sacrificed for three blue), six mana in all. The graveyard holds the Lotus (mana value 0)
+# and no other nonland card, so one card is drawn (CR 202.3). The spell is on the stack, not in the graveyard, so it is not counted.
+
+[Bot1 Deck]
+Black Lotus
+Sudden Insight
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Sudden Insight.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 2
