@@ -1,0 +1,85 @@
+# Elrond, Master of Healing: a scry 2 (Preordain) gives up to two targets a +1/+1 counter, not three. A creature of yours with a
+# counter that an opponent targets lets you draw, once for each such creature (Arc Trail: two, one accepted and one declined);
+# Ornithopter, without a counter, gives no draw, and nor does Elrond's own ability targeting Memnite with its counter on turn 5.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Elrond, Master of Healing
+Memnite
+Preordain
+Ornithopter
+Preordain
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Shock
+Arc Trail
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Elrond, Master of Healing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Preordain.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Elrond, Master of Healing; Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Elrond, Master of Healing; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elrond, Master of Healing.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Arc Trail.Cast
+Bot2.Target(Bot1.Battlefield.Elrond, Master of Healing)
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot2.Pass
+Bot1.Pass
+
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Preordain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Count = 4
