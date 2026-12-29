@@ -31,12 +31,6 @@ fn that_player_loses_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     Ok(())
 }
 
-/// "Unless they pay {1} before that draw step" (CR 116.2c): paying is all the action does; the core then takes the
-/// delayed ability away.
-fn paid(_: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when(EventMask::DAMAGE, triggers::this_deals_damage_to_a_player),
@@ -45,7 +39,9 @@ pub static CARD: CardDef = CardDef {
     )],
     delayed: &[
         delayed_trigger(that_player_loses_one, "that player loses 1 life at the beginning of their next draw step unless they pay {1} before that draw step."),
-        ability(cost("{1}"), paid, "Pay {1} before your next draw step, and you don't lose 1 life at its beginning.").special_action(),
+        // "Unless they pay {1} before that draw step" (CR 116.2c): paying is all the action does; the core then takes the
+        // delayed ability away.
+        ability(cost("{1}"), no_effect, "Pay {1} before your next draw step, and you don't lose 1 life at its beginning.").special_action(),
     ],
     ..oracle::NAFS_ASP
 };

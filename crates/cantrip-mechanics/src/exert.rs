@@ -22,11 +22,7 @@ pub const fn as_it_attacks(effect: Effect, text: &'static str) -> AbilityDef {
 /// print it.
 pub const fn may_exert_as_it_attacks(text: &'static str) -> AbilityDef {
     // The offer lives on a trigger linked to it. This one's condition never holds, so it never triggers (CR 603.4).
-    as_it_attacks(nothing, text).condition(never)
-}
-
-fn nothing(_: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    Ok(())
+    as_it_attacks(no_effect, text).condition(never)
 }
 
 fn never(_: &dyn Query, _: &Asker) -> bool {

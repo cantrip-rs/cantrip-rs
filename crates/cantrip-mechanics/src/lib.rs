@@ -1574,6 +1574,13 @@ pub fn subtype_permanents_with_different_names(q: &dyn Query, player: PlayerId, 
     select::largest_name_set(&names).len()
 }
 
+/// "The number of [subtype]s on the battlefield" (CR 109.2, 205.3): every permanent of that subtype whoever controls it, a creature
+/// or not, read through the layers, so a changeling counts for each creature type. Priest of Titania's Elves, Brightstone Ritual's
+/// Goblins and Airborne Aid's Birds are such counts; the caller reads the word through its source's text (`Query::words`).
+pub fn permanents_with_subtype_on_the_battlefield(q: &dyn Query, subtype: Subtype) -> usize {
+    q.state().battlefield().iter().filter(|&&id| q.chars(id).has_subtype(subtype)).count()
+}
+
 /// "The number of creatures with defender [player] controls" (CR 109.4, 702.3): every permanent they control that is a creature
 /// and has defender, both read through the layers. The count of Axebane Guardian, Blight Pile and Overgrown Battlement.
 pub fn creatures_with_defender_you_control(q: &dyn Query, player: PlayerId) -> usize {

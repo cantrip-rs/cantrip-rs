@@ -1,12 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::{lands, mana};
+use cantrip_mechanics::{lands, mana, permanents_with_subtype_on_the_battlefield};
 use cantrip_oracle as oracle;
 
 /// "{T}: Add {C} for each Locus on the battlefield." Every Locus counts, whoever controls it, this land included (its own type
 /// line makes it one).
 fn add_for_each_locus(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
     let locus = lands::word(g, asker.source, lands::sub(Subtype::Locus));
-    let count = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).has_subtype(locus)).count();
+    let count = permanents_with_subtype_on_the_battlefield(g, locus);
     g.add_mana(asker.controller, Mana::C, count as u32);
     Ok(())
 }
