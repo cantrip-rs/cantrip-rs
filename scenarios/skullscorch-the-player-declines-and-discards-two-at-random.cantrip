@@ -1,0 +1,26 @@
+# Skullscorch: the target player declines to take the damage, so it discards two cards at random and takes no damage (CR 701.9a).
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Skullscorch
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skullscorch.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Bot1.Graveyard = Skullscorch
+Bot2.Life = 20
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
