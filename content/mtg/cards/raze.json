@@ -1,0 +1,6 @@
+{
+  "name": "Raze",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, sacrifice a land.\nDestroy target land."
+}
