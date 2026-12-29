@@ -1,0 +1,6 @@
+{
+  "name": "Shake the Foundations",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Shake the Foundations deals 1 damage to each creature without flying.\nDraw a card."
+}
