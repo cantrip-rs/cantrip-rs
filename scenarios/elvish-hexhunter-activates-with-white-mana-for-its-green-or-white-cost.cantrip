@@ -1,0 +1,52 @@
+# Elvish Hexhunter's cost {G/W} is paid with white mana: Bot1's Plains makes {W} on turn 3, and the activation destroys Bot2's
+# Ghostly Prison. Pairs with the refusal scenario, where only blue mana is available.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Elvish Hexhunter
+Plains
+Island x30
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Ghostly Prison
+Island x3
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Hexhunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Ghostly Prison.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Elvish Hexhunter.Activate(Bot2.Battlefield.Ghostly Prison)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ghostly Prison = (absent)
+Bot1.Battlefield.Elvish Hexhunter = (absent)
+Turn = 3

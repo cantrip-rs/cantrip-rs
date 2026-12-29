@@ -1,0 +1,58 @@
+# Elvish Hexhunter's target is "target enchantment": Bot1's own Ghostly Prison is a legal target and is destroyed, while the
+# Plains on Bot1's side and the Island on Bot2's side are refused, with green mana ready to pay the cost each time.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Elvish Hexhunter
+Plains
+Mox Pearl
+Mox Pearl
+Ghostly Prison
+Island x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Hexhunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Ghostly Prison.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Elvish Hexhunter.Activate(Bot1.Battlefield.Plains)
+! Bot1.Battlefield.Elvish Hexhunter.Activate(Bot2.Battlefield.Island)
+? Bot1.Mana = {G}
+Bot1.Battlefield.Elvish Hexhunter.Activate(Bot1.Battlefield.Ghostly Prison)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ghostly Prison = (absent)
+Bot1.Battlefield.Elvish Hexhunter = (absent)
+Turn = 5

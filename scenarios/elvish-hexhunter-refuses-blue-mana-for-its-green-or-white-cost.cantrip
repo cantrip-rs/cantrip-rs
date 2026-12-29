@@ -1,0 +1,65 @@
+# Elvish Hexhunter's cost {G/W} is refused when only blue mana is available: the Forest was spent on Sol Ring on turn 3 and
+# the Island makes {U} into the pool. The activation is refused with a legal enchantment target in play, and the {U} stays
+# in the pool. On turn 5 the Forest pays and the activation destroys Bot2's Ghostly Prison.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Elvish Hexhunter
+Sol Ring
+Island x5
+Island x30
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Ghostly Prison
+Island x3
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Hexhunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Ghostly Prison.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Elvish Hexhunter.Activate(Bot2.Battlefield.Ghostly Prison; Cost: short)
+? Bot1.Mana = {U}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Elvish Hexhunter.Activate(Bot2.Battlefield.Ghostly Prison)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ghostly Prison = (absent)
+Bot1.Battlefield.Elvish Hexhunter = (absent)
+Turn = 5

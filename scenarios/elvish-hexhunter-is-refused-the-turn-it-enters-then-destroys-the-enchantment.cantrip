@@ -1,0 +1,64 @@
+# Elvish Hexhunter cast on turn 3 is summoning sick that turn, so its {T} cost is refused although {G/W} is ready in the pool
+# from Mox Emerald (the pool still holds it afterwards). On turn 5 it can be activated: Forest pays {G/W} exactly, the pool is
+# empty straight after paying, Bot2's Ghostly Prison is destroyed and the Hexhunter is sacrificed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Elvish Hexhunter
+Sol Ring
+Island x4
+Island x30
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Ghostly Prison
+Island x3
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Ghostly Prison.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Hexhunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {G}
+! Bot1.Battlefield.Elvish Hexhunter.Activate(Bot2.Battlefield.Ghostly Prison; Cost: short)
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Elvish Hexhunter.Power = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Elvish Hexhunter.Activate(Bot2.Battlefield.Ghostly Prison)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ghostly Prison = (absent)
+Bot1.Battlefield.Elvish Hexhunter = (absent)
+Turn = 5
