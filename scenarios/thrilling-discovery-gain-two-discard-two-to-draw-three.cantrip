@@ -1,0 +1,35 @@
+# Thrilling Discovery ({R}{W}) is cast on turn 1 with Black Lotus (red) and Mox Pearl (white). It resolves: Bot1 gains 2 life (CR 119.3),
+# then may discard two cards (CR 608.2d). Bot1 accepts and discards two Islands of its choice from its four-card hand, so two cards are
+# discarded and Bot1 draws three (CR 608.2c). Bot1 ends with five cards in hand and twenty-two life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Thrilling Discovery
+Island x4
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thrilling Discovery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 4
