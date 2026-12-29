@@ -1,0 +1,84 @@
+# Crippling Blight on Bot2's Savannah Lions (2/1) makes it 1/0 and it dies. On Bot2's Bears (2/2 -> 1/1) it stops them
+# blocking. Cast again at instant speed through Borne Upon a Wind onto Phyrexian Walker (0/3 -> -1/2) after it has blocked
+# Memnite, it doesn't remove the block: Memnite's 1 damage lands on the Walker, not on Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Memnite
+Crippling Blight
+Crippling Blight
+Crippling Blight
+Borne Upon a Wind
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Black Lotus
+Savannah Lions
+Grizzly Bears
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crippling Blight.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions = (absent)
+? Bot1.Graveyard.Crippling Blight.Colors = Black
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crippling Blight.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Memnite)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Borne Upon a Wind.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crippling Blight.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Phyrexian Walker.Power = -1
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Crippling Blight#1.Subtypes = Aura

@@ -1,0 +1,6 @@
+{
+  "name": "Crippling Blight",
+  "manaCost": "{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets -1/-1 and can't block."
+}
