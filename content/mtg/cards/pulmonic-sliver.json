@@ -1,0 +1,8 @@
+{
+  "name": "Pulmonic Sliver",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "All Sliver creatures have flying.\nAll Slivers have \"If this permanent would be put into a graveyard, you may put it on top of its owner's library instead.\""
+}

@@ -1,0 +1,46 @@
+# Firdoch Core is a kindred artifact with changeling: a Sliver, and no creature. It hasn't flying ("Sliver
+# creatures"), but it has the other ability ("all Slivers"): Shatter puts it on top of its owner's library.
+
+[Bot1 Deck]
+Black Lotus x4
+Pulmonic Sliver
+Firdoch Core
+Shatter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pulmonic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Top = Firdoch Core
+Bot1.Battlefield = Pulmonic Sliver
