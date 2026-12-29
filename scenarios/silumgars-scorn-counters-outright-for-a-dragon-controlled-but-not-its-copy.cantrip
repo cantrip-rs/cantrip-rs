@@ -1,0 +1,52 @@
+# Silumgar's Scorn: Bot1 controls a Dragon Hatchling as it casts, so the spell is countered though Bot2 could pay {1}. The
+# copy made by Twincast was not cast (the ruling), so the copy only asks for {1}: Bot2 pays it, and the original then counters.
+
+[Bot1 Deck]
+Black Lotus
+Dragon Hatchling
+Mox Sapphire
+Black Lotus
+Silumgar's Scorn
+Twincast
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Silumgar's Scorn.Cast(Stack.Grizzly Bears)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twincast.Cast(Stack.Silumgar's Scorn)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard.Grizzly Bears.Power = 2

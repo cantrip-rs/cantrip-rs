@@ -1,0 +1,43 @@
+# Silumgar's Scorn's ruling: a copy has the bonus if a Dragon card was revealed as the original's additional cost. Bot1 copies the
+# Scorn with Twincast; the copy counters Bot2's Grizzly Bears outright, though Bot2 has {G} left to pay {1}, with the original
+# still on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Silumgar's Scorn
+Dragon Hatchling
+Twincast
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Silumgar's Scorn.Cast(Stack.Grizzly Bears)
+Bot1.Modes(Dragon card)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twincast.Cast(Stack.Silumgar's Scorn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus

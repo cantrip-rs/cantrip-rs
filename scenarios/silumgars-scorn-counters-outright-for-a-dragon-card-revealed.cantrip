@@ -1,0 +1,37 @@
+# Silumgar's Scorn revealing a Dragon card: Bot2 has mana to pay {1} and is not asked; its Grizzly Bears is countered.
+
+[Bot1 Deck]
+Black Lotus
+Silumgar's Scorn
+Dragon Hatchling
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Silumgar's Scorn.Cast(Stack.Grizzly Bears)
+Bot1.Modes(Dragon card)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard.Grizzly Bears.Power = 2
+Bot1.Revealed = Dragon Hatchling
