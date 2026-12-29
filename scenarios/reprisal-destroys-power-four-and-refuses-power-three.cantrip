@@ -1,0 +1,70 @@
+# Reprisal: Bot2's Serra Angel (power 4) is destroyed; a cast at Bot2's Hill Giant (power 3, on the same side) is refused while the
+# mana is ready and Serra Angel is a legal target. After Serra Angel's destruction the pool is empty, so the cost was exactly {1}{W}.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Reprisal
+Island x2
+Island x30
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Hill Giant
+Serra Angel
+Mountain
+Forest
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Reprisal.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Hand.Reprisal.Cast(Bot2.Battlefield.Serra Angel)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Serra Angel = (absent)
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Graveyard = Serra Angel
+Turn = 5

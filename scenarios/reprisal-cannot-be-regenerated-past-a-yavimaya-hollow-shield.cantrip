@@ -1,0 +1,75 @@
+# Reprisal: "It can't be regenerated." Bot2 pays {G} from Forest and activates Yavimaya Hollow to give Serra Angel a regeneration
+# shield in response to Reprisal; Reprisal still destroys Serra Angel, so it goes to Bot2's graveyard and the Hollow stays tapped.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Reprisal
+Island x2
+Island x30
+
+[Bot2 Deck]
+Yavimaya Hollow
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Hill Giant
+Serra Angel
+Plains
+Forest
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Yavimaya Hollow.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Yavimaya Hollow.Activate(Ability: Add)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Yavimaya Hollow.Activate(Ability: Add)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reprisal.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Yavimaya Hollow.Activate(Bot2.Battlefield.Serra Angel; Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Serra Angel = (absent)
+Bot2.Graveyard = Serra Angel
+Bot2.Battlefield.Yavimaya Hollow.Tapped = true
+Turn = 7

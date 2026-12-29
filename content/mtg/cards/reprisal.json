@@ -1,0 +1,6 @@
+{
+  "name": "Reprisal",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with power 4 or greater. It can't be regenerated."
+}
