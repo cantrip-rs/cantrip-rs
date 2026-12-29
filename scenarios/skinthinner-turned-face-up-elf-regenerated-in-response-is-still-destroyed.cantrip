@@ -1,0 +1,72 @@
+# Skinthinner (Morph {3}{B}{B}) cast face down on turn 1 for {3} from Mox Emerald, Mox Sapphire and Mox Ruby; Black Lotus is kept. Bot2 casts
+# Llanowar Elves on turn 2 with its Forest and keeps Yavimaya Hollow for turn 4, so the Forest is untapped on turn 5. Bot1 turns Skinthinner
+# face up for {3}{B}{B} from Black Lotus (three black), Mox Pearl and Forest. Its trigger targets the Elves (the only nonblack creature), and
+# Bot2 regenerates the Elves in response with Yavimaya Hollow and Forest. "It can't be regenerated" (CR 701.19, 701.8a): the Elves is still
+# destroyed and goes to the graveyard, and Bot2 keeps its Forest and Yavimaya Hollow.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Skinthinner
+Forest
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Yavimaya Hollow
+Island x21
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skinthinner.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Yavimaya Hollow.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Yavimaya Hollow.Activate(Bot2.Battlefield.Llanowar Elves; Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield = Forest; Yavimaya Hollow
+Bot1.Battlefield.Skinthinner.Power = 2
+Bot1.Battlefield.Skinthinner.Toughness = 1
