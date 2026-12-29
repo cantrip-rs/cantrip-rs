@@ -1,0 +1,11 @@
+{
+  "name": "Heron of Hope",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nIf you would gain life, you gain that much life plus 1 instead.\n{1}{W}: This creature gains lifelink until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
