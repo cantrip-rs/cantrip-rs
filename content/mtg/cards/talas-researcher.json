@@ -1,0 +1,8 @@
+{
+  "name": "Talas Researcher",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Human Pirate Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Draw a card. Activate only during your turn, before attackers are declared."
+}

@@ -1,0 +1,32 @@
+# Talas Researcher, creature {4}{U}: "Activate only during your turn." On Bot2's turn 4 Bot1 tries to tap Talas to draw, and the activation
+# is refused. Talas is untapped and no card is drawn. Library: 21 cards, 7 opening, natural draws on turns 3 and 5 leave 12.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Talas Researcher
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Talas Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Talas Researcher.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Battlefield.Talas Researcher.Tapped = false
