@@ -15,7 +15,7 @@ fn creatures_other_than_this(q: &dyn Query, me: &Asker) -> Vec<ObjectId> {
 }
 
 fn first_tokens_you_would_create_on_your_turn(q: &dyn Query, me: &Asker, proposal: &Proposal) -> bool {
-    matches!(proposal, Proposal::TokenCreation(t) if t.controller == me.controller)
+    matches!(proposal, Proposal::TokenCreation(t) if t.creator == me.controller)
         && q.state().turn.active == me.controller
         && !history::created_a_token_this_turn(q, me.controller)
         && !creatures_other_than_this(q, me).is_empty()

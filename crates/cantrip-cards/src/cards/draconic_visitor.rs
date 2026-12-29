@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::artifact_tokens_under_your_control;
+use cantrip_mechanics::replacements::{artifact_tokens_under_your_control, become_tokens};
 use cantrip_mechanics::tokens::DRAGON_5_5;
 use cantrip_oracle as oracle;
 
@@ -8,8 +8,7 @@ use cantrip_oracle as oracle;
 /// Evolution's Goblin).
 fn dragons_instead(q: &dyn Query, me: &Asker, p: &mut Proposal) {
     if let Proposal::TokenCreation(t) = p {
-        t.token = q.card_id(&DRAGON_5_5);
-        t.copy = q.token_copy(t.token, me.source);
+        become_tokens(q, me, t, &DRAGON_5_5);
     }
 }
 

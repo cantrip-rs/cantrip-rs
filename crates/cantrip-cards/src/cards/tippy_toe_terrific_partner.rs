@@ -1,7 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects;
 use cantrip_mechanics::history;
-use cantrip_mechanics::replacements::{plus_one, tokens_under_your_control};
+use cantrip_mechanics::replacements::{plus_one, tokens_you_would_create};
 use cantrip_mechanics::tokens::FOOD;
 use cantrip_mechanics::triggers::YOUR_END_STEP;
 use cantrip_oracle as oracle;
@@ -21,10 +21,10 @@ pub static CARD: CardDef = CardDef {
             .condition(history::you_gained_life_this_turn),
     ],
     // "If you would create one or more tokens, instead create those tokens plus an additional Food token" (CR 111.2, 614.1a):
-    // a token enters under the control of the player who creates it, so "you would create" is `tokens_under_your_control`, and the Food is
+    // a token enters under the control of the player who creates it, so "you would create" is `tokens_you_would_create`, and the Food is
     // `plus_a_food`. Peregrin Took prints the same replacement with "under your control" in its text.
     replacements: &[plus_tokens(
-        tokens_under_your_control,
+        tokens_you_would_create,
         plus_a_food,
         "creates those tokens plus an additional Food token instead",
     )],

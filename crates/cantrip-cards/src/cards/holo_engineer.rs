@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::tokens_under_your_control;
+use cantrip_mechanics::replacements::{become_tokens, tokens_under_your_control};
 use cantrip_mechanics::{tokens, triggers};
 use cantrip_oracle as oracle;
 
@@ -13,8 +13,7 @@ fn illusion(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// is no copy of anything, but what Holo-Engineer's text says now (CR 612.4, 612.2a: Artificial Evolution's Goblin).
 fn illusions_instead(q: &dyn Query, me: &Asker, p: &mut Proposal) {
     if let Proposal::TokenCreation(t) = p {
-        t.token = q.card_id(&tokens::ILLUSION_3_3_ARTIFACT);
-        t.copy = q.token_copy(t.token, me.source);
+        become_tokens(q, me, t, &tokens::ILLUSION_3_3_ARTIFACT);
     }
 }
 

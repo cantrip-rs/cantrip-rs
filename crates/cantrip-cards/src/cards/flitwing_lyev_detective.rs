@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::{clues_instead, tokens_under_your_control};
+use cantrip_mechanics::replacements::{clues_instead, tokens_you_would_create};
 use cantrip_mechanics::tokens;
 use cantrip_oracle as oracle;
 
@@ -10,7 +10,7 @@ const CLUES_INSTEAD: Question = Question::new(
 pub static CARD: CardDef = CardDef {
     replacements: &[replacement(
         ReplacementKind::TokenCreation,
-        tokens_under_your_control,
+        tokens_you_would_create,
         clues_instead,
         "creates that many Clue tokens instead",
     )
