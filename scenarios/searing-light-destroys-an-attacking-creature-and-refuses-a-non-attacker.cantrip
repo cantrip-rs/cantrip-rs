@@ -1,0 +1,39 @@
+# Searing Light: "Destroy target attacking or blocking creature with power 2 or less." On turn 4 Bot2 attacks with Ornithopter; Bot1 refuses
+# the non-attacking Memnite and destroys the attacking Ornithopter with Searing Light paid by Plains.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Plains
+Searing Light
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Searing Light.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Searing Light.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Memnite.Power = 1
+Turn = 4

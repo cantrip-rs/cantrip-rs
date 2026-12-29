@@ -1,0 +1,39 @@
+# Searing Light: "Destroy target attacking or blocking creature with power 2 or less." Bot2 attacks with Grizzly Bears (power 2) and
+# Trained Armodon (power 3). Trained Armodon is refused; Grizzly Bears is destroyed.
+
+[Bot1 Deck]
+Mox Pearl
+Searing Light
+Island x30
+
+[Bot2 Deck]
+Black Lotus x2
+Grizzly Bears
+Trained Armodon
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Trained Armodon > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Searing Light.Cast(Bot2.Battlefield.Trained Armodon)
+Bot1.Hand.Searing Light.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Trained Armodon.Power = 3
+Turn = 4
