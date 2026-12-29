@@ -1,0 +1,50 @@
+# Three players. Under Bot1's Plague Drone the Radiant Fountains of Bot2 and Bot3 make them lose 2 life instead of
+# gaining it, each 18. Bot1's own Fountain on turn 4 still gives 2: 22.
+
+[Bot1 Deck]
+Black Lotus x2
+Plague Drone
+Radiant Fountain
+Island x20
+
+[Bot2 Deck]
+Radiant Fountain
+Island x20
+
+[Bot3 Deck]
+Radiant Fountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Radiant Fountain.Play
+[T2 Bot2.Main2]
+? Bot2.Life = 18
+[T3 Bot3.Main1]
+Bot3.Hand.Radiant Fountain.Play
+[T3 Bot3.Main2]
+? Bot3.Life = 18
+[T4 Bot1.Main1]
+Bot1.Hand.Radiant Fountain.Play
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Plague Drone.Keywords = Flying

@@ -1,0 +1,11 @@
+{
+  "name": "Plague Drone",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Demon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nRot Fly — If an opponent would gain life, that player loses that much life instead.",
+  "keywords": [
+    "Flying"
+  ]
+}

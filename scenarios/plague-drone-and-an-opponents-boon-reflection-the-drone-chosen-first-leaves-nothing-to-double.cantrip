@@ -1,0 +1,44 @@
+# Bot2 has Boon Reflection and Bot1 has Plague Drone. Both would change Bot2's gain of 2, and Bot2, the affected
+# player, chooses (CR 616.1). With the Drone first the event is a loss of 2, which Boon Reflection doesn't double: 18.
+
+[Bot1 Deck]
+Black Lotus x2
+Plague Drone
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Boon Reflection
+Radiant Fountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Boon Reflection.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Radiant Fountain.Play
+Bot2.Replace(Plague Drone)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 18

@@ -1,0 +1,44 @@
+# As with the Drone first, but Bot2 lets Boon Reflection apply first: the gain of 2 becomes a gain of 4, and Plague
+# Drone makes that a loss of 4: 16.
+
+[Bot1 Deck]
+Black Lotus x2
+Plague Drone
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Boon Reflection
+Radiant Fountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Boon Reflection.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Radiant Fountain.Play
+Bot2.Replace(Boon Reflection)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 16
