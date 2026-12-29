@@ -1,0 +1,35 @@
+# Ixidor's Will: "Counter target spell unless its controller pays {2} for each Wizard on the battlefield." With no Wizard on
+# the battlefield {0} is asked. Bot2 may still choose not to pay it (CR 118.12a), and then the Bolt is countered.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Ixidor's Will
+Island x23
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ixidor's Will.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
