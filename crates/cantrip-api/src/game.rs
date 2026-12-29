@@ -3099,8 +3099,8 @@ pub trait Game: Query {
     /// Counters a spell (CR 701.5): it leaves the stack for its owner's graveyard, or exile if it was flashed back.
     fn counter(&mut self, spell: ObjectId);
     /// Counters a spell with "if that spell is countered this way, put it [`to`] instead of into that player's graveyard": its
-    /// owner's hand, the top or bottom of their library, or exile (CR 701.6a). The "instead" is a replacement of the move to the
-    /// graveyard (CR 614.1a), which the spell's controller orders with the spell's own and the others (CR 616.1).
+    /// owner's hand, the top or bottom of their library, or exile (CR 701.6a). The "instead" is a self-replacement
+    /// effect of the move to the graveyard, applied before the spell's own replacements and any other (CR 614.15, 616.1a).
     fn counter_to(&mut self, spell: ObjectId, to: CounterTo);
     /// A spell on the stack changes controllers (CR 112.2): it resolves for `player`, and "you" in it means them. Its
     /// targets, modes and X stay as they were chosen.

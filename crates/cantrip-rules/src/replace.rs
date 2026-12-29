@@ -38,7 +38,8 @@ pub(crate) enum Origin {
     /// replacement the effect that had the spell cast made, of the spell leaving the stack for its graveyard.
     ExileInstead,
     /// A counterspell's "if that spell is countered this way, put it [there] instead of into that player's graveyard" (CR
-    /// 701.6a, 614.1a; `ZoneChange::countered_to`): of the countered spell leaving the stack for its graveyard.
+    /// 701.6a, 614.1a; `ZoneChange::countered_to`): of the countered spell leaving the stack for its graveyard. A self-replacement
+    /// effect (CR 614.15), so it applies before every other (CR 616.1a).
     CounteredTo,
     /// An Adventure spell's exile as it resolves (CR 716.3d; `ZoneChange::adventure`).
     Adventure,
@@ -133,7 +134,7 @@ const PLOT_EXILE_HINT: &str = "exile it instead of putting it into the graveyard
 const BOTTOM_OF_LIBRARY_HINT: &str = "put it on the bottom of its owner's library instead of the graveyard";
 
 /// What a counterspell's "put it [there] instead of into that player's graveyard" says it does (Remand, Memory Lapse, Force of
-/// Negation; CR 616.1), by where it puts the spell.
+/// Negation), by where it puts the spell.
 fn countered_to_hint(to: Option<CounterTo>) -> &'static str {
     match to {
         Some(CounterTo::Hand) => "put it into its owner's hand instead of the graveyard, as the spell countering it says",
@@ -304,8 +305,9 @@ fn exile_instead_applies(cx: &Cx, z: &ZoneChange, e: ExileInstead) -> bool {
 }
 
 /// A counterspell's "if that spell is countered this way, put it [there] instead of into that player's graveyard" (CR 701.6a,
-/// 614.1a): of the countered spell's move off the stack to its graveyard and nowhere else - once another effect has sent it
-/// elsewhere (its own "exile it instead", Rest in Peace's), it no longer applies (CR 616.1f).
+/// 614.1a): of the countered spell's move off the stack to its graveyard. A self-replacement effect, it applies before any other
+/// (CR 614.15, 616.1a), so "exile it instead" of a move to the graveyard (the spell's own, Rest in Peace's) has nothing left to
+/// replace, while flashback's exile "instead of putting it anywhere else" still does (Memory Lapse's ruling).
 fn countered_to_applies(z: &ZoneChange) -> bool {
     z.countered_to.is_some() && z.from.is(ZoneKind::Stack) && z.to.is(ZoneKind::Graveyard)
 }
@@ -969,6 +971,14 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         return Vec::new();
     }
+    // A counterspell's "instead of into that player's graveyard" replaces its own effect: a self-replacement effect, applied
+    // before any other (CR 614.15, 616.1a). The others are judged again of where it sends the spell (CR 616.1f).
+    if let Proposal::ZoneChange(z) = proposal
+        && !applied.contains(&(z.object, 0, Origin::CounteredTo))
+        && countered_to_applies(z)
+    {
+        return vec![Candidate { source: z.object, index: 0, origin: Origin::CounteredTo }];
+    }
     let cards = cx.cards();
     let kind = proposal.kind();
     let subject = subject_of(proposal);
@@ -1249,11 +1259,6 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
                     found.insert(0, Candidate { source: z.object, index: index as u8, origin: Origin::Commander });
                 }
             }
-        }
-        // The counterspell's "instead of into that player's graveyard" (CR 614.1a), of the spell itself, offered after the
-        // spell's own.
-        if !applied.contains(&(z.object, 0, Origin::CounteredTo)) && countered_to_applies(z) {
-            found.insert(0, Candidate { source: z.object, index: 0, origin: Origin::CounteredTo });
         }
         // Each "exile it instead" its own (CR 616.1): Goliath Daydreamer's and Lilah's on one spell are both offered.
         for (index, &e) in ExileInsteads::ALL.iter().enumerate().rev() {

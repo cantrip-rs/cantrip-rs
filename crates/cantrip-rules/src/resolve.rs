@@ -1247,9 +1247,8 @@ fn resolution_triggers(cx: &mut Cx, resolved: usize) {
 /// Counters a spell (CR 701.6) with "if that spell is countered this way, put it [`to`] instead of into that player's graveyard"
 /// (Remand's hand, Memory Lapse's library top, Force of Negation's exile). The countered spell is put into its owner's
 /// graveyard (CR 701.6a), and the counterspell's "instead" is a replacement of that move (CR 614.1a,
-/// `ZoneChange::countered_to`): its controller orders it with the spell's own - a cast's "put it on the bottom of its owner's
-/// library instead", flashback's exile - and the others that would change the move (CR 616.1). A spell that can't be countered
-/// stays.
+/// `ZoneChange::countered_to`) that applies before every other (a self-replacement effect, CR 614.15, 616.1a); the others, such as
+/// flashback's exile, are judged of where it sends the spell. A spell that can't be countered stays.
 pub fn counter_to(cx: &mut Cx, spell: ObjectId, to: CounterTo) {
     let Some(at) = cx.s().stack.iter().position(|i| i.kind == StackKind::Spell && i.object == spell) else {
         return;

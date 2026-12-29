@@ -81,8 +81,8 @@ pub struct ZoneChange {
     pub bottom: bool,
     /// A spell countered by an instruction that says where it goes instead: "if that spell is countered this way, put it
     /// [there] instead of into that player's graveyard" (Remand, Memory Lapse, Force of Negation; CR 701.6a, 614.1a). The
-    /// counterspell's replacement of the move to the graveyard, ordered by the spell's controller with the spell's own and the
-    /// others that would change it (CR 616.1). Set by the move, never by a replacement.
+    /// counterspell's replacement of the move to the graveyard, a self-replacement effect applied before every other (CR 614.15,
+    /// 616.1a). Set by the move, never by a replacement.
     pub countered_to: Option<CounterTo>,
     /// A spell cast as an Adventure, resolving (CR 716.3d): "instead of putting [it] into its owner's graveyard as it resolves,
     /// its controller exiles it", and may play the card from there. The core's replacement, ordered with the others (CR
