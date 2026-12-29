@@ -1,0 +1,40 @@
+# "{4}{U}, {T}, Sacrifice this land: Draw two cards." (CR 701.21a): on turn three the five Moxes are tapped for exactly {4}{U} and the
+# Memorial is sacrificed as the ability is activated. Bot1 then draws two Islands as it resolves, so the hand goes from 2 to 4, and the
+# pool is empty afterwards: five mana paid for five, no more.
+
+[Bot1 Deck]
+Memorial to Genius
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memorial to Genius.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Battlefield.Memorial to Genius.Activate(Ability: Sacrifice)
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Memorial to Genius
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Mana =
+Bot1.Hand.Count = 4
