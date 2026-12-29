@@ -1,0 +1,68 @@
+# Radha, Coalition Warlord (2RG): Bot1's four lands are two Forests and a Mountain plus another Forest, so two basic land types; the
+# repeated Forests count once. Radha's "becomes tapped" trigger gives Grizzly Bears +2/+2, and Bot2 takes 3 + 4 = 7, going from 20 to 13.
+# On turn 10 the Bears are 2/2 again.
+
+[Bot1 Deck]
+Forest
+Mountain
+Radha, Coalition Warlord
+Grizzly Bears
+Forest
+Forest
+Forest
+Plains x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Radha, Coalition Warlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Radha, Coalition Warlord > Bot2; Grizzly Bears > Bot2)
+[Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+[T10 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

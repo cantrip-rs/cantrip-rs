@@ -1,0 +1,8 @@
+{
+  "name": "Radha, Coalition Warlord",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Creature — Elf Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Domain — Whenever Radha becomes tapped, another target creature you control gets +X/+X until end of turn, where X is the number of basic land types among lands you control."
+}
