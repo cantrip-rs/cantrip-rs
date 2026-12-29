@@ -1,0 +1,6 @@
+{
+  "name": "Terra Eternal",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "All lands have indestructible."
+}
