@@ -1,0 +1,63 @@
+# Munda's Vanguard (3/3 Ally, {4}{W}) is cast on turn 9. Hada Freeblade (0/1, cast on turn 1, its may-counter accepted: 1/2) is on the battlefield.
+# On turn 11 the Vanguard's ability taps the Vanguard and Hada, and puts a +1/+1 counter on each creature Bot1 controls: Hada is 2/3, the Vanguard 4/4.
+
+[Bot1 Deck]
+Plains x5
+Hada Freeblade
+Munda's Vanguard
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hada Freeblade.Cast
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Munda's Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Munda's Vanguard.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Munda's Vanguard.Power = 4
+Bot1.Battlefield.Hada Freeblade.Power = 2
+Stack.Count = 0
