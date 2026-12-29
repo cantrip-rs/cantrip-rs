@@ -1,0 +1,39 @@
+# Atraxa's Fall: "Destroy target artifact, battle, enchantment, or creature with flying." Bot1 is refused Bot2's Forest and
+# Bot2, a player; the Mox Sapphire (an artifact that is not a creature) is destroyed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Atraxa's Fall
+Island x30
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Atraxa's Fall.Cast(Bot2.Battlefield.Forest)
+! Bot1.Hand.Atraxa's Fall.Cast(Bot2)
+Bot1.Hand.Atraxa's Fall.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Mox Sapphire = (absent)
+Bot2.Graveyard = Mox Sapphire
+Turn = 3

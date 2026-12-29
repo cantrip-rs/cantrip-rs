@@ -1,0 +1,6 @@
+{
+  "name": "Atraxa's Fall",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact, battle, enchantment, or creature with flying."
+}

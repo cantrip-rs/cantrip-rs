@@ -1,0 +1,36 @@
+# Atraxa's Fall: "Destroy target artifact, battle, enchantment, or creature with flying." Bot2's Invasion of Zendikar, a battle, is
+# destroyed. Destroyed is not defeated: with defense counters still on it, it goes to the graveyard and is not cast transformed.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Atraxa's Fall
+Island x30
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Invasion of Zendikar
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Invasion of Zendikar.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Atraxa's Fall.Cast(Bot2.Battlefield.Invasion of Zendikar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Invasion of Zendikar = (absent)
+Bot2.Graveyard = Invasion of Zendikar; Black Lotus
+Turn = 3
