@@ -1,0 +1,8 @@
+{
+  "name": "Gwenna, Eyes of Gaea",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Elf Druid Scout",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}: Add two mana in any combination of colors. Spend this mana only to cast creature spells or activate abilities of creature sources.\nWhenever you cast a creature spell with power 5 or greater, put a +1/+1 counter on Gwenna and untap it."
+}

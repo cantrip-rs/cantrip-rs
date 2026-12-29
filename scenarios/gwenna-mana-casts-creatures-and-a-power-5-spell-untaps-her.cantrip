@@ -1,0 +1,70 @@
+# Gwenna's mana can't cast Lightning Bolt, casts a creature and pays a creature card's ability in the graveyard. A power 4
+# creature spell does nothing; Steel Leaf Champion (power 5) puts a +1/+1 counter on her and untaps her.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gwenna, Eyes of Gaea
+Reassembling Skeleton
+Alpine Grizzly
+Lightning Bolt
+Steel Leaf Champion
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gwenna, Eyes of Gaea.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Reassembling Skeleton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reassembling Skeleton)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Activate
+Bot1.Colors(Black; Red)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Graveyard.Reassembling Skeleton.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reassembling Skeleton.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Alpine Grizzly.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Activate
+Bot1.Colors(Green; Green)
+Bot1.Hand.Steel Leaf Champion.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gwenna, Eyes of Gaea.Tapped = false
+? Bot1.Battlefield.Gwenna, Eyes of Gaea.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Steel Leaf Champion.Power = 5
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Power = 3
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Types = Creature
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Supertypes = Legendary
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Subtypes = Druid; Elf; Scout
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Toughness = 4

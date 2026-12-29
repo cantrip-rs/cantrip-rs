@@ -1,0 +1,34 @@
+# Maro's power is the cards in its controller's hand as it is on the stack (CR 604.3): five, so casting it, paid partly with
+# Gwenna's mana, puts a counter on her and untaps her.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gwenna, Eyes of Gaea
+Maro
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gwenna, Eyes of Gaea.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Activate
+Bot1.Colors(Green; Green)
+Bot1.Hand.Maro.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gwenna, Eyes of Gaea.Tapped = false
+Bot1.Hand.Count = 5
