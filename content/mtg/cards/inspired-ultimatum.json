@@ -1,0 +1,6 @@
+{
+  "name": "Inspired Ultimatum",
+  "manaCost": "{U}{U}{R}{R}{R}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Target player gains 5 life, Inspired Ultimatum deals 5 damage to any target, then you draw five cards."
+}
