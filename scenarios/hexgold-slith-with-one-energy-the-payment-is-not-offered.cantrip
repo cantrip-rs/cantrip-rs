@@ -1,0 +1,34 @@
+# Aether Hub uses two of Bot1's three energy for mana, which leaves one: one short.
+
+[Bot1 Deck]
+Black Lotus
+Hexgold Slith
+Aether Hub
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aether Hub.Play
+Bot1.Hand.Hexgold Slith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+Bot1.Battlefield.Aether Hub.Activate(Color: Red; Ability: Pay)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Aether Hub.Activate(Color: Red; Ability: Pay)
+? Bot1.Energy = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hexgold Slith > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Energy = 1
+
+[Expect]
+Bot1.Battlefield.Hexgold Slith.Keywords = (absent)

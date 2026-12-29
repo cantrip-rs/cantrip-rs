@@ -1,0 +1,8 @@
+{
+  "name": "Hexgold Slith",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Slith",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, it gains first strike until end of turn.\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it."
+}
