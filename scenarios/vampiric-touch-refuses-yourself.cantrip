@@ -1,0 +1,23 @@
+# Vampiric Touch targets an opponent or planeswalker only. Bot1 tries to target itself with Black Lotus mana and the cast is refused;
+# both players stay at 20.
+
+[Bot1 Deck]
+Black Lotus
+Vampiric Touch
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Vampiric Touch.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
