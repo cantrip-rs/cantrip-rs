@@ -1,0 +1,6 @@
+{
+  "name": "Debt to the Deathless",
+  "manaCost": "{X}{W}{W}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent loses two times X life. You gain life equal to the life lost this way."
+}

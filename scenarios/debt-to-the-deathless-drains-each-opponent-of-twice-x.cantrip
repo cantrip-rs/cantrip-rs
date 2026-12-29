@@ -1,0 +1,38 @@
+# Debt to the Deathless with X = 2 and two opponents: each would lose 4, but Bloodletter of Aclazotz makes it 8 each, and the
+# caster gains the 16 life really lost.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Bloodletter of Aclazotz
+Debt to the Deathless
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodletter of Aclazotz.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Debt to the Deathless.Cast(X: 2)
+
+[Expect]
+Bot1.Life = 36
+Bot2.Life = 12
+Bot3.Life = 12
+Bot1.Mana =
