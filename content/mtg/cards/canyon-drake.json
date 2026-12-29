@@ -1,0 +1,11 @@
+{
+  "name": "Canyon Drake",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Drake",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\n{1}, Discard a card at random: This creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
