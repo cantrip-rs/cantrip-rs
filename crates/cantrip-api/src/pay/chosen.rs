@@ -125,17 +125,37 @@ pub static EXILE: PayRule = PayRule {
 /// permanents there are to tap (`most`).
 pub static TAP: PayRule = PayRule {
     does: Does::new(Act::Tap, Zones::BATTLEFIELD, Zones::NONE).counting(),
-    takes: |q, p| {
-        let mut from = permanents(q, p);
-        from.retain(|&id| !q.obj(id).tapped && !p.tapped_by_others().contains(&id));
-        take(p, from, "")
-    },
+    takes: |q, p| take(p, untapped(q, p), ""),
     pay: |g, p, chosen| Ok(pay_with(g, p, PermanentAction::Tap, chosen)),
     words: |_, p| format!("Tap {}", permanents_words(p.n)),
     governs: "the number of permanents you tap",
     most: PayRule::COUNTS,
     ..PayRule::NOTHING
 };
+
+/// "Tap an untapped [permanent] you control" as a cost paid any number of times (CR 702.56a, a replicate cost: Exterminate!), all of
+/// it as one payment: as many as the payer chooses as the cost is paid of those `TAP` could tap, one at least, which its number says
+/// (`PayPart::n`, 1), each of them one time the cost was paid. A choice of none pays nothing, and the action is taken back (CR 734.1).
+pub static TAP_ONE_OR_MORE: PayRule = PayRule {
+    does: Does::new(Act::Tap, Zones::BATTLEFIELD, Zones::NONE).counting(),
+    takes: |q, p| {
+        let from = untapped(q, p);
+        let rule = Selection::new(Count::UpTo(u32::try_from(from.len()).unwrap_or(u32::MAX)));
+        Take { from, rule, slots: Vec::new() }
+    },
+    able: |q, p| untapped(q, p).len() >= p.n as usize,
+    pay: |g, p, chosen| Ok(if chosen.len() < p.n as usize { None } else { pay_with(g, p, PermanentAction::Tap, chosen) }),
+    words: |_, _| "Tap one or more untapped permanents".into(),
+    ..PayRule::NOTHING
+};
+
+/// The permanents "tap an untapped [permanent] you control" may tap: those of `permanents` that are untapped and that no other part
+/// of the cost taps.
+fn untapped(q: &dyn Query, p: &Payment) -> Vec<ObjectId> {
+    let mut from = permanents(q, p);
+    from.retain(|&id| !q.obj(id).tapped && !p.tapped_by_others().contains(&id));
+    from
+}
 
 /// "Untap N tapped [permanents] you control" (CR 118.3, 701.26b): not the {Q} symbol (CR 107.6), so a creature that came under
 /// its controller's control this turn may be untapped for it. None that something keeps from becoming untapped

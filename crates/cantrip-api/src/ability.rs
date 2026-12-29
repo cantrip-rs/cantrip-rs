@@ -142,6 +142,12 @@ pub const fn tap_untapped(n: u32, filter: ObjectFilter) -> Cost {
     Cost::tap_untapped(n, filter)
 }
 
+/// "Tap an untapped [permanent] you control" paid one or more times at once, nothing announced: as many as the payer chooses as the
+/// cost is paid (`pay::chosen::TAP_ONE_OR_MORE`: Exterminate!'s replicate cost).
+pub const fn tap_one_or_more(filter: ObjectFilter) -> Cost {
+    Cost { parts: crate::pay::PayParts::one_filtered(&crate::pay::chosen::TAP_ONE_OR_MORE, 1, filter), ..Cost::NONE }
+}
+
 /// "Untap N tapped [permanents] you control" (CR 118.3, 701.26b): not the {Q} symbol.
 pub const fn untap_tapped(n: u32, filter: ObjectFilter) -> Cost {
     Cost::untap_tapped(n, filter)
