@@ -1,0 +1,72 @@
+# Sedris, the Traitor King grants unearth {2}{B} only to creature cards in ITS CONTROLLER's graveyard (CR 702.84, "your graveyard"). Bot1 casts
+# Sedris on turn 5. Bot2's Acolyte of Xathrid, Bolted by Bot1 on turn 3, is in Bot2's own graveyard. On turn 6 Bot2 has three Swamps untapped,
+# enough for {2}{B}, but the unearth is refused: Bot2 does not control Sedris, so the creature in Bot2's graveyard has no unearth ability.
+# A rule that grants it to the card's owner would allow the unearth.
+
+[Bot1 Deck]
+Sedris, the Traitor King
+Lightning Bolt
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Acolyte of Xathrid
+Swamp
+Swamp
+Swamp
+Swamp
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Acolyte of Xathrid.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Acolyte of Xathrid)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sedris, the Traitor King.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+! Bot2.Graveyard.Acolyte of Xathrid.Activate(Ability: Unearth)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Acolyte of Xathrid
+Bot1.Graveyard = Lightning Bolt

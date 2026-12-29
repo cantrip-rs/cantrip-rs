@@ -1,0 +1,55 @@
+# Sedris, the Traitor King {3}{U}{B}{R}: creature cards in your graveyard have unearth {2}{B}. Memnite is Bolted on turn 1 and Sedris is
+# cast on turn 5 with all six sources. On turn 7 both black sources (Mox Jet, Swamp) are tapped into the pool, which empties at the phase
+# change: the five untapped sources are Mox Sapphire, Mox Ruby, two Islands and a Mountain, with no black. The unearth {2}{B} is refused
+# (CR 601.2h), although {2}{U} or {2}{R} would be payable from them; Memnite stays in the graveyard.
+
+[Bot1 Deck]
+Sedris, the Traitor King
+Memnite
+Lightning Bolt
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sedris, the Traitor King.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+[T7 Bot1.Main2]
+! Bot1.Graveyard.Memnite.Activate(Ability: Unearth; Mana: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Memnite; Lightning Bolt
