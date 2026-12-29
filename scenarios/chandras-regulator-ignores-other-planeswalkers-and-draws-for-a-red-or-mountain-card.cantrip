@@ -1,0 +1,73 @@
+# Chandra's Regulator: Ajani Goldmane is no Chandra and Bot2's Chandra is not yours to activate; neither sets it off (CR
+# 606.2). For {1}, {T}, discard a Mountain card or a red card: not Island, nor the white Swords to Plowshares, but Shock,
+# then on turn 3 a Mountain. The mana is paid exactly.
+
+[Bot1 Deck]
+Black Lotus
+Chandra's Regulator
+Black Lotus
+Mox Pearl
+Ajani Goldmane
+Shock
+Swords to Plowshares
+Mountain
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Chandra, Novice Pyromancer
+Island x20
+
+[Variant]
+Bot1: hand 12; maximum 12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra's Regulator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+Bot1.Battlefield.Chandra's Regulator.Activate
+! Bot1.Choose(Island)
+! Bot1.Choose(Swords to Plowshares)
+Bot1.Choose(Shock)
+? Bot1.Mana =
+? Bot1.Battlefield.Chandra's Regulator.Tapped = true
+? Bot1.Hand.Count = 9
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 10
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Goldmane.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: 2 life)
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Chandra, Novice Pyromancer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Chandra, Novice Pyromancer.Activate(Bot1; Ability: 2 damage)
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Chandra's Regulator.Activate
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Mountain; Black Lotus; Shock; Black Lotus
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 7

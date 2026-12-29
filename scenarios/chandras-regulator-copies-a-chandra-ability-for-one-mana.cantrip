@@ -1,0 +1,71 @@
+# Chandra's Regulator: Chandra, Novice Pyromancer's -2 aimed at Bot2, {1} is paid and the copy given Memnite (CR 707.10c);
+# the pool is then empty. On turn 3 Chandra Nalaar's +1 is not paid for, and only the original deals damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Chandra, Novice Pyromancer
+Black Lotus
+Chandra's Regulator
+Black Lotus
+Mox Pearl
+Mox Jet
+Chandra Nalaar
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra's Regulator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chandra, Novice Pyromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chandra, Novice Pyromancer.Activate(Bot2; Ability: 2 damage)
+? Stack.Count = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chandra Nalaar.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Chandra Nalaar.Activate(Bot2; Ability: 1 damage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Chandra Nalaar.Counters.Loyalty = 7
