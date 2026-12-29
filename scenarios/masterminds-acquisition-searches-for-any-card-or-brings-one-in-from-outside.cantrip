@@ -1,0 +1,54 @@
+# Mastermind's Acquisition's two modes (CR 700.2): the first finds any card of the library, puts it into hand unrevealed and
+# shuffles; the second puts a card Bot1 owns outside the game - its sideboard - into hand, unrevealed (CR 400.11b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mastermind's Acquisition
+Mastermind's Acquisition
+Island x3
+Lightning Bolt
+Island x10
+
+[Bot1 Sideboard]
+Hill Giant
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Bot2 Sideboard]
+Serra Angel
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mastermind's Acquisition.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lightning Bolt)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mastermind's Acquisition.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Serra Angel)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot1.Sideboard = Hill Giant
+Bot1.Searches = 1
+Bot1.Shuffles = 1

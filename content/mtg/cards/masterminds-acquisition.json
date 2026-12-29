@@ -1,0 +1,6 @@
+{
+  "name": "Mastermind's Acquisition",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Search your library for a card, put it into your hand, then shuffle.\n• Put a card you own from outside the game into your hand."
+}
