@@ -73,10 +73,9 @@ def main():
         sys.exit("card-coverage: cargo metadata failed")
     target_dir = json.loads(metadata.stdout)["target_directory"]
     coverage_dir = os.path.join(target_dir, "llvm-cov-target")
-    clean = subprocess.run(["cargo", "llvm-cov", "clean", "--workspace"], cwd=ROOT, capture_output=True, text=True)
-    if clean.returncode != 0:
-        sys.stdout.write(clean.stdout[-4000:] + clean.stderr[-4000:])
-        sys.exit("card-coverage: could not clear previous coverage profiles")
+    # Only the profiles of earlier runs go: `cargo llvm-cov clean` would throw the instrumented build away too, minutes for each card.
+    for old in glob.glob(os.path.join(coverage_dir, "*.profraw")):
+        os.remove(old)
     run = subprocess.run(
         ["cargo", "llvm-cov", "run", "--profile", "cards", "--dep-coverage", "cantrip-cards", "-p", "cantrip-script", "--bin", "corpus",
          "--no-report", "--", "--card", name],
