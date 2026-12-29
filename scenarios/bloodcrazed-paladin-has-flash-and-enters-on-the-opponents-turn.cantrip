@@ -1,0 +1,32 @@
+# Bloodcrazed Paladin ({1}{B}, flash) is cast on turn 2 during Bot2's turn, paid with Mox Jet (B) and a Swamp (1). No creature died this turn, so it
+# enters with no counter and is a 1/1. The cast is only legal because of flash.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Bloodcrazed Paladin
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bloodcrazed Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodcrazed Paladin.Power = 1
+Bot1.Battlefield.Bloodcrazed Paladin.Toughness = 1
+Stack.Count = 0

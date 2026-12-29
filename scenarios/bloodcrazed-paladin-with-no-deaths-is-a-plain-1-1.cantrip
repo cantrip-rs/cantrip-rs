@@ -1,0 +1,33 @@
+# Bloodcrazed Paladin (1/1 flash, {1}{B}) cast on turn 3 when no creature has died this turn: it enters with no counter and is a 1/1.
+
+[Bot1 Deck]
+Swamp x2
+Bloodcrazed Paladin
+Swamp x5
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Bloodcrazed Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodcrazed Paladin.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bloodcrazed Paladin.Power = 1
+Stack.Count = 0
