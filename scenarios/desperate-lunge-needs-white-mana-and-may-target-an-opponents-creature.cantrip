@@ -1,0 +1,36 @@
+# Desperate Lunge costs {1}{W}: two black mana are refused (Mana: short); with one white beside them it is cast and one black is left.
+# It takes any creature: Bot2's Memnite becomes 3/3, and Bot1, not Bot2, gains 2 (20 -> 22).
+
+[Bot1 Deck]
+Mox Jet x2
+Mox Pearl
+Desperate Lunge
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Desperate Lunge.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Desperate Lunge.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 3
