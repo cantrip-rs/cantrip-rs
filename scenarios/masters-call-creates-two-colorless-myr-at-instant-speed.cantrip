@@ -1,0 +1,41 @@
+# Master's Call is an instant: Bot1 casts it on Bot2's turn for {2}{W} (two Moxen and a Mox Pearl), and two 1/1 Myr tokens,
+# artifact creatures with no color, arrive under Bot1's control (CR 111.1, 701.7a).
+
+[Bot1 Deck]
+Master's Call
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Master's Call.Cast
+? Bot1.Mana =
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Myr Token#1.Power = 1
+Bot1.Battlefield.Myr Token#1.Toughness = 1
+Bot1.Battlefield.Myr Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Myr Token#1.Subtypes = Myr
+Bot1.Battlefield.Myr Token#1.Colors = (absent)
+Bot1.Battlefield.Myr Token#2.Power = 1
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Master's Call
