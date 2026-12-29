@@ -1,0 +1,34 @@
+# "If a creature would die this turn, exile it instead" (CR 611.2c): Bot1's Memnite enters after Cry of the Carnarium has
+# resolved, so it does not get -2/-2 and stays 1/1, but it is exiled when Lightning Bolt kills it.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Memnite
+Lightning Bolt
+Cry of the Carnarium
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cry of the Carnarium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile = Memnite
+Bot1.Graveyard = Lightning Bolt; Cry of the Carnarium; Black Lotus
