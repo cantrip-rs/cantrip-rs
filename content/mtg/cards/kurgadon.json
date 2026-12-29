@@ -1,0 +1,8 @@
+{
+  "name": "Kurgadon",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a creature spell with mana value 6 or greater, put three +1/+1 counters on this creature."
+}

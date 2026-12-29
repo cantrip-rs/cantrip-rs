@@ -1,0 +1,45 @@
+# Kurgadon: Serra Angel, a creature spell with mana value 5, and a second Omniscience, mana value 10 but no creature, do not trigger it.
+# Shivan Dragon, a creature spell with mana value 6, does.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Kurgadon
+Serra Angel
+Omniscience
+Shivan Dragon
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Kurgadon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Serra Angel.Cast(Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Omniscience.Cast(Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shivan Dragon.Cast(Ability: Without paying)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Kurgadon.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Kurgadon.Power = 6
+Stack.Count = 0
