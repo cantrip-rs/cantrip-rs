@@ -1,0 +1,8 @@
+{
+  "name": "Flaming Fist Officer",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Gnome Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another creature you control leaves the battlefield, put a +1/+1 counter on this creature."
+}
