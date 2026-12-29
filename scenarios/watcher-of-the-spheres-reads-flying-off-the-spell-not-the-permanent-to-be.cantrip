@@ -1,0 +1,59 @@
+# Watcher of the Spheres (the rulings). A second Watcher costs {W}{U}, with no generic to lose, and gives the first +1/+1, not itself. With Levitation
+# Bot1's creatures have flying on the battlefield, but Grizzly Bears is no spell with flying, and neither is Exalted Angel cast face down (CR 708.4): neither
+# costs less, with two Watchers there.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Levitation
+Mox Pearl
+Mox Sapphire
+Watcher of the Spheres
+Watcher of the Spheres
+Mox Emerald
+Exalted Angel
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Levitation)
+Bot2.Choose()
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Watcher of the Spheres.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Watcher of the Spheres.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Watcher of the Spheres#1.Power = 3
+? Bot1.Battlefield.Watcher of the Spheres#2.Power = 2
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Exalted Angel.Cast(Ability: Morph; Mana: short)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T7 Bot1.Main1]
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Hand.Count = 2
