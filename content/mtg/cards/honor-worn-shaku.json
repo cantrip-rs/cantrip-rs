@@ -1,0 +1,6 @@
+{
+  "name": "Honor-Worn Shaku",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C}.\nTap an untapped legendary permanent you control: Untap this artifact."
+}
