@@ -1,0 +1,45 @@
+# Makindi Shieldmate (0/3 Defender, {2}{W}): "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter on this
+# creature." On turn 3 Bot1 taps Mox Pearl (White), Mox Sapphire and Mox Jet for {2}{W} and casts it. Bot1 accepts the counter: a 1/4 with
+# one counter, still a Defender.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gleemox
+Makindi Shieldmate
+Expedition Envoy
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Makindi Shieldmate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Makindi Shieldmate.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Makindi Shieldmate.Power = 1
+Bot1.Battlefield.Makindi Shieldmate.Toughness = 4
+Bot1.Battlefield.Makindi Shieldmate.Keywords = Defender
