@@ -1,0 +1,53 @@
+# Tome Shredder exiles Show and Tell from Bot1's graveyard on turn 1. On turn 3 only Black Lotus is there, and a Shock lies in Bot2's
+# graveyard: the cost can't be paid. Once Bot1's own Shock is in the graveyard it can.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Tome Shredder
+Shock
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Tome Shredder.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tome Shredder.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Show and Tell = (absent)
+? Bot1.Battlefield.Tome Shredder.Tapped = true
+? Bot1.Battlefield.Tome Shredder.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tome Shredder.Activate(Cost: short)
+Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tome Shredder.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Tome Shredder.Counters.PlusOnePlusOne = 2
+Stack.Count = 0

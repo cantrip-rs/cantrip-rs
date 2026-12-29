@@ -1,0 +1,56 @@
+# Tome Shredder (2/2, {2}{R}, Haste) is cast on turn 7 and attacks at once: haste lets a creature attack the turn it enters
+# (CR 302.6, 702.10b). Bot2 has no creatures, so the 2 damage goes through: Bot2 goes from 20 to 18. Its {T} ability is not used.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Mountain
+Tome Shredder
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Tome Shredder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Tome Shredder > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Tome Shredder.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0

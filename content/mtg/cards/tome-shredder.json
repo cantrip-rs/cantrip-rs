@@ -1,0 +1,11 @@
+{
+  "name": "Tome Shredder",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Wolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\n{T}, Exile an instant or sorcery card from your graveyard: Put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Haste"
+  ]
+}
