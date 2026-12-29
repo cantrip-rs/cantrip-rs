@@ -1,0 +1,33 @@
+# One past the limit: at 6 life a gain of 3 is 3 (CR 614.1a).
+
+[Life]
+Bot1: 6
+
+[Bot1 Deck]
+Black Lotus
+Phial of Galadriel
+Mox Pearl
+Healing Salve
+Plains x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phial of Galadriel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 9

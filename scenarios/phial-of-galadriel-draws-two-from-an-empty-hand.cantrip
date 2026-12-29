@@ -1,0 +1,38 @@
+# The hand is empty as Ancestral Recall resolves. The first card of "draw three" is replaced by two; the other two draws meet a
+# hand with cards in it and are not (CR 121.2, the ruling): four cards, not three or six. Phial's mana ability pays {1}.
+
+[Bot1 Deck]
+Black Lotus
+Phial of Galadriel
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phial of Galadriel.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Phial of Galadriel.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Phial of Galadriel.Types = Artifact
+Bot1.Battlefield.Phial of Galadriel.Supertypes = Legendary

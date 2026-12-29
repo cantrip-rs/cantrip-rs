@@ -1,0 +1,60 @@
+# Two Phials under Mirror Gallery. Bot1's draw for turn 5 with an empty hand is three cards: one Phial makes it two draws, the other the
+# first of those two, and the second meets a hand with cards in it (CR 614.5, the ruling). At 5 life a gain of 3 is 12 (the ruling).
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Sol Ring
+Phial of Galadriel
+Phial of Galadriel
+Mirror Gallery
+Island
+Healing Salve
+Island x18
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Mirror Gallery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phial of Galadriel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Phial of Galadriel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Hand = Healing Salve; Island; Island
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Library.Count = 16
