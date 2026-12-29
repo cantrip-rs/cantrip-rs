@@ -1,0 +1,53 @@
+# Arc Mage: "{2}{R}, {T}, Discard a card: This creature deals 2 damage divided as you choose among one or two targets." On turn 3 Bot1
+# cannot choose no target ("You can't choose zero targets", the 2004-10-04 ruling). It divides 1 to Bot2 and 1 to itself, the player
+# (CR 601.2d): both are at 19. The mana is two Moxes and a Mountain.
+
+[Bot1 Deck]
+Mox Ruby x2
+Black Lotus
+Arc Mage
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Arc Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Arc Mage.Activate
+! Bot1.Divide()
+Bot1.Divide(Bot1: 1; Bot2: 1)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Hand.Count = 2
