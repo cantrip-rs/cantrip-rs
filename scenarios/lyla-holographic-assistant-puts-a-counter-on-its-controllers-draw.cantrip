@@ -1,0 +1,38 @@
+# Lyla, Holographic Assistant ({3}{U}, 2/2): "Whenever you draw a card, put a +1/+1 counter on target creature." On turn 1 Bot1
+# pays {3}{U} with Black Lotus (blue) and Mox Sapphire, and Lyla is the only creature. Bot1 draws on turn 3, so Lyla's trigger
+# targets Lyla and puts one counter on her (3/3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Lyla, Holographic Assistant
+Island
+Island
+Forest
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lyla, Holographic Assistant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lyla, Holographic Assistant.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Lyla, Holographic Assistant.Power = 3
+Bot1.Battlefield.Lyla, Holographic Assistant.Toughness = 3

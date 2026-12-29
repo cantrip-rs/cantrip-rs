@@ -1,0 +1,50 @@
+# Lyla, Holographic Assistant: Ancestral Recall draws three cards one at a time (CR 121.2), so "whenever you draw a card" triggers three
+# times, and Lyla, the only creature, gets three counters: a 5/5 on turn 1. Aimed at Bot2 the next Ancestral Recall triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Lyla, Holographic Assistant
+Ancestral Recall
+Ancestral Recall
+Island
+Black Lotus
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lyla, Holographic Assistant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lyla, Holographic Assistant.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lyla, Holographic Assistant.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lyla, Holographic Assistant.Counters.PlusOnePlusOne = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 10
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Lyla, Holographic Assistant.Power = 5
+Bot1.Battlefield.Lyla, Holographic Assistant.Toughness = 5
