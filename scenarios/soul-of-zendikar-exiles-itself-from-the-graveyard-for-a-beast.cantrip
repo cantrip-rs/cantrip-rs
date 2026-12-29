@@ -1,0 +1,73 @@
+# "{3}{G}{G}, Exile this card from your graveyard: Create a 3/3 green Beast creature token." (CR 602.2, 113.6m, 111.1). Soul of
+# Zendikar costs {4}{G}{G}: on turn 3 Bot1 plays Mountain and casts it with six non-white sources, and Bot2's Murder destroys it
+# on turn 4. On turn 5 Forest, Mox Emerald, Mox Ruby, Mox Jet and Mox Sapphire pay {3}{G}{G} exactly, the card is exiled as the
+# cost, and a 3/3 green Beast enters.
+
+[Bot1 Deck]
+Soul of Zendikar
+Forest
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Murder
+Mox Jet
+Mox Pearl
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Soul of Zendikar.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Soul of Zendikar)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Soul of Zendikar.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Soul of Zendikar
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Beast Token.Token = true
+Bot1.Battlefield.Beast Token.Power = 3
+Bot1.Battlefield.Beast Token.Toughness = 3
+Bot1.Battlefield.Beast Token.Colors = Green
+Bot1.Battlefield.Beast Token.Subtypes = Beast
+Stack.Count = 0
