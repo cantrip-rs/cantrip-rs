@@ -1,0 +1,33 @@
+# Equal is not more (the card's ruling, CR 608.2c): each player controls one land, so Gift of Estates does nothing - no search,
+# no shuffle - and goes to the graveyard.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Gift of Estates
+Island x4
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gift of Estates.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search
+
+[Expect]
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot1.Graveyard = Gift of Estates
