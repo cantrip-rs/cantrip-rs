@@ -1,0 +1,31 @@
+# Bot1 targets itself with Plagiarize: it skips each draw and draws a card instead, once for each (CR 614.5). Vision
+# Skeins gives it two cards: 3 left in hand and 2 drawn.
+
+[Bot1 Deck]
+Black Lotus x2
+Plagiarize
+Vision Skeins
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Plagiarize.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vision Skeins.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 9

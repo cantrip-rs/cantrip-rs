@@ -1,0 +1,44 @@
+# Three players. Bot1 casts Plagiarize on Bot2, then Vision Skeins: Bot1 draws its own two cards and Bot2's two, Bot2
+# draws none and Bot3, who wasn't the target, two. Bot1 had four cards left and has eight. On turn 2 the effect has
+# ended and Bot2 draws a card.
+
+[Bot1 Deck]
+Black Lotus x2
+Plagiarize
+Vision Skeins
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Plagiarize.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 5
+Bot1.Hand.Vision Skeins.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 8
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 9
+? Bot2.Library.Count = 13
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Hand.Count = 8
