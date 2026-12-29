@@ -2544,8 +2544,9 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                 }
             }
             // Each of these abilities triggered on this kind of event (`PendingTrigger::cause`).
+            let entering = matches!(event, Event::ZoneChange { to, .. } if to.is(ZoneKind::Battlefield));
             for (trigger, _, _) in &mut found[from..] {
-                trigger.cause.get_or_insert(cantrip_state::TriggerCause { kind: mask.bit(), about_source: event.is_about(trigger.source) });
+                trigger.cause.get_or_insert(cantrip_state::TriggerCause { kind: mask.bit(), about_source: event.is_about(trigger.source), entering });
             }
         }
         (found, delayed_found)
