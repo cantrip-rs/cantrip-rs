@@ -1,0 +1,41 @@
+# Baleful Stare reveals Bot2's hand. Mountain and Stomping Ground (a Mountain Forest) are Mountains, Lightning Bolt and the red and
+# white Boros Charm are red cards; Forest and Opt are neither. Four cards.
+
+[Variant]
+Bot1: hand 4; maximum 40
+Bot2: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Baleful Stare
+Island x20
+
+[Bot2 Deck]
+Mountain
+Stomping Ground
+Lightning Bolt
+Boros Charm
+Forest
+Opt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Baleful Stare.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Library.Count = 16
+Bot2.Revealed = Boros Charm; Forest; Lightning Bolt; Mountain; Opt; Stomping Ground
+Bot1.Revealed = (absent)
+Bot2.Hand.Count = 6

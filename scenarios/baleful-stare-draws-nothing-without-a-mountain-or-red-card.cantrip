@@ -1,0 +1,27 @@
+# Baleful Stare with an opponent whose hand holds no Mountain and no red card draws nothing. Bot2's hand after its turn-2 land is all
+# Islands. Library: 21 cards, 7 opening, natural draw on turn 3 leaves 13.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Baleful Stare
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Baleful Stare.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 13
+Bot1.Graveyard.Count = 2

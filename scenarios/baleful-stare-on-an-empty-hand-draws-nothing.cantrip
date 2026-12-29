@@ -1,0 +1,31 @@
+# Bot2 starts with no hand, draws a Mountain on turn 2 and plays it. Baleful Stare then finds an empty hand: there is nothing to reveal and
+# no card is drawn (CR 121.1), whatever Mountains Bot2 has on the battlefield. Library: 21 cards, 7 opening, natural draw on turn 3 leaves 13.
+
+[Variant]
+Bot2: hand 0
+
+[Bot1 Deck]
+Island
+Black Lotus
+Baleful Stare
+Island x18
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Baleful Stare.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 0
+Bot1.Library.Count = 13
+Bot1.Graveyard.Count = 2
