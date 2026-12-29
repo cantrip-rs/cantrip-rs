@@ -1,0 +1,61 @@
+# Scorching Lava: "if this spell was kicked, that creature can't be regenerated this turn" (CR 701.19c, 702.33d). Welding Jar
+# gives each Ornithopter (0/2) a shield in response. The unkicked Lava's 2 damage leaves the first regenerated and tapped; the
+# kicked one's shield does not apply, so the second is exiled.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Scorching Lava
+Scorching Lava
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Welding Jar
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Scorching Lava.Cast(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar#1.Activate(Bot2.Battlefield.Ornithopter#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter#1.Tapped = true
+? Bot2.Battlefield.Ornithopter#2.Tapped = false
+? Exile.Count = 0
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Scorching Lava.Cast(Bot2.Battlefield.Ornithopter#2; Kicked: 1)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Ornithopter#2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Ornithopter
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Welding Jar; Welding Jar
