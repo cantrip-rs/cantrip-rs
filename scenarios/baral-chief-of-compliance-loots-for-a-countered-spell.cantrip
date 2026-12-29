@@ -1,0 +1,86 @@
+# Baral: Mana Leak costs {U} ({1} less, the coloured mana kept) and Divination {1}{U}. Countering the opponent's Lightning
+# Bolt with Mana Leak lets you draw, then discard; your ward's trigger countering a second Bolt triggers it too, and there you
+# decline; the opponent's Counterspell countering your Divination does not (CR 601.2f, 701.6a, 603.2).
+
+[Bot1 Deck]
+Baral, Chief of Compliance
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mana Leak
+Toadstool Admirer
+Divination
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Baral, Chief of Compliance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Baral, Chief of Compliance)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Leak.Cast(Lightning Bolt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+? Bot1.Graveyard.Count = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Toadstool Admirer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Toadstool Admirer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot1.Pass
+Bot1.Decline
+? Bot1.Graveyard.Count = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Divination)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Toadstool Admirer.Damage = 0
+Bot1.Graveyard.Count = 4
