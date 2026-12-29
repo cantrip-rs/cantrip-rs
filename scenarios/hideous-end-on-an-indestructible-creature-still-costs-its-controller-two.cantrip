@@ -1,0 +1,51 @@
+# Hideous End ({1}{B}{B}): three mana with one black is refused. Bot2's Memnite is indestructible under Darksteel
+# Plate and stays (CR 702.12b); its controller loses the 2 life all the same.
+
+[Bot1 Deck]
+Hideous End
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Mox Pearl
+Black Lotus
+Darksteel Plate
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Plate.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Darksteel Plate.Activate(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Hideous End.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hideous End.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Black Lotus
