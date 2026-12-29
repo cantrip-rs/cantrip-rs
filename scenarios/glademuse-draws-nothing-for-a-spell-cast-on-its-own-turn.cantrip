@@ -1,0 +1,37 @@
+# Glademuse, creature {2}{G}: "if it's not their turn". On Bot2's own turn 4, with Glademuse on Bot1's battlefield, Bot2 casts Memnite. It is
+# Bot2's turn, so Glademuse does not draw for Bot2. Bot2's library: 20 cards, 7 opening, draws on turns 2 and 4 leave 11.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Island
+Glademuse
+Headstone
+Swamp
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glademuse.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Library.Count = 11

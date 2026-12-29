@@ -1,0 +1,59 @@
+# Bot2 casts Opt on Bot1's turn: Glademuse triggers and Bot2, not Bot1, draws. Its ability resolves before the spell, and Bot1's
+# Counterspell on Opt does not stop it.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Glademuse
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Opt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Glademuse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 19
+? Bot2.Library.Count = 19
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Opt.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Stack.Opt)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Opt
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Library.Count = 19
+Bot2.Library.Count = 18

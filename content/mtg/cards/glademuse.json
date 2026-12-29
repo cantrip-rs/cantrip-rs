@@ -1,0 +1,8 @@
+{
+  "name": "Glademuse",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever a player casts a spell, if it's not their turn, that player draws a card."
+}
