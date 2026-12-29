@@ -1,0 +1,8 @@
+{
+  "name": "Ulvenwald Observer",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Treefolk",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Whenever a creature you control with toughness 4 or greater dies, draw a card."
+}

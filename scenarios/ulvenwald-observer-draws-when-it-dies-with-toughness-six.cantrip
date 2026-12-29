@@ -1,0 +1,35 @@
+# Ulvenwald Observer ({4}{G}{G}, a 6/6): Bot1 taps two Black Lotus for six green mana and casts it. Its own death is a creature Bot1 controls
+# with toughness 4 or greater (its toughness as it last was, 6), so its trigger draws a card. Bot1 taps the third Lotus for black and kills
+# the Observer with Doom Blade (CR 700.4, 603.10a).
+
+[Bot1 Deck]
+Ulvenwald Observer
+Doom Blade
+Black Lotus x3
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ulvenwald Observer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ulvenwald Observer.Toughness = 6
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Doom Blade.Cast(Bot1.Battlefield.Ulvenwald Observer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = 
+Bot1.Graveyard.Count = 5
+Bot1.Hand.Count = 3
