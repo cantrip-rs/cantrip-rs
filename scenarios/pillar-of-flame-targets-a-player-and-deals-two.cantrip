@@ -1,0 +1,30 @@
+# Pillar of Flame deals 2 damage to any target, here Bot2 the player: 20 life becomes 18. No creature is dealt damage, so
+# nothing is exiled.
+
+[Bot1 Deck]
+Pillar of Flame
+Lightning Bolt
+Mountain x5
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pillar of Flame.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Exile.Count = 0
