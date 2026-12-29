@@ -1,0 +1,58 @@
+# Bonus Round: this turn a player's own instant is copied by the player who cast it, who may choose new targets (CR 707.10c).
+# Bot1 aims the copy of Shock at itself (18); Bot2, answering with Lightning Bolt, controls the copy of that and keeps its
+# target (12). Memnite, no instant or sorcery, is not copied. On turn 4 it has ended: one Bolt (9).
+
+[Bot1 Deck]
+Black Lotus
+Bonus Round
+Mox Ruby
+Shock
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bonus Round.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot2.Target()
+? Stack.Lightning Bolt#1.Controller = Bot2
+[T4 Bot2.Main1]
+? Bot1.Life = 12
+? Bot2.Life = 18
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+
+[Expect]
+Bot1.Life = 9
+Bot2.Life = 18
