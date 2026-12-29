@@ -1,0 +1,68 @@
+# Galecaster Colossus: its ability taps an untapped Wizard as a cost (CR 602.2). After the Colossus taps itself on turn 13 to return
+# Bot2's Grizzly Bears, no Wizard is untapped, so the second activation is refused (CR 601.2h). Bot2's other Bears stays.
+
+[Bot1 Deck]
+Island
+Galecaster Colossus
+Island x18
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Forest x16
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T10 Bot2.Main1]
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T12 Bot2.Main1]
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Island#6.Activate
+Bot1.Battlefield.Island#7.Activate
+Bot1.Hand.Galecaster Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Galecaster Colossus.Activate(Bot2.Battlefield.Grizzly Bears#2)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Battlefield.Galecaster Colossus.Activate(Bot2.Battlefield.Grizzly Bears; Cost: short)
+
+[Expect]
+Turn = 13
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
