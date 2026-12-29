@@ -1,0 +1,55 @@
+# Cabal Slaver ({2}{B}) is controlled by Bot2. Bot2's Goblin Piker (2/1) deals combat damage to Bot1, so the damaged player (Bot1)
+# discards a card (Bot1 chooses Island). Bot2, the Slaver's controller, discards nothing: its Black Lotus is the only graveyard card.
+# Bot1 plays an Island on turns 3 and 5, so its hand is seven at each cleanup (CR 514.1); the Slaver's discard leaves six.
+
+[Bot1 Deck]
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Cabal Slaver
+Goblin Piker
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Cabal Slaver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Island
+Bot2.Graveyard = Black Lotus
