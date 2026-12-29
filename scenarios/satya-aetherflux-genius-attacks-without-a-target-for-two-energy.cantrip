@@ -1,0 +1,42 @@
+# Up to one target may be none: Bot1 chooses no creature, gets no token and still gets two energy. With menace Satya can't be blocked by one
+# creature (CR 702.111b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Satya, Aetherflux Genius
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Satya, Aetherflux Genius.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Satya, Aetherflux Genius > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Satya, Aetherflux Genius)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Battlefield = Island; Memnite; Mox Pearl; Mox Ruby; Mox Sapphire; Satya, Aetherflux Genius

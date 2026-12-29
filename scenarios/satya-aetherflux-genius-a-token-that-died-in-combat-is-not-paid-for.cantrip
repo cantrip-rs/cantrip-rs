@@ -1,0 +1,51 @@
+# The copy of Memnite is blocked by Bot2's Memnite and both die. At the end step there is no token to keep, so Bot1 isn't asked to pay, though a
+# mana value of 0 would cost no energy.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Satya, Aetherflux Genius
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Satya, Aetherflux Genius.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Satya, Aetherflux Genius > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Memnite#2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Island; Memnite; Mox Pearl; Mox Ruby; Mox Sapphire; Satya, Aetherflux Genius
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Energy = 2
+Bot2.Life = 17
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Island; Memnite; Mox Pearl; Mox Ruby; Mox Sapphire; Satya, Aetherflux Genius

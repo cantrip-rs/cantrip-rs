@@ -1,0 +1,42 @@
+# Bot2 returns Memnite, the only target, to Bot1's hand: the trigger doesn't resolve, so there is neither a token nor energy (CR 608.2b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Satya, Aetherflux Genius
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Satya, Aetherflux Genius.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Satya, Aetherflux Genius > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot2.Life = 17
+Bot1.Battlefield = Island; Mox Pearl; Mox Ruby; Mox Sapphire; Satya, Aetherflux Genius
