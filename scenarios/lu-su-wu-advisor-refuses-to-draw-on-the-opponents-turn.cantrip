@@ -1,0 +1,33 @@
+# Lu Su, Wu Advisor, creature {3}{U}{U}: "Activate only during your turn, before attackers are declared." On Bot2's turn 4 Bot1 tries to
+# tap Lu Su to draw, and the activation is refused. Lu Su is untapped and no card is drawn. Library: 21 cards, 7 opening, natural draws
+# on turns 3 and 5 leave 12.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Lu Su, Wu Advisor
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Lu Su, Wu Advisor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Lu Su, Wu Advisor.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Battlefield.Lu Su, Wu Advisor.Tapped = false
