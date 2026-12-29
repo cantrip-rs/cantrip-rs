@@ -1,0 +1,63 @@
+# Hunting Velociraptor (CR 702.76a): "Dinosaur spells you cast have prowl {2}{R}". Turn 3: before combat no prowl for Colossal
+# Dreadmaw ({4}{G}{G}); the Velociraptor's first-strike damage to Bot2 is a Dinosaur's, and then the Dreadmaw is cast for
+# {2}{R} off one Lotus. Turn 5: only the Goblin Piker deals damage - not a Dinosaur's, so no prowl for the second Dreadmaw, but
+# the changeling Woodland Changeling is a Dinosaur spell and a Goblin, and is cast for its prowl cost.
+
+[Bot1 Deck]
+Hunting Velociraptor
+Black Lotus
+Black Lotus
+Black Lotus
+Goblin Piker
+Colossal Dreadmaw
+Colossal Dreadmaw
+Woodland Changeling
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hunting Velociraptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+! Bot1.Hand.Colossal Dreadmaw.Cast(Ability: Prowl)
+Bot1.Attack(Hunting Velociraptor > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Colossal Dreadmaw.Cast(Ability: Prowl)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Attack(Goblin Piker > Bot2)
+[T5 Bot1.Main2]
+! Bot1.Hand.Colossal Dreadmaw.Cast(Ability: Prowl)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Woodland Changeling.Cast(Ability: Prowl)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Colossal Dreadmaw.Power = 6
+Bot1.Battlefield.Woodland Changeling.Power = 2
+Bot1.Battlefield.Hunting Velociraptor.Keywords = FirstStrike
+Bot1.Battlefield.Hunting Velociraptor.Subtypes = Dinosaur
+Bot1.Hand.Count = 1

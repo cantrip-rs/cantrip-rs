@@ -1,0 +1,50 @@
+# Hunting Velociraptor with Maskwood Nexus: Bot1's Latchkey Faerie is a Dinosaur spell too. After the Velociraptor's combat damage it
+# is cast for the prowl {2}{R} it was given, not its own {2}{U}, and "if its prowl cost was paid" is true: Bot1 draws a card (CR
+# 702.76a).
+
+[Bot1 Deck]
+Hunting Velociraptor
+Maskwood Nexus
+Latchkey Faerie
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hunting Velociraptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Maskwood Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hunting Velociraptor > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Latchkey Faerie.Cast(Ability: Prowl {2}{R})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot1.Battlefield.Latchkey Faerie.Power = 3

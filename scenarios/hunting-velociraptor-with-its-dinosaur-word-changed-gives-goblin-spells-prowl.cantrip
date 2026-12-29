@@ -1,0 +1,56 @@
+# Hunting Velociraptor (CR 612.2, 702.76a): Artificial Evolution changes "Dinosaur" to "Goblin" in its text. After the Goblin
+# Piker's combat damage a second Goblin Piker is castable for its prowl {2}{R}, and Colossal Dreadmaw, a Dinosaur, is not.
+
+[Bot1 Deck]
+Hunting Velociraptor
+Black Lotus
+Mox Sapphire
+Artificial Evolution
+Goblin Piker
+Goblin Piker
+Colossal Dreadmaw
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hunting Velociraptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Hunting Velociraptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Goblin)
+Bot1.Attack(Goblin Piker > Bot2)
+[T5 Bot1.Main2]
+! Bot1.Hand.Colossal Dreadmaw.Cast(Ability: Prowl)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast(Ability: Prowl)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Goblin Piker#2.Power = 2
+Bot1.Hand = Colossal Dreadmaw
