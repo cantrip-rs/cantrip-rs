@@ -1,0 +1,27 @@
+# Toil to Renown: "You gain 1 life for each tapped artifact, creature, and land you control." Mox Emerald and Mox Pearl are tapped to pay {1}{G},
+# so they count: Bot1 gains 2 (20 -> 22).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Toil to Renown
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Toil to Renown.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22

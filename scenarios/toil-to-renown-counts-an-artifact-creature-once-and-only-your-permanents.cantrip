@@ -1,0 +1,44 @@
+# Toil to Renown: Bot1's tapped permanents are Memnite (an artifact and a creature, tapped from attacking, counted once), Mox Emerald,
+# Mox Jet and an Island: 4 life (20 -> 24). Its untapped Mox Pearl and Bot2's tapped Diregraf Ghoul do not count.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Memnite
+Toil to Renown
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Diregraf Ghoul
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Diregraf Ghoul.Tapped = true
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Toil to Renown.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 19
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = true
