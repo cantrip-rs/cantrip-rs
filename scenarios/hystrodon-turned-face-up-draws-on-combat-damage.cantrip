@@ -1,0 +1,36 @@
+# CR 510.2, 603.2. Hystrodon, turned face up on turn 3, deals 3 combat damage to Bot2; Bot1 accepts the draw. Of 20
+# cards 7 were in the opening hand, one was drawn on turn 3 and one more now, so 11 are left.
+
+[Bot1 Deck]
+Hystrodon
+Black Lotus x2
+Forest
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Hystrodon.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hystrodon > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 11
+Stack.Count = 0
