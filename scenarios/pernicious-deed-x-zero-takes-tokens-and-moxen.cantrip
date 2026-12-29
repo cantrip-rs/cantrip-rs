@@ -1,0 +1,48 @@
+# Pernicious Deed with X = 0, the Deed already gone as the ability resolves: mana value 0 permanents go - the tokens of Raise
+# the Alarm (CR 202.3a; ruling) and the Moxen - while the Grizzly Bears (2) and the lands stay.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Pernicious Deed
+Raise the Alarm
+Grizzly Bears
+Forest x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pernicious Deed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pernicious Deed.Activate
+Bot1.Choose(Confirm X)
+? Bot1.Battlefield.Pernicious Deed = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Grizzly Bears

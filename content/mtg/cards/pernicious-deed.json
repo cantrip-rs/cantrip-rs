@@ -1,0 +1,6 @@
+{
+  "name": "Pernicious Deed",
+  "manaCost": "{1}{B}{G}",
+  "type": "Enchantment",
+  "oracleText": "{X}, Sacrifice this enchantment: Destroy each artifact, creature, and enchantment with mana value X or less."
+}

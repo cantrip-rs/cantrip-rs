@@ -1,0 +1,81 @@
+# Pernicious Deed with X = 1: every artifact, creature and enchantment of mana value 1 or less is destroyed at once, a token
+# and an artifact land among them, not the Hill Giant (mana value 4) or a plain land; Disciple of the Vault, destroyed with
+# them, still sees the artifacts go (CR 107.3, 202.3, 603.10a; ruling).
+
+[Bot1 Deck]
+Pernicious Deed
+Disciple of the Vault
+Ornithopter
+Mox Emerald
+Mox Jet
+Black Lotus
+Forest
+Island x10
+
+[Bot2 Deck]
+Seat of the Synod
+Memnite
+Hill Giant
+Black Lotus
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Disciple of the Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pernicious Deed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Seat of the Synod.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Seat of the Synod.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Pernicious Deed.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot2.Battlefield.Seat of the Synod = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Disciple of the Vault = (absent)
