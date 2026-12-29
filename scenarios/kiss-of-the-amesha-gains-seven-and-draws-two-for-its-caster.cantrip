@@ -1,0 +1,43 @@
+# Kiss of the Amesha targeting its own caster: Bot1 gains 7 and draws two, so its hand goes from two Islands to four.
+# Bot2 stays at 20 and seven cards in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Kiss of the Amesha
+Island x25
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kiss of the Amesha.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot1.Hand.Count = 4
+Bot1.Mana =
