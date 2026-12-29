@@ -1,0 +1,55 @@
+# Unruly Krasis {1}{G}{U} (4/4 trample). On turn 7 it attacks (its trigger targets Memnite, the only other creature). When the trigger
+# resolves Bot1 accepts: Memnite's base power and toughness become X/X with X = Krasis's power 4 until end of turn (CR 608.2d, 613.4b).
+# Krasis deals four to Bot2 (20 -> 16).
+
+[Bot1 Deck]
+Unruly Krasis
+Memnite
+Forest
+Forest
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Unruly Krasis.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Unruly Krasis > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot2.Life = 16

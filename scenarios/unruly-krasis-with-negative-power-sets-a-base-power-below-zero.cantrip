@@ -1,0 +1,66 @@
+# Unruly Krasis: three copies of Weakness (-2/-1 each) make it -2/1, and a creature's base power and toughness can be set below zero (CR 107.1b).
+# Memnite has three +1/+1 counters: base -2/-2 and the counters make it 1/1, where a base of 0/0 would make it 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Unruly Krasis
+Memnite
+Weakness x3
+Battlegrowth x3
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Unruly Krasis.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Unruly Krasis; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Unruly Krasis; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Unruly Krasis; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Unruly Krasis.Power = -2
+? Bot1.Battlefield.Memnite.Power = 4
+[T3 Bot1.Main1]
+Bot1.Attack(Unruly Krasis > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

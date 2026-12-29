@@ -1,0 +1,48 @@
+# Unruly Krasis {1}{G}{U} (4/4 trample) with no counters. On turn 7 Bot1 has four lands: its adapt {3}{G}{U} (CR 701.46a) is refused.
+# On turn 9 five lands pay it exactly: Adapt 3 puts three +1/+1 counters on the Krasis (4/4 becomes 7/7). The Krasis does not attack.
+
+[Bot1 Deck]
+Unruly Krasis
+Forest
+Island
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Unruly Krasis.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Unruly Krasis.Activate(Ability: Adapt; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Unruly Krasis.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Unruly Krasis.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Unruly Krasis.Power = 7
+Bot1.Battlefield.Unruly Krasis.Toughness = 7

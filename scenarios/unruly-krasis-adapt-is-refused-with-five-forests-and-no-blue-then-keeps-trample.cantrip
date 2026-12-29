@@ -1,0 +1,44 @@
+# Unruly Krasis {3}{G}{U} adapt (CR 701.46a); the Krasis is cast on turn 5 with Forest, Forest and Island and has trample natively. On turn 11
+# six lands are in play, but the only Island is tapped into the pool, which empties at the phase change. Five untapped Forests cannot
+# pay the {U} in {3}{G}{U}, so the adapt is refused and the Krasis keeps no counters and its trample.
+
+[Bot1 Deck]
+Unruly Krasis
+Forest
+Forest
+Island
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Unruly Krasis.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Unruly Krasis.Keywords = Trample
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+[T11 Bot1.Main2]
+! Bot1.Battlefield.Unruly Krasis.Activate(Ability: Adapt; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Unruly Krasis.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Unruly Krasis.Keywords = Trample
