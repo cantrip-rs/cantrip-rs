@@ -1,0 +1,8 @@
+{
+  "name": "Victory's Envoy",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of your upkeep, put a +1/+1 counter on each other creature you control."
+}
