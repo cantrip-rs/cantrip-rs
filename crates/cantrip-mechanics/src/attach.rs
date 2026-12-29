@@ -417,6 +417,18 @@ pub fn enchanted_creature_gains_until_end_of_turn(g: &mut dyn Game, item: &Stack
     }
 }
 
+/// "Put a +1/+1 counter on enchanted creature" as an ability of the Aura (CR 122.1a, 303.4m, 608.2h): the creature the Aura is
+/// attached to as the ability resolves, or, if the Aura has left the battlefield by then, the one it was attached to as it left
+/// (CR 608.2h); a creature that has left gets nothing (CR 400.7). Daily Regimen prints it.
+pub fn plus_one_counter_on_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(enchanted) = g.last_attached_to(item.object)
+        && targets::permanent(g, enchanted)
+    {
+        g.add_counters(enchanted, CounterKind::PlusOne, 1);
+    }
+    Ok(())
+}
+
 /// "At the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's [color]." (CR 608.2c, 608.2h): an "if"
 /// that follows the effect, so no intervening "if" (CR 603.4) - the colour is asked as the ability resolves, of the creature
 /// the Equipment is attached to then, or, if the Equipment has left the battlefield, the one it was attached to as it left.
