@@ -1,0 +1,30 @@
+# Blistering Dieflyn's {B/R} may be paid with black mana (CR 107.4e): Mox Jet pays and the Dieflyn is 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Blistering Dieflyn
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blistering Dieflyn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blistering Dieflyn.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blistering Dieflyn.Power = 1
+Bot1.Battlefield.Blistering Dieflyn.Toughness = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Crystal Skull, Isu Spyglass",
+  "manaCost": "{2}{U}{U}",
+  "type": "Legendary Artifact",
+  "oracleText": "You may look at the top card of your library any time.\nYou may play historic lands and cast historic spells from the top of your library. (Artifacts, legendaries, and Sagas are historic.)\n{T}: Add {U}."
+}

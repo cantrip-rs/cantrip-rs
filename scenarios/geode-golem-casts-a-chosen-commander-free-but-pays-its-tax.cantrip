@@ -1,0 +1,71 @@
+# Geode Golem: "Whenever this creature deals combat damage to a player, you may cast your commander from the command zone without
+# paying its mana cost. (You still pay any additional costs.)" (CR 903.8, 608.2g, 118.9; the 2018-07-13 rulings). Isamaru was cast
+# once and shocked back to the command zone, so casting it again owes the tax {2}: the two Plains pay it. Jedit Ojanen, the other
+# commander, is offered too and only one is cast; Bot2's commander is not Bot1's. The Golem has trample and is cast on turn 1.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Jedit Ojanen
+
+[Bot2 Commander]
+Yargle, Glutton of Urborg
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Shock
+Geode Golem
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Geode Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Geode Golem > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Yargle, Glutton of Urborg)
+Bot1.Choose(Isamaru, Hound of Konda)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 35
+Bot1.Command = Jedit Ojanen
+Bot1.Commander.Isamaru, Hound of Konda.CastCount = 2
+Bot1.Battlefield.Geode Golem.Keywords = Trample
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2

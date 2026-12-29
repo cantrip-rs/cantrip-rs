@@ -1,15 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, triggers};
+use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
-
-/// "This creature isn't a creature until end of turn" (CR 205.1a, 613.1d): it stays an artifact, with no creature types, power or toughness
-/// meanwhile, and one that was attacking or blocking is removed from combat (CR 506.4). Nothing once it has left the battlefield.
-fn isnt_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if targets::permanent(g, item.object) {
-        g.add_effect(item.object, item.object, EffectKind::LoseTypes(TypeSet::of(&[CardType::Creature])), Duration::EndOfTurn);
-    }
-    Ok(())
-}
 
 /// "If this creature would deal combat damage to a creature" (CR 615.1, 510.2): of more than none, as damage already
 /// prevented is no damage it would deal.
@@ -34,7 +25,7 @@ fn owners_shuffle_them_in(g: &mut dyn Game, _: &Asker, damage: &[Replaced]) -> V
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask::SPELL_CAST, triggers::opponent_casts_creature_spell),
-        isnt_a_creature,
+        effects::this_isnt_a_creature_until_end_of_turn,
         "Whenever an opponent casts a creature spell, this creature isn't a creature until end of turn.",
     )],
     preventions: &[PreventionDef {

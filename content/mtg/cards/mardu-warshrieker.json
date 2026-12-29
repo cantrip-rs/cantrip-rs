@@ -1,0 +1,8 @@
+{
+  "name": "Mardu Warshrieker",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Orc Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Raid — When this creature enters, if you attacked this turn, add {R}{W}{B}."
+}

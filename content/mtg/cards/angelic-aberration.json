@@ -1,0 +1,12 @@
+{
+  "name": "Angelic Aberration",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Eldrazi Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Devoid (This card has no color.)\nFlying, vigilance\nWhen this creature enters, sacrifice any number of creatures each with base power or toughness 1 or less. Create that many 4/4 colorless Eldrazi Angel creature tokens with flying and vigilance.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

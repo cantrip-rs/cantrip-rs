@@ -1,0 +1,24 @@
+# It enters tapped and chooses a color other than black (CR 614.12a); it then adds black or that color.
+
+[Bot1 Deck]
+Thriving Moor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thriving Moor.Play
+! Bot1.Colors(Black)
+Bot1.Colors(White)
+? Bot1.Battlefield.Thriving Moor.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Thriving Moor.Activate(Color: White)
+? Bot1.Mana = {W}
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Thriving Moor.Activate(Color: Blue)
+Bot1.Battlefield.Thriving Moor.Activate(Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Thriving Moor.Types = Land

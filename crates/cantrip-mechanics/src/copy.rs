@@ -155,9 +155,13 @@ pub fn enter_as_copy_of_creature_you_control(
 /// "You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its
 /// other types" (CR 614.1c, 707.2, 707.9): `enter_as_copy_of_creature_you_control` with the added types, which become part of the
 /// copy's own copiable values, on top of the copied creature's own and any copy exceptions already in them (CR 707.9b). Use it as
-/// `CardDef::enters_as_copy`. Glasspool Mimic and Visage Bandit print it.
+/// `CardDef::enters_as_copy`. The types are words of the entering permanent's text (CR 612.1), so what a text change made of them is
+/// what a copy of the copy has. Glasspool Mimic and Visage Bandit print it.
 pub fn enter_as_copy_of_creature_you_control_and_a_shapeshifter_rogue(g: &mut dyn Game, entry: &mut Entering) -> Result<(), Suspend> {
-    enter_as_copy_of_creature_you_control(g, entry, |_, copy| copy.with_subtype(Subtype::Shapeshifter).with_subtype(Subtype::Rogue))
+    let words = g.words(entry.object);
+    enter_as_copy_of_creature_you_control(g, entry, |_, copy| {
+        copy.with_subtype(words.subtype(Subtype::Shapeshifter)).with_subtype(words.subtype(Subtype::Rogue))
+    })
 }
 
 /// What a land that may "enter tapped as a copy" asks: entering as a copy is entering tapped, so the question says both.
@@ -370,6 +374,16 @@ pub fn exile_first_target_and_may_cast_a_copy_without_paying(g: &mut dyn Game, i
     let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
     let exiled = g.exile(card);
     may_cast_a_copy_without_paying(g, item.controller, exiled)
+}
+
+/// "Copy each card exiled with this [permanent]. You may cast any number of the copies without paying their mana costs"
+/// (CR 607.2a, 707.12, 608.2g): the cards are those this object's linked ability has exiled, so a permanent that left and came
+/// back has none of the old one's (CR 400.7). Each is copied in exile and the copies are cast one at a time, in any order, as the
+/// ability resolves; one not cast ceases to exist (CR 704.5e). Arcane Bombardment and Wizard's Spellbook print it.
+pub fn cast_copies_of_the_cards_exiled_with(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let copies: Vec<ObjectId> = g.exiled_with(g.linked(item)).into_iter().filter_map(|card| g.create_copy_in_exile(card, you)).collect();
+    crate::choose::cast_any_number_free(g, you, item.object, &copies)
 }
 
 /// "Copy it. You may cast the copy" (CR 707.12, 608.2g): `may_cast_a_copy_without_paying` with every cost paid (CR 601.2f-h), its mana
@@ -792,15 +806,22 @@ pub fn copy_for_each_it_could_target(
 ) -> Result<(), Suspend> {
     let mut others = g.things_it_could_target(original);
     others.retain(|&t| counts(&*g, t));
+    let ordered = in_the_order_copied(g, item, others, "target of the next copy, the last one resolving first")?;
+    g.copy_targeting_each(original, item.controller, &ordered)
+}
+
+/// `things`, one for each copy the resolving `item` makes, in the order its controller says the copies are put onto the stack, the last
+/// one resolving first (CR 405.3, 608.2f; Display of Power's ruling: "you can put the copies on the stack in any order"): asked for each
+/// but the last, `label` saying what is chosen. Ulalek, Fused Atrocity orders the spells and the abilities it copies by it.
+pub fn in_the_order_copied(g: &mut dyn Game, item: &StackItem, mut things: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
     let mut ordered = Vec::new();
-    while others.len() > 1 {
-        let label = "target of the next copy, the last one resolving first";
-        let Some(next) = crate::choose::one_target(g, item.controller, item.object, others.clone(), label)? else { break };
-        others.retain(|&t| t != next);
+    while things.len() > 1 {
+        let Some(next) = crate::choose::one_target(g, item.controller, item.object, things.clone(), label)? else { break };
+        things.retain(|&t| t != next);
         ordered.push(next);
     }
-    ordered.append(&mut others);
-    g.copy_targeting_each(original, item.controller, &ordered)
+    ordered.append(&mut things);
+    Ok(ordered)
 }
 
 /// "Copy target [...] spell you control", where the text gives no new targets: the copy keeps those of the spell, target 0 (CR 707.10,

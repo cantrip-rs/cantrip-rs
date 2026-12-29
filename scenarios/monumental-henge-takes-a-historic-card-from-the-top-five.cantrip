@@ -1,0 +1,44 @@
+# With a Plains it enters untapped (CR 614.12). {2}{W}{W}: of the top five only a historic card may be taken (CR 700.6):
+# Isamaru, not Savannah Lions. The rest go to the bottom, so the sixth card, Sol Ring, is now on top.
+
+[Bot1 Deck]
+Plains
+Monumental Henge
+Black Lotus
+Island x4
+Swamp
+Island
+Isamaru, Hound of Konda
+Swamp
+Savannah Lions
+Mountain
+Forest
+Sol Ring
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Monumental Henge.Play
+? Bot1.Battlefield.Monumental Henge.Tapped = false
+Bot1.Battlefield.Monumental Henge.Activate
+? Bot1.Mana = {W}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Monumental Henge.Activate(Ability: Look)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Savannah Lions | Isamaru, Hound of Konda; Swamp; Mountain; Forest)
+Bot1.Arrange(Isamaru, Hound of Konda | Swamp; Savannah Lions; Mountain; Forest)
+
+[Expect]
+Bot1.Hand.Isamaru, Hound of Konda.Colors = White
+Bot1.Library.Count = 10
+Bot1.Library.Top = Sol Ring

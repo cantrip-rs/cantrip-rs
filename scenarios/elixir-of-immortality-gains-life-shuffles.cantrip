@@ -1,0 +1,49 @@
+# A stolen Elixir of Immortality: Bot1 gives it to Bot2 (Harmless Offering), who activates it for exactly {2}. Bot2 gains the
+# 5 life, then the Elixir goes into its owner Bot1's library and Bot2's own graveyard (the Black Lotus it sacrificed) into Bot2's
+# library; both libraries are shuffled and Bot1's graveyard stays where it is (the 2011 rulings, CR 701.24).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Elixir of Immortality
+Harmless Offering
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elixir of Immortality.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Elixir of Immortality)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Elixir of Immortality.Activate
+? Bot2.Mana = {G}
+? Bot2.Life = 20
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 25
+Bot1.Life = 20
+Bot2.Graveyard =
+Bot1.Graveyard = Harmless Offering; Black Lotus
+Bot1.Battlefield = Mox Pearl
+Bot2.Battlefield.Count = 0
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1

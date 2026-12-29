@@ -1,0 +1,55 @@
+# Treasure Keeper dies: Bot1 reveals Forest, Hill Giant (mana value 4) and Divination (3), and stops there. Divination is cast for nothing and draws two cards;
+# Forest and Hill Giant go to the bottom of the library.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Treasure Keeper
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Forest
+Hill Giant
+Divination
+Island
+Island
+Plains
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Treasure Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Treasure Keeper)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 4
+? Bot1.Library.Top = Plains
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Mountain; Mountain; Mountain; Mountain; Island; Island; Plains
+Bot1.Graveyard = Divination; Treasure Keeper; Lightning Bolt; Black Lotus
+Bot1.Library.Count = 3
+Bot1.Library.Top = Swamp

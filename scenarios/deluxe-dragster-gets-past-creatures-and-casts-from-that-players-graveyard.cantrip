@@ -1,0 +1,80 @@
+# Deluxe Dragster: "This Vehicle can't be blocked except by Vehicles." and "Whenever this Vehicle deals combat damage to a player,
+# you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be
+# put into a graveyard, exile it instead." (CR 509.1b, 608.2g, 614.6). Bot2's Grizzly Bears can't block it. Bot1's own Lightning
+# Bolt and Bot2's Black Lotus are no targets; Bot2's Ancestral Recall is, Bot1 casts it at itself, and it is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Deluxe Dragster
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Grizzly Bears
+Ancestral Recall
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deluxe Dragster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Deluxe Dragster.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Deluxe Dragster > Bot2)
+! Bot2.Block(Grizzly Bears > Deluxe Dragster)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Lightning Bolt)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Ancestral Recall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Hand.Count = 4
+Bot2.Exile.Ancestral Recall.Colors = Blue
+Bot1.Graveyard = Lightning Bolt; Black Lotus

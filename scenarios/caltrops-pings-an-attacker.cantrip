@@ -1,0 +1,51 @@
+# Caltrops ({3}): whenever a creature attacks, Caltrops deals 1 damage to it. Turn 1: three moxen pay for Caltrops. Turn 2: Bot2 casts a
+# Monastery Swiftspear (1/2). Turn 4: it attacks Bot1; Caltrops deals 1 to it (Damage = 1), and the unblocked Swiftspear puts Bot1 at 19.
+
+[Bot1 Deck]
+Caltrops
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Caltrops.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Monastery Swiftspear > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Monastery Swiftspear.Damage = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19

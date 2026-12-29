@@ -1,0 +1,11 @@
+{
+  "name": "Sawblade Scamp",
+  "manaCost": "{R}",
+  "type": "Creature — Phyrexian Beast",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nWhenever you cast a noncreature spell, put an oil counter on this creature.\n{T}, Remove an oil counter from this creature: It deals 1 damage to each opponent.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Red Sun's Twilight",
+  "manaCost": "{X}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy up to X target artifacts. If X is 5 or more, for each artifact destroyed this way, create a token that's a copy of it. Those tokens gain haste. Exile them at the beginning of the next end step."
+}

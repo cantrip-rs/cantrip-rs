@@ -1,0 +1,62 @@
+# All Is Dust is an Eldrazi spell but no creature spell, Platinum Angel a creature spell but no Eldrazi, both of mana
+# value 7, and Ulamog's Crusher is Bot2's: none of them triggers Kozilek's Return (CR 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mana Crypt
+Kozilek's Return
+All Is Dust
+Platinum Angel
+Black Lotus
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mana Crypt
+Ulamog's Crusher
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kozilek's Return.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.All Is Dust.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Platinum Angel.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mana Crypt.Cast
+Bot2.Battlefield.Mana Crypt.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ulamog's Crusher.Cast
+? Stack.Count = 1
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Mana Crypt; Platinum Angel

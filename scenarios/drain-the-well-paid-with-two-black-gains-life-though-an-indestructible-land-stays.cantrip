@@ -1,0 +1,38 @@
+# Drain the Well ({2}{B/G}{B/G}, "Destroy target land. You gain 2 life."): both hybrid symbols are paid with black (Swamp, Mox Jet; CR 107.4e).
+# Bot2's Darksteel Citadel is indestructible and stays (CR 702.12b), but it is a legal target, so Bot1 still gains 2 life.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Drain the Well
+Island x20
+
+[Bot2 Deck]
+Darksteel Citadel
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Drain the Well.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard = Drain the Well
+Bot2.Battlefield = Darksteel Citadel

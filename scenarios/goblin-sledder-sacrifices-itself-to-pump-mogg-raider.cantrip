@@ -1,0 +1,46 @@
+# Goblin Sledder: "Sacrifice a Goblin: Target creature gets +1/+1 until end of turn." The Sledder, a Goblin, is sacrificed as the cost and still
+# gives Mogg Raider +1/+1: it is 2/2 until end of turn (CR 701.21a, 611.2a). The Raider stays on the battlefield, and the Sledder is in the
+# graveyard.
+
+[Bot1 Deck]
+Mountain
+Mogg Raider
+Goblin Sledder
+Black Lotus
+Mountain
+Mountain
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mogg Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Sledder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Sledder.Activate(Sacrifice: Goblin Sledder; Target: Mogg Raider)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mogg Raider.Power = 2
+? Bot1.Battlefield.Mogg Raider.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mogg Raider.Power = 1
+
+[Expect]
+Bot1.Battlefield.Mogg Raider.Power = 1
+Bot1.Battlefield.Mogg Raider.Toughness = 1
+Bot1.Graveyard = Goblin Sledder; Black Lotus

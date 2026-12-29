@@ -1,0 +1,60 @@
+# Southern Paladin: "{W}{W}, {T}: Destroy target red permanent." Llanowar Elves (green) is refused; Keldon Arsonist (red) is destroyed on turn 3.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Southern Paladin
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Keldon Arsonist
+Swamp
+Swamp x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Southern Paladin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Keldon Arsonist.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Southern Paladin.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Southern Paladin.Activate(Bot2.Battlefield.Keldon Arsonist)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Keldon Arsonist
+Bot1.Battlefield.Southern Paladin.Tapped = true

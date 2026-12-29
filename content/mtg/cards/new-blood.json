@@ -1,0 +1,6 @@
+{
+  "name": "New Blood",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, tap an untapped Vampire you control.\nGain control of target creature. Change the text of that creature by replacing all instances of one creature type with Vampire."
+}

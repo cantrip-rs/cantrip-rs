@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, scry, tokens, top_of_library, triggers};
+use cantrip_mechanics::{cost_reduction, effects, scry, tokens, top_of_library, triggers};
 use cantrip_oracle as oracle;
 
 /// "The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of cards looked at while
@@ -8,13 +8,6 @@ use cantrip_oracle as oracle;
 fn next_instant_or_sorcery_costs_less(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.spells_cost_this_turn_by(item, item.controller, 0, item.data[0]);
     Ok(())
-}
-
-fn costs_less_by_the_cards_looked_at(q: &dyn Query, _: ObjectId, _: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
-    match costed {
-        Costed::Spell(_) => CostDelta::less(q.replacement_value()),
-        _ => CostDelta::NONE,
-    }
 }
 
 fn instant_or_sorcery(q: &dyn Query, spell: ObjectId) -> bool {
@@ -55,7 +48,7 @@ pub static CARD: CardDef = CardDef {
     ],
     lasting_cost_changes: &[LastingCostChange {
         text: "The next instant or sorcery spell you cast this turn costs less to cast, by the number of cards you looked at while scrying.",
-        change: costs_less_by_the_cards_looked_at,
+        change: cost_reduction::spells_cost_less_by_the_number_fixed,
         next: Some(instant_or_sorcery),
     }],
     ..oracle::ELMINSTER

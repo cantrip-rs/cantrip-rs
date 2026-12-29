@@ -1,0 +1,23 @@
+# Archmage's Charm, second mode: "Target player draws two cards." Bot1 casts the Charm on its own first turn (UUU from a
+# Black Lotus given blue) and targets Bot2, who draws two of its twenty Islands: nine cards in hand, and Bot1 draws none.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Archmage's Charm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archmage's Charm.Cast
+Bot1.Modes(Target player draws two cards)
+Bot1.Target(Bot2)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Island; Island; Island

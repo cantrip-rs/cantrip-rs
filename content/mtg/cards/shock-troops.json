@@ -1,0 +1,8 @@
+{
+  "name": "Shock Troops",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice this creature: It deals 2 damage to any target."
+}

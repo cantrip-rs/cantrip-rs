@@ -1,0 +1,51 @@
+# One-Clown Band's target must be a Robot (CR 115.1): an opposing Ornithopter is not one, so the activation is refused. The Band itself, a Robot, is
+# accepted. Bot1 pays {2}{R} with three Mountains on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+One-Clown Band
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.One-Clown Band.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.One-Clown Band.Activate(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.One-Clown Band.Activate(Target: One-Clown Band)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.One-Clown Band.Power = 3
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot1.Battlefield.One-Clown Band.Power = 3
+Bot2.Battlefield.Ornithopter.Power = 0

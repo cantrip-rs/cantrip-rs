@@ -1,0 +1,68 @@
+# Platinum Angel keeps Bot1 in the game at -1 life. Memnite's mana value 0 costs no life, which can always be paid (CR
+# 119.4b), so it is cast; Lightning Bolt for 1 life is not offered two turns later (CR 119.4).
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Platinum Angel
+Bismuth Mindrender
+Ancient Tomb
+Island x20
+
+[Bot2 Deck]
+Island x9
+Memnite
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Platinum Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bismuth Mindrender.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = -1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bismuth Mindrender > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Life = -1
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Bismuth Mindrender > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = -1
+Bot2.Life = 12
+Exile = Lightning Bolt

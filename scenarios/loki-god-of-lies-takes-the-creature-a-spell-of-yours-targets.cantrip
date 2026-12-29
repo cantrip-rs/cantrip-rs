@@ -1,0 +1,50 @@
+# On Bot1's turn Giant Growth on Grizzly Bears, tapped by its owner's attack, lets Loki gain control of it, untap it and
+# give it haste; it attacks for 5 once Giant Growth has resolved. It is Bot2's again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Loki, God of Lies
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Loki, God of Lies.Cast
+? Bot1.Mana =
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Life = 18

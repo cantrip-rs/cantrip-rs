@@ -1,0 +1,48 @@
+# Ward {2} (CR 702.21a): Bot2 has no mana left after Lightning Bolt and can't pay, so the Bolt is countered. For
+# Unsummon Bot2 pays {2}, and Edea returns to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Edea, Possessed Sorceress
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Edea, Possessed Sorceress.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Edea, Possessed Sorceress)
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Battlefield.Edea, Possessed Sorceress.Damage = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Edea, Possessed Sorceress)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Edea, Possessed Sorceress.Power = 2
+Bot2.Graveyard = Unsummon; Black Lotus; Lightning Bolt

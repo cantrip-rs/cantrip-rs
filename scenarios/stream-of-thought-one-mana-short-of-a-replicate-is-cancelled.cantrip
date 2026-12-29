@@ -1,0 +1,42 @@
+# Stream of Thought with four mana: Mox Sapphire, Mox Jet, Mox Ruby and an Island pay {U} for the spell and leave one mana short of
+# the replicate payment {2}{U}{U} (five mana). The kicked cast is cancelled (CR 702.56a); the spell is cast unkicked and mills four.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Stream of Thought
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stream of Thought.Cast(Bot2; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Stream of Thought.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 8
+Bot1.Graveyard = Stream of Thought
+Stack.Count = 0

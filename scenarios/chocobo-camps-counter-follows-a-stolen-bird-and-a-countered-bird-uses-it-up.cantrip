@@ -1,0 +1,65 @@
+# The trigger resolves before the Bird spell and is about that spell (CR 603.7c): Bot2 takes the first Birds of Paradise with
+# Aethersnatch, and it enters under Bot2's control with the counter. Two turns later the Bird that triggered it is countered, and
+# the next Bird cast that turn gets none (CR 603.7b).
+
+[Bot1 Deck]
+Chocobo Camp
+Birds of Paradise
+Birds of Paradise
+Birds of Paradise
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Aethersnatch
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Chocobo Camp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chocobo Camp.Activate(Ability: Add {G})
+Bot1.Hand.Birds of Paradise#1.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Birds of Paradise
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Aethersnatch.Cast(Stack.Birds of Paradise)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Birds of Paradise.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chocobo Camp.Activate(Ability: Add {G})
+Bot1.Hand.Birds of Paradise#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Birds of Paradise)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Birds of Paradise
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Birds of Paradise.Power = 0
+Bot2.Battlefield.Birds of Paradise.Toughness = 2

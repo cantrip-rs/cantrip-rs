@@ -3,6 +3,10 @@
 //! revealed as it is drawn, whatever draws it, and nothing goes on the stack for that. The second is the triggered ability
 //! here. It triggers on that same draw, so it waits until the whole of the effect that draws has resolved (Rowen's ruling of
 //! 2004-10-04), and each of two such enchantments triggers for the one card they reveal (Primitive Etchings' ruling).
+//!
+//! "You may reveal the first card you draw each turn as you draw it" (Inquisitor Eisenhorn) is `PlayRule::MayRevealFirstDraw`.
+//! Its trigger is linked to it (CR 607.2h): it matches only a card its own permanent's rule had the player reveal, not one that
+//! Primitive Etchings, or another Eisenhorn, revealed.
 
 use cantrip_api::*;
 
@@ -18,6 +22,25 @@ fn you_reveal_the_first_draw(q: &dyn Query, me: &Asker, event: &Event, kind: fn(
         }
         _ => None,
     }
+}
+
+/// `you_reveal_the_first_draw` where the reveal is optional (`PlayRule::MayRevealFirstDraw`): the player revealed the card for
+/// that rule of this same permanent (`Event::Done`), whatever else revealed it (CR 607.2h).
+fn you_choose_to_reveal_the_first_draw(q: &dyn Query, me: &Asker, event: &Event, kind: fn(&dyn Query, ObjectId) -> bool) -> Option<Fired> {
+    let revealed = q.history().this_turn().iter().any(|r| {
+        matches!(r.event, Event::Done { source, ability, player, .. } if source == me.source && player == me.controller && ability.as_play_rule().is_some())
+    });
+    if revealed { you_reveal_the_first_draw(q, me, event, kind) } else { None }
+}
+
+/// "Whenever you reveal an instant or sorcery card this way" beside `PlayRule::MayRevealFirstDraw`. Inquisitor Eisenhorn
+/// prints it.
+pub const YOU_REVEAL_AN_INSTANT_OR_SORCERY_CARD_THIS_WAY: Trigger =
+    when_asked(EventMask::DREW, |q, me, event| you_choose_to_reveal_the_first_draw(q, me, event, instant_or_sorcery));
+
+fn instant_or_sorcery(q: &dyn Query, card: ObjectId) -> bool {
+    let c = q.chars(card);
+    c.is(CardType::Instant) || c.is(CardType::Sorcery)
 }
 
 /// "Whenever you reveal a basic land card this way" beside `PlayRule::RevealFirstDraw`. Rowen prints it.

@@ -1,0 +1,35 @@
+# Glint-Sleeve Artisan, Fabricate 1 (CR 702.123a): accepted, so the counter goes on it. Three Moxes make {2}{W}.
+
+[Bot1 Deck]
+Glint-Sleeve Artisan
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glint-Sleeve Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Glint-Sleeve Artisan.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Servo Token = (absent)

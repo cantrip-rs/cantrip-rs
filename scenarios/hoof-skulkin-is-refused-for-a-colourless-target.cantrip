@@ -1,0 +1,49 @@
+# Hoof Skulkin's target must be a green creature (CR 115.1): an opposing colourless Ornithopter is refused, while the green Llanowar Elves are accepted. On turn 3
+# the Elves are pumped to 2/2 with three mana from two Forests and the Elves themselves.
+
+[Bot1 Deck]
+Black Lotus
+Hoof Skulkin
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hoof Skulkin.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Hoof Skulkin.Activate(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Hoof Skulkin.Activate(Target: Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot2.Battlefield.Ornithopter.Power = 0

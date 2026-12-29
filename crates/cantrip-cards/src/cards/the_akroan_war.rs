@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets};
+use cantrip_mechanics::{effects, fight, targets};
 use cantrip_oracle as oracle;
 
 /// II - "creatures your opponents control": the creatures the Saga's controller does not control, read as attackers are
@@ -18,18 +18,8 @@ fn must_attack(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// battlefield, whoever controls it, is its own source, so its own abilities count, and all are dealt damage together
 /// (CR 101.4, 608.2c). A creature whose power is 0 or less deals none (CR 107.1b, 120.8).
 fn tapped_creatures_hit_themselves(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    let mut hits: Vec<(ObjectId, Target, u32)> = Vec::new();
-    let players: Vec<PlayerId> = g.state().apnap().collect();
-    for player in players {
-        for id in g.permanents_of(player) {
-            if !g.obj(id).tapped || !g.chars(id).is(CardType::Creature) {
-                continue;
-            }
-            let power = u32::try_from(g.chars(id).power.unwrap_or(0)).unwrap_or(0);
-            hits.push((id, Target::Object(id), power));
-        }
-    }
-    g.damage_together(&hits);
+    let tapped: Vec<ObjectId> = effects::creatures_on_the_battlefield(g).into_iter().filter(|&id| g.obj(id).tapped).collect();
+    fight::each_damages_itself(g, &tapped);
     Ok(())
 }
 

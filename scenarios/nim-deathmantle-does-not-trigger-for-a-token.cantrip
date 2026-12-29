@@ -1,0 +1,41 @@
+# Nim Deathmantle triggers for a nontoken creature only (CR 111.1): a Goblin token Bot1 controls dies and nothing triggers.
+
+[Bot1 Deck]
+Gleemox x6
+Nim Deathmantle
+Dragon Fodder
+Forest x12
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Nim Deathmantle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Count = 8

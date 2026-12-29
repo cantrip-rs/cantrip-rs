@@ -1,0 +1,53 @@
+# God-Favored General {1}{W} (Mox Pearl and Mox Jet, turn 1): "Inspired — Whenever this creature becomes untapped, you may pay {2}{W}. If
+# you do, create two 1/1 white Soldier enchantment creature tokens" (CR 603.2, 118.12, 111.4). It attacks Bot2 on turn 3 and untaps in
+# Bot1's untap step of turn 5: the trigger waits for the upkeep (Stack.Count 1). Bot1 pays {2}{W} with Mox Pearl, Mox Sapphire and Mox
+# Ruby, and both Soldier tokens come from that one payment.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+God-Favored General
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.God-Favored General.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(God-Favored General > Bot2)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+? Bot1.Mana =
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Soldier Token#1.Token = true
+Bot1.Battlefield.Soldier Token#1.Types = Enchantment; Creature
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#1.Toughness = 1
+Bot1.Battlefield.Soldier Token#1.Colors = White
+Bot1.Battlefield.Soldier Token#2.Token = true
+Bot1.Battlefield.Soldier Token#2.Colors = White
+Bot1.Battlefield.Count = 7

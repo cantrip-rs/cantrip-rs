@@ -1,0 +1,62 @@
+# "If you control a commander" (CR 903.3d, the ruling of 2020-04-17): Bot1 takes Bot2's commander with Act of Treason and may then
+# cast Obscuring Haze for free, with no mana, which it couldn't while Bot2 controlled it. It prevents the damage Bot2's blocking Hill Giant would deal,
+# while the stolen Grizzly Bears, Bot1's now, still deals its damage.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot2 Commander]
+Grizzly Bears
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hill Giant
+Act of Treason
+Obscuring Haze
+Mountain x34
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Hill Giant
+Mountain x36
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Command.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Obscuring Haze.Cast(Ability: Without)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Block(Hill Giant > Grizzly Bears)
+Bot1.Hand.Obscuring Haze.Cast(Ability: Without)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Hill Giant.Damage = 2

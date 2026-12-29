@@ -1,0 +1,94 @@
+# Guild Artisan with three players at 40 life: Wilson, Refined Grizzly attacks Bot2, and "no opponent has more life" is true in a tie. In response Bot2's Lightning Bolt hits Bot2
+# itself: Bot3 has more life as the ability resolves, so it does nothing. On turn 7 Bot1's Shock has made Bot3 lower first, and it stays true: two Treasures.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Lightning Bolt
+Shock
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Bot1 Commander]
+Wilson, Refined Grizzly
+Guild Artisan
+
+[Format]
+Commander
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.Wilson, Refined Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Command.Guild Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Wilson, Refined Grizzly > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 37
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Gleemox; Gleemox; Wilson, Refined Grizzly; Guild Artisan
+[T4 Bot1.Main2]
+? Bot2.Life = 35
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Shock.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 35
+Bot1.Attack(Wilson, Refined Grizzly > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Gleemox; Gleemox; Wilson, Refined Grizzly; Guild Artisan; Treasure Token; Treasure Token

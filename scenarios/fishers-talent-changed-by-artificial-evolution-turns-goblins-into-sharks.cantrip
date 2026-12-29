@@ -1,0 +1,59 @@
+# Artificial Evolution makes Fisher's Talent's Fish read Goblin. At level 2, Dragon Fodder's two red Goblin tokens are two 3/3
+# blue Sharks instead, none of their red left, and the same number (CR 612.1, 612.4, 614.1a).
+
+[Bot1 Deck]
+Black Lotus
+Fisher's Talent
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Jet
+Artificial Evolution
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fisher's Talent.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Fisher's Talent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Fish)
+Bot1.Modes(Goblin)
+[T5 Bot1.Upkeep]
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Fisher's Talent.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Shark Token#1.Power = 3
+Bot1.Battlefield.Shark Token#1.Colors = Blue
+Bot1.Battlefield.Shark Token#2.Toughness = 3
+Bot1.Battlefield = Fisher's Talent; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Shark Token; Shark Token

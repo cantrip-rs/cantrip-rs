@@ -1,0 +1,8 @@
+{
+  "name": "The Seventh Doctor",
+  "manaCost": "{3}{W}{U}",
+  "type": "Legendary Creature — Time Lord Doctor",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "Whenever The Seventh Doctor attacks, choose a card in your hand. Defending player guesses whether that card's mana value is greater than the number of artifacts you control. If they guessed wrong, you may cast it without paying its mana cost. If you don't cast a spell this way, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}

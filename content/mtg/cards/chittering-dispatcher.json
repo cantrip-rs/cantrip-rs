@@ -1,0 +1,8 @@
+{
+  "name": "Chittering Dispatcher",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nMyriad\nWhen this creature leaves the battlefield, create a 0/1 colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\""
+}

@@ -1,0 +1,46 @@
+# Changeling Outcast has double strike (Assault Strobe) and attacks with Universal Automaton: Pirates dealt combat
+# damage three times this turn, but only two Pirates did it, so no player "was dealt combat damage by three or more
+# Pirates" and the ability has no legal target (CR 603.3d).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Admiral Beckett Brass
+Changeling Outcast
+Universal Automaton
+Island
+Assault Strobe
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Admiral Beckett Brass.Cast
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Assault Strobe.Cast(Bot1.Battlefield.Changeling Outcast)
+Bot1.Attack(Changeling Outcast > Bot2; Universal Automaton > Bot2)
+[T3 Bot1.End]
+? Bot2.Life = 14
+? Stack.Count = 0
+! Bot1.Target
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0

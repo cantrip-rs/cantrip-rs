@@ -1,0 +1,47 @@
+# ONE opponent needs four lands: with three players, Bot2 and Bot3 having two each (four between them) don't allow it.
+# Once Bot2 has four, any nonbasic land may be destroyed, Bot3's Tundra too (the rulings of 2010-03-01).
+
+[Bot1 Deck]
+Tectonic Edge
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Tundra
+Island x20
+
+[Bot3 Deck]
+Tundra
+Island x20
+
+[Actions]
+Bot1.Hand.Tectonic Edge.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Tundra.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Tectonic Edge.Activate(Ability: Destroy)
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T11 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tectonic Edge.Activate(Bot3.Battlefield.Tundra; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield = Island; Island; Island; Tundra
+Bot3.Battlefield = Island
+Bot1.Battlefield = Mox Pearl

@@ -1,0 +1,44 @@
+# White Sun's Zenith (CR 107.3a, 701.24a): X = 2 makes two white 2/2 Cats and the card is shuffled into Bot1's library. A second
+# copy for X = 0 makes none and is shuffled in all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+White Sun's Zenith
+White Sun's Zenith
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.White Sun's Zenith.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Shuffles = 1
+? Bot1.Battlefield.Cat Token#2.Power = 2
+? Bot1.Battlefield.Cat Token#1.Toughness = 2
+? Bot1.Battlefield.Cat Token#1.Colors = White
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.White Sun's Zenith.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Shuffles = 2
+Bot1.Library.Count = 12
+Bot1.Graveyard.White Sun's Zenith = (absent)
+Bot1.Battlefield = Cat Token; Cat Token

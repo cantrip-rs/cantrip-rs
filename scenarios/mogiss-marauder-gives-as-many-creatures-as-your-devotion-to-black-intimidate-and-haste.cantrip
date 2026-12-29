@@ -1,0 +1,48 @@
+# Mogis's Marauder: with Black Knight ({B}{B}) and itself ({2}{B}) Bot1's devotion to black is three (CR 700.5), so four targets are refused and
+# three are not, Bot1's or another player's. Memnite and the Marauder, both cast this turn, attack at once. On turn 4 nothing is left of it.
+
+[Bot1 Deck]
+Gleemox x3
+Black Knight
+Mogis's Marauder
+Memnite
+Swamp x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Black Knight.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Mogis's Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Mogis's Marauder; Bot2.Battlefield.Memnite; Bot1.Battlefield.Black Knight)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Mogis's Marauder; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste; Intimidate
+? Bot1.Battlefield.Mogis's Marauder.Keywords = Haste; Intimidate
+? Bot2.Battlefield.Memnite.Keywords = Haste; Intimidate
+? Bot1.Battlefield.Black Knight.Keywords = FirstStrike
+Bot1.Attack(Memnite > Bot2; Mogis's Marauder > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Mogis's Marauder.Keywords = (absent)
+Bot2.Battlefield.Memnite.Keywords = (absent)

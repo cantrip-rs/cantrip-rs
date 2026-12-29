@@ -1,0 +1,56 @@
+# Overencumbered with three players: Bot3 is enchanted, gets the tokens, and can't attack on turn 6 as it can't pay {3}. Bot2, an opponent too, has no tokens
+# and attacks on turn 5 for nothing.
+[Bot1 Deck]
+Gleemox
+Plains
+Overencumbered
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Bot3 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Overencumbered.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield =
+? Bot3.Battlefield = Clue Token; Food Token; Junk Token
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot3.BeginCombat]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Decline
+? Bot3.Battlefield.Memnite.LastingRules = Creatures can't attack this combat.
+[T6 Bot3.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19

@@ -1,0 +1,51 @@
+# A Clone copying Harold and Bob, First Numens dies as a creature and its card returns (the ruling): it is Clone, a blue Aura with only the
+# abilities the effect gives, and its Forest taps for three mana of one color and two rad counters. Harold and Bob is legendary, so
+# Bot2 has the Clone, and its own Forest.
+
+[Bot1 Deck]
+Black Lotus
+Harold and Bob, First Numens
+Plains x18
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Clone
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harold and Bob, First Numens.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot2.Battlefield.Harold and Bob, First Numens)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate(Ability: Add three mana; Color: Blue)
+
+[Expect]
+Bot2.Mana = {U}{U}{U}
+Bot2.Rad = 2
+Bot2.Battlefield.Clone.AttachedTo = Forest
+Bot2.Battlefield.Clone.Subtypes = Aura
+Bot2.Battlefield.Clone.Colors = Blue

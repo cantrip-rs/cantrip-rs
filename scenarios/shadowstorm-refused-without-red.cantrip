@@ -1,0 +1,36 @@
+# Shadowstorm ({R}) with only an Island in play: no red source exists in hand or on the battlefield, so the cast is refused with the mana
+# short. Bot2's Dauthi Jackal is never hit by it.
+
+[Bot1 Deck]
+Shadowstorm
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Dauthi Jackal
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Shadowstorm.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dauthi Jackal.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Dauthi Jackal.Damage = 0

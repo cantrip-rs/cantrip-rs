@@ -1,0 +1,42 @@
+# Geode Golem's "you may cast your commander" declined (CR 608.2d): Jedit Ojanen, the commander, stays in the command zone, and
+# nothing is paid or cast though Bot1 could cast it for nothing.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Jedit Ojanen
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Geode Golem
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Geode Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Geode Golem > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 35
+Bot1.Command = Jedit Ojanen

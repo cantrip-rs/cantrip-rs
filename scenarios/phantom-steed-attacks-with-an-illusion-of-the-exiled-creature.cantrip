@@ -1,0 +1,73 @@
+# The Steed exiles Bot1's Elvish Visionary. Its attack makes a tapped and attacking 1/1 copy, an Illusion besides, that draws a card as it
+# enters and is sacrificed at end of combat. When Bot2 murders the Steed the Visionary comes back.
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Phantom Steed
+Elvish Visionary
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Murder
+Island x3
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Phantom Steed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Elvish Visionary
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phantom Steed)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Visionary.Token = true
+? Bot1.Battlefield.Elvish Visionary.Tapped = true
+? Bot1.Battlefield.Elvish Visionary.Subtypes = Elf; Illusion; Shaman
+? Bot1.Battlefield.Elvish Visionary.Power = 1
+? Combat.Attackers.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Battlefield.Elvish Visionary = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Phantom Steed)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Visionary.Token = (absent)
+Bot1.Battlefield.Phantom Steed = (absent)
+Exile.Count = 0

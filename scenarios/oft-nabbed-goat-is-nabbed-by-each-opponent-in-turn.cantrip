@@ -1,0 +1,92 @@
+# Only an opponent of its controller may activate it, and only as a sorcery: not Bot1, not Bot2 in its upkeep. Bot2,
+# then Bot3, then Bot1, now an opponent of Bot3, each draw a card and take it with one more -1/-1 counter. It dies with
+# three under Bot1: its owner Bot1 draws three cards and Bot2 and Bot3 each lose 3 life.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Oft-Nabbed Goat
+Swamp
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Lightning Bolt
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot3 Deck]
+Island
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Oft-Nabbed Goat.Cast
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Battlefield.Oft-Nabbed Goat.Activate
+[T2 Bot2.Upkeep]
+! Bot2.Battlefield.Oft-Nabbed Goat.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+? Bot2.Hand.Count = 4
+Bot2.Battlefield.Oft-Nabbed Goat.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 5
+? Bot2.Battlefield.Oft-Nabbed Goat.Power = -1
+? Bot2.Battlefield.Oft-Nabbed Goat.Toughness = 4
+! Bot2.Battlefield.Oft-Nabbed Goat.Activate
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Island.Play
+Bot3.Battlefield.Island.Activate
+Bot3.Battlefield.Oft-Nabbed Goat.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Oft-Nabbed Goat.Toughness = 3
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Oft-Nabbed Goat.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Oft-Nabbed Goat.Counters.MinusOneMinusOne = 3
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Oft-Nabbed Goat)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 7
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Graveyard = Oft-Nabbed Goat

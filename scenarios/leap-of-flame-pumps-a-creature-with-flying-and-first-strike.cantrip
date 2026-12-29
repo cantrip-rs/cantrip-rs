@@ -1,0 +1,49 @@
+# Leap of Flame (CR 611.2a, 613.1f): on turn 3 Bot1 pays {U}{R} with an Island and a Mountain to give its Memnite +1/+0 and flying and
+# first strike until end of turn. The Memnite attacks as a 2/1 flying first striker. Bot2's Memnite cannot block it (flying), so
+# 2 damage gets through (20 -> 18).
+
+[Bot1 Deck]
+Memnite
+Island
+Mountain
+Leap of Flame
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Leap of Flame.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = FirstStrike; Flying
+Bot1.Graveyard = Leap of Flame

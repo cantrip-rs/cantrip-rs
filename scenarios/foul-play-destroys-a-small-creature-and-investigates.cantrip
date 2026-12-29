@@ -1,0 +1,45 @@
+# Foul Play (CR 701.8, 701.16a): "Destroy target creature with power 2 or less. Investigate." Bot1 pays {1}{B} with Mox Jet and Mox Pearl on turn 3.
+# Hill Giant (power 3) is refused. Bot1's own Ornithopter (power 0) is destroyed and Bot1 makes one Clue.
+
+[Bot1 Deck]
+Foul Play
+Ornithopter
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Foul Play.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Hand.Foul Play.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Foul Play; Ornithopter

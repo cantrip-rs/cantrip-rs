@@ -1491,11 +1491,12 @@ pub fn blocks_or_becomes_blocked_by_nonblack_creature(q: &dyn Query, asker: &Ask
 /// by one, that creature, still a creature as the block happens. Aisling Leprechaun, Cockatrice and Abomination ("whenever this
 /// creature blocks or becomes blocked by ...") print it; each adds its own condition on the other creature.
 pub fn other_creature_in_block_with_this(q: &dyn Query, source: ObjectId, event: &Event) -> Option<ObjectId> {
-    let Event::Blocks { blocker, attacker, .. } = event else { return None };
-    let other = if *blocker == source {
-        *attacker
-    } else if *attacker == source {
-        *blocker
+    let (blocker, attacker) = event.becomes_blocked_by()?;
+    let other = if attacker == source {
+        blocker
+    } else if blocker == source && matches!(event, Event::Blocks { .. }) {
+        // One that entered blocking is blocking and never "blocked" (CR 509.4).
+        attacker
     } else {
         return None;
     };
@@ -1518,8 +1519,7 @@ pub fn blocks_or_becomes_blocked_by_non_wall(q: &dyn Query, asker: &Asker, event
 /// being this creature). Viashino Weaponsmith, Rabid Wolverines, Cave Tiger, Pygmy Troll and Vicious Battlerager print it,
 /// Retaliation grants it, and Tel-Jilad Wolf asks it of artifact creatures.
 pub fn becomes_blocked_by_a_creature(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let Event::Blocks { attacker, .. } = event else { return None };
-    if *attacker != asker.source {
+    if event.becomes_blocked_by()?.1 != asker.source {
         return None;
     }
     blocks_or_becomes_blocked(q, asker, event)
@@ -1549,8 +1549,8 @@ pub fn you_sacrifice_this(q: &dyn Query, asker: &Asker, event: &Event) -> Option
 /// white, Phyrexian Reaper with green.
 pub fn becomes_blocked_by_creature_of_color<const COLOR: u8>(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     let fired = becomes_blocked_by_a_creature(q, asker, event)?;
-    let Event::Blocks { blocker, .. } = event else { return None };
-    q.chars(*blocker).colors.has(q.words(asker.source).color(Color::ALL[COLOR as usize])).then_some(fired)
+    let (blocker, _) = event.becomes_blocked_by()?;
+    q.chars(blocker).colors.has(q.words(asker.source).color(Color::ALL[COLOR as usize])).then_some(fired)
 }
 
 /// "When this permanent enters and when you sacrifice it" (CR 603.2, 603.6a, 701.21a): one triggered ability with two conditions,
@@ -4173,6 +4173,17 @@ pub fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fire
     }
 }
 
+/// `creature_enters` for an ability whose effect goes on to speak of that creature ("deals 2 damage to it", "shares a creature type
+/// with it"): the creature is the trigger's subject (`StackItem::subject`). Aether Flash and Mana Echoes print it.
+pub fn creature_enters_about_it(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Creature) => {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a [subtype] creature enters" (CR 603.6a), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): a creature with that subtype
 /// as it entered, under any player's control, the type read through the words of the source's text (CR 612.2). The creature is the
 /// trigger's subject. Cloak and Dagger prints it for Rogues, Diviner's Wand for Wizards and Thornbite Staff for
@@ -4455,6 +4466,17 @@ pub fn a_nontoken_creature_dies(q: &dyn Query, me: &Asker, event: &Event) -> Opt
     }
 }
 
+/// "Whenever an attacking creature you control dies" (CR 506.4, 603.10a, 700.4): `creature_you_control_dies` of one that was
+/// attacking as it last was on the battlefield. The trigger is about that creature, whose card in the graveyard "that card" finds
+/// (CR 400.7e). Ares, God of War and Brazen Cannonade print it.
+pub fn attacking_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    creature_you_control_dies(q, me, event)?;
+    match event {
+        Event::ZoneChange { old, .. } if q.was_attacking(*old) => Fired::about(Target::Object(*old)),
+        _ => None,
+    }
+}
+
 /// "Whenever a creature you control dies" (CR 700.4, 603.10a): `of_types_you_control_dies` for creatures, this one included only
 /// while it is a creature. Grave Venerations and Warhost's Frenzy print it.
 pub fn creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -4583,7 +4605,7 @@ fn of_subtype_you_control_dying<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, w
 /// attackers declared together are one batch, so with `once_per_batch` the ability triggers once however many attack; each is
 /// the subject. Hired Claw (Lizards) and Choco, Seeker of Paradise (Birds) print it. Without `once_per_batch` it is "whenever a
 /// [subtype] you control attacks", once for each such attacker: Zoraline, Cosmos Caller (Bats), Tolsimir, Midnight's Light
-/// (Wolves) and Leeching Sliver print that.
+/// (Wolves), Leeching Sliver, Harald Unites the Elves and Origin of the Hidden Ones (Assassins, this turn) print that.
 pub fn you_attack_with_a_creature_of_subtype<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Attacks { attacker, .. }
@@ -4659,6 +4681,27 @@ pub fn another_creature_you_control_leaves(q: &dyn Query, me: &Asker, event: &Ev
         }
         _ => None,
     }
+}
+
+/// "Whenever a permanent you control leaves the battlefield, if it had counters on it" (CR 603.6c, 603.10a, 603.4): looked back
+/// on, so the permanent is judged as it last was on the battlefield - under the controller it last had, with counters of any
+/// kind, wherever it went. Each permanent is its own event, so permanents leaving together trigger once each, and the source
+/// leaving with them still sees them. The trigger is about that permanent. Resourceful Defense prints it.
+pub fn permanent_you_control_with_counters_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, .. }
+            if from.is(ZoneKind::Battlefield) && q.obj(*old).controller == me.controller && q.obj(*old).has_counters() =>
+        {
+            Fired::about(Target::Object(*old))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever another permanent you control leaves the battlefield, if it had counters on it" (CR 603.6c, 603.10a, 603.4):
+/// `permanent_you_control_with_counters_leaves` of a permanent other than the source. Angelic Sleuth prints it.
+pub fn another_permanent_you_control_with_counters_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    permanent_you_control_with_counters_leaves(q, me, event).filter(|fired| fired.subject != Target::Object(me.source))
 }
 
 /// "Whenever one or more other creatures you control leave the battlefield without dying" (CR 603.6c, 603.10a): the creatures
@@ -5736,6 +5779,17 @@ pub fn first_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<
 
 pub const YOU_CAST_YOUR_FIRST_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, first_spell_you_cast);
 
+/// "Whenever you cast your first spell with {X} in its mana cost each turn" (CR 603.2, 601.2i):
+/// `you_cast_a_spell_with_x_in_its_mana_cost`, of the first such spell of the turn
+/// (`cost_reduction::first_spell_with_x_you_cast_this_turn`). The spell is the subject. Lattice Library, Nev, the Practical
+/// Dean, Owlin Spiralmancer and Zimone, Infinite Analyst print it.
+pub fn first_spell_with_x_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = you_cast_a_spell_with_x_in_its_mana_cost(q, me, event)?;
+    crate::cost_reduction::first_spell_with_x_you_cast_this_turn(q, fired.subject.object()?, me.controller).then_some(fired)
+}
+
+pub const YOU_CAST_YOUR_FIRST_SPELL_WITH_X: Trigger = when_asked(EventMask::SPELL_CAST, first_spell_with_x_you_cast);
+
 /// "Whenever you cast your first instant or sorcery spell each turn" (CR 603.2, 601.2i): an instant or sorcery its controller casts, no
 /// other one of either type having been cast by them this turn, one cast before this came to the battlefield included. Creature spells
 /// and other players' spells do not count, nor does a copy (CR 707.10). The spell is the subject. Aquatic Alchemist and Double Vision
@@ -5972,6 +6026,7 @@ pub const LAND_PUT_INTO_A_GRAVEYARD_FROM_THE_BATTLEFIELD: Trigger =
 pub const ARTIFACT_PUT_INTO_A_GRAVEYARD_FROM_THE_BATTLEFIELD: Trigger =
     when(EventMask::ZONE_CHANGE, artifact_put_into_a_graveyard_from_the_battlefield);
 pub const CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, creature_enters);
+pub const CREATURE_ENTERS_ABOUT_IT: Trigger = when(EventMask::ZONE_CHANGE, creature_enters_about_it);
 pub const ANOTHER_CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, another_creature_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_LEAVES: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_leaves);
@@ -6071,6 +6126,16 @@ pub fn you_cast_an_enchantment(q: &dyn Query, me: &Asker, event: &Event) -> Opti
 pub const ENCHANTMENT_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_an_enchantment);
 
 pub const ARTIFACT_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, artifact_spell_you_cast);
+
+/// "Whenever you cast a planeswalker spell" (CR 603.2, 601.2i, 109.5): a spell its controller casts that is a planeswalker spell
+/// as it stands on the stack; a copy is not cast (CR 707.10). In a graveyard "you" is the card's owner (CR 113.8). Jaya's
+/// Phoenix and Interplanar Beacon print it.
+pub fn you_cast_a_planeswalker_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && q.chars(*spell).is(CardType::Planeswalker) => Fired::PLAIN,
+        _ => None,
+    }
+}
 pub const SPIRIT_OR_ARCANE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, spirit_or_arcane_spell_you_cast);
 pub const LEGENDARY_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, legendary_spell_you_cast);
 pub const CREATURE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, creature_spell_you_cast);

@@ -1,0 +1,41 @@
+# Bot1 aims Ignite Memories {4}{R} at itself with no other card in hand: there is no card to reveal, so no damage is
+# dealt.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Ignite Memories
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Serra Angel x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ignite Memories.Cast(Bot1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Revealed = (absent)
+Bot1.Graveyard = Ignite Memories

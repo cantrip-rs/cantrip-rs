@@ -1,0 +1,83 @@
+# Tuvasa the Sunlit 1/1: "Tuvasa gets +1/+1 for each enchantment you control. Whenever you cast your first enchantment
+# spell each turn, draw a card" (CR 601.2i, 613.4c). Turn 3: an Exploration is cast before Tuvasa arrives, so Burgeoning
+# after it is not the first and draws nothing. Turn 5: an Exploration is the first and draws; a second does not. Bot2's
+# Exploration counts for neither.
+
+[Bot1 Deck]
+Mox Emerald x2
+Mox Pearl
+Mox Sapphire
+Exploration
+Tuvasa the Sunlit
+Burgeoning
+Black Lotus
+Exploration x2
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Exploration
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Exploration.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tuvasa the Sunlit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tuvasa the Sunlit.Power = 2
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Burgeoning.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Tuvasa the Sunlit.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Exploration.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Exploration.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Tuvasa the Sunlit.Power = 5
+Bot1.Battlefield.Tuvasa the Sunlit.Toughness = 5
+Bot1.Battlefield.Tuvasa the Sunlit.Subtypes = Merfolk; Shaman

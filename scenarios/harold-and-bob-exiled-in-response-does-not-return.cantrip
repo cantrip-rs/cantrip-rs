@@ -1,0 +1,46 @@
+# Tormod's Crypt exiles Harold and Bob, First Numens from the graveyard in response to its dies ability: the ability resolves and finds no
+# card to return (CR 400.7), with Bot1's Forest there to enchant.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Harold and Bob, First Numens
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Plains x14
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harold and Bob, First Numens.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Harold and Bob, First Numens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Jet; Mox Ruby
+Exile = Black Lotus; Harold and Bob, First Numens; Infernal Grasp

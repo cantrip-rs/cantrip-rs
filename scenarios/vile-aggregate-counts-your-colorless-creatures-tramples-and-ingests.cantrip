@@ -1,0 +1,55 @@
+# Vile Aggregate costs {2}{R}: refused with {W}{W}{W}, and {W} is left over. Its power counts itself, the Memnite and
+# the Ornithopter, not the Moxen, the red Kobolds nor Bot2's Memnite. Blocked by that Memnite it tramples over for 2,
+# and ingest exiles the top card of Bot2's library (CR 604.3, 702.19b, 702.115a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Vile Aggregate
+Memnite
+Ornithopter
+Crimson Kobolds
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x6
+Swamp
+Mountain
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Vile Aggregate.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vile Aggregate.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vile Aggregate.Power = 1
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vile Aggregate.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Vile Aggregate.Power = 3
+? Bot1.Battlefield.Vile Aggregate.Toughness = 5
+? Bot1.Battlefield.Vile Aggregate.Colors = (absent)
+Bot1.Attack(Vile Aggregate > Bot2)
+Bot2.Block(Bot2.Battlefield.Memnite > Bot1.Battlefield.Vile Aggregate)
+Bot1.AssignDamage(Vile Aggregate > Bot2.Battlefield.Memnite: 1; Vile Aggregate > Bot2: 2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Memnite
+Exile = Mountain

@@ -1,0 +1,51 @@
+# Storm of Memories {2}{R}{R}{R}: Bot1's graveyard holds Lightning Bolt and Inspiration, mana value 4, so only the Bolt
+# can be exiled. Bot1 casts it without paying its mana cost as the spell resolves (CR 118.9), it deals 3 to Bot2 (17 to
+# 14), and it is exiled instead of going to the graveyard (CR 614.1a).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Lightning Bolt
+Inspiration
+Storm of Memories
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Inspiration.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Storm of Memories.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Accept
+Bot1.Target(Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 14
+Exile = Lightning Bolt
+Bot1.Graveyard = Storm of Memories; Inspiration

@@ -1,0 +1,6 @@
+{
+  "name": "Shadowstorm",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Shadowstorm deals 2 damage to each creature with shadow."
+}

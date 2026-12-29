@@ -1,0 +1,109 @@
+# Three players. Chapter I (T1) targets Bot3: Bot1 and Bot3 draw two cards each and Bot2 none; Bot1 is no opponent and is refused. Chapter
+# II (T4) refuses Bot1's own Mox Pearl and exiles Bot2's Mox Ruby. Chapter III (T7): Bot1 must choose exactly three of its five nonland
+# permanents, so two or four are refused. Bot2, with two, keeps both. Bot3 loses the one it did not choose. Lands stay.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mox Pearl
+Hill Giant
+Grizzly Bears
+Fall of the First Civilization
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Mox Ruby
+Memnite
+Island x20
+
+[Bot3 Deck]
+Hill Giant
+Mox Jet
+Ornithopter
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Llanowar Elves)
+Bot3.Choose(Hill Giant)
+Bot1.Hand.Mox Pearl.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Fall of the First Civilization.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+? Bot1.Hand.Count = 1
+? Bot2.Hand.Count = 6
+? Bot3.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 6
+? Bot3.Hand.Count = 8
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Mox Ruby
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Omniscience; Mox Pearl)
+! Bot1.Choose(Omniscience; Mox Pearl; Hill Giant; Grizzly Bears)
+Bot1.Choose(Omniscience; Mox Pearl; Hill Giant)
+Bot3.Choose(Hill Giant; Mox Jet; Ornithopter)
+? Bot1.Battlefield = Hill Giant; Mox Pearl; Omniscience
+? Bot2.Battlefield = Llanowar Elves; Memnite
+? Bot3.Battlefield = Forest; Hill Giant; Mox Jet; Ornithopter
+? Bot3.Graveyard = Memnite

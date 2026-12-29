@@ -1,0 +1,46 @@
+# Pyromatics with six mana but only two red sources (CR 702.56a): paying {1}{R} twice more needs three {R}, so the kicked-
+# twice payment is refused by colour and cancelled. Cast kicked once it resolves: the original hits Bot2 (20 to 19) and
+# the one copy hits Bot1 (20 to 19). Mox Pearl's white cannot pay {R}.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Island
+Pyromatics
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyromatics.Cast(Bot2; Kicked: 2)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Pyromatics.Cast(Bot2; Kicked: 1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 19
+Bot1.Graveyard = Pyromatics
+Stack.Count = 0

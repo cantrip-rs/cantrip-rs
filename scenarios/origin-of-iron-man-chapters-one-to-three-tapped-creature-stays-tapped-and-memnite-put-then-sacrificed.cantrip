@@ -1,0 +1,107 @@
+# Two players. Origin of Iron Man ({4}{U}) is cast on T9 by Bot1 with five lands (Island, Swamp, Forest, Island, Swamp), one land
+# played on each of its odd turns. Bot2 casts Ornithopter (T2) and Memnite (T4). Chapter I (T9): the tap target is Bot2's Memnite
+# (not the Ornithopter); it is tapped, and it stays tapped through Bot2's untap steps on T10 and T12, because the Saga is still on the
+# battlefield. Chapter II (T11): Bot1 draws two. Chapter III (T13): Bot1 puts its Memnite from hand onto the battlefield, untapped; the
+# Saga is sacrificed after it resolves, so Bot2's Memnite untaps on T14. Bot1's Memnite is kept in hand until T13.
+# Bot1 opening hand: Island, Swamp, Forest, Island, Swamp, Origin of Iron Man, Memnite.
+
+[Bot1 Deck]
+Island
+Swamp
+Forest
+Island
+Swamp
+Origin of Iron Man
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Origin of Iron Man.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Origin of Iron Man.Counters.Lore = 1
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Origin of Iron Man.Counters.Lore = 2
+? Bot2.Battlefield.Memnite.Tapped = true
+[T12 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Origin of Iron Man = (absent)
+? Bot1.Graveyard = Origin of Iron Man
+[T14 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot2.Battlefield.Memnite.Tapped = false

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{destroy_target, effects, statics, targets, tokens, triggers};
+use cantrip_mechanics::{effects, statics, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Put a loyalty counter on each Garruk you control" (CR 122.1, 205.3j): each permanent with that planeswalker type, on this
@@ -23,13 +23,6 @@ pub static WOLF: CardDef = CardDef {
 fn create_two_wolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &WOLF, 2)?;
     Ok(())
-}
-
-/// "−3: Destroy target creature. Draw a card." The card is drawn whether or not the creature was destroyed.
-fn destroy_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    destroy_target(g, item, 0);
-    g.end_sentence();
-    effects::draw(g, item, 1)
 }
 
 pub static EMBLEM: CardDef = CardDef {
@@ -57,7 +50,7 @@ pub static CARD: CardDef = CardDef {
             create_two_wolves,
             "0: Create two 2/2 black and green Wolf creature tokens with \"When this token dies, put a loyalty counter on each Garruk you control.\"",
         ),
-        ability(loyalty(-3), destroy_and_draw, "\u{2212}3: Destroy target creature. Draw a card.").targets(&[targets::CREATURE]),
+        ability(loyalty(-3), effects::destroy_first_target_and_draw_a_card, "\u{2212}3: Destroy target creature. Draw a card.").targets(&[targets::CREATURE]),
         ability(loyalty(-6), emblem, "\u{2212}6: You get an emblem with \"Creatures you control get +3/+3 and have trample.\""),
     ],
     ..oracle::GARRUK_CURSED_HUNTSMAN

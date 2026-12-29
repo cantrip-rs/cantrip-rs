@@ -1,0 +1,12 @@
+{
+  "name": "Harold and Bob, First Numens",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Treefolk Mutant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Reach, vigilance\nWhen Harold and Bob dies, if it was a creature, return it to the battlefield. It's an Aura enchantment with enchant Forest you control and \"Enchanted Forest has '{T}: Add three mana of any one color. You get two rad counters.'\" Harold and Bob loses all other abilities.",
+  "keywords": [
+    "Reach",
+    "Vigilance"
+  ]
+}

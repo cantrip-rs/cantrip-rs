@@ -1,0 +1,6 @@
+{
+  "name": "Volcanic Geyser",
+  "manaCost": "{X}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Volcanic Geyser deals X damage to any target."
+}

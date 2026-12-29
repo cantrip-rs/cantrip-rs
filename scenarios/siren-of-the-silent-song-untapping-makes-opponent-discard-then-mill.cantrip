@@ -1,0 +1,49 @@
+# Siren of the Silent Song {1}{U}{B} 2/1 Flying: "Inspired — Whenever this creature becomes untapped, each opponent discards a card,
+# then each opponent mills a card" (CR 603.2, 701.9, 701.17a). Turn 1: Mox Jet, then an Island. Turn 3: Bot1 casts the Siren with
+# Mox Jet, Island and Swamp. Turn 5: it attacks Bot2 and is tapped. Turn 7: it untaps in the untap step, the trigger goes on the stack
+# in upkeep, and Bot2 discards the Island it chooses and mills one card (its hand drops from 7 to 6, graveyard holds two).
+
+[Bot1 Deck]
+Mox Jet
+Siren of the Silent Song
+Island
+Swamp x4
+Swamp x6
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Siren of the Silent Song.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Siren of the Silent Song > Bot2)
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Siren of the Silent Song.Keywords = Flying

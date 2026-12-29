@@ -1,0 +1,56 @@
+# The Seventh Doctor with three artifacts: Divination's mana value, 3, is not greater. Bot2 says it is, wrongly, but Bot1 doesn't cast it and investigates. With the Clue
+# there are four artifacts on turn 5: Hill Giant's 4 isn't greater, Bot2 says so, and Bot1 investigates again.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+The Seventh Doctor
+Divination
+Hill Giant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.The Seventh Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(The Seventh Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+Bot2.Accept
+Bot1.Choose()
+? Bot1.Battlefield = Gleemox; Gleemox; The Seventh Doctor; Memnite; Clue Token
+? Bot1.Hand = Divination; Hill Giant; Island
+[T5 Bot1.Main1]
+Bot1.Attack(The Seventh Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot2.Decline
+! Bot1.Choose(Hill Giant)
+Bot1.Choose()
+? Bot1.Battlefield = Gleemox; Gleemox; The Seventh Doctor; Memnite; Clue Token; Clue Token
+
+[Expect]
+Turn = 5
+Bot1.Hand = Divination; Hill Giant; Island; Island

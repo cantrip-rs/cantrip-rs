@@ -1,0 +1,35 @@
+# Attacking a planeswalker, Silent Skimmer's defending player is that planeswalker's controller (CR 508.5): Bot2 loses 2
+# life and Ashiok keeps its loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Silent Skimmer
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ashiok, Dream Render
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silent Skimmer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ashiok, Dream Render.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Silent Skimmer > Bot2.Battlefield.Ashiok, Dream Render)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Ashiok, Dream Render.Counters.Loyalty = 5

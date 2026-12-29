@@ -739,8 +739,8 @@ pub fn reveal_from_hand_and_add_for_each(g: &mut dyn Game, asker: &Asker, rule: 
 
 /// "Destroy target [permanent]. Add [mana]." (CR 701.8a, 106.4, 608.2c): the target is destroyed, then `N` mana of the kind `M`
 /// (`Mana::R as u8`) goes into the spell's controller's pool, whether or not the permanent could be destroyed. A spell whose only
-/// target is illegal doesn't resolve (CR 608.2b), so it adds none. Seismic Spike ({R}{R}), Deconstruct ({G}{G}{G}) and Liturgy of
-/// Blood ({B}{B}{B}) print it.
+/// target is illegal doesn't resolve (CR 608.2b), so it adds none. Seismic Spike ({R}{R}), Deconstruct ({G}{G}{G}), Liturgy of
+/// Blood ({B}{B}{B}) and Turn to Dust ({G}) print it.
 pub fn destroy_first_target_then_add<const M: u8, const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::effects::destroy_first_target(g, item)?;
     g.end_sentence();
@@ -764,3 +764,22 @@ pub fn add_of_any_one_color<const N: u32>(g: &mut dyn Game, item: &StackItem) ->
     g.add_mana(item.controller, color.mana(), N);
     Ok(())
 }
+
+/// "Two mana of different colors" (CR 105.1, 106.1a): the ten pairs of two colors, for `add_one_bundle_of` with a card's `labels`
+/// being `TWO_DIFFERENT_COLORS_LABELS`. Component Pouch and Interplanar Beacon print it.
+pub const TWO_DIFFERENT_COLORS: &[ManaPool] = &[
+    ManaPool([1, 1, 0, 0, 0, 0]),
+    ManaPool([1, 0, 1, 0, 0, 0]),
+    ManaPool([1, 0, 0, 1, 0, 0]),
+    ManaPool([1, 0, 0, 0, 1, 0]),
+    ManaPool([0, 1, 1, 0, 0, 0]),
+    ManaPool([0, 1, 0, 1, 0, 0]),
+    ManaPool([0, 1, 0, 0, 1, 0]),
+    ManaPool([0, 0, 1, 1, 0, 0]),
+    ManaPool([0, 0, 1, 0, 1, 0]),
+    ManaPool([0, 0, 0, 1, 1, 0]),
+];
+
+/// What the pairs of `TWO_DIFFERENT_COLORS` are called, in its order.
+pub const TWO_DIFFERENT_COLORS_LABELS: &[&str] =
+    &["Add {W}{U}", "Add {W}{B}", "Add {W}{R}", "Add {W}{G}", "Add {U}{B}", "Add {U}{R}", "Add {U}{G}", "Add {B}{R}", "Add {B}{G}", "Add {R}{G}"];

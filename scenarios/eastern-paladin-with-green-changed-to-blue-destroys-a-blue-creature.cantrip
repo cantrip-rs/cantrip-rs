@@ -1,0 +1,68 @@
+# Eastern Paladin reads its color from its text (CR 612.1). Sleight of Mind changes green to blue in it: Bot2's Llanowar
+# Elves (green) is now refused, and its Wind Drake (blue) is destroyed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Eastern Paladin
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Gleemox x6
+Llanowar Elves
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Eastern Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Eastern Paladin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+! Bot1.Battlefield.Eastern Paladin.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Eastern Paladin.Activate(Bot2.Battlefield.Wind Drake)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Wind Drake
+Bot1.Battlefield.Eastern Paladin.Tapped = true

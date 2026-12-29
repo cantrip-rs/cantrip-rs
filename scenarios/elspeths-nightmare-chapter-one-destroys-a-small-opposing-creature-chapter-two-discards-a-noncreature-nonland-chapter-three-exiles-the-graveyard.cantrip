@@ -1,0 +1,82 @@
+# Elspeth's Nightmare in a two-player game. Chapter I (T5, cast with three Swamps) destroys Bot2's Llanowar Elves, the only creature
+# with power 2 or less (its target is chosen automatically). Chapter II (T7) makes Bot2 reveal its hand: its second Llanowar Elves is a
+# creature and its Islands are lands, so the only card Bot1 may choose is Black Lotus. Bot2 plays an Island on T4 and T6 so that no
+# hand-size discard happens. Chapter III (T9) exiles Bot2's graveyard, which then holds nothing; the Saga is sacrificed after III.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Elspeth's Nightmare
+Swamp
+Swamp
+Forest
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Black Lotus
+Island
+Island
+Island
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Elspeth's Nightmare.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 1
+? Bot1.Battlefield.Elspeth's Nightmare.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Elspeth's Nightmare.Counters.Lore = 2
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+? Bot1.Battlefield.Elspeth's Nightmare = (absent)
+
+[Expect]
+Bot1.Battlefield.Elspeth's Nightmare = (absent)
+Bot1.Graveyard = Elspeth's Nightmare
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Graveyard.Count = 0
+Stack.Count = 0

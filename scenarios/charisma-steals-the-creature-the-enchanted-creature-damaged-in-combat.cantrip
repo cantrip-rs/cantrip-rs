@@ -1,0 +1,44 @@
+# Charisma on Memnite: when the enchanted Memnite deals combat damage to Bot2's blocking Phyrexian Walker, the Walker is the other
+# creature and Bot1 gains control of it for as long as the Aura remains on the battlefield (CR 603.1, 611.2b, 613.1b). The Walker
+# keeps the 1 damage from the combat (0/3 with 1 damage) and stays under Bot1's control after combat.
+
+[Bot1 Deck]
+Memnite
+Charisma
+Island x17
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Charisma.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Damage = 1
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Island; Island; Island; Memnite; Charisma; Phyrexian Walker

@@ -1,0 +1,25 @@
+# Dining Room enters tapped, so it cannot tap for mana on the turn it is played. Once it has untapped it taps for {R}, and on a
+# later turn for {G}; a color it does not make (White) is refused.
+
+[Bot1 Deck]
+Dining Room
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dining Room.Play
+? Bot1.Battlefield.Dining Room.Tapped = true
+! Bot1.Battlefield.Dining Room.Activate(Color: Red)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dining Room.Tapped = false
+! Bot1.Battlefield.Dining Room.Activate(Color: White)
+Bot1.Battlefield.Dining Room.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Dining Room.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Dining Room.Tapped = true

@@ -1,0 +1,36 @@
+# Gigadrowse {U}, replicated once for {U}, in Bot2's turn: any permanent can be tapped, here Bot2's Forest and, by the
+# copy, its Memnite.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Gigadrowse
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T2 Bot2.BeginCombat]
+Bot1.Hand.Gigadrowse.Cast(Bot2.Battlefield.Forest; Kicked: 1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Graveyard = Gigadrowse

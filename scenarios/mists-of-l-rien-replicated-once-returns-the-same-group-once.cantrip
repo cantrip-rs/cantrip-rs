@@ -1,0 +1,42 @@
+# Mists of Lórien replicated once (CR 702.56a): Bot1 pays {2}{U} and the replicate {U} with four mana (Mox Sapphire, Mox Jet,
+# Mox Ruby, Island). The copy resolves first and returns Mox Ruby with the other mana-value-0 nonland permanents; the original
+# then has no legal target and does nothing else.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Jet
+Mox Ruby
+Mists of Lórien
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mists of Lórien.Cast(Mox Ruby; Kicked: 1)
+Bot1.Target(Mox Ruby)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Graveyard = Mists of Lórien
+Bot1.Hand.Count = 5

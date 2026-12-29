@@ -1,0 +1,47 @@
+# King Macar untaps on turn 5 and his trigger targets Bot2's Memnite. Bot1 exiles it and gets a Gold token, an artifact with "Sacrifice this
+# token: Add one mana of any color" (CR 111.10c): sacrificed for green it pays for Elvish Mystic.
+
+[Bot1 Deck]
+Gleemox x4
+King Macar, the Gold-Cursed
+Elvish Mystic
+Swamp x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.King Macar, the Gold-Cursed.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(King Macar, the Gold-Cursed > Bot2)
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Memnite
+? Bot1.Battlefield.Gold Token.Types = Artifact
+? Bot1.Battlefield.King Macar, the Gold-Cursed.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gold Token.Activate(Color: Green)
+? Bot1.Battlefield.Gold Token = (absent)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Gleemox#1.Tapped = false

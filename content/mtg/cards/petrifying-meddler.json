@@ -1,0 +1,11 @@
+{
+  "name": "Petrifying Meddler",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Eldrazi",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Devoid (This card has no color.)\nWhen you cast this spell, tap up to one target creature and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nReach",
+  "keywords": [
+    "Reach"
+  ]
+}

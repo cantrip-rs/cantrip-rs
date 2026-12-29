@@ -1,0 +1,64 @@
+# Titanic Ultimatum (CR 611.2c, the ruling of 2008-10-01): the creatures Bot1 controls as it resolves get +5/+5, first strike,
+# trample and lifelink - not Bot2's Hill Giant, nor a Memnite cast afterwards - until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Grizzly Bears
+Titanic Ultimatum
+Memnite
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Island x15
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Titanic Ultimatum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 7
+? Bot1.Battlefield.Grizzly Bears.Toughness = 7
+? Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike; Lifelink; Trample
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2

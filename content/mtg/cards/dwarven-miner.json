@@ -1,0 +1,8 @@
+{
+  "name": "Dwarven Miner",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dwarf",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{2}{R}, {T}: Destroy target nonbasic land."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Offspring's Revenge",
+  "manaCost": "{2}{R}{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of combat on your turn, exile target red, white, or black creature card from your graveyard. Create a token that's a copy of that card, except it's 1/1. It gains haste until your next turn."
+}

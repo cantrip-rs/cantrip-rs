@@ -1,0 +1,68 @@
+# Being an Aura is no part of the copiable values of the Harold and Bob, First Numens that returned as one (CR 707.2): Bot2's Copy
+# Enchantment of it is the 3/3 creature with reach and vigilance. And it is an Aura only as long as it is that object (CR 400.7):
+# Boomerang returns the card to Bot1's hand, the Forest has lost its ability, and cast again it is the creature.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Harold and Bob, First Numens
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Black Lotus
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Copy Enchantment
+Mox Sapphire
+Island
+Boomerang
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harold and Bob, First Numens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Harold and Bob, First Numens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harold and Bob, First Numens.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Copy Enchantment.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+? Bot2.Battlefield.Harold and Bob, First Numens.Types = Creature
+? Bot2.Battlefield.Harold and Bob, First Numens.Power = 3
+? Bot2.Battlefield.Harold and Bob, First Numens.Keywords = Reach; Vigilance
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Harold and Bob, First Numens)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Forest.Activate(Ability: Add three mana; Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harold and Bob, First Numens.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Harold and Bob, First Numens.Types = Creature
+Bot1.Battlefield.Harold and Bob, First Numens.Keywords = Reach; Vigilance
+Bot1.Battlefield.Harold and Bob, First Numens.AttachedTo = (absent)

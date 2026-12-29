@@ -1,0 +1,6 @@
+{
+  "name": "Windstorm",
+  "manaCost": "{X}{G}",
+  "type": "Instant",
+  "oracleText": "Windstorm deals X damage to each creature with flying."
+}

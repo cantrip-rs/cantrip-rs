@@ -1,0 +1,8 @@
+{
+  "name": "Loki, God of Lies",
+  "manaCost": "{1}{R}{R}",
+  "type": "Legendary Creature — God Sorcerer Villain",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn. If it's your turn, untap that creature and it gains haste until end of turn."
+}

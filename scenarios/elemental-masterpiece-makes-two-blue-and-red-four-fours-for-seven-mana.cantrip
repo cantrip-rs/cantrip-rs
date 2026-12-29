@@ -1,0 +1,40 @@
+# Elemental Masterpiece ({5}{U}{R}): "Create two 4/4 blue and red Elemental creature tokens." Black Lotus twice and Mox Ruby pay
+# exactly its seven mana, so the pool is empty; two tokens, no more, both blue and red 4/4 Elementals, are Bot1's and none is Bot2's.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Elemental Masterpiece
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elemental Masterpiece.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield = Mox Ruby; Elemental Token; Elemental Token
+? Bot1.Battlefield.Elemental Token#2.Colors = Blue; Red
+? Bot1.Battlefield.Elemental Token#2.Subtypes = Elemental
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Elemental Token#1.Colors = Blue; Red
+Bot1.Battlefield.Elemental Token#1.Power = 4
+Bot1.Battlefield.Elemental Token#1.Toughness = 4
+Bot2.Battlefield =
+Bot1.Graveyard = Elemental Masterpiece; Black Lotus; Black Lotus

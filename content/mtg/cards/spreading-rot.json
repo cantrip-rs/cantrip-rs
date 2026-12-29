@@ -1,0 +1,6 @@
+{
+  "name": "Spreading Rot",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Its controller loses 2 life."
+}

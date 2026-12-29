@@ -1,0 +1,61 @@
+# Conquering Manticore, {4}{R}{R}, 5/5 flying: "When this creature enters, gain control of target creature an opponent controls until end of
+# turn. Untap that creature. It gains haste until end of turn." On turn 10 Bot2's Grizzly Bears attacks and stays tapped. Bot1 casts the
+# Manticore on turn 11 with six Mountains; the trigger takes the tapped Bears, untaps them and they attack Bot2 for 2. On turn 12 they are Bot2's.
+
+[Bot1 Deck]
+Mountain x6
+Conquering Manticore
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T10 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Conquering Manticore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+? Bot1.Battlefield.Conquering Manticore.Keywords = Flying
+Bot1.Attack(Grizzly Bears > Bot2)
+[T12 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Grizzly Bears = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Forest; Forest; Grizzly Bears
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Conquering Manticore

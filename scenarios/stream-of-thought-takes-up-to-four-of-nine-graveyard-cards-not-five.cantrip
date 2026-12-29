@@ -1,0 +1,45 @@
+# "Up to four" is a cap, not a floor (CR 608.2d). The first Stream of Thought at Bot1 mills four and chooses none, so its graveyard
+# holds those four and the spell: five cards. The second mills four more, so nine are there at the choice. Five chosen is refused;
+# four (Swamp, Mountain, Plains and the first spell) go back. Library: 14 - 4 - 4 + 4 = 10, shuffled twice. The second spell then lands in the graveyard too: 5 + 1 = 6.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Stream of Thought
+Stream of Thought
+Island
+Island
+Forest
+Swamp
+Mountain
+Plains
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stream of Thought.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Stream of Thought.Cast(Bot1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Choose(Graveyard.Swamp; Graveyard.Mountain; Graveyard.Plains; Graveyard.Stream of Thought; Graveyard.Island)
+Bot1.Choose(Graveyard.Swamp; Graveyard.Mountain; Graveyard.Plains; Graveyard.Stream of Thought)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 6
+Bot1.Library.Count = 10
+Bot1.Shuffles = 2

@@ -7,10 +7,7 @@ use cantrip_oracle as oracle;
 fn faridehs_fireball(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     damage_target(g, item, 0, 5);
     match g.roll_die(item.controller, 20).result {
-        1..=9 => {
-            let hits: Vec<(ObjectId, Target, u32)> = g.state().apnap().map(|p| (item.object, Target::Player(p), 2)).collect();
-            g.damage_together(&hits);
-        }
+        1..=9 => effects::damage_each_player(g, item, 2),
         10..=20 => effects::damage_each_opponent(g, item, 2),
         _ => {}
     }

@@ -1,0 +1,6 @@
+{
+  "name": "Burning Vengeance",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a spell from your graveyard, this enchantment deals 2 damage to any target."
+}

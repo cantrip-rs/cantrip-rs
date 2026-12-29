@@ -1,0 +1,45 @@
+# Shattering Spree with only two red sources: {R} for the spell and {R} for one replicate payment use both Mountains. Cast
+# kicked twice needs a third {R}, so the payment is short and is cancelled (CR 702.56a). The spell is then cast kicked once:
+# one copy, aimed at Mox Jet. Bot1's third land is an Island, which cannot pay {R}.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Island
+Shattering Spree
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shattering Spree.Cast(Bot2.Battlefield.Mox Sapphire; Kicked: 2)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Shattering Spree.Cast(Bot2.Battlefield.Mox Sapphire; Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Shattering Spree
+Stack.Count = 0

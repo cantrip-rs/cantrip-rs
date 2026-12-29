@@ -1,0 +1,68 @@
+# Origin of Thor: chapter I (T5) is declined, so no card is discarded or drawn; the hand stays at four cards and the graveyard
+# stays empty. Chapter II (T7) makes no cast, so no counter appears. Chapter III (T9) has Bot1's only creature, Llanowar Elves,
+# deal its power, 1, to Bot2 (20 to 19). The Saga is sacrificed after III. In a two-player game Bot1 has the odd turns.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Origin of Thor
+Mountain
+Mountain
+Llanowar Elves
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Origin of Thor.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand.Count = 4
+? Bot1.Graveyard.Count = 0
+? Bot1.Battlefield.Origin of Thor.Counters.Lore = 1
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Thor.Counters.Lore = 2
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Graveyard = Origin of Thor
+Bot1.Battlefield.Origin of Thor = (absent)
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 19
+Stack.Count = 0

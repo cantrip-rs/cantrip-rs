@@ -1,0 +1,6 @@
+{
+  "name": "Nocturnal Raid",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Black creatures get +2/+0 until end of turn."
+}

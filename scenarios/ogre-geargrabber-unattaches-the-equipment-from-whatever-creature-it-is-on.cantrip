@@ -1,0 +1,46 @@
+# Bot1 moves the Bonesplitter that Ogre Geargrabber took to its Memnite with the equip ability. When Bot1 loses control of it at
+# end of turn it is unattached from the Memnite as well (its ruling).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ogre Geargrabber
+Memnite
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Bonesplitter
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ogre Geargrabber.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Bonesplitter.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ogre Geargrabber > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Ogre Geargrabber
+[T3 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Bonesplitter.AttachedTo = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 1

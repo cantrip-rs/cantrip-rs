@@ -1,0 +1,50 @@
+# Battle Angels of Tyr hits Bot2, who is only tied with Bot3 in cards in hand (seven), lands (one) and, after the damage, life (24 less 4, and 20):
+# "more than each other player" is true of none of them, so no card, no Treasure and no life.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Battle Angels of Tyr
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Life]
+Bot1: 15
+Bot2: 24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Battle Angels of Tyr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+Bot1.Attack(Battle Angels of Tyr > Bot2)
+Bot1.Target()
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot1.Hand.Count = 6
+Bot1.Life = 15
+Bot1.Battlefield = Gleemox; Battle Angels of Tyr

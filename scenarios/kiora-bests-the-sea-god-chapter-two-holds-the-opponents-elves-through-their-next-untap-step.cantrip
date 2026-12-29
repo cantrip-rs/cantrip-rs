@@ -1,0 +1,117 @@
+# Kiora Bests the Sea God cast on T13 by Bot1 with seven lands; the same opening as the three-chapter scenario, stopped on T16.
+# Chapter II (T15, after the draw step) taps Bot2's nonland permanent, Llanowar Elves, and holds it. Bot2's untap step on T16 leaves
+# it tapped. The Forests Bot2 plays are lands, so chapter II does not touch them. Chapter III has not triggered yet.
+# Bot1 opening hand: Island, Island, Forest, Forest, Forest, Forest, Kiora Bests the Sea God.
+
+[Bot1 Deck]
+Island
+Island
+Forest
+Forest
+Forest
+Forest
+Kiora Bests the Sea God
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Kiora Bests the Sea God.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Battlefield.Kiora Bests the Sea God.Counters.Lore = 2
+[T16 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Kiora Bests the Sea God.Counters.Lore = 2

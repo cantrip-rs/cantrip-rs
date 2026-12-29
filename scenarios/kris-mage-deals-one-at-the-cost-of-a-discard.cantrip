@@ -1,0 +1,38 @@
+# Blue mana does not pay Kris Mage's {R}. With red it taps, Bot1 discards the one card they choose, and Bot2 is dealt 1.
+# Tapped, it can't be activated again.
+
+[Bot1 Deck]
+Gleemox x2
+Kris Mage
+Shock
+Unsummon
+Mountain x2
+Mountain x13
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kris Mage.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Kris Mage.Activate(Bot2; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Kris Mage.Activate(Bot2)
+Bot1.Choose(Unsummon)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Kris Mage.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Unsummon
+Bot1.Battlefield.Kris Mage.Tapped = true

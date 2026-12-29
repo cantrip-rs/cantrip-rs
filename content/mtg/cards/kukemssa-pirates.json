@@ -1,0 +1,8 @@
+{
+  "name": "Kukemssa Pirates",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks and isn't blocked, you may gain control of target artifact defending player controls. If you do, this creature assigns no combat damage this turn."
+}

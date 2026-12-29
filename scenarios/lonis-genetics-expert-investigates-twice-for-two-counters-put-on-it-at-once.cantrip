@@ -1,0 +1,58 @@
+# Lonis, Genetics Expert: "Whenever one or more +1/+1 counters are put on Lonis, investigate that many times" (CR 603.2c, 122.6, 701.16a).
+# Hardened Scales makes evolve's one counter two, put at once, so the one event carries two counters and Lonis investigates twice:
+# two Clues from one trigger (the ruling: the count is the counters put, not the number of times the event happened).
+# Turn 1: Forest pays the {G} of Hardened Scales, then Moxen Emerald, Sapphire and Jet pay Lonis. Turn 3: Forest and Mox Jet pay
+# Grizzly Bears, and Lonis is 3/4 (1/2 plus two counters) with two Clues.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Lonis, Genetics Expert
+Hardened Scales
+Grizzly Bears
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lonis, Genetics Expert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+# Bears enters: evolve's counter becomes two counters, put at once; Lonis's trigger investigates twice.
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token#3 = (absent)
+Bot1.Battlefield.Lonis, Genetics Expert.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Lonis, Genetics Expert.Power = 3
+Bot1.Battlefield.Lonis, Genetics Expert.Toughness = 4
+Bot1.Battlefield.Clue Token#1.Token = true
+Bot1.Battlefield.Clue Token#2.Token = true

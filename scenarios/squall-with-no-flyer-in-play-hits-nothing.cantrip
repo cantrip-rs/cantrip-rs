@@ -1,0 +1,38 @@
+# Squall ({2}{G}) with no creature with flying in play: Bot2's Monastery Swiftspear (1/2, no flying) takes no damage and stays. Squall
+# still goes to the graveyard, and neither player's life changes: the spell only ever hits creatures with flying.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Squall
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Squall.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Squall
+Bot2.Battlefield = Mountain; Monastery Swiftspear
+Bot2.Battlefield.Monastery Swiftspear.Damage = 0
+Bot1.Life = 20
+Bot2.Life = 20

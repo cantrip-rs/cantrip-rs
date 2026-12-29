@@ -1,0 +1,53 @@
+# Bilbo, Fellow Conspirator: "If you would create a Food token, instead create a Food token and a Treasure token." Gilded Goose's Food for Bot1 comes with a
+# Treasure. The Treasure of Strike It Rich is no Food and comes alone. Bot2's own Goose makes Bot2 a Food only.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Bilbo, Fellow Conspirator
+Gilded Goose
+Strike It Rich
+Forest x20
+
+[Bot2 Deck]
+Gleemox
+Gilded Goose
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bilbo, Fellow Conspirator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Bilbo, Fellow Conspirator; Gilded Goose; Food Token; Treasure Token
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Gilded Goose.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Gleemox; Gilded Goose; Food Token
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Gleemox; Bilbo, Fellow Conspirator; Gilded Goose; Food Token; Treasure Token; Treasure Token

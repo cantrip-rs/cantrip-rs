@@ -1,0 +1,38 @@
+# Morska, Undersea Sleuth: "You have no maximum hand size." (CR 402.2, 613.11). Bot1's variant maximum is two. Turn 1 Bot1 casts three
+# Moxen and Morska, leaving three Islands in hand. At cleanup the normal rule would discard one card down to two; Morska stops that.
+# On turn 3 Bot1 draws one card, so it holds four cards (no discard) rather than three (one discarded at turn 1 cleanup).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Morska, Undersea Sleuth
+Island x25
+
+[Bot2 Deck]
+Island x40
+
+[Variant]
+Bot1: maximum 2
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Morska, Undersea Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Morska, Undersea Sleuth.Types = Creature
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0

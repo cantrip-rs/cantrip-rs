@@ -1,0 +1,50 @@
+# Bot1 takes Bot2's Aura Thief with Act of Treason and sacrifices it to Goblin Bombardment: Bot1 controlled it as it
+# died (CR 603.10a), so Bot1 gains Bot2's Exploration, though Aura Thief is in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Goblin Bombardment
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Aura Thief
+Exploration
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aura Thief.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Exploration.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Aura Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Aura Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Exploration.Types = Enchantment
+Bot1.Battlefield.Goblin Bombardment.Types = Enchantment
+Bot2.Graveyard = Aura Thief; Black Lotus
+Bot2.Life = 19

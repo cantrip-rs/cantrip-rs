@@ -1,0 +1,6 @@
+{
+  "name": "Elemental Masterpiece",
+  "manaCost": "{5}{U}{R}",
+  "type": "Sorcery",
+  "oracleText": "Create two 4/4 blue and red Elemental creature tokens.\n{U/R}{U/R}, Discard this card: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

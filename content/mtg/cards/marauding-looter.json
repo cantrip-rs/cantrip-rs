@@ -1,0 +1,8 @@
+{
+  "name": "Marauding Looter",
+  "manaCost": "{2}{U}{R}",
+  "type": "Creature — Human Pirate",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Raid — At the beginning of your end step, if you attacked this turn, you may draw a card. If you do, discard a card."
+}

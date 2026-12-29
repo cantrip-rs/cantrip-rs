@@ -1,0 +1,8 @@
+{
+  "name": "Tuvasa the Sunlit",
+  "manaCost": "{G}{W}{U}",
+  "type": "Legendary Creature — Merfolk Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Tuvasa gets +1/+1 for each enchantment you control.\nWhenever you cast your first enchantment spell each turn, draw a card."
+}

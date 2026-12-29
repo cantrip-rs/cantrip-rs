@@ -1,0 +1,72 @@
+# With one Lotus Petal in exile two cards can't be put into graveyards, and the spell resolves (CR 118.12). With two
+# Petals, Bot1 chooses neither the next time.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Tormod's Crypt
+Tormod's Crypt
+Ulamog's Nullifier
+Ulamog's Nullifier
+Island x20
+
+[Bot2 Deck]
+Lotus Petal
+Lotus Petal
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tormod's Crypt#1.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ulamog's Nullifier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Memnite
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lotus Petal; Lotus Petal
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ulamog's Nullifier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Exile.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite; Ornithopter
+Exile.Count = 2

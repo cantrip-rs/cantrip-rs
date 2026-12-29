@@ -1,0 +1,50 @@
+# "Prevent the next 2 damage that would be dealt to target legendary creature this turn" (CR 615.7): Savannah Lions is no
+# target; Isamaru takes 1 of Lightning Bolt's 3 and lives. Its {T}: Add {W} casts Isamaru the turn before.
+
+[Bot1 Deck]
+Eiganjo Castle
+Mox Pearl
+Mox Pearl
+Isamaru, Hound of Konda
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Eiganjo Castle.Play
+Bot1.Battlefield.Eiganjo Castle.Activate(Ability: {T}: Add {W})
+? Bot1.Mana = {W}
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+! Bot1.Battlefield.Eiganjo Castle.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Battlefield.Eiganjo Castle.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Prevent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Damage = 1
+Bot2.Graveyard = Lightning Bolt

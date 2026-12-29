@@ -1,0 +1,5 @@
+{
+  "name": "Sea Gate Wreckage",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}. ({C} represents colorless mana.)\n{2}{C}, {T}: Draw a card. Activate only if you have no cards in hand."
+}

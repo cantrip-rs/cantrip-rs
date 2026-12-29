@@ -1,0 +1,41 @@
+# Ulalek costs {C/W}{C/U}{C/B}{C/R}{C/G}: refused with {W}{U}{B}{R}{R}, paid once {G} is there, leaving {R}. Its own
+# casting triggers nothing, for it is not on the battlefield yet (CR 107.4c, 603.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Ulalek, Fused Atrocity
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Hand.Ulalek, Fused Atrocity.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulalek, Fused Atrocity.Cast
+? Bot1.Mana = {R}
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ulalek, Fused Atrocity.Power = 2
+Bot1.Battlefield.Ulalek, Fused Atrocity.Toughness = 5
+Bot1.Battlefield.Ulalek, Fused Atrocity.Colors = (absent)
+Stack.Count = 0

@@ -352,6 +352,15 @@ pub fn minus_x_x_where_x_is_your_life_total(q: &dyn LayerQuery, source: ObjectId
     chars.toughness = chars.toughness.map(|v| v - x);
 }
 
+/// "As long as your life total is less than or equal to half your starting life total, [this creature] has ..." (CR 604.2,
+/// 613.1f) as `StaticDef::affects`: only the source itself, while its controller's life total is at most half the one they started
+/// with (CR 103.4). Asked again whenever characteristics are computed, so it turns on and off with the life total. Bhaal, Lord of
+/// Murder and Myrkul, Lord of Bones print it.
+pub fn itself_at_most_half_starting_life(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    let player = q.state().player(q.controller(source));
+    source == affected && player.life as i64 * 2 <= player.starting_life as i64
+}
+
 /// How far a source's controller's life total is above the life total they started the game with (CR 103.4); negative below
 /// it. Elenda, Saint of Dusk and Righteous Valkyrie ask it for "at least N more than your starting life total".
 pub fn life_above_starting_life(q: &dyn LayerQuery, source: ObjectId) -> i32 {
@@ -573,7 +582,8 @@ pub fn has_delayed_ability<const INDEX: u8>(view: &dyn LayerQuery, source: Objec
 
 /// "... is a [subtype] in addition to its other types" (layer 4) as a static ability's `StaticDef::apply`, `SUBTYPE` a
 /// `Subtype` as `u16` (`lands::sub`). The subtype is a word of the source's text (CR 612.2). Astrologian's Planisphere
-/// (Wizard), Dark Knight's Greatsword (Knight), Samurai's Katana (Samurai) and Laughing Jasper Flint (Mercenary) print it.
+/// (Wizard), Dark Knight's Greatsword (Knight), Samurai's Katana (Samurai) and Laughing Jasper Flint (Mercenary) print it, and with an artifact type,
+/// which no text-changing effect changes, Ragost, Deft Gastronaut (Food), Dan Lewis (Equipment) and Senator Peacock (Clue).
 pub fn also_a<const SUBTYPE: u16>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     if let Some(word) = subtype_word(view, source, SUBTYPE) {
         chars.subtypes = chars.subtypes.with(word);
@@ -816,6 +826,14 @@ pub fn itself_while_you_control_a<const SUBTYPE: u16>(view: &dyn LayerQuery, sou
 /// Tomb Raider print it.
 pub fn itself_while_you_control_an_artifact(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     affected == source && artifacts_you_control(view, source) > 0
+}
+
+/// "As long as you control a token, this creature gets ..." (CR 604.1, 111.1, 613.1f) as `StaticDef::affects`: only the source itself,
+/// and only while its controller (as the control-changing effects of layer 2 leave it) controls a token, whatever the token is.
+/// Druid of the Spade and Briarbridge Tracker print it.
+pub fn itself_while_you_control_a_token(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    let you = q.controller(source);
+    source == affected && q.state().battlefield().iter().any(|&id| q.state().obj(id).token && q.controller(id) == you)
 }
 
 /// Metalcraft (CR 207.2c) on a static ability, "as long as you control three or more artifacts, this creature gets ...": the

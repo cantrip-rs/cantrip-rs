@@ -1,0 +1,8 @@
+{
+  "name": "Eastern Paladin",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Phyrexian Zombie Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{B}{B}, {T}: Destroy target green creature."
+}

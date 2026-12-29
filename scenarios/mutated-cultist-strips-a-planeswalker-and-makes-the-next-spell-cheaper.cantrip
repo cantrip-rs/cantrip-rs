@@ -1,0 +1,59 @@
+# Mutated Cultist costs {2}{B}: refused with {R}{R}{R}, and {R} is left over. It removes the five loyalty counters of
+# Bot2's Ashiok, which dies, and the next spell costs {5} less: Ulamog's Crusher takes just the {R}{U}{G} there is. The
+# spell after that costs what it says (CR 118.7a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mutated Cultist
+Ulamog's Crusher
+Mox Emerald
+Basking Broodscale
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ashiok, Dream Render
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ashiok, Dream Render.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ashiok, Dream Render.Counters.Loyalty = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Mutated Cultist.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mutated Cultist.Cast
+Bot1.Target(Bot2.Battlefield.Ashiok, Dream Render)
+? Bot1.Mana = {R}
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulamog's Crusher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+! Bot1.Hand.Basking Broodscale.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Emerald; Mox Jet; Mox Sapphire; Mutated Cultist; Ulamog's Crusher
+Bot1.Battlefield.Mutated Cultist.Keywords = Deathtouch
+Bot1.Battlefield.Mutated Cultist.Colors = (absent)

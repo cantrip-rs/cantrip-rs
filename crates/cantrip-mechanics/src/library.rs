@@ -880,9 +880,22 @@ pub fn search_two_one_onto_battlefield_tapped_other_into_hand(g: &mut dyn Game, 
 /// (CR 101.4, 608.2c). The library is shuffled whether or not anything was found, and even when the search could not be made (`search`).
 /// Fork in the Road (basic land cards) and Jarad's Orders (creature cards) print it.
 pub fn search_two_one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    one_into_hand_other_into_graveyard(g, item, rule, true)
+}
+
+/// "Search your library for two cards. Put one into your hand and the other into your graveyard. Then shuffle" (CR 701.23b,
+/// 701.23d, 701.24): `search_two_one_into_hand_other_into_graveyard` for cards of no stated quality, which are not revealed -
+/// the card in the hand stays hidden. Final Parting prints it.
+pub fn search_two_cards_one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    one_into_hand_other_into_graveyard(g, item, crate::select::cards(crate::select::as_many_as_can(2)), false)
+}
+
+fn one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &StackItem, rule: Selection, revealed: bool) -> Result<(), Suspend> {
     let you = item.controller;
     let found = search(g, you, you, item.object, SearchDestination::Found, rule)?;
-    g.reveal(you, &found);
+    if revealed {
+        g.reveal(you, &found);
+    }
     let to_hand = match found.len() {
         0 | 1 => found.clone(),
         _ => crate::choose::select(g, you, item.object, Purpose::PutIntoHand, found.clone(), crate::select::cards(crate::select::exactly(1)))?,
@@ -893,7 +906,11 @@ pub fn search_two_one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &St
         .map(|&c| (c, Zone::hand(you)))
         .chain(to_graveyard.iter().map(|&c| (c, Zone::graveyard(you))))
         .collect();
-    g.move_together_revealed(&moves, MoveReason::Search);
+    if revealed {
+        g.move_together_revealed(&moves, MoveReason::Search);
+    } else {
+        g.move_together(&moves, MoveReason::Search);
+    }
     g.shuffle(you);
     Ok(())
 }
@@ -2233,6 +2250,26 @@ pub fn object_has_name(q: &dyn Query, id: ObjectId, wanted: CardId) -> bool {
 pub fn reveal_until(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool) -> (Option<ObjectId>, Vec<ObjectId>) {
     let (found, rest) = reveal_until_n(g, player, 1, qualifies);
     (found.first().copied(), rest)
+}
+
+/// "Reveal cards from the top of your library until you reveal a nonland card [that `qualifies`]. You may cast that card without paying
+/// its mana cost. Put all revealed cards not cast this way on the bottom of your library in a random order" (CR 701.20, 608.2g,
+/// 401.4): the card is cast from the library, where it was revealed, and goes to the bottom with the others if it is not cast. A library
+/// with no such card is revealed whole, and every card goes back. Neera, Wild Mage and Treasure Keeper (mana value 3 or less) print it.
+pub fn reveal_until_nonland_cast_it_free_rest_to_bottom(
+    g: &mut dyn Game,
+    item: &StackItem,
+    qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool,
+) -> Result<(), Suspend> {
+    let you = item.controller;
+    let (found, rest) = reveal_until(g, you, &|q, card| !q.chars(card).is(CardType::Land) && qualifies(q, card));
+    if let Some(card) = found {
+        crate::choose::cast_up_to_free(g, you, item.object, &[card], 1)?;
+    }
+    let mut revealed = rest;
+    revealed.extend(found);
+    rest_to_bottom_in_random_order(g, you, &revealed);
+    Ok(())
 }
 
 /// "Reveal cards from the top of your library until you reveal a nonland card. [`then`, given X], where X is that card's mana value.

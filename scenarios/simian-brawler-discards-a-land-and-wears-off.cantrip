@@ -1,0 +1,39 @@
+# Simian Brawler: "Discard a land card: This creature gets +1/+1 until end of turn." Forest and Black Lotus (green) pay {3}{G} on turn 1. The Plains
+# in hand is discarded for +1/+1, so the Brawler is 4/4 until end of turn (CR 701.9a, 611.2a). Hand holds Forest, Island, Island afterwards.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Simian Brawler
+Forest
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Simian Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Simian Brawler.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Simian Brawler.Power = 4
+? Bot1.Battlefield.Simian Brawler.Toughness = 4
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Battlefield.Simian Brawler.Power = 4
+Bot1.Battlefield.Simian Brawler.Toughness = 4
+Bot1.Graveyard = Plains; Black Lotus

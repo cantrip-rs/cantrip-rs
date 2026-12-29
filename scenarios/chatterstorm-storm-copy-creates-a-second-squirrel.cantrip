@@ -1,0 +1,39 @@
+# Chatterstorm storm (CR 702.40a): on turn 3 Bot1 casts Mox Sapphire first, so Chatterstorm has one copy. The original and the copy
+# each create a 1/1 Squirrel: the battlefield holds two Forests, Mox Sapphire, and two Squirrels. Without the copy it would be four.
+
+[Bot1 Deck]
+Forest
+Forest
+Chatterstorm
+Mox Sapphire
+Island
+Island
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Chatterstorm.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Squirrel Token#2.Power = 1
+Stack.Count = 0
+Bot1.Battlefield.Count = 5

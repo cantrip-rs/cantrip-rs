@@ -1,0 +1,73 @@
+# Tolsimir makes Voja, a legendary green and white 2/2 Wolf that gets both bonuses (4/4). A green creature and a white one get
+# one each, Tolsimir none, and Bot2's creatures none. A second Voja is made next turn and the legend rule keeps one (CR 704.5j,
+# the 2005 and 2013 rulings).
+
+[Bot1 Deck]
+Black Lotus
+Tolsimir Wolfblood
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tolsimir Wolfblood.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot1.Battlefield.Tolsimir Wolfblood.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Voja.Power = 4
+? Bot1.Battlefield.Voja.Toughness = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tolsimir Wolfblood.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voja.Power = 4
+Bot1.Battlefield.Voja.Colors = Green; White
+Bot1.Battlefield.Voja.Subtypes = Wolf
+Bot1.Battlefield.Tolsimir Wolfblood.Power = 3
+Bot1.Battlefield.Tolsimir Wolfblood.Toughness = 4
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Savannah Lions; Tolsimir Wolfblood; Voja

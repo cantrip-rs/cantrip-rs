@@ -1,0 +1,40 @@
+# Sunlance ({W}): 3 damage to target nonwhite creature. Turn 2: Bot2 has Chaos Dragon (red, 4/4 flying).
+# Turn 3: Mox Pearl pays {W}; Chaos Dragon takes 3 and survives with 3 damage. A 4-damage Sunlance would kill it.
+
+[Bot1 Deck]
+Sunlance
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Chaos Dragon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Chaos Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sunlance.Cast(Bot2.Battlefield.Chaos Dragon)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Chaos Dragon.Damage = 3
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Sunlance

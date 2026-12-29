@@ -1,0 +1,6 @@
+{
+  "name": "Incandescent Aria",
+  "manaCost": "{R}{G}{W}",
+  "type": "Sorcery",
+  "oracleText": "Incandescent Aria deals 3 damage to each nontoken creature."
+}

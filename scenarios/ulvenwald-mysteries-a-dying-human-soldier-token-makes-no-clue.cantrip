@@ -1,0 +1,61 @@
+# Ulvenwald Mysteries: "Whenever a nontoken creature you control dies" (CR 700.4, 603.10a, 111.7). A token that dies is no nontoken creature.
+# Turn 2: Bot2 bolts Bot1's Memnite, so Bot1 investigates and holds a Clue. Turn 3: Bot1 sacrifices that Clue to its own ability,
+# which makes a Human Soldier token. Turn 4: Bot2 bolts the token. It dies, and Bot1 gets no Clue for it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Ulvenwald Mysteries
+Memnite
+Island x25
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ulvenwald Mysteries.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Human Soldier Token)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token = (absent)
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Ulvenwald Mysteries.Types = Enchantment

@@ -1,0 +1,79 @@
+# Tor Wauki the Younger 3/3 reach, lifelink: "If another source you control would deal noncombat damage to a permanent or
+# player, it deals that much damage plus 1. Whenever you cast an instant or sorcery spell, Tor Wauki deals 2 damage to any
+# target" (CR 614.1a). Bot2's Bolt on Bot1 is 3. Bot1's Bolt on Bot2 is 4, its own trigger 2 (lifelink 2), a Fireball
+# with X = 0 stays 0, and the Memnite's combat damage is 1.
+
+[Bot1 Deck]
+Tor Wauki the Younger
+Black Lotus x2
+Memnite
+Mox Ruby
+Lightning Bolt
+Fireball
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tor Wauki the Younger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Fireball.Cast(X: 0)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 21
+Bot1.Battlefield.Tor Wauki the Younger.Keywords = Lifelink; Reach
+Bot1.Battlefield.Tor Wauki the Younger.Subtypes = Archer; Human

@@ -1,0 +1,6 @@
+{
+  "name": "Electrolyze",
+  "manaCost": "{1}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Electrolyze deals 2 damage divided as you choose among one or two targets.\nDraw a card."
+}

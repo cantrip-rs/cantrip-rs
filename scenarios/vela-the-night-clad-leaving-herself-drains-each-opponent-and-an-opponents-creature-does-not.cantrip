@@ -1,0 +1,73 @@
+# Vela the Night-Clad: a permanent that is no creature leaving (Bot1's Black Lotus) and a creature Bot2 controls leaving do nothing. Vela
+# herself exiled by Swords to Plowshares makes each of her controller's opponents lose 1 (CR 603.10a), and Bot1 gains her power.
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Vela the Night-Clad
+Gleemox
+Island x12
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Unsummon
+Swords to Plowshares
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vela the Night-Clad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Vela the Night-Clad)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Life = 20
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Exile = Vela the Night-Clad
+Bot1.Life = 24
+Bot2.Life = 19
+Bot3.Life = 19

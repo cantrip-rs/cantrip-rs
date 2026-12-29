@@ -1,0 +1,6 @@
+{
+  "name": "Simoon",
+  "manaCost": "{R}{G}",
+  "type": "Instant",
+  "oracleText": "Simoon deals 1 damage to each creature target opponent controls."
+}

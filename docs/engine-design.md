@@ -519,7 +519,8 @@ searches only the values those players have. An activated ability's defined X is
   follow-up instructions. The objects it examines keep their current qualities; other abilities asked during its
   instructions read their own text. An ability a resolved effect
   grants, and a delayed triggered ability, is the creating text's (611.2c, 603.7): the effect keeps that text's words
-  (`ContinuousEffect::words`, for `EffectKind::AddAbility`; `Delayed::words`), and the ability is asked whether it triggers,
+  (`ContinuousEffect::words`, for `EffectKind::AddAbility` and `EffectKind::Enchant`, the enchant ability of an Aura an effect makes
+  of a card: Old-Growth Troll; `Delayed::words`), and the ability is asked whether it triggers,
   and goes on the stack, with them (`PendingTrigger::words`, `layers::granted_words`, by the effect the layers say put each
   instance there, `Giver::by`). One another object's static ability grants is that static ability's text, its source's
   words now (612.3), and one a donor lends (Koh, the Face Stealer; Marvin, Murderous Mimic) is in the words the donor has it
@@ -538,6 +539,8 @@ searches only the values those players have. An activated ability's defined X is
   text gave it back as each frame ends, so a copy or a search between frames carries none. An effect that gives an object
   another object's abilities as it resolves (Quicksilver Elemental, Havengul Lich; no card built does) has no verb yet:
   `Game::add_effect` keeps the words of the effect's source, so theirs has to take the lender's (`ContinuousEffect::words`).
+  An Aura's enchant abilities are judged each in the words of its own text (`layers::enchant_words`, `attach::enchants_allow`), on the
+  battlefield and, for one about to enter, as it would exist there (614.12, `ops::WouldExist::enchants`).
   A copy of the game made in the middle of it, to
   judge its cost on another board, is asked in the middle of it too (`Game::hypothetical`). `Query::words` has no default,
   so a view over another `Query` can't lose the scope. Nothing of this is worked out until a text has been changed
@@ -569,7 +572,8 @@ searches only the values those players have. An activated ability's defined X is
   `Label::WordedCard` or `WordedOption`; their printed card and option index stay fixed. `choose::one_of` captures the
   source text read by the resolving instruction. An entry choice instead reads `Query::words_as_enters`: prospective
   `Entering::copy.words`, followed only by applicable permanent-spell text changes (400.7a, 614.12, 707.5), independently
-  of the resolving effect's words. The native prospective-entry projection shares the same carry rule. Host rows,
+  of the resolving effect's words. The entering text's own replacements (`CardDef::enters_as_copy`, `enters`) are
+  run in those words too (`ops::in_entry_text`), so what they write into the copiable values is in them. The native prospective-entry projection shares the same carry rule. Host rows,
   choice headings and scenario mode matching all use engine `label_text_in` and its shared rules-text renderer,
   preserving card names and reminder text. Static captions borrow their strings; changed captions are owned, never
   interned or leaked. `ChosenOption` keeps its printed identity; ordinary labels, names and modal choices retain their
@@ -884,6 +888,8 @@ searches only the values those players have. An activated ability's defined X is
   and in `ops::turn_face_up_as`, which every turning up - special action or instruction - goes through: a banned permanent
   stays face down, unrevealed. "Can't become suspected" (CR 701.60, 101.2) is the same kind of rule
   (`CardDef::suspect_bans`: Airtight Alibi), read by `static_rules::cant_become_suspected` in `ops::suspect`.
+  "Can't transform" (CR 101.2, 701.27, 701.28g) is another (`CardDef::transform_bans`: Immerwolf), read by
+  `static_rules::cant_transform` where every turning over ends (`ops::turn_over`) and where day and night pick what to turn.
 - **A prototype card cast prototyped (702.160a, 719)** is cast as its prototyped face (`WAY_PROTOTYPE`): the card with only
   the inset frame's mana cost, power and toughness, and the color that mana cost gives (719.3b). The values are the card's
   content (`"prototype": {"manaCost", "power", "toughness"}`, `CardDef::prototype`); the face is made from the card by
@@ -3998,7 +4004,8 @@ exactly that color (CR 105.2a: Throne of Eldraine; printed with no color, "that 
 only for casting a spell whose mana value on the stack is N or greater, X counted as announced and a split card's cast
 half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 4; Troyan, Gutsy Explorer's 5 or {X}),
 `LegendarySpells` only for casting a legendary spell (Plaza of Heroes), `CumulativeUpkeep` only for the keyword cost (Adarkar Unicorn and Snowfall; CR 702.24a), `XCosts` only on a cost that
-contains {X} (Rosheen Meanderer; CR 107.3), `ClassLevels` only on activating a class level ability (`ActivatedDef::class_level`, CR 717.2c;
+contains {X} (Rosheen Meanderer; CR 107.3), `Colorless` on a colorless spell, an ability of a colorless permanent or any cost that contains
+{C} (Cultivator Drone; CR 105.2c, 107.4c), `ClassLevels` only on activating a class level ability (`ActivatedDef::class_level`, CR 717.2c;
 Sorcerer Class, in a union with instant and sorcery spells), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
 `SubtypeGainsHaste(subtypes)` limits nothing and gives haste only to a creature spell with one of the subtypes (Carnelian
 Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana, no trigger, so what it does is judged
@@ -4025,8 +4032,9 @@ no mana spent on it, so it gets nothing the mana did to the original (CR 707.10)
 is `ManaPayment`, judged as the cost is paid (`pay::mana::payment_for`): casting a spell on the stack (CR 601.2g), activating
 an ability of a source in any zone - a mana ability's own mana cost too (CR 605.3a) - the cumulative upkeep keyword cost, or anything else, which no
 "abilities" mana pays: a special action (CR 116.2, turning a face-down permanent up, unlocking a door), "unless ... pays"
-(CR 118.12). Each says too whether the cost it pays contains {X} (`ManaPayment::contains_x`, CR 107.3), which
-`XCosts` (Rosheen Meanderer's "only on costs that contain {X}") reads: the payment that determines the cost says so in its
+(CR 118.12). Each says too which of the symbols a restriction asks for the cost it pays contains (`ManaPayment::symbols`,
+`CostSymbols`): {X} (CR 107.3), which `XCosts` (Rosheen Meanderer's "only on costs that contain {X}") reads, and {C} (CR 107.4c), which
+`Colorless` does: the payment that determines the cost says so in its
 `Paying` - a cast for its total cost (CR 601.2f: the mana cost or the alternative cost it is cast for, and the additional
 costs paid, a kicker {X} only kicked, an {X} a permission defines as the mana value of the face cast, `PlayGrant::x_is_mana_value`), an activation for its cost, a
 special action for its cost or the mana cost it pays (X 0 there and still an {X}), a resolving payment for the cost it was
@@ -5658,7 +5666,8 @@ then generic mana. A reduction by hybrid mana is split by the payer as it is app
 split (`change_any`). A colored reduction that meets a two-color hybrid symbol of the cost (CR 118.7c: more of that color than
 the plain symbols take) asks how that symbol is announced (CR 601.2b, `announce_hybrids`, `Label::PayHybridAs`): as the
 color the reduction takes, it comes off; as its other half, it is paid and the reduction takes generic mana. Asked once
-the targets are, since a reduction may read them; the advice tries every announcement (`announcements`,
+the targets are, since a reduction may read them; and so is each {C/W} symbol of a colored spell whose total has generic mana and no
+{C}, since mana for "a cost that contains {C}" pays that generic mana only where a half is announced as {C} (`colorless_half_matters`). The advice tries every announcement (`announcements`,
 `change_any`). {2/C} and Phyrexian symbols are announced before the cost changes (`announce_twobrids`,
 `announce_life`); the advice tries the announcements of them a reduction meets too (as {2}, generic mana a reduction
 takes off; as the color, colored mana). A hybrid Phyrexian symbol ({G/U/P}, CR 107.4f; `ManaCost::hybrid_phyrexian`,

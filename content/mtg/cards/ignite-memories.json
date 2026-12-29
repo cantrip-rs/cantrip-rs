@@ -1,0 +1,6 @@
+{
+  "name": "Ignite Memories",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Target player reveals a card at random from their hand. Ignite Memories deals damage to that player equal to that card's mana value.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)"
+}

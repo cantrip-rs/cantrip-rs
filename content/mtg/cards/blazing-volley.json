@@ -1,0 +1,6 @@
+{
+  "name": "Blazing Volley",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Blazing Volley deals 1 damage to each creature your opponents control."
+}

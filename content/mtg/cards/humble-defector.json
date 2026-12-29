@@ -1,0 +1,8 @@
+{
+  "name": "Humble Defector",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Draw two cards. Target opponent gains control of this creature. Activate only during your turn."
+}

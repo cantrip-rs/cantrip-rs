@@ -1,0 +1,52 @@
+# Nexos: each basic land of Bot1's has "{T}: Add {C}{C}" for costs that contain {X} (CR 106.6). That mana casts no Grizzly Bears
+# (only {G} is left from the Forest), and Taiga, not basic, and Bot2's Forest have no such ability. On turn 5 the Forest's
+# {C}{C} and the Mountain's {R} cast Fireball with X = 2.
+
+[Bot1 Deck]
+Nexos
+Mox Emerald
+Mox Ruby
+Forest
+Taiga
+Fireball
+Grizzly Bears
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nexos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+! Bot2.Battlefield.Forest.Activate(Ability: {C}{C})
+[T3 Bot1.Main1]
+Bot1.Hand.Taiga.Play
+! Bot1.Battlefield.Taiga.Activate(Ability: {C}{C})
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate(Ability: {C}{C})
+? Bot1.Mana = {C}{C} (XCosts)
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Hand.Fireball.Cast(X: 2)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Nexos.Power = 2
+Bot1.Battlefield.Nexos.Subtypes = Advisor; Human; Tyranid
+Bot1.Battlefield.Forest.Tapped = true

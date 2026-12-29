@@ -1,0 +1,52 @@
+# Immerwolf and Outland Liberator, a Human Werewolf: at night it transforms into Frenzied Trapbreaker, a Werewolf and no Human, 4/4 with Immerwolf.
+# Day comes back on turn 5 and it can't transform (CR 101.2, 702.145). When Immerwolf dies it does at once: Outland Liberator, 2/2.
+
+[Bot1 Deck]
+Gleemox x5
+Immerwolf
+Outland Liberator
+Forest x12
+
+[Bot2 Deck]
+Memnite x2
+Gleemox
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Immerwolf.Cast
+Bot1.Hand.Outland Liberator.Cast
+[T2 Bot2.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Outland Liberator.Power = 3
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Frenzied Trapbreaker.Power = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Frenzied Trapbreaker.Power = 4
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Immerwolf)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+DayNight = Day
+Bot1.Battlefield.Frenzied Trapbreaker = (absent)
+Bot1.Battlefield.Outland Liberator.Power = 2

@@ -1,0 +1,97 @@
+# Pyre of Heroes sacrifices a Llanowar Elves (Elf Druid, mana value 1): only an Elf or Druid card of mana value 2 is found, not
+# a Bear of 2 or an Elf of 3. It is a sorcery-speed ability (refused on Bot2's turn). Then a Goblin token (mana value 0) is
+# sacrificed for Raging Goblin, and Universal Automaton (mana value 1, every creature type) for Grizzly Bears. Last, the other
+# token is sacrificed and Bot1 finds nothing though the second Raging Goblin qualifies (CR 608.2h, 701.23b, 202.3, 702.73a).
+
+[Bot1 Deck]
+Black Lotus
+Pyre of Heroes
+Llanowar Elves
+Mox Emerald
+Mox Pearl
+Dragon Fodder
+Mox Ruby
+Island
+Elvish Warrior
+Grizzly Bears
+Elvish Champion
+Raging Goblin x2
+Island x20
+Universal Automaton
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyre of Heroes.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Pyre of Heroes.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Pyre of Heroes.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Elvish Champion)
+! Bot1.Search(Raging Goblin)
+Bot1.Search(Elvish Warrior)
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Pyre of Heroes.Activate(Sacrifice: Goblin Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Raging Goblin)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Pyre of Heroes.Activate(Sacrifice: Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Pyre of Heroes.Activate(Sacrifice: Goblin Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elvish Warrior.Power = 2
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield = Elvish Warrior; Grizzly Bears; Island; Mox Emerald; Mox Pearl; Mox Ruby; Pyre of Heroes; Raging Goblin
+Bot1.Searches = 4
+Bot1.Shuffles = 4
+Bot2.Shuffles = 0

@@ -1,0 +1,88 @@
+# Blaster Mage ("{R}, {T}, Discard a card: Destroy target Wall.") and Goblin Masons ("When this creature dies, destroy target
+# Wall.") have abilities that can target only Walls: refused with Wall of Shadows as the target, allowed on another Wall.
+# Lightning Bolt kills the Masons.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Wall of Shadows
+Steel Wall
+Blaster Mage
+Goblin Masons
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Gleemox x6
+Demon Wall
+Steel Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Wall of Shadows.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Blaster Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Hand.Demon Wall.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Goblin Masons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+! Bot1.Battlefield.Blaster Mage.Activate(Ability: {R}, {T}, Discard a card; Bot1.Battlefield.Wall of Shadows)
+Bot1.Battlefield.Blaster Mage.Activate(Ability: {R}, {T}, Discard a card; Bot1.Battlefield.Steel Wall)
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steel Wall = (absent)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Masons)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Wall of Shadows)
+Bot1.Target(Bot2.Battlefield.Demon Wall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Demon Wall
+Bot1.Battlefield.Wall of Shadows.Tapped = false

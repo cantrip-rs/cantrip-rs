@@ -1302,6 +1302,11 @@ impl AbilityDef {
         AbilityDef::Triggered(TriggeredDef { flanking: true, ..triggered_def(self, "only a triggered ability is a flanking ability") })
     }
 
+    /// One of the two abilities soulbond is (CR 702.95a).
+    pub const fn soulbond(self) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { soulbond: true, ..triggered_def(self, "only a triggered ability is a soulbond ability") })
+    }
+
     /// A bushido ability (CR 702.45a) of this many points.
     pub const fn bushido(self, points: fn(&GameState, ObjectId) -> u32) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { bushido: Some(points), ..triggered_def(self, "only a triggered ability is a bushido ability") })
@@ -1728,6 +1733,13 @@ pub const fn replacement(kind: ReplacementKind, applies: ReplacementApplies, app
 /// for as they are (CR 614.1a): "those tokens plus a Clue token are created instead" (`ReplacementDef::plus`).
 pub const fn plus_tokens(applies: ReplacementApplies, plus: ReplacementPlus, hint: &'static str) -> ReplacementDef {
     ReplacementDef { hint, kind: ReplacementKind::TokenCreation, applies, plus: Some(plus), ..ReplacementDef::BLANK }
+}
+
+/// A replacement effect of a static ability that has its "you" choose an object as it applies to a token creation, and makes
+/// of the event what that object says (CR 614.1a): "choose a creature ... and create that many tokens that are copies of that
+/// creature" (`ReplacementDef::chosen`).
+pub const fn chosen_tokens(applies: ReplacementApplies, chosen: crate::ReplacementChosen, hint: &'static str) -> ReplacementDef {
+    ReplacementDef { hint, kind: ReplacementKind::TokenCreation, applies, chosen: Some(chosen), ..ReplacementDef::BLANK }
 }
 
 /// One mana replacement choosing among source-dependent output types while retaining the amount.

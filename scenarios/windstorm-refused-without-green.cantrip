@@ -1,0 +1,35 @@
+# Windstorm ({X}{G}) needs green. Bot1 has Mox Jet and Mox Sapphire only (blue and black), so with X: 1 the cast is refused and the
+# Windstorm stays in hand. Bot2's Ornithopter is never hit: it survives with no damage.
+
+[Bot1 Deck]
+Windstorm
+Mox Jet
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Windstorm.Cast(X: 1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Hand = Windstorm; Island; Island; Island; Island

@@ -1,0 +1,60 @@
+# Inflame ({R}): 2 damage to each creature dealt damage this turn. Turn 1: Bot1 casts Frostling. Turn 2: Bot2 has Chaos Dragon (4/4).
+# Turn 3: Frostling's sacrifice deals 1 to the Chaos Dragon, then Inflame ({R}) deals 2 more. It survives with 3 damage;
+# a 3-damage Inflame would give it 4 and kill it, and a 1-damage Inflame would leave 2.
+# Bot1's own Phyrexian Walker (0/3), dealt 1 by a second Frostling, is dealt 2 as well and dies.
+
+[Bot1 Deck]
+Inflame
+Frostling
+Mountain
+Mountain
+Frostling
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Chaos Dragon
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Frostling.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Chaos Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Frostling.Activate(Bot2.Battlefield.Chaos Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Frostling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Frostling.Activate(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Inflame.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Chaos Dragon.Damage = 3
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Phyrexian Walker; Inflame; Frostling; Frostling

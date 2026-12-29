@@ -1,0 +1,28 @@
+# Death Grasp ({X}{W}{B}) needs black. Bot1 has 3 other sources untapped, enough mana in number, and the cast is refused.
+
+[Bot1 Deck]
+Death Grasp
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Ornithopter x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Death Grasp.Cast(Bot2; X: 0; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

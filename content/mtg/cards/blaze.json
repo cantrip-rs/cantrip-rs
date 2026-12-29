@@ -1,0 +1,6 @@
+{
+  "name": "Blaze",
+  "manaCost": "{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "Blaze deals X damage to any target."
+}

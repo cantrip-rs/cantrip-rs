@@ -1,0 +1,95 @@
+# Two players. The same cast and chapters as the other scenario: Origin of the Hidden Ones is cast on T7 by Bot1 (Bot2 to 16), chapter II on
+# T9 makes Assassin Token#1 and Assassin Token#2. Chapter III (T11) lasts this turn; Bot1 attacks Bot2 with both Assassins. Each
+# declared attacker fires the delayed trigger once, so two tokens enter tapped and attacking (#3 and #4). Those two entered attacking
+# and were never declared attackers, so they fire nothing more: Assassin Token#5 does not exist. Combat damage: four 1-power
+# attackers, so Bot2 goes from 16 to 12. The Saga is sacrificed once chapter III resolves.
+# Bot1 opening hand: Mountain, Forest, Plains, Origin of the Hidden Ones, Island, Forest, Plains.
+
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Origin of the Hidden Ones
+Island
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Origin of the Hidden Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 16
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of the Hidden Ones.Counters.Lore = 2
+? Bot1.Battlefield.Assassin Token#2.Power = 1
+? Bot1.Battlefield.Assassin Token#3 = (absent)
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Origin of the Hidden Ones = (absent)
+? Bot1.Graveyard = Origin of the Hidden Ones
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Assassin Token#1; Assassin Token#2 > Bot2)
+Bot1.Triggers(Origin of the Hidden Ones; Origin of the Hidden Ones)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Assassin Token#3.Tapped = true
+? Bot1.Battlefield.Assassin Token#4.Tapped = true
+? Bot1.Battlefield.Assassin Token#5 = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12

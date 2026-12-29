@@ -1,0 +1,6 @@
+{
+  "name": "Wrecking Ball",
+  "manaCost": "{2}{B}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature or land."
+}

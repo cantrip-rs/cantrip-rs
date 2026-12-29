@@ -1,0 +1,47 @@
+# Blood Age General pumps the Spirits attacking as its ability resolves, whoever controls them (CR 611.2c). On turn 4 Bot2's Dust Animus and Memnite attack
+# and Bot1 taps the General: the attacking Dust Animus is 3/3, the Memnite, no Spirit, stays 1/1, and Bot1's Dust Animus at home stays 2/3. After combat
+# Bot2's Dust Animus attacks no longer and is still 3/3 that turn; it is 2/3 on turn 5 (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Blood Age General
+Dust Animus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dust Animus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blood Age General.Cast
+Bot1.Hand.Dust Animus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Dust Animus.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dust Animus; Memnite)
+Bot2.Pass
+Bot1.Battlefield.Blood Age General.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Dust Animus.Power = 3
+? Bot2.Battlefield.Dust Animus.Toughness = 3
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Dust Animus.Power = 2
+[T4 Bot2.Main2]
+? Bot1.Life = 16
+? Bot2.Battlefield.Dust Animus.Power = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Dust Animus.Power = 2
+Bot2.Battlefield.Dust Animus.Toughness = 3

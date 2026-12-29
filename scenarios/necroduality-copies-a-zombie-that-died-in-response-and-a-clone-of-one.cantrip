@@ -1,0 +1,67 @@
+# Bot2 bolts Walking Corpse with the trigger on the stack: the token is a copy of it as it last was. On turn 3 Clone enters as a copy of the
+# token, a Zombie: Bot1 gets a copy of what Clone is.
+
+[Variant]
+Bot1: hand 13; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Necroduality
+Walking Corpse
+Clone
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Necroduality.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Walking Corpse)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Walking Corpse = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Token = true
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Corpse#2.Token = (absent)
+Bot1.Battlefield.Walking Corpse#3.Token = true
+Stack.Count = 0

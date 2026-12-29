@@ -16,8 +16,7 @@ const FOR_EACH_OPPONENT: TargetSpec = targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONE
 /// legal is taken, all at once, untapped together, given haste, and then the Ring tempts you - even with no creature taken, when
 /// no target was chosen (an ability whose chosen targets are all illegal does not resolve at all, CR 608.2b).
 fn take_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let creatures = targets::legal_objects(g, item);
-    effects::gain_control_untap_and_haste_until_end_of_turn(g, item, &creatures);
+    effects::gain_control_untap_and_haste_of_targets_until_end_of_turn(g, item)?;
     the_ring::the_ring_tempts_you(g, item)
 }
 

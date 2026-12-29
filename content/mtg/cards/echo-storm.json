@@ -1,0 +1,6 @@
+{
+  "name": "Echo Storm",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.\nCreate a token that's a copy of target artifact."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Human Frailty",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target Human creature."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Treasured Find",
+  "manaCost": "{B}{G}",
+  "type": "Sorcery",
+  "oracleText": "Return target card from your graveyard to your hand. Exile Treasured Find."
+}

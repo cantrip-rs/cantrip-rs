@@ -1,0 +1,38 @@
+# Activated twice before it resolves, Goblin Cannon deals 1 each time, although the first
+# ability has sacrificed it already: the sacrifice is part of the effect, not of the cost.
+
+[Bot1 Deck]
+Gleemox x4
+Goblin Cannon
+Mountain x13
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Goblin Cannon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Goblin Cannon.Activate(Bot2)
+Bot1.Battlefield.Goblin Cannon.Activate(Bot2)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Graveyard = Goblin Cannon
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Goblin Cannon

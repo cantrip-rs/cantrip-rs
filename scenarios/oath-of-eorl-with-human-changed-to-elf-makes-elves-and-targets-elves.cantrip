@@ -1,0 +1,51 @@
+# Artificial Evolution changes Human to Elf in the text of the spell (CR 612.2): the Saga makes Elf Soldiers and Elf Knights, and chapter III (T5) refuses Bot2's Benalish Hero,
+# a Human, and may target Llanowar Elves.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Llanowar Elves
+Oath of Eorl
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Benalish Hero
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Benalish Hero)
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Oath of Eorl.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Oath of Eorl; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Soldier Token#1.Subtypes = Elf; Soldier
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Knight Token#1.Subtypes = Elf; Knight
+[T5 Bot1.Main1]
+! Bot1.Target(Bot2.Battlefield.Benalish Hero)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Indestructible
+? Monarch = Bot1

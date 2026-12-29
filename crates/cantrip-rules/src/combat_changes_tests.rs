@@ -32,11 +32,22 @@ static WITNESS: CardDef = CardDef {
         triggered(when(EventMask::BLOCKS, each_block), nothing, "Whenever this creature blocks a creature."),
     ], ..CREATURE
 };
+fn twice(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::TokenCreation(t) = p { t.count *= 2; }
+}
+static DOUBLER: CardDef = CardDef { name: "Combat change token doubler", types: TypeSet::of(&[CardType::Enchantment]), replacements: &[
+    replacement(ReplacementKind::TokenCreation, |_, me, p| matches!(p, Proposal::TokenCreation(t) if t.controller == me.controller), twice, "twice that many")
+], ..CardDef::BLANK };
+static WALL: CardDef = CardDef { name: "Combat change noncreature", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
+/// Watches both ways a creature comes to block it.
+static ALARMED: CardDef = CardDef { name: "Combat change blocked witness", abilities: &[
+    triggered(when(EventMask::BLOCKS, |_, source, e| matches!(e.becomes_blocked_by(), Some((_, attacker)) if attacker == source).then_some(Fired::PLAIN).flatten()), nothing, "Whenever this creature becomes blocked by a creature."),
+], ..CREATURE };
 fn cx(g: &mut Game) -> Cx<'_> {
     Cx { g, frame: 0, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 fn game() -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &STRIKER, &WITNESS, &BATTLE,&FLYER,&MENACE,&LONE,&RED,&PROTECTED,&MULTI,&CAP])));
+    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &STRIKER, &WITNESS, &BATTLE,&FLYER,&MENACE,&LONE,&RED,&PROTECTED,&MULTI,&CAP,&DOUBLER,&WALL,&ALARMED])));
     let deck = vec![table.id_of(&CREATURE); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck; 2], ..Default::default() });
     while !g.state.agenda.is_empty() { g.state.frame_remove(0); }
@@ -352,4 +363,71 @@ fn a_tapped_blocker_can_receive_an_empty_assignment() {
     assert_eq!(g.state.blocks.len(),1);
     assert_eq!((g.state.blocks[0].blocker,g.state.blocks[0].attacker),(x,b));
     assert!(!g.is_blocking(y));
+}
+
+/// Token copies of `def` for the defending player, one entering blocking each of `attackers` (CR 509.4).
+fn enter_blocking(g: &mut Game, def: &'static CardDef, attackers: &[ObjectId]) -> Vec<ObjectId> {
+    let copies: Vec<(Copiable, ObjectId)> = attackers.iter().map(|&a| (Copiable::of(g.cards.id_of(def)), a)).collect();
+    ops::create_token_copies_blocking(&mut cx(g), &copies, THEM).expect("nothing left to ask")
+}
+fn entered(g: &Game) -> Vec<(ObjectId, ObjectId)> {
+    g.log.iter().filter_map(|r| match r.event { Event::EnteredBlocking { blocker, attacker } => Some((blocker, attacker)), _ => None }).collect()
+}
+
+#[test]
+fn tokens_enter_blocking_the_attacker_named_for_each_and_did_not_block() {
+    let mut g = game(); let a = attack(&mut g); let other = attack_as(&mut g, &FLYER);
+    // Evasion does not matter (CR 509.4b), and "whenever this creature blocks" does not trigger (CR 509.4).
+    let made = enter_blocking(&mut g, &WITNESS, &[a, other]);
+    assert_eq!(entered(&g), [(made[0], a), (made[1], other)]);
+    assert!(edges(&g).is_empty()); assert!(g.state.triggers.is_empty());
+    for (i, attacker) in [a, other].into_iter().enumerate() {
+        assert!(g.is_blocked(attacker)); assert!(g.is_blocking(made[i]));
+        assert_eq!(g.log.iter().filter(|r| r.event == Event::BecameBlocked { attacker }).count(), 1);
+    }
+    assert_eq!(g.state.blocks.len(), 2);
+}
+
+#[test]
+fn an_attacker_already_blocked_does_not_become_blocked_again_but_is_blocked_by_the_new_creature() {
+    let mut g = game(); let a = attack_as(&mut g, &ALARMED); let b = put(&mut g, &CREATURE, THEM);
+    cx(&mut g).change_blocks(&[], &[], &[(b, a)]);
+    assert_eq!(g.state.triggers.len(), 1);
+    enter_blocking(&mut g, &CREATURE, &[a]);
+    assert_eq!(g.state.triggers.len(), 2);
+    assert_eq!(g.log.iter().filter(|r| r.event == Event::BecameBlocked { attacker: a }).count(), 1);
+}
+
+#[test]
+fn a_token_a_doubler_adds_enters_blocking_the_same_attacker() {
+    let mut g = game(); let a = attack(&mut g); let other = attack(&mut g); put(&mut g, &DOUBLER, THEM);
+    let made = enter_blocking(&mut g, &CREATURE, &[a, other]);
+    assert_eq!(made.len(), 4);
+    let mut blocked: Vec<_> = entered(&g).into_iter().map(|(_, attacker)| attacker).collect(); blocked.sort();
+    assert_eq!(blocked, [a, a, other, other]);
+}
+
+#[test]
+fn a_creature_entering_blocking_a_band_member_blocks_the_band() {
+    let mut g = game(); let a = attack(&mut g); let other = attack(&mut g);
+    update_attackers(&mut g, |a| for a in a { a.band = 1; });
+    let made = enter_blocking(&mut g, &CREATURE, &[a]);
+    assert_eq!(entered(&g), [(made[0], a), (made[0], other)]);
+    assert!(g.is_blocked(a) && g.is_blocked(other));
+}
+
+#[test]
+fn what_cannot_block_the_named_attacker_only_enters() {
+    // No creature (CR 506.3a), a battle (506.3f), an attacker no longer in combat (509.4a) or attacking another player (506.3e).
+    for (def, change) in [(&WALL, 0), (&BATTLE, 0), (&CREATURE, 1), (&CREATURE, 2)] {
+        let mut g = game(); let a = attack(&mut g);
+        match change {
+            1 => g.state.set_attackers(Vec::new()),
+            2 => update_attackers(&mut g, |a| { a[0].target = Target::Player(YOU); a[0].defending = YOU; }),
+            _ => {}
+        }
+        let made = enter_blocking(&mut g, def, &[a]);
+        assert!(g.state.battlefield().contains(&made[0]));
+        assert!(!g.is_blocking(made[0]) && !g.is_blocked(a) && entered(&g).is_empty() && g.state.blocks.is_empty());
+    }
 }

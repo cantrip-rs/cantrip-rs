@@ -1,0 +1,28 @@
+# Its own characteristic-defining ability applies first in layer 4 (CR 613.3); Blood Moon then makes the nonbasic land a
+# Mountain and nothing else, without its other abilities (CR 305.7): it taps for {R} alone.
+
+[Bot1 Deck]
+Planar Nexus
+Black Lotus
+Blood Moon
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Planar Nexus.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blood Moon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Planar Nexus.Activate(Color: Blue)
+Bot1.Battlefield.Planar Nexus.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Planar Nexus.Subtypes = Mountain

@@ -1,0 +1,68 @@
+# With no legendary creature it enters tapped. Its {G} sets up "when you next cast a Bird creature spell this turn": Llanowar
+# Elves is no Bird and doesn't use it up; the first Birds of Paradise enters with the counter (CR 614.1c), the second doesn't
+# (once per activation). An opponent's spell, Lightning Bolt, leaves it waiting. The next turn's Bird gets none from an activation of an earlier turn.
+
+[Bot1 Deck]
+Chocobo Camp
+Mox Emerald
+Mox Emerald
+Llanowar Elves
+Birds of Paradise
+Birds of Paradise
+Birds of Paradise
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Chocobo Camp.Play
+? Bot1.Battlefield.Chocobo Camp.Tapped = true
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chocobo Camp.Activate(Ability: Add {G})
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Birds of Paradise#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Birds of Paradise#1.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Chocobo Camp.Activate(Ability: Add {G})
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Birds of Paradise#1.Power = 1
+Bot1.Battlefield.Birds of Paradise#2.Power = 0
+Bot1.Battlefield.Birds of Paradise#3.Power = 0
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Life = 17

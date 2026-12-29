@@ -1,0 +1,57 @@
+# Turn 3: only Bot2 controls something blue, so nothing triggers. Turn 5: Bot1's own Fugitive Wizard makes it trigger, but Bot2 bolts the
+# Wizard in response, and the ability does nothing as it resolves: Bot1 isn't asked.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Mirror-Sigil Sergeant
+Fugitive Wizard
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Fugitive Wizard
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Mirror-Sigil Sergeant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Hand.Fugitive Wizard.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fugitive Wizard)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mirror-Sigil Sergeant#2 = (absent)

@@ -1,0 +1,6 @@
+{
+  "name": "Squall",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Squall deals 2 damage to each creature with flying."
+}

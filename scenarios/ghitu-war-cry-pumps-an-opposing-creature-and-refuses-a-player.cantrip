@@ -1,0 +1,49 @@
+# Ghitu War Cry's target is "target creature", so an opponent's creature is a legal target (CR 115.1) and a player is not. Bot2 casts an Ornithopter on
+# turn 2; on turn 3 Bot1 pays {R} with a Mountain and pumps it to 1/2. Targeting Bot2 the player is refused.
+
+[Bot1 Deck]
+Black Lotus
+Ghitu War Cry
+Ornithopter
+Island
+Mountain
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ghitu War Cry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Ghitu War Cry.Activate(Target: Bot2)
+Bot1.Battlefield.Ghitu War Cry.Activate(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0

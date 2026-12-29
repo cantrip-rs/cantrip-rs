@@ -1,0 +1,8 @@
+{
+  "name": "Mardu Skullhunter",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature enters tapped.\nRaid — When this creature enters, if you attacked this turn, target opponent discards a card."
+}

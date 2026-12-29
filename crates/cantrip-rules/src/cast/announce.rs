@@ -308,12 +308,22 @@ pub(super) fn announce_order(cx: &mut Cx, player: PlayerId, source: ObjectId, co
 /// is paid with that half and the reduction takes generic mana instead, or nothing where it reduces only colored mana
 /// (`CostDelta::less_colored`) - which a player may want, to spend mana of that
 /// color ("if {R} was spent to cast this spell"). Each met symbol is announced as a half the reduction takes unless the
-/// player chooses its other half (`Label::PayHybridAs`). A symbol no reduction meets is paid either way as the cost is paid,
-/// which comes to the same, and is not asked about. Asked once the targets are announced, since a reduction may read
+/// player chooses its other half (`Label::PayHybridAs`). So is each with a {C} half where the half may decide what else mana for
+/// "a cost that contains {C}" pays (`colorless_half_matters`), as its color unless chosen. Any other symbol is paid either way as
+/// the cost is paid, which comes to the same, and is not asked about. Asked once the targets are announced, since a reduction may read
 /// them (CR 601.2f): an announcement nothing reads before the total cost is determined is the same then as before them.
 /// `any`: what mana may pay the cost (CR 609.4b), which the advice reads.
 pub(crate) fn announce_hybrids(cx: &mut Cx, player: PlayerId, source: ObjectId, costed: Costed, cost: &mut ManaCost, targets: &[Target], any: AnyMana) -> R<()> {
     announce_hybrids_as(cx, player, source, costed, cost, targets, any).map(|_| ())
+}
+
+/// Whether the halves its {C/W} symbols are paid with decide what else some mana may pay (CR 107.4e, 601.2b): mana spent only on "a
+/// cost that contains {C}" (CR 106.6, `CostSymbols::colorless`) pays the generic mana of such a cost only where a symbol is announced
+/// as {C}. A colorless spell takes that mana at any cost, and so does one with a {C} of its own; without generic mana it could pay
+/// only the {C} halves. Only a spell is asked about: no other cost has such symbols.
+fn colorless_half_matters(cx: &Cx, costed: Costed, cost: &ManaCost) -> bool {
+    let Costed::Spell(spell) = costed else { return false };
+    cost.hybrid.has_half(Mana::C) && cost.symbols[Mana::C as usize] == 0 && cost.generic > 0 && !cx.chars(spell).colors.is_empty()
 }
 
 /// `announce_hybrids`, saying which symbols were announced as which half: each symbol, and the half it is paid with.
@@ -332,8 +342,16 @@ pub(super) fn announce_hybrids_as(cx: &mut Cx, player: PlayerId, source: ObjectI
     // Only the cost's own hybrid symbols are announced here: of each kind met, as many as the cost has.
     let reach = reach_with_colored(&less, &colored);
     let with_more = cost.plus(&more);
-    let met: Vec<((Mana, Mana), u32, Vec<Mana>)> =
+    let mut met: Vec<((Mana, Mana), u32, Vec<Mana>)> =
         met_hybrids(&with_more, &reach).into_iter().map(|(pair, _, halves)| (pair, cost.hybrid.count(pair), halves)).filter(|(_, n, _)| *n > 0).collect();
+    if colorless_half_matters(cx, costed, &with_more) {
+        for (pair, n) in cost.hybrid.kinds() {
+            let color = if pair.0 == Mana::C { pair.1 } else { pair.0 };
+            if (pair.0 == Mana::C || pair.1 == Mana::C) && !met.iter().any(|(p, _, _)| *p == pair) {
+                met.push((pair, n, vec![color]));
+            }
+        }
+    }
     if met.is_empty() {
         return Ok(Vec::new());
     }
@@ -1044,7 +1062,7 @@ pub(super) fn x_spent_as_the_text_says(cx: &Cx, player: PlayerId, spell: ObjectI
 }
 
 /// `cost` as the least it could be announced to come to: each {X} as the least X may be (`least_x`), in generic mana.
-/// The `x` symbols are kept, for mana that pays for costs that contain {X} (`spell_x_cost`).
+/// The `x` symbols are kept, for mana that pays for costs that contain {X} (`spell_symbols`); the {C} too.
 pub(crate) fn at_least_x(cost: ManaCost, x_cant_be_zero: bool) -> ManaCost {
     cost.plus_x(u32::from(cost.x) * least_x(x_cant_be_zero), cost.x_mana)
 }

@@ -1,0 +1,32 @@
+# A Zenith that doesn't resolve has no effect and goes to the graveyard, not the library (the ruling of 2011-06-01).
+
+[Bot1 Deck]
+Black Lotus
+White Sun's Zenith
+Plains x10
+
+[Bot2 Deck]
+Black Lotus
+Cancel
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.White Sun's Zenith.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Cancel.Cast(Stack.White Sun's Zenith)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = White Sun's Zenith; Black Lotus
+Bot1.Shuffles = 0

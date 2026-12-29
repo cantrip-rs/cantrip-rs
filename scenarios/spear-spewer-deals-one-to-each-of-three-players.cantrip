@@ -1,0 +1,28 @@
+# Spear Spewer's "{T}: This creature deals 1 damage to each player" with three players: each of them goes from 20 to 19.
+
+[Bot1 Deck]
+Spear Spewer
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spear Spewer.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Spear Spewer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Life = 19
+Bot3.Life = 19

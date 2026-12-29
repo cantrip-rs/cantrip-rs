@@ -1,0 +1,8 @@
+{
+  "name": "Pyroclastic Elemental",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "{1}{R}{R}: This creature deals 1 damage to target player."
+}

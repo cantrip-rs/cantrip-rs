@@ -1,0 +1,47 @@
+# Whipflare ({1}{R}): 2 damage to each nonartifact creature. Bot2's Monastery Swiftspear (1/2, no spell cast) dies. Bot1's own
+# Swiftspear gets prowess from Whipflare (+1/+1 until end of turn, CR 702.108), so it is 2/3 and survives with 2 damage. Both
+# Ornithopters are artifact creatures and survive with no damage. Bot1 pays with Mountain and Island.
+
+[Bot1 Deck]
+Whipflare
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Monastery Swiftspear.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Whipflare.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Mountain; Ornithopter
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Graveyard = Monastery Swiftspear
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Monastery Swiftspear.Damage = 2
+Bot1.Graveyard = Whipflare

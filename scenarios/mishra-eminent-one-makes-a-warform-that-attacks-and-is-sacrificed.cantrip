@@ -1,0 +1,67 @@
+# At the beginning of combat Mishra copies Ichor Wellspring: the token is named Mishra's Warform, a 4/4 Construct artifact creature with
+# haste that draws a card as it enters. It attacks at once and is sacrificed at the beginning of the end step, which draws another.
+# Nothing is made on Bot2's turn.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Mishra, Eminent One
+Ichor Wellspring
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Ichor Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Mishra, Eminent One.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Target(Ichor Wellspring)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+? Bot1.Battlefield.Mishra's Warform.Token = true
+? Bot1.Battlefield.Mishra's Warform.Types = Artifact; Creature
+? Bot1.Battlefield.Mishra's Warform.Subtypes = Construct
+? Bot1.Battlefield.Mishra's Warform.Power = 4
+? Bot1.Battlefield.Mishra's Warform.Toughness = 4
+? Bot1.Battlefield.Mishra's Warform.Keywords = Haste
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Attack(Mishra's Warform)
+[T3 Bot1.End]
+? Bot2.Life = 16
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 9
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Ichor Wellspring.Types = Artifact

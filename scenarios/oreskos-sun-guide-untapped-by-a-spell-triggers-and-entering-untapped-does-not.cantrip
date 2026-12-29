@@ -1,0 +1,40 @@
+# Inspired looks for the creature becoming untapped, whatever untaps it (CR 603.2, 701.26b). Oreskos Sun Guide enters untapped: nothing triggers.
+# It attacks on turn 3, and Twiddle untaps it after combat: Bot1 gains 2 life.
+
+[Bot1 Deck]
+Gleemox x2
+Oreskos Sun Guide
+Twiddle
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Oreskos Sun Guide.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oreskos Sun Guide.Tapped = false
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Attack(Oreskos Sun Guide > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Oreskos Sun Guide.Tapped = true
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Oreskos Sun Guide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Oreskos Sun Guide.Tapped = false

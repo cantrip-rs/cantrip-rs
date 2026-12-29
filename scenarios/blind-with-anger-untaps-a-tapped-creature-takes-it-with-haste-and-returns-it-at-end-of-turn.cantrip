@@ -1,0 +1,52 @@
+# Blind with Anger, {3}{R}: "Untap target nonlegendary creature and gain control of it until end of turn. That creature gains haste until
+# end of turn." Bot2's Grizzly Bears attacks on turn 6 and stays tapped through turn 7. Bot1 casts Blind on turn 7: the Bears are untapped and
+# hasty, and they attack Bot2 for 2. On turn 8 the Bears are Bot2's again.
+
+[Bot1 Deck]
+Mountain x4
+Blind with Anger
+Mountain x15
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blind with Anger.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+Bot1.Attack(Grizzly Bears > Bot2)
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Grizzly Bears = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Forest; Forest; Grizzly Bears
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain

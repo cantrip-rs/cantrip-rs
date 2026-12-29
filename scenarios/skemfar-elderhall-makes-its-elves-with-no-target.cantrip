@@ -1,0 +1,33 @@
+# "Up to one": with no creature to target the two tokens are made all the same (the ruling of 2021-02-05).
+
+[Bot1 Deck]
+Skemfar Elderhall
+Black Lotus
+Mox Emerald
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Skemfar Elderhall.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Skemfar Elderhall.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elf Warrior Token#2.Power = 1

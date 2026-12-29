@@ -1,0 +1,44 @@
+# Shattering Spree replicated twice (CR 702.56a): Bot1 pays {R} for the spell and {R} twice for replicate, so two copies are
+# made (CR 707.10c). The original destroys Bot2's Mox Sapphire; the copies are aimed at Mox Jet and Mox Ruby. All three
+# artifacts go to Bot2's graveyard, and the spell itself goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Shattering Spree
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Shattering Spree.Cast(Bot2.Battlefield.Mox Sapphire; Kicked: 2)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard = Shattering Spree
+Stack.Count = 0

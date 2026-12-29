@@ -1,0 +1,56 @@
+# Murderous Spoils destroys Bot2's Memnite (colourless, so nonblack) without regeneration, and Bot1 gains control of the Bonesplitter that
+# was attached to it. The Equipment is collected before the destroy, and the control change lasts indefinitely (CR 701.8a, 701.19c, 611.2c).
+
+[Bot1 Deck]
+Swamp x7
+Murderous Spoils
+Swamp x12
+
+[Bot2 Deck]
+Mountain x4
+Memnite
+Bonesplitter
+Mountain x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Memnite; Ability: Equip)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murderous Spoils.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Bonesplitter
+Bot2.Battlefield = Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Murderous Spoils

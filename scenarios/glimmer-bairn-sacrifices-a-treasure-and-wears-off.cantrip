@@ -1,0 +1,47 @@
+# Glimmer Bairn: "Sacrifice a token: This creature gets +2/+2 until end of turn." Turn 1: Forest pays {G} for the Bairn; Black Lotus pays for Ancestors'
+# Aid ({1}{R}), which gives the Bairn +2/+0 and creates a Treasure token (CR 111.1). Sacrificing the Treasure makes the Bairn 5/4 (CR 611.2a).
+# On turn 3 only the Bairn's base 1/2 is left, and the Lotus is in the graveyard.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Glimmer Bairn
+Ancestors' Aid
+Mountain
+Plains
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glimmer Bairn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ancestors' Aid.Cast(Target: Glimmer Bairn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Glimmer Bairn.Activate(Sacrifice: Treasure Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glimmer Bairn.Power = 5
+? Bot1.Battlefield.Glimmer Bairn.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Glimmer Bairn.Power = 1
+? Bot1.Battlefield.Glimmer Bairn.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Glimmer Bairn.Power = 1
+Bot1.Battlefield.Glimmer Bairn.Toughness = 2
+Bot1.Graveyard = Ancestors' Aid; Black Lotus

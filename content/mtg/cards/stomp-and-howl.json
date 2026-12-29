@@ -1,0 +1,6 @@
+{
+  "name": "Stomp and Howl",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact and target enchantment."
+}

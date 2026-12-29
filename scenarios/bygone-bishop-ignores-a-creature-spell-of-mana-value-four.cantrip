@@ -1,0 +1,42 @@
+# Bygone Bishop's limit is 3 or less (CR 603.2, 202.3): Abbey Griffin costs {3}{W}, mana value 4, so casting it while the Bishop is out
+# makes no Clue. The Bishop itself, cast first on turn 3, makes none either.
+
+[Bot1 Deck]
+Bygone Bishop
+Abbey Griffin
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bygone Bishop.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Abbey Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Abbey Griffin.Types = Creature

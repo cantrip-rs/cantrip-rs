@@ -1,0 +1,6 @@
+{
+  "name": "Turn Against",
+  "manaCost": "{4}{R}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."
+}

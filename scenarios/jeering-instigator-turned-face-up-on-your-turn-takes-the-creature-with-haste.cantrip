@@ -1,0 +1,51 @@
+# Jeering Instigator (Morph {2}{R}), cast face down on turn 1 for {3} from Mountain, Mox Ruby and Mox Pearl. On turn 3, its controller's
+# turn, it is turned face up with Mountain's red, Mox Ruby's red and Mox Pearl's colourless (CR 702.37, 701.26). "When this creature is
+# turned face up, if it's your turn" is an intervening "if" (CR 603.4) and it is your turn, so the trigger goes on the stack and asks
+# for a target: Bot2's Memnite (Bot2 cast it on turn 2). Memnite is gained, untapped, and gets haste: it is not summoning sick under Bot1.
+# The Instigator itself, not "another" creature, is refused as the target.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Jeering Instigator
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jeering Instigator.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+! Bot1.Target(Bot1.Battlefield.Jeering Instigator)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.SummoningSick = false
+? Bot1.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Jeering Instigator.Power = 2

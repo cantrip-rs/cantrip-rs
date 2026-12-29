@@ -1,0 +1,49 @@
+# Artificial Evolution changes "Wall" to "Elf" in Primal Clay's text while it is a spell (CR 612.1, 400.7a). It becomes a 1/6 Elf, which is
+# part of its copiable values (CR 707.2). Bot2's Clone copies it and becomes the 3/3 by its own choice, so the only Elf it can have is
+# the copied one: it is an Elf, no Wall.
+
+[Bot1 Deck]
+Primal Clay
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island
+Artificial Evolution
+Black Lotus
+Clone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Primal Clay.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Stack.Primal Clay)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Wall)
+Bot2.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1/6 Elf artifact creature with defender)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Modes(3/3 artifact creature)
+
+[Expect]
+Bot2.Battlefield.Primal Clay.Power = 3
+Bot2.Battlefield.Primal Clay.Subtypes = Elf; Shapeshifter

@@ -1,0 +1,39 @@
+# Gigadrowse replicated once (CR 702.56a): Bot1 pays {U} and the replicate {U} with the Island and Mox Sapphire. The original
+# taps Mox Jet; the copy, given a new target, taps Mox Ruby (CR 707.10c).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Jet
+Mox Ruby
+Gigadrowse
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gigadrowse.Cast(Mox Jet; Kicked: 1)
+Bot1.Target(Mox Ruby)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Graveyard = Gigadrowse

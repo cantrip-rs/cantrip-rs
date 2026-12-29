@@ -1,7 +1,8 @@
 //! The tokens the rules define by name (CR 111.10), as the C# `PredefinedTokens` names them.
 
 use cantrip_api::*;
-use crate::statics::itself;
+use crate::attach::{attached_object, equip};
+use crate::statics::{itself, plus_pt};
 
 /// A 1/1 colorless Thopter artifact creature token with flying (CR 111).
 /// Pia, Determined Rebuilder and Retrofitter Foundry create this exact token.
@@ -390,6 +391,16 @@ pub static POWERSTONE: CardDef = CardDef {
     ..token!(Powerstone)
 };
 
+/// A Vibranium artifact token: an artifact with indestructible and "{T}: Add {C}. This mana can't be spent to cast a
+/// nonartifact spell." (CR 111.10w, 106.6, 702.12b). Shuri's Fabricator and Vibranium Mining Mech make it, tapped.
+pub static VIBRANIUM: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact]),
+    keywords: Keywords::of(&[Keyword::Indestructible]),
+    abilities: &[mana_ability(TAP, add_n(Mana::C, 1).only_for(ManaRestriction::NotNonartifactSpells), "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")],
+    text: "Indestructible\n{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",
+    ..token!(Vibranium)
+};
+
 /// Creates a tapped Powerstone token (CR 111.10h) under `controller`: "creates a tapped Powerstone token" as the Brothers'
 /// War cards print it (the token itself is not defined as entering tapped).
 pub fn create_tapped_powerstone(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend> {
@@ -405,9 +416,23 @@ pub static BLOOD: CardDef = CardDef {
     ..token!(Blood)
 };
 
-/// Investigate (CR 701.16a): create a Clue token. Used by Thraben Inspector and Tireless Tracker.
+/// Investigate (CR 701.16a): create a Clue token. Used by Thraben Inspector and Tireless Tracker. Every investigation goes through
+/// here or `investigate_together`; "create a Clue token" is none and is made with `create`.
 pub fn investigate(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend> {
-    create_by_rule(g, controller, &CLUE, 1, false)?;
+    investigate_together(g, &[controller])
+}
+
+/// Each of `players` investigates at the same time (CR 101.4, 701.16a): the Clues, tokens a rule defines (CR 111.10f), are created in
+/// one event, so what watches "one or more tokens enter" sees them once. Then each investigation is recorded
+/// (`Event::Investigated`), also when a replacement effect made something else of its Clue. No Witnesses has several players
+/// investigate; `investigate` is it for one.
+pub fn investigate_together(g: &mut dyn Game, players: &[PlayerId]) -> Result<(), Suspend> {
+    let clue = g.card_id(&CLUE);
+    let clues: Vec<(CardId, PlayerId)> = players.iter().map(|&player| (clue, player)).collect();
+    g.create_tokens_worded(&clues, false, None, Words::NONE)?;
+    for &player in players {
+        g.investigated(player);
+    }
     Ok(())
 }
 
@@ -450,8 +475,8 @@ pub static ROBOT_1_1: CardDef = CardDef {
 /// Robotics Mastery create it.
 pub static ROBOT_1_1_FLYING: CardDef = CardDef { keywords: Keywords::of(&[Keyword::Flying]), ..ROBOT_1_1 };
 
-/// A colorless 3/3 Robot artifact creature token. Automated Assembly Line creates it. It shares its name with the 1/1
-/// and 2/2 Robots, a definition of its own.
+/// A colorless 3/3 Robot artifact creature token. Automated Assembly Line and Mr. House, President and CEO create it. It shares
+/// its name with the 1/1 and 2/2 Robots, a definition of its own.
 pub static ROBOT_3_3: CardDef = CardDef {
     colors: Some(ColorSet::NONE),
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
@@ -504,7 +529,7 @@ pub fn create_map(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend>
 }
 
 /// A colorless Junk artifact token with "{T}, Sacrifice this token: Exile the top card of your library. You may play that card
-/// this turn. Activate only as a sorcery." (CR 111.10t). Dogmeat, Ever Loyal and Junk Jet make it.
+/// this turn. Activate only as a sorcery." (CR 111.10t). Dogmeat, Ever Loyal, Junk Jet and Overencumbered make it.
 pub static JUNK: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact]),
     abilities: &[ability(TAP.and(SACRIFICE_THIS), crate::library::exile_top_card_play_this_turn, "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.")
@@ -895,6 +920,9 @@ pub static GREEN_CENTAUR: CardDef = CardDef {
 
 /// The 3/3 green Centaur enchantment creature token (CR 111.1, 111.4). Fated Intervention and Pheres-Band Raiders make it.
 pub static CENTAUR_ENCHANTMENT: CardDef = CardDef { types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]), ..GREEN_CENTAUR };
+
+/// The 2/2 blue Bird enchantment creature token with flying (CR 111.4, 205.2a). Rise of Eagles and Aerie Worshippers make it.
+pub static BIRD_ENCHANTMENT: CardDef = CardDef { types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]), ..BLUE_BIRD };
 
 /// The 3/2 colorless Vehicle artifact token with crew 1 (CR 111, 301.7, 702.122). Chandra, Spark Hunter and Mu Yanling, Wind Rider
 /// make it.
@@ -1445,6 +1473,30 @@ pub fn create_an_ally(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     Ok(())
 }
 
+/// The colorless Equipment artifact token named Sturdy Shield, "Equipped creature gets +1/+2" and equip {2}: the token's name is
+/// "Sturdy Shield" (CR 111.4), it has no mana cost or color, and its subtype is Equipment (CR 301.5). Origin of Captain America
+/// creates it unattached and U.S.Agent, John Walker attaches it to himself; each card file lists `STURDY_SHIELD` in its `EXTRA`.
+pub static STURDY_SHIELD: CardDef = CardDef {
+    name: "Sturdy Shield",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Artifact]),
+    subtypes: SubtypeSet::of(&[Subtype::Equipment]),
+    abilities: &[equip(mana("{2}"), "Equip {2}")],
+    statics: &[static_ability(Layer::PtModify, attached_object, plus_pt::<1, 2>, "Equipped creature gets +1/+2.")],
+    text: "Equipped creature gets +1/+2.\nEquip {2}",
+    ..CardDef::BLANK
+};
+
+/// The 2/1 white Cat Warrior creature token (CR 111.4), made by Ajani, Nacatl Pariah and Ajani Fells the Godsire; each card file
+/// lists `CAT_WARRIOR` in its `EXTRA`. Jedit Ojanen's green 2/2 Cat Warrior is another token and stays on its card.
+pub static CAT_WARRIOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(1),
+    ..token!(Cat Warrior)
+};
+
 /// "Create [COUNT] 1/1 red Goblin creature tokens" (CR 701.7, 111.1) as an ability's or spell's whole effect: every token is made
 /// at once under the controller of the resolving object, the card file listing `GOBLIN` in its `EXTRA`. Searslicer Goblin and
 /// Underfoot Underdogs make one; Frontline Rush and Goblin Surprise two; Goblin Warrens three.
@@ -1703,7 +1755,7 @@ pub static WALL_1_3_WHITE_DEFENDER: CardDef = CardDef {
     ..token!(Wall)
 };
 
-/// The 1/1 black Assassin creature token with menace. Rooftop Bypass makes it.
+/// The 1/1 black Assassin creature token with menace. Rooftop Bypass and Origin of the Hidden Ones make it.
 pub static ASSASSIN_1_1_BLACK_MENACE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -2238,6 +2290,9 @@ pub static CAT: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// A 2/2 white Cat creature token (CR 111). Ajani, Caller of the Pride and White Sun's Zenith create this exact token.
+pub static CAT_2_2: CardDef = CardDef { power: Some(2), toughness: Some(2), ..CAT };
+
 /// A 2/2 green Cat creature token (CR 111). Esika's Chariot and Jolrael, Mwonvuli Recluse create this exact token.
 pub static CAT_GREEN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
@@ -2404,6 +2459,18 @@ pub static HUMAN_SOLDIER: CardDef = CardDef {
     power: Some(1),
     toughness: Some(1),
     ..token!(Human Soldier)
+};
+
+/// The 2/2 red Human Knight creature token with trample and haste (CR 111.4). Forth Eorlingas! makes X of them, Oath of Eorl and
+/// Riders of Rohan two.
+pub static HUMAN_KNIGHT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Trample, Keyword::Haste]),
+    text: "Trample, haste",
+    ..token!(Human Knight)
 };
 
 /// The 2/1 red Dwarf Berserker creature token (CR 111.4, 205.3m). Dwarven Reinforcements creates two; Fearless Liberator's boast creates one.

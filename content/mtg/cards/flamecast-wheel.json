@@ -1,0 +1,6 @@
+{
+  "name": "Flamecast Wheel",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{5}, {T}, Sacrifice this artifact: It deals 3 damage to target creature."
+}

@@ -1,0 +1,31 @@
+# Spear Spewer ({R}, 0/2 defender): {T}: 1 damage to each player. Turn 1: Mox Ruby pays for it. Turn 3 (not summoning sick): it taps once,
+# so both players go to 19.
+
+[Bot1 Deck]
+Spear Spewer
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spear Spewer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Spear Spewer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Life = 19

@@ -1,0 +1,38 @@
+# "{2}{B}{G}, Sacrifice a nontoken creature: Create X 1/1 green Saproling creature tokens, where X is the sacrificed creature's
+# toughness": Korozda sacrifices itself (toughness 2), so two Saprolings come and Korozda is gone (CR 111.1, 608.2h).
+
+[Bot1 Deck]
+Swamp
+Forest
+Swamp
+Forest
+Korozda Guildmage
+Plains x12
+
+[Bot2 Deck]
+Plains x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Korozda Guildmage.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Korozda Guildmage.Activate(Ability: Create X)
+Bot1.Choose(Korozda Guildmage)
+Bot1.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Swamp; Forest; Swamp; Forest; Saproling Token; Saproling Token

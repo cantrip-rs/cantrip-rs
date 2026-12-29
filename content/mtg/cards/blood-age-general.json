@@ -1,0 +1,8 @@
+{
+  "name": "Blood Age General",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Spirit Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Attacking Spirits get +1/+0 until end of turn."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Disembowel",
+  "manaCost": "{X}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with mana value X."
+}

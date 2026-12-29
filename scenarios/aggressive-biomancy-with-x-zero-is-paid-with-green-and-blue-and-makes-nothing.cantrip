@@ -1,0 +1,38 @@
+# Aggressive Biomancy with X 0 costs {G}{U}: two green can't pay it, a green and a blue do exactly, and no token is created.
+
+[Bot1 Deck]
+Gleemox x4
+Grizzly Bears
+Aggressive Biomancy
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Aggressive Biomancy.Cast(Grizzly Bears; X: 0; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Aggressive Biomancy.Cast(Grizzly Bears; X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Aggressive Biomancy
+! Bot1.Target
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#2 = (absent)

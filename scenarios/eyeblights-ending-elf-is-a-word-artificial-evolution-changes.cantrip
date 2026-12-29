@@ -1,0 +1,44 @@
+# The type word of "non-Elf creature" can be changed (CR 612.1, 612.2): Bot1 casts Eyeblight's Ending ({2}{B}) at Bot2's Ornithopter, a Thopter,
+# and Bot2's Artificial Evolution changes "Elf" to "Thopter" in response. The target is no longer legal, so nothing is destroyed (CR 608.2b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Eyeblight's Ending
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Artificial Evolution
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Eyeblight's Ending.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Artificial Evolution.Cast(Stack.Eyeblight's Ending)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Elf)
+Bot2.Modes(Thopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire; Ornithopter
+Bot1.Graveyard = Eyeblight's Ending

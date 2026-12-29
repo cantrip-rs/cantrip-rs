@@ -1,0 +1,59 @@
+# Snapping Voidcraw costs {1}{G}{U}: refused with {W}{W}{G}, and {W} is left over. It taps for {C}{C}. Its other ability
+# costs {3}{C} and tapping it: refused with four colored mana, paid with three and the {C} of Wastes.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Snapping Voidcraw
+Wastes
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Snapping Voidcraw.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Snapping Voidcraw.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapping Voidcraw.Colors = (absent)
+? Bot1.Battlefield.Snapping Voidcraw.Power = 1
+? Bot1.Battlefield.Snapping Voidcraw.Toughness = 3
+! Bot1.Battlefield.Snapping Voidcraw.Activate(Ability: Add {C}{C})
+[T3 Bot1.Main1]
+Bot1.Battlefield.Snapping Voidcraw.Activate(Ability: Add {C}{C})
+? Bot1.Mana = {C}{C}
+? Bot1.Battlefield.Snapping Voidcraw.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Snapping Voidcraw.Activate(Ability: Draw a card; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Snapping Voidcraw.Activate(Ability: Draw a card)
+? Bot1.Mana =
+? Bot1.Battlefield.Snapping Voidcraw.Tapped = true
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5

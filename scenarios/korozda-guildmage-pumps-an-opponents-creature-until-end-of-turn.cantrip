@@ -1,0 +1,40 @@
+# Korozda Guildmage's first ability targets any creature: Bot2's Memnite is 2/2 with intimidate for the turn, the Guildmage gets nothing, and
+# on turn 4 the Memnite is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Gleemox x3
+Korozda Guildmage
+Swamp x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Korozda Guildmage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Korozda Guildmage.Activate(Ability: Target creature gets; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Memnite.Keywords = Intimidate
+? Bot1.Battlefield.Korozda Guildmage.Power = 2
+? Bot1.Battlefield.Korozda Guildmage.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Memnite.Keywords = (absent)

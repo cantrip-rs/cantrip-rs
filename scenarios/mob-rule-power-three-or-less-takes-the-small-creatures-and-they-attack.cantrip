@@ -1,0 +1,52 @@
+# Mob Rule's second mode: gain control of all creatures with power 3 or less until end of turn, untap them, and give them haste.
+# Bot2's Memnite (1/1) and Phyrexian Walker (0/3) are taken; the Memnite attacks at once, unblocked, for 1. Mountain, Mox Ruby,
+# Mox Emerald and Black Lotus (three red) pay {4}{R}{R}, six mana, on Bot1's third turn.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Black Lotus
+Mob Rule
+Island x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mob Rule.Cast
+Bot1.Modes(Gain control of all creatures with power 3 or less until end of turn. Untap those creatures. They gain haste until end of turn.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.SummoningSick = false
+? Stack.Count = 0
+Bot1.Attack(Memnite > Bot2)
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.SummoningSick = false
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Memnite.Power = 1

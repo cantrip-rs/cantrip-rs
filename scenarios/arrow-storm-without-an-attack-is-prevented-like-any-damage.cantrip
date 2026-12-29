@@ -1,0 +1,28 @@
+# Bot1 has not attacked, so Arrow Storm deals 4 damage that can be prevented: Healing Salve prevents 3 of it (20 to 19).
+
+[Bot1 Deck]
+Healing Salve
+Arrow Storm
+Black Lotus
+Black Lotus
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Arrow Storm.Cast(Bot2)
+
+[Expect]
+Turn = 1
+Bot2.Life = 19

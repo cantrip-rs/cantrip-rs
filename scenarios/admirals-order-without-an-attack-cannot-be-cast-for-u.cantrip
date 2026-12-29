@@ -1,0 +1,36 @@
+# Bot1 has not attacked. With {U}{U}{B} floating it is offered Admiral's Order for {1}{U}{U} but not for {U}: raid is not met. It casts
+# the spell for its mana cost and counters Spectral Sailor.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Admiral's Order
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Spectral Sailor
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Admiral's Order.Cast(Ability: Pay {U}; Stack.Spectral Sailor)
+Bot1.Hand.Admiral's Order.Cast(Stack.Spectral Sailor)
+
+[Expect]
+Turn = 2
+Bot2.Graveyard = Spectral Sailor
+Bot1.Graveyard = Admiral's Order

@@ -1,0 +1,36 @@
+# Declaration in Stone: "investigates for each nontoken creature exiled this way" (CR 111.1, 701.16a). Bot2 controls Memnite
+# and a token copy of it from Quasiduplicate (CR 707.2: the same name). Both are exiled, and Bot2 has one Clue, for the card.
+
+[Bot1 Deck]
+Black Lotus
+Declaration in Stone
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Quasiduplicate
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Quasiduplicate.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Declaration in Stone.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot2.Battlefield = Clue Token
+Bot1.Battlefield.Clue Token = (absent)

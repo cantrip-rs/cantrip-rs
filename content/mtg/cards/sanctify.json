@@ -1,0 +1,6 @@
+{
+  "name": "Sanctify",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact or enchantment. You gain 3 life."
+}

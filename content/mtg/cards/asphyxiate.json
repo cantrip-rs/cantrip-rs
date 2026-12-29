@@ -1,0 +1,6 @@
+{
+  "name": "Asphyxiate",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target untapped creature."
+}

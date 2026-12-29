@@ -1,0 +1,41 @@
+# The Defector is killed by a Lightning Bolt in response to its ability: the target is still legal, so Bot1 draws two, and Bot2
+# gains control of nothing (the 2020 ruling, CR 608.2b, 400.7).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Humble Defector
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Humble Defector.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Humble Defector.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Humble Defector)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+
+[Expect]
+Bot1.Battlefield.Humble Defector = (absent)
+Bot1.Graveyard = Humble Defector
+Bot2.Battlefield = Mox Ruby

@@ -1,0 +1,30 @@
+# {R}{R}{R} doesn't pay for the Coatl; {U} does, leaving {R}. Bot1's own Memnite below it is no target, so the trigger
+# has none and leaves the stack (CR 603.3d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Hope-Ender Coatl
+Memnite
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Hope-Ender Coatl.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Hope-Ender Coatl.Cast
+? Bot1.Mana = {R}
+? Stack.Count = 2
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Hope-Ender Coatl; Memnite; Mox Sapphire

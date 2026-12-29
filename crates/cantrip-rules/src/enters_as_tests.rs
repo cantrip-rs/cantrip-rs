@@ -27,6 +27,11 @@ fn forest_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if q.is_on_battlefield(id) && q.chars(id).has_subtype(Subtype::Forest) && q.controller(id) == asker.controller)
 }
 
+/// The same, its "Forest" a word of the Aura's text (CR 612.1), as a card reads it.
+fn worded_forest_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if q.is_on_battlefield(id) && q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Forest)) && q.controller(id) == asker.controller)
+}
+
 fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
@@ -49,6 +54,19 @@ static TROLL: CardDef = CardDef {
     delayed: &[mana_ability(TAP, add(Mana::G), "{T}: Add {G}{G}.")],
     ..CardDef::BLANK
 };
+
+/// The Troll, its enchant ability reading the words of the text it is of.
+static WORDED_TROLL: CardDef = CardDef { name: "Enters As Worded Troll", becomes_aura_enchant: Some(target(worded_forest_you_control)), ..TROLL };
+
+/// An Aura that prints "Enchant Forest you control" and gives it too.
+static WORDED_ENCHANTS: CardDef = CardDef {
+    name: "Enters As Worded Enchants",
+    enchant: Some(target(worded_forest_you_control)),
+    becomes_aura_enchant: Some(target(worded_forest_you_control)),
+    ..TWO_ENCHANTS
+};
+
+static ISLAND: CardDef = CardDef { name: "Enters As Island", subtypes: SubtypeSet::of(&[Subtype::Island]), ..FOREST };
 
 /// An Enchantment Creature - Saga Troll that returns as the Troll does.
 static SAGA_TROLL: CardDef = CardDef {
@@ -131,7 +149,7 @@ static WATCHER: CardDef = CardDef {
 };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &FOREST, &TROLL, &WATCHER, &SAGA_TROLL, &LESSON, &BEAR, &TWO_ENCHANTS, &CURSE, &EQUIPPED_BEAR, &SHIFTER, &GREEN_WATCHER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &FOREST, &TROLL, &WORDED_TROLL, &ISLAND, &WATCHER, &SAGA_TROLL, &LESSON, &BEAR, &TWO_ENCHANTS, &WORDED_ENCHANTS, &CURSE, &EQUIPPED_BEAR, &SHIFTER, &GREEN_WATCHER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -193,6 +211,57 @@ fn it_enters_attached_to_a_legal_host_as_a_non_creature_aura() {
     let other = put(&mut g, &TROLL, YOU, Zone::graveyard(YOU));
     cantrip_api::Game::put_onto_battlefield(&mut cx(&mut g), other, YOU, false).expect("nothing to ask");
     assert!(!g.state.triggers.is_empty());
+}
+
+/// An ability whose text was changed gives the Aura an enchant ability in its words (CR 612.1): "Forest" changed to "Island", it enters on
+/// the Island, and with no Island it stays in the graveyard (CR 303.4g). Once there the given ability stays in those words, whatever
+/// changes the Aura's own text (CR 612.3).
+#[test]
+fn the_given_enchant_ability_is_in_the_words_of_the_ability_that_gave_it() {
+    let mut g = game();
+    let troll = put(&mut g, &WORDED_TROLL, YOU, Zone::BATTLEFIELD);
+    crate::given_words_tests::change(&mut g, troll, Subtype::Forest, Subtype::Island);
+    let ability = AbilityRef { card: g.cards.id_of(&WORDED_TROLL), index: 0 };
+    let mut item = crate::actions::stack_item(StackKind::Triggered, troll, ability, YOU, &[]);
+    item.words = Query::words(&cx(&mut g), troll);
+    let forest = put(&mut g, &FOREST, YOU, Zone::BATTLEFIELD);
+    let card = put(&mut g, &WORDED_TROLL, YOU, Zone::graveyard(YOU));
+    let returned = |g: &mut Game| cantrip_api::Game::put_onto_battlefield_as(&mut cx(g), card, YOU, &item, &AS_AURA).expect("at most one host: nothing to ask");
+    assert_eq!(returned(&mut g), None, "a Forest is no Island");
+
+    let island = put(&mut g, &ISLAND, YOU, Zone::BATTLEFIELD);
+    let aura = returned(&mut g).expect("it entered");
+    assert_eq!(g.state.obj(aura).attached_to, Some(island));
+    let allowed = |g: &mut Game| [island, forest].map(|land| crate::attach::host_allows(&cx(g), aura, land, false));
+    assert_eq!(allowed(&mut g), [true, false]);
+    crate::given_words_tests::change(&mut g, aura, Subtype::Island, Subtype::Forest);
+    crate::given_words_tests::change(&mut g, aura, Subtype::Forest, Subtype::Swamp);
+    assert_eq!(allowed(&mut g), [true, false], "the Aura's own words change nothing given to it");
+}
+
+/// An Aura with an enchant ability of its own and a given one reads each in its own text's words (CR 612.1, 612.3): its own is changed
+/// with its text, two changes one after another, and the given one, made while the giving text said "Forest", never. Both restrict it
+/// (CR 702.5c), so a land has to be what each says.
+#[test]
+fn an_auras_own_enchant_ability_changes_with_its_text_and_a_given_one_does_not() {
+    let mut g = game();
+    let [forest, island] = [&FOREST, &ISLAND].map(|land| put(&mut g, land, YOU, Zone::BATTLEFIELD));
+    let both = put(&mut g, &FOREST, YOU, Zone::BATTLEFIELD);
+    cantrip_api::Game::add_effect(&mut cx(&mut g), both, both, EffectKind::AddSubtype(Subtype::Island), Duration::Indefinite);
+    let aura = put(&mut g, &WORDED_ENCHANTS, YOU, Zone::BATTLEFIELD);
+    let allowed = |g: &mut Game| [forest, island, both].map(|land| crate::attach::host_allows(&cx(g), aura, land, false));
+    assert_eq!(allowed(&mut g), [true, false, true], "its own alone");
+    crate::given_words_tests::change(&mut g, aura, Subtype::Forest, Subtype::Swamp);
+    crate::given_words_tests::change(&mut g, aura, Subtype::Swamp, Subtype::Island);
+    assert_eq!(allowed(&mut g), [false, true, true], "its own, changed twice");
+
+    // Given by a permanent whose text is as printed.
+    let giver = put(&mut g, &WORDED_ENCHANTS, YOU, Zone::BATTLEFIELD);
+    let card = g.cards.id_of(&WORDED_ENCHANTS);
+    cantrip_api::Game::add_effect(&mut cx(&mut g), giver, aura, EffectKind::Enchant(card), Duration::Indefinite);
+    assert_eq!(allowed(&mut g), [false, false, true], "its own says Island, the given one Forest");
+    crate::given_words_tests::change(&mut g, giver, Subtype::Forest, Subtype::Island);
+    assert_eq!(allowed(&mut g), [false, false, true], "the effect was made before its source's text changed");
 }
 
 /// With no Forest its controller controls, it stays in the graveyard (CR 303.4g): an opponent's Forest is no legal host.

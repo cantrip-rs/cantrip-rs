@@ -1,0 +1,35 @@
+# Strafe ({R}, 3 damage to target nonred creature). Turn 2: Bot2 plays a Mountain and casts Monastery Swiftspear, a red 1/2, and an
+# Ornithopter (colorless, 0/2). Turn 3: Strafe is refused at the red Swiftspear (Mox Ruby pays {R}, so the mana is there), then it
+# kills the colorless Ornithopter. The Swiftspear is untouched.
+
+[Bot1 Deck]
+Mox Ruby
+Strafe
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Strafe.Cast(Bot2.Battlefield.Monastery Swiftspear)
+Bot1.Hand.Strafe.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Monastery Swiftspear.Damage = 0
+Bot1.Graveyard = Strafe
+Bot1.Life = 20

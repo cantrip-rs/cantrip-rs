@@ -198,6 +198,8 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         ManaRestriction::OnlySpellsXCosts => ManaSpendFilterView::SpellsWithXCosts,
         ManaRestriction::NotGeneric => ManaSpendFilterView::NotGenericCosts,
         ManaRestriction::OnlySpellsNotGeneric => ManaSpendFilterView::SpellsNotGenericCosts,
+        ManaRestriction::Colorless => ManaSpendFilterView::ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts,
+        ManaRestriction::OnlySpellsColorless => ManaSpendFilterView::ColorlessSpellsOrSpellsWithColorlessCosts,
         ManaRestriction::Nothing => ManaSpendFilterView::Nothing,
         // Told apart on the wire by their effects.
         ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells => ManaSpendFilterView::LegendarySpells,
@@ -1699,6 +1701,7 @@ impl<'a> Projector<'a> {
             Expiry::Never => "while it stays here".to_string(),
             Expiry::EndOfTurn => "this turn".to_string(),
             Expiry::EndOfYourNextTurn => format!("until {whose} next turn ends"),
+            Expiry::EndOfCombatOnYourNextTurn => format!("until end of combat on {whose} next turn"),
             Expiry::UntilYourNextEndStep => format!("until {whose} next end step"),
             Expiry::UntilYourNextStep(step) => format!("until {whose} next {} begins", step.name()),
             Expiry::UntilNextTurnOf(player) => format!("until {} next turn", if player == self.viewer { "your".to_string() } else { format!("{}'s", self.names.get(player.index()).cloned().unwrap_or_default()) }),
@@ -3274,6 +3277,7 @@ mod tests {
             (carnelian, ManaSpendFilterView::Spells, ManaSpendEffectView::GainsHaste),
             (ManaRestriction::XCosts, ManaSpendFilterView::SpellsWithXCosts, ManaSpendEffectView::None),
             (ManaRestriction::NotGeneric, ManaSpendFilterView::SpellsNotGenericCosts, ManaSpendEffectView::None),
+            (ManaRestriction::Colorless, ManaSpendFilterView::ColorlessSpellsOrSpellsWithColorlessCosts, ManaSpendEffectView::None),
             (ManaRestriction::ABILITIES, ManaSpendFilterView::Nothing, ManaSpendEffectView::None),
             (ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless().or_abilities_of_permanents()), ManaSpendFilterView::ColorlessSubtypeSpells, ManaSpendEffectView::None),
         ] {

@@ -1,0 +1,6 @@
+{
+  "name": "Maw of the Mire",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. You gain 4 life."
+}

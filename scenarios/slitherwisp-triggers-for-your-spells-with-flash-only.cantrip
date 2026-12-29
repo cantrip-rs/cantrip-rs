@@ -1,0 +1,70 @@
+# Slitherwisp {U}{B}{B} 3/2 flash: "Whenever you cast another spell that has flash, you draw a card and each opponent
+# loses 1 life." Its own cast and Bot1's Lightning Bolt (no flash) give nothing; Brineborn Cutthroat (flash) draws and
+# drains. Bot2's Cutthroat gives Bot1 nothing.
+
+[Bot1 Deck]
+Black Lotus
+Slitherwisp
+Mox Ruby
+Lightning Bolt
+Mox Sapphire x2
+Brineborn Cutthroat
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire x2
+Brineborn Cutthroat
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slitherwisp.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Brineborn Cutthroat.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Brineborn Cutthroat.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot1.Battlefield.Slitherwisp.Keywords = Flash
+Bot1.Battlefield.Slitherwisp.Subtypes = Elemental; Nightmare

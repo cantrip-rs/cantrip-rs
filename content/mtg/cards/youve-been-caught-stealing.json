@@ -1,0 +1,6 @@
+{
+  "name": "You've Been Caught Stealing",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Threaten the Merchant — Each creature blocks this turn if able.\n• Bribe the Guards — You create a Treasure token for each opponent who was dealt damage this turn. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

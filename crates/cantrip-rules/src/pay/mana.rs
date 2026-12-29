@@ -814,18 +814,18 @@ fn record_spent(cx: &mut Cx, player: PlayerId, on: ObjectId, cast: bool, taken: 
 /// restricted mana is concerned: its card types, subtypes and colors ("abilities of colorless Eldrazi", CR 105.2c); and
 /// whether it is a permanent, for "abilities of [type]s" (CR 109.2), or a card in another zone, which only "abilities of
 /// [type] sources" reads (CR 109.2c); and whether it is an equip ability (CR 702.6a).
-/// `x_cost`: whether its activation cost contains {X} (CR 602.2b, 107.3).
-pub(crate) fn ability_payment(cx: &Cx, source: ObjectId, chars: &Chars, equip: bool, x_cost: bool) -> ManaPayment {
+/// `symbols`: whether its activation cost contains {X} or {C} (CR 602.2b, 107.3, 107.4c).
+pub(crate) fn ability_payment(cx: &Cx, source: ObjectId, chars: &Chars, equip: bool, symbols: CostSymbols) -> ManaPayment {
     let on_battlefield = cx.s().obj(source).zone.is(ZoneKind::Battlefield);
-    ManaPayment::Ability { source: chars.types, subtypes: chars.subtypes, colors: chars.colors, on_battlefield, equip, class_level: false, x_cost }
+    ManaPayment::Ability { source: chars.types, subtypes: chars.subtypes, colors: chars.colors, on_battlefield, equip, class_level: false, symbols }
 }
 
 /// `ability_payment` for the ability `def`, which says itself whether it is an equip ability or a class level ability (CR
 /// 717.2a, 717.2c).
-pub(crate) fn activation_payment(cx: &Cx, source: ObjectId, chars: &Chars, def: &ActivatedDef, x_cost: bool) -> ManaPayment {
-    match ability_payment(cx, source, chars, def.equip, x_cost) {
-        ManaPayment::Ability { source, subtypes, colors, on_battlefield, equip, x_cost, .. } => {
-            ManaPayment::Ability { source, subtypes, colors, on_battlefield, equip, class_level: def.class_level, x_cost }
+pub(crate) fn activation_payment(cx: &Cx, source: ObjectId, chars: &Chars, def: &ActivatedDef, symbols: CostSymbols) -> ManaPayment {
+    match ability_payment(cx, source, chars, def.equip, symbols) {
+        ManaPayment::Ability { source, subtypes, colors, on_battlefield, equip, symbols, .. } => {
+            ManaPayment::Ability { source, subtypes, colors, on_battlefield, equip, class_level: def.class_level, symbols }
         }
         other => other,
     }
@@ -833,14 +833,14 @@ pub(crate) fn activation_payment(cx: &Cx, source: ObjectId, chars: &Chars, def: 
 
 /// What mana `player` may spend on the activation of the ability `instance` of `source` as though it were mana of another kind
 /// (CR 609.4b), for what is announced before its costs are paid (CR 601.2b by way of 602.2b, 605.3a): what the payment then asks
-/// (`spend_any_now`). `equip` and `x_cost` as `ability_payment` has them.
-pub(crate) fn activation_any(cx: &Cx, player: PlayerId, source: ObjectId, equip: bool, x_cost: bool, instance: AbilityInstance) -> AnyMana {
-    static_rules::spend_any_mana_for(cx, player, source, || SpendingFor::Activating(ability_payment(cx, source, &cx.chars(source), equip, x_cost), instance))
+/// (`spend_any_now`). `equip` and `symbols` as `ability_payment` has them.
+pub(crate) fn activation_any(cx: &Cx, player: PlayerId, source: ObjectId, equip: bool, symbols: CostSymbols, instance: AbilityInstance) -> AnyMana {
+    static_rules::spend_any_mana_for(cx, player, source, || SpendingFor::Activating(ability_payment(cx, source, &cx.chars(source), equip, symbols), instance))
 }
 
 /// `activation_any` for the ability `def`, as `activation_payment` has it.
-pub(crate) fn activation_any_of(cx: &Cx, player: PlayerId, source: ObjectId, def: &ActivatedDef, x_cost: bool, instance: AbilityInstance) -> AnyMana {
-    static_rules::spend_any_mana_for(cx, player, source, || SpendingFor::Activating(activation_payment(cx, source, &cx.chars(source), def, x_cost), instance))
+pub(crate) fn activation_any_of(cx: &Cx, player: PlayerId, source: ObjectId, def: &ActivatedDef, symbols: CostSymbols, instance: AbilityInstance) -> AnyMana {
+    static_rules::spend_any_mana_for(cx, player, source, || SpendingFor::Activating(activation_payment(cx, source, &cx.chars(source), def, symbols), instance))
 }
 
 /// What paying for `source` is, as far as restricted mana is concerned (CR 106.6): casting it, when it is a spell on the
@@ -849,22 +849,22 @@ pub(crate) fn activation_any_of(cx: &Cx, player: PlayerId, source: ObjectId, def
 /// and only an ability's activation is activating one (CR 602.2b, 605.3a), never a special action (CR 116.2). An
 /// ability's source is judged as it was activated (`Paying::Activating`), however its costs have moved it since (an ability
 /// of a land card in the hand is an ability of a land source).
-/// Whether the cost contains {X} is the payment's own word (`Paying`), kept as it determined the cost: a spell's total cost
+/// Whether the cost contains {X} or {C} is the payment's own word (`Paying`), kept as it determined the cost: a spell's total cost
 /// (CR 601.2f), an activation cost (CR 602.2b), a special action's or a resolving cost (CR 107.3).
 pub(crate) fn payment_for(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying) -> ManaPayment {
     match purpose {
-        Paying::Casting { x_cost } if cx.s().obj(source).zone.is(ZoneKind::Stack) => {
+        Paying::Casting { symbols } if cx.s().obj(source).zone.is(ZoneKind::Stack) => {
             // The subtypes, only where some of the player's mana is limited by them.
-            spell_payment(cx, player, source, cx.s().restricted_of(player).any(|(r, _)| r.reads_subtypes_or_colors()), x_cost)
+            spell_payment(cx, player, source, cx.s().restricted_of(player).any(|(r, _)| r.reads_subtypes_or_colors()), symbols)
         }
         Paying::Activating(payment, _) => payment,
         Paying::CumulativeUpkeep => ManaPayment::CumulativeUpkeep,
         Paying::Unlocking => ManaPayment::UnlockDoor,
         // The permanent is a creature as it is turned up (CR 116.2b, 708.2a), as "turn creatures face up" reads it.
-        Paying::TurningUp { morph_or_manifested, x_cost } => {
-            ManaPayment::TurnFaceUp { creature: cx.chars(source).types.has(CardType::Creature), morph_or_manifested, x_cost }
+        Paying::TurningUp { morph_or_manifested, symbols } => {
+            ManaPayment::TurnFaceUp { creature: cx.chars(source).types.has(CardType::Creature), morph_or_manifested, symbols }
         }
-        Paying::Casting { x_cost } | Paying::Other { x_cost } => ManaPayment::Other { x_cost },
+        Paying::Casting { symbols } | Paying::Other { symbols } => ManaPayment::Other { symbols },
     }
 }
 
@@ -883,8 +883,8 @@ pub(crate) fn spending_for(cx: &Cx, source: ObjectId, purpose: Paying) -> Spendi
 /// announced (CR 202.3e: 0 for a copy with no mana cost or of a back face, CR 707.9b, 202.3b, and for a face-down spell,
 /// CR 708.4; the cast half's alone, CR 709.3b), whether its mana cost has {X} and the zone it was cast from (CR 601.2a), its
 /// colors (CR 105.2: a face-down spell's none, CR 708.2); its subtypes only `with_subtypes`, where some mana at hand is
-/// limited by them; `x_cost`, whether its total cost contains {X} (CR 601.2f), as the cast determined it.
-pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subtypes: bool, x_cost: bool) -> ManaPayment {
+/// limited by them; `symbols`, whether its total cost contains {X} or {C} (CR 601.2f), as the cast determined it.
+pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subtypes: bool, symbols: CostSymbols) -> ManaPayment {
     let chars = cx.chars(spell);
     let subtypes = if with_subtypes { chars.subtypes } else { SubtypeSet::NONE };
     ManaPayment::Spell {
@@ -901,7 +901,7 @@ pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subt
         // Its card's flashback, as it was in the graveyard: read as the cast began (`FlashbackCast::had`).
         flashback: cx.g.flashback_cast.get().is_some_and(|cast| cast.spell == spell && cast.had),
         face_down: cx.s().obj(spell).face_down,
-        x_cost,
+        symbols,
     }
 }
 
@@ -958,7 +958,7 @@ fn spent_effects(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, r
         return restriction.effects();
     }
     let payment = match purpose {
-        Paying::Casting { x_cost } if cx.s().obj(source).zone.is(ZoneKind::Stack) => spell_payment(cx, player, source, true, x_cost),
+        Paying::Casting { symbols } if cx.s().obj(source).zone.is(ZoneKind::Stack) => spell_payment(cx, player, source, true, symbols),
         _ => payment_for(cx, player, source, purpose),
     };
     restriction.effects_on(&payment)
@@ -1104,12 +1104,12 @@ impl Helpers<'static> {
 }
 
 /// What a mana payment is for, as far as restricted mana is concerned (CR 106.6): see `payment_for`. Each says whether the
-/// cost paid contains {X} (`ManaPayment::contains_x`, CR 107.3), as the payment that determined the cost found it: an
+/// cost paid contains {X} or {C} (`ManaPayment::symbols`, CR 107.3, 107.4c), as the payment that determined the cost found it: an
 /// ability's in its `ManaPayment`.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Paying {
-    /// Casting a spell: `x_cost`, whether its total cost contains {X} (CR 601.2f, `ManaPayment::Spell::x_cost`).
-    Casting { x_cost: bool },
+    /// Casting a spell: `symbols`, whether its total cost contains {X} or {C} (CR 601.2f, `ManaPayment::Spell::symbols`).
+    Casting { symbols: CostSymbols },
     /// Activating an ability, its source as it was when the activation began, and which ability of it that is, as it had it
     /// then (CR 602.2a, 113.7a).
     Activating(ManaPayment, AbilityInstance),
@@ -1119,13 +1119,13 @@ pub(crate) enum Paying {
     /// Turning a face-down permanent face up (CR 116.2b, 702.37e, 702.168d, 701.40b, 701.58b), a special action: only mana limited
     /// to turning permanents face up is limited to it. `morph_or_manifested`: for a morph cost, or for the mana cost of a manifested
     /// creature (`ManaPayment::TurnFaceUp::morph_or_manifested`).
-    TurningUp { morph_or_manifested: bool, x_cost: bool },
-    Other { x_cost: bool },
+    TurningUp { morph_or_manifested: bool, symbols: CostSymbols },
+    Other { symbols: CostSymbols },
 }
 
 impl Paying {
-    /// Anything else, for a cost with no {X}.
-    pub const OTHER: Paying = Paying::Other { x_cost: false };
+    /// Anything else, for a cost with no {X} and no {C}.
+    pub const OTHER: Paying = Paying::Other { symbols: CostSymbols::NONE };
 
     /// Whether it is casting a spell (CR 601.2).
     pub fn casting(self) -> bool {
@@ -1440,7 +1440,9 @@ pub(crate) fn spend_any_now(cx: &Cx, player: PlayerId, source: ObjectId, helpers
         _ => [0; 6],
     };
     let as_though = if spenders.is_empty() && own == [0; 6] { own } else { static_rules::spend_as_though(cx, &spenders, &asked, own) };
-    spending(cx, player, source, helpers.purpose, any, as_though)
+    // The permission a spell is being cast by may say it of colorless mana, for that spell and its caster alone.
+    let by_cast = cx.g.casting.is_some_and(|c| c.colorless_as_any_color && c.player == player && c.spell == source);
+    spending(cx, player, source, helpers.purpose, any, static_rules::colorless_as_any_color(as_though, by_cast))
 }
 
 /// `uncovered`, where `how` lets the payer spend some mana as though it were another type (CR 609.4b): as a flow. `owed` is the
@@ -2199,7 +2201,7 @@ mod tests {
             let mut cx = cx(&mut game);
             let offered = crate::actions::payable_options(&mut cx, ME).iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(bear));
             assert_eq!(offered, owner == ME, "the cast is offered for the restricted mana only to the commander's owner ({owner:?})");
-            let ManaPayment::Spell { commander, .. } = spell_payment(&cx, ME, bear, false, false) else { panic!("a spell's payment") };
+            let ManaPayment::Spell { commander, .. } = spell_payment(&cx, ME, bear, false, CostSymbols::NONE) else { panic!("a spell's payment") };
             assert_eq!(commander, owner == ME, "the spell is the payer's commander only if the payer owns it ({owner:?})");
         }
     }

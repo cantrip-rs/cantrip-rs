@@ -1,0 +1,29 @@
+# Confirm Suspicions costs {3}{U}{U} (five mana): with only Black Lotus untapped (three mana) the counter is refused, Bot2's Ornithopter spell resolves,
+# and no Clue is made.
+
+[Bot1 Deck]
+Confirm Suspicions
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+! Bot1.Hand.Confirm Suspicions.Cast(Stack.Ornithopter; Cost: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0

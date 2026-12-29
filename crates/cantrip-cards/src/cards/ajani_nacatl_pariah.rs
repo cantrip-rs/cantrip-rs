@@ -4,17 +4,8 @@ use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new("ExileAndReturn", "exile Ajani, then return him to the battlefield transformed?", "He returns as Ajani, Nacatl Avenger", "Exile and transform", "Don't");
 
-/// The 2/1 white Cat Warrior token both faces make.
-pub static CAT_WARRIOR: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(1),
-    ..token!(Cat Warrior)
-};
-
 fn enters_make_cat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &CAT_WARRIOR, 1)?;
+    tokens::create(g, item.controller, &tokens::CAT_WARRIOR, 1)?;
     Ok(())
 }
 
@@ -56,7 +47,7 @@ fn controls_other_red(q: &dyn Query, asker: &Asker) -> bool {
 /// Cat Warrior created (CR 603.12a, the 2024-06-07 ruling), and, like any triggered ability, only if its condition holds
 /// (CR 603.4), checked again as it resolves.
 fn zero(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_and_when_you_do(g, item, &CAT_WARRIOR, 1)
+    tokens::create_and_when_you_do(g, item, &tokens::CAT_WARRIOR, 1)
 }
 
 fn damage_for_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -100,4 +91,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::AJANI_NACATL_PARIAH
 };
 
-pub static EXTRA: &[&CardDef] = &[&CAT_WARRIOR];
+pub static EXTRA: &[&CardDef] = &[&tokens::CAT_WARRIOR];

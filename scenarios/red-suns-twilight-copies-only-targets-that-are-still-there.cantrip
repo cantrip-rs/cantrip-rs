@@ -1,0 +1,47 @@
+# X is 5 with Bot2's Sol Ring and Black Lotus as targets. In response Bot2 sacrifices the Lotus for mana: only Sol Ring is destroyed and
+# copied (the ruling).
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Red Sun's Twilight
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Sol Ring
+Black Lotus
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Red Sun's Twilight.Cast(X: 5)
+Bot1.Target(Bot2.Battlefield.Sol Ring; Bot2.Battlefield.Black Lotus)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Token = true
+Bot1.Battlefield.Black Lotus = (absent)

@@ -468,6 +468,11 @@ pub enum Event {
     /// once however many it blocks; "whenever it blocks a creature" (CR 509.3b) and "becomes blocked by a creature" (CR 509.3d)
     /// read each. An effect changing the attacker of an already-blocking creature emits `declared: false`.
     Blocks { blocker: ObjectId, attacker: ObjectId, declared: bool },
+    /// A creature entered the battlefield blocking this attacker (CR 509.4): one event for each attacker it blocks, as the
+    /// members of a band it blocks too (CR 702.22h). "Such creatures are 'blocking' but, for the purposes of trigger events
+    /// and effects, they never 'blocked'", so nothing about a creature blocking reads it; "becomes blocked by a creature"
+    /// (CR 509.3d) reads it with `Blocks`, through `Event::becomes_blocked_by`.
+    EnteredBlocking { blocker: ObjectId, attacker: ObjectId },
     /// An unblocked attacking creature became blocked (CR 509.3c): once for the creature, however many blockers
     /// were declared, or when an effect makes it blocked. Further blockers do not repeat the transition.
     BecameBlocked { attacker: ObjectId },
@@ -684,7 +689,8 @@ pub enum Event {
     /// chosen" asks of the history, and what "whenever you face a dilemma" triggers on (CR 700.17,
     /// `cantrip_mechanics::history::faced_a_dilemma`).
     ModesChosen { player: PlayerId, source: ObjectId, ability: AbilityRef, modes: u32 },
-    /// The player did what an ability says they may do only once each turn (CR 603.2h: "do this only once each turn").
+    /// The player did what an ability says they may do only once each turn (CR 603.2h: "do this only once each turn"), or
+    /// revealed the first card they drew because `ability`, a `PlayRule::MayRevealFirstDraw`, let them (CR 607.2h).
     Done { source: ObjectId, ability: AbilityRef, player: PlayerId },
     /// An effect ended the turn (CR 725.1) of `player`, the player whose turn it was: recorded as the stack is exiled.
     TurnEnded { player: PlayerId },
@@ -745,10 +751,20 @@ pub enum Event {
     /// an empty library included: `won` is whether they revealed a card with a higher mana value than every other card revealed
     /// in that clash (CR 701.30d). "Whenever you clash" and "whenever you win a clash" listen for it.
     Clashed { player: PlayerId, won: bool },
+    /// `player` finished voting (CR 701.38a), recorded for each player who voted once every vote of that vote is cast, before
+    /// anything the votes lead to: `with` is the players who voted for a choice `player` voted for and `against` those who
+    /// voted for a choice `player` didn't vote for, each a set of the other voters (the bit of `PlayerId::index`), and one who
+    /// voted more than once may be in both (Erestor of the Council's ruling). "Whenever players finish voting" listens for it
+    /// as the ability's controller finishes.
+    VotingFinished { player: PlayerId, with: u32, against: u32 },
     /// `player` proliferated (CR 701.34a), recorded once each proliferate is complete - one in which nothing was chosen, or
     /// nothing had a counter to choose, included ("whenever you proliferate" triggers then too, the ruling). A proliferate a
     /// replacement effect replaced did not happen (CR 614.6) and is not recorded; each proliferate it made in its place is.
     Proliferated { player: PlayerId },
+    /// `player` investigated (CR 701.16a), recorded once for each investigation, as it is complete: also when a replacement effect
+    /// had the Clue made as something else, as more tokens or not at all, since the player did investigate. An effect that says
+    /// "create a Clue token" is no investigation and records none.
+    Investigated { player: PlayerId },
     /// `creature` fought `other` (CR 701.14a), recorded as the fight begins to deal its damage: one for each of the two, in one
     /// batch, so an ability about one creature sees its own and a "one or more" ability both together (CR 603.2c). A creature
     /// that fights itself fought once (CR 701.14c), and an instruction to fight that did nothing (CR 701.14b) is not recorded.
@@ -1009,6 +1025,16 @@ impl Event {
         }
     }
 
+    /// The blocker and the attacker of an attacker becoming blocked by a creature (CR 509.3d): one that was declared or caused
+    /// to block it, or that entered the battlefield blocking it (CR 509.4). What "blocks" or "blocked" (CR 509.3a-b) reads is
+    /// `Event::Blocks` alone. None for any other event.
+    pub fn becomes_blocked_by(&self) -> Option<(ObjectId, ObjectId)> {
+        match *self {
+            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => Some((blocker, attacker)),
+            _ => None,
+        }
+    }
+
     /// The player an event is about, where it is about one.
     pub fn player(&self) -> Option<PlayerId> {
         match *self {
@@ -1054,9 +1080,11 @@ impl Event {
             | Event::Connived { player, .. }
             | Event::Discovered { player, .. }
             | Event::Clashed { player, .. }
+            | Event::VotingFinished { player, .. }
             | Event::CumulativeUpkeep { player, .. }
             | Event::EchoPaid { player, .. }
             | Event::Proliferated { player }
+            | Event::Investigated { player }
             | Event::Bent { player, .. }
             | Event::Foraged { player, .. }
             | Event::CollectedEvidence { player, .. }
@@ -1123,7 +1151,7 @@ impl Event {
             Event::Attacks { attacker, .. } | Event::AttackAssigned { attacker, .. }
             | Event::Unblocked { attacker, .. } | Event::BecameBlocked { attacker } => attacker == object,
             Event::PaidToAttack { attacker, tapped, .. } => attacker == object || tapped == object,
-            Event::Blocks { blocker, attacker, .. } => blocker == object || attacker == object,
+            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => blocker == object || attacker == object,
             Event::ClassLevel { object: o, .. }
             | Event::Flipped { object: o }
             | Event::CountersPut { object: o, .. }
@@ -1149,7 +1177,7 @@ impl Event {
             | Event::DoorUnlocked { permanent, .. }
             | Event::BecameSaddled { permanent }
             | Event::BecameCrewed { permanent } => permanent == object,
-            Event::Ventured { .. } => false,
+            Event::Ventured { .. } | Event::Investigated { .. } => false,
             Event::Mutated { permanent, spell, .. } => permanent == object || spell == object,
             Event::Melded { permanent, card } => permanent == object || card == object,
             Event::Unattached { attachment, from, .. } => attachment == object || from == object,
@@ -1161,7 +1189,7 @@ impl Event {
             Event::CumulativeUpkeep { permanent, .. } | Event::EchoPaid { permanent, .. } => permanent == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
+            Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
         }
     }
 }
@@ -1306,6 +1334,8 @@ impl EventMask {
     pub const COULD_ATTACK: EventMask = EventMask(1 << 78);
     /// A player proliferated (CR 701.34a).
     pub const PROLIFERATED: EventMask = EventMask(1 << 79);
+    /// A player investigated (CR 701.16a).
+    pub const INVESTIGATED: EventMask = EventMask(1 << 101);
     /// The Ring tempted a player (CR 701.54d).
     pub const RING_TEMPTED: EventMask = EventMask(1 << 80);
     /// A player chose a creature as their Ring-bearer (CR 701.54a).
@@ -1335,6 +1365,8 @@ impl EventMask {
     pub const FLIPPED: EventMask = EventMask(1 << 91);
     /// A player clashed (CR 701.30).
     pub const CLASHED: EventMask = EventMask(1 << 85);
+    /// A player finished voting (CR 701.38).
+    pub const VOTING_FINISHED: EventMask = EventMask(1 << 102);
     /// A permanent became renowned (CR 702.112a).
     pub const RENOWNED: EventMask = EventMask(1 << 90);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
@@ -1420,7 +1452,7 @@ impl EventMask {
             Event::Drew { .. } => EventMask::DREW,
             Event::AttackersDeclared { .. } => EventMask::ATTACKERS_DECLARED,
             Event::Unblocked { .. } => EventMask::UNBLOCKED,
-            Event::Blocks { .. } => EventMask::BLOCKS,
+            Event::Blocks { .. } | Event::EnteredBlocking { .. } => EventMask::BLOCKS,
             Event::BecameBlocked { .. } => EventMask::BECAME_BLOCKED,
             Event::Monstrous { .. } => EventMask::MONSTROUS,
             Event::Solved { .. } => EventMask::SOLVED,
@@ -1486,7 +1518,9 @@ impl EventMask {
             Event::Connived { .. } => EventMask::CONNIVED,
             Event::Discovered { .. } => EventMask::DISCOVERED,
             Event::Clashed { .. } => EventMask::CLASHED,
+            Event::VotingFinished { .. } => EventMask::VOTING_FINISHED,
             Event::Proliferated { .. } => EventMask::PROLIFERATED,
+            Event::Investigated { .. } => EventMask::INVESTIGATED,
             Event::Fought { .. } => EventMask::FOUGHT,
             Event::RolledToVisit { .. } => EventMask::ROLLED_TO_VISIT,
             Event::AttractionVisited { .. } => EventMask::ATTRACTION_VISITED,

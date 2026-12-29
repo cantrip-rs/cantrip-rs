@@ -1,0 +1,116 @@
+# Battle of Frost and Fire cast on T7 for five mana (Sapphire U, Ruby R, Mountain, Forest, Island). Chapter I (T7) deals 4 to each
+# non-Giant creature: Grizzly Bears dies, Brambleback Brute (a Giant, a 2/3 after its two -1/-1 counters, 4 damage would kill it) is left alone. Chapter II (T9) scry 3 looks at
+# Lightning Bolt, Island, Forest: Forest goes on top, Lightning Bolt second, Island to the bottom. Chapter III (T11) resolves, then the
+# Saga is sacrificed. Mulldrifter (mana value 5) cast in that same turn: the delayed trigger draws two, Bot1 discards Lightning Bolt,
+# then Mulldrifter's own draw two. Opening hand: Island, Mox Sapphire, Mox Ruby, Forest, Grizzly Bears, Mountain, Mulldrifter.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Forest
+Grizzly Bears
+Mountain
+Mulldrifter
+Brambleback Brute
+Battle of Frost and Fire
+Island
+Forest
+Lightning Bolt
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Brambleback Brute.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Battle of Frost and Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Brambleback Brute.Toughness = 3
+? Bot1.Battlefield.Battle of Frost and Fire.Counters.Lore = 1
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest; Lightning Bolt | Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Battle of Frost and Fire.Counters.Lore = 2
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battle of Frost and Fire = (absent)
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Mulldrifter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+? Bot1.Library.Count = 18
+? Bot1.Graveyard = Lightning Bolt; Battle of Frost and Fire; Grizzly Bears
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest
+Bot1.Library.Count = 18
+Result = InProgress

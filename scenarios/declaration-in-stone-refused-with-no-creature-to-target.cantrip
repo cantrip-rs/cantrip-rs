@@ -1,0 +1,30 @@
+# Declaration in Stone needs a creature target. With no creature on either battlefield, Bot1 cannot cast it even with {1}{W} available
+# from two Moxen: the spell is refused, so no creature is exiled and no investigation happens.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Declaration in Stone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Declaration in Stone.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot2.Battlefield.Clue Token = (absent)
+Bot1.Hand.Count = 6

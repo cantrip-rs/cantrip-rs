@@ -1,0 +1,6 @@
+{
+  "name": "Wallop",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target blue or black creature with flying."
+}

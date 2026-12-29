@@ -1,0 +1,99 @@
+# Origin of Captain America in a two-player game. Bot1 casts Llanowar Elves on T1 and the Saga on T5 with three lands. Chapter I (T5)
+# puts a +1/+1 counter on the Elves (2/2) and gives it first strike and vigilance until end of turn; Bot1's Elves is the only creature
+# Bot1 controls, so it is chosen automatically. Chapter II (T7) makes an unattached Sturdy Shield, so the Elves stays 2/2. Bot2 casts its
+# own Llanowar Elves on T2, so chapter III (T9) has two creatures to choose from: Bot1 taps and stuns Bot2's Elves, and Bot1's Elves
+# stays untapped. The Saga is sacrificed after III: Bot1 has 3 lands + Elves + Sturdy Shield = 5 permanents; Bot2 has Forest + Elves + Island.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Origin of Captain America
+Plains
+Plains
+Forest
+Forest
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Origin of Captain America.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Captain America.Counters.Lore = 1
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Keywords = FirstStrike; Vigilance
+? Bot1.Battlefield.Count = 5
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Captain America.Counters.Lore = 2
+? Bot1.Battlefield.Sturdy Shield.Subtypes = Equipment
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+[T9 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot2.Battlefield.Llanowar Elves.Counters.Stun = 1
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Origin of Captain America = (absent)
+
+[Expect]
+Bot1.Battlefield.Origin of Captain America = (absent)
+Bot1.Graveyard = Origin of Captain America
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Battlefield.Llanowar Elves.Counters.Stun = 1
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Sturdy Shield.Subtypes = Equipment
+Bot1.Battlefield.Count = 5
+Stack.Count = 0

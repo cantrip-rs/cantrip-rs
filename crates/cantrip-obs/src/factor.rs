@@ -675,6 +675,41 @@ fn completes(
     false
 }
 
+/// Whether every card still to place can go to a destination that takes it, with each destination given at least its
+/// `need` and at most its `room`. `left` is the cards by the destinations that take them (a bit for each), and how many
+/// there are of each kind.
+///
+/// By Hall's theorem, for every set of destinations: the cards only they take fit in their room, and the cards any of
+/// them takes cover their need. Where a matching covers every card and another every need, one covers both (Mendelsohn
+/// and Dulmage). A distribution has two or three destinations, so the sets are few.
+fn placeable(left: &[(u64, u64)], need: &[u64], room: &[u64]) -> bool {
+    (0..1u64 << need.len()).all(|set| {
+        let of = |amounts: &[u64]| -> u64 { amounts.iter().enumerate().filter(|a| set >> a.0 & 1 == 1).map(|a| a.1).sum() };
+        let only: u64 = left.iter().filter(|l| l.0 & !set == 0).map(|l| l.1).sum();
+        let any: u64 = left.iter().filter(|l| l.0 & set != 0).map(|l| l.1).sum();
+        only <= of(room) && of(need) <= any
+    })
+}
+
+/// The destinations (a bit for each) a card of the kind `takes` may go to now, so that the cards left after it are still
+/// `placeable`.
+fn places_open(left: &[(u64, u64)], takes: u64, need: &[u64], room: &[u64]) -> u64 {
+    let mut after = left.to_vec();
+    if let Some(l) = after.iter_mut().find(|l| l.0 == takes) {
+        l.1 -= 1;
+    }
+    (0..need.len())
+        .filter(|&i| takes >> i & 1 == 1 && room[i] > 0)
+        .filter(|&i| {
+            let (mut need, mut room) = (need.to_vec(), room.to_vec());
+            need[i] = need[i].saturating_sub(1);
+            room[i] -= 1;
+            placeable(&after, &need, &room)
+        })
+        .map(|i| 1 << i)
+        .sum()
+}
+
 /// Payment windows whose source quality or snow demand requires an explicit allocation choice.
 /// Ordinary costs retain their established automatic payment factoring.
 pub fn snow_payment(kind: &AskKind) -> bool {
@@ -1245,32 +1280,41 @@ fn program(ask: &Ask, names: &[String], p: &mut Picker) -> Flow<FactoredAnswer> 
         } => {
             let mut placements: Vec<Vec<Ref>> = vec![Vec::new(); destinations.len()];
             let mut placed = vec![false; cards.len()];
+            // The destinations that take each card, a bit for each.
+            let takes: Vec<u64> = (0..cards.len())
+                .map(|k| {
+                    let bit = |(i, d): (usize, &crate::DestinationObs)| u64::from(d.eligible.get(k).copied().unwrap_or(false)) << i;
+                    destinations.iter().enumerate().map(bit).sum()
+                })
+                .collect();
             let mut first = true;
             while placed.iter().any(|&p| !p) {
-                let left = placed.iter().filter(|&&p| !p).count();
-                let short: usize = destinations
+                // The cards still to place, by the destinations that take them, and where each kind may go now.
+                let mut left: Vec<(u64, u64)> = Vec::new();
+                for (&t, _) in takes.iter().zip(&placed).filter(|(_, placed)| !**placed) {
+                    match left.iter_mut().find(|l| l.0 == t) {
+                        Some(l) => l.1 += 1,
+                        None => left.push((t, 1)),
+                    }
+                }
+                let (need, room): (Vec<u64>, Vec<u64>) = destinations
                     .iter()
                     .zip(&placements)
-                    .map(|(d, p)| (d.min as usize).saturating_sub(p.len()))
-                    .sum();
+                    .map(|(d, p)| (u64::from(d.min).saturating_sub(p.len() as u64), u64::from(d.max).saturating_sub(p.len() as u64)))
+                    .unzip();
+                let open: Vec<(u64, u64)> = left.iter().map(|&(t, _)| (t, places_open(&left, t, &need, &room))).collect();
                 let mut step = Step::default();
                 if first && *may_shuffle {
                     step.push(Token::new(Tok::Shuffle), true);
                 }
                 for (k, &c) in cards.iter().enumerate() {
-                    for (i, d) in destinations.iter().enumerate() {
-                        let n = placements[i].len();
-                        let room = d.max == u32::MAX || n < d.max as usize;
-                        let fills = n < d.min as usize;
-                        let legal = !placed[k]
-                            && d.eligible.get(k).copied().unwrap_or(false)
-                            && room
-                            && left > short - usize::from(fills).min(short);
-                        step.push(Token::of(Tok::Place, c, Ref::None, i as u32), legal);
+                    let to = open.iter().find(|o| !placed[k] && o.0 == takes[k]).map_or(0, |o| o.1);
+                    for i in 0..destinations.len() {
+                        step.push(Token::of(Tok::Place, c, Ref::None, i as u32), to >> i & 1 == 1);
                     }
                 }
                 if !step.mask.iter().any(|&m| m) {
-                    // Nothing meets every destination's minimum: place anywhere the card may go.
+                    // Nothing meets every destination's minimum and maximum: place anywhere the card may go.
                     for (j, t) in step.tokens.iter().enumerate() {
                         if let Some(k) = cards.iter().position(|&c| c == t.a)
                             && t.kind == Tok::Place
@@ -2449,6 +2493,118 @@ mod tests {
                 shuffle: true,
             },
         );
+    }
+
+    /// A distribution of the cards `o(1)` on: each destination's least, most and the cards it takes.
+    fn distribution(cards: u32, to: &[(u32, u32, &[u32])]) -> Ask {
+        ask(AskKind::DistributeCards {
+            cards: (1..=cards).map(o).collect(),
+            destinations: to
+                .iter()
+                .map(|&(min, max, takes)| DestinationObs { kind: 3, min, max, eligible: (1..=cards).map(|c| takes.contains(&c)).collect() })
+                .collect(),
+            may_shuffle: false,
+        })
+    }
+
+    fn place(card: u32, to: u32) -> Token {
+        Token::of(Tok::Place, o(card), Ref::None, to)
+    }
+
+    #[test]
+    fn the_only_card_a_destination_takes_is_kept_for_it() {
+        // "Put a creature card into your hand and the rest into your graveyard", one creature card among four (#5007).
+        let a = distribution(4, &[(1, 1, &[1]), (0, u32::MAX, &[1, 2, 3, 4])]);
+        let m = Machine::new(&a, &[]);
+        assert!(legal(&m, place(1, 0)) && !legal(&m, place(1, 1)));
+        assert!((2..=4).all(|c| legal(&m, place(c, 1)) && !legal(&m, place(c, 0))));
+        // Once it is in the hand, the rest go to the graveyard.
+        let m = walk(&a, &[place(1, 0), place(2, 1), place(3, 1), place(4, 1)]);
+        assert_eq!(m.answer(), Some(&FactoredAnswer::Placements { placements: vec![vec![o(1)], vec![o(2), o(3), o(4)]], shuffle: false }));
+        // No creature card: the request asks for none, and every card goes to the graveyard.
+        let none = distribution(2, &[(0, 0, &[]), (0, u32::MAX, &[1, 2])]);
+        let m = Machine::new(&none, &[]);
+        assert_eq!(m.step().unwrap().legal().count(), 2);
+        assert!(legal(&m, place(1, 1)) && legal(&m, place(2, 1)));
+    }
+
+    #[test]
+    fn destinations_that_take_the_same_cards_leave_each_other_enough() {
+        // The first takes 1 and 2, the second 2 and 3, one card each; the third takes 1 to 4, at most two of them.
+        let a = distribution(4, &[(1, 1, &[1, 2]), (1, 1, &[2, 3]), (0, 2, &[1, 2, 3, 4])]);
+        let m = Machine::new(&a, &[]);
+        assert!([(1, 0), (2, 0), (2, 1), (3, 1), (1, 2), (2, 2), (3, 2), (4, 2)].iter().all(|&(c, i)| legal(&m, place(c, i))));
+        // 1 gone to the third, the first needs 2, so the second needs 3: neither may go anywhere else.
+        let m = walk(&a, &[place(1, 2)]);
+        let open: Vec<Token> = m.step().unwrap().legal().map(|i| m.step().unwrap().tokens[i]).collect();
+        assert_eq!(open, vec![place(2, 0), place(3, 1), place(4, 2)]);
+        // Two that take the same two cards and need one each: the second card goes where the first did not.
+        let a = distribution(2, &[(1, 1, &[1, 2]), (1, 1, &[1, 2])]);
+        let m = walk(&a, &[place(2, 0)]);
+        assert!(legal(&m, place(1, 1)) && !legal(&m, place(1, 0)));
+        // A most binds the same way: 3 goes nowhere but to the second, whose one place 1 and 2 then leave alone.
+        let a = distribution(3, &[(0, 2, &[1, 2]), (0, 1, &[1, 2, 3])]);
+        let m = Machine::new(&a, &[]);
+        assert!(!legal(&m, place(1, 1)) && !legal(&m, place(2, 1)) && legal(&m, place(3, 1)));
+    }
+
+    #[test]
+    fn a_placement_is_offered_exactly_where_the_rest_can_follow() {
+        // Every small distribution, against trying everything: each step offers just the placements that some whole
+        // distribution within every least and most goes on from.
+        fn can(cards: &[u32], to: &[(u32, u32)], given: &mut Vec<u32>) -> bool {
+            let Some((&takes, rest)) = cards.split_first() else {
+                return to.iter().zip(&*given).all(|(d, &n)| (d.0..=d.1).contains(&n));
+            };
+            (0..to.len()).any(|i| {
+                takes >> i & 1 == 1 && {
+                    given[i] += 1;
+                    let ok = can(rest, to, given);
+                    given[i] -= 1;
+                    ok
+                }
+            })
+        }
+        fn go(m: &Machine, cards: &[u32], to: &[(u32, u32)], at: &[Option<usize>]) {
+            let Some(step) = m.step() else { return };
+            for (j, t) in step.tokens.iter().enumerate() {
+                let (Ref::Object(c), i) = (t.a, t.n as usize) else { panic!() };
+                let k = c as usize - 1;
+                let mut next = at.to_vec();
+                let fits = at[k].is_none() && cards[k] >> i & 1 == 1 && {
+                    next[k] = Some(i);
+                    let left: Vec<u32> = (0..cards.len()).filter(|&k| next[k].is_none()).map(|k| cards[k]).collect();
+                    let mut given: Vec<u32> = (0..to.len()).map(|i| next.iter().filter(|&&n| n == Some(i)).count() as u32).collect();
+                    can(&left, to, &mut given)
+                };
+                assert_eq!(step.mask[j], fits, "{cards:?} {to:?} {at:?}: {t:?}");
+                if fits {
+                    let mut m = m.clone();
+                    m.choose(j);
+                    go(&m, cards, to, &next);
+                }
+            }
+        }
+        let ranges = [(0, 0), (0, 1), (1, 1), (1, 2), (0, u32::MAX), (1, u32::MAX)];
+        let mut tried = 0;
+        for kinds in 0..7u32.pow(3) {
+            // Which of three destinations take each of three cards, at least one; the order of the cards makes no difference.
+            let cards: Vec<u32> = (0..3).map(|k| kinds / 7u32.pow(k) % 7 + 1).collect();
+            if !cards.is_sorted() {
+                continue;
+            }
+            for r in 0..6usize.pow(3) {
+                let to: Vec<(u32, u32)> = (0..3).map(|i| ranges[r / 6usize.pow(i) % 6]).collect();
+                if !can(&cards, &to, &mut vec![0; 3]) {
+                    continue;
+                }
+                let taken: Vec<Vec<u32>> = (0..3).map(|i| (1..=3).filter(|&c| cards[c as usize - 1] >> i & 1 == 1).collect()).collect();
+                let a = distribution(3, &[(to[0].0, to[0].1, &taken[0]), (to[1].0, to[1].1, &taken[1]), (to[2].0, to[2].1, &taken[2])]);
+                go(&Machine::new(&a, &[]), &cards, &to, &[None; 3]);
+                tried += 1;
+            }
+        }
+        assert!(tried > 5_000, "{tried}");
     }
 
     #[test]

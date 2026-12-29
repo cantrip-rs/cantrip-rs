@@ -263,7 +263,7 @@ fn being_cast(g: &crate::Game, item: &StackItem) -> bool {
 /// Whether `ability`, of `source` and about `subject`, was triggered by revealing `card`, which stays revealed until the
 /// ability leaves the stack, or isn't put on it the next time a player would receive priority (CR 701.20a). Two kinds are:
 /// miracle's, by revealing its own card (CR 702.94a), and "whenever you reveal a [kind] card this way" beside "reveal the
-/// first card you draw each turn" (`PlayRule::RevealFirstDraw`), an ability of a card with that rule that triggers on the
+/// first card you draw each turn" (`PlayRule::RevealFirstDraw`, or `MayRevealFirstDraw`, "you may"), an ability of a card with that rule that triggers on the
 /// draw and is about the card drawn. No card's triggered ability listens for `Event::Revealed`
 /// (`cantrip-cards/tests/no_reveal_triggers.rs` holds the card table to that). The first that does records what it was
 /// triggered by and is asked of here.
@@ -273,7 +273,7 @@ fn triggered_by_revealing(cards: &CardTable, ability: AbilityRef, source: Object
     }
     subject == Target::Object(card)
         && cards.any_play_rules
-        && cards.get(ability.card).play_rules.iter().any(|rule| matches!(rule, PlayRule::RevealFirstDraw))
+        && cards.get(ability.card).play_rules.iter().any(|rule| matches!(rule, PlayRule::RevealFirstDraw | PlayRule::MayRevealFirstDraw))
         && matches!(cards.ability(ability), AbilityDef::Triggered(t) if t.listens.intersects(EventMask::DREW))
 }
 
@@ -2226,6 +2226,19 @@ fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<O
     Ok(chosen.or(offered.first().copied()))
 }
 
+/// Applies `replacement`, one of the text `entering` would have now, read in the words it would have there (CR 612.1, 614.12,
+/// `words_for_entry`): those of what it already enters as a copy of, and the text changes it carries as a permanent spell alone (CR
+/// 400.7a), in the order they apply to that text. A Clone with "Elf -> Goblin" and then "Wall -> Elf" that enters as a copy of Primal
+/// Clay becomes a 1/6 Goblin, though on the Clone's own text neither change waits for the other (CR 613.8). Nothing until a text
+/// has been changed.
+fn in_entry_text(cx: &mut Cx, entering: &mut Entering, replacement: Enters) -> R<()> {
+    if !cx.s().text_changed {
+        return Ok(replacement(cx, entering)?);
+    }
+    let words = cantrip_api::words_for_entry(cx.cards(), cx.s(), entering);
+    Ok(cx.as_ability(entering.object, words, |cx| replacement(cx, entering))?)
+}
+
 /// Applies a copy replacement to the entry (CR 616.1c, `CardDef::enters_as_copy`), noting the counters it gives it
 /// (`Entering::copy_counters`), and says whether it was a copy effect that made it a copy (`Entering::enter_as_copy_of`). One that
 /// was takes the place of what an earlier one does besides giving copiable values (CR 707.9e, 707.9g); one that was not -
@@ -2234,7 +2247,7 @@ fn apply_entering_as_copy(cx: &mut Cx, entering: &mut Entering, enters_as_copy: 
     let text = entering_card(cx, entering);
     let counters = entering.counters;
     let earlier = entering.copied.take();
-    enters_as_copy(cx, entering)?;
+    in_entry_text(cx, entering, enters_as_copy)?;
     for ((copys, now), before) in entering.copy_counters.iter_mut().zip(entering.counters).zip(counters) {
         *copys += now - before;
     }
@@ -2495,7 +2508,7 @@ pub(crate) fn apply_own_entering(cx: &mut Cx, entering: &mut Entering, controlle
         let Some(enters) = cx.cards().get(text).enters else { continue };
         entering.own = Some(text);
         let before = *entering;
-        let _ = cx.own_text(false, |cx| enters(cx, entering));
+        let _ = cx.own_text(false, |cx| in_entry_text(cx, entering, enters));
         if layers::verifying()
             && let Some(fault) = enters_tier_fault(&before, entering)
         {
@@ -3003,6 +3016,9 @@ pub(crate) struct WouldExist {
     /// acquired it: so each stays itself (CR 614.5) as the entry is judged again with others gone, and is asked in the words of
     /// the text that gives it (CR 612.3). Empty, so unallocated, for nearly every permanent.
     pub replacements: Box<[layers::GivenReplacement]>,
+    /// The words each enchant ability it would have there is read in (`layers::enchant_words`): what an Aura about to enter is
+    /// judged by (`attach::Judged`). None, so unallocated, until a text has been changed.
+    pub enchants: Option<Box<layers::EnchantWords>>,
 }
 
 /// The permanent `entering` would be on the battlefield (CR 614.12): "check the characteristics of the permanent as it
@@ -3042,9 +3058,10 @@ pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist 
     let mana_value = cantrip_api::mana_value_as_permanent(&|c| cx.card(c), cx.s(), id, &chars);
     let lost = layers::lost_all_abilities(cx.cards(), cx.s(), &cx.g.log, id);
     let replacements = if cx.cards().any_granted_replacements == 0 { Vec::new() } else { layers::given_replacements(cx.cards(), cx.s(), &cx.g.log, id, &chars) };
+    let enchants = layers::enchant_words(cx.cards(), cx.s(), &cx.g.log, id, &chars);
     cx.s().judged_entering.set(judged);
     cx.st().revert(mark);
-    WouldExist { object: id, entering: *entering, given: [0; CounterKind::COUNT], chars, mana_value, lost, replacements: replacements.into() }
+    WouldExist { object: id, entering: *entering, given: [0; CounterKind::COUNT], chars, mana_value, lost, replacements: replacements.into(), enchants }
 }
 
 /// Makes the spell `o` the face it is cast as, `face`, which is not its card's own: a double-faced card's back face is the face
@@ -3686,8 +3703,8 @@ fn enter_as(cx: &mut Cx, id: ObjectId, b: Becomes) {
     }
     let timestamp = cx.st().timestamp();
     for kind in kinds {
-        // An ability it gains is the text's that puts it onto the battlefield so (CR 611.2c, 612.1).
-        let words = if matches!(kind, EffectKind::AddAbility(_)) { b.words } else { Words::NONE };
+        // An ability it gains, an enchant ability too, is the text's that puts it onto the battlefield so (CR 611.2c, 612.1).
+        let words = if matches!(kind, EffectKind::AddAbility(_) | EffectKind::Enchant(_)) { b.words } else { Words::NONE };
         cx.st().effect_push(cantrip_state::ContinuousEffect {
             source: id,
             controller,
@@ -3869,13 +3886,12 @@ pub(crate) fn attached_entry(cx: &mut Cx, entering: &Entering, entering_ids: &[O
         return AttachedEntry::Unattached;
     }
     let prospective = as_it_would_exist(cx, entering);
-    let it = prospective.chars;
     let attachable = match (entering.attach, entering.attach_player) {
-        (Some(host), _) => crate::attach::enters_attachable(cx, entering.object, &it, entering.controller, prospective.mana_value, host, entering_ids),
-        (None, Some(player)) => crate::attach::enters_attachable_to_player(cx, entering.object, &it, entering.controller, prospective.mana_value, player),
+        (Some(host), _) => crate::attach::enters_attachable(cx, entering.object, &prospective, entering.controller, prospective.mana_value, host, entering_ids),
+        (None, Some(player)) => crate::attach::enters_attachable_to_player(cx, entering.object, &prospective, entering.controller, prospective.mana_value, player),
         (None, None) => false,
     };
-    match (attachable, it.has_subtype(Subtype::Aura)) {
+    match (attachable, prospective.chars.has_subtype(Subtype::Aura)) {
         (true, _) => AttachedEntry::Attached,
         (false, true) => AttachedEntry::Stays,
         (false, false) => AttachedEntry::Unattached,
@@ -3910,7 +3926,7 @@ pub fn could_enter(cx: &mut Cx, object: ObjectId, controller: PlayerId) -> bool 
         return true;
     }
     let would = as_it_would_exist(cx, &entering);
-    !would.chars.has_subtype(Subtype::Aura) || !crate::attach::aura_hosts(cx, object, &would.chars, controller, would.mana_value, &[object]).is_empty()
+    !would.chars.has_subtype(Subtype::Aura) || !crate::attach::aura_hosts(cx, object, &would, controller, would.mana_value, &[object]).is_empty()
 }
 
 /// Transforms a permanent (CR 701.27a): its other face is up. The same object, so nothing about it is new (CR 712.15)
@@ -4003,9 +4019,10 @@ pub fn turn_over(cx: &mut Cx, id: ObjectId) -> R<bool> {
 /// copy effect on it is still that card (Glasspool Mimic as a copy of a daybound creature), and stays that copy with its
 /// other face up (CR 707.2); a token made as a copy of a double-faced permanent is double-faced, each face under its
 /// exceptions (CR 707.8a); a token made of one face alone is not, nor is a face-down permanent. Nor does one transform
-/// whose other face is an instant or sorcery face (CR 701.27e). Whether it turned over.
+/// whose other face is an instant or sorcery face (CR 701.27e), or that a static ability says can't (CR 101.2,
+/// `CardDef::transform_bans`). Whether it turned over.
 fn turn_over_recording(cx: &mut Cx, id: ObjectId, event: Event) -> R<bool> {
-    if !live(cx.s(), id) {
+    if !live(cx.s(), id) || crate::static_rules::cant_transform(cx, cx.cards(), id) {
         return Ok(false);
     }
     let obj = cx.s().obj(id);
@@ -4185,6 +4202,18 @@ pub fn create_token_copies_attacking_each(cx: &mut Cx, copies: &[(Copiable, Ente
     let values: Vec<Copiable> = copies.iter().map(|&(values, _)| values).collect();
     let entries: Vec<EntersAttacking> = copies.iter().map(|(_, entry)| entry.clone()).collect();
     create_tokens_onto(cx, &tokens, tapped, Copies::Each(&values), &[], Words::NONE, None, &[], Some(AttackEntry::Each(&entries)))
+}
+
+/// One token for each of `copies`, a copy of its values (CR 707.2), all created together as one instruction (CR 101.4, 603.2c),
+/// each entering blocking the attacker its entry names (CR 509.4, `combat_changes::enter_blocking`). A token a replacement
+/// makes for an entry blocks the same creature, and one it adds for the whole event what its controller chooses.
+pub fn create_token_copies_blocking(cx: &mut Cx, copies: &[(Copiable, ObjectId)], controller: PlayerId) -> R<Vec<ObjectId>> {
+    if copies.is_empty() {
+        return Ok(Vec::new());
+    }
+    let tokens: Vec<(CardId, PlayerId)> = copies.iter().map(|(values, _)| (values.card, controller)).collect();
+    let (values, attackers): (Vec<Copiable>, Vec<ObjectId>) = copies.iter().copied().unzip();
+    create_tokens_onto(cx, &tokens, false, Copies::Each(&values), &[], Words::NONE, None, &[], Some(AttackEntry::Blocking(&attackers)))
 }
 
 /// The words of the text creating tokens (CR 612.4, 612.2a): a token is what the text that makes it says, so a changed text
@@ -4552,13 +4581,15 @@ fn token_copy(cards: &CardTable, card: CardId, copy: Option<Copiable>, words: Wo
 }
 
 /// Whether an instruction names a defender, one for each token, or leaves its choice to the entering creature's controller
-/// (CR 508.4).
+/// (CR 508.4), or has each token enter blocking an attacker it names (CR 509.4).
 #[derive(Clone, Copy)]
 enum AttackEntry<'a> {
     Defender(Target),
     /// The token asked for at each position attacks what its entry names ("for each opponent, create a token ... attacking
     /// that player").
     Each(&'a [EntersAttacking]),
+    /// The token asked for at each position enters blocking the attacker at that position.
+    Blocking(&'a [ObjectId]),
     Choose,
 }
 
@@ -4752,6 +4783,11 @@ fn tokens_enter(
             let places: Vec<Option<usize>> = arriving.iter().map(|token| token.asked).collect();
             enter_attacking_each(cx, &created, &places, entries);
         }
+        Some(AttackEntry::Blocking(attackers)) => {
+            let entered: Vec<(ObjectId, Option<ObjectId>)> =
+                created.iter().zip(arriving).map(|(&id, token)| (id, token.asked.map(|place| attackers[place]))).collect();
+            crate::combat_changes::enter_blocking(cx, &entered, events);
+        }
         Some(AttackEntry::Choose) => enter_attacking_by_choice(cx, &created),
         None if arriving.iter().any(|token| token.attacking) => {
             let attacking: Vec<ObjectId> = arriving.iter().filter(|token| token.attacking).map(|token| token.entering.object).collect();
@@ -4916,7 +4952,7 @@ fn each_token_entry(
             let prospective = as_it_would_exist(cx, &entering);
             let chars = prospective.chars;
             let allowed = cx.s().obj(host).zone.is(ZoneKind::Battlefield)
-                && crate::attach::host_allows_as(&*cx, id, &chars, entering.controller, || prospective.mana_value, host, true);
+                && crate::attach::host_allows_as(&*cx, id, (&prospective).into(), entering.controller, || prospective.mana_value, host, true);
             if chars.has_subtype(Subtype::Aura) {
                 if !allowed {
                     continue;
@@ -4932,7 +4968,7 @@ fn each_token_entry(
             // has the spell's target (above).
             let prospective = as_it_would_exist(cx, &entering);
             if prospective.chars.has_subtype(Subtype::Aura) {
-                let hosts = crate::attach::aura_hosts(cx, id, &prospective.chars, entering.controller, prospective.mana_value, &[id]);
+                let hosts = crate::attach::aura_hosts(cx, id, &prospective, entering.controller, prospective.mana_value, &[id]);
                 match crate::attach::choose_among_hosts(cx, id, entering.controller, hosts)? {
                     crate::attach::HostChoice::None => continue,
                     crate::attach::HostChoice::Unanswered => {}
@@ -5920,15 +5956,34 @@ fn draw_with_receipt(cx: &mut Cx, player: PlayerId) -> Option<ObjectId> {
 
 /// "Reveal the first card you draw each turn" (CR 121.2, 701.20a, `PlayRule::RevealFirstDraw`): `card`, just drawn, is
 /// revealed as it is drawn if it is the player's first this turn and a permanent of theirs says so - once, however many do.
-/// The history doesn't have this draw yet (`Event::Drew` follows).
+/// "You may reveal" it (`PlayRule::MayRevealFirstDraw`) is asked of the player alone, who has seen the card, once for each
+/// permanent that says so, whether or not the card is revealed already: it may be revealed again (CR 701.20c), and an
+/// ability about revealing it "this way" counts only what its own permanent's rule did (CR 607.2h). Each yes is in the
+/// history as `Event::Revealed` and then as that rule's `Event::Done`. The history doesn't have this draw yet
+/// (`Event::Drew` follows).
 fn reveal_first_draw(cx: &mut Cx, player: PlayerId, card: ObjectId) {
+    static MAY_REVEAL: Question = Question::new("Reveal", "reveal the card you drew?", "", "Reveal it", "Keep it hidden").no_default();
     if cx.s().turn.number == 0 || cx.s().obj(card).zone != Zone::hand(player) {
         return;
     }
-    let mut says = false;
-    crate::permissions::each_play_rule_named(&*cx, cx.cards(), player, |_, _, rule| says |= matches!(rule, PlayRule::RevealFirstDraw));
-    if says && crate::loops::settled_read(cx, |h| h.drawn(player) == 0, |&first| !first) {
+    let (mut says, mut may) = (false, Vec::new());
+    crate::permissions::each_play_rule_named(&*cx, cx.cards(), player, |source, ability, rule| match rule {
+        PlayRule::RevealFirstDraw => says = true,
+        PlayRule::MayRevealFirstDraw => may.push((source, ability)),
+        _ => {}
+    });
+    if (!says && may.is_empty()) || !crate::loops::settled_read(cx, |h| h.drawn(player) == 0, |&first| !first) {
+        return;
+    }
+    if says {
         cx.emit(Event::Revealed { player, card });
+    }
+    for (source, ability) in may {
+        let Ok(answer) = cx.ask_core(player, RequestKind::May { source, purpose: Purpose::Ask(&MAY_REVEAL) }, false) else { return };
+        if answer == Answer::Yes && cx.s().obj(card).zone == Zone::hand(player) {
+            cx.emit(Event::Revealed { player, card });
+            cx.emit(Event::Done { source, ability, player });
+        }
     }
 }
 
@@ -8315,7 +8370,7 @@ fn enter_attacking_each(cx: &mut Cx, created: &[ObjectId], places: &[Option<usiz
             }
             let controller = cx.s().obj(id).controller;
             let candidates: Vec<Target> = entry.others.iter().copied().filter(|&t| cx.could_enter_attacking(controller, t)).collect();
-            match choose_entering_defender(cx, id, controller, candidates) {
+            match choose_entering_combat(cx, id, controller, candidates, ATTACKS) {
                 Some(defender) => defender,
                 None => continue,
             }
@@ -8331,17 +8386,21 @@ fn enter_attacking_each(cx: &mut Cx, created: &[ObjectId], places: &[Option<usiz
     enter_attacking_by_choice(cx, &added);
 }
 
-/// What a permanent entering attacking attacks, chosen by its controller among `candidates` (CR 508.4): asked only when
-/// there is a choice, and the first candidate when the question cannot be answered yet, the run going on and being
-/// replayed with the answer (`Cx::ask_rule`, as the graveyard order is). None when there is nothing to attack.
-fn choose_entering_defender(cx: &mut Cx, id: ObjectId, controller: PlayerId, candidates: Vec<Target>) -> Option<Target> {
+/// What a permanent entering attacking is asked (`choose_entering_combat`).
+const ATTACKS: &str = "Choose what it attacks as it enters attacking: a player, a planeswalker or a battle.";
+
+/// What a permanent entering attacking attacks, or the attacker one entering blocking blocks, chosen by its controller among
+/// `candidates` (CR 508.4, 509.4), `label` saying which: asked only when there is a choice, and the first candidate when the
+/// question cannot be answered yet, the run going on and being replayed with the answer (`Cx::ask_rule`, as the graveyard order is).
+/// None when there is nothing to attack or block.
+pub(crate) fn choose_entering_combat(cx: &mut Cx, id: ObjectId, controller: PlayerId, candidates: Vec<Target>, label: &'static str) -> Option<Target> {
     match candidates[..] {
         [] => None,
         [only] => Some(only),
         _ => {
             let first = candidates[0];
             let ask = RequestKind::ChooseTarget { replacing: None, ability: None,
-                label: "Choose what it attacks as it enters attacking: a player, a planeswalker or a battle.",
+                label,
                 slot_player: None,
                 together: None,
                 source: id,
@@ -8382,7 +8441,7 @@ fn enter_attacking_by_choice(cx: &mut Cx, entered: &[ObjectId]) {
         }
         let controller = cx.s().obj(id).controller;
         let candidates = cx.enter_attacking_targets(controller);
-        let Some(defender) = choose_entering_defender(cx, id, controller, candidates) else { continue };
+        let Some(defender) = choose_entering_combat(cx, id, controller, candidates, ATTACKS) else { continue };
         enter_attacking(cx, &[id], defender);
     }
 }

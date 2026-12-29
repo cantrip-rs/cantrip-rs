@@ -1,0 +1,56 @@
+# Fiery Encore after Mox Emerald (CR 702.40a): one copy. The copy discards Serra Angel and its trigger deals 5 to Shield
+# Sphere before the original resolves; the original discards Lightning Bolt and its trigger deals 1 to Ornithopter.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Fiery Encore
+Serra Angel
+Lightning Bolt
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Shield Sphere
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fiery Encore.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Choose(Serra Angel)
+Bot1.Target(Bot2.Battlefield.Shield Sphere)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shield Sphere.Damage = 5
+? Stack.Count = 1
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Shield Sphere.Damage = 5
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Hand = Island; Island
+Bot1.Graveyard.Count = 3

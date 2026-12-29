@@ -1,0 +1,55 @@
+# Nim Deathmantle: Bot2 exiles Bot1's graveyard with Tormod's Crypt while the trigger is on the stack. Bot1 may still pay {4} as it resolves, and
+# then nothing returns (CR 400.7, the ruling) and the Deathmantle is attached to nothing.
+
+[Bot1 Deck]
+Gleemox x6
+Nim Deathmantle
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Nim Deathmantle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Exile = Memnite
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+? Bot1.Mana =
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Exile = Memnite
+Bot1.Battlefield.Nim Deathmantle.AttachedTo = (absent)

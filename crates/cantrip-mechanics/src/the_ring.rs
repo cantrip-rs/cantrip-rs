@@ -135,8 +135,8 @@ fn your_ring_bearer_attacks(q: &dyn Query, asker: &Asker, event: &Event) -> Opti
 /// "Whenever your Ring-bearer becomes blocked by a creature" (CR 509.3d: once for each creature blocking it), once the Ring
 /// has tempted its owner three times: about the blocking creature.
 fn your_ring_bearer_becomes_blocked_by_a_creature(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    match *event {
-        Event::Blocks { blocker, attacker, .. }
+    match event.becomes_blocked_by() {
+        Some((blocker, attacker))
             if yours(q, asker.controller, attacker) && q.chars(blocker).is(CardType::Creature) && tempted_at_least(q, asker.controller, 3) =>
         {
             Fired::about(Target::Object(blocker))

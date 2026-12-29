@@ -1,0 +1,54 @@
+# Fracture: "Destroy target artifact, enchantment, or planeswalker." Bot2's Jace Beleren, a planeswalker, is destroyed; its
+# Llanowar Elves, none of the three, is refused.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Fracture
+Forest x20
+
+[Bot2 Deck]
+Gleemox x6
+Llanowar Elves
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+! Bot1.Hand.Fracture.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Fracture.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Jace Beleren
+Bot1.Graveyard = Fracture

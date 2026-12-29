@@ -1,0 +1,35 @@
+# Simian Brawler's cost is the discard of a land card (CR 701.9a): with an Ornithopter and an Island in hand the Ornithopter is refused and the Island pays. On
+# turn 3 the Brawler is 3/3 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Simian Brawler
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Simian Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Simian Brawler.Activate
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Simian Brawler.Power = 4
+? Bot1.Battlefield.Simian Brawler.Toughness = 4
+? Bot1.Graveyard = Island; Black Lotus
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Simian Brawler.Power = 3
+Bot1.Battlefield.Simian Brawler.Toughness = 3

@@ -1,0 +1,55 @@
+# Pyroclasm kills Bot1's Memnite and Ornithopter and Bot2's Memnite. Vile Redeemer is cast, and the {C} paid for its
+# trigger makes two 1/1 Eldrazi Scions, Bot2's creature not counted (CR 700.4).
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Pyroclasm
+Vile Redeemer
+Black Lotus
+Mox Ruby
+Wastes
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 0
+? Bot2.Battlefield.Count = 0
+Bot1.Hand.Wastes.Play
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vile Redeemer.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wastes.Activate
+Bot1.PayCost
+? Stack.Count = 1
+? Bot1.Battlefield.Eldrazi Scion Token#1.Power = 1
+? Bot1.Battlefield.Eldrazi Scion Token#1.Toughness = 1
+? Bot1.Battlefield.Eldrazi Scion Token#1.Colors = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Scion Token#1.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Eldrazi Scion Token; Vile Redeemer; Wastes
+Bot1.Battlefield.Vile Redeemer.Keywords = Flash
+Bot1.Battlefield.Vile Redeemer.Colors = (absent)

@@ -1,0 +1,33 @@
+# Sacred Armory's target is any creature, an opponent's too, and not a player (CR 115.1). On turn 3 Bot2's Ornithopter is 1/2 and Bot1's Memnite beside it
+# is not changed.
+
+[Bot1 Deck]
+Black Lotus
+Sacred Armory
+Memnite
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sacred Armory.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Sacred Armory.Activate(Target: Bot2)
+Bot1.Battlefield.Sacred Armory.Activate(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1

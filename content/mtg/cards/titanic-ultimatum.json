@@ -1,0 +1,6 @@
+{
+  "name": "Titanic Ultimatum",
+  "manaCost": "{R}{R}{G}{G}{G}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Until end of turn, creatures you control get +5/+5 and gain first strike, trample, and lifelink."
+}

@@ -1,0 +1,61 @@
+# Blisterspit Gremlin {R} 1/1: "{1}, {T}: This creature deals 1 damage to each opponent. Whenever you cast a noncreature
+# spell, untap this creature" (CR 701.26). On turn 3 it is activated; Ornithopter (a creature) leaves it tapped; a Mox
+# untaps it, and it is activated again. Bot2's Mox on turn 2 does nothing.
+
+[Bot1 Deck]
+Blisterspit Gremlin
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blisterspit Gremlin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Blisterspit Gremlin.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Blisterspit Gremlin.Tapped = True
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blisterspit Gremlin.Tapped = True
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blisterspit Gremlin.Tapped = False
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blisterspit Gremlin.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Blisterspit Gremlin.Tapped = True
+Bot1.Battlefield.Blisterspit Gremlin.Power = 1
+Bot1.Battlefield.Blisterspit Gremlin.Subtypes = Gremlin

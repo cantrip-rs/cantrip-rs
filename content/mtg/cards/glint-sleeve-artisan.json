@@ -1,0 +1,8 @@
+{
+  "name": "Glint-Sleeve Artisan",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Dwarf Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)"
+}

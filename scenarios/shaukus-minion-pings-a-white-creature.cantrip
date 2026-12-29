@@ -1,0 +1,47 @@
+# Red mana alone does not pay {B}{R}. With both, Shauku's Minion taps and Bot2's white Pegasus Courser is dealt 2. Bot2's
+# colorless Shield Sphere is refused.
+
+[Bot1 Deck]
+Gleemox x3
+Shauku's Minion
+Mountain x13
+
+[Bot2 Deck]
+Gleemox x3
+Pegasus Courser
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Shauku's Minion.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Pegasus Courser.Cast
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Shauku's Minion.Activate(Bot2.Battlefield.Pegasus Courser; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Shauku's Minion.Activate(Bot2.Battlefield.Shield Sphere)
+Bot1.Battlefield.Shauku's Minion.Activate(Bot2.Battlefield.Pegasus Courser)
+? Bot1.Mana =
+? Bot1.Battlefield.Shauku's Minion.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Pegasus Courser.Damage = 2
+Bot2.Battlefield.Shield Sphere.Damage = 0

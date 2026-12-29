@@ -1,0 +1,56 @@
+# Breath Weapon ({2}{R}): 2 damage to each non-Dragon creature. Turn 2: Bot2 has Chaos Dragon (Dragon, 4/4) and Augur il-Vec (non-Dragon, 1/3).
+# Turn 3: Mountain, Mox Ruby and an Island pay {2}{R}. The Augur takes 2 and survives; the Chaos Dragon takes nothing.
+
+[Bot1 Deck]
+Breath Weapon
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Chaos Dragon
+Augur il-Vec
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Chaos Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Augur il-Vec.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Breath Weapon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Augur il-Vec.Damage = 2
+? Bot2.Battlefield.Chaos Dragon.Damage = 0
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Breath Weapon

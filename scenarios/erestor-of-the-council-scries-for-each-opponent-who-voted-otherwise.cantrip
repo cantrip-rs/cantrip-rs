@@ -1,0 +1,71 @@
+# Erestor of the Council: Bot1 votes for time, Bot2 and Bot3 for knowledge. No opponent creates a Treasure; Bot1 scries 2 and draws a card.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Mox Sapphire
+Erestor of the Council
+Plea for Power
+Island
+Island
+Island
+Island
+Memnite
+Plains
+Ornithopter
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Erestor of the Council.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plea for Power.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(time)
+Bot2.Modes(knowledge)
+Bot3.Modes(knowledge)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Arrange( | Memnite; Plains)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Ornithopter
+Bot2.Battlefield =
+Bot3.Battlefield =

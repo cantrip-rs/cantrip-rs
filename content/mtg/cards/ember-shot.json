@@ -1,0 +1,6 @@
+{
+  "name": "Ember Shot",
+  "manaCost": "{6}{R}",
+  "type": "Instant",
+  "oracleText": "Ember Shot deals 3 damage to any target.\nDraw a card."
+}

@@ -1,0 +1,33 @@
+# One {C} was spent on its generic cost, so nothing triggers (CR 107.4c).
+
+[Bot1 Deck]
+Wastes
+Mox Pearl
+Mox Emerald
+Mox Jet
+Wumpus Aberration
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wumpus Aberration.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Wastes; Wumpus Aberration

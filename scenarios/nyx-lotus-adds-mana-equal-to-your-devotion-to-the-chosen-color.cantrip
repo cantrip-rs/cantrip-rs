@@ -1,0 +1,60 @@
+# Nyx Lotus enters tapped. Its mana is the number of symbols of the chosen color in the mana costs of Bot1's permanents (CR
+# 700.5): Boggart Ram-Gang's three hybrid {R/G} count for red and for green, Grizzly Bears adds a fourth green, Bot2's Llanowar
+# Elves counts for nobody else, and blue devotion is 0.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Nyx Lotus
+Boggart Ram-Gang
+Mox Emerald
+Forest
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nyx Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nyx Lotus.Tapped = true
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest#1.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Boggart Ram-Gang.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nyx Lotus.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nyx Lotus.Activate(Color: Green)
+? Bot1.Mana = {G}{G}{G}{G}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Nyx Lotus.Activate(Color: Blue)
+? Bot1.Mana =
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Nyx Lotus.Tapped = true

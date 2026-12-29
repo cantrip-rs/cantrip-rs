@@ -1,0 +1,108 @@
+# Nine-Fingers Keene: "Ward—Pay 9 life." and "look at the top nine cards of your library. You may put a Gate card from among them
+# onto the battlefield. Then if you control nine or more Gates, put the rest into your hand. Otherwise, put the rest on the bottom
+# of your library in a random order." (CR 608.2c, 702.21a). Fastbond puts seven Guildgates down on turn 1; an eighth comes on turn
+# 5. Bot2 pays 9 life for its Lightning Bolt. Turn 5: Bot1 puts no Gate, has eight, and the nine go to the bottom. Turn 7: the
+# Gate put down is the ninth, so the other eight cards are put into the hand. Keene deals 4 each time.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Fastbond
+Ancestral Recall
+Ancestral Recall
+Golgari Guildgate
+Golgari Guildgate
+Golgari Guildgate
+Golgari Guildgate
+Simic Guildgate
+Dimir Guildgate
+Golgari Guildgate
+Nine-Fingers Keene
+Golgari Guildgate
+Golgari Guildgate
+Island x8
+Island
+Golgari Guildgate
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Golgari Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Golgari Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Golgari Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Golgari Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Golgari Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Simic Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dimir Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Simic Guildgate.Activate(Color: Blue)
+Bot1.Battlefield.Dimir Guildgate.Activate(Color: Black)
+Bot1.Battlefield.Golgari Guildgate#1.Activate(Color: Green)
+Bot1.Battlefield.Golgari Guildgate#2.Activate(Color: Green)
+Bot1.Hand.Nine-Fingers Keene.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nine-Fingers Keene)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost(Life: 9)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 11
+[T5 Bot1.Main1]
+Bot1.Hand.Golgari Guildgate.Play
+? Bot1.Battlefield.Nine-Fingers Keene.Keywords = Menace
+Bot1.Attack(Nine-Fingers Keene > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand.Count = 0
+[T7 Bot1.Main1]
+Bot1.Attack(Nine-Fingers Keene > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Golgari Guildgate)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 3
+Bot1.Hand.Count = 9
+Bot1.Battlefield.Count = 13

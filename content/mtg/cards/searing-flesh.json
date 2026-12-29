@@ -1,0 +1,6 @@
+{
+  "name": "Searing Flesh",
+  "manaCost": "{6}{R}",
+  "type": "Sorcery",
+  "oracleText": "Searing Flesh deals 7 damage to target opponent or planeswalker."
+}

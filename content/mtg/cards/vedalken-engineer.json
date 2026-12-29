@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Engineer",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Vedalken Artificer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add two mana of any one color. Spend this mana only to cast artifact spells or activate abilities of artifacts."
+}

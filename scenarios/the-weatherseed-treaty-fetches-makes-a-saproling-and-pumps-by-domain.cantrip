@@ -1,0 +1,63 @@
+# The Weatherseed Treaty from chapter I (read ahead, CR 702.155): a basic Forest found and put onto the battlefield tapped,
+# a Saproling, then +2/+2 and trample on the Saproling for the two basic land types among Bot1's three lands (Forest, Forest,
+# Mountain). Bot2's Plains and Swamp do not count.
+
+[Bot1 Deck]
+Black Lotus
+The Weatherseed Treaty
+Grizzly Bears
+Mox Emerald
+Mox Pearl
+Forest
+Mountain
+Island x3
+Forest x10
+
+[Bot2 Deck]
+Plains
+Swamp
+Plains x18
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Weatherseed Treaty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+? Bot1.Battlefield.Forest#1.Tapped = false
+? Bot1.Battlefield.Forest#2.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Forest#1)
+Bot1.Target(Bot1.Battlefield.Saproling Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Power = 3
+? Bot1.Battlefield.Saproling Token.Keywords = Trample
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = The Weatherseed Treaty; Black Lotus

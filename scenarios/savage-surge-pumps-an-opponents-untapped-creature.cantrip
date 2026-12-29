@@ -1,0 +1,33 @@
+# Savage Surge can target a creature that is already untapped, and it still gets +2/+2; the creature may be an opponent's (CR 115.1). Bot2's
+# Ornithopter is untapped on turn 3, Bot1's Memnite beside it is not changed, and the Ornithopter is 0/2 again on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Savage Surge
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Hand.Savage Surge.Cast(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = false
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

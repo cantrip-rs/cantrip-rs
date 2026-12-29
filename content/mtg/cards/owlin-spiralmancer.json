@@ -1,0 +1,12 @@
+{
+  "name": "Owlin Spiralmancer",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying, vigilance\nWhenever you cast your first spell with {X} in its mana cost each turn, you may copy it. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

@@ -8,8 +8,7 @@ use cantrip_oracle as oracle;
 fn each_player_draws_then_takes_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::each_player_draws_a_card(g, item)?;
     g.end_sentence();
-    let hits: Vec<(ObjectId, Target, u32)> = g.state().apnap().map(|p| (item.object, Target::Player(p), 2)).collect();
-    g.damage_together(&hits);
+    effects::damage_each_player(g, item, 2);
     Ok(())
 }
 

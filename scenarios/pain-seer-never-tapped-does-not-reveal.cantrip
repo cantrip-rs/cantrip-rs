@@ -1,0 +1,37 @@
+# Pain Seer: the Inspired trigger needs a becomes-untapped event (CR 603.2, 701.26). Pain Seer is cast on turn 1 and never attacks, so it is
+# never tapped. On turn 5 the untap step leaves it untapped: nothing goes on the stack, no card is put into hand and Bot1 keeps 20 life.
+
+[Bot1 Deck]
+Mox Jet
+Pain Seer
+Swamp x5
+Swamp
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pain Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot1.Hand.Count = 5
+Bot2.Life = 20

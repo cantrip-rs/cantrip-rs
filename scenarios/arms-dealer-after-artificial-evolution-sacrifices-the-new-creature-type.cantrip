@@ -1,0 +1,44 @@
+# Artificial Evolution changes Goblin to Construct in Arms Dealer's text (CR 612.2): Memnite, a Construct, may be
+# sacrificed to its ability, and Raging Goblin, a Goblin, may not.
+
+[Bot1 Deck]
+Gleemox x4
+Arms Dealer
+Raging Goblin
+Memnite
+Artificial Evolution
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Arms Dealer.Cast
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Arms Dealer)
+Bot1.Modes(Goblin)
+Bot1.Modes(Construct)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arms Dealer.Activate(Bot2.Battlefield.Shield Sphere)
+! Bot1.Choose(Raging Goblin)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Graveyard = Memnite; Artificial Evolution
+Bot1.Battlefield.Raging Goblin.Tapped = false
+Bot2.Battlefield.Shield Sphere.Damage = 4

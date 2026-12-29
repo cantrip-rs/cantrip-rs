@@ -1,0 +1,58 @@
+# Three players. Chapter I (T1) has one "up to one" for each opponent: Bot3's Llanowar Elves is refused in the choice for Bot2, which takes Hill Giant, and
+# the choice for Bot3 is declined, so the Elves stays. Chapter II (T4) still makes a Robot Villain for each of the two opponents. Deathtouch from chapter III (T7) is gone on T8.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Age of Ultron
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Bot3 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot3.Choose(Llanowar Elves)
+Bot1.Hand.Age of Ultron.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot3.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Hill Giant
+? Bot3.Battlefield = Llanowar Elves
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Age of Ultron; Omniscience; Robot Villain Token; Robot Villain Token
+? Bot1.Battlefield.Robot Villain Token#1.Types = Artifact; Creature
+? Bot1.Battlefield.Robot Villain Token#1.Subtypes = Robot; Villain
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Robot Villain Token#1.Keywords = Deathtouch
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Robot Villain Token#1.Keywords = (absent)
+? Bot1.Battlefield.Robot Villain Token#1.Power = 3

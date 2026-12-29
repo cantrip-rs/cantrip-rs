@@ -1,0 +1,6 @@
+{
+  "name": "Raiders' Wake",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent discards a card, that player loses 2 life.\nRaid — At the beginning of your end step, if you attacked this turn, target opponent discards a card."
+}

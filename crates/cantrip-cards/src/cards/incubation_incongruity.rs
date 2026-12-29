@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::library::{look_at_top, Rest};
-use cantrip_mechanics::{targets, tokens};
+use cantrip_mechanics::{effects, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand.
@@ -14,11 +14,7 @@ fn incubation(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// 608.2b, 608.2h): the token goes to the creature's controller read before the exile, and an illegal target stops the whole
 /// spell, so nothing is created then.
 fn incongruity(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
-    let controller = g.controller(target);
-    g.exile(target);
-    tokens::create(g, controller, &tokens::FROG_LIZARD, 1)?;
-    Ok(())
+    effects::exile_and_its_controller_creates(g, item, &tokens::FROG_LIZARD)
 }
 
 pub static INCUBATION: CardDef = CardDef {

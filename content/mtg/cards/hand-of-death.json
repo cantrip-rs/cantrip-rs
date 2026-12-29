@@ -1,0 +1,6 @@
+{
+  "name": "Hand of Death",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target nonblack creature."
+}

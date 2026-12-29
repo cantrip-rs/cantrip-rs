@@ -1,0 +1,67 @@
+# Elemental Eruption storm (CR 702.40a) and prowess (CR 702.108a): on turn 7 Bot1 casts Mox Ruby and Mox Pearl first, so Elemental
+# Eruption has two copies and three Dragon Elemental tokens. Then Mox Jet, a noncreature spell, triggers prowess on each Dragon:
+# each is 5/5 until end of turn. Battlefield: 4 Mountains + 3 Moxen + 3 Dragons = 10.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Elemental Eruption
+Island
+Mountain x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elemental Eruption.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Dragon Elemental Token#1.Power = 5
+Bot1.Battlefield.Dragon Elemental Token#3.Power = 5
+Bot1.Battlefield.Dragon Elemental Token#3.Toughness = 5

@@ -1,0 +1,55 @@
+# Basking Broodscale and its adapt both cost {1}{G}: each leaves {W} of {W}{W}{G} over. Adapt puts a +1/+1 counter on
+# it, which makes a Spawn; with that counter on it a second adapt does nothing and nothing triggers (CR 701.46a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Basking Broodscale
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Basking Broodscale.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Basking Broodscale.Cast
+? Bot1.Mana = {W}
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Basking Broodscale.Colors = (absent)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Basking Broodscale.Activate
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Basking Broodscale.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+? Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Basking Broodscale.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Basking Broodscale.Power = 3
+Bot1.Battlefield.Basking Broodscale.Toughness = 3
+Bot1.Battlefield = Basking Broodscale; Mox Emerald; Mox Pearl; Mox Pearl

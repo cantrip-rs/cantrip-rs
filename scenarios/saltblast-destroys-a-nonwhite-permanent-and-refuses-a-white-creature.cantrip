@@ -1,0 +1,59 @@
+# Saltblast {3}{W}{W} ("destroy target nonwhite permanent"): paid exactly by Plains and Mox Pearl ({W}{W}) and three moxen. Destroys Bot2's Ornithopter (colourless, so nonwhite).
+# Refused: Bot2's Agent Maria Hill (white). Bot2's Plains is a second legal nonwhite permanent and stays.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Saltblast
+Island x20
+
+[Bot2 Deck]
+Plains
+Agent Maria Hill
+Ornithopter
+Forest
+Llanowar Elves
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Agent Maria Hill.Cast
+Bot2.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Saltblast.Cast(Bot2.Battlefield.Agent Maria Hill)
+Bot1.Hand.Saltblast.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Plains; Agent Maria Hill
+Bot1.Graveyard = Saltblast
+Bot1.Battlefield = Plains; Mox Pearl; Mox Jet; Mox Emerald; Mox Sapphire

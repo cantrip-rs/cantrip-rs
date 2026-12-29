@@ -1,0 +1,70 @@
+# Might Makes Right (6 mana): at the beginning of combat on Bot1's turn, if Bot1 controls each creature with the greatest power
+# (Dragon Whelp, 2 power, against Memnite, 1 power), Bot1 gains control of Bot2's Memnite until end of turn, untaps it and gives it
+# haste (CR 603.4, 613.1b, 611.2a). It is back with Bot2 on Bot2's next turn.
+
+[Bot1 Deck]
+Mountain x5
+Dragon Whelp
+Might Makes Right
+Mountain x18
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Might Makes Right.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Dragon Whelp.Power = 2

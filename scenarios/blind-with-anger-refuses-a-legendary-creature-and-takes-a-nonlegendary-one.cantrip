@@ -1,0 +1,48 @@
+# Blind with Anger's target is a nonlegendary creature (CR 115.1, 205.4a). Bot2's Caelorna, Coral Tyrant is legendary, so Blind is refused
+# for it, while Bot2's Memnite, a nonlegendary creature, is a legal target and Bot1 takes it. The Memnite returns at end of turn (CR 514.2).
+
+[Bot1 Deck]
+Mountain x4
+Blind with Anger
+Mountain x15
+
+[Bot2 Deck]
+Island
+Caelorna, Coral Tyrant
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Blind with Anger.Cast(Bot2.Battlefield.Caelorna, Coral Tyrant)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blind with Anger.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Tapped = false
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Island; Island; Caelorna, Coral Tyrant; Memnite
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot1.Graveyard = Blind with Anger

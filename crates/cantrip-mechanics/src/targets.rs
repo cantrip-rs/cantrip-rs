@@ -281,6 +281,15 @@ fn nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// 608.2b). Dark Banishing, Dark Withering and Snuff Out print it.
 pub const NONBLACK_CREATURE: TargetSpec = target(nonblack_creature_filter);
 
+fn land_or_nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    land_filter(q, asker, t) || nonblack_creature_filter(q, asker, t)
+}
+
+/// "Target land or nonblack creature" (CR 115.1, 105.2): a permanent that is a land, a black one included, or a creature that is not
+/// black, the color a word of the asking object's text (CR 612.2). Checked again as the spell resolves (CR 608.2b). Befoul and
+/// Stream of Acid print it.
+pub const LAND_OR_NONBLACK_CREATURE: TargetSpec = target(land_or_nonblack_creature_filter);
+
 fn nonartifact_nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     nonblack_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).is(CardType::Artifact))
 }
@@ -446,6 +455,14 @@ fn unblocked_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
 /// declared (`combat::is_unblocked`). Gossamer Chains and Mirror Strike print it.
 pub const UNBLOCKED_CREATURE: TargetSpec = target(unblocked_creature_filter);
 
+fn nonattacking_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.is_attacking(id))
+}
+
+/// "Target nonattacking creature" (CR 115.1, 506.4, 508.1k): a creature on the battlefield that is not attacking as it is chosen, and
+/// still is not as the spell resolves, or the target is illegal. Alarum and Domineering Will ("up to three") print it.
+pub const NONATTACKING_CREATURE: TargetSpec = target(nonattacking_creature_filter);
+
 fn attacking_creature_token_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     attacking_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).token)
 }
@@ -499,8 +516,8 @@ fn blocking_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.is_blocking(id))
 }
 
-/// "Target blocking creature" (CR 115.1, 509.1): a creature on the battlefield that is blocking when it is chosen. Righteousness
-/// and Elven Fortress print it.
+/// "Target blocking creature" (CR 115.1, 509.1): a creature on the battlefield that is blocking when it is chosen. Righteousness,
+/// Elven Fortress and Gallantry print it.
 pub const BLOCKING_CREATURE: TargetSpec = target(blocking_creature_filter);
 
 /// "Target creature it's blocking" (CR 115.1, 509.1g): a creature on the battlefield among `creatures_blocked_by` the ability's
@@ -1049,8 +1066,8 @@ fn creature_with_mana_value_x_filter(q: &dyn Query, asker: &Asker, t: Target) ->
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if mana_value_is_x(q, id))
 }
 
-/// "Target creature with mana value X" (CR 115.1, 107.3a, 202.3), chosen after X is announced (`late_targets`). Entrancing Melody and
-/// Lullmage's Domination print it.
+/// "Target creature with mana value X" (CR 115.1, 107.3a, 202.3), chosen after X is announced (`late_targets`). Disembowel, Entrancing
+/// Melody, Linessa, Zephyr Mage, Lullmage's Domination and Stolen by the Fae print it.
 pub const CREATURE_WITH_MANA_VALUE_X: TargetSpec = target(creature_with_mana_value_x_filter);
 
 fn creature_with_mana_value_x_or_less_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -1094,7 +1111,8 @@ fn creature_with_power_x_or_less_filter(q: &dyn Query, asker: &Asker, t: Target)
 
 /// "Target creature with power X or less" (CR 107.3a, 115.1): judged against the X announced as `mana_value_is_x` tells, so the slot
 /// is chosen after X (`late_targets`, `targets_after_x`), and again as it resolves (CR 608.2b), when a creature whose power has
-/// grown past X is an illegal target. Entrancing Lyre, Gang Up and Minamo Sightbender print it.
+/// grown past X is an illegal target. Entrancing Lyre, Gang Up, Killing Glare and Minamo Sightbender
+/// print it.
 pub const CREATURE_WITH_POWER_X_OR_LESS: TargetSpec = target(creature_with_power_x_or_less_filter);
 
 /// The stack item of a spell an ability asks about: on the stack, or as it last was there once it has left it (CR 608.2h).
@@ -1587,8 +1605,8 @@ fn artifact_or_land_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && (q.chars(id).is(CardType::Artifact) || q.chars(id).is(CardType::Land)))
 }
 
-/// "Target artifact, enchantment, or land" (CR 115.1): a permanent that is any of the three. World Breaker and Dire-Strain Rampage
-/// print it.
+/// "Target artifact, enchantment, or land" (CR 115.1): a permanent that is any of the three. World Breaker, Dire-Strain Rampage,
+/// Creeping Mold and Reclaiming Vines print it.
 pub const ARTIFACT_ENCHANTMENT_OR_LAND: TargetSpec = target(artifact_enchantment_or_land_filter);
 fn artifact_enchantment_or_land_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     artifact_or_land_filter(q, asker, t) || artifact_or_enchantment_filter(q, asker, t)
@@ -2752,6 +2770,14 @@ fn creature_card_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Targe
 /// "Target creature card in your graveyard". Recurring Nightmare and Metamorphosis Fanatic print it.
 pub const CREATURE_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_in_your_graveyard_filter);
 
+fn creature_or_planeswalker_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[CardType::Creature, CardType::Planeswalker])
+}
+
+/// "Target creature or planeswalker card in your graveyard" (CR 115.1). Elspeth Conquers Death, Liliana, the Repentant and
+/// Archenemy's Charm (one or two of them) print it.
+pub const CREATURE_OR_PLANESWALKER_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_or_planeswalker_card_in_your_graveyard);
+
 fn another_creature_card_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     another_card_in_your_graveyard(q, asker, t, &[CardType::Creature])
 }
@@ -2775,6 +2801,16 @@ pub const ZOMBIE_CREATURE_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(zombie_cre
 pub fn creature_card_in_that_players_graveyard(q: &dyn Query, _: &Asker, t: Target) -> bool {
     match (t, q.event_subject()) {
         (Target::Object(id), Target::Player(p)) => card_in_graveyard(q, t, &[CardType::Creature]) && q.obj(id).zone == Zone::graveyard(p),
+        _ => false,
+    }
+}
+
+/// "Target instant or sorcery card from that player's graveyard" (CR 115.1, 400.7, 205.2a): the card is in the graveyard of
+/// the player the trigger is about (its subject: the player combat damage was dealt to), an instant or sorcery card.
+/// Wrexial, the Risen Deep and Deluxe Dragster print it.
+pub fn instant_or_sorcery_card_in_that_players_graveyard(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    match (t, q.event_subject()) {
+        (Target::Object(id), Target::Player(p)) => card_in_graveyard(q, t, &[CardType::Instant, CardType::Sorcery]) && q.obj(id).zone == Zone::graveyard(p),
         _ => false,
     }
 }
@@ -2900,6 +2936,17 @@ pub mod filters {
     /// A Food (CR 111.10b): Cauldron Familiar's "Sacrifice a Food" and Ygra, Eater of All's ward.
     pub fn food(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
         q.chars(id).has_subtype(Subtype::Food)
+    }
+    /// A Clue (CR 111.10f, 205.3g): any artifact with the subtype, a token or not. Alquist Proft, Master Sleuth sacrifices one and
+    /// Tamiyo's Journal three.
+    pub fn clue(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+        q.chars(id).has_subtype(Subtype::Clue)
+    }
+    /// A Zombie, in the word the asking object's text has now (CR 612.2): any permanent with the type, a kindred one that is no creature
+    /// too (CR 308.2), or a card in the hand it is discarded from. Deathmark Prelate and Deadapult sacrifice one, and Putrid Raptor's
+    /// morph cost discards one.
+    pub fn zombie(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+        q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Zombie))
     }
     /// "A [subtype] attached to this permanent" (CR 701.21a, 301.5c, 303.4): a permanent of the subtype, in the word the source's text has
     /// now (CR 612), attached to the source of the cost. Ronin, Shadow Stalker sacrifices an Equipment and Faunsbane Troll an Aura.

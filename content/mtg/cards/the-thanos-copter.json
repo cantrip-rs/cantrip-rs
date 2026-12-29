@@ -1,0 +1,12 @@
+{
+  "name": "The Thanos-Copter",
+  "manaCost": "{6}",
+  "type": "Legendary Artifact — Vehicle",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, haste\nWhen The Thanos-Copter enters, Vehicles you control become artifact creatures until end of turn.\nWhenever a Vehicle you control deals combat damage to a player, draw a card.\nCrew 2",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

@@ -1,0 +1,33 @@
+# Moonglove Extract ({3}): sacrifice it to deal 2 damage to any target. Turn 1: three moxen pay for the Extract, which then sacrifices itself
+# to hit Bot2 (player): 20 to 18.
+
+[Bot1 Deck]
+Moonglove Extract
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moonglove Extract.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Moonglove Extract.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Graveyard = Moonglove Extract

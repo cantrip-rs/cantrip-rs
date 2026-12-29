@@ -1,0 +1,55 @@
+# Monoxa's die shows a 4 and Night Shift of the Living Dead makes it a 5 for 1 life: the result is what counts, so she gains
+# lifelink too (the 2022 rulings, CR 706.2).
+
+[Bot1 Deck]
+Monoxa, Midway Manager
+Night Shift of the Living Dead
+Black Lotus x2
+Mox Jet
+Mox Ruby
+Sol Ring
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Monoxa, Midway Manager.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Monoxa, Midway Manager.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pay 1 life to make it 5)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Monoxa, Midway Manager.Keywords = FirstStrike; Lifelink; Menace

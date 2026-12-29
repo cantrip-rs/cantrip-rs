@@ -1,0 +1,45 @@
+# Ruin in Their Wake costs {1}{G}: refused with {W}{W}, and {W} is left over. Only a basic land card is found, and with
+# no Wastes of its own (Bot2 has one) Bot1 puts it into its hand (CR 701.23).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Ruin in Their Wake
+Swamp
+Swamp
+Swamp
+Wasteland
+Wasteland
+Forest
+Wasteland x20
+
+[Bot2 Deck]
+Wastes
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Wastes.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Ruin in Their Wake.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ruin in Their Wake.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Wasteland)
+Bot1.Search(Forest)
+! Bot1.Accept
+
+[Expect]
+Bot1.Hand = Forest; Swamp; Swamp; Swamp; Wasteland
+Bot1.Graveyard.Ruin in Their Wake.Colors =
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Pearl
+Bot1.Shuffles = 1
+Bot1.Revealed = Forest

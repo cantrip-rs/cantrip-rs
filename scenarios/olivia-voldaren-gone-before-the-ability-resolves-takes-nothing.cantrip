@@ -1,0 +1,48 @@
+# Bot2 exiles Olivia with her last ability on the stack: Indulgent Aristocrat stays Bot2's (CR 611.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Olivia Voldaren
+Mountain
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Indulgent Aristocrat
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Olivia Voldaren.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Indulgent Aristocrat.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Olivia Voldaren.Activate(Bot2.Battlefield.Indulgent Aristocrat; Ability: Gain control)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Olivia Voldaren)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Indulgent Aristocrat.Power = 1
+Exile = Olivia Voldaren

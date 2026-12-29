@@ -1,0 +1,32 @@
+# Trash for Treasure ({2}{R}): with Black Lotus's {R}{R}{R} floating and Black Lotus in the graveyard to target, the cast is refused only
+# for want of an artifact to sacrifice. With Memnite on the battlefield it is cast: Memnite is no card in the graveyard as
+# targets are chosen and can't be the target (the 2020-08-07 ruling). Memnite is sacrificed and Black Lotus returns.
+[Bot1 Deck]
+Black Lotus
+Trash for Treasure
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Trash for Treasure.Cast(Black Lotus; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Trash for Treasure.Cast(Memnite)
+Bot1.Hand.Trash for Treasure.Cast(Black Lotus; Sacrifice: Memnite)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Black Lotus
+Bot1.Graveyard = Trash for Treasure; Memnite

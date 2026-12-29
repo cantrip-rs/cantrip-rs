@@ -9,14 +9,6 @@ fn you_activate_a_loyalty_ability(q: &dyn Query, me: &Asker, event: &Event) -> O
     Fired::about(triggers::activated_ability_on_stack(q, event)?)
 }
 
-/// "Whenever you cast a planeswalker spell" (CR 601.2i, 109.5): "you" is the owner of this card in the graveyard (CR 113.8).
-fn you_cast_a_planeswalker_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::SpellCast { spell, player, .. } if *player == me.controller && q.chars(*spell).is(CardType::Planeswalker) => Fired::PLAIN,
-        _ => None,
-    }
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         // Each time it triggers sets up a copy of its own (CR 603.7b), and all of them are of the one next ability.
@@ -27,7 +19,7 @@ pub static CARD: CardDef = CardDef {
         ),
         // It returns this card from the graveyard, so it functions only there (CR 113.6m).
         triggered(
-            when_asked(EventMask::SPELL_CAST, you_cast_a_planeswalker_spell),
+            when_asked(EventMask::SPELL_CAST, triggers::you_cast_a_planeswalker_spell),
             effects::may_return_this_card_to_battlefield,
             "Whenever you cast a planeswalker spell, you may return this card from your graveyard to the battlefield.",
         )

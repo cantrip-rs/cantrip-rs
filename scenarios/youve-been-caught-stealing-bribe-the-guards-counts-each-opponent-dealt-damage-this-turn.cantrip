@@ -1,0 +1,88 @@
+# You've Been Caught Stealing, Bribe the Guards, with three players. On turn 1 nobody was dealt damage: no Treasure. On turn 4 Memnite and Shock both hit Bot2 and
+# Ornithopter's attack on Bot3 deals none, and Bot1 itself is dealt damage by Ancient Tomb: one Treasure. On turn 7 Bot2 and Bot3 are both dealt damage: two.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Ancient Tomb
+Memnite
+Ornithopter
+You've Been Caught Stealing
+You've Been Caught Stealing
+You've Been Caught Stealing
+Shock
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.You've Been Caught Stealing.Cast
+Bot1.Modes(Bribe the Guards)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Memnite; Ornithopter
+Bot1.Hand.Ancient Tomb.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot3)
+[T4 Bot1.Main2]
+? Bot2.Life = 17
+? Bot3.Life = 20
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Hand.You've Been Caught Stealing.Cast
+Bot1.Modes(Bribe the Guards)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 18
+? Bot1.Battlefield = Gleemox; Gleemox; Ancient Tomb; Memnite; Ornithopter; Treasure Token
+? Bot1.Battlefield.Treasure Token.Tapped = false
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Hand.You've Been Caught Stealing.Cast
+Bot1.Modes(Bribe the Guards)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 16
+Bot3.Life = 18
+Bot1.Battlefield = Gleemox; Gleemox; Ancient Tomb; Memnite; Ornithopter; Treasure Token; Treasure Token

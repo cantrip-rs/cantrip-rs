@@ -1,0 +1,51 @@
+# Mob Justice (CR 608.2h): Bot1 has three creatures as it casts; Bot2's Shock kills one in response, so Bot2 takes 2. Bot2's
+# own creature counts for nothing, and is no legal target.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Memnite
+Ornithopter
+Mob Justice
+Mox Ruby
+Mox Ruby
+Mountain x10
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Hand.Mob Justice.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Mob Justice.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Graveyard.Mob Justice.Colors = Red

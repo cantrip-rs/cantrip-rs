@@ -1,0 +1,8 @@
+{
+  "name": "Ruin Raider",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Orc Pirate",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Raid — At the beginning of your end step, if you attacked this turn, reveal the top card of your library and put that card into your hand. You lose life equal to the card's mana value."
+}

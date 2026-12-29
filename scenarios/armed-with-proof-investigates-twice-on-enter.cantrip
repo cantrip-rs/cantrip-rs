@@ -1,0 +1,50 @@
+# Armed with Proof: when it enters, investigate twice, so Bot1 controls two Clues and no third.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Armed with Proof
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate(Ability: Add)
+Bot1.Battlefield.Mox Sapphire.Activate(Ability: Add)
+Bot1.Battlefield.Mox Jet.Activate(Ability: Add)
+Bot1.Hand.Armed with Proof.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Armed with Proof.Types = Enchantment
+Bot1.Battlefield.Clue Token#1.Subtypes = Clue; Equipment
+Bot1.Battlefield.Clue Token#2.Token = True
+Bot1.Battlefield.Clue Token#3 = (absent)
+Bot1.Battlefield.Memnite.Power = 1

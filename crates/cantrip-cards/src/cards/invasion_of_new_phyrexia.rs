@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{combat, draw_then_discard_two_unless_discarding, library, select, statics, targets, tokens, triggers};
+use cantrip_mechanics::{combat, draw_then_discard_two_unless_discarding, lands, library, select, statics, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Create X 2/2 white and blue Knight creature tokens with vigilance" (CR 111.1, 107.3m): the X the Siege was cast with,
@@ -16,10 +16,9 @@ fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     draw_then_discard_two_unless_discarding(g, item, 2, |chars| chars.is(CardType::Creature))
 }
 
-/// "Knights you control" (CR 109.2, 205.3m), from the command zone (CR 114.4): permanents with the subtype, a kindred one too.
-fn knights_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, chars: &Chars) -> bool {
-    q.controller(affected) == q.controller(source) && chars.has_subtype(Subtype::Knight)
-}
+/// "Knights you control" (CR 109.2, 205.3m), from the command zone (CR 114.4): permanents with the subtype, a kindred one too. Knight
+/// is a word of the emblem's text, which is the text of the ability that made it (CR 612.1).
+const KNIGHTS_YOU_CONTROL: StaticAffects = statics::your_of_subtype::<{ lands::sub(Subtype::Knight) }>;
 
 /// −2's emblem: "Knights you control get +1/+0 and have ward {1}." (CR 114.1, 702.21a)
 pub static EMBLEM: CardDef = CardDef {
@@ -27,8 +26,8 @@ pub static EMBLEM: CardDef = CardDef {
     has_cost: false,
     delayed: &[triggers::ward::<1>("Ward {1} (Whenever this permanent becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)")],
     statics: &[
-        static_ability(Layer::Ability, knights_you_control, statics::grant_delayed_ability, "Knights you control get +1/+0 and have ward {1}."),
-        static_ability(Layer::PtModify, knights_you_control, statics::plus_pt::<1, 0>, "Knights you control get +1/+0 and have ward {1}.").continues(),
+        static_ability(Layer::Ability, KNIGHTS_YOU_CONTROL, statics::grant_delayed_ability, "Knights you control get +1/+0 and have ward {1}."),
+        static_ability(Layer::PtModify, KNIGHTS_YOU_CONTROL, statics::plus_pt::<1, 0>, "Knights you control get +1/+0 and have ward {1}.").continues(),
     ],
     text: "Knights you control get +1/+0 and have ward {1}.",
     ..CardDef::BLANK

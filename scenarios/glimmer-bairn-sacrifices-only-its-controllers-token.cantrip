@@ -1,0 +1,47 @@
+# Glimmer Bairn sacrifices a token its controller controls (CR 111.1, 701.21a). Each player has a Treasure from Ancestors' Aid. Bot1's Ornithopter, no token,
+# and Bot2's Treasure are refused for the cost; Bot1's Treasure pays and the Bairn is 3/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Glimmer Bairn
+Ancestors' Aid
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ancestors' Aid
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glimmer Bairn.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ancestors' Aid.Cast(Target: Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Ancestors' Aid.Cast(Target: Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Glimmer Bairn.Activate
+! Bot1.Choose(Bot1.Battlefield.Ornithopter)
+! Bot1.Choose(Bot2.Battlefield.Treasure Token)
+Bot1.Choose(Bot1.Battlefield.Treasure Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Glimmer Bairn.Power = 3
+Bot1.Battlefield.Glimmer Bairn.Toughness = 4
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Treasure Token.Tapped = false

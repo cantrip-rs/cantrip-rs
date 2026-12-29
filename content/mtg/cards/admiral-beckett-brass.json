@@ -1,0 +1,8 @@
+{
+  "name": "Admiral Beckett Brass",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Creature — Human Pirate",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Other Pirates you control get +1/+1.\nAt the beginning of your end step, gain control of target nonland permanent controlled by a player who was dealt combat damage by three or more Pirates this turn."
+}

@@ -1,0 +1,61 @@
+# Fugitive of the Judoon, chapter III: Bot1's Human has died to its own Lightning Bolt, and Bot2's Thraben Inspector, a Human, isn't Bot1's: there is nothing to accept,
+# and no library is searched.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Fugitive of the Judoon
+Lightning Bolt
+Island x6
+The Tenth Doctor
+Island x10
+
+[Bot2 Deck]
+Thraben Inspector
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Fugitive of the Judoon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Human Token)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Fugitive of the Judoon; Lightning Bolt; Black Lotus
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Gleemox; Alien Rhino Token; Clue Token
+Exile =
+Bot1.Searches = 0

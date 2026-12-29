@@ -1,0 +1,110 @@
+# Two players. Bot1 plays Islands on T1, T3 and T5 and casts Scroll of Isildur ({2}{U}) on T5 with the three Islands.
+# Chapter I (T5) gains control of Bot2's Ornithopter for as long as Bot1 controls the Saga, and the Ring tempts Bot1, which chooses
+# the Ornithopter as its Ring-bearer. Chapter II (T7) taps Bot2's Memnite and Llanowar Elves and puts a stun counter on each; they stay
+# tapped through Bot2's untap step (T8), which removes the counters instead. Chapter III (T9) draws Bot1 two cards, one for each
+# tapped creature Bot2 controls. The Saga is then sacrificed, and the Ornithopter returns to Bot2.
+# Bot1 opening hand: Island, Island, Scroll of Isildur, Plains, Forest, Forest, Forest.
+
+[Bot1 Deck]
+Island
+Island
+Scroll of Isildur
+Plains
+Forest
+Forest
+Forest
+Island
+Forest
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Scroll of Isildur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+? Stack.Count = 0
+? Bot1.Battlefield.Scroll of Isildur.Counters.Lore = 1
+? Bot1.Battlefield.Ornithopter.RingBearer = true
+? Bot1.RingTempted = 1
+? Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Scroll of Isildur.Counters.Lore = 2
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+? Bot2.Battlefield.Llanowar Elves.Counters.Stun = 1
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 8
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scroll of Isildur = (absent)
+? Bot1.Graveyard = Scroll of Isildur
+? Bot1.Battlefield.Ornithopter = (absent)
+? Bot2.Battlefield.Ornithopter.Toughness = 2

@@ -1,0 +1,48 @@
+# Blood Age General's ability pumps only attacking Spirits (CR 109.2). On turn 3 Dust Animus (a Spirit) and Ornithopter (not a Spirit) attack together while
+# the General stays home and taps: Dust Animus becomes 3/3 and Ornithopter stays 0/2, so Bot2 takes 3 damage, not 2.
+
+[Bot1 Deck]
+Black Lotus
+Blood Age General
+Dust Animus
+Ornithopter
+Mountain
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blood Age General.Cast
+Bot1.Hand.Dust Animus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dust Animus; Ornithopter)
+Bot1.Battlefield.Blood Age General.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dust Animus.Power = 3
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ornithopter.Power = 0

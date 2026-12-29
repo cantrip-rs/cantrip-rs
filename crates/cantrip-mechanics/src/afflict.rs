@@ -5,9 +5,10 @@
 
 use cantrip_api::*;
 
-/// The player the creature attacked, or the controller of the planeswalker or protector of the battle it attacked (CR 508.5,
+/// "Defending player loses N life", of an ability of the attacking creature (Silent Skimmer, 2, prints it without the keyword):
+/// the player the creature attacked, or the controller of the planeswalker or protector of the battle it attacked (CR 508.5,
 /// `Query::defending_player`), also once it has left combat or the battlefield. A loss of life, not damage (CR 119.3).
-fn defending_player_loses<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+pub fn defending_player_loses<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(defending) = g.defending_player(item.object) {
         g.lose_life(defending, N);
     }

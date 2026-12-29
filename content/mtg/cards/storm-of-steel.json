@@ -1,0 +1,6 @@
+{
+  "name": "Storm of Steel",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Storm of Steel deals 2 damage to each of one or two targets."
+}

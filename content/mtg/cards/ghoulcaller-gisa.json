@@ -1,0 +1,8 @@
+{
+  "name": "Ghoulcaller Gisa",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{B}, {T}, Sacrifice another creature: Create X 2/2 black Zombie creature tokens, where X is the sacrificed creature's power."
+}

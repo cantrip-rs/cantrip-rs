@@ -1,0 +1,46 @@
+# Magmaw can't sacrifice Bot1's Island. It sacrifices Gleemox, no creature, to deal 1 to Bot2, then itself to deal 1 to
+# Bot2's Shield Sphere.
+
+[Bot1 Deck]
+Gleemox x5
+Magmaw
+Island
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Magmaw.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Magmaw.Activate(Bot2)
+! Bot1.Choose(Island)
+Bot1.Choose(Gleemox)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Magmaw.Activate(Bot2.Battlefield.Shield Sphere)
+Bot1.Choose(Magmaw)
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Shield Sphere.Damage = 1
+Bot1.Graveyard = Magmaw; Gleemox
+Bot1.Battlefield.Island.Tapped = false

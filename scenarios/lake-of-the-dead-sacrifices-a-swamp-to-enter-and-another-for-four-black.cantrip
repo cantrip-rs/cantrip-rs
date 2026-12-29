@@ -1,0 +1,30 @@
+# A Swamp, tapped for mana already, is sacrificed before the Lake enters; it then taps for {B}, or with another Swamp sacrificed for {B}{B}{B}{B}. The
+# Lake is no Swamp, so with none left that ability can't be activated.
+
+[Bot1 Deck]
+Swamp
+Lake of the Dead
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}
+Bot1.Hand.Lake of the Dead.Play
+? Bot1.Battlefield = Lake of the Dead
+! Bot1.Battlefield.Lake of the Dead.Activate(Ability: Sacrifice)
+Bot1.Battlefield.Lake of the Dead.Activate(Ability: {T}: Add {B}.)
+? Bot1.Mana = {B}{B}
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Lake of the Dead.Activate(Ability: Sacrifice)
+? Bot1.Mana = {B}{B}{B}{B}
+
+[Expect]
+Bot1.Battlefield = Lake of the Dead
+Bot1.Graveyard = Swamp; Swamp

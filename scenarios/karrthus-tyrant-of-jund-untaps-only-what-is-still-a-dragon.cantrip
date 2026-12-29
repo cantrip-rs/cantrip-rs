@@ -1,0 +1,42 @@
+# Under Bot2's Maskwood Nexus Memnite is a Dragon, so Karrthus takes it, and Shivan Dragon, both tapped from attacking.
+# Under Bot1 Memnite is no Dragon any more, so "then untap all Dragons" untaps the Shivan Dragon alone (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Karrthus, Tyrant of Jund
+Island x23
+
+[Bot2 Deck]
+Omniscience
+Maskwood Nexus
+Memnite
+Shivan Dragon
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Maskwood Nexus.Cast(Ability: Without paying)
+Bot2.Hand.Memnite.Cast(Ability: Without paying)
+Bot2.Hand.Shivan Dragon.Cast(Ability: Without paying)
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Shivan Dragon > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Karrthus, Tyrant of Jund.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Shivan Dragon.Tapped = false

@@ -1122,7 +1122,9 @@ fn put_storage_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
-fn add_for_each_storage_counter_removed<const M: u8>(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+/// "Add [`M`] for each storage counter removed this way" (CR 106.3, 602.1), `M` being `Mana::X as u8`, after a cost of
+/// `remove_any_number_of_counters(CounterKind::Storage)`: the mana ability of the storage lands below and of Mage-Ring Network.
+pub fn add_for_each_storage_counter_removed<const M: u8>(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
     g.add_mana(asker.controller, Mana::ALL[M as usize], g.mana_ability_x().unwrap_or(0));
     Ok(())
 }

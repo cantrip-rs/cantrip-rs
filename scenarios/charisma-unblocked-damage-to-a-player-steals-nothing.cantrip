@@ -1,0 +1,43 @@
+# Charisma's trigger needs damage to a creature. The enchanted Memnite is unblocked and deals its 1 damage to Bot2 instead, so no
+# creature is the other creature and Bot1 gains control of nothing: Bot2's Phyrexian Walker stays on Bot2's battlefield (CR 603.1,
+# 120.3, 613.1b).
+
+[Bot1 Deck]
+Memnite
+Charisma
+Island x17
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Charisma.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Island; Island; Island; Memnite; Charisma
+Bot2.Battlefield = Phyrexian Walker

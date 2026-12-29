@@ -1,0 +1,54 @@
+# Electrolyze (CR 601.2d): one target takes 2 (Bot2 loses 2); a second Electrolyze divides them, 1 to Bot2 and 1 to Bot2's
+# Typhoid Rats, which dies. Each draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Electrolyze
+Electrolyze
+Black Lotus
+Black Lotus
+Island
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Typhoid Rats
+Island x15
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Electrolyze.Cast
+Bot1.Divide(Bot2: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Electrolyze.Cast
+Bot1.Divide(Bot2: 1; Typhoid Rats: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Typhoid Rats = (absent)
+Bot1.Hand.Count = 4

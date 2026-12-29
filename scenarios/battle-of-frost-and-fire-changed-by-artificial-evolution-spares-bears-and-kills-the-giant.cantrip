@@ -1,0 +1,44 @@
+# "Giant" is a word of the Saga's text (CR 612.2). With the Saga still a spell, Bot1 changes it to Bear with Artificial Evolution, so as
+# chapter I resolves Bot2's Grizzly Bears is left alone and Bot1's Hill Giant (3/3) is dealt 4 damage and dies.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Artificial Evolution
+Battle of Frost and Fire
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battle of Frost and Fire.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Battle of Frost and Fire; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Giant)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Hill Giant = (absent)
+? Bot1.Graveyard = Hill Giant; Artificial Evolution; Show and Tell; Black Lotus
+? Stack.Count = 0

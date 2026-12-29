@@ -1,0 +1,100 @@
+# Arcane Bombardment. Turn 1: no instant or sorcery card is in the graveyard (the Bolt that triggered it is still on the stack), so
+# nothing is exiled or copied. Turns 3 and 5 exile a Lightning Bolt each; on turn 5 the first spell, Boomerang, returns the
+# Bombardment to hand. Cast again on turn 7, it is a new object: on turn 9 it exiles Boomerang and copies that alone, neither
+# Bolt being offered (the 2022 rulings, CR 400.7, 607.2a).
+
+[Bot1 Deck]
+Arcane Bombardment
+Black Lotus
+Mox Ruby x2
+Mox Sapphire x2
+Lightning Bolt
+Lightning Bolt
+Boomerang
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Arcane Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Exile.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Arcane Bombardment)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt; Lightning Bolt
+? Bot1.Battlefield.Arcane Bombardment = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Arcane Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Boomerang)
+Bot1.Target(Bot1.Battlefield.Mox Ruby#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Mox Ruby
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Boomerang; Lightning Bolt; Lightning Bolt
+Bot2.Life = 11

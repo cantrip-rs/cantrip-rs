@@ -1,0 +1,6 @@
+{
+  "name": "Quicksilver Amulet",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}: You may put a creature card from your hand onto the battlefield."
+}

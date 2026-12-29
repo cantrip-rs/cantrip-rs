@@ -1,0 +1,8 @@
+{
+  "name": "Rootwater Matriarch",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Merfolk",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}: Gain control of target creature for as long as that creature is enchanted."
+}

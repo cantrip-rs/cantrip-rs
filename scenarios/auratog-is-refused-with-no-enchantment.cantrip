@@ -1,0 +1,36 @@
+# Auratog with no enchantment on the battlefield: the sacrifice cost cannot be paid, so the ability is refused (CR 602.2b, 118.3). Black Lotus
+# pays for Auratog's {1}{W} on turn 1, and the Auratog stays a 1/2.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Auratog
+Forest
+Forest
+Forest
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Auratog.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Auratog.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Auratog.Power = 1
+
+[Expect]
+Bot1.Battlefield.Auratog.Power = 1
+Bot1.Battlefield.Auratog.Toughness = 2

@@ -1,0 +1,59 @@
+# Hunter's Insight: "Choose target creature you control. Whenever that creature deals combat damage to a player or planeswalker
+# this turn, draw that many cards." (CR 603.7b, 608.2h). Bot2's Hill Giant is no target. After Giant Growth, Bot1's deals 6, so
+# Bot1 draws six. The next turn's attack draws nothing: the delayed ability is over.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Sapphire
+Hill Giant
+Hunter's Insight
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Hunter's Insight.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Hunter's Insight.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hill Giant > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Hand.Count = 6
+[T5 Bot1.Main1]
+Bot1.Attack(Hill Giant > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Hand.Count = 7

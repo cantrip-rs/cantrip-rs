@@ -1,0 +1,32 @@
+# Fateful Absence: "Destroy target creature or planeswalker" takes a planeswalker too: Bot2's Narset, Parter of Veils is
+# destroyed (CR 701.8a) and Bot2, who controlled it, investigates.
+
+[Bot1 Deck]
+Black Lotus
+Fateful Absence
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Narset, Parter of Veils
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Fateful Absence.Cast(Bot2.Battlefield.Narset, Parter of Veils)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Narset, Parter of Veils = (absent)
+Bot2.Battlefield.Clue Token.Token = true
+Bot2.Battlefield.Clue Token#2 = (absent)
+Bot1.Battlefield.Clue Token = (absent)

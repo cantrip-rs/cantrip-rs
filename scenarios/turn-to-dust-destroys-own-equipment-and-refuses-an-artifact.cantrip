@@ -1,0 +1,45 @@
+# Turn to Dust {G} ("destroy target Equipment. Add {G}."): Bot1 casts Basilisk Collar on T1, then Turn to Dust destroys it on T3, paid by Forest. The {G} it adds stays floating.
+# Refused: Bot1's own Mox Jet (an artifact, not Equipment).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Basilisk Collar
+Turn to Dust
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Turn to Dust.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Hand.Turn to Dust.Cast(Bot1.Battlefield.Basilisk Collar)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Graveyard = Turn to Dust; Basilisk Collar
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet

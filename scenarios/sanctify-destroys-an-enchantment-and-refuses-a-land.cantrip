@@ -1,0 +1,53 @@
+# Sanctify: "Destroy target artifact or enchantment. You gain 3 life." Bot2's Wild Growth, an enchantment, is destroyed; its
+# Island, neither of the two, is refused.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Sanctify
+Forest x20
+
+[Bot2 Deck]
+Gleemox x6
+Island
+Wild Growth
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+! Bot1.Hand.Sanctify.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Sanctify.Cast(Bot2.Battlefield.Wild Growth)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Wild Growth
+Bot1.Graveyard = Sanctify

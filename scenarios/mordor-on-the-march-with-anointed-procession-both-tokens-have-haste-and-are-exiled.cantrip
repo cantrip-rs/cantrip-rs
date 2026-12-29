@@ -1,0 +1,58 @@
+# Mordor on the March with Anointed Procession: two tokens are created (CR 614.1a). Each gains haste, so both attack (20
+# to 18), and each is exiled at the beginning of the next end step (the ruling).
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mordor on the March
+Anointed Procession
+Swamp x5
+Elvish Visionary
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Entomb.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Search(Elvish Visionary)
+[T3 Bot1.Main1]
+Bot1.Hand.Anointed Procession.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mordor on the March.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Visionary#1 > Bot2; Elvish Visionary#2 > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Swamp; Mox Jet; Mox Ruby; Mox Sapphire; Mox Pearl; Anointed Procession
+Exile = Elvish Visionary

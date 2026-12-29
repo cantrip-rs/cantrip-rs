@@ -1,0 +1,8 @@
+{
+  "name": "Deepwater Hypnotist",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, target creature an opponent controls gets -3/-0 until end of turn."
+}

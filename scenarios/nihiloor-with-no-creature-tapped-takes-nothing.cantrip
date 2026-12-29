@@ -1,0 +1,46 @@
+# "Up to one": Bot1 taps none for its opponent, and no second ability triggers. The last ability is about Bot1's attacks only:
+# Bot2 attacks with its own creature, and only the damage changes a life total.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Nihiloor
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nihiloor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+? Turn = 4
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Nihiloor.Tapped = false
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Life = 19
+Bot2.Life = 20

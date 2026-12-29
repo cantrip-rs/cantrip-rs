@@ -1,0 +1,70 @@
+# Bot1 activates Aeolipile and Pyrite Spellbomb and casts Void Grafter, an Eldrazi with flash. Ulalek copies the spell, then
+# both activated abilities, whose copies go onto the stack in the order Bot1 says (CR 707.10, 405.3): the Spellbomb's first, so
+# the Aeolipile's, aimed at Bot1 itself, resolves before the card is drawn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ulalek, Fused Atrocity
+Sol Ring
+Aeolipile
+Pyrite Spellbomb
+Void Grafter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulalek, Fused Atrocity.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Aeolipile.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyrite Spellbomb.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Aeolipile.Activate(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Pyrite Spellbomb.Activate(Ability: Draw a card)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Void Grafter.Cast
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.PayCost
+Bot1.Target(Stack.Pyrite Spellbomb)
+Bot1.Target(Bot1)
+? Stack.Count = 6
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+? Stack.Count = 4
+
+[Expect]
+Bot1.Life = 18

@@ -1,0 +1,51 @@
+# With Opportunistic Dragon on the stack Artificial Evolution (CR 612.2) turns "Human" into "Goblin": Raging Goblin and
+# Memnite, an artifact, are legal targets, and Deadeye Tracker, a Human, is not.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Opportunistic Dragon
+Mox Sapphire
+Artificial Evolution
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Deadeye Tracker
+Mox Ruby
+Raging Goblin
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Deadeye Tracker.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Opportunistic Dragon.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Opportunistic Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Deadeye Tracker)
+Bot1.Target(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Keywords = (absent)
+Bot2.Battlefield.Deadeye Tracker.Power = 1

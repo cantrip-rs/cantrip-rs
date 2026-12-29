@@ -1,0 +1,47 @@
+# Wingmate Roc, its 3/4 Bird token and Fanatical Firebrand attack on turn 3. With the Roc's ability on the stack, Bot1 returns the
+# Firebrand to its hand, so two creatures are attacking as it resolves: Bot1 gains 2 (20 to 22). Memnite can block neither the Roc nor
+# the Bird, as both fly. Bot2 took 1 on turn 1 and takes 3 and 3 (20 to 13).
+
+[Bot1 Deck]
+Mox Ruby
+Fanatical Firebrand
+Black Lotus
+Black Lotus
+Wingmate Roc
+Unsummon
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Attack(Fanatical Firebrand > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wingmate Roc.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Attack(Wingmate Roc > Bot2; Bird Token > Bot2; Fanatical Firebrand > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Fanatical Firebrand)
+! Bot2.Block(Memnite > Wingmate Roc)
+! Bot2.Block(Memnite > Bird Token)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 13
+Bot1.Battlefield.Wingmate Roc.Toughness = 4
+Bot1.Battlefield.Bird Token#2 = (absent)

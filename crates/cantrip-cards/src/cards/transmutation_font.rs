@@ -7,12 +7,13 @@ const CLUE: u8 = 1;
 const FOOD: u8 = 2;
 
 /// "Create your choice of a Blood token, a Clue token, or a Food token." The choice is made as the ability resolves (CR 608.2d).
+/// Creating a Clue token is not investigating (CR 701.16a).
 fn create_your_choice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let card = g.card_id(&CARD);
     let labels = (BLOOD..=FOOD).map(|option| Label::Card(card, option)).collect();
     match choose::one_of(g, item.controller, item.object, labels)? {
         BLOOD => tokens::create_blood(g, item.controller),
-        CLUE => tokens::investigate(g, item.controller),
+        CLUE => tokens::create_by_rule(g, item.controller, &tokens::CLUE, 1, false).map(|_| ()),
         _ => tokens::create_food(g, item.controller),
     }
 }

@@ -1,0 +1,47 @@
+# Mob Rule's second mode is for all creatures with power 3 or less, whoever controls them: Bot2's Hill Giant (3, exactly the
+# limit) is taken and Air Elemental (4) is not; Bot1's own Memnite, cast this turn, gains haste too. On turn 4 the Giant is
+# Bot2's again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Mob Rule
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Air Elemental
+Hill Giant
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Air Elemental.Cast(Ability: Without paying)
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mob Rule.Cast(Ability: Without paying)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot2.Battlefield = Omniscience; Air Elemental
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Omniscience; Memnite

@@ -1,0 +1,8 @@
+{
+  "name": "Dominating Vampire",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, gain control of target creature with mana value less than or equal to the number of Vampires you control until end of turn. Untap that creature. It gains haste until end of turn."
+}

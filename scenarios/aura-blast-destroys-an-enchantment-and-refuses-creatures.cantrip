@@ -1,0 +1,57 @@
+# Aura Blast {1}{W} ("destroy target enchantment. Draw a card."): Bot1 enchants Bot2's Llanowar Elves with Pacifism, then Aura Blast destroys Bot1's own Pacifism, paid by Plains ({W}) and Mox Emerald.
+# Refused: Bot2's Llanowar Elves and Ornithopter (creatures, not enchantments).
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Emerald
+Mox Pearl
+Pacifism
+Aura Blast
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+! Bot1.Hand.Aura Blast.Cast(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Hand.Aura Blast.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Aura Blast.Cast(Bot1.Battlefield.Pacifism)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Hand.Count = 3
+Bot2.Battlefield = Forest; Llanowar Elves; Ornithopter
+Bot1.Graveyard = Aura Blast; Pacifism
+Bot1.Battlefield = Plains; Mox Jet; Mox Emerald; Mox Pearl

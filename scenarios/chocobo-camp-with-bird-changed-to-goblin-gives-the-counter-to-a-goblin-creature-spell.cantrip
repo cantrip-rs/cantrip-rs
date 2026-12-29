@@ -1,0 +1,54 @@
+# Artificial Evolution changes "Bird" to "Goblin" in Chocobo Camp's text (CR 612.2): its delayed ability waits for a Goblin creature
+# spell. Birds of Paradise gets nothing; Tarfire, a Goblin spell but no creature spell, doesn't use it up; Raging Goblin
+# enters with the counter.
+
+[Bot1 Deck]
+Chocobo Camp
+Mox Sapphire
+Artificial Evolution
+Birds of Paradise
+Mox Ruby
+Mox Ruby
+Raging Goblin
+Tarfire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Chocobo Camp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Chocobo Camp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bird)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chocobo Camp.Activate(Ability: Add {G})
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tarfire.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Birds of Paradise.Power = 0
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot2.Life = 18

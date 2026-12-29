@@ -1,0 +1,145 @@
+# Three players. One Ring to Rule Them All cast on T7 by Bot1 (Frodo, Adventurous Hobbit is Bot1's only creature and its Ring-bearer, power 1).
+# Chapter I: each player mills one card (an Island each). Chapter II (T10) destroys all nonlegendary creatures: Bot2's Memnite and
+# Ornithopter die, Bot3's Savannah Lions dies, Frodo (legendary) survives. Chapter III (T13): each opponent loses 1 life for each
+# creature card in that player's own graveyard: Bot2 loses 2 (20 to 18), Bot3 loses 1 (20 to 19), Bot1 loses none. Then the Saga is sacrificed.
+# Bot1 opening hand: Swamp, Mox Pearl, Mox Jet, Frodo Adventurous Hobbit, Plains, One Ring to Rule Them All, Island.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Frodo, Adventurous Hobbit
+Plains
+One Ring to Rule Them All
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Bot3 Deck]
+Plains
+Savannah Lions
+Island x5
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Savannah Lions.Cast
+Bot3.Battlefield.Plains.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Frodo, Adventurous Hobbit.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Frodo, Adventurous Hobbit.Power = 1
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.One Ring to Rule Them All.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose()
+Bot1.Choose(Frodo, Adventurous Hobbit)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.One Ring to Rule Them All.Counters.Lore = 1
+? Bot1.Graveyard = Island
+? Bot2.Graveyard = Island
+? Bot3.Graveyard = Island
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T9 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.One Ring to Rule Them All.Counters.Lore = 2
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot3.Battlefield.Savannah Lions = (absent)
+? Bot1.Battlefield.Frodo, Adventurous Hobbit.Toughness = 3
+[T11 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T12 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+? Bot3.Life = 19
+? Bot1.Life = 20
+? Bot1.Battlefield.One Ring to Rule Them All = (absent)
+? Bot1.Battlefield.Frodo, Adventurous Hobbit.Power = 1

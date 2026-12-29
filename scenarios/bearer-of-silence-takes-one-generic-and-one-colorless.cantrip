@@ -1,0 +1,39 @@
+# The payment is {1}{C} (CR 107.4c): three red mana are refused, and with a {C} from Wastes added two of them are left
+# over.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Bearer of Silence
+Wastes
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bearer of Silence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.PayCost(Mana: short)
+Bot1.Battlefield.Wastes.Activate
+Bot1.PayCost
+? Bot1.Mana = {R}{R}
+? Stack.Count = 1
+
+[Expect]
+Bot2.Battlefield.Count = 0

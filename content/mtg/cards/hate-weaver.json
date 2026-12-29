@@ -1,0 +1,8 @@
+{
+  "name": "Hate Weaver",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}: Target blue or red creature gets +1/+0 until end of turn."
+}

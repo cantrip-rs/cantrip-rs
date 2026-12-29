@@ -1,0 +1,33 @@
+# Glimmer Bairn with no token on the battlefield: the sacrifice cost cannot be paid, so the ability is refused (CR 602.2b, 118.3). The Forest pays
+# for the Bairn on turn 1. The Bairn stays a 1/2.
+
+[Bot1 Deck]
+Forest
+Glimmer Bairn
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glimmer Bairn.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Glimmer Bairn.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Glimmer Bairn.Power = 1
+
+[Expect]
+Bot1.Battlefield.Glimmer Bairn.Power = 1
+Bot1.Battlefield.Glimmer Bairn.Toughness = 2

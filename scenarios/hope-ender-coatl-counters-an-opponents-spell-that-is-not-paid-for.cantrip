@@ -1,0 +1,41 @@
+# Hope-Ender Coatl costs {2}{U}: cast in Bot2's turn with flash. Bot2 has a Mox Jet but doesn't pay {1}, so its Memnite
+# is countered before the Coatl resolves (CR 118.12a, 701.6a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Hope-Ender Coatl
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hope-Ender Coatl.Cast
+? Bot1.Mana = {R}
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Graveyard = Memnite
+? Stack.Count = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Jet
+Bot1.Battlefield.Hope-Ender Coatl.Keywords = Flash; Flying
+Bot1.Battlefield.Hope-Ender Coatl.Colors = (absent)

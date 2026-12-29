@@ -1,0 +1,92 @@
+# Owlin Spiralmancer 3/4 flying, vigilance: "Whenever you cast your first spell with {X} in its mana cost each turn, you
+# may copy it. You may choose new targets for the copy." Turn 3: a Fireball with X = 2 is copied, the copy turned on Bot1;
+# the second X spell is not offered. Turn 5: a Nyxborn Hydra with X = 2 is copied and the copy becomes a token with the same
+# X (ruling 2026-03-20). Turn 7: declined.
+
+[Bot1 Deck]
+Owlin Spiralmancer
+Black Lotus x2
+Mox Sapphire
+Mox Ruby
+Fireball x2
+Black Lotus
+Nyxborn Hydra
+Fireball
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Owlin Spiralmancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Fireball.Cast(X: 2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireball.Cast(X: 0)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nyxborn Hydra.Cast(X: 2)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 17
+Bot1.Battlefield.Nyxborn Hydra#1.Power = 2
+Bot1.Battlefield.Nyxborn Hydra#2.Power = 2
+Bot1.Battlefield.Owlin Spiralmancer.Keywords = Flying; Vigilance
+Bot1.Battlefield.Owlin Spiralmancer.Subtypes = Bird; Wizard

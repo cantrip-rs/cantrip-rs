@@ -1,0 +1,136 @@
+# Three players. Bot1 casts Llanowar Elves on T1 (Forest), then Phyrexian Scriptures on T7 with Swamp, Swamp, Mox Jet and Forest. Bot2 casts
+# Llanowar Elves on T2; Bot3 casts Savannah Lions on T3. Chapter I (T7) is "up to one target creature", and Bot1 chooses none: no counter,
+# nothing changes. Chapter II (T10) destroys all nonartifact creatures: Bot1's, Bot2's and Bot3's creatures all die, each into its owner's
+# graveyard. Chapter III (T13) exiles the two opponents' graveyards (Bot2's Llanowar Elves, Bot3's Savannah Lions) but Bot1's own
+# graveyard keeps its Llanowar Elves; the Saga is sacrificed after chapter III resolves and lands in Bot1's graveyard.
+# Bot1 opening hand: Forest, Llanowar Elves, Mox Jet, Swamp, Swamp, Phyrexian Scriptures, Swamp.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Jet
+Swamp
+Swamp
+Phyrexian Scriptures
+Swamp
+Forest x21
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot3 Deck]
+Plains
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island x21
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Plains.Activate
+Bot3.Hand.Savannah Lions.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Phyrexian Scriptures.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Phyrexian Scriptures.Counters.Lore = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Types = Creature
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T9 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Phyrexian Scriptures.Counters.Lore = 2
+? Bot1.Battlefield.Llanowar Elves = (absent)
+? Bot2.Battlefield.Llanowar Elves = (absent)
+? Bot3.Battlefield.Savannah Lions = (absent)
+? Bot1.Graveyard = Llanowar Elves
+? Bot2.Graveyard = Llanowar Elves
+? Bot3.Graveyard = Savannah Lions
+[T11 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T12 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Exile.Count = 2
+? Bot2.Graveyard.Count = 0
+? Bot3.Graveyard.Count = 0
+? Bot1.Battlefield.Phyrexian Scriptures = (absent)
+? Bot1.Graveyard = Phyrexian Scriptures; Llanowar Elves

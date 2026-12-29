@@ -1,0 +1,40 @@
+# Hearts on Fire with two targets, one Bot1's and one Bot2's. Bot1 returns its own Memnite to hand with Unsummon in response, so that target is illegal as the
+# spell resolves and the other, Bot2's Ornithopter, still gets +2/+1 (CR 608.2b). It is 0/2 again on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Hearts on Fire
+Memnite
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hearts on Fire.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 3
+? Bot1.Battlefield.Memnite = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

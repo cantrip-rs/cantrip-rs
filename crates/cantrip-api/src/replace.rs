@@ -638,6 +638,18 @@ pub type ReplacementDamage = fn(&dyn Query, &Asker, &DamageEvent, &DamageEvent) 
 /// has left that group (see [`Plus`]). Query-only, as `apply` is: what it returns is created with the event.
 pub type ReplacementPlus = fn(&dyn Query, &Asker, &TokenCreation) -> Vec<Plus>;
 
+/// An object the effect's "you" chooses as the effect applies to a token creation, and what the choice makes of the event:
+/// "you may instead choose a creature other than Esix and create that many tokens that are copies of that creature" (CR
+/// 614.1a, 707.2). Chosen once for the event, however many groups of it the effect applies to, after the effect's own "you
+/// may" (`ReplacementDef::optional`); with one object there is nothing to ask, and with none the effect does nothing.
+#[derive(Clone, Copy)]
+pub struct ReplacementChosen {
+    /// What may be chosen, as the effect applies. An effect that can't make its choice says so in its `applies` too.
+    pub among: fn(&dyn Query, &Asker) -> Vec<ObjectId>,
+    /// What the effect does to a group of the event, told the object chosen.
+    pub apply: fn(&dyn Query, &Asker, ObjectId, &mut TokenCreation),
+}
+
 /// A component introduced while replacing damage (CR 614.6, 614.9).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DamageComponent {
@@ -670,7 +682,7 @@ pub struct FixedManaReplacement {
 /// A replacement effect of a static ability (CR 614.1, 604).
 ///
 /// Several of one such effect that only reshape the event, besides its `draws`, `proliferates` and `wins` (no `then`,
-/// `optional`, `mana_types`, `damage` or `plus`), are stacked without asking the player which applies first when they are
+/// `optional`, `mana_types`, `damage`, `plus` or `chosen`), are stacked without asking the player which applies first when they are
 /// told apart by nothing they read (RX-12, `cantrip_rules::replace::same_effect`): `applies` and `apply` may read anything of
 /// the source the permanent's row and characteristics hold, but not its timestamp, whether it is a token, its copy row, when
 /// it came under its controller's control or the mana spent to cast it, nor anything of it kept outside its row (whether it
@@ -720,6 +732,8 @@ pub struct ReplacementDef {
     pub damage: Option<ReplacementDamage>,
     /// Tokens added to a token creation; see [`ReplacementPlus`].
     pub plus: Option<ReplacementPlus>,
+    /// An object chosen as the effect applies to a token creation; see [`ReplacementChosen`].
+    pub chosen: Option<ReplacementChosen>,
     /// "You may ... instead" (CR 614.1a): the effect's "you", its source's controller (CR 109.5), is asked this as the effect would apply, and declining it
     /// leaves the event as it was, for the other effects (CR 616.1). Dredge's and Abundance's.
     pub optional: Option<&'static Question>,
@@ -977,6 +991,7 @@ impl ReplacementDef {
         wins: false,
         damage: None,
         plus: None,
+        chosen: None,
         optional: None,
         in_graveyard: false,
         by_rule: false,

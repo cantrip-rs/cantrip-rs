@@ -1,0 +1,99 @@
+# Isamaru, Bot1's commander, is cast from the command zone twice, so Echo Storm's trigger makes two copies (CR 707.10). Bot2 has answered it
+# by countering Echo Storm itself, and the copies come all the same (the ruling). One gets a new target, Bot2's Ornithopter, the other
+# keeps Sol Ring; Grizzly Bears are refused as a target ("target artifact").
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Variant]
+Bot1: hand 17; maximum 40
+
+[Bot1 Deck]
+Gleemox x13
+Echo Storm
+Sol Ring
+Lightning Bolt
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Counterspell
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Echo Storm.Cast(Grizzly Bears)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Echo Storm.Cast(Sol Ring)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Bot1.Stack.Echo Storm)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Echo Storm; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target()
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring#2.Token = true
+Bot1.Battlefield.Sol Ring#3 = (absent)
+Bot1.Battlefield.Ornithopter.Token = true
+Bot1.Graveyard = Echo Storm; Lightning Bolt

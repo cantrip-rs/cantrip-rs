@@ -1,0 +1,30 @@
+# Frostling ({R}): sacrifice to deal 1 damage to target creature. Turn 1: Mountain pays for Frostling. Turn 3: Frostling cannot target Bot2 (a player).
+# A mutant that makes players legal targets accepts the activation, sacrifices Frostling and deals 1 to Bot2.
+
+[Bot1 Deck]
+Frostling
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Frostling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Frostling.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield = Frostling; Mountain

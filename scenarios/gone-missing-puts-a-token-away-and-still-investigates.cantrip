@@ -1,0 +1,48 @@
+# Gone Missing on a token (CR 111.7, 400.7, 701.16a): Bot2 casts Mox Sapphire and then Hard Evidence on turn 2, making a Crab token and a
+# Clue on its side. On turn 3 Bot1 casts Gone Missing on the Crab. A token that leaves the battlefield ceases to exist and never reaches a
+# library, but Bot1 still investigates.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Gone Missing
+Island x13
+
+[Bot2 Deck]
+Mox Sapphire
+Hard Evidence
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Hard Evidence.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gone Missing.Cast(Bot2.Battlefield.Crab Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Crab Token = (absent)
+Bot1.Battlefield.Clue Token.Token = true
+Bot2.Battlefield.Clue Token.Token = true

@@ -1,0 +1,36 @@
+# "Inspired — Whenever King Macar becomes untapped, you may exile target creature. If you do, create a Gold token." Macar attacks on
+# turn 5 and untaps in turn 7's untap step; its trigger goes on the stack in turn 7's upkeep (CR 502.3, 603.3a). Its only legal
+# target is itself, so Bot1 accepts, Macar is exiled and a Gold token is made (CR 608.2d).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Plains
+Mox Pearl
+King Macar, the Gold-Cursed
+Plains x12
+
+[Bot2 Deck]
+Plains x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.King Macar, the Gold-Cursed.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(King Macar, the Gold-Cursed > Bot2)
+[T7 Bot1.Upkeep]
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Plains; Mox Pearl; Gold Token

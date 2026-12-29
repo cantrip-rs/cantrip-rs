@@ -1,0 +1,35 @@
+# A Vesuva that enters as a copy of Lake of the Dead has its replacement (CR 614.12, 616.1c): the first sacrifices the Swamp and
+# enters, tapped. For the second there is no Swamp left: it is put into the graveyard, a Vesuva again.
+
+[Bot1 Deck]
+Swamp
+Lake of the Dead
+Swamp
+Vesuva
+Vesuva
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Lake of the Dead.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Vesuva.Play
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Lake of the Dead)
+? Bot1.Battlefield = Lake of the Dead; Lake of the Dead
+? Bot1.Battlefield.Lake of the Dead#2.Tapped = true
+? Bot1.Graveyard = Swamp; Swamp
+[T9 Bot1.Main1]
+Bot1.Hand.Vesuva.Play
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Lake of the Dead#1)
+
+[Expect]
+Bot1.Battlefield = Lake of the Dead; Lake of the Dead
+Bot1.Graveyard = Vesuva; Swamp; Swamp

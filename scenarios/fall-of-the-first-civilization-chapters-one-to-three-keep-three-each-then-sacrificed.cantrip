@@ -1,0 +1,131 @@
+# Fall of the First Civilization cast on T5 for three mana (Plains, Plains, Forest). Chapter I (T5) draws two for each player: Bot1 and
+# Bot2 have 16 cards left in the library, and hands of four and eight. Chapter II (T7) exiles Bot2's only artifact, Mox Ruby; Bot1's
+# own Mox Pearl and Mox Jet are not affected. Chapter III (T9): Bot1 keeps Mox Pearl, Mox Jet and Grizzly Bears (the Saga is destroyed);
+# Bot2 keeps Hill Giant, Mox Emerald and Mox Sapphire and loses Mox Jet. Lands are untouched, and the Saga is sacrificed after III.
+# Bot1 opening hand: Plains, Plains, Forest, Mox Pearl, Mox Jet, Grizzly Bears, Fall of the First Civilization.
+# Bot2 opening hand: Mountain, Mountain, Mox Ruby, Hill Giant, Mox Emerald, Mox Sapphire, Mox Jet.
+
+[Bot1 Deck]
+Plains
+Plains
+Forest
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Fall of the First Civilization
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mox Ruby
+Hill Giant
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mountain x20
+
+[Auto Mana]
+Bot2: off
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Fall of the First Civilization.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fall of the First Civilization.Counters.Lore = 1
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 8
+? Bot1.Library.Count = 16
+? Bot2.Library.Count = 16
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Ruby = (absent)
+? Bot2.Battlefield.Hill Giant.Power = 3
+? Bot1.Battlefield.Fall of the First Civilization.Counters.Lore = 2
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Pearl; Mox Jet; Grizzly Bears)
+Bot2.Choose(Hill Giant; Mox Emerald; Mox Sapphire)
+? Bot1.Battlefield.Fall of the First Civilization = (absent)
+? Bot1.Graveyard = Fall of the First Civilization
+? Bot2.Battlefield.Mox Jet = (absent)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Fall of the First Civilization
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Fall of the First Civilization = (absent)
+Bot2.Graveyard = Mox Jet
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Mox Ruby = (absent)
+Bot2.Battlefield.Mox Jet = (absent)

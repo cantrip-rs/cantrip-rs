@@ -1,0 +1,61 @@
+# The Thanos-Copter: "When The Thanos-Copter enters, Vehicles you control become artifact creatures until end of turn." (CR
+# 611.2c, 301.7b) and "Whenever a Vehicle you control deals combat damage to a player, draw a card." (CR 510.2, 603.2). Sky Skiff
+# attacks without being crewed, and both Vehicles deal damage: two draws. Memnite, no Vehicle, deals damage too and draws none. Bot2's Sky Skiff, a Vehicle too, stays a noncreature,
+# as does Bot1's Mox. On Bot2's turn the effect is over. The Copter has haste and flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Memnite
+Mox Emerald
+Sky Skiff
+The Thanos-Copter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Sky Skiff
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sky Skiff.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Thanos-Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sky Skiff.Types = Artifact; Creature
+? Bot1.Battlefield.Sky Skiff.Subtypes = Vehicle
+? Bot2.Battlefield.Sky Skiff.Types = Artifact
+? Bot1.Battlefield.Mox Emerald.Types = Artifact
+? Bot1.Battlefield.The Thanos-Copter.Types = Artifact; Creature
+? Bot1.Battlefield.The Thanos-Copter.Keywords = Flying; Haste
+Bot1.Attack(The Thanos-Copter > Bot2; Sky Skiff > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sky Skiff.Types = Artifact
+Bot1.Battlefield.The Thanos-Copter.Types = Artifact

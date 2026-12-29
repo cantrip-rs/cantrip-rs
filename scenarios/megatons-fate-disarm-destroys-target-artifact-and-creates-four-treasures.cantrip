@@ -1,0 +1,55 @@
+# Megaton's Fate ({5}{R}), Disarm: "Destroy target artifact. Create four Treasure tokens." The nonartifact Mountain is no target; Bot2's Mox Jet
+# is, and it is destroyed. Four Treasures, and nobody gets rad counters or damage.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Black Lotus
+Mountain
+Megaton's Fate
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Megaton's Fate.Cast
+! Bot1.Modes(1; 2)
+! Bot1.Modes(Count: 0)
+Bot1.Modes(Disarm)
+! Bot1.Target(Mountain)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Mox Jet
+Bot1.Battlefield = Gleemox; Gleemox; Mountain; Memnite; Treasure Token; Treasure Token; Treasure Token; Treasure Token
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Rad = (absent)
+Bot2.Rad = (absent)

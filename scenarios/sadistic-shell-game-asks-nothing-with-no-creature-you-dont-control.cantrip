@@ -1,0 +1,31 @@
+# With no creature the caster doesn't control nobody has a choice to make and nothing is destroyed; Bot1's own creatures stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Memnite
+Sadistic Shell Game
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Sadistic Shell Game.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Sadistic Shell Game.Colors = Black

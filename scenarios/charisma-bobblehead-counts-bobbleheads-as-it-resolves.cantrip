@@ -1,0 +1,71 @@
+# Charisma Bobblehead: X is the number of your Bobbleheads as the ability resolves (the ruling), itself included. Bot1 has
+# three as it activates on turn 5 and Bot2 destroys one in response, so two Soldiers are made; Bot2's own Bobblehead never
+# counts. It may be activated only as a sorcery, so not in the upkeep (CR 602.5d). Its mana ability adds one mana of any color.
+
+[Bot1 Deck]
+Black Lotus
+Charisma Bobblehead
+Luck Bobblehead
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Strength Bobblehead
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Charisma Bobblehead
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Charisma Bobblehead.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Luck Bobblehead.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Charisma Bobblehead.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Charisma Bobblehead.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Strength Bobblehead.Cast
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Charisma Bobblehead.Activate(Ability: {4})
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Charisma Bobblehead.Activate(Ability: {4})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Luck Bobblehead)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#2.Colors = White
+Bot1.Battlefield.Soldier Token#3 = (absent)
+Bot2.Battlefield.Soldier Token = (absent)

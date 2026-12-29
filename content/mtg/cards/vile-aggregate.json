@@ -1,0 +1,11 @@
+{
+  "name": "Vile Aggregate",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": "*",
+  "toughness": 5,
+  "oracleText": "Devoid (This card has no color.)\nVile Aggregate's power is equal to the number of colorless creatures you control.\nTrample\nIngest (Whenever this creature deals combat damage to a player, that player exiles the top card of their library.)",
+  "keywords": [
+    "Trample"
+  ]
+}

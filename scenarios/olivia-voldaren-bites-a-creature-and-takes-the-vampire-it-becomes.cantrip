@@ -1,0 +1,71 @@
+# {1}{R}: 1 damage to another creature, never Olivia itself, which becomes a Vampire in addition to its other types, and
+# a +1/+1 counter on Olivia. Grizzly Bears, now a Bear Vampire, can be taken for {3}{B}{B}; Memnite, no Vampire, can't.
+# Act of Treason on Olivia gives Grizzly Bears back to Bot2, for good, and it is still a Vampire.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Olivia Voldaren
+Mountain
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Memnite
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Olivia Voldaren.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Olivia Voldaren.Activate(Bot1.Battlefield.Olivia Voldaren; Ability: deals 1 damage)
+Bot1.Battlefield.Olivia Voldaren.Activate(Bot2.Battlefield.Grizzly Bears; Ability: deals 1 damage)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Bot2.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
+? Bot1.Battlefield.Olivia Voldaren.Power = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Olivia Voldaren.Activate(Bot2.Battlefield.Memnite; Ability: Gain control)
+Bot1.Battlefield.Olivia Voldaren.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Gain control)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Olivia Voldaren)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Olivia Voldaren.Power = 4
+Bot2.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire

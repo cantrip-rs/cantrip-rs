@@ -1,0 +1,58 @@
+# The Prydwen, Steel Flagship: "Whenever another nontoken artifact you control enters, create a 2/2 white Human Knight creature
+# token with 'This token gets +2/+2 as long as an artifact entered the battlefield under your control this turn.'" (CR 603.6a,
+# 613.4c). Its own entry and Bot2's Ornithopter make none. Vibranium Mining Mech makes one Knight, and the Vibranium token it
+# creates makes no second. The Knight is 4/4 that turn and 2/2 on the next, though an artifact of Bot2's enters then.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+The Prydwen, Steel Flagship
+Vibranium Mining Mech
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Prydwen, Steel Flagship.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 4
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vibranium Mining Mech.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Knight Token.Power = 4
+? Bot1.Battlefield.Human Knight Token.Toughness = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Count = 8
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Ornithopter
+Bot1.Battlefield.Human Knight Token.Colors = White
+Bot1.Battlefield.Human Knight Token.Power = 2
+Bot1.Battlefield.Human Knight Token.Toughness = 2

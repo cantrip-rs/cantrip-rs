@@ -1,0 +1,8 @@
+{
+  "name": "Tolsimir Wolfblood",
+  "manaCost": "{4}{G}{W}",
+  "type": "Legendary Creature — Elf Warrior",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Other green creatures you control get +1/+1.\nOther white creatures you control get +1/+1.\n{T}: Create Voja, a legendary 2/2 green and white Wolf creature token."
+}

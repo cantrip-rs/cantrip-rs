@@ -1,0 +1,45 @@
+# Four mana do not pay Flamecast Wheel's {5}. With five it is sacrificed and Bot2's Shield Sphere is dealt 3. A player is
+# refused.
+
+[Bot1 Deck]
+Gleemox x5
+Flamecast Wheel
+Shield Sphere
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Flamecast Wheel.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Flamecast Wheel.Activate(Bot1.Battlefield.Shield Sphere; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Flamecast Wheel.Activate(Bot2)
+Bot1.Battlefield.Flamecast Wheel.Activate(Bot2.Battlefield.Shield Sphere)
+? Bot1.Mana =
+? Bot1.Graveyard = Flamecast Wheel
+
+[Expect]
+Bot2.Battlefield.Shield Sphere.Damage = 3
+Bot1.Battlefield.Shield Sphere.Damage = 0

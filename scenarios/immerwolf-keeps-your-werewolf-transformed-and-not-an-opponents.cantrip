@@ -1,0 +1,49 @@
+# Immerwolf: Kessig Forgemaster, a Human Werewolf, transforms on turn 3 after a turn without spells. Two spells on turn 4 would turn Flameheart Werewolf
+# back on turn 5, and it can't transform (CR 101.2, 701.27). Bot2's own Forgemaster transforms on turn 6 and turns back on turn 7.
+
+[Bot1 Deck]
+Gleemox x5
+Immerwolf
+Kessig Forgemaster
+Forest x12
+
+[Bot2 Deck]
+Gleemox x2
+Kessig Forgemaster
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Immerwolf.Cast
+Bot1.Hand.Kessig Forgemaster.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Flameheart Werewolf.Power = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Kessig Forgemaster.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Flameheart Werewolf.Power = 4
+? Bot2.Battlefield.Kessig Forgemaster.Power = 2
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Flameheart Werewolf.Power = 3
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot2.Battlefield.Kessig Forgemaster.Power = 2
+Bot1.Battlefield.Flameheart Werewolf.Power = 4

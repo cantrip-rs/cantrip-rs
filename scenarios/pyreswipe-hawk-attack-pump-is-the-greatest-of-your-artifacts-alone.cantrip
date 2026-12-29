@@ -1,0 +1,43 @@
+# Pyreswipe Hawk attacks on the turn it is cast (haste). X is the greatest mana value among artifacts Bot1 controls:
+# Juggernaut's 4, not the 7 of Juggernaut and Worn Powerstone together, not their number, and not the 11 of Bot2's Darksteel
+# Colossus. The Hawk is an 8/4 and flies past the Colossus: Bot2 goes to 12. On turn 2 it is a 4/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Pyreswipe Hawk
+Juggernaut
+Worn Powerstone
+Island x21
+
+[Bot2 Deck]
+Darksteel Colossus
+Island x26
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Darksteel Colossus)
+Bot1.Hand.Juggernaut.Cast(Ability: Without paying)
+Bot1.Hand.Worn Powerstone.Cast(Ability: Without paying)
+Bot1.Hand.Pyreswipe Hawk.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Pyreswipe Hawk > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pyreswipe Hawk.Power = 8
+! Bot2.Block(Darksteel Colossus > Pyreswipe Hawk)
+[T1 Bot1.Main2]
+? Bot2.Life = 12
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Pyreswipe Hawk.Power = 4
+
+[Expect]
+Turn = 2
+Bot2.Life = 12

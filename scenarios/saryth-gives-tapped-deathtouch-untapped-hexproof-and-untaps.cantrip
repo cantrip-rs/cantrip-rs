@@ -1,0 +1,72 @@
+# Saryth's other creatures have deathtouch while tapped and hexproof while untapped; Saryth herself and Bot2's creature have
+# neither. {1}, {T} untaps another creature or land its controller controls (not Saryth, not the opponent's creature, not a
+# Mox), and her being tapped changes neither ability (the 2021 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Saryth, the Viper's Fang
+Ornithopter
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Saryth, the Viper's Fang.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Keywords = Deathtouch; Flying
+? Bot1.Battlefield.Saryth, the Viper's Fang.Keywords = (absent)
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+! Bot1.Battlefield.Saryth, the Viper's Fang.Activate(Bot1.Battlefield.Saryth, the Viper's Fang)
+! Bot1.Battlefield.Saryth, the Viper's Fang.Activate(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Battlefield.Saryth, the Viper's Fang.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Saryth, the Viper's Fang.Activate(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Saryth, the Viper's Fang.Activate(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Saryth, the Viper's Fang.Tapped = true
+Bot1.Battlefield.Saryth, the Viper's Fang.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof

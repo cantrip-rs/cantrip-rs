@@ -1140,6 +1140,16 @@ pub fn activating_as_though(cx: &Cx, player: PlayerId, source: ObjectId, instanc
     extra
 }
 
+/// {C} spent as though it were mana of any color (CR 609.4b), as `spend_as_though` says it.
+pub const COLORLESS_AS_ANY_COLOR: [u8; 6] = [0, 0, 0, 0, 0, 0b0001_1111];
+
+/// `as_though`, with colorless mana spent as though it were mana of any color where `lets` says so: a permission to cast one spell
+/// that says it of that spell (`CastTerms::colorless_as_any_color`). Colorless mana then stands for each color, whatever that color
+/// may stand for in turn (CR 609.4a), so nothing more follows from the two together.
+pub fn colorless_as_any_color(as_though: [u8; 6], lets: bool) -> [u8; 6] {
+    if lets { std::array::from_fn(|m| as_though[m] | COLORLESS_AS_ANY_COLOR[m]) } else { as_though }
+}
+
 /// What the `spenders` (from `any_mana_spenders`) let the payment `spending` be made with, as though the mana spent were of
 /// another kind (CR 609.4b): the widest any rule gives - mana of any type over any color over none. `q` is what the rule
 /// reads the payment's source through: a view of the face a card would be cast as, where its castability is judged as a
@@ -2193,6 +2203,14 @@ pub fn cant_be_turned_face_up(q: &dyn Query, cards: &'static CardTable, id: Obje
 /// abilities `id` has lost (CR 613.1f). Asked where a permanent would be suspected (`ops::suspect`).
 pub fn cant_become_suspected(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -> bool {
     any_static(q, cards, RuleList::SuspectBans, |d| d.suspect_bans, |rule, asker| rule(q, asker, id))
+}
+
+/// Whether the permanent `id` can't transform (CR 101.2, 701.27), nor so convert (CR 701.28g): a static ability of a permanent
+/// or of an emblem says so (`CardDef::transform_bans`: Immerwolf's non-Human Werewolves). No ability of `id`'s, so it holds
+/// whatever abilities `id` has lost (CR 613.1f). Asked where a permanent would be turned over (`ops::turn_over`) and where day
+/// and night look for the ones to turn (`day_night`).
+pub fn cant_transform(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -> bool {
+    any_static(q, cards, RuleList::TransformBans, |d| d.transform_bans, |rule, asker| rule(q, asker, id))
 }
 
 /// Whether the permanent `id` can't phase out (CR 101.2, 702.26): a resolved effect says so (`EffectKind::CantPhaseOut`), which

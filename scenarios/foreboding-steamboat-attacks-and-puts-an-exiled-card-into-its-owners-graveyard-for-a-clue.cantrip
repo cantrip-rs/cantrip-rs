@@ -1,0 +1,94 @@
+# Foreboding Steamboat, crewed by Isamaru, attacks on turn 5: Bot1 puts one of the two cards exiled with it, Bot2's Hill Giant, into Bot2's graveyard and
+# investigates. That one doesn't come back as the Steamboat is destroyed on turn 6; Bot2's Memnite does. Isamaru was never exiled.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Foreboding Steamboat
+Gleemox
+Isamaru, Hound of Konda
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Hill Giant
+Memnite
+Gleemox
+Disenchant
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Foreboding Steamboat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Hill Giant; Memnite)
+? Exile = Hill Giant; Memnite
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Foreboding Steamboat.Activate
+Bot1.Choose(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Foreboding Steamboat.Types = Artifact; Creature
+Bot1.Attack(Foreboding Steamboat > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+? Bot2.Graveyard = Hill Giant; Black Lotus
+? Exile = Memnite
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Foreboding Steamboat; Isamaru, Hound of Konda; Clue Token
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T6 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Foreboding Steamboat)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot2.Battlefield = Gleemox; Gleemox; Memnite
+Bot2.Graveyard = Disenchant; Hill Giant; Black Lotus
+Exile =

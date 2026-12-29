@@ -1,0 +1,60 @@
+# Hindering Touch {3}{U}: counter target spell unless its controller pays {2} (CR 118.12a). Bot2 has cast Mox Ruby on turn 2 and
+# then, on turn 3 in Bot1's upkeep, casts Lightning Bolt at Bot1 with Mox Ruby and a Mountain: one source is left after the
+# Bolt is paid. It cannot pay {2}, so the Bolt is countered and Bot1 stays at 20. The Bolt is the only spell cast this turn
+# before Hindering Touch, so storm makes one copy; the copy is also refused its payment and the original fizzles.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Hindering Touch
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hindering Touch.Cast(Stack.Lightning Bolt)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+! Bot2.PayCost
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard = Hindering Touch
+Bot2.Graveyard = Lightning Bolt

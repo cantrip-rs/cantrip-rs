@@ -1,0 +1,49 @@
+# Tor Wauki the Younger and Furnace of Rath (CR 616.1): the player dealt damage chooses which applies first. Tor's own
+# trigger is only doubled (4, lifelink 4). Bot1's Bolt at Bot2: Bot2 picks the Furnace first, so it is 3 x 2 + 1 = 7, not 8.
+
+[Bot1 Deck]
+Tor Wauki the Younger
+Furnace of Rath
+Black Lotus x3
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Hand.Tor Wauki the Younger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+Bot2.Replace(Furnace of Rath)
+
+[Expect]
+Bot2.Life = 9
+Bot1.Life = 24

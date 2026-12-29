@@ -1,0 +1,51 @@
+# The two cards put into their owners' graveyards may be owned by two opponents: with one card of Bot2's and one of Bot3's in
+# exile, Ulamog's Nullifier counters Bot2's Memnite (CR 608.2d).
+
+[Bot1 Deck]
+Swords to Plowshares
+Swords to Plowshares
+Black Lotus
+Black Lotus
+Mox Sapphire
+Ulamog's Nullifier
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Swords to Plowshares.Cast(Bot3.Battlefield.Ornithopter)
+[T5 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ulamog's Nullifier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Choose(Ornithopter; Ornithopter)
+
+[Expect]
+Bot2.Graveyard = Memnite; Ornithopter
+Bot3.Graveyard = Ornithopter
+Exile.Count = 0
+Stack.Count = 0

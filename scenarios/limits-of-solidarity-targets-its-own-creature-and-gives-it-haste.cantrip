@@ -1,0 +1,42 @@
+# Limits of Solidarity's "target creature" includes a creature you already control (CR 115.1). Bot1 casts its Memnite on turn 5 and
+# on turn 7 casts Limits on that Memnite (its own creature): Bot1 already controls it, so control does not change, but it is
+# untapped and gains haste until end of turn. The Memnite then attacks Bot2 for 1; the haste is for this turn only.
+
+[Bot1 Deck]
+Mountain x4
+Limits of Solidarity
+Memnite
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Limits of Solidarity.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Memnite
+Bot1.Graveyard = Limits of Solidarity
+Bot2.Life = 19

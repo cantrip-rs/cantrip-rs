@@ -1,0 +1,59 @@
+# Chapter I (T1) destroys Bot1's Island; Plains and Swamp are already in Bot1's graveyard from Faithless Looting. Chapter II (T3): Bot1 must
+# return two of the three, so none and all three are refused; Bot2, with no land card in the graveyard, returns nothing. Chapter III (T5):
+# Bot1 has one land card left and returns that one.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Faithless Looting
+Fall of the Thran
+Plains
+Island
+Swamp
+Opt
+Opt x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Faithless Looting.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Swamp)
+Bot1.Hand.Island.Play
+Bot1.Hand.Fall of the Thran.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Omniscience; Fall of the Thran
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Island; Swamp; Plains)
+Bot1.Choose(Island; Swamp)
+? Bot1.Battlefield = Omniscience; Fall of the Thran; Island; Swamp
+? Bot2.Battlefield = Hill Giant
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Battlefield = Island; Omniscience; Plains; Swamp
+? Bot2.Battlefield = Forest; Hill Giant
+? Bot1.Battlefield.Plains.Tapped = false
+? Stack.Count = 0

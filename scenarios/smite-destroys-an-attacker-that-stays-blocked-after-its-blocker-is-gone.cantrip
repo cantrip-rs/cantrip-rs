@@ -1,0 +1,45 @@
+# Smite ({W}, "Destroy target blocked creature."): Bot2's Ornithopter blocks Bot1's Ornithopter and Unsummon returns the blocker to hand. The
+# attacker stays blocked (CR 509.1h), so Smite destroys it. Refused: Bot1's Llanowar Elves, which attacks unblocked.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Llanowar Elves
+Unsummon
+Smite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter; Llanowar Elves)
+Bot2.Block(Ornithopter > Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+! Bot1.Hand.Smite.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Hand.Smite.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Graveyard = Smite; Ornithopter; Unsummon
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Sapphire; Mox Emerald; Llanowar Elves

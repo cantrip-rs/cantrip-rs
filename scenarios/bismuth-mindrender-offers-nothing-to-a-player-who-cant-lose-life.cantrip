@@ -1,0 +1,52 @@
+# "Your life total can't change": under its own Platinum Emperion Bot1 can't pay the 1 life for Lightning Bolt, though it has
+# 18 (CR 119.8), so the card stays in exile and nothing is asked.
+
+[Bot1 Deck]
+Black Lotus
+Ancient Tomb
+Mox Ruby
+Mox Jet
+Mox Pearl
+Platinum Emperion
+Bismuth Mindrender
+Island x20
+
+[Bot2 Deck]
+Island x9
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bismuth Mindrender.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bismuth Mindrender > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16
+Exile = Lightning Bolt

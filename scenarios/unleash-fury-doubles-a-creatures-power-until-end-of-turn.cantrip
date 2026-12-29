@@ -1,0 +1,42 @@
+# Unleash Fury (CR 701.10b, 611.2a): a Hill Giant under Holy Strength is 4/5 and becomes 8/5; the instant is cast in Bot1's own
+# main phase and the doubling ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Black Lotus
+Hill Giant
+Holy Strength
+Unleash Fury
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Unleash Fury.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 8
+? Bot1.Battlefield.Hill Giant.Toughness = 5
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 4

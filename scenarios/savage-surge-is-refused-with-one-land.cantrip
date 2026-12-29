@@ -1,0 +1,34 @@
+# Savage Surge costs {1}{G}: on turn 3 Bot1 has one untapped Plains and no other source, since Black Lotus was sacrificed for Grizzly Bears on turn 1, so
+# the spell is refused with Mana: short (CR 602.2b, 118.3). Grizzly Bears stays 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Savage Surge
+Plains
+Forest
+Plains
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Savage Surge.Cast(Target: Grizzly Bears; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

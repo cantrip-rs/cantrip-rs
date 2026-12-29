@@ -8,7 +8,6 @@ use cantrip_oracle as oracle;
 /// "a Vehicle you control" for the third sentence, and a creature (Mount, or Vehicle made one) is one for the fourth, whichever
 /// way it came to be: each set is taken as it resolves, after the sentence before it has been done.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let vehicle = g.words(item.object).subtype(Subtype::Vehicle);
     let cards: Vec<(ObjectId, PlayerId)> = g
         .state()
         .zone(Zone::graveyard(item.controller))
@@ -21,12 +20,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !returned.is_empty() {
         delayed::at_next_end_step_about(g, item, 0, &returned);
     }
-    let vehicles: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).has_subtype(vehicle)).collect();
-    instruction(g, |g| {
-        for id in vehicles {
-            g.add_effect(item.object, id, EffectKind::AddTypes(TypeSet::of(&[CardType::Artifact, CardType::Creature])), Duration::EndOfTurn);
-        }
-    });
+    cantrip_mechanics::crew::vehicles_you_control_become_artifact_creatures(g, item);
     g.end_sentence();
     effects::creatures_you_control_gain(g, item, &[Keyword::Haste]);
     Ok(())

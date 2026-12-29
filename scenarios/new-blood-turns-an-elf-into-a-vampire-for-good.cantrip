@@ -1,0 +1,50 @@
+# New Blood's additional cost is an untapped Vampire Bot1 controls (CR 601.2b): with Memnite alone it can't be cast. Vampire
+# Interloper, cast this turn, may be tapped for it. Bot1 gains control of Llanowar Elves and replaces Elf with Vampire in its
+# text (CR 612.2). Both last (CR 611.2a): on turn 6 it is still Bot1's Vampire Druid.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Vampire Interloper
+New Blood
+Island x21
+
+[Bot2 Deck]
+Omniscience
+Llanowar Elves
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+! Bot1.Hand.New Blood.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Without paying; Cost: short)
+Bot1.Hand.Vampire Interloper.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.New Blood.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Without paying; Tap: Vampire Interloper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Llanowar Elves.Subtypes = Druid; Vampire
+? Bot1.Battlefield.Vampire Interloper.Tapped = true
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Llanowar Elves.Subtypes = Druid; Vampire
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Omniscience; Memnite; Vampire Interloper; Llanowar Elves
+Bot2.Battlefield = Omniscience; Grizzly Bears

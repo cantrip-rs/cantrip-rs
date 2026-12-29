@@ -1,0 +1,48 @@
+# Chapter III's "one other target creature" may be Bot1's own: Grizzly Bears (4/4 with chapter II's counters) fights Bot1's Hill Giant
+# (3/3) while Bot2's Memnite is left alone. The Giant dies and nothing is drawn, as only the Bears gained the ability.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Grizzly Bears
+Fall of Gil-galad
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.Fall of Gil-galad.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Island | )
+[T3 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+[T5 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Hill Giant = (absent)
+Bot1.Battlefield.Grizzly Bears.Damage = 3
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Hand.Count = 3

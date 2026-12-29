@@ -1,0 +1,53 @@
+# Bringer of the Red Dawn has trample (CR 702.19): on turn 3 Bot1 attacks with it and declines the upkeep "may", so the Bringer
+# stays 5/5 and is Bot1's from turn 1. Bot2's Phyrexian Walker (0/3) blocks: lethal damage to the Walker is 3, and the other 2
+# trample over to Bot2. Bot2 goes to 18, and the Walker dies.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bringer of the Red Dawn
+Island x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bringer of the Red Dawn.Cast(Ability: {W}{U}{B}{R}{G})
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bringer of the Red Dawn > Bot2)
+Bot2.Block(Phyrexian Walker > Bringer of the Red Dawn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Bringer of the Red Dawn.Power = 5
+Bot2.Life = 18

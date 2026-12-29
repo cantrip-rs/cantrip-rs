@@ -1,0 +1,56 @@
+# Bot1 is at 16: after Earthquake for 5 it is at 11, one more than half of 20, and Myrkul dies. Bot2 being at 5 doesn't matter.
+
+[Life]
+Bot1: 16
+Bot2: 10
+
+[Variant]
+Bot1: hand 15; maximum 40
+
+[Bot1 Deck]
+Gleemox x13
+Myrkul, Lord of Bones
+Earthquake
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Hand.Myrkul, Lord of Bones.Cast
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Red)
+Bot1.Hand.Earthquake.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 11
+Bot2.Life = 5
+Bot1.Battlefield.Myrkul, Lord of Bones = (absent)
+Bot1.Graveyard = Myrkul, Lord of Bones; Earthquake

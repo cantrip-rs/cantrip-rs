@@ -1,0 +1,49 @@
+# Immerwolf: Universal Automaton, a changeling, is a Wolf and a Werewolf (CR 702.73a) and gets +1/+1 once, as Young Wolf, a Wolf alone, does.
+# Immerwolf itself, a Wolf, Bot1's Memnite and Bot2's Automaton get nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Immerwolf
+Universal Automaton
+Memnite
+Young Wolf
+Forest x12
+
+[Bot2 Deck]
+Gleemox
+Universal Automaton
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Immerwolf.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Young Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Young Wolf.Power = 2
+Bot1.Battlefield.Universal Automaton.Power = 2
+Bot1.Battlefield.Universal Automaton.Toughness = 2
+Bot1.Battlefield.Immerwolf.Power = 2
+Bot1.Battlefield.Immerwolf.Keywords = Intimidate
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Universal Automaton.Power = 1

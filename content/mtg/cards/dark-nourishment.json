@@ -1,0 +1,6 @@
+{
+  "name": "Dark Nourishment",
+  "manaCost": "{4}{B}",
+  "type": "Instant",
+  "oracleText": "Dark Nourishment deals 3 damage to any target. You gain 3 life."
+}

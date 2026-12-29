@@ -1,0 +1,35 @@
+# Sunlance's "nonwhite" holds a color word (CR 612.2). Bot1 targets its own blue Cloud Sprite (1/1) and, holding priority, changes "white"
+# to "blue" with Sleight of Mind. The Sprite is no longer a nonblue creature, so Sunlance doesn't resolve (CR 608.2b) and the Sprite lives.
+
+[Bot1 Deck]
+Sunlance
+Sleight of Mind
+Mox Pearl
+Mox Sapphire
+Cloud Sprite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sunlance.Cast(Bot1.Battlefield.Cloud Sprite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Sunlance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Cloud Sprite.Damage = 0
+Bot1.Graveyard = Sunlance; Sleight of Mind

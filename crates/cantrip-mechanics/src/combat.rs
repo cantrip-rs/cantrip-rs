@@ -333,6 +333,26 @@ pub fn create_attacking(g: &mut dyn Game, you: PlayerId, token: CardId, tapped: 
     g.create_tokens_attacking_each(token, you, tapped, &entries)
 }
 
+/// "[For each of them,] create a tapped and attacking token that's a copy of [it][, except ...]" (CR 508.4, 707.2): one token of
+/// the controller of `item` for each of `copies`, all created together (CR 603.6a). The effect names nothing the tokens attack, so
+/// that player chooses for each of them before any is made (`choose_attack_target`), and what a further token a replacement
+/// makes attacks as well. There is always something to attack: an opponent still in the game is one, a player "can't be attacked"
+/// too (CR 508.4c). The tokens made. Mirror-Style Master, Redoubled Stormsinger, Altaïr Ibn-La'Ahad and Phantom Steed print it.
+pub fn create_copies_tapped_and_attacking(g: &mut dyn Game, item: &StackItem, copies: &[Copiable]) -> Result<Vec<ObjectId>, Suspend> {
+    let you = item.controller;
+    let others = g.enter_attacking_targets(you);
+    let mut attacking: Vec<(Copiable, EntersAttacking)> = Vec::new();
+    for &values in copies {
+        if let Some(defender) = choose_attack_target(g, you, item.object)? {
+            attacking.push((values, EntersAttacking { defender, others: others.clone() }));
+        }
+    }
+    if attacking.is_empty() {
+        return Ok(Vec::new());
+    }
+    g.create_token_copies_attacking_each(&attacking, you, true)
+}
+
 /// "Enchanted creature ... can't be blocked by more than one creature" (CR 509.1b): `blocker_limits` rule of an
 /// Aura, with no "has" a rule of the Aura's, not an ability the creature gains (CR 113.1a); a creature that loses all its
 /// abilities is still under it (CR 613.1f). Alpha Authority and Meltstrider's Resolve print it.
@@ -395,7 +415,7 @@ pub fn remove_from_combat_and_unblock(g: &mut dyn Game, blocker: ObjectId) {
     let unblocked: Vec<ObjectId> = g.state().blocks.iter().filter(|b| b.blocker == blocker).map(|b| b.attacker).filter(|&attacker| {
         let mut seen = false;
         for record in crate::history::this_combat(g) {
-            if let Event::Blocks { blocker: other, attacker: blocked, .. } = record.event {
+            if let Some((other, blocked)) = record.event.becomes_blocked_by() {
                 if blocked == attacker {
                     if other != blocker { return false; }
                     seen = true;

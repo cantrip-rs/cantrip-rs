@@ -1,0 +1,71 @@
+# Bant Charm (CR 700.2, 400.3): one mode destroys Bot2's Mox Ruby; another puts Bot2's Grizzly Bears, which Bot1 stole with
+# Mind Control, on the bottom of Bot2's library, not Bot1's.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Black Lotus
+Black Lotus
+Mind Control
+Bant Charm
+Bant Charm
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mind Control.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Bant Charm.Cast
+Bot1.Modes(Destroy target artifact.)
+Bot1.Target(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Ruby = (absent)
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Bant Charm.Cast
+Bot1.Modes(Put target creature on the bottom of its owner's library.)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Library = Island; Island; Island; Island; Island; Grizzly Bears
+Bot2.Graveyard.Grizzly Bears = (absent)
+Bot1.Graveyard.Grizzly Bears = (absent)

@@ -1,0 +1,83 @@
+# Ajani Fells the Godsire with no opponent creature of power 3 or greater. Bot2 has Llanowar Elves (power 1) and Grizzly Bears (power 2),
+# and neither is a legal chapter I target, so chapter I does nothing: nothing is exiled, and Ajani stays on the battlefield with one lore counter.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Ajani Fells the Godsire
+Plains
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ajani Fells the Godsire.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani Fells the Godsire.Counters.Lore = 1
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ajani Fells the Godsire.Counters.Lore = 1
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Count = 5
+Bot1.Battlefield.Count = 6
+Stack.Count = 0

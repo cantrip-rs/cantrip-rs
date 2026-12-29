@@ -372,7 +372,8 @@ impl View<'_> {
     /// The latest public events. What only some player was shown (`Looked`, `Shown`) and where a card went at random
     /// are not among them, nor is the record of which creatures could attack (`CouldAttack`), which is no happening
     /// but the history's note of the state at a declaration of attackers, nor the choices published as a resolution
-    /// made them (`Chose`), nor day and night changing (`DayNightChanged`), nor a clash (`Clashed`).
+    /// made them (`Chose`), nor day and night changing (`DayNightChanged`), nor a clash (`Clashed`),
+    /// nor players finishing a vote (`VotingFinished`), nor a player investigating (`Investigated`).
     ///
     /// An event names an object only where the seat could have followed it from the event to now. An object keeps its
     /// id only while it stays in one zone, so in a zone the seat looks into it could; in a hidden one (another player's
@@ -398,6 +399,8 @@ impl View<'_> {
             .log
             .iter()
             .rev()
+            // Players finishing a vote (`VotingFinished`) is left out, as it sums up the choices told as they were made.
+            .filter(|r| !matches!(r.event, Event::VotingFinished { .. }))
             // Counters put on a player (`PlayerCountersPut`) are left out too: the player rows carry them, and the model was
             // trained on a window without them. So are the choices made as a spell or ability resolved (`Chose`, CR 101.4b),
             // which the model was trained without: the window stays what it was. So is day becoming night or night day
@@ -405,8 +408,9 @@ impl View<'_> {
             // a clash (`Clashed`), and a cumulative upkeep paid or not (`CumulativeUpkeep`) or an echo cost paid (`EchoPaid`), which the model was trained without,
             // or a card foretold (`Foretold`), whose exile is told,
             // or a mana ability other than a tap for mana resolving (`ManaAbilityResolved`), whose activation and mana are told, as a tap's are,
-            // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::WouldHaveDrawn { .. }))
+            // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own,
+            // or a player investigating (`Investigated`), whose Clue is told as it enters.
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;
@@ -434,7 +438,7 @@ impl View<'_> {
                     Event::Drew { card, .. } | Event::Discarded { card, .. } | Event::Revealed { card, .. } | Event::Cycled { card, .. } => obs.objects = vec![o(card)],
                     Event::SpellCast { spell, .. } | Event::Countered { spell } => obs.objects = vec![o(spell)],
                     Event::Attacks { attacker, defender, .. } => obs.objects = vec![o(attacker), target_ref(defender, refs)],
-                    Event::Blocks { blocker, attacker, .. } => obs.objects = vec![o(blocker), o(attacker)],
+                    Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => obs.objects = vec![o(blocker), o(attacker)],
                     Event::Flipped { object } => obs.objects = vec![o(object)],
                     Event::BecameBlocked { attacker } => obs.objects = vec![o(attacker)],
                     Event::Tapped { permanent, .. } | Event::Untapped { permanent } | Event::TurnedFaceUp { permanent, .. } | Event::Transformed { object: permanent } | Event::Converted { object: permanent } => obs.objects = vec![o(permanent)],

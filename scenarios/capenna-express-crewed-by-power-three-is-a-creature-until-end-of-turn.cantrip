@@ -1,0 +1,56 @@
+# Capenna Express, "Crew 3": a Memnite (power 1) and Savannah Lions (power 2) crew it together, neither does alone, and it attacks for 6.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Capenna Express
+Mox Pearl
+Memnite
+Savannah Lions
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Capenna Express.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Capenna Express.Activate(Ability: Crew 3)
+! Bot1.Choose(Savannah Lions)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Savannah Lions; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Capenna Express.Types = Artifact; Creature
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Capenna Express.Types = Artifact
+Bot1.Battlefield.Capenna Express.Activate(Ability: Crew 3)
+Bot1.Choose(Savannah Lions; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Capenna Express > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Savannah Lions.Tapped = true

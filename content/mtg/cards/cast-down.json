@@ -1,0 +1,6 @@
+{
+  "name": "Cast Down",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target nonlegendary creature."
+}

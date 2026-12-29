@@ -1,0 +1,38 @@
+# Magical Hack replaces "Forest" with "Island" in Tattermunge Duo's text (CR 612.1, 702.14a): "whenever you cast a green spell, this
+# creature gains forestwalk until end of turn" gives it islandwalk.
+
+[Bot1 Deck]
+Black Lotus
+Tattermunge Duo
+Mox Sapphire
+Magical Hack
+Mox Emerald
+Llanowar Elves
+Mountain x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tattermunge Duo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Tattermunge Duo)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+? Bot1.Battlefield.Tattermunge Duo.Keywords = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tattermunge Duo.Keywords = Islandwalk
+
+[Expect]
+Bot1.Battlefield.Tattermunge Duo.Keywords = Islandwalk

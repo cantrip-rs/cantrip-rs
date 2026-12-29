@@ -1,0 +1,76 @@
+# Erestor of the Council with three players and Plea for Power: Bot1 and Bot2 vote for knowledge, Bot3 for time. Bot1 draws three cards. Then Bot2, who voted as Bot1 did,
+# creates a Treasure; Bot1 scries 1 for Bot3's vote, puts Memnite on the bottom, and draws Ornithopter.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Mox Sapphire
+Erestor of the Council
+Plea for Power
+Island
+Island
+Island
+Island
+Memnite
+Ornithopter
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Erestor of the Council.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plea for Power.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(knowledge)
+Bot2.Modes(knowledge)
+Bot3.Modes(time)
+? Bot1.Hand = Island; Island; Island; Island
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Arrange( | Memnite)
+? Bot1.Hand = Island; Island; Island; Island; Ornithopter
+
+[Expect]
+Turn = 1
+Bot1.Library = Forest; Memnite
+Bot2.Battlefield = Treasure Token
+Bot3.Battlefield =
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Mox Sapphire; Erestor of the Council

@@ -1,0 +1,8 @@
+{
+  "name": "Kris Mage",
+  "manaCost": "{R}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}, {T}, Discard a card: This creature deals 1 damage to any target."
+}

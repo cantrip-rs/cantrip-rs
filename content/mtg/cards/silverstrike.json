@@ -1,0 +1,6 @@
+{
+  "name": "Silverstrike",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target attacking creature. You gain 3 life."
+}

@@ -1,0 +1,55 @@
+# Bot1 casts Bot2's exiled Conclave Tribunal, {3}{W} with convoke: two Ornithopters pay {2} (CR 702.51a), and Mana Crypt's
+# {C}{C} the rest, one of them as white mana (CR 609.4b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Abstruse Appropriation
+Memnite
+Ornithopter
+Ornithopter
+Mana Crypt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Conclave Tribunal
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Conclave Tribunal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abstruse Appropriation.Cast(Bot2.Battlefield.Conclave Tribunal)
+Bot1.Pass
+Bot2.Pass
+? Exile = Conclave Tribunal
+[T3 Bot1.Main2]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Exile.Conclave Tribunal.Cast(Convoke: Ornithopter, Ornithopter)
+Bot1.Pass
+? Stack = Conclave Tribunal
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Conclave Tribunal; Mana Crypt; Memnite; Mox Jet; Ornithopter; Ornithopter
+Exile = Mox Ruby

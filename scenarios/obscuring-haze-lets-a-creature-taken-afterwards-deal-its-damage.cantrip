@@ -1,0 +1,43 @@
+# "Creatures your opponents control" is asked as the damage would be dealt (CR 615.1, 611.2c): Bot2 controls Grizzly Bears as
+# Obscuring Haze resolves, but Bot1 then takes it with Act of Treason, so its attack deals Bot2 its 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Obscuring Haze
+Act of Treason
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain x15
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Obscuring Haze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

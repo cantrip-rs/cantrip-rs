@@ -1,0 +1,58 @@
+# Hate Weaver's {2} ability: target blue or red creature gets +1/+0 until end of turn (CR 115.1, 611.2a). Black Lotus (red) casts Mogg Raider on turn 1. Hate Weaver
+# is cast on turn 3 with a Swamp and a Mountain, and on turn 5 the Mountain and Swamp pay {2} to pump the red Mogg Raider to 2/1 until end of turn.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mogg Raider
+Hate Weaver
+Swamp
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mogg Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hate Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hate Weaver.Activate(Target: Mogg Raider)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mogg Raider.Power = 2
+? Bot1.Battlefield.Mogg Raider.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Mogg Raider.Power = 1
+
+[Expect]
+Bot1.Battlefield.Mogg Raider.Power = 1
+Bot1.Battlefield.Mogg Raider.Toughness = 1

@@ -1,0 +1,5 @@
+{
+  "name": "Tectonic Edge",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Destroy target nonbasic land. Activate only if an opponent controls four or more lands."
+}

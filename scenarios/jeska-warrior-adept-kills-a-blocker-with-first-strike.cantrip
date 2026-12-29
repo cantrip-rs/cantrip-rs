@@ -1,0 +1,35 @@
+# Jeska, Warrior Adept has first strike and haste: she attacks on the turn she is cast. Bot2's Memnite blocks, dies to
+# first-strike damage and deals none back, so the 3/1 Jeska lives.
+
+[Bot1 Deck]
+Gleemox x4
+Jeska, Warrior Adept
+Mountain x13
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jeska, Warrior Adept.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jeska, Warrior Adept > Bot2)
+Bot2.Block(Memnite > Jeska, Warrior Adept)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Jeska, Warrior Adept.Damage = 0
+Bot1.Battlefield.Jeska, Warrior Adept.Tapped = true
+Bot2.Life = 20

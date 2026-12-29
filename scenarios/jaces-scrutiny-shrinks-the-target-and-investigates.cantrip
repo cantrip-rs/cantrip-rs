@@ -1,0 +1,36 @@
+# Jace's Scrutiny (CR 611.2a, 701.16a): "Target creature gets -4/-0 until end of turn. Investigate." Bot1 pays {1}{U} with Mox Sapphire and Mox Pearl.
+# Ornithopter (power 0) goes to -4 and Bot1 makes one Clue.
+
+[Bot1 Deck]
+Jace's Scrutiny
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jace's Scrutiny.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot2.Battlefield.Ornithopter.Power = -4
+Bot2.Battlefield.Ornithopter.Toughness = 2

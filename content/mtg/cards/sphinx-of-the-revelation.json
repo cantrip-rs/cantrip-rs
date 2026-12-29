@@ -1,0 +1,12 @@
+{
+  "name": "Sphinx of the Revelation",
+  "manaCost": "{3}{W}{U}",
+  "type": "Artifact Creature — Sphinx",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying, lifelink\nWhenever you gain life, you get that many {E} (energy counters).\n{W}{U}{U}, {T}, Pay X {E}: Draw X cards.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}

@@ -1,0 +1,82 @@
+# Aerial Extortionist (CR 406.2, 111.7): its entry exiles Bot2's Goblin token, which is simply gone. Its combat damage exiles
+# Grizzly Bears, taken by Act of Treason: Bot2, the owner, not Bot1, their controller, may cast them. Bot2 then kills the Extortionist with Lightning Bolt and still casts the Bears from exile; with the Extortionist
+# gone, no card is drawn for it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Aerial Extortionist
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Dragon Fodder
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aerial Extortionist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Aerial Extortionist > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Grizzly Bears.Power = 2
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Aerial Extortionist)
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Exile.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Aerial Extortionist; Act of Treason; Black Lotus
+Bot1.Hand.Count = 4

@@ -1,0 +1,66 @@
+# Vela the Night-Clad: the second trigger, "Whenever Vela or another creature you control leaves the battlefield", covers a creature that leaves
+# without dying. Same board as the dies scenario: Vela is cast on turn 5 and Grizzly Bears attacks past Savannah Lions (Bot2 18). On turn 6 Bot2
+# casts Unsummon on Grizzly Bears: it returns to hand without dying, and Vela's trigger makes Bot2 lose 1 (18 to 17).
+
+[Bot1 Deck]
+Forest
+Swamp
+Island
+Black Lotus
+Grizzly Bears
+Vela the Night-Clad
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island
+Unsummon
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vela the Night-Clad.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Savannah Lions > Grizzly Bears)
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Vela the Night-Clad.Keywords = Intimidate

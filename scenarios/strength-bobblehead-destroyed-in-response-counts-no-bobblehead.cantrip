@@ -1,0 +1,50 @@
+# Strength Bobblehead: X is counted as the ability resolves (the ruling). Bot2 destroys the only Bobblehead in response, so X is
+# 0 and Bot1's targeted Grizzly Bears gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Strength Bobblehead
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strength Bobblehead.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Strength Bobblehead.Activate(Ability: {3}; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Strength Bobblehead)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Strength Bobblehead; Black Lotus
+Bot1.Battlefield.Grizzly Bears.Power = 2

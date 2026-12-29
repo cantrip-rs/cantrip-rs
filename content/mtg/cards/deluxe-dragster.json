@@ -1,0 +1,8 @@
+{
+  "name": "Deluxe Dragster",
+  "manaCost": "{4}{U}",
+  "type": "Artifact — Vehicle",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "This Vehicle can't be blocked except by Vehicles.\nWhenever this Vehicle deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.\nCrew 2"
+}

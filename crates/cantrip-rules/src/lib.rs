@@ -150,6 +150,8 @@ mod spend_any_mana_ability_tests;
 #[cfg(test)]
 mod spend_as_though_tests;
 #[cfg(test)]
+mod colorless_mana_tests;
+#[cfg(test)]
 mod back_face_targets_tests;
 #[cfg(test)]
 mod cast_as_spell_tests;
@@ -165,6 +167,8 @@ mod dice_rules_tests;
 mod permission_caption_tests;
 #[cfg(test)]
 mod sideboard_tests;
+#[cfg(test)]
+mod exile_way_tests;
 #[cfg(test)]
 mod morph_tests;
 #[cfg(test)]
@@ -463,6 +467,8 @@ mod unsuspect_tests;
 #[cfg(test)]
 mod cant_become_suspected_tests;
 #[cfg(test)]
+mod cant_transform_tests;
+#[cfg(test)]
 mod renown_tests;
 #[cfg(test)]
 mod colorless_damage_source_tests;
@@ -508,7 +514,11 @@ mod day_night_event_tests;
 #[cfg(test)]
 mod discover_event_tests;
 #[cfg(test)]
+mod investigate_event_tests;
+#[cfg(test)]
 mod clash_tests;
+#[cfg(test)]
+mod vote_tests;
 #[cfg(test)]
 mod kinship_tests;
 #[cfg(test)]
@@ -764,6 +774,9 @@ pub(crate) struct FlashbackCast {
 pub(crate) struct Casting {
     pub player: PlayerId,
     pub spell: ObjectId,
+    /// Its caster may spend colorless mana as though it were mana of any color to cast it (`CastTerms::colorless_as_any_color`):
+    /// kept while it is being cast, for each payment of it and each judgment of what could pay for it.
+    pub colorless_as_any_color: bool,
 }
 
 /// An immediate mana ability's own declaration, final {T} cost and resolution boundaries (CR 605.3, 611.2b).
@@ -3526,7 +3539,7 @@ impl<'a> Cx<'a> {
 
     /// The creation text retained by a granted ability, replacement, prevention or lasting rule (CR 611.2c, 113.7a).
     pub(crate) fn granting_words(&self, source: ObjectId, kind: EffectKind) -> Words {
-        if matches!(kind, EffectKind::AddAbility(_) | EffectKind::Replacement { .. } | EffectKind::ReplacementRule { .. } | EffectKind::Prevention { .. } | EffectKind::LastingRule { .. }
+        if matches!(kind, EffectKind::AddAbility(_) | EffectKind::Enchant(_) | EffectKind::Replacement { .. } | EffectKind::ReplacementRule { .. } | EffectKind::Prevention { .. } | EffectKind::LastingRule { .. }
             | EffectKind::BlockRestriction { .. } | EffectKind::SpellCostChange { .. }) {
             Query::words(self, source)
         } else { Words::NONE }
@@ -4750,8 +4763,19 @@ impl cantrip_api::Game for Cx<'_> {
         self.instruction(|cx| ops::set_attack_target(cx, attacker, defender), |_| true);
     }
 
+    fn enter_combat_attacking(&mut self, creature: ObjectId, defender: Target) {
+        if self.s().attackers.iter().any(|a| a.id == creature) {
+            return;
+        }
+        self.instruction(|cx| ops::enter_attacking(cx, &[creature], defender), |_| true);
+    }
+
     fn create_token_copies_attacking_each(&mut self, copies: &[(Copiable, EntersAttacking)], controller: PlayerId, tapped: bool) -> Result<Vec<ObjectId>, Suspend> {
         ops::create_token_copies_attacking_each(self, copies, controller, tapped).map_err(|_| Suspend)
+    }
+
+    fn create_token_copies_blocking(&mut self, copies: &[(Copiable, ObjectId)], controller: PlayerId) -> Result<Vec<ObjectId>, Suspend> {
+        ops::create_token_copies_blocking(self, copies, controller).map_err(|_| Suspend)
     }
 
     fn become_blocked(&mut self, attacker: ObjectId) {
@@ -5175,8 +5199,26 @@ impl cantrip_api::Game for Cx<'_> {
         self.emit(Event::Discovered { player, n });
     }
 
+    fn investigated(&mut self, player: PlayerId) {
+        self.emit(Event::Investigated { player });
+    }
+
     fn clashed(&mut self, player: PlayerId, won: bool) {
         self.emit(Event::Clashed { player, won });
+    }
+
+    fn voting_finished(&mut self, player: PlayerId, with: u32, against: u32) {
+        self.emit(Event::VotingFinished { player, with, against });
+    }
+
+    fn additional_votes(&self, player: PlayerId) -> u32 {
+        let mut additional = 0;
+        permissions::each_play_rule(self, self.cards(), player, |_, rule| {
+            if let PlayRule::AdditionalVotes(n) = rule {
+                additional += u32::from(*n);
+            }
+        });
+        additional
     }
 
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool) {

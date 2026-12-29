@@ -1,0 +1,28 @@
+# Foratog with no Forest on the battlefield: Mox Emerald can pay the {G}, but there is no Forest to sacrifice and a Plains is none, so
+# the ability is refused (CR 602.2b, 118.3). The Foratog stays a 1/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Foratog
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Foratog.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+! Bot1.Battlefield.Foratog.Activate(Cost: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Foratog.Power = 1
+Bot1.Battlefield.Foratog.Toughness = 2

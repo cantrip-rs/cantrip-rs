@@ -1,0 +1,77 @@
+# Propagator Drone costs {1}{G}: refused with {W}{W}, and {W} is left over. Its {3}{G}, refused with five white mana,
+# makes an Eldrazi Spawn, which evolves for Memnite (greater power) and then for Shield Sphere (greater toughness); the
+# Drone, no token, gets nothing, and once it is dead the token evolves no more (CR 702.100a, 613.1f).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Propagator Drone
+Black Lotus
+Memnite
+Shield Sphere
+Mox Emerald
+Mox Jet
+Fatal Push
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Propagator Drone.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Propagator Drone.Cast
+? Bot1.Mana = {W}
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+? Bot1.Battlefield.Propagator Drone.Colors = (absent)
+! Bot1.Battlefield.Propagator Drone.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Propagator Drone.Activate
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+? Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Spawn Token.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Spawn Token.Counters.PlusOnePlusOne = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Propagator Drone)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Eldrazi Spawn Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Stack.Count = 0

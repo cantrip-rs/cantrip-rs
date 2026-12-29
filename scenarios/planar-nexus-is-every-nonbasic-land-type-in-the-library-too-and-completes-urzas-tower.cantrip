@@ -1,0 +1,42 @@
+# Planar Nexus is every nonbasic land type, a characteristic-defining ability that works in every zone (CR 604.3, 205.3i): Open
+# the Gates finds the second one in the library as a Gate card. With one on the battlefield, Urza's Tower controls a Mine and a
+# Power-Plant and adds {C}{C}{C} (the ruling of 2024-06-07). Its own mana: {C}, and {1}, {T} for any color.
+
+[Bot1 Deck]
+Planar Nexus
+Urza's Tower
+Mox Emerald
+Open the Gates
+Island x3
+Island
+Island
+Planar Nexus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Planar Nexus.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Open the Gates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Planar Nexus)
+[T3 Bot1.Main1]
+Bot1.Hand.Urza's Tower.Play
+Bot1.Battlefield.Urza's Tower.Activate
+? Bot1.Mana = {C}{C}{C}
+Bot1.Battlefield.Planar Nexus.Activate(Ability: Add {C})
+? Bot1.Mana = {C}{C}{C}{C}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Urza's Tower.Activate
+Bot1.Battlefield.Planar Nexus.Activate(Ability: any color; Color: Blue)
+? Bot1.Mana = {U}{C}{C}
+
+[Expect]
+Bot1.Battlefield.Planar Nexus.Types = Land
+Bot1.Battlefield.Planar Nexus.Subtypes = Cave; Desert; Gate; Lair; Locus; Mine; Planet; Power-Plant; Sphere; Tower; Town; Urza's

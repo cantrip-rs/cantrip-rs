@@ -1,0 +1,60 @@
+# Lonis, Genetics Expert: "Whenever you sacrifice a Clue, put a +1/+1 counter on another target creature you control" (CR 701.16, 115.1,
+# 603.3d). Turn 1: Lonis with three Moxen. Turn 3: Grizzly Bears enters, evolve puts a counter on Lonis and investigates once (a Clue).
+# Then Bot1 pays {2} for the Clue and sacrifices it, and the trigger's target is Grizzly Bears: Bears becomes 3/3 and Lonis keeps only
+# its evolve counter (2/3), since "another" excludes Lonis itself.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Lonis, Genetics Expert
+Grizzly Bears
+Forest
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lonis, Genetics Expert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Clue Token.Activate
+# The sacrifice is a cost, so the trigger goes on the stack above the Clue's ability. Grizzly Bears is the only creature it can
+# target (Lonis is the source, so "another" excludes it), so the engine chooses it without asking.
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Lonis, Genetics Expert.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Lonis, Genetics Expert.Power = 2

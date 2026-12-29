@@ -1,0 +1,39 @@
+# With no Plains it enters tapped (CR 614.1d). "You may reveal": Bot1 declines though Sol Ring, an artifact and so historic, is
+# among the five, and all five go to the bottom.
+
+[Bot1 Deck]
+Monumental Henge
+Black Lotus
+Mox Pearl
+Island x4
+Island
+Sol Ring
+Island
+Island
+Island
+Island
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Monumental Henge.Play
+? Bot1.Battlefield.Monumental Henge.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Monumental Henge.Activate(Ability: Look)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Sol Ring; Island; Island; Island; Island)
+
+[Expect]
+Bot1.Hand.Sol Ring = (absent)
+Bot1.Library.Count = 11

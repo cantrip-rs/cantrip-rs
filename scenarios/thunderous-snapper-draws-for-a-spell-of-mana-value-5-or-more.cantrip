@@ -1,0 +1,81 @@
+# Thunderous Snapper {G/U}{G/U}{G/U}{G/U} 4/4: "Whenever you cast a spell with mana value 5 or greater, draw a card"
+# (CR 202.3e: the X chosen counts). Paid with three green and one blue. Bot1's Fireball with X = 3 (mana value 4) draws
+# nothing and Bot2's Fireball with X = 4 draws Bot1 nothing; Bot1's Fireball with X = 4 (mana value 5) draws one.
+
+[Bot1 Deck]
+Thunderous Snapper
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Fireball
+Fireball
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Fireball
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thunderous Snapper.Cast
+Bot1.Pass
+? Bot1.Mana =
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireball.Cast(X: 3)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fireball.Cast(X: 4)
+Bot2.Target(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Hand.Count = 1
+Bot1.Hand.Fireball.Cast(X: 4)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+
+[Expect]
+Bot1.Battlefield.Thunderous Snapper.Power = 4
+Bot1.Battlefield.Thunderous Snapper.Colors = Blue; Green
+Bot1.Battlefield.Thunderous Snapper.Subtypes = Hydra; Turtle

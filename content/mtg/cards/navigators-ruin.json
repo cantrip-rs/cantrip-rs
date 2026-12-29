@@ -1,0 +1,6 @@
+{
+  "name": "Navigator's Ruin",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Raid — At the beginning of your end step, if you attacked this turn, target opponent mills four cards."
+}

@@ -1,0 +1,38 @@
+# Simoon ({R}{G}) with three players: Bot1 targets Bot3. Bot3's Ornithopter (0/2) is dealt 1; Bot2's and Bot1's own are dealt nothing.
+
+[Bot1 Deck]
+Simoon
+Mox Ruby
+Mox Emerald
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Simoon.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot3.Battlefield.Ornithopter.Damage = 1

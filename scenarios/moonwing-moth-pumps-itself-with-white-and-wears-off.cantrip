@@ -1,0 +1,46 @@
+# Moonwing Moth's {W} ability: this creature gets +0/+1 until end of turn (CR 611.2a). Cast on turn 1 with Black Lotus (white, {1}{W}{W}); on turn 3 a Plains
+# pays {W} and the Moth is 2/2. On turn 5 it is 2/1 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Moonwing Moth
+Plains
+Plains
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Moonwing Moth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Moonwing Moth.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moonwing Moth.Toughness = 2
+? Bot1.Battlefield.Moonwing Moth.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Moonwing Moth.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Moonwing Moth.Power = 2
+Bot1.Battlefield.Moonwing Moth.Toughness = 1

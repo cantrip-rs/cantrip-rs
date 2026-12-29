@@ -1,0 +1,6 @@
+{
+  "name": "Chatterstorm",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Create a 1/1 green Squirrel creature token.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)"
+}

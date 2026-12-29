@@ -1,0 +1,134 @@
+# Age of Ultron in a three-player game. Chapter I: "for each opponent, destroy up to one target nonartifact creature that player
+# controls". Bot2 and Bot3 each control an Ornithopter (an artifact creature, refused) and two Llanowar Elves; Bot1 takes one Elves
+# from each. Chapter II: one 2/2 Robot Villain for each of the two opponents. Chapter III: Bot1's two Robot Villains and its
+# Ornithopter gain deathtouch and a +1/+1 counter; the Saga is sacrificed after III.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Ornithopter
+Age of Ultron
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Ornithopter
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Ornithopter
+Forest
+Forest
+Forest
+Forest x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Battlefield.Forest.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Battlefield.Forest#1.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Age of Ultron.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves#1)
+Bot1.Target(Bot3.Battlefield.Llanowar Elves#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard.Count = 1
+? Bot3.Graveyard.Count = 1
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot3.Battlefield.Ornithopter.Power = 0
+[T10 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Age of Ultron.Counters.Lore = 2
+? Bot1.Battlefield.Robot Villain Token#1.Power = 2
+? Bot1.Battlefield.Robot Villain Token#2.Power = 2
+? Bot1.Battlefield.Count = 7
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Age of Ultron.Counters.Lore = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Robot Villain Token#1.Power = 3
+? Bot1.Battlefield.Robot Villain Token#1.Keywords = Deathtouch
+? Bot1.Battlefield.Ornithopter.Keywords = Deathtouch; Flying
+
+[Expect]
+Bot1.Battlefield.Age of Ultron = (absent)
+Bot1.Graveyard = Age of Ultron; Black Lotus
+Bot1.Battlefield.Robot Villain Token#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Robot Villain Token#2.Power = 3
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Graveyard = Llanowar Elves
+Bot3.Graveyard = Llanowar Elves
+Bot1.Battlefield.Count = 6
+Stack.Count = 0

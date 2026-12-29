@@ -1,0 +1,65 @@
+# Bot1's animated Mutavault dies and is exiled: the token is a land, an artifact and a creature, 1/1 with +2/+2. Artificial Evolution then
+# changes Golem to Goblin on that token, which is still a Food, so it keeps +2/+2 and trample.
+
+[Variant]
+Bot1: hand 13; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Brenard, Ginger Sculptor
+Mutavault
+Murder
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mutavault.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Brenard, Ginger Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Mutavault)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Mutavault
+? Bot1.Battlefield.Mutavault.Types = Land; Artifact; Creature
+? Bot1.Battlefield.Mutavault.Subtypes = Food; Golem
+? Bot1.Battlefield.Mutavault.Power = 3
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Mutavault)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Golem)
+Bot1.Modes(Goblin)
+
+[Expect]
+Bot1.Battlefield.Mutavault.Subtypes = Food; Goblin
+Bot1.Battlefield.Mutavault.Power = 3
+Bot1.Battlefield.Mutavault.Toughness = 3
+Bot1.Battlefield.Mutavault.Keywords = Trample

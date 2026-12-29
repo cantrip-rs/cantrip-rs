@@ -41,7 +41,8 @@ fn as_creature_enters_becomes_choice_enters(
                     .copy
                     .unwrap_or_else(|| q.copiable_values(entering.object))
                     .sized(1, 6)
-                    .with_subtype(Subtype::Wall)
+                    // A word of its text (CR 612.1), so what a text change made of it is what a copy of it has.
+                    .with_subtype(q.words(entering.object).subtype(Subtype::Wall))
                     .with_type(CardType::Artifact)
                     .with_type(CardType::Creature)
                     .with_keyword(Keyword::Defender)

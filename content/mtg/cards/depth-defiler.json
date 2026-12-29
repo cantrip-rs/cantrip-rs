@@ -1,0 +1,8 @@
+{
+  "name": "Depth Defiler",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Eldrazi",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Devoid (This card has no color.)\nKicker {C} (You may pay an additional {C} as you cast this spell.)\nWhen you cast this spell, choose one. If it was kicked, choose both instead.\n• Return target creature to its owner's hand.\n• Target player draws two cards, then discards a card."
+}

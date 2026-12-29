@@ -1,0 +1,39 @@
+# Train of Thought replicated with two blue sources (CR 107.4b, 702.56a): Island pays {U} for the replicate cost and Mox
+# Sapphire pays {U} for the spell, with Mox Ruby and a Mountain paying the generic parts. The replicate cost needs a blue
+# source, so the kicked cast is paid as printed. The copy resolves too: two cards are drawn.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Ruby
+Train of Thought
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Train of Thought.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Train of Thought
+Stack.Count = 0

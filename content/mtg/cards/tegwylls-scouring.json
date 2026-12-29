@@ -1,0 +1,6 @@
+{
+  "name": "Tegwyll's Scouring",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "You may cast this spell as though it had flash by tapping three untapped creatures you control with flying in addition to paying its other costs.\nDestroy all creatures. Create three 1/1 black Faerie Rogue creature tokens with flying."
+}

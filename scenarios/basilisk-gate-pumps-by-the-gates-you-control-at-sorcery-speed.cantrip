@@ -1,0 +1,53 @@
+# X is the Gates you control: Basilisk Gate and Manor Gate, 2; Bot2's two Gates don't count. Savannah Lions 2/1 is 4/3 until
+# end of turn. Refused in the upkeep with the mana there ("Activate only as a sorcery").
+
+[Bot1 Deck]
+Basilisk Gate
+Manor Gate
+Mox Pearl
+Mox Jet
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Manor Gate
+Manor Gate
+Island x20
+
+[Actions]
+Bot1.Hand.Basilisk Gate.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Manor Gate.Play
+Bot2.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Manor Gate.Play
+Bot1.Colors(Red)
+[T4 Bot2.Main1]
+Bot2.Hand.Manor Gate.Play
+Bot2.Colors(Red)
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Basilisk Gate.Activate(Ability: Target)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Basilisk Gate.Activate(Bot1.Battlefield.Savannah Lions; Ability: Target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Basilisk Gate.Activate(Ability: {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2

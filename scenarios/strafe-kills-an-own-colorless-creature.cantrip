@@ -1,0 +1,25 @@
+# Strafe ({R}): "target nonred creature" includes the caster's own creatures. Bot1's own Ornithopter (colorless 0/2) is the only
+# creature on the battlefield, and Strafe kills it: 3 damage is lethal for it. Bot2's life is not changed.
+
+[Bot1 Deck]
+Mox Ruby
+Ornithopter
+Strafe
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strafe.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Ornithopter; Strafe
+Bot2.Life = 20

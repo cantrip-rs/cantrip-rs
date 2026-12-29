@@ -1,0 +1,47 @@
+# Scattershot (CR 702.40a): Bot2's Lightning Bolt is cast in Bot1's upkeep, so it is a spell cast earlier this turn and
+# Scattershot makes one copy, aimed at the second Ornithopter. The Bolt deals 3 to Bot1 (20 to 17). Both Ornithopters take 1.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Scattershot
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Upkeep]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Scattershot.Cast(Bot2.Battlefield.Ornithopter#1)
+Bot1.Target(Bot2.Battlefield.Ornithopter#2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield.Ornithopter#1.Damage = 1
+Bot2.Battlefield.Ornithopter#2.Damage = 1
+Stack.Count = 0

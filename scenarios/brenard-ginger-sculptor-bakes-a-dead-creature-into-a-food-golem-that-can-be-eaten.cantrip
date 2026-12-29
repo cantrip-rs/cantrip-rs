@@ -1,0 +1,63 @@
+# Bot1's Grizzly Bears die and Bot1 exiles them: a copy enters that is 1/1, a Food and a Golem besides a Bear, and an artifact besides a
+# creature, still green (CR 707.9b). Brenard gives it +2/+2 once, though it is both a Food and a Golem, and trample. On turn 3 its Food
+# ability is paid with {2}, {T} and itself for 3 life; the token's own death makes nobody ask about exiling it.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Brenard, Ginger Sculptor
+Grizzly Bears
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Brenard, Ginger Sculptor.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.Token = true
+? Bot1.Battlefield.Grizzly Bears.Types = Creature; Artifact
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Food; Golem
+? Bot1.Battlefield.Grizzly Bears.Colors = Green
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Grizzly Bears.Activate
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Lightning Bolt

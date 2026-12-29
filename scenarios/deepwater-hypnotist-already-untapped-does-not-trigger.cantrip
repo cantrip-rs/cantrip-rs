@@ -1,0 +1,55 @@
+# Deepwater Hypnotist (as in its other scenario) never taps: it does not attack, so the untap step of turn 7 finds it untapped and
+# no Inspired trigger goes on the stack (CR 603.2: a trigger needs the event, and an untapped creature does not become untapped).
+# Bot3's Ornithopter still has its printed 0 power.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Deepwater Hypnotist
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Ruby
+Ornithopter
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deepwater Hypnotist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+? Bot3.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Turn = 7
+Bot3.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Deepwater Hypnotist.Tapped = false

@@ -1,0 +1,92 @@
+# Arni Slays the Troll with Grizzly Bears for Bot1 and Bot2's Llanowar Elves (1/1). Chapter I's second target, "up to one target creature
+# you don't control", could be the Elves, but Bot1 chooses none. Nothing fights, so the Elves stays a 1/1 and Bears
+# stays a 2/2 through chapter I (T5). Chapter II (T7) adds {R} and puts two +1/+1 counters on Bears (4/4); chapter III (T9) gains Bot1 4 life.
+
+[Bot1 Deck]
+Forest
+Mountain
+Grizzly Bears
+Arni Slays the Troll
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Arni Slays the Troll.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Arni Slays the Troll.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Arni Slays the Troll.Counters.Lore = 2
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot1.Battlefield.Arni Slays the Troll = (absent)
+? Bot1.Graveyard = Arni Slays the Troll
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Arni Slays the Troll = (absent)
+Bot1.Graveyard = Arni Slays the Troll
+Bot1.Life = 24
+Stack.Count = 0

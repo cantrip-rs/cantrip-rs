@@ -1,0 +1,38 @@
+# Shackles of Treachery ({2}{R}, sorcery) cast on turn 3 with Mountain, Mox Ruby and Mox Pearl. Its only creature target is Bot2's Memnite
+# (Bot2 cast it on turn 2), so the target is chosen for it. Bot1 gains control until end of turn, the Memnite is untapped, and it gains
+# haste: it is not summoning sick under Bot1. Its granted damage ability is not exercised here (see the equipment scenario).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Shackles of Treachery
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shackles of Treachery.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.SummoningSick = false
+? Bot1.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1

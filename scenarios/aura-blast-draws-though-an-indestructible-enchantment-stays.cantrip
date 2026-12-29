@@ -1,0 +1,35 @@
+# Aura Blast ({1}{W}, "Destroy target enchantment. Draw a card."): Bot2's Thassa, God of the Sea is indestructible and stays
+# (CR 702.12b). It is still a legal target, so the spell resolves and Bot1 draws: five Islands in hand become six.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Aura Blast
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Thassa, God of the Sea
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Thassa, God of the Sea.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Aura Blast.Cast(Bot2.Battlefield.Thassa, God of the Sea)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Aura Blast
+Bot2.Battlefield = Thassa, God of the Sea

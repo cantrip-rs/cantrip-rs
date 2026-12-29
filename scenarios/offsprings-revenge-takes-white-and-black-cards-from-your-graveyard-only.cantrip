@@ -1,0 +1,74 @@
+# Turn 3: white Savannah Lions. Turn 5: black Walking Corpse. Bot2's Raging Goblin in Bot2's graveyard is never a target, and on turn 7, with
+# no creature card left in Bot1's graveyard, the ability has no target and leaves the stack.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Offspring's Revenge
+Entomb x2
+Lightning Bolt
+Island x6
+Savannah Lions
+Walking Corpse
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Raging Goblin
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Savannah Lions)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Offspring's Revenge.Cast
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot2.Graveyard.Raging Goblin)
+Bot1.Target(Bot1.Graveyard.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 1
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Power = 1
+[T7 Bot1.BeginCombat]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Island; Raging Goblin
+Exile.Count = 2

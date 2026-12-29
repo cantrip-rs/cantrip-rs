@@ -2,19 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// A Vibranium artifact token: "They're artifacts with indestructible and '{T}: Add {C}. This mana can't be spent to cast a
-/// nonartifact spell.'" (the mana restriction is as Powerstone's, CR 106.6, 111.10w).
-static VIBRANIUM: CardDef = CardDef {
-    types: TypeSet::of(&[CardType::Artifact]),
-    keywords: Keywords::of(&[Keyword::Indestructible]),
-    abilities: &[mana_ability(TAP, add_n(Mana::C, 1).only_for(ManaRestriction::NotNonartifactSpells), "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")],
-    text: "Indestructible\n{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",
-    ..token!(Vibranium)
-};
-
 /// "When this artifact enters, create two tapped Vibranium tokens." They are predefined tokens (CR 111.10w).
 fn create_two_tapped_vibranium(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_by_rule(g, item.controller, &VIBRANIUM, 2, true)?;
+    tokens::create_by_rule(g, item.controller, &tokens::VIBRANIUM, 2, true)?;
     Ok(())
 }
 
@@ -32,4 +22,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::SHURIS_FABRICATOR
 };
 
-pub static EXTRA: &[&CardDef] = &[&VIBRANIUM];
+pub static EXTRA: &[&CardDef] = &[&tokens::VIBRANIUM];

@@ -1,0 +1,29 @@
+# "Any number of" includes none: Bot1 chooses no token for chapter III, on turn 5.
+
+[Bot1 Deck]
+Gleemox x3
+Battle for Bretagard
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Battle for Bretagard.Cast
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Human Warrior Token#2 = (absent)
+Bot1.Battlefield.Elf Warrior Token.Token = true
+Bot1.Battlefield.Elf Warrior Token#2 = (absent)

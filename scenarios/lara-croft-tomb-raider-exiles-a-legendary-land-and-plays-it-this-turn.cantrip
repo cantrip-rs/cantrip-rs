@@ -1,0 +1,66 @@
+# Lara Croft, Tomb Raider attacks and exiles Karakas, a legendary land card, from Bot1's graveyard with a discovery counter: Bot1 plays it after combat. Island, no legendary card,
+# and Isamaru, a legendary creature card, are no targets. "Raid": as combat ends Bot1 creates a Treasure.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lara Croft, Tomb Raider
+Faithless Looting
+Karakas
+Island
+Isamaru, Hound of Konda
+Faithless Looting
+Gleemox
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Karakas; Isamaru, Hound of Konda)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lara Croft, Tomb Raider.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Lara Croft, Tomb Raider
+[T5 Bot1.Main1]
+Bot1.Attack(Lara Croft, Tomb Raider > Bot2)
+! Bot1.Target(Bot1.Graveyard.Isamaru, Hound of Konda)
+! Bot1.Target(Bot1.Graveyard.Faithless Looting)
+Bot1.Target(Bot1.Graveyard.Karakas)
+Bot1.Pass
+Bot2.Pass
+? Exile = Karakas
+[T5 Bot1.EndCombat]
+? Stack.Count = 1
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Lara Croft, Tomb Raider
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Lara Croft, Tomb Raider; Treasure Token
+[T5 Bot1.Main2]
+Bot1.Exile.Karakas.Play
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Exile =
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Lara Croft, Tomb Raider; Treasure Token; Karakas

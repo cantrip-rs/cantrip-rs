@@ -1,0 +1,55 @@
+# Siege of Towers replicated twice (CR 702.56a): {1}{R} and {1}{R} twice more, paid with five Moxen and the first
+# Mountain. The original targets that Mountain; the copies get new targets (CR 707.10c), Bot2's Stomping Ground, a
+# nonbasic land with the Mountain subtype, and Bot1's second Mountain. A replicate cost needs {R} of its own: Mox Ruby
+# and the Mountains are the only red sources.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Siege of Towers
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Stomping Ground
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Stomping Ground.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Siege of Towers.Cast(Bot1.Battlefield.Mountain#1; Kicked: 2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Target(Bot2.Battlefield.Stomping Ground)
+? Bot1.Mana =
+Bot1.Target(Bot1.Battlefield.Mountain#2)
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Stomping Ground.Power = 3
+? Bot2.Battlefield.Stomping Ground.Toughness = 1
+? Bot2.Battlefield.Stomping Ground.Types = Land; Creature
+? Bot2.Battlefield.Stomping Ground.Subtypes = Forest; Mountain
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mountain#1.Power = 3
+Bot1.Battlefield.Mountain#2.Power = 3
+Bot1.Battlefield.Mountain#3.Types = Land
+Bot1.Graveyard = Siege of Towers

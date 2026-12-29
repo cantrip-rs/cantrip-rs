@@ -1,0 +1,70 @@
+# Osgood and the nonlegendary token of it are both on the battlefield (no legend rule). On turn 3 the {C}{C} of the two can't help to cast Grizzly Bears,
+# though {G} is there. "Paradox": Strike It Rich cast from hand makes no Clue, and its flashback from the graveyard on turn 5 makes one for each Osgood. On
+# turn 7 their {C}{C} pays for a Clue's ability, an artifact's.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Osgood, Operation Double
+Strike It Rich
+Mountain
+Grizzly Bears
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Osgood, Operation Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Osgood, Operation Double; Osgood, Operation Double
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Osgood, Operation Double; Osgood, Operation Double; Treasure Token
+Bot1.Battlefield.Osgood, Operation Double#1.Activate
+Bot1.Battlefield.Osgood, Operation Double#2.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Green)
+? Bot1.Mana = {G} {C}{C} (ArtifactSpellsOrAbilities)
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Graveyard.Strike It Rich.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Strike It Rich
+? Bot1.Battlefield = Gleemox; Osgood, Operation Double; Osgood, Operation Double; Mountain; Mountain; Treasure Token; Clue Token; Clue Token
+[T7 Bot1.Main1]
+? Bot1.Hand = Grizzly Bears; Forest; Forest; Forest
+Bot1.Battlefield.Osgood, Operation Double#1.Activate
+Bot1.Battlefield.Osgood, Operation Double#2.Activate
+Bot1.Battlefield.Clue Token#1.Activate
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Hand = Grizzly Bears; Forest; Forest; Forest; Forest
+Bot1.Battlefield = Gleemox; Osgood, Operation Double; Osgood, Operation Double; Mountain; Mountain; Treasure Token; Clue Token

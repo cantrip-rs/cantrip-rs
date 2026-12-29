@@ -1,0 +1,51 @@
+# Servant of Tymaret's regeneration ({2}{B}): Black Lotus and Mox Jet are cast on turn 1 (Swamp played too). On turn 3 the Lotus pays for the
+# Servant (Swamp played, Lotus activated for black), leaving Mox Jet and two Swamps untapped. On turn 4 Bot2's Lightning Bolt (3 damage) is
+# answered by regeneration paid with those three sources, so the Servant survives and is tapped (CR 701.19a, 614.8).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Servant of Tymaret
+Swamp x2
+Island x2
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Servant of Tymaret.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Servant of Tymaret)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Servant of Tymaret.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Servant of Tymaret.Power = 1
+Bot1.Battlefield.Servant of Tymaret.Tapped = true
+Bot2.Life = 20
+Bot1.Life = 20

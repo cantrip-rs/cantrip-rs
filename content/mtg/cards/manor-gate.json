@@ -1,0 +1,5 @@
+{
+  "name": "Manor Gate",
+  "type": "Land — Gate",
+  "oracleText": "This land enters tapped.\nAs this land enters, choose a color other than green.\n{T}: Add {G} or one mana of the chosen color."
+}

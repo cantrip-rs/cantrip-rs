@@ -8,11 +8,6 @@ fn mill_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// “Target creature or planeswalker card in your graveyard” (CR 115.1).
-fn creature_or_planeswalker_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::card_in_your_graveyard(q, asker, t, &[CardType::Creature, CardType::Planeswalker])
-}
-
 /// Return the targeted card under your control (CR 110.2a), then put a +1/+1 counter on Liliana.
 fn return_permanent_and_grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::return_first_target_to_battlefield(g, item)?;
@@ -34,7 +29,7 @@ pub static CARD: CardDef = CardDef {
             return_permanent_and_grow,
             "Exhaust — {5}{B}: Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter on Liliana. Activate only as a sorcery. (Activate each exhaust ability only once.)",
         )
-        .targets(&[target(creature_or_planeswalker_card_in_your_graveyard)])
+        .targets(&[targets::CREATURE_OR_PLANESWALKER_CARD_IN_YOUR_GRAVEYARD])
         .sorcery_speed()
         .exhaust(),
     ],

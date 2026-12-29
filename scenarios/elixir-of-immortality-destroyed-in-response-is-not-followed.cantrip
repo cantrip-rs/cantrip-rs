@@ -1,0 +1,55 @@
+# Bot2 activates Bot1's Elixir of Immortality, and Bot1 Disenchants it in response. It is in Bot1's graveyard, not Bot2's, so it
+# stays there: Bot2 gains 5 and shuffles only its own graveyard into its library, and Bot1's library is shuffled though no card
+# of it went in (the 2011 ruling, CR 701.24c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Elixir of Immortality
+Harmless Offering
+Mox Pearl
+Mox Emerald
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Elixir of Immortality.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Elixir of Immortality)
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Elixir of Immortality.Activate
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disenchant.Cast(Elixir of Immortality)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 25
+Bot2.Graveyard =
+Bot1.Graveyard = Disenchant; Elixir of Immortality; Harmless Offering; Black Lotus
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1

@@ -1,0 +1,53 @@
+# Dragonlord Silumgar takes Grizzly Bears; an artifact that is no creature is no legal target. Bot2 takes Silumgar with
+# Act of Treason: Bot1 no longer controls it, so the Bears go back (CR 611.2b), and they stay when Silumgar returns to
+# Bot1.
+
+[Bot1 Deck]
+Black Lotus x2
+Dragonlord Silumgar
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Black Lotus
+Act of Treason
+Memnite
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dragonlord Silumgar.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Dragonlord Silumgar)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dragonlord Silumgar.Power = 3
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Dragonlord Silumgar.Keywords = Deathtouch; Flying
+Bot2.Battlefield.Grizzly Bears.Power = 2

@@ -1,0 +1,40 @@
+# Cast Down ({1}{B}, "Destroy target nonlegendary creature.") destroys an opponent's Llanowar Elves, paid with Mox Jet and Mox Emerald.
+# Refused: Bot2's Agent Maria Hill, which is legendary.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Cast Down
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Agent Maria Hill
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Agent Maria Hill.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Cast Down.Cast(Bot2.Battlefield.Agent Maria Hill)
+Bot1.Hand.Cast Down.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield = Plains; Mox Emerald; Agent Maria Hill
+Bot1.Graveyard = Cast Down

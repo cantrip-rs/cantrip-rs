@@ -1,0 +1,70 @@
+# There and Back Again with no target and no creature: the Ring still tempts Bot1. Magical Hack changes its "Mountain" to "Island", so chapter II
+# finds Island and not Mountain. Bot2 murders Smaug on turn 8: fourteen Treasures for Bot1, no more.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+There and Back Again
+Magical Hack
+Forest x6
+Mountain
+Island
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.There and Back Again.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.RingTempted = 1
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(There and Back Again)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Island)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mountain)
+Bot1.Search(Island)
+? Bot1.Battlefield = Gleemox; Gleemox; There and Back Again; Island
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Island; Smaug
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Smaug)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Treasure Token#14.Types = Artifact
+Bot1.Battlefield.Treasure Token#14.Tapped = false
+Bot1.Battlefield.Treasure Token#15 = (absent)

@@ -1,0 +1,6 @@
+{
+  "name": "Swelter",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Swelter deals 2 damage to each of two target creatures."
+}

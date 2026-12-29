@@ -1,0 +1,6 @@
+{
+  "name": "Inspirit",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Untap target creature. It gets +2/+4 until end of turn."
+}

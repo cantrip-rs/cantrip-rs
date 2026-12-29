@@ -1,0 +1,47 @@
+# The other half of Midnight Crusader Shuttle's villainous choice (CR 701.55a): Bot2 sacrifices a creature of its own choice,
+# Grizzly Bears, and keeps Shivan Dragon. Only the Shuttle deals damage: Bot2 goes to 17.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Midnight Crusader Shuttle
+Hill Giant
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Shivan Dragon
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Midnight Crusader Shuttle.Cast(Ability: Without paying)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Shivan Dragon.Cast(Ability: Without paying)
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Midnight Crusader Shuttle.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Midnight Crusader Shuttle > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Sacrifice a creature of your choice)
+Bot2.Choose(Grizzly Bears)
+? Bot2.Graveyard = Grizzly Bears
+? Combat.Attackers = Midnight Crusader Shuttle > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot2.Battlefield = Omniscience; Shivan Dragon

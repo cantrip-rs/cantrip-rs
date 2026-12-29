@@ -1,0 +1,6 @@
+{
+  "name": "Delete",
+  "manaCost": "{X}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Delete deals X damage to each nonartifact creature and each player."
+}

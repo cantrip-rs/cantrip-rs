@@ -1,0 +1,6 @@
+{
+  "name": "Ruin in Their Wake",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Devoid (This card has no color.)\nSearch your library for a basic land card and reveal it. You may put that card onto the battlefield tapped if you control a land named Wastes. Otherwise, put that card into your hand. Then shuffle."
+}

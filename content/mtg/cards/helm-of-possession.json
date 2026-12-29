@@ -1,0 +1,6 @@
+{
+  "name": "Helm of Possession",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "You may choose not to untap this artifact during your untap step.\n{2}, {T}, Sacrifice a creature: Gain control of target creature for as long as you control this artifact and this artifact remains tapped."
+}

@@ -1,0 +1,53 @@
+# The only other creature is Black Knight (protection from white), which Holy Strength can't enchant. They must all go
+# to one creature, so neither is attached: Holy Strength is put into its owner's graveyard (CR 704.5m) and Bone Saw
+# stays, under Bot1's control, unattached.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Fumble
+Mox Jet
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Holy Strength
+Bone Saw
+Black Lotus
+Black Knight
+Forest
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Bone Saw.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+Bot2.Battlefield.Bone Saw.Activate(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fumble.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Memnite.Power = 1
+Bot2.Battlefield.Black Knight.Power = 2
+Bot2.Graveyard = Holy Strength; Black Lotus
+Bot1.Battlefield.Bone Saw.Tapped = false

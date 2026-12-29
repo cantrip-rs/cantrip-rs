@@ -1,0 +1,8 @@
+{
+  "name": "Marionette Master",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Human Artificer",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Fabricate 3 (When this creature enters, put three +1/+1 counters on it or create three 1/1 colorless Servo artifact creature tokens.)\nWhenever an artifact you control is put into a graveyard from the battlefield, target opponent loses life equal to this creature's power."
+}

@@ -1,0 +1,26 @@
+# Survive the Night targets a creature: Bot1's own Mox Jet is an artifact, not a creature, so the cast is refused and no Clue is made.
+
+[Bot1 Deck]
+Survive the Night
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Survive the Night.Cast(Bot1.Battlefield.Mox Jet)
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)

@@ -1,0 +1,39 @@
+# Billiard Room: {4}, {T}: Investigate (CR 701.16a) makes one Clue for its controller. Bot1 plays the land and casts four Moxen on turn 1
+# (they are not tapped), then on turn 3 taps them for four mana and pays {4} with the land untapped: one Clue appears and the land is tapped.
+
+[Bot1 Deck]
+Billiard Room
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Billiard Room.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Billiard Room.Activate(Ability: Investigate)
+? Bot1.Battlefield.Billiard Room.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Billiard Room.Tapped = true

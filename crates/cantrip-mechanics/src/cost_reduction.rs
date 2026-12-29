@@ -145,6 +145,16 @@ pub fn first_spell_you_cast_this_turn(q: &dyn Query, spell: ObjectId, player: Pl
     kind(&q.chars(spell)) && !q.history().casts_by(player).any(|c| c.spell != spell && kind(&c.chars(q)))
 }
 
+/// Whether `spell` is the first spell with {X} in its mana cost `player` casts this turn (CR 107.3, 202.1, 601.2i): its mana
+/// cost has {X}, whatever was chosen for it, and no other spell they cast this turn had one - before the source came to the
+/// battlefield included (the rulings). An earlier spell is judged by its cost as it was cast (`Cast::chars`), not by what its
+/// card is once it has left the stack. Lattice Library, Nev, the Practical Dean, Owlin Spiralmancer and Zimone, Infinite
+/// Analyst print it.
+pub fn first_spell_with_x_you_cast_this_turn(q: &dyn Query, spell: ObjectId, player: PlayerId) -> bool {
+    let has_x = |id: ObjectId, chars: &Chars| mana_cost_of(&|card| q.card(card), q.obj(id), chars).x > 0;
+    has_x(spell, &q.chars(spell)) && !q.history().casts_by(player).any(|c| c.spell != spell && has_x(c.spell, &c.chars(q)))
+}
+
 /// "The first [kind] spell you cast each turn costs {`amount`} less to cast" (CR 601.2f, 118.7): up to that much generic mana of its
 /// total cost, after any increases; never a colored symbol, and not the mana cost or mana value of the spell. For the source's
 /// controller's spells only. Radagast of Rhosgobel (creature, {2}) and Serah Farron (legendary creature, {2}) print it.
@@ -270,6 +280,16 @@ pub fn half_your_life(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> 
 /// (CR 118.7a). Focus the Mind ({2}) and Gigastorm Titan ({3}) print it.
 pub fn less_if_you_cast_another_spell_this_turn<const N: u8>(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
     if q.history().casts_by(player).next().is_some() { CostDelta::less(N as u32) } else { CostDelta::NONE }
+}
+
+/// "The next spell you cast this turn costs {X} less to cast", X the number the effect fixed as it was made (CR 611.2a, 118.7a;
+/// `Query::replacement_value`): the `change` of a `LastingCostChange`, about spells only. Which spell is next is its `next`'s to say.
+/// Elminster (the cards looked at while scrying) and Mutated Cultist (the counters removed) print it.
+pub fn spells_cost_less_by_the_number_fixed(q: &dyn Query, _: ObjectId, _: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    match costed {
+        Costed::Spell(_) => CostDelta::less(q.replacement_value()),
+        _ => CostDelta::NONE,
+    }
 }
 
 /// "The second spell you cast each turn costs {N} less to cast" (CR 601.2f, 118.7a, 601.2i): the controller's own spells only,

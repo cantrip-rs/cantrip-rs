@@ -1,0 +1,50 @@
+# With a Wastes Bot1 chooses: the first Forest goes onto the battlefield tapped, the second into its hand, and the third
+# time nothing is found (CR 608.2d, 701.23b).
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Wastes
+Ruin in Their Wake
+Ruin in Their Wake
+Ruin in Their Wake
+Swamp
+Black Lotus
+Forest
+Forest
+Forest
+Wasteland x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Ruin in Their Wake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Accept
+? Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ruin in Their Wake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Decline
+? Bot1.Hand = Forest; Ruin in Their Wake; Swamp
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ruin in Their Wake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Wastes
+Bot1.Hand.Count = 3

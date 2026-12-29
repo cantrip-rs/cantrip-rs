@@ -1,0 +1,34 @@
+# Prowling Serpopard can't be countered and enters the battlefield, but Ionize still deals 2 to its controller.
+
+[Bot1 Deck]
+Gleemox x3
+Ionize
+Mountain x13
+
+[Bot2 Deck]
+Gleemox x3
+Prowling Serpopard
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Prowling Serpopard.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ionize.Cast(Stack.Prowling Serpopard)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Prowling Serpopard.Damage = 0
+Bot1.Graveyard = Ionize

@@ -33,11 +33,7 @@ fn attacking_creature_you_control_dies_unless_done(q: &dyn Query, me: &Asker, ev
     if done_this_turn(q, me) {
         return None;
     }
-    triggers::creature_you_control_dies(q, me, event)?;
-    match event {
-        Event::ZoneChange { old, .. } if q.was_attacking(*old) => Fired::about(Target::Object(*old)),
-        _ => None,
-    }
+    triggers::attacking_creature_you_control_dies(q, me, event)
 }
 
 /// "You may return one of them ... Do this only once each turn" (CR 603.2h, 608.2d): among those whose card is still where it

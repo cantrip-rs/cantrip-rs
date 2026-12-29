@@ -1,0 +1,45 @@
+# Bot2's Gonti, Lord of Luxury exiles Memnite from Bot1's library and Bot2 casts it. Ionize counters it: Bot2, its controller, is
+# dealt 2, and Bot1, its owner, nothing (CR 608.2h).
+
+[Bot1 Deck]
+Gleemox x3
+Ionize
+Mountain x3
+Memnite
+Mountain x10
+
+[Bot2 Deck]
+Gleemox x4
+Gonti, Lord of Luxury
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Gonti, Lord of Luxury.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Exile.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ionize.Cast(Stack.Memnite)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Graveyard = Ionize; Memnite

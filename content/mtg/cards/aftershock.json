@@ -1,0 +1,6 @@
+{
+  "name": "Aftershock",
+  "manaCost": "{2}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact, creature, or land. Aftershock deals 3 damage to you."
+}

@@ -700,6 +700,19 @@ impl Hybrids {
         self.kind_count() == 0
     }
 
+    /// Whether one of them has `mana` for a half.
+    pub const fn has_half(&self, mana: Mana) -> bool {
+        let mut i = 0;
+        while i < self.kind_count() {
+            let (a, b) = HYBRID[self.kind_at(i)];
+            if a as u8 == mana as u8 || b as u8 == mana as u8 {
+                return true;
+            }
+            i += 1;
+        }
+        false
+    }
+
     /// Each kind it has, in its order, with how many: a kind as the two types that pay it, as `HYBRID` writes them.
     pub fn kinds(&self) -> impl Iterator<Item = ((Mana, Mana), u32)> + '_ {
         (0..self.kind_count()).map(|i| (HYBRID[self.kind_at(i)], self.counts[i]))

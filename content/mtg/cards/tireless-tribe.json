@@ -1,0 +1,8 @@
+{
+  "name": "Tireless Tribe",
+  "manaCost": "{W}",
+  "type": "Creature — Human Nomad",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Discard a card: This creature gets +0/+4 until end of turn."
+}

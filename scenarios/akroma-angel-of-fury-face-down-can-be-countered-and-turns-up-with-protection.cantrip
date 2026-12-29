@@ -1,0 +1,81 @@
+# Akroma cast face down for {3} is countered by Counterspell (the 2021 ruling). The second, cast face down, has no
+# protection: Bot2's blue Jump targets it. Turned face up for {3}{R}{R}{R} she has it, and Unsummon can't target her (CR
+# 702.37e, 708.2a, 702.16b).
+
+[Bot1 Deck]
+Akroma, Angel of Fury
+Akroma, Angel of Fury
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Unsummon
+Mox Sapphire
+Jump
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akroma, Angel of Fury.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Akroma, Angel of Fury
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akroma, Angel of Fury.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jump.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield..Keywords = Flying
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+[T6 Bot2.Main1]
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Akroma, Angel of Fury)
+
+[Expect]
+Bot1.Battlefield.Akroma, Angel of Fury.Power = 6
+Bot1.Battlefield.Akroma, Angel of Fury.Keywords = CantBeCountered; Flying; Morph; Trample

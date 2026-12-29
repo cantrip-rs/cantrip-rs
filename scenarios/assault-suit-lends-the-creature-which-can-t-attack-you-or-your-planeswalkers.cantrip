@@ -1,0 +1,60 @@
+# Equipped Ornithopter is 2/4 with haste and attacks on the turn it entered. At Bot2's upkeep Bot1 lets Bot2 gain
+# control of it: it is untapped, and it can attack Bot3 but neither Bot1 nor Bot1's Wrenn and Six (CR 508.1c). It is
+# Bot1's again after the turn. At Bot3's upkeep Bot1 declines and keeps it.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Assault Suit
+Ornithopter
+Wrenn and Six
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Assault Suit.Cast
+Bot1.Battlefield.Assault Suit.Activate(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Attack(Ornithopter > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Accept
+[T2 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = false
+? Bot2.Battlefield.Ornithopter.Keywords = Flying; Haste
+! Bot2.Attack(Ornithopter > Bot1)
+! Bot2.Attack(Ornithopter > Bot1.Battlefield.Wrenn and Six)
+Bot2.Attack(Ornithopter > Bot3)
+[T2 Bot2.Main2]
+? Bot3.Life = 18
+? Bot1.Battlefield.Assault Suit.Tapped = false
+[T3 Bot3.Upkeep]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Decline
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+
+[Expect]
+Bot1.Life = 20

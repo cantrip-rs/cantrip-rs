@@ -1,0 +1,40 @@
+# Galvanic Relay storm (CR 702.40a): on turn 1 Bot1 casts three Moxen first, so Galvanic Relay has three copies. The original and the
+# copies each exile the top card of the library: four cards (a Mountain and three Islands) leave a library of 21 for 17.
+
+[Bot1 Deck]
+Galvanic Relay
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Galvanic Relay.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 4
+Bot1.Library.Count = 17
+Bot1.Graveyard = Galvanic Relay

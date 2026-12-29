@@ -1,0 +1,45 @@
+# Gale Force ({4}{G}): refused with four mana (Mox Emerald, Mox Ruby, Mox Sapphire, Mox Jet). Mox Pearl stays in hand, so no fifth source is
+# on the battlefield. The Ornithopter survives, and Gale Force stays in hand. Bot2 has the Ornithopter (flying) and the Monastery Swiftspear, with no damage on either.
+
+[Bot1 Deck]
+Gale Force
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Gale Force.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Battlefield.Monastery Swiftspear.Damage = 0
+Bot2.Life = 20
+Bot1.Hand = Gale Force; Mox Pearl; Island; Island

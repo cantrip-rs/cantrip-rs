@@ -1,0 +1,48 @@
+# Artificial Evolution changes Human to Bear in Katilda's text (CR 612.1): Grizzly Bears taps for {G}, its own color, and Elite
+# Vanguard, a Human, no longer has the ability.
+
+[Bot1 Deck]
+Black Lotus
+Katilda, Dawnhart Prime
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Mox Sapphire
+Artificial Evolution
+Elite Vanguard
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Katilda, Dawnhart Prime.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Katilda, Dawnhart Prime)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Elite Vanguard.Activate
+Bot1.Battlefield.Grizzly Bears.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Tapped = true

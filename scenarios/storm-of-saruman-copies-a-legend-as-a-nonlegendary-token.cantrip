@@ -1,0 +1,52 @@
+# Storm of Saruman: "Whenever you cast your second spell each turn, copy it, except the copy isn't legendary" (CR 707.9b,
+# 707.10f). Turn 3: Ornithopter is the first spell; Talrand, the second, is copied and the copy becomes a token that is
+# not legendary, so the legend rule takes neither.
+
+[Bot1 Deck]
+Storm of Saruman
+Black Lotus x3
+Mox Sapphire
+Ornithopter
+Talrand, Sky Summoner
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Hand.Storm of Saruman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Talrand, Sky Summoner.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Ornithopter; Storm of Saruman; Talrand, Sky Summoner; Talrand, Sky Summoner
+Stack.Count = 0

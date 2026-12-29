@@ -1,0 +1,48 @@
+# Chapter III has resolved (T5) when Bot1 casts Act of Treason on Bot2's Llanowar Elves. The Elf attacks, and though Bot1 did not control it
+# as the chapter resolved, the ability triggers (ruling 2021-02-05). It resolves before blockers are declared: Memnite gets -1/-1 and
+# dies, so nothing blocks, and Bot2 takes 1 (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Harald Unites the Elves
+Act of Treason
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Llanowar Elves
+Memnite
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Llanowar Elves)
+Bot1.Hand.Harald Unites the Elves.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harald Unites the Elves = (absent)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Without paying)
+Bot1.Attack(Llanowar Elves > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot2.Graveyard.Memnite.Power = 1

@@ -1,0 +1,36 @@
+# The text says "target creature": Bot1 may choose its own Viscera Seer, and Bot2 keeps Memnite.
+
+[Bot1 Deck]
+Black Lotus x2
+Keiga, the Tide Star
+Mox Jet
+Viscera Seer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Keiga, the Tide Star.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Keiga, the Tide Star)
+Bot1.Target(Bot1.Battlefield.Viscera Seer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Viscera Seer.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Keiga, the Tide Star.Power = 5

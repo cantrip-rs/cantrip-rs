@@ -1,0 +1,6 @@
+{
+  "name": "Tower of Calamities",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{8}, {T}: This artifact deals 12 damage to target creature."
+}

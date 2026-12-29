@@ -1,0 +1,6 @@
+{
+  "name": "Congregate",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Target player gains 2 life for each creature on the battlefield."
+}

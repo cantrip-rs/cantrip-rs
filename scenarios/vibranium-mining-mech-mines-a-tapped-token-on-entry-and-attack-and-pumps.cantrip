@@ -1,0 +1,75 @@
+# Vibranium Mining Mech: "Whenever this Vehicle enters or attacks, create a tapped Vibranium token." and "{2}: This Vehicle gets
+# +1/+0 until end of turn." (CR 111.10w, 106.6, 611.2a). One token on entry and one on the attack, both tapped. The tokens' mana
+# may pay the Mech's ability, not Grizzly Bears, a nonartifact spell: its {C} is left in the pool. The +1/+0 ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Vibranium Mining Mech
+Grizzly Bears
+Grizzly Bears
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vibranium Mining Mech.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vibranium Token.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vibranium Mining Mech.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Vibranium Mining Mech > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vibranium Token#1.Tapped = false
+? Bot1.Battlefield.Vibranium Token#2.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Vibranium Token#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {C} (NotNonartifactSpells)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vibranium Mining Mech.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vibranium Mining Mech.Activate(Ability: +1/+0)
+Bot1.Battlefield.Vibranium Token#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vibranium Mining Mech.Power = 7
+[T7 Bot1.Main1]
+Bot1.Battlefield.Vibranium Mining Mech.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vibranium Mining Mech.Power = 6
+Bot2.Life = 14
+Bot1.Battlefield.Count = 8

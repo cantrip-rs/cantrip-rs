@@ -1,0 +1,46 @@
+# Crystal Skull, Isu Spyglass: historic cards from the top of the library (CR 700.6). On turn 1 a Plains is on top and can't be
+# played. After it is drawn, Ancient Den (an artifact land) is played from the top and uses the land drop; then Memnite (an
+# artifact) is cast from the top, and Grizzly Bears under it is not offered. Bot1 may look at the top
+# card any time. The Skull taps for {U}.
+
+[Bot1 Deck]
+Black Lotus
+Crystal Skull, Isu Spyglass
+Mox Sapphire
+Island
+Island
+Island
+Island
+Plains
+Ancient Den
+Memnite
+Grizzly Bears
+Forest x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Crystal Skull, Isu Spyglass.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Library.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Crystal Skull, Isu Spyglass.Activate
+? Bot1.Mana = {U}
+Bot1.Library.Ancient Den.Play
+! Bot1.Hand.Island.Play
+Bot1.Library.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Library.Grizzly Bears.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Ancient Den; Crystal Skull, Isu Spyglass; Memnite; Mox Sapphire
+Bot1.Library.Top = Grizzly Bears
+Bot1.MayLookAtLibraryTop = true

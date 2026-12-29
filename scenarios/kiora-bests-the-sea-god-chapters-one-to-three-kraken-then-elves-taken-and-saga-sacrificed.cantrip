@@ -1,0 +1,137 @@
+# Kiora Bests the Sea God cast on T13 by Bot1 with seven lands (Island x2, Forest x5; Bot1 plays one land a turn from T1). Chapter I
+# (T13): Bot1 creates an 8/8 Kraken with hexproof. Chapter II (T15, after the draw step): Bot2 is the only opponent, so it is the
+# target; Bot2's Llanowar Elves (cast on T2) is tapped and held through Bot2's next untap step (T16). Chapter III (T17): Bot1 gains
+# control of Llanowar Elves and untaps it. The Saga is sacrificed after III.
+# Bot1 opening hand: Island, Island, Forest, Forest, Forest, Forest, Kiora Bests the Sea God.
+
+[Bot1 Deck]
+Island
+Island
+Forest
+Forest
+Forest
+Forest
+Kiora Bests the Sea God
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Kiora Bests the Sea God.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kraken Token.Power = 8
+? Bot1.Battlefield.Kraken Token.Toughness = 8
+? Bot1.Battlefield.Kraken Token.Colors = Blue
+? Bot1.Battlefield.Kraken Token.Keywords = Hexproof
+? Bot1.Battlefield.Kiora Bests the Sea God.Counters.Lore = 1
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Battlefield.Kiora Bests the Sea God.Counters.Lore = 2
+[T16 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Main1]
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot2.Battlefield.Llanowar Elves = (absent)
+? Bot1.Battlefield.Kiora Bests the Sea God = (absent)
+? Bot1.Graveyard = Kiora Bests the Sea God
+
+[Expect]
+Bot1.Battlefield.Kraken Token.Power = 8
+Bot1.Battlefield.Kiora Bests the Sea God = (absent)
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Graveyard = Kiora Bests the Sea God

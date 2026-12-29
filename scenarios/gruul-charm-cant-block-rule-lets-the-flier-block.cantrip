@@ -1,0 +1,46 @@
+# Gruul Charm's first mode: creatures without flying can't block this turn (CR 509.1b, 611.2c). Bot2's Phyrexian Walker has no
+# flying and is refused as a blocker; its Ornithopter has flying and blocks Bot1's Memnite. The rule ends with the
+# turn: on turn 5 the Walker blocks the Memnite.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Gruul Charm
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gruul Charm.Cast
+Bot1.Modes(Creatures without flying can't block this turn.)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Phyrexian Walker.LastingRules = Creatures without flying can't block this turn.
+? Bot2.Battlefield.Ornithopter.LastingRules = (absent)
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+? Combat.Blocks.Count = 1
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1

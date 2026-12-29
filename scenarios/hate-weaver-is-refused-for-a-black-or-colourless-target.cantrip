@@ -1,0 +1,56 @@
+# Hate Weaver's target must be a blue or red creature (CR 115.1): Hate Weaver itself is black and an opposing colourless Ornithopter is colourless, so both are
+# refused; the blue Parapet Watchers are accepted on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Parapet Watchers
+Hate Weaver
+Island
+Swamp
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Parapet Watchers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hate Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Hate Weaver.Activate(Target: Hate Weaver)
+! Bot1.Battlefield.Hate Weaver.Activate(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Hate Weaver.Activate(Target: Parapet Watchers)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Parapet Watchers.Power = 3
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot1.Battlefield.Parapet Watchers.Power = 3
+Bot2.Battlefield.Ornithopter.Power = 0

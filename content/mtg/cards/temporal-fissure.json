@@ -1,0 +1,6 @@
+{
+  "name": "Temporal Fissure",
+  "manaCost": "{4}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return target permanent to its owner's hand.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)"
+}

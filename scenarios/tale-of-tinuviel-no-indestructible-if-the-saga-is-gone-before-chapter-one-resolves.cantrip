@@ -1,0 +1,62 @@
+# Bot1 destroys the first Tale (T1) with Disenchant while chapter I is on the stack: the duration has already ended, so Elvish Mystic never
+# gains indestructible (CR 611.2b). For the second Tale, chapter III (T5) refuses Bot2's Hill Giant; the two chosen
+# creatures have lifelink until end of turn, and on T6 no longer.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elvish Mystic
+Disenchant
+Tale of Tinúviel
+Tale of Tinúviel
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Elvish Mystic.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tale of Tinúviel.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Tale of Tinúviel; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Elvish Mystic.Keywords = (absent)
+Bot1.Hand.Tale of Tinúviel.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Keywords = Indestructible
+[T3 Bot1.Main1]
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Elvish Mystic; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Keywords = Lifelink
+? Bot1.Battlefield.Grizzly Bears.Keywords = Lifelink
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Elvish Mystic.Keywords = (absent)

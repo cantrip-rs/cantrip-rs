@@ -1,0 +1,26 @@
+# It enters tapped; its trigger looks at the top three and puts them back in the order chosen (CR 401.4): Mountain on top, the
+# card drawn next.
+
+[Bot1 Deck]
+Halimar Depths
+Island x6
+Plains
+Swamp
+Mountain
+Forest x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Halimar Depths.Play
+? Bot1.Battlefield.Halimar Depths.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Plains; Swamp)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Halimar Depths.Activate
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Island; Mountain

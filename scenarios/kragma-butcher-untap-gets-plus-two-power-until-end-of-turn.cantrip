@@ -1,0 +1,46 @@
+# Kragma Butcher {2}{R} (three Moxen, turn 1): "Inspired — Whenever this creature becomes untapped, it gets +2/+0 until end of turn"
+# (CR 603.2, 611.2a). It attacks Bot2 on turn 3 and untaps in Bot1's untap step of turn 5: the trigger waits for the upkeep (Stack.Count 1).
+# On resolution it is 4/3 for the rest of turn 5 and is back to 2/3 on turn 6 (CR 514.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Kragma Butcher
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kragma Butcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kragma Butcher > Bot2)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kragma Butcher.Power = 4
+? Bot1.Battlefield.Kragma Butcher.Toughness = 3
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Kragma Butcher.Power = 4
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Kragma Butcher.Power = 2
+
+[Expect]
+Turn = 6
+Bot2.Life = 18
+Bot1.Battlefield.Kragma Butcher.Power = 2
+Bot1.Battlefield.Kragma Butcher.Toughness = 3
+Bot1.Battlefield.Kragma Butcher.Tapped = false

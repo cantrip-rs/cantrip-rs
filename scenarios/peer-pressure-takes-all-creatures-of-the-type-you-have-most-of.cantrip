@@ -1,0 +1,59 @@
+# Bot1 controls two Goblins, Bot2 and Bot3 one each: more than each other player, if not more than both together. Bot1
+# gains control of all four, for good, and of no other creature.
+
+[Bot1 Deck]
+Mox Ruby
+Raging Goblin x2
+Black Lotus
+Mountain
+Peer Pressure
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Memnite
+Mountain x20
+
+[Bot3 Deck]
+Mox Ruby
+Raging Goblin
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Raging Goblin.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Peer Pressure.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Raging Goblin#4.Power = 1
+[T5 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Raging Goblin#4.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot3.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Raging Goblin = (absent)
+Bot3.Battlefield.Raging Goblin = (absent)

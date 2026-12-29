@@ -1,0 +1,35 @@
+# {2}{G}{G}, {T}: a 2/2 green Bird with "whenever a land you control enters, this token gets +1/+0 until end of turn".
+
+[Bot1 Deck]
+Chocobo Camp
+Black Lotus
+Mox Emerald
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Chocobo Camp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Chocobo Camp.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bird Token.Power = 2
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bird Token.Power = 3
+Bot1.Battlefield.Bird Token.Toughness = 2
+Bot1.Battlefield.Bird Token.Colors = Green

@@ -1,0 +1,6 @@
+{
+  "name": "Shredding Winds",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Shredding Winds deals 7 damage to target creature with flying."
+}

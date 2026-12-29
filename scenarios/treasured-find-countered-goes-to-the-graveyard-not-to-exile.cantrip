@@ -1,0 +1,44 @@
+# Treasured Find is exiled by its own instruction (CR 608.2c), so one that Bot2 counters with Counterspell is put into its owner's graveyard
+# instead, and nothing is returned.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Black Lotus
+Treasured Find
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Treasured Find.Cast(Black Lotus)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Treasured Find)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Treasured Find; Black Lotus
+Exile =

@@ -1,0 +1,31 @@
+# Fanatical Firebrand attacks on turn 1, so Firecannon Blast deals 6, which is lethal to Wall of Earth (0/6).
+
+[Bot1 Deck]
+Mox Ruby
+Fanatical Firebrand
+Black Lotus
+Wall of Earth
+Black Lotus
+Firecannon Blast
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Attack(Fanatical Firebrand > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wall of Earth.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firecannon Blast.Cast(Bot1.Battlefield.Wall of Earth)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Wall of Earth = (absent)

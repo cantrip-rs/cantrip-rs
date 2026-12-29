@@ -1,0 +1,6 @@
+{
+  "name": "Flame Rift",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Flame Rift deals 4 damage to each player."
+}

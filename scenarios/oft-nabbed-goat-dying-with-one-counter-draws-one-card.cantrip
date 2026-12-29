@@ -1,0 +1,41 @@
+# Bot2 takes Oft-Nabbed Goat and sacrifices it with a single -1/-1 counter on it: its owner Bot1 draws one card and Bot2
+# loses 1 life.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Oft-Nabbed Goat
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Viscera Seer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Oft-Nabbed Goat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Viscera Seer.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Oft-Nabbed Goat.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Oft-Nabbed Goat.Counters.MinusOneMinusOne = 1
+? Bot1.Hand.Count = 4
+Bot2.Battlefield.Viscera Seer.Activate(Sacrifice: Oft-Nabbed Goat)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Life = 20
+Bot2.Life = 19

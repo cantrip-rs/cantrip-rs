@@ -1,0 +1,71 @@
+# Origin of the Hulk: chapter II puts its two +1/+1 counters on the Citizen token Bot1 made in chapter I (1/1 to 3/3), and chapter III
+# gives that same Citizen +3/+3 and trample (6/6 trample) until end of turn. Bot1's Llanowar Elves, which was never targeted, stays a
+# 1/1 with no counters and no trample. The Saga is sacrificed after III. In a two-player game Bot1 has the odd turns.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Origin of the Hulk
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Origin of the Hulk.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of the Hulk.Counters.Lore = 1
+? Bot1.Battlefield.Citizen Token.Power = 1
+[T7 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Citizen Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of the Hulk.Counters.Lore = 2
+? Bot1.Battlefield.Citizen Token.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Citizen Token.Power = 3
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Origin of the Hulk.Counters.Lore = 3
+Bot1.Target(Bot1.Battlefield.Citizen Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Citizen Token.Power = 6
+? Bot1.Battlefield.Citizen Token.Toughness = 6
+? Bot1.Battlefield.Citizen Token.Keywords = Trample
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Origin of the Hulk = (absent)
+Bot1.Graveyard = Origin of the Hulk
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+Stack.Count = 0

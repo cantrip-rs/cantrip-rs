@@ -1,0 +1,67 @@
+# Izzet Charm (CR 700.2, 118.12a): with the creature spell Ornithopter the only spell on the stack the counter mode can't be chosen.
+# Against Divination it can, and Bot2 pays exactly {2}, so Divination resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Izzet Charm
+Izzet Charm
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Ornithopter
+Divination
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Izzet Charm.Cast
+! Bot1.Modes(Counter target noncreature spell unless its controller pays {2}.)
+Bot1.Modes(Draw two cards, then discard two cards.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1; Island#2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Izzet Charm.Cast
+Bot1.Modes(Counter target noncreature spell unless its controller pays {2}.)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot2.PayCost
+? Bot2.Mana =
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Hand.Count = 5
+Bot2.Battlefield.Ornithopter.Power = 0

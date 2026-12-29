@@ -1,0 +1,44 @@
+# Roast ({1}{R}): 5 damage to target creature without flying. Turn 2: Bot2 casts Bedrock Tortoise (0/6, {3}{G}), paid by Island, Mox Emerald,
+# Mox Sapphire and Mox Jet. Turn 3: Mountain and Mox Ruby pay {1}{R}; the Tortoise survives with exactly 5 damage marked. A 6-damage Roast kills it.
+
+[Bot1 Deck]
+Roast
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Bedrock Tortoise
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bedrock Tortoise.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Roast.Cast(Bot2.Battlefield.Bedrock Tortoise)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Bedrock Tortoise.Damage = 5
+Bot1.Graveyard = Roast

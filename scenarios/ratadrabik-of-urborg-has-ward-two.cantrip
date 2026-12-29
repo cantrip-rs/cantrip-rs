@@ -1,0 +1,48 @@
+# Bot2 bolts Ratadrabik twice. The first time Bot2 doesn't pay {2} and the Bolt is countered; the second time it pays and he dies.
+
+[Bot1 Deck]
+Gleemox x4
+Ratadrabik of Urborg
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Lightning Bolt x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Ratadrabik of Urborg.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Ratadrabik of Urborg)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T2 Bot2.Main2]
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Battlefield.Ratadrabik of Urborg.Damage = 0
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Ratadrabik of Urborg)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ratadrabik of Urborg = (absent)
+Bot2.Mana =

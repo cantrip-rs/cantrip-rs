@@ -1,0 +1,51 @@
+# Bot2 counters Thief of Existence in response to its ability, which resolves all the same and exiles the Mox Jet (CR
+# 113.7a). The Thief never enters, so it never leaves the battlefield and no card is drawn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Wastes
+Thief of Existence
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Counterspell
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Thief of Existence.Cast
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Bot1.Stack.Thief of Existence)
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Thief of Existence
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mox Jet
+Stack.Count = 0
+Bot1.Graveyard = Thief of Existence
+Bot2.Hand.Count = 4

@@ -655,6 +655,10 @@ const INERT: &[(&str, &str)] = &[
         "Dollhouse of Horrors (copy exception)",
         "its effect counts the Constructs its controller controls, and the synthetic boards hold none; its scenarios show +1/+1 for the token itself, one more for another Construct, and 3/3 each for the token and its copy",
     ),
+    (
+        "Tuvasa the Sunlit",
+        "its effect counts the enchantments its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each enchantment it controls",
+    ),
 ];
 
 /// The contract of every static ability's effect (`StaticApply`), across the whole card table: applied to synthetic objects

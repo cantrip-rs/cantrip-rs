@@ -11,7 +11,7 @@ fn flip(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         let attackers: Vec<_> = g.creatures_blocked_by(blocker).into_iter().filter(|&attacker| {
             let mut seen = false;
             for record in history::this_combat(g) {
-                if let Event::Blocks { blocker: other, attacker: blocked, .. } = record.event {
+                if let Some((other, blocked)) = record.event.becomes_blocked_by() {
                     if blocked == attacker {
                         if other != blocker { return false; }
                         seen = true;

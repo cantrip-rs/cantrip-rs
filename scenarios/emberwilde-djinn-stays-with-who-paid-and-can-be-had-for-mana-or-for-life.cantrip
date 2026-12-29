@@ -1,0 +1,60 @@
+# Bot2 pays 2 life at its upkeep. At Bot1's upkeep Bot1 has {R}{R} but pays neither mana nor life, and Bot2 keeps the
+# Djinn and attacks with it: Memnite can't block a creature with flying. At its next upkeep Bot1 declines the mana and
+# pays 2 life, and keeps {R}{R}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Emberwilde Djinn
+Mountain
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Emberwilde Djinn.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.PayCost
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+? Bot1.Life = 20
+? Bot2.Battlefield.Emberwilde Djinn.Power = 5
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Decline
+[T4 Bot2.Main1]
+Bot2.Attack(Emberwilde Djinn > Bot1)
+! Bot1.Block(Memnite > Emberwilde Djinn)
+[T4 Bot2.Main2]
+? Bot1.Life = 15
+? Bot2.Life = 18
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.PayCost
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Battlefield.Emberwilde Djinn.Power = 5
+Bot1.Life = 13

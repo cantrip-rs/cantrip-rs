@@ -1,0 +1,57 @@
+# Vanquish {2}{W} (instant, "Destroy target blocking creature", CR 701.8a): on turn 3 Bot1's Ornithopter (flying) attacks and Bot2's Ornithopter (flying)
+# blocks it. Bot1 casts Vanquish after blockers are declared and destroys the blocker, paid exactly by Plains ({W}), Mox Sapphire and Mox Emerald.
+# Refused: Bot2's Llanowar Elves (not blocking) and Bot1's attacking Ornithopter (attacking, not blocking).
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Emerald
+Vanquish
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter)
+Bot1.Pass
+Bot2.Block(Ornithopter > Ornithopter)
+! Bot1.Hand.Vanquish.Cast(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Hand.Vanquish.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Vanquish.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot1.Graveyard = Vanquish
+Bot1.Battlefield = Plains; Mox Sapphire; Mox Emerald; Ornithopter

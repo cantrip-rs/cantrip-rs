@@ -1,0 +1,45 @@
+# Olivia deals Memnite its lethal damage and makes it a Vampire before it dies (the ruling, CR 704.3): Crossway
+# Troublemakers, which look for a Vampire dying, trigger, and Bot1 pays 2 life to draw.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Ruby
+Olivia Voldaren
+Memnite
+Crossway Troublemakers
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Olivia Voldaren.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crossway Troublemakers.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Olivia Voldaren.Activate(Bot1.Battlefield.Memnite; Ability: deals 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Turn = 3
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand = Island
+Bot1.Battlefield.Olivia Voldaren.Counters.PlusOnePlusOne = 1

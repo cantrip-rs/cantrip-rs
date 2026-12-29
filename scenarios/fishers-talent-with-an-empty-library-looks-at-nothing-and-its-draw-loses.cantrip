@@ -1,0 +1,32 @@
+# With no card in Bot1's library, Fisher's Talent's upkeep looks at nothing and makes no Fish; its draw from the empty library
+# loses Bot1 the game in that upkeep (CR 121.4, 704.5b).
+
+[Bot1 Deck]
+Black Lotus
+Fisher's Talent
+Mox Sapphire
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fisher's Talent.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Step = Upkeep
+Result = Bot2 won
+Bot1.Battlefield.Fish Token = (absent)

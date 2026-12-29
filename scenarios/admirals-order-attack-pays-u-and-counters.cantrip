@@ -1,0 +1,50 @@
+# Bot1 attacks with Ornithopter on turn 3, so raid is met and Admiral's Order counters Bot2's Spectral Sailor for {U} alone.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Ornithopter
+Admiral's Order
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Island x5
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Battlefield.Island.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Admiral's Order.Cast(Ability: Pay {U}; Stack.Spectral Sailor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Spectral Sailor
+Bot1.Graveyard = Admiral's Order
+Bot2.Battlefield.Count = 1

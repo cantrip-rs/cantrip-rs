@@ -1,0 +1,56 @@
+# Hate Weaver's {2} ability: target blue or red creature gets +1/+0 until end of turn (CR 611.2a). Parapet Watchers (blue, cast turn 1 with Black Lotus) is the
+# target on turn 5, once Hate Weaver is cast on turn 3 with an Island and a Swamp. Its power is 3 that turn and 2 on turn 7.
+
+[Bot1 Deck]
+Black Lotus
+Parapet Watchers
+Hate Weaver
+Island
+Swamp
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Parapet Watchers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hate Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Hate Weaver.Activate(Target: Parapet Watchers)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Parapet Watchers.Power = 3
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Parapet Watchers.Power = 2
+
+[Expect]
+Bot1.Battlefield.Parapet Watchers.Power = 2
+Bot1.Battlefield.Parapet Watchers.Toughness = 2

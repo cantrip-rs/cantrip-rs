@@ -1,0 +1,91 @@
+# Erestor of the Council against Tivit, Seller of Secrets: Bot2 votes for evidence and, an additional time, for bribery; Bot1 for bribery. Bot2 voted for a choice Bot1 voted for, a
+# Treasure for Bot2, and for one Bot1 didn't: Bot1 scries 1 and draws. The evidence and bribery votes themselves give Bot2 a Clue and two Treasures. On turn 4 all three votes
+# are the same: no scry, a Treasure, and Bot1 draws the top card.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Erestor of the Council
+Island
+Island
+Island
+Memnite
+Plains
+Ornithopter
+Swamp
+Forest
+Forest
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Tivit, Seller of Secrets
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Erestor of the Council.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Tivit, Seller of Secrets.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(evidence)
+Bot2.Accept
+Bot2.Modes(bribery)
+Bot1.Modes(bribery)
+? Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Tivit, Seller of Secrets; Clue Token; Treasure Token; Treasure Token
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Memnite)
+? Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Tivit, Seller of Secrets; Clue Token; Treasure Token; Treasure Token; Treasure Token
+? Bot1.Hand = Island; Island; Island; Plains
+[T4 Bot2.Main1]
+Bot2.Attack(Tivit, Seller of Secrets > Bot1)
+[T4 Bot2.CombatDamage]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(bribery)
+Bot2.Accept
+Bot2.Modes(bribery)
+Bot1.Modes(bribery)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand = Island; Island; Island; Plains; Ornithopter; Swamp
+
+[Expect]
+Turn = 4
+Bot1.Life = 14
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Tivit, Seller of Secrets; Clue Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token

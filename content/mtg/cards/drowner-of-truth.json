@@ -1,0 +1,14 @@
+{
+  "name": "Drowner of Truth",
+  "manaCost": "{5}{G/U}{G/U}",
+  "type": "Creature — Eldrazi",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "Devoid (This card has no color.)\nWhen you cast this spell, if {C} was spent to cast it, create two 0/1 colorless Eldrazi Spawn creature tokens with \"Sacrifice this token: Add {C}.\"",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Drowned Jungle",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {G} or {U}."
+  }
+}

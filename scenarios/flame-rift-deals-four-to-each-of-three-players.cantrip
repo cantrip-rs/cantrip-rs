@@ -1,0 +1,29 @@
+# Flame Rift ({1}{R}) with three players: each of them, its caster too, goes from 20 to 16.
+
+[Bot1 Deck]
+Flame Rift
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flame Rift.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 16
+Bot2.Life = 16
+Bot3.Life = 16

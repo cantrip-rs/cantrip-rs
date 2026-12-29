@@ -1,0 +1,6 @@
+{
+  "name": "Smite",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target blocked creature."
+}

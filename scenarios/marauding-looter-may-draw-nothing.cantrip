@@ -1,0 +1,36 @@
+# Marauding Looter attacks on turn 3 and its raid ability triggers at the end step. "You may" is declined, so no card is drawn and none
+# is discarded: the hand is the three cards kept and the one drawn for the turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Marauding Looter
+Plains
+Plains
+Plains
+Plains
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Marauding Looter.Cast
+[T1 Bot1.Main2]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Marauding Looter > Bot2)
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest; Plains; Plains; Plains
+Bot1.Graveyard = Black Lotus
+Bot2.Life = 16

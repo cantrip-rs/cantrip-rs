@@ -1927,6 +1927,7 @@ impl TriggeredDef {
         resolves_without_legal_targets: false,
         ward: false,
         flanking: false,
+        soulbond: false,
         bushido: None,
         modular: false,
         attack_option: None,
@@ -2181,6 +2182,8 @@ pub struct TriggeredDef {
     pub ward: bool,
     /// A flanking ability (CR 702.25a): "a creature without flanking" asks whether a creature has one (`Query::triggered_ability`).
     pub flanking: bool,
+    /// One of soulbond's two abilities (CR 702.95a): a copy that "loses soulbond" has neither (`Copiable::without_soulbond`).
+    pub soulbond: bool,
     /// The N of a bushido ability (CR 702.45a), read from the game: a printed number, or one the text counts ("where X is the
     /// number of attacking creatures", Fumiko the Lowblood). None for any other ability. The ability's own effect and what
     /// counts "each point of bushido it has" (Takeno, Samurai General, in layer 7c) read this one number, so it is asked of
@@ -2696,7 +2699,8 @@ pub struct ModalDef {
     /// it, so the cost is announced first and the modes after it. An optional additional cost (`CardDef::optional_cost`) is
     /// offered only when that many modes could be chosen (CR 700.2a). Only that cost is gated: a kicker is not yet (no card
     /// in content is a kicked modal spell), and gating it is owed with the first one.
-    /// A spell's own: a modal triggered ability (Depth Defiler's) does not read it.
+    /// A modal triggered ability reads it of its source as the ability is put on the stack (CR 603.3c, 702.33d): Depth Defiler's "When you
+    /// cast this spell, choose one. If it was kicked, choose both instead."
     pub when_paid: Option<(u8, u8)>,
     /// A modal spell or ability's maximum number of modes when a condition is true (CR 601.2b, 700.2a-b): "if you control a
     /// Wizard as you cast this spell, you may choose two instead" (Flame of Anor), "if you have no cards in hand, choose one
@@ -2848,7 +2852,9 @@ pub struct GrantedWay {
     /// What the way is called, which a scenario's `Ability:` names it by and a menu row shows beside the cast.
     pub text: &'static str,
     pub cost: GrantedCost,
-    /// The zone of the caster's own the way casts cards from (CR 601.3): their graveyard (Lurrus, escape, mayhem) or their
+    /// A `permission` may also be from exile, a zone all players share (CR 406.1): `cost` says which cards there, whoever owns
+    /// them ("a card from exile with a discovery counter on it", Lara Croft, Tomb Raider). Otherwise it is
+    /// the zone of the caster's own the way casts cards from (CR 601.3): their graveyard (Lurrus, escape, mayhem) or their
     /// hand (a way given only to cards in a hand). Another zone's rule or permission does not open it. An alternative cost
     /// for spells cast from wherever (Omniscience's, Dracogenesis's, the web-slinging Amazing Spider-Man gives) is a
     /// `SpellAlternative` instead.
@@ -2861,6 +2867,7 @@ pub struct GrantedWay {
     /// The way also lets a land card in the graveyard be played (CR 305.1) rather than cast: `cost` is asked of the land
     /// card too, and any `Some` allows the play (the land has no cost). It uses the land drop, and the history marks the
     /// use as it marks a cast's, so "once during each of your turns" is shared between the play and the casts. Serra Paragon.
+    /// With `from` exile it is a land card there (Lara Croft, Tomb Raider).
     pub lands: bool,
     /// "If you do, it gains [ability]": the index in the granting card's `delayed` abilities of the ability the spell cast or
     /// the land played this way has from then on (CR 611.3d): the spell gains it as it is put on the stack (CR 601.2a), and the
@@ -4393,6 +4400,13 @@ pub type FaceUpBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// would be suspected.
 pub type SuspectBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that says permanents can't transform (CR 101.2, 701.27): true for a permanent that can't, judged as it is
+/// now. "Can't" beats the instruction to transform it, day and night turning it over (CR 702.145c), and converting it (CR
+/// 701.28g); entering the battlefield transformed is no transformation (CR 712.11a) and is untouched. It is the source's
+/// effect, no ability of the permanent, so one that loses its abilities is still under it (CR 613.1f): Immerwolf's "non-Human
+/// Werewolves you control can't transform". The core reads it wherever a permanent would be turned over.
+pub type TransformBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
 /// A static ability that says permanents don't untap during their controllers' untap steps (CR 502.3): true for a permanent
 /// of the active player, judged as it is now, before anything untaps. It is the source's effect, no ability of the
 /// permanent - "doesn't untap" has no "has" (CR 113.1a) - so one that loses its abilities is still under it (CR 613.1f), and
@@ -4752,6 +4766,16 @@ pub enum PlayRule {
     /// `cantrip_mechanics::first_draw_reveal` makes: the card stays revealed until that ability leaves the stack. Rowen and
     /// Primitive Etchings print it.
     RevealFirstDraw,
+    /// "You may reveal the first card you draw each turn as you draw it" (CR 121.2, 701.20a): `RevealFirstDraw` as a choice,
+    /// made of the card once the player has seen it and before anything else happens, by a question put to them alone. Each such
+    /// rule asks for itself, of a card something else has just revealed too (CR 701.20c), and a yes is recorded as its
+    /// `Event::Done`. "Whenever you reveal a [kind] card this way" is `cantrip_mechanics::first_draw_reveal`'s. Inquisitor
+    /// Eisenhorn prints it.
+    MayRevealFirstDraw,
+    /// "While voting, you may vote an additional time" (CR 701.38): how many more votes the rule's controller may cast, at the
+    /// time of their own (`Game::additional_votes`, read by `cantrip_mechanics::vote`). Several add up. Tivit, Seller of
+    /// Secrets prints it.
+    AdditionalVotes(u8),
     /// "You may look at face-down creatures [your opponents control / you don't control] any time" (CR 708.5): the rule's
     /// controller may look at the face-down permanents on the battlefield the predicate passes, asked with the rule's
     /// source/controller and the permanent. Its face is theirs to see while the rule applies - and only then, so one that
@@ -5452,6 +5476,9 @@ pub struct CardDef {
     /// Its static abilities that say permanents can't become suspected (CR 701.60, 101.2), while it is on the battlefield
     /// with its abilities: Airtight Alibi's "enchanted creature ... can't become suspected". See `SuspectBan`.
     pub suspect_bans: &'static [SuspectBan],
+    /// Its static abilities that say permanents can't transform (CR 101.2, 701.27), while it is on the battlefield with its
+    /// abilities: Immerwolf's "non-Human Werewolves you control can't transform". See `TransformBan`.
+    pub transform_bans: &'static [TransformBan],
     /// Its static abilities that say permanents don't untap during their controllers' untap steps (CR 502.3), while it is on
     /// the battlefield with its abilities. See `UntapBan`.
     pub untap_bans: &'static [UntapBan],
@@ -5774,6 +5801,7 @@ impl CardDef {
         regeneration_bans: &[],
         face_up_bans: &[],
         suspect_bans: &[],
+        transform_bans: &[],
         untap_bans: &[],
         untap_limits: &[],
         skip_steps: &[],
@@ -6238,6 +6266,7 @@ rule_lists! {
         CantBecomeUntapped => |d| d.cant_become_untapped.len(),
         FaceUpBans => |d| d.face_up_bans.len(),
         SuspectBans => |d| d.suspect_bans.len(),
+        TransformBans => |d| d.transform_bans.len(),
         SacrificeBans => |d| d.sacrifice_bans.len(),
         RegenerationBans => |d| d.regeneration_bans.len(),
         GrantedWays => |d| d.granted_ways.len(),

@@ -1,0 +1,68 @@
+# The Seventh Doctor. The chosen Island has mana value 0, not greater than Bot1's two artifacts; Bot2 guesses wrong, but a land can't be cast: Bot1 investigates and keeps
+# it. On turn 5 Bot1's hand is empty: no card, no guess, a Clue all the same.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+The Seventh Doctor
+Gleemox
+Gleemox
+Gleemox
+Island
+Gleemox
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.The Seventh Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand = Gleemox; Gleemox; Gleemox; Island
+Bot1.Attack(The Seventh Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot2.Accept
+! Bot1.Choose(Island)
+Bot1.Choose()
+? Bot1.Battlefield = Gleemox; Gleemox; The Seventh Doctor; Clue Token
+? Bot1.Hand = Gleemox; Gleemox; Gleemox; Island
+[T3 Bot1.Main2]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand =
+Bot1.Attack(The Seventh Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand =
+? Bot1.Battlefield.Count = 10
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; The Seventh Doctor; Island; Clue Token; Clue Token

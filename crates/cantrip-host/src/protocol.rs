@@ -465,6 +465,12 @@ pub enum ManaSpendFilterView {
     MonocoloredBlackSpells,
     MonocoloredRedSpells,
     MonocoloredGreenSpells,
+    /// Only to cast colorless spells, to activate abilities of colorless permanents, or on any cost that contains {C} (CR 106.6,
+    /// 105.2c, 107.4c): Cultivator Drone's.
+    ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts,
+    /// Only to cast colorless spells, or spells whose total cost contains {C}: Cultivator Drone's mana that may be spent only to cast
+    /// spells too (Piracy).
+    ColorlessSpellsOrSpellsWithColorlessCosts,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

@@ -1,0 +1,52 @@
+# Artificial Evolution (CR 612.2) turns "Pirate" into "Goblin" in the Admiral's text. Raging Goblin, a Goblin and no
+# Pirate, gets +1/+1, and it, Changeling Outcast and Universal Automaton are three Goblins that dealt combat damage: 2
+# each.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Admiral Beckett Brass
+Changeling Outcast
+Universal Automaton
+Raging Goblin
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Admiral Beckett Brass.Cast
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Admiral Beckett Brass)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pirate)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Attack(Raging Goblin > Bot2; Changeling Outcast > Bot2; Universal Automaton > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1

@@ -1,0 +1,60 @@
+# Equipped creature can't be sacrificed (CR 701.21a). Viscera Seer can't sacrifice equipped Memnite but can sacrifice
+# Ornithopter; Bot2's Diabolic Edict then finds the Seer, the one creature Bot1 can sacrifice; and a second Edict finds
+# nothing: Memnite stays.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Mox Pearl
+Assault Suit
+Memnite
+Viscera Seer
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Diabolic Edict x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Assault Suit.Cast
+Bot1.Battlefield.Assault Suit.Activate(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Diabolic Edict.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Viscera Seer; Ornithopter; Black Lotus; Black Lotus
+Bot2.Hand.Diabolic Edict.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 4
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Graveyard.Count = 4

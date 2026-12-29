@@ -1,0 +1,27 @@
+# Bringer of the Red Dawn: "You may pay {W}{U}{B}{R}{G} rather than pay this spell's mana cost" (CR 118.9). Bot1 has four colours and
+# six mana in all, so the alternative cost is not payable, and neither is {7}{R}{R}: both casts are refused.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bringer of the Red Dawn
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+! Bot1.Hand.Bringer of the Red Dawn.Cast(Ability: {W}{U}{B}{R}{G}; Mana: short)
+! Bot1.Hand.Bringer of the Red Dawn.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Hand = Bringer of the Red Dawn

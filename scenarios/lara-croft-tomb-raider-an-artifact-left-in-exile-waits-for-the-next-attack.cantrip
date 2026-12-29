@@ -1,0 +1,87 @@
+# Lara Croft, Tomb Raider exiles Mox Amber, a legendary artifact card, from Bot2's graveyard. Bot1 leaves it on turn 5; it isn't playable on turn 7 before she attacks. With no target
+# chosen she attacks then, and "a card from exile with a discovery counter on it" is Mox Amber: Bot1 casts it. It may play one card only: Mox Opal is exiled later. Memnite, exiled
+# by Swords to Plowshares, has no counter and is never playable.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lara Croft, Tomb Raider
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Faithless Looting
+Mox Amber
+Mox Opal
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lara Croft, Tomb Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Mox Amber; Mox Opal)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Lara Croft, Tomb Raider > Bot2)
+Bot1.Target(Bot2.Graveyard.Mox Amber)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Mox Amber
+? Bot2.Exile.Mox Amber.Counters.Discovery = 1
+[T3 Bot1.Main2]
+! Bot1.Exile.Memnite.Cast
+[T5 Bot1.Main1]
+! Bot1.Exile.Mox Amber.Cast
+Bot1.Attack(Lara Croft, Tomb Raider > Bot2)
+Bot1.Target(Bot2.Graveyard.Mox Opal)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Mox Amber; Mox Opal
+[T5 Bot1.Main2]
+Bot1.Exile.Mox Amber.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Lara Croft, Tomb Raider; Treasure Token; Treasure Token; Mox Amber
+! Bot1.Exile.Mox Opal.Cast
+[T7 Bot1.Main1]
+! Bot1.Exile.Mox Opal.Cast
+Bot1.Attack(Lara Croft, Tomb Raider > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Exile.Mox Opal.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Exile = Memnite
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Lara Croft, Tomb Raider; Treasure Token; Treasure Token; Treasure Token; Mox Amber; Mox Opal

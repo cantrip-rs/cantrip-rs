@@ -1,0 +1,43 @@
+# Squall ({2}{G}): 2 damage to each creature with flying. Bot1's Ornithopter and Bot2's Ornithopter (both 0/2, flying) die; Bot2's
+# Monastery Swiftspear (1/2, no flying) survives. Mox Emerald, Mox Ruby and Mox Sapphire pay {2}{G}; no player is hit.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Squall
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Squall.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Ornithopter; Squall
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Mountain; Monastery Swiftspear
+Bot2.Battlefield.Monastery Swiftspear.Damage = 0
+Bot1.Life = 20
+Bot2.Life = 20

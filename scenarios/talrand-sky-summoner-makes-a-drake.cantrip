@@ -1,0 +1,63 @@
+# Talrand, Sky Summoner: "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying"
+# (CR 603.2). Its creature spell and the artifact creature Ornithopter give nothing; Bot1's Lightning Bolt gives one Drake,
+# whose trigger sits above the Bolt; Bot2's Bolt on Bot1's turn gives Bot1 none.
+
+[Bot1 Deck]
+Talrand, Sky Summoner
+Black Lotus
+Mox Pearl
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Talrand, Sky Summoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.Drake Token.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Battlefield.Drake Token.Power = 2
+Bot1.Battlefield.Drake Token.Toughness = 2
+Bot1.Battlefield.Drake Token.Colors = Blue
+Bot1.Battlefield.Drake Token.Subtypes = Drake
+Bot1.Battlefield.Drake Token.Keywords = Flying
+Bot1.Battlefield.Count = 5

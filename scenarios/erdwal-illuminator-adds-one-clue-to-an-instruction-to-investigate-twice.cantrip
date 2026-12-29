@@ -1,0 +1,35 @@
+# Erdwal Illuminator: Armed with Proof's "investigate twice" is two investigations, one after another (CR 701.16a, 608.2c).
+# Only the first is the first of the turn, so the Illuminator triggers once and there are three Clues, not four.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Erdwal Illuminator
+Armed with Proof
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Erdwal Illuminator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Armed with Proof.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Clue Token#3 = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token#3.Token = true
+Bot1.Battlefield.Clue Token#4 = (absent)
+Stack.Count = 0

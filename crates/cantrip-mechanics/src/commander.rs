@@ -51,6 +51,15 @@ pub fn less_by_your_greatest_commander(q: &dyn Query, _: ObjectId, player: Playe
     CostDelta::less(owned_by(q.state(), player).filter(there).map(|id| q.mana_value(id)).max().unwrap_or(0))
 }
 
+/// Eminence (an ability word, CR 207.2c): "if [this] is in the command zone or on the battlefield" (CR 603.4), the intervening "if" of
+/// a triggered ability, asked as the event happens and again as the ability resolves, of the object it triggered from: one that has
+/// changed zones since is a new object (CR 400.7), and the ability does nothing. The trigger itself functions in both zones
+/// (`Trigger::functions_in`, CR 113.6b). Edgar Markov and Inalla, Archmage Ritualist print it.
+pub fn in_the_command_zone_or_on_the_battlefield(q: &dyn Query, asker: &Asker) -> bool {
+    let zone = q.obj(asker.source).zone;
+    is_live(q, asker.source) && (zone.is(ZoneKind::Command) || zone.is(ZoneKind::Battlefield))
+}
+
 /// "Put your commander into your hand from the command zone." (CR 903.3, 408.3): only a commander card in the command zone that
 /// this player owns. With two of them there the player chooses one as it happens (CR 608.2d), and with none it does nothing. A
 /// commander cast from hand afterwards costs no commander tax (CR 903.8). Command Beacon's ability and Road of Return's second mode

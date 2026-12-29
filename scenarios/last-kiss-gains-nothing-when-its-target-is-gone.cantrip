@@ -1,0 +1,45 @@
+# Last Kiss ({2}{B}): 2 damage to target creature and gain 2 life. Bot1's Frostling responds by killing Bot2's Frostling, so Last Kiss's
+# target is gone and the spell does nothing: Bot1 stays at 20 life. A mutant that gains life on an illegal target ends at 22.
+
+[Bot1 Deck]
+Last Kiss
+Frostling
+Mountain
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mountain
+Frostling
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Frostling.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Frostling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Last Kiss.Cast(Bot2.Battlefield.Frostling)
+Bot1.Battlefield.Frostling.Activate(Bot2.Battlefield.Frostling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Frostling
+Bot1.Graveyard = Last Kiss; Frostling

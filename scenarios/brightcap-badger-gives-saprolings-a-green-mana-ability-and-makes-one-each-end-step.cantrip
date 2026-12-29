@@ -1,0 +1,62 @@
+# Brightcap Badger: Fungus Frolic, cast in Bot2's upkeep, makes two Saprolings and leaves the card in exile; the Badger is cast
+# from there on turn 3 and at Bot1's end step alone makes a third. On turn 5 two Saprolings tap for {G}{G}; Grizzly Bears, no
+# Fungus or Saproling, has no such ability on turn 7.
+
+[Bot1 Deck]
+Black Lotus
+Brightcap Badger
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Mox Ruby
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brightcap Badger.Cast(Ability: Fungus Frolic)
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Battlefield.Saproling Token#2.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Brightcap Badger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token#3 = (absent)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Saproling Token#3.Colors = Green
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saproling Token#1.Activate
+? Bot1.Mana = {G}
+Bot1.Battlefield.Saproling Token#2.Activate
+? Bot1.Mana = {G}{G}
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Grizzly Bears.Activate
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Brightcap Badger.Power = 3
+Bot1.Battlefield.Brightcap Badger.Toughness = 4
+Bot2.Battlefield.Saproling Token = (absent)

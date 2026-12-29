@@ -1,0 +1,58 @@
+# Electrostatic Infantry 1/2 trample: "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature"
+# (CR 603.2, 122.1). Ornithopter gives nothing, Bot1's Bolt one counter before the Bolt resolves, Bot2's Bolt none.
+
+[Bot1 Deck]
+Electrostatic Infantry
+Mox Ruby x2
+Mox Pearl
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Electrostatic Infantry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.Electrostatic Infantry.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Electrostatic Infantry.Power = 2
+Bot1.Battlefield.Electrostatic Infantry.Toughness = 3
+Bot1.Battlefield.Electrostatic Infantry.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Electrostatic Infantry.Keywords = Trample
+Bot1.Battlefield.Electrostatic Infantry.Subtypes = Dwarf; Wizard

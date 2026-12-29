@@ -162,6 +162,8 @@ pub struct CastTerms {
     pub any_type: bool,
     /// Mana may be spent as though it were mana of any color for it (CR 609.4b): a {C} symbol still takes colorless mana.
     pub any_color: bool,
+    /// Colorless mana may be spent as though it were mana of any color for it (CR 609.4b, `PlayGrant::colorless_as_any_color`).
+    pub colorless_as_any_color: bool,
     /// Generic mana added to its cost (CR 601.2f).
     pub more: u32,
     /// Mana added to its cost beside `more`, its colors included (CR 118.8, 601.2f): "by paying {R}{R} in addition to its other
@@ -1984,6 +1986,12 @@ pub trait Game: Query {
     /// not as it was, and in its band (a band attacks one player, planeswalker or battle, CR 702.22d, so its other members move with it). Nothing if it is
     /// no longer attacking, or if `defender` is not something its controller could attack. Tuvok, Chief Tactical Officer.
     fn set_attack_target(&mut self, attacker: ObjectId, defender: Target);
+    /// "[That creature] is attacking [that player]", of a creature already on the battlefield (CR 508.4): it becomes an attacking
+    /// creature without having been declared as one, so nothing triggers on its attacking, and no restriction, requirement or cost
+    /// to attack is asked (CR 508.4c). It is unblocked if the blockers have been declared (CR 508.4d). Nothing if it is attacking
+    /// already, or the rules keep it out of this combat: no attackers declared yet, no creature, not controlled by the
+    /// attacking player, or a defender that can't be attacked (CR 506.3, 508.4a). Midnight Crusader Shuttle.
+    fn enter_combat_attacking(&mut self, creature: ObjectId, defender: Target);
     /// Makes an attacking creature blocked (CR 509.1h, 509.3c), without adding a blocking creature.
     /// Dazzling Beauty and Curtain of Light print this operation. A creature already blocked causes no new trigger.
     fn become_blocked(&mut self, attacker: ObjectId);
@@ -2021,6 +2029,12 @@ pub trait Game: Query {
     /// card it exiled for each opponent, CR 607.3; Shredder, Shadow Master; myriad). What the tokens a replacement makes
     /// attack is `EntersAttacking`'s.
     fn create_token_copies_attacking_each(&mut self, copies: &[(Copiable, EntersAttacking)], controller: PlayerId, tapped: bool) -> Result<Vec<ObjectId>, Suspend>;
+    /// One token for each of `copies`, a copy of its values, all created together as one instruction (CR 101.4, 707.2,
+    /// 603.2c), each entering blocking the attacker its entry names (CR 509.4), whatever would keep it from being declared as
+    /// a blocker (CR 509.4b). One that is no creature, or that isn't attacked by that creature, only enters (CR 506.3a, 506.3e). One
+    /// a replacement makes for an entry blocks the same creature, and one it adds for the whole event what its controller
+    /// chooses. Such a token never "blocked": the attacker becomes blocked by it (`Event::EnteredBlocking`). Mirror Match.
+    fn create_token_copies_blocking(&mut self, copies: &[(Copiable, ObjectId)], controller: PlayerId) -> Result<Vec<ObjectId>, Suspend>;
     /// The player gets an emblem (CR 114.2): a new object in the command zone, owned by them, with the abilities
     /// of this definition. It never leaves. None, and no emblem, for a player who has left the game (CR 800.4d).
     fn create_emblem(&mut self, def: CardId, player: PlayerId) -> Option<ObjectId>;
@@ -2484,9 +2498,18 @@ pub trait Game: Query {
     /// Records that `player` discovered `n` (CR 701.57a): `cantrip_mechanics::discover` calls it once the process is complete, even
     /// when the library ran out first (CR 701.57b).
     fn discovered(&mut self, player: PlayerId, n: u32);
+    /// Records that `player` investigated (CR 701.16a): `cantrip_mechanics::tokens::investigate_together` calls it once for each
+    /// investigation, once the Clue has been made, whatever a replacement effect made of it.
+    fn investigated(&mut self, player: PlayerId);
     /// Records that `player` clashed, and whether they won (CR 701.30d): `cantrip_mechanics::clash` calls it for each clashing
     /// player once the revealed cards have been put where those players chose.
     fn clashed(&mut self, player: PlayerId, won: bool);
+    /// Records that `player` finished voting (CR 701.38a), with the other voters who voted as they did and otherwise
+    /// (`Event::VotingFinished`): `cantrip_mechanics::vote` calls it for each voter once every vote is cast.
+    fn voting_finished(&mut self, player: PlayerId, with: u32, against: u32);
+    /// How many additional times `player` may vote while voting (`PlayRule::AdditionalVotes`): what each permanent they control
+    /// says, added up (Tivit, Seller of Secrets' ruling).
+    fn additional_votes(&self, player: PlayerId) -> u32;
     /// Records that `player` paid the cumulative upkeep of `permanent`, or did not (CR 702.24a): `cantrip_mechanics::cumulative_upkeep`
     /// calls it as the ability resolves, before the permanent of a cost not paid is sacrificed.
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool);

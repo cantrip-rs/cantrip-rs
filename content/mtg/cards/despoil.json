@@ -1,0 +1,6 @@
+{
+  "name": "Despoil",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Its controller loses 2 life."
+}

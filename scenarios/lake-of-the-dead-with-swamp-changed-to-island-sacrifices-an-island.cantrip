@@ -1,0 +1,38 @@
+# Mind Bend changes "Swamp" to "Island" in Lake of the Dead's text (CR 612.2): its four-mana ability then sacrifices an
+# Island, and a Swamp won't do.
+
+[Bot1 Deck]
+Swamp
+Lake of the Dead
+Mox Sapphire
+Mind Bend
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Lake of the Dead.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mind Bend.Cast(Bot1.Battlefield.Lake of the Dead)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a basic land type)
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Lake of the Dead.Activate(Ability: Sacrifice)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Lake of the Dead.Activate(Ability: Sacrifice)
+? Bot1.Mana = {B}{B}{B}{B}
+
+[Expect]
+Bot1.Battlefield = Lake of the Dead; Mox Sapphire; Swamp

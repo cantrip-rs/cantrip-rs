@@ -1,0 +1,65 @@
+# Yes Man passes to and fro: each activator draws two and it gets a quest counter under its new controller. After three, it
+# is killed under Bot2, and its owner Bot1 gets three tapped 1/1 white Soldiers. Bot1 can't activate it on Bot2's turn (CR
+# 603.12, 603.10a, 111.2).
+
+[Bot1 Deck]
+Black Lotus
+Yes Man, Personal Securitron
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yes Man, Personal Securitron.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Yes Man, Personal Securitron.Activate(Bot2)
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Yes Man, Personal Securitron.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+? Bot2.Battlefield.Yes Man, Personal Securitron.Counters.Quest = 1
+[T6 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Battlefield.Yes Man, Personal Securitron.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 10
+? Bot1.Battlefield.Yes Man, Personal Securitron.Counters.Quest = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Yes Man, Personal Securitron.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Yes Man, Personal Securitron)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Soldier Token; Soldier Token; Soldier Token
+Bot1.Battlefield.Soldier Token#1.Tapped = true
+Bot1.Battlefield.Soldier Token#3.Tapped = true
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#1.Colors = White
+Bot2.Battlefield.Count = 0

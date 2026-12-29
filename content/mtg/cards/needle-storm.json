@@ -1,0 +1,6 @@
+{
+  "name": "Needle Storm",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Needle Storm deals 4 damage to each creature with flying."
+}

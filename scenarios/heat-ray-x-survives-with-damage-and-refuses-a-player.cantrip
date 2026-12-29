@@ -1,0 +1,32 @@
+# Heat Ray (X = 1, cost {1}{R}): targets a creature only. Bot1 first tries to aim it at Bot2 the player, and is refused although the
+# mana is there. Then it hits Bot2's Ornithopter (0/2) for 1: not lethal, so the Ornithopter stays with 1 damage marked.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Heat Ray
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Heat Ray.Cast(Bot2; X: 1)
+Bot1.Hand.Heat Ray.Cast(Bot2.Battlefield.Ornithopter; X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Ornithopter
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Life = 20
+Bot1.Graveyard = Heat Ray

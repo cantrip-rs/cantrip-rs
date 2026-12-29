@@ -1,0 +1,60 @@
+# "It gains haste until end of turn": Bot1 counters the delayed ability that would exile the Memnite token with Stifle, so the
+# token outlives the turn (CR 603.7c), and on turn 4 it has haste no more (CR 514.2). The ability triggered once, so the token
+# is still there after the end step of turn 4.
+
+[Shuffles]
+Keep
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Mordor on the March
+Stifle
+Island
+Swamp x5
+Memnite
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Entomb.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Search(Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mordor on the March.Cast
+? Bot1.Mana =
+? Bot1.Graveyard = Black Lotus; Entomb; Memnite
+[T3 Bot1.BeginCombat]
+? Exile = Memnite
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T3 Bot1.End]
+? Stack = Mordor on the March
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stifle.Cast(Stack.Mordor on the March)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Token = true
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Token = true
+Exile = Memnite
+Bot1.Graveyard.Count = 4

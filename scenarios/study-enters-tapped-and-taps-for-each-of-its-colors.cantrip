@@ -1,0 +1,25 @@
+# Study enters tapped, so it cannot tap for mana on the turn it is played. Once it has untapped it taps for {W}, and on a
+# later turn for {U}; a color it does not make (Black) is refused.
+
+[Bot1 Deck]
+Study
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Study.Play
+? Bot1.Battlefield.Study.Tapped = true
+! Bot1.Battlefield.Study.Activate(Color: White)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Study.Tapped = false
+! Bot1.Battlefield.Study.Activate(Color: Black)
+Bot1.Battlefield.Study.Activate(Color: White)
+? Bot1.Mana = {W}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Study.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Study.Tapped = true

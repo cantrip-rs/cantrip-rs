@@ -1,0 +1,5 @@
+{
+  "name": "Interplanar Beacon",
+  "type": "Land",
+  "oracleText": "Whenever you cast a planeswalker spell, you gain 1 life.\n{T}: Add {C}.\n{1}, {T}: Add two mana of different colors. Spend this mana only to cast planeswalker spells."
+}

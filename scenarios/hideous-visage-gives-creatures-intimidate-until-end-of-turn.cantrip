@@ -1,0 +1,46 @@
+# Hideous Visage ({2}{B} Sorcery): creatures you control gain intimidate until end of turn.
+# Pain Seer is cast on turn 3. On turn 5 Hideous Visage is cast with three Swamps. Pain Seer attacks: Bot2's white Savannah Lions is refused
+# as a blocker, so Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Swamp x3
+Pain Seer
+Hideous Visage
+Island x2
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Pain Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Hideous Visage.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Pain Seer > Bot2)
+! Bot2.Block(Savannah Lions > Pain Seer)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Pain Seer.Keywords = Intimidate

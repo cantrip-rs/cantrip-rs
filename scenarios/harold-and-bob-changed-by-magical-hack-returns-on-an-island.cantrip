@@ -1,0 +1,49 @@
+# Magical Hack changes "Forest" to "Island" in Harold and Bob, First Numens's text (CR 612.1); its dies ability returns it with enchant
+# Island you control. It comes back on Bot1's Island, not on the Forest beside it (CR 303.4f), and the Island has its mana ability.
+
+[Bot1 Deck]
+Black Lotus
+Harold and Bob, First Numens
+Mox Sapphire
+Magical Hack
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harold and Bob, First Numens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Harold and Bob, First Numens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Harold and Bob, First Numens)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harold and Bob, First Numens.AttachedTo = Island
+Bot1.Battlefield.Island.Activate(Ability: Add three mana; Color: White)
+
+[Expect]
+Bot1.Battlefield.Harold and Bob, First Numens.AttachedTo = Island
+Bot1.Mana = {W}{W}{W}
+Bot1.Rad = 2

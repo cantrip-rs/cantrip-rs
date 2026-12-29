@@ -1,0 +1,37 @@
+# A token that's a copy of Harold and Bob, First Numens won't return (the ruling, CR 111.7): Bot1's Cackling Counterpart makes one, and
+# the legend rule (CR 704.5j) puts it into the graveyard. Its ability triggers and resolves with Bot1's Forest there to enchant, and
+# nothing returns; the card is still a creature.
+
+[Bot1 Deck]
+Black Lotus
+Harold and Bob, First Numens
+Black Lotus
+Cackling Counterpart
+Forest
+Plains x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harold and Bob, First Numens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cackling Counterpart.Cast(Bot1.Battlefield.Harold and Bob, First Numens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Harold and Bob, First Numens)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Harold and Bob, First Numens
+Bot1.Battlefield.Harold and Bob, First Numens.Types = Creature
+Bot1.Battlefield.Harold and Bob, First Numens.Token = (absent)
