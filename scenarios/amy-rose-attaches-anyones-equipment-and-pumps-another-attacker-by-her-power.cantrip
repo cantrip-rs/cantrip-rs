@@ -1,0 +1,63 @@
+# "Attach up to one target Equipment to her. Then up to one other target attacking creature gets +X/+0 until end of turn, where X
+# is Amy Rose's power." Turn 3: Bot2's Bonesplitter goes on Amy, and Memnite gets +5/+0 (her power after it). Turn 5: no
+# Equipment is chosen, and Lightning Bolt kills Amy in response: Memnite still gets +5/+0, her power as she last existed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Amy Rose
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Bonesplitter
+Lightning Bolt
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Amy Rose.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amy Rose > Bot2; Memnite > Bot2)
+Bot1.Target(Bonesplitter)
+! Bot1.Target(Amy Rose)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Bonesplitter.AttachedTo = Amy Rose
+? Bot1.Battlefield.Memnite.Power = 6
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Amy Rose > Bot2; Memnite > Bot2)
+Bot1.Target()
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Amy Rose)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Amy Rose = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 6
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Bonesplitter.AttachedTo = (absent)
+Bot1.Graveyard = Amy Rose; Black Lotus
