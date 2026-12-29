@@ -1,0 +1,6 @@
+{
+  "name": "Excoriate",
+  "manaCost": "{3}{W}",
+  "type": "Sorcery",
+  "oracleText": "Exile target tapped creature."
+}
