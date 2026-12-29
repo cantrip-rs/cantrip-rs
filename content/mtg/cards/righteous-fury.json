@@ -1,0 +1,6 @@
+{
+  "name": "Righteous Fury",
+  "manaCost": "{4}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all tapped creatures. You gain 2 life for each creature destroyed this way."
+}
