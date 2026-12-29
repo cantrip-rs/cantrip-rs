@@ -1,0 +1,47 @@
+# Ribskiff (cost 4, 4/4, Crew 3; "When this Vehicle enters, draw a card"): cast on turn 1 with four Moxes. Its enters trigger draws an
+# Island (CR 603.6a, 121.1). On turn 3 Juggernaut (power 5) crews it and it attacks Bot2 for 4, so Bot2 goes from 20 to 16
+# and gets two poison counters (toxic 2, CR 702.164c).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Ribskiff
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ribskiff.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Ribskiff.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Ribskiff > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Poison = 2
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 11
+Bot1.Battlefield.Ribskiff.Tapped = true
