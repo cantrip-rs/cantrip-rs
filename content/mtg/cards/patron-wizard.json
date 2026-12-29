@@ -1,0 +1,8 @@
+{
+  "name": "Patron Wizard",
+  "manaCost": "{U}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}."
+}
