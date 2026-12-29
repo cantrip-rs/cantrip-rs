@@ -1,0 +1,49 @@
+# Aven Trailblazer: one basic land type and Glorious Anthem make it 3/2 with flying. The Wondrous Wasp takes its abilities on turn 4: with no
+# characteristic-defining ability its own toughness is 0 (CR 208.2a), so with the Anthem it is 3/1.
+
+[Bot1 Deck]
+Aven Trailblazer
+Glorious Anthem
+Black Lotus
+Mox Pearl
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+The Wondrous Wasp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aven Trailblazer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aven Trailblazer.Power = 3
+? Bot1.Battlefield.Aven Trailblazer.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.The Wondrous Wasp.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Aven Trailblazer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Aven Trailblazer.Power = 3
+Bot1.Battlefield.Aven Trailblazer.Toughness = 1
+Bot1.Battlefield.Aven Trailblazer.Keywords = (absent)

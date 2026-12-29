@@ -1,0 +1,11 @@
+{
+  "name": "Aven Trailblazer",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 2,
+  "toughness": "*",
+  "oracleText": "Flying\nDomain — Aven Trailblazer's toughness is equal to the number of basic land types among lands you control.",
+  "keywords": [
+    "Flying"
+  ]
+}
