@@ -1,0 +1,42 @@
+# Keranos, God of Storms reveals only the first card drawn on each of your turns: Spectral Sailor deals 3 damage, and the second one,
+# drawn with Opt, is not revealed and deals none.
+
+[Bot1 Deck]
+Mountain
+Island
+Black Lotus
+Keranos, God of Storms
+Opt
+Island
+Island
+Island
+Spectral Sailor
+Spectral Sailor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Keranos, God of Storms.Cast
+[T5 Bot1.Draw]
+Bot1.Target(Bot2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Spectral Sailor)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Revealed = Spectral Sailor
+Bot1.Hand.Spectral Sailor#2.Power = 1

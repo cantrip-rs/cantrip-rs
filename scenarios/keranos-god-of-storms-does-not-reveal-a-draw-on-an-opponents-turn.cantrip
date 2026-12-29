@@ -1,0 +1,57 @@
+# Keranos, God of Storms: "Reveal the first card you draw on each of your turns." On turn 2, Bot2's, Bot1's Ancestral
+# Recall draws a Spectral Sailor first, a nonland card, and nothing triggers. On turn 3, Bot1's, the first card drawn is
+# another Spectral Sailor: it is revealed, and Keranos deals 3 damage to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mox Sapphire
+Keranos, God of Storms
+Ancestral Recall
+Mox Jet
+Island
+Spectral Sailor
+Island
+Island
+Spectral Sailor
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Keranos, God of Storms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Island; Spectral Sailor
+? Stack.Count = 0
+? Bot2.Life = 20
+[T3 Bot1.Draw]
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Stack.Count = 0
