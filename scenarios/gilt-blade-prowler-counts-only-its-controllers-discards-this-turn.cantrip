@@ -1,0 +1,51 @@
+# "Activate only if you've discarded a card this turn": Bot1 discards to Stromkirk Condemned on turn 2, and on turn 3 only Bot2 has
+# discarded, to Ostracize, so the Prowler is refused with {B} in the pool and 20 life. After Bot1 discards on turn 3 it is activated: Bot1 pays
+# 1 life and draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Gilt-Blade Prowler
+Stromkirk Condemned
+Ostracize
+Plains
+Plains x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gilt-Blade Prowler.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stromkirk Condemned.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Stromkirk Condemned.Activate
+Bot1.Choose(Plains)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ostracize.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Gilt-Blade Prowler.Activate
+Bot1.Battlefield.Stromkirk Condemned.Activate
+Bot1.Choose(Plains)
+Bot1.Battlefield.Gilt-Blade Prowler.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand = Plains
+Bot1.Battlefield.Gilt-Blade Prowler.Tapped = true

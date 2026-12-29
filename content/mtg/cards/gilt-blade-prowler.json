@@ -1,0 +1,8 @@
+{
+  "name": "Gilt-Blade Prowler",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{1}, {T}, Pay 1 life: Draw a card. Activate only if you've discarded a card this turn."
+}

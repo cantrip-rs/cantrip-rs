@@ -1,0 +1,61 @@
+# Gilt-Blade Prowler ({1}, {T}, pay 1 life: draw a card; activate only if you've discarded a card this turn). Turn 1 Bot1 casts the Prowler
+# with Mountain, Mox Ruby and Mox Jet. Turn 3 Bot1 plays Swamp, casts Quicksmith Genius, then Ornithopter: the artifact enters, Bot1 discards
+# a Plains and draws the Forest. The discard opens the Prowler, which Bot1 activates with the Swamp: Bot1 pays 1 life and draws a Forest.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Gilt-Blade Prowler
+Quicksmith Genius
+Ornithopter
+Plains
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gilt-Blade Prowler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Quicksmith Genius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Gilt-Blade Prowler.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Plains
+Bot1.Library.Count = 18
