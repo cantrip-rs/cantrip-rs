@@ -1,0 +1,63 @@
+# Garth One-Eye: Bot1 activates Garth, untaps it with Twiddle, activates it again and exiles it with Swords to Plowshares. The
+# second activation chooses Disenchant, and the first can't choose it again, though Garth is gone: the ability refers to the names
+# it has chosen itself (CR 607.1c). So the fifth of the names left is Black Lotus, the last in Garth's text, which Bot1 casts.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Garth One-Eye
+Twiddle
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Garth One-Eye.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Garth One-Eye)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Stack.Count = 1
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Garth One-Eye)
+Bot1.Pass
+Bot2.Pass
+? Exile = Garth One-Eye
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Disenchant)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(5)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Lotus.Token = true
+
+[Expect]
+Stack.Count = 0
+Exile = Garth One-Eye

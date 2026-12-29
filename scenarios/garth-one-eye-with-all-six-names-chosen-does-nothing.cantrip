@@ -1,0 +1,93 @@
+# Garth One-Eye: Braingeyser with X = 2 draws two and Regrowth returns the Lotus, copies cast for their costs (CR 107.3,
+# 707.12). Terror has no legal target and can not be cast, yet its name is used up. Once all six names have been chosen the
+# ability finds nothing to choose (CR 101.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Garth One-Eye
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Garth One-Eye.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Braingeyser)
+Bot1.Accept(X: 2)
+Bot1.Target(Bot1)
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Regrowth)
+Bot1.Accept
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+[T7 Bot1.Main1]
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Terror)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Disenchant)
+Bot1.Decline
+[T11 Bot1.Main1]
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Shivan Dragon)
+Bot1.Decline
+[T13 Bot1.Main1]
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Black Lotus)
+Bot1.Decline
+[T15 Bot1.Main1]
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Garth One-Eye.Tapped = true
+Bot1.Battlefield.Black Lotus = (absent)
+Stack.Count = 0
