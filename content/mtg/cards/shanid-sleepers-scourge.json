@@ -1,0 +1,11 @@
+{
+  "name": "Shanid, Sleepers' Scourge",
+  "manaCost": "{1}{R}{W}{B}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Menace\nOther legendary creatures you control have menace.\nWhenever you play a legendary land or cast a legendary spell, you draw a card and you lose 1 life.",
+  "keywords": [
+    "Menace"
+  ]
+}
