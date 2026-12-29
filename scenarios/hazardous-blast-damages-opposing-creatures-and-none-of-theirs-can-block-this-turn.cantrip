@@ -1,0 +1,65 @@
+# Hazardous Blast: "deals 1 damage to each creature your opponents control. Creatures your opponents control can't block this
+# turn." Bot2's Memnite dies and its Trained Armodon lives; Bot1's Memnite is not damaged. An Ambush Viper Bot2 flashes in
+# afterwards can't block either (the ruling), and Bot1's Memnite gets through. On Bot1's next turn the Armodon blocks again.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Black Lotus
+Hazardous Blast
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Trained Armodon
+Memnite
+Mox Emerald
+Mox Jet
+Ambush Viper
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hazardous Blast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Trained Armodon > Memnite)
+! Bot2.Block(Ambush Viper > Memnite)
+[T5 Bot1.DeclareAttackers]
+? Bot2.Life = 19
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Trained Armodon > Memnite)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Memnite; Hazardous Blast; Black Lotus; Black Lotus
