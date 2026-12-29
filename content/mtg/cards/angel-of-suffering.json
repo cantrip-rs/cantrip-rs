@@ -1,0 +1,11 @@
+{
+  "name": "Angel of Suffering",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Nightmare Angel",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Flying\nIf damage would be dealt to you, prevent that damage and mill twice that many cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
