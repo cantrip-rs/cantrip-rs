@@ -1,0 +1,22 @@
+# "{T}: Add {B} or {G}." Black Lotus pays the {3}; the artifact then taps for Green alone: the pool holds Green and nothing else.
+
+[Bot1 Deck]
+Black Lotus
+Golgari Cluestone
+Island x14
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Golgari Cluestone.Cast
+? Bot1.Mana = 
+Bot1.Battlefield.Golgari Cluestone.Activate(Ability: Add; Color: Green)
+? Bot1.Mana = {G}
+? Bot1.Life = 20
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Golgari Cluestone.Tapped = true
