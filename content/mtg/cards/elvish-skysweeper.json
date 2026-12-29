@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Skysweeper",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{4}{G}, Sacrifice a creature: Destroy target creature with flying."
+}
