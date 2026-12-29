@@ -1,0 +1,36 @@
+# Peppersmoke targets Cloud Sprite, Bot1's only Faerie. The 0/0 Sprite is still on the battlefield as the card is drawn; state-based
+# actions put it into the graveyard after the spell has resolved (CR 704.3).
+
+[Variant]
+Bot1: hand 4; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x2
+Cloud Sprite
+Peppersmoke
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Peppersmoke.Cast(Bot1.Battlefield.Cloud Sprite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Library.Count = 19
+Bot1.Graveyard = Cloud Sprite; Peppersmoke
