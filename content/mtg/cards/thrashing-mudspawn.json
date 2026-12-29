@@ -1,0 +1,8 @@
+{
+  "name": "Thrashing Mudspawn",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature is dealt damage, you lose that much life.\nMorph {1}{B}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)"
+}
