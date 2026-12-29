@@ -1,0 +1,33 @@
+# Guided Strike, instant {1}{W}: a Plains is not a target creature, so the first cast line is refused and the card stays in hand. The
+# second cast, on the Memnite, resolves the same as the legal cast (CR 115.1, CR 601.2c).
+
+[Bot1 Deck]
+Plains
+Memnite
+Guided Strike
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Guided Strike.Cast(Bot1.Battlefield.Plains)
+Bot1.Hand.Guided Strike.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard = Guided Strike
