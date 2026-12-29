@@ -1,0 +1,81 @@
+# Bot2's spells on Bot1's legendary permanents, a creature and a land, meet ward and are not paid. Adrix and Nev, which
+# have ward of their own, get a second: two triggers. Bot1's Disfigure on Bot2's legendary Rograkh meets none. Gold-Forged
+# Thopteryx is not legendary and dies to Lightning Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gold-Forged Thopteryx
+Isamaru, Hound of Konda
+Urborg, Tomb of Yawgmoth
+Adrix and Nev, Twincasters
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Stone Rain
+Rograkh, Son of Rohgahh
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Urborg, Tomb of Yawgmoth.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gold-Forged Thopteryx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Urborg, Tomb of Yawgmoth.Activate
+Bot1.Hand.Adrix and Nev, Twincasters.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gold-Forged Thopteryx.Keywords = Flying; Lifelink
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Adrix and Nev, Twincasters)
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Urborg, Tomb of Yawgmoth)
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Decline
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gold-Forged Thopteryx)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Adrix and Nev, Twincasters; Isamaru, Hound of Konda; Urborg, Tomb of Yawgmoth
+Bot1.Graveyard.Count = 4
