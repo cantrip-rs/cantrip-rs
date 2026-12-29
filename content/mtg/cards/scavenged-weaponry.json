@@ -1,0 +1,6 @@
+{
+  "name": "Scavenged Weaponry",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature gets +1/+1."
+}
