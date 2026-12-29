@@ -1,0 +1,58 @@
+# Argivian Phalanx: "Affinity for creatures" (CR 702.41a) counts only creatures its caster controls. Bot1 has one Crowd of True
+# Believers, so the cost is {4}{W}. Bot2's Goblin Maskmaker does not count: with four untapped sources (Mox Pearl, Mox Jet and two
+# Plains) the cast is refused as one mana short. The fifth source, a Plains, pays it exactly; pool empty.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Crowd of True Believers
+Argivian Phalanx
+Plains
+Plains
+Plains
+Island x18
+
+[Bot2 Deck]
+Mountain
+Goblin Maskmaker
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Crowd of True Believers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Maskmaker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Argivian Phalanx.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Argivian Phalanx.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Argivian Phalanx.Types = Creature
+Bot1.Battlefield.Argivian Phalanx.Power = 4
+Bot1.Battlefield.Argivian Phalanx.Toughness = 4

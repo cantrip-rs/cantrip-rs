@@ -1,0 +1,60 @@
+# Argivian Phalanx: "Affinity for creatures" (CR 702.41a) costs {1} less for each creature its caster controls: {5}{W} less two = {3}{W}.
+# Turn 1 Bot1 casts Mox Pearl and a Crowd of True Believers; turn 3 a second Crowd. On turn 5, before the land drop, three untapped
+# sources (Mox Pearl and two Plains) are one short of the four needed: refused. The third Plains makes four; pool empty.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Crowd of True Believers
+Crowd of True Believers
+Argivian Phalanx
+Plains
+Plains
+Plains
+Plains
+Island x18
+
+[Bot2 Deck]
+Mountain
+Goblin Maskmaker
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Crowd of True Believers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Maskmaker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Crowd of True Believers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Argivian Phalanx.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Argivian Phalanx.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Argivian Phalanx.Types = Creature
+Bot1.Battlefield.Argivian Phalanx.Power = 4
+Bot1.Battlefield.Argivian Phalanx.Toughness = 4
+Bot1.Battlefield.Argivian Phalanx.Keywords = Vigilance
