@@ -1,0 +1,43 @@
+# "You may reveal up to two": Bot1 leaves the Memnite it saw among the seven. No card is revealed, and all seven go to the bottom.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Island
+Reality Heist
+Memnite
+Island
+Forest
+Plains
+Swamp
+Forest
+Plains
+Triskelion
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reality Heist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Memnite; Island; Forest; Plains; Swamp; Forest; Plains)
+? Bot1.Revealed = (absent)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 0
+Bot1.Library.Top = Triskelion
+Bot1.Library.Count = 18
