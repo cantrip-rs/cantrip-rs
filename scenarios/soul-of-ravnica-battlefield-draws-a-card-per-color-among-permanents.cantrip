@@ -1,0 +1,79 @@
+# Soul of Ravnica: "{5}{U}{U}: Draw a card for each color among permanents you control." (CR 105.2). Moxen and lands are
+# colorless. Turn 1 Bot1 casts five Moxen (0 each), plays Island and casts Soul of Ravnica from Island and Mox Sapphire (blue)
+# and four Moxen (pool empty). Turn 3 Bot1 draws Benalish Hero (white) and casts it with Mox Pearl. Turn 5 Bot1 draws a second
+# Island, then pays {5}{U}{U} exactly from seven sources (pool empty). Its colors among permanents are white (Benalish Hero) and
+# blue (Soul of Ravnica): two colors, so it draws two cards. The colorless Moxen and Islands count for nothing, nor does Bot2's
+# red Raging Goblin.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Soul of Ravnica
+Island
+Benalish Hero
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Soul of Ravnica.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Benalish Hero.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Soul of Ravnica.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Ruby; Raging Goblin
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Soul of Ravnica.Colors = Blue
