@@ -576,9 +576,14 @@ pub enum Event {
     /// the player has once they are on, and `by` the player who gave them, as `CountersPut`'s: the controller of the spell or
     /// ability whose effect did it (CR 608.2c), the player who proliferated (CR 701.34a), or the controller of the infect or
     /// toxic source whose damage did it (CR 120.3b, 120.3g). Paying energy
-    /// (CR 107.14) or losing counters is not getting them, and is not recorded here. "Whenever you get one or more {E}"
+    /// (CR 107.14) or losing counters is not getting them: `PlayerCountersRemoved` records it. "Whenever you get one or more {E}"
     /// triggers on it (`EventMask::PLAYER_COUNTERS`); "how many {E} you got this turn" asks the history.
     PlayerCountersPut { player: PlayerId, kind: PlayerCounter, amount: u32, total: u32, by: PlayerId },
+    /// `player` paid or lost `amount` counters of `kind` (CR 107.14, 122.1), never none: {E} paid for a cost or as an effect says,
+    /// counters an effect or a rule took off them. `PlayerCountersPut`'s other half, as `CountersRemoved` is of `CountersPut`;
+    /// `total` is how many of that kind the player has left. "If you've paid or lost four or more {E} this turn" (Izzet
+    /// Generatorium) asks the history.
+    PlayerCountersRemoved { player: PlayerId, kind: PlayerCounter, amount: u32, total: u32 },
     /// A cumulative upkeep ability of `permanent` resolved (CR 702.24a), and `player`, its controller, paid the cost for every age
     /// counter on it, or did not, unable to included: partial payments aren't allowed, so it is one or the other. Recorded once
     /// for each such ability that resolves (CR 702.24b) while the permanent is on the battlefield, right after the payment, or
@@ -1117,7 +1122,8 @@ impl Event {
             | Event::RingTempted { player, .. }
             | Event::ModesChosen { player, .. }
             | Event::Chose { player, .. }
-            | Event::PlayerCountersPut { player, .. } => Some(player),
+            | Event::PlayerCountersPut { player, .. }
+            | Event::PlayerCountersRemoved { player, .. } => Some(player),
             Event::ControlChanged { controller, .. } => Some(controller),
             Event::Cast(c) => Some(c.player),
             Event::LandPlayed { player, .. } => Some(player),
@@ -1208,7 +1214,7 @@ impl Event {
             Event::CumulativeUpkeep { permanent, .. } | Event::EchoPaid { permanent, .. } => permanent == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
+            Event::LifeChange { .. } | Event::PlayerCountersRemoved { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
         }
     }
 }
@@ -1364,6 +1370,9 @@ impl EventMask {
     /// Counters were put on a player (CR 122.6, `Event::PlayerCountersPut`): a bit of its own, apart from the counters put
     /// on and taken off objects, so the abilities listening for those are not asked about a player's.
     pub const PLAYER_COUNTERS: EventMask = EventMask(1 << 82);
+    /// Counters were paid or lost by a player (CR 107.14, 122.1, `Event::PlayerCountersRemoved`): a bit of its own, so the
+    /// abilities that trigger on a player getting counters are not asked about them.
+    pub const PLAYER_COUNTERS_REMOVED: EventMask = EventMask(1 << 104);
     /// A cumulative upkeep cost was paid, or was not (CR 702.24a).
     pub const CUMULATIVE_UPKEEP: EventMask = EventMask(1 << 92);
     /// An echo cost was paid (CR 702.30a).
@@ -1486,6 +1495,7 @@ impl EventMask {
             // Counters put on and taken off share a kind: an ability listening for either tells them apart by the event.
             Event::CountersPut { .. } | Event::CountersRemoved { .. } => EventMask::COUNTERS,
             Event::PlayerCountersPut { .. } => EventMask::PLAYER_COUNTERS,
+            Event::PlayerCountersRemoved { .. } => EventMask::PLAYER_COUNTERS_REMOVED,
             Event::CumulativeUpkeep { .. } => EventMask::CUMULATIVE_UPKEEP,
             Event::EchoPaid { .. } => EventMask::ECHO_PAID,
             Event::Transformed { .. } => EventMask::TRANSFORMED,

@@ -401,8 +401,8 @@ impl View<'_> {
             .rev()
             // Players finishing a vote (`VotingFinished`) is left out, as it sums up the choices told as they were made.
             .filter(|r| !matches!(r.event, Event::VotingFinished { .. }))
-            // Counters put on a player (`PlayerCountersPut`) are left out too: the player rows carry them, and the model was
-            // trained on a window without them. So are the choices made as a spell or ability resolved (`Chose`, CR 101.4b),
+            // Counters put on a player or taken off one (`PlayerCountersPut`, `PlayerCountersRemoved`) are left out too: the player
+            // rows carry them, and the model was trained on a window without them. So are the choices made as a spell or ability resolved (`Chose`, CR 101.4b),
             // which the model was trained without: the window stays what it was. So is day becoming night or night day
             // (`DayNightChanged`): what it turned over and what it triggered are told by events of their own. And so is
             // a clash (`Clashed`), and a cumulative upkeep paid or not (`CumulativeUpkeep`) or an echo cost paid (`EchoPaid`), which the model was trained without,
@@ -411,7 +411,7 @@ impl View<'_> {
             // or an ability having had a player add mana (`ManaAdded`),
             // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own,
             // or a player investigating (`Investigated`), whose Clue is told as it enters.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::ManaAdded { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. }))
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::PlayerCountersRemoved { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::ManaAdded { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;
@@ -520,7 +520,7 @@ fn cantrip_obs_bytes(obs: &ObjectObs) -> Vec<u8> {
 mod tests {
     use super::*;
 
-    /// Counters put on a player (`Event::PlayerCountersPut`) add no row to the window of latest events: the observation is
+    /// Counters put on a player or taken off one (`Event::PlayerCountersPut`, `PlayerCountersRemoved`) add no row to the window of latest events: the observation is
     /// the one it was before the engine recorded them, the player rows carrying the counters themselves.
     #[test]
     fn counters_put_on_a_player_add_no_event_to_the_window() {
@@ -546,6 +546,7 @@ mod tests {
         assert_eq!(before.len(), EVENTS);
         for (player, kind) in [(PlayerId(0), PlayerCounter::Energy), (PlayerId(1), PlayerCounter::Poison), (PlayerId(0), PlayerCounter::Experience)] {
             push(&mut game, Event::PlayerCountersPut { player, kind, amount: 2, total: 2, by: PlayerId(0) });
+            push(&mut game, Event::PlayerCountersRemoved { player, kind, amount: 1, total: 1 });
         }
         // Nor does a mana ability that is no tap for mana, which the engine did not record before.
         push(&mut game, Event::ManaAbilityResolved { source: ObjectId::NONE, player: PlayerId(0), produced: ManaTally([0, 0, 0, 1, 0, 0]) });

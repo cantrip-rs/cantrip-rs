@@ -125,6 +125,40 @@ fn a_mana_ability_that_gives_its_controller_poison_is_taken_back() {
     assert_eq!(g.state.player(YOU).pool.get(Mana::C), 0);
 }
 
+/// "{T}: Add {G}. You get {E}." and, needing no {T}, "Pay {E}: Add {U}."
+fn add_green_and_energy(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::G, 1);
+    g.change_energy(asker.controller, 1);
+    Ok(())
+}
+
+static PAYS_ENERGY: CardDef = CardDef {
+    name: "Undo test energy land",
+    abilities: &[
+        mana_ability(TAP, add_by(add_green_and_energy), "{T}: Add {G}. You get {E}."),
+        mana_ability(energy(1), add(Mana::U), "Pay {E}: Add {U}."),
+    ],
+    ..LAND
+};
+
+/// Energy a mana ability's cost paid is taken back with it (CR 107.14), as life paid is: the record of it
+/// (`Event::PlayerCountersRemoved`) is part of what a mana ability does.
+#[test]
+fn a_mana_ability_that_paid_energy_is_taken_back() {
+    let (mut g, source) = table(&PAYS_ENERGY);
+    let mut undo = Undo::<()>::default();
+    let gets = tap(&g, source);
+    assert!(give(&mut g, &mut undo, gets));
+    assert_eq!(g.state.player(YOU).energy(), 1);
+    let pays = tap(&g, source);
+    assert!(give(&mut g, &mut undo, pays));
+    assert_eq!((g.state.player(YOU).energy(), g.state.player(YOU).pool.get(Mana::U)), (0, 1));
+    assert!(g.log.iter().any(|r| matches!(r.event, Event::PlayerCountersRemoved { player: YOU, kind: PlayerCounter::Energy, amount: 1, total: 0 })));
+    assert_eq!(undo.offered(YOU), Some(source));
+    assert!(undo.take_back(&mut g, YOU).is_some());
+    assert_eq!((g.state.player(YOU).energy(), g.state.player(YOU).pool.get(Mana::U)), (1, 0));
+}
+
 #[test]
 fn a_mana_ability_that_asks_and_then_draws_is_not_taken_back() {
     let (mut g, source) = table(&ASKS_AND_DRAWS);
