@@ -1,0 +1,53 @@
+# Puncturing Light: "Destroy target attacking or blocking creature with power 3 or less." Bot2's Memnite (power 1, not attacking) is refused;
+# the attacking Hill Giant is destroyed instead.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Puncturing Light
+Island x30
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Hill Giant
+Memnite
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Puncturing Light.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Puncturing Light.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Turn = 4

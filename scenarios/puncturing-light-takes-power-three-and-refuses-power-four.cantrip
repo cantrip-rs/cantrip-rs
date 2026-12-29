@@ -1,0 +1,48 @@
+# Puncturing Light: "Destroy target attacking or blocking creature with power 3 or less." Bot2 attacks with Trained Armodon (power 3)
+# and Bonebreaker Giant (power 4). Bonebreaker Giant is refused; Trained Armodon is destroyed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Puncturing Light
+Island x30
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Black Lotus x2
+Trained Armodon
+Bonebreaker Giant
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bonebreaker Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Trained Armodon > Bot1; Bonebreaker Giant > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Puncturing Light.Cast(Bot2.Battlefield.Bonebreaker Giant)
+Bot1.Hand.Puncturing Light.Cast(Bot2.Battlefield.Trained Armodon)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Trained Armodon = (absent)
+Bot2.Battlefield.Bonebreaker Giant.Power = 4
+Turn = 4
