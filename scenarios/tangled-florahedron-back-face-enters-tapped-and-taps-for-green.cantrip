@@ -1,0 +1,24 @@
+# Tangled Vale, the back face of Tangled Florahedron (CR 712.3, 712.9): played as a land on turn 1 it enters tapped ("This land enters
+# tapped.", CR 614.1d); it untaps on turn 3 and taps for {G} ("{T}: Add {G}.").
+
+[Bot1 Deck]
+Tangled Florahedron
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tangled Florahedron.Play(Ability: back face)
+? Bot1.Battlefield.Tangled Vale.Tapped = True
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tangled Vale.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Tangled Vale.Tapped = true
+Bot1.Life = 20
