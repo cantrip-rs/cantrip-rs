@@ -1,0 +1,51 @@
+# X = 2 returns two of the three creature cards in Bot1's graveyard; the Black Lotus and Thought Scour there are no
+# targets, and Bot2's creature card stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Thought Scour
+Thought Scour
+Death Denied
+Swamp
+Memnite
+Grizzly Bears
+Hill Giant
+Swamp x20
+
+[Bot2 Deck]
+Swamp x7
+Grizzly Bears
+Swamp x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Denied.Cast(X: 2)
+Bot1.Choose(Confirm X)
+! Bot1.Target(Thought Scour; Black Lotus)
+Bot1.Target(Memnite; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Grizzly Bears.Colors = Green
+Bot1.Hand.Memnite.Colors =
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Grizzly Bears.Colors = Green

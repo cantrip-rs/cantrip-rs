@@ -1,0 +1,6 @@
+{
+  "name": "Death Denied",
+  "manaCost": "{X}{B}{B}",
+  "type": "Instant — Arcane",
+  "oracleText": "Return X target creature cards from your graveyard to your hand."
+}
