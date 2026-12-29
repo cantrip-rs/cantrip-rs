@@ -1,0 +1,28 @@
+# Dream Cache: Bot1 draws three and puts two cards from hand on top of its library, the last chosen on top (CR 401.4).
+
+[Bot1 Deck]
+Black Lotus
+Dream Cache
+Island x5
+Grizzly Bears
+Hill Giant
+Memnite
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dream Cache.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Grizzly Bears; Hill Giant)
+
+[Expect]
+Bot1.Library = Hill Giant; Grizzly Bears; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest
+Bot1.Hand = Island; Island; Island; Island; Island; Memnite
