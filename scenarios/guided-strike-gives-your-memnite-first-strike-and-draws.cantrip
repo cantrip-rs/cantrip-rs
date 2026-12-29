@@ -1,0 +1,33 @@
+# Guided Strike, instant {1}{W}: "Target creature gets +1/+0 and gains first strike until end of turn. Draw a card." On turn 3 Bot1
+# pays with Plains and Island and pumps its Memnite (1/1) to 2/1 with first strike (CR 611.2a, CR 702.7). The draw is the Island
+# that was the eighth card of Bot1's library (CR 121.1), leaving 12 cards in the library.
+
+[Bot1 Deck]
+Plains
+Memnite
+Guided Strike
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Guided Strike.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard = Guided Strike
