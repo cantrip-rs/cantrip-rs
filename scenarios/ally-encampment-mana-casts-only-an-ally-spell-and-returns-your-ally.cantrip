@@ -1,0 +1,60 @@
+# Ally Encampment (CR 106.6, 115.1): its any-color mana casts an Ally spell (Expedition Envoy) and not Savannah Lions, a
+# creature spell that is no Ally. On turn 3 it casts Universal Automaton, an Ally by changeling. On turn 5 its last ability, paid with Mox Pearl, may target Bot1's own Ally but neither
+# Bot1's Lions nor Bot2's Ally, and returns Bot1's Envoy.
+
+[Bot1 Deck]
+Ally Encampment
+Mox Pearl
+Expedition Envoy
+Savannah Lions
+Plains
+Universal Automaton
+Island
+Island x15
+
+[Bot2 Deck]
+Plains
+Expedition Envoy
+Island x20
+
+[Actions]
+Bot1.Hand.Ally Encampment.Play
+Bot1.Battlefield.Ally Encampment.Activate(Ability: any color; Color: W)
+! Bot1.Hand.Savannah Lions.Cast(Mana: short)
+Bot1.Hand.Expedition Envoy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Expedition Envoy.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ally Encampment.Activate(Ability: any color; Color: G)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Ally Encampment.Activate(Ability: Return; Bot1.Battlefield.Savannah Lions)
+! Bot1.Battlefield.Ally Encampment.Activate(Ability: Return; Bot2.Battlefield.Expedition Envoy)
+Bot1.Battlefield.Ally Encampment.Activate(Ability: Return; Bot1.Battlefield.Expedition Envoy)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains; Savannah Lions; Universal Automaton
+Bot1.Graveyard = Ally Encampment
+Bot1.Hand.Expedition Envoy.Colors = White
+Bot2.Battlefield = Expedition Envoy; Plains

@@ -1,0 +1,5 @@
+{
+  "name": "Ally Encampment",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast an Ally spell.\n{1}, {T}, Sacrifice this land: Return target Ally you control to its owner's hand."
+}

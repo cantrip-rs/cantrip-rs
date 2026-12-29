@@ -1,0 +1,57 @@
+# "Ally" is a creature type word of Ally Encampment's text (CR 612.2). Turn 1, Artificial Evolution on it (Ally to Goblin): its
+# restricted white mana no longer casts Expedition Envoy, an Ally. Turn 3, its red mana casts Raging Goblin. Turn 5, it is
+# tapped for {C}. Turn 7, its last ability may no longer target the Envoy and returns the Goblin.
+
+[Bot1 Deck]
+Ally Encampment
+Mox Sapphire
+Artificial Evolution
+Raging Goblin
+Expedition Envoy
+Mox Pearl
+Island
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ally Encampment.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ally Encampment)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ally)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Ally Encampment.Activate(Ability: any color; Color: W)
+! Bot1.Hand.Expedition Envoy.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ally Encampment.Activate(Ability: any color; Color: R)
+Bot1.Hand.Raging Goblin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Expedition Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ally Encampment.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Ally Encampment.Activate(Ability: Return; Bot1.Battlefield.Expedition Envoy)
+Bot1.Battlefield.Ally Encampment.Activate(Ability: Return; Bot1.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Expedition Envoy; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Ally Encampment; Artificial Evolution
