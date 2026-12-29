@@ -1,0 +1,6 @@
+{
+  "name": "Reborn Hope",
+  "manaCost": "{G}{W}",
+  "type": "Sorcery",
+  "oracleText": "Return target multicolored card from your graveyard to your hand."
+}
