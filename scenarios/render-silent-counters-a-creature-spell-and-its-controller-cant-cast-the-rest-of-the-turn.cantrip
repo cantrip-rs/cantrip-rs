@@ -1,0 +1,56 @@
+# "Target spell" (CR 115.1, 608.2b): Render Silent counters a creature spell, Grizzly Bears, cast by Bot2 on turn 2 with its two Moxen
+# (Mox Emerald pays {G}, Mox Ruby the generic); the Mountain is left untapped, so Bot2's Lightning Bolt is castable and refused for
+# the rest of turn 2 (CR 101.2). Bot2 casts it on turn 4.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Sapphire
+Render Silent
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Render Silent.Cast(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Grizzly Bears
+[T2 Bot2.Main2]
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Render Silent
+Bot2.Graveyard = Lightning Bolt; Grizzly Bears
