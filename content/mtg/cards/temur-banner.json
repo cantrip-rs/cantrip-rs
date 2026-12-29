@@ -1,0 +1,6 @@
+{
+  "name": "Temur Banner",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {G}, {U}, or {R}.\n{G}{U}{R}, {T}, Sacrifice this artifact: Draw a card."
+}
