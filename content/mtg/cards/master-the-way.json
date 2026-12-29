@@ -1,0 +1,6 @@
+{
+  "name": "Master the Way",
+  "manaCost": "{3}{U}{R}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card. Master the Way deals damage to any target equal to the number of cards in your hand."
+}
