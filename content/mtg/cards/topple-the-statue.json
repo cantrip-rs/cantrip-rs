@@ -1,0 +1,6 @@
+{
+  "name": "Topple the Statue",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Tap target permanent. If it's an artifact, destroy it.\nDraw a card."
+}
