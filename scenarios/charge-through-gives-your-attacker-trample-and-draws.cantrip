@@ -1,0 +1,31 @@
+# Charge Through, instant {G}: "Target creature gains trample until end of turn. Draw a card." Bot1's Memnite, cast on turn 1, gets trample on
+# turn 3 for {G} and attacks unblocked for 1, taking Bot2 to 19. Trample is gone on Bot2's next turn. Bot1 draws a card (six Islands in hand).
+
+[Bot1 Deck]
+Forest
+Memnite
+Charge Through
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Charge Through.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Charge Through
+Bot1.Hand = Island; Island; Island; Island; Island; Island
+Bot1.Library.Count = 12
