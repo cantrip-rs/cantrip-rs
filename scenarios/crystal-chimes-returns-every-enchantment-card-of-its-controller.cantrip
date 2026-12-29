@@ -1,0 +1,53 @@
+# Glorious Anthem and Pacifism are milled into Bot1's graveyard, another Anthem is discarded by Bot2. Chimes returns Bot1's two
+# enchantment cards only; the artifact and instant cards stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Thought Scour
+Crystal Chimes
+Glorious Anthem
+Pacifism
+Thought Scour
+Memnite
+Glorious Anthem
+Plains x20
+
+[Bot2 Deck]
+Plains x7
+Glorious Anthem
+Memnite
+Plains x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Crystal Chimes.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Crystal Chimes.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Glorious Anthem; Glorious Anthem; Memnite; Pacifism; Thought Scour
+Bot1.Graveyard = Crystal Chimes; Black Lotus; Thought Scour
+Bot2.Graveyard.Glorious Anthem.Colors = White
