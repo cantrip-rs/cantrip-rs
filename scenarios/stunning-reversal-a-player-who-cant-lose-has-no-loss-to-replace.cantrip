@@ -1,0 +1,65 @@
+# Bot1, at 3 life, has Platinum Angel and answers Lightning Bolt with Stunning Reversal. At 0 life it can't lose the
+# game, so there is nothing to replace (CR 614.17c). Once Bot2's Shatter has destroyed the Angel Bot1 would lose, and
+# then the Reversal applies: seven cards and 1 life.
+
+[Bot1 Deck]
+Black Lotus x5
+Platinum Angel
+Stunning Reversal
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Shatter
+Island x20
+
+[Life]
+Bot1: 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Platinum Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Stunning Reversal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 0
+? Bot1.Hand.Count = 0
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Platinum Angel)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 1
+Bot1.Hand.Count = 7

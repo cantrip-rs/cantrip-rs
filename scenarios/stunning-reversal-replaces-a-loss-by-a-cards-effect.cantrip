@@ -1,0 +1,40 @@
+# Show and Tell puts Phage the Untouchable onto the battlefield, and Bot1 would lose the game since it didn't cast
+# Phage from its hand. Stunning Reversal, cast before, makes that seven cards and 1 life, and the game goes on.
+
+[Bot1 Deck]
+Black Lotus x3
+Stunning Reversal
+Show and Tell
+Phage the Untouchable
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Stunning Reversal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Phage the Untouchable)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 1
+Bot1.Hand.Count = 8
