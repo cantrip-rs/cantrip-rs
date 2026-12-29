@@ -1,0 +1,6 @@
+{
+  "name": "Theoretical Duplication",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Whenever a nontoken creature an opponent controls enters this turn, create a token that's a copy of that creature."
+}
