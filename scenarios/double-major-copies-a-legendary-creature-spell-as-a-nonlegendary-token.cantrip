@@ -1,0 +1,53 @@
+# Double Major (CR 707.10, 707.9b): the copy of legendary Isamaru isn't legendary, so both stay. The copy of Elvish Visionary
+# enters as a token and draws too.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Isamaru, Hound of Konda
+Double Major
+Double Major
+Elvish Visionary
+Island x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Double Major.Cast(Stack.Isamaru, Hound of Konda)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Hand.Double Major.Cast(Stack.Elvish Visionary)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda#2.Power = 2
+Bot1.Battlefield.Elvish Visionary#2.Power = 1
+Bot1.Battlefield.Count = 7
+Bot1.Hand.Count = 2
