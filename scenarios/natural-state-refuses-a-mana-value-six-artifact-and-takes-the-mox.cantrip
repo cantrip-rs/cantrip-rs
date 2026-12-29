@@ -1,0 +1,56 @@
+# Natural State: "artifact or enchantment with mana value 3 or less." Bot2 has Wurmcoil Engine (mana value 6) and Mox Jet. On turn 3 Bot1 is refused on
+# Wurmcoil Engine with {G} ready from Forest, and then destroys Mox Jet; Wurmcoil Engine stays. CR 202.3, 115.1.
+
+[Bot1 Deck]
+Natural State
+Forest
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Wurmcoil Engine
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Wurmcoil Engine.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Natural State.Cast(Bot2.Battlefield.Wurmcoil Engine)
+Bot1.Hand.Natural State.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Mox Jet; Black Lotus; Black Lotus
+Bot2.Battlefield = Wurmcoil Engine

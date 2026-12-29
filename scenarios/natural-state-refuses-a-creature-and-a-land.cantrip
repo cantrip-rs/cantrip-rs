@@ -1,0 +1,39 @@
+# Natural State: "target artifact or enchantment with mana value 3 or less." Bot2's Savannah Lions, mana value 1, and
+# Bot2's Plains, mana value 0, are refused, for neither is an artifact or an enchantment. Warmth, an enchantment with
+# mana value 2, is destroyed (CR 115.1).
+
+[Bot1 Deck]
+Natural State
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Mox Pearl
+Mox Jet
+Warmth
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Warmth.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Natural State.Cast(Bot2.Battlefield.Savannah Lions)
+! Bot1.Hand.Natural State.Cast(Bot2.Battlefield.Plains)
+Bot1.Hand.Natural State.Cast(Bot2.Battlefield.Warmth)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard = Warmth
+Bot2.Battlefield = Mox Pearl; Mox Jet; Plains; Savannah Lions

@@ -1,0 +1,33 @@
+# Natural State ({G}): blue mana is refused. With green, Bot2's Memnite is destroyed, an artifact that is a creature
+# too, mana value 0 (CR 205.2b).
+
+[Bot1 Deck]
+Natural State
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Memnite
+Bone Saw
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Bone Saw.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Natural State.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Natural State.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Bone Saw
+Bot1.Graveyard = Natural State

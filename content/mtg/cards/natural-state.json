@@ -1,0 +1,6 @@
+{
+  "name": "Natural State",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment with mana value 3 or less."
+}
