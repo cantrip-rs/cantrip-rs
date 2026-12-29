@@ -1,0 +1,47 @@
+# Eliminate: "creature or planeswalker with mana value 3 or less." Bot2 has Liliana of the Veil (mana value 3) and Karn, Scion of Urza (mana value 4).
+# Eliminate is refused for Karn and destroys Liliana. CR 202.3, 115.1.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Eliminate
+Swamp x12
+
+[Bot2 Deck]
+Island
+Black Lotus
+Black Lotus
+Liliana of the Veil
+Karn, Scion of Urza
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Eliminate.Cast(Karn, Scion of Urza)
+Bot1.Hand.Eliminate.Cast(Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Liliana of the Veil; Black Lotus; Black Lotus
+Bot2.Battlefield = Island; Karn, Scion of Urza
