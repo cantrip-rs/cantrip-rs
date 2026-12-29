@@ -1,0 +1,8 @@
+{
+  "name": "Sunbathing Rootwalla",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Lizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Domain — {3}{G}: Until end of turn, this creature gets +1/+1 for each basic land type among lands you control. Activate only once each turn."
+}
