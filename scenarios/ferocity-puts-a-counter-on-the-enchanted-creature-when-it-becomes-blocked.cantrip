@@ -1,0 +1,71 @@
+# Scute Mob ({G}) is cast on turn 1 and enchanted with Ferocity ({1}{G}) on turn 3. On turn 5 Scute Mob attacks Bot2; Bot2's Argothian Sprite blocks it,
+# so Ferocity's "becomes blocked" trigger is accepted: Scute Mob has a counter (2/2) before combat damage. Both 2/2s then die.
+
+[Bot1 Deck]
+Forest
+Scute Mob
+Forest
+Ferocity
+Forest x20
+
+[Bot2 Deck]
+Forest x3
+Argothian Sprite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scute Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ferocity.Cast(Bot1.Battlefield.Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Argothian Sprite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Scute Mob > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Argothian Sprite > Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Scute Mob.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ferocity; Scute Mob
+Bot2.Graveyard = Argothian Sprite
+Stack.Count = 0

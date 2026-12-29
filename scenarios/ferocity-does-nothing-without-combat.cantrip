@@ -1,0 +1,35 @@
+# Ferocity ({1}{G}) is attached to Scute Mob on turn 3 and nothing attacks or blocks: no "may" trigger, so Scute Mob keeps no counter and stays a 1/1.
+
+[Bot1 Deck]
+Forest
+Scute Mob
+Forest
+Ferocity
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scute Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ferocity.Cast(Bot1.Battlefield.Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scute Mob.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Scute Mob.Power = 1
+Stack.Count = 0
