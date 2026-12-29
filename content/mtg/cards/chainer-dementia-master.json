@@ -1,0 +1,8 @@
+{
+  "name": "Chainer, Dementia Master",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Human Minion",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "All Nightmares get +1/+1.\n{B}{B}{B}, Pay 3 life: Put target creature card from a graveyard onto the battlefield under your control. That creature is black and is a Nightmare in addition to its other creature types.\nWhen Chainer leaves the battlefield, exile all Nightmares."
+}

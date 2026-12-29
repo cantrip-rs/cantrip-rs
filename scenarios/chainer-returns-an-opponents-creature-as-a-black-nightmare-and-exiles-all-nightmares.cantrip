@@ -1,0 +1,67 @@
+# Chainer, Dementia Master: {B}{B}{B} and 3 life put Bot2's dead Grizzly Bears onto the battlefield under Bot1's control,
+# black only and a Nightmare too; all Nightmares get +1/+1 (Bot2's Banehound too, not Chainer himself). When Chainer leaves,
+# all Nightmares are exiled, both players'.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Chainer, Dementia Master
+Lightning Bolt
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Banehound
+Grizzly Bears
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chainer, Dementia Master.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Banehound.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Banehound.Power = 2
+? Bot1.Battlefield.Chainer, Dementia Master.Power = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Chainer, Dementia Master.Activate(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot1.Battlefield.Grizzly Bears.Colors = Black
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Nightmare
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Chainer, Dementia Master)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Banehound; Chainer, Dementia Master; Grizzly Bears
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Banehound = (absent)
