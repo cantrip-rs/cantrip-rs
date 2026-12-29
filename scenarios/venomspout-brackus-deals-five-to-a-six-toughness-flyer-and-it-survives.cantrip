@@ -1,0 +1,66 @@
+# Venomspout Brackus deals 5 damage to an attacking Mahamoti Djinn (5/6 flying). Bot2 casts Mahamoti on turn 2 for {4}{U}{U} from Black Lotus
+# (three blue), Mox Sapphire, Mox Emerald and an Island, then attacks with it on turn 4. Five damage is not lethal for toughness 6, so the
+# Djinn survives with 5 damage marked. A mutant that deals 6 damage would kill it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Venomspout Brackus
+Forest
+Forest
+Island
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mahamoti Djinn
+Island
+Island
+Island x22
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Venomspout Brackus.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mahamoti Djinn.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Venomspout Brackus.Power = 5
+? Bot1.Battlefield.Venomspout Brackus.Toughness = 5
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Mahamoti Djinn > Bot1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Venomspout Brackus.Activate(Bot2.Battlefield.Mahamoti Djinn)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mahamoti Djinn.Damage = 5
+? Bot2.Battlefield.Mahamoti Djinn.Power = 5
+? Bot2.Graveyard.Count = 1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Mahamoti Djinn.Damage = 5
+Bot2.Battlefield.Mahamoti Djinn.Power = 5
+Bot2.Graveyard.Count = 1

@@ -1,0 +1,59 @@
+# Venomspout Brackus (Morph {3}{G}{G}; "{1}{G}, {T}: deals 5 damage to target attacking or blocking creature with flying"). Bot2 casts
+# Dancing Scimitar, a 1/5 flyer, on turn 2 for {4} (Black Lotus and an Island). Brackus is turned face up on turn 3 as in the other
+# Venomspout scenario. On turn 4 Bot2 attacks with the Scimitar and Brackus deals 5 damage to it: 5 damage is lethal for toughness 5,
+# so the Scimitar dies before combat damage and Bot1 stays at 20 life. Four damage would not be lethal.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Venomspout Brackus
+Forest
+Forest
+Island
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Dancing Scimitar
+Island x26
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Venomspout Brackus.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dancing Scimitar.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Venomspout Brackus.Power = 5
+? Bot1.Battlefield.Venomspout Brackus.Toughness = 5
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dancing Scimitar > Bot1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Venomspout Brackus.Activate(Bot2.Battlefield.Dancing Scimitar)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Dancing Scimitar; Black Lotus
+? Bot1.Battlefield.Venomspout Brackus.Tapped = true
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Dancing Scimitar; Black Lotus
+Bot1.Battlefield.Venomspout Brackus.Power = 5
+Bot1.Battlefield.Venomspout Brackus.Toughness = 5

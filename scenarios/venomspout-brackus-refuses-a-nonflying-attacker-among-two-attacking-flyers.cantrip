@@ -1,0 +1,73 @@
+# Venomspout Brackus ("{1}{G}, {T}: deals 5 damage to target attacking or blocking creature with flying"). On turn 4 Bot2 attacks with two
+# flyers, Dancing Scimitar (1/5) and Spectral Sailor (1/1), and with Memnite, which has no flying. The two flyers are the only legal targets,
+# so Bot1 is asked to choose and refuses Memnite, then targets the Scimitar: 5 damage kills it. Sailor and Memnite each deal 1 to Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Venomspout Brackus
+Forest
+Forest
+Island
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Dancing Scimitar
+Spectral Sailor
+Memnite
+Island
+Island
+Island x22
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Venomspout Brackus.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Dancing Scimitar.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Venomspout Brackus.Power = 5
+? Bot1.Battlefield.Venomspout Brackus.Toughness = 5
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dancing Scimitar > Bot1; Spectral Sailor > Bot1; Memnite > Bot1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Venomspout Brackus.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Venomspout Brackus.Activate(Bot2.Battlefield.Dancing Scimitar)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Venomspout Brackus.Tapped = true
+? Bot2.Battlefield.Dancing Scimitar = (absent)
+? Bot2.Battlefield.Spectral Sailor.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Dancing Scimitar = (absent)
+Bot2.Battlefield.Spectral Sailor.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Venomspout Brackus.Power = 5
+Bot1.Battlefield.Venomspout Brackus.Toughness = 5
