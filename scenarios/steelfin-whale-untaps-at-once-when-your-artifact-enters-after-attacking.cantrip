@@ -1,0 +1,64 @@
+# Steelfin Whale: "Affinity for artifacts" (CR 702.41a) and "Whenever an artifact you control enters, untap this creature" (CR 603.1).
+# Turn 3: two Moxen and an Island are in play: the cost is {5}{U} less two, four, with three sources, so refused. The third Mox (blue)
+# makes it three, paid exactly. Turn 5 the Whale attacks and is tapped; after combat Bot1's Mox Emerald enters and the trigger untaps it
+# before the untap step, which is the only time this check can tell the trigger apart from the untap step.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Steelfin Whale
+Island
+Mox Emerald
+Island
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island
+Mox Jet
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Steelfin Whale.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Steelfin Whale.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Steelfin Whale > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Steelfin Whale.Tapped = true
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steelfin Whale.Tapped = false
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Steelfin Whale.Types = Creature
+Bot1.Battlefield.Steelfin Whale.Power = 3
+Bot1.Battlefield.Steelfin Whale.Toughness = 4

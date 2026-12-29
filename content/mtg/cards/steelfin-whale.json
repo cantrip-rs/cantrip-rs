@@ -1,0 +1,8 @@
+{
+  "name": "Steelfin Whale",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Whale",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhenever an artifact you control enters, untap this creature."
+}
