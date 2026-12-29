@@ -1,0 +1,64 @@
+# Haunted One: your commander Raging Goblin, tapped to attack, and your Goblin Piker get +2/+0 and undying; your Memnite,
+# sharing no creature type, and the opponent's Goblin Piker get neither. The Piker killed returns with a +1/+1 counter.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Haunted One
+Goblin Piker
+Memnite
+Lightning Bolt
+Mountain x40
+
+[Bot2 Deck]
+Black Lotus
+Goblin Piker
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Haunted One.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goblin Piker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 3
+? Bot1.Battlefield.Goblin Piker.Power = 4
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Goblin Piker.Power = 2
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 37
+Bot1.Battlefield.Goblin Piker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goblin Piker.Power = 3
+Bot1.Battlefield.Raging Goblin.Power = 1

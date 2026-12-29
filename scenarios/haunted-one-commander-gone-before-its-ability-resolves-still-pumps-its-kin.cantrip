@@ -1,0 +1,58 @@
+# Haunted One: the tapped commander, a Raging Goblin, dies with its ability on the stack. Its types are those it last had (CR
+# 608.2h), so your Goblin Piker still gets +2/+0 and undying: it comes back when it is killed.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Haunted One
+Goblin Piker
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Haunted One.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Power = 4
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Piker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goblin Piker.Power = 3
