@@ -1,0 +1,39 @@
+# Chilling Trap, instant {U}: "Target creature gets -4/-0 until end of turn. If you control a Wizard, draw a card." Bot1 casts Coastal Wizard
+# on turn 3 with Black Lotus (UUU) and an Island, then on turn 5 casts Chilling Trap on Bot2's Memnite with an Island. Bot1 controls a Wizard,
+# so the Trap draws. Library: 21 cards, 7 opening, natural draws on turns 3 and 5 and the Trap's draw leave 11.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Coastal Wizard
+Chilling Trap
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Coastal Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Chilling Trap.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Memnite.Power = -3
