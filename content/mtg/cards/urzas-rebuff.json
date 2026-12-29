@@ -1,0 +1,6 @@
+{
+  "name": "Urza's Rebuff",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Counter target spell.\n• Tap up to two target creatures."
+}
