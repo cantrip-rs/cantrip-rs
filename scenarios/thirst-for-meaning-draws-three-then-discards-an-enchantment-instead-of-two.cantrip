@@ -1,0 +1,30 @@
+# Thirst for Meaning ({2}{U}) is cast on turn 1 with three Mox Sapphires. It draws three cards, and Bot1 holds Dying Wail, an
+# enchantment card; Bot1 discards it alone instead of two cards (CR 608.2d). Bot1 ends with five cards in hand, all Islands
+# (the drawn ones and the opening pair). The graveyard holds Dying Wail and Thirst for Meaning, newest first.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thirst for Meaning
+Dying Wail
+Island x2
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Thirst for Meaning.Cast
+Bot1.Modes(Discard an enchantment card)
+Bot1.Choose(Dying Wail)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Thirst for Meaning; Dying Wail
