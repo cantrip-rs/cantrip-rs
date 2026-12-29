@@ -1,0 +1,45 @@
+# Serene Offering: "Destroy target enchantment. You gain life equal to its mana value." Bot2's Mox Pearl is refused; Ghostly Prison
+# (mana value 3) is destroyed and Bot1 gains 3 life.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Serene Offering
+Island x30
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Ghostly Prison
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ghostly Prison.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Serene Offering.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Hand.Serene Offering.Cast(Bot2.Battlefield.Ghostly Prison)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ghostly Prison = (absent)
+Bot1.Life = 23
+Turn = 3

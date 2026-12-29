@@ -1,0 +1,32 @@
+# Serene Offering: "Destroy target enchantment. You gain life equal to its mana value." Bot2's Heliod, Sun-Crowned (mana value 3) is
+# indestructible and stays; Bot1 gains 3 life all the same.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Serene Offering
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Heliod, Sun-Crowned
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Heliod, Sun-Crowned.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serene Offering.Cast(Bot2.Battlefield.Heliod, Sun-Crowned)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Heliod, Sun-Crowned
+Bot1.Life = 23
+Turn = 3
