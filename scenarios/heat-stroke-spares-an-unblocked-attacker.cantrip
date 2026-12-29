@@ -1,0 +1,47 @@
+# Heat Stroke: "At end of combat, destroy each creature that blocked or was blocked this turn." Bot1's Memnite attacks and is not
+# blocked: it deals its damage and stays.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Memnite
+Heat Stroke
+Island x30
+
+[Bot2 Deck]
+Forest
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heat Stroke.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 19
+Turn = 3

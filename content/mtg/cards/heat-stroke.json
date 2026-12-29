@@ -1,0 +1,6 @@
+{
+  "name": "Heat Stroke",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "At end of combat, destroy each creature that blocked or was blocked this turn."
+}
