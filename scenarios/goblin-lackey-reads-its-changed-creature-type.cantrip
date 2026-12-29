@@ -1,0 +1,43 @@
+# Artificial Evolution changes Goblin Lackey's "Goblin" to "Elf" (CR 612.2): it now offers Llanowar Elves and refuses Goblin
+# Piker.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Goblin Lackey
+Artificial Evolution
+Goblin Piker
+Llanowar Elves
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Lackey.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Goblin Lackey)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Attack(Goblin Lackey > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Goblin Piker)
+Bot1.Choose(Llanowar Elves)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Goblin Lackey; Llanowar Elves; Mox Ruby; Mox Sapphire
+Bot2.Life = 19

@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Lackey",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals damage to a player, you may put a Goblin permanent card from your hand onto the battlefield."
+}

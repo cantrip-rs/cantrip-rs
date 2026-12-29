@@ -1,0 +1,74 @@
+# Goblin Lackey: when it damages Bot2 it may put a Goblin permanent card onto the battlefield - Boggart Mischief, a Kindred
+# enchantment (the ruling), but not Grizzly Bears, no Goblin, nor Tarfire, a Goblin instant. Turn 5 it deals its
+# damage with the ability of Quicksilver Dagger, no combat damage: Bot1 is asked again and puts nothing. Turn 7 Bot2 blocks, so no player is damaged:
+# only Boggart Mischief's trigger for the dead Lackey is on the stack.
+
+[Bot1 Deck]
+Mox Ruby
+Goblin Lackey
+Boggart Mischief
+Goblin Piker
+Grizzly Bears
+Tarfire
+Mountain
+Quicksilver Dagger
+Island
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Lackey.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Goblin Lackey > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Tarfire)
+Bot1.Choose(Boggart Mischief)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Quicksilver Dagger.Cast(Goblin Lackey)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Lackey.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Tarfire)
+Bot1.Choose()
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Goblin Lackey > Bot2)
+Bot2.Block(Grizzly Bears > Goblin Lackey)
+[T7 Bot1.CombatDamage]
+? Stack.Count = 1
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Boggart Mischief; Island; Mountain; Mox Ruby
+Bot1.Graveyard = Quicksilver Dagger; Goblin Lackey
+Bot2.Life = 17
