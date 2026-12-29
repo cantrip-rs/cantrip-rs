@@ -1,0 +1,6 @@
+{
+  "name": "Victorious Destruction",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact or land. Its controller loses 1 life."
+}
