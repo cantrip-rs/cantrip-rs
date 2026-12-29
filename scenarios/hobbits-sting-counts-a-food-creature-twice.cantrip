@@ -1,0 +1,48 @@
+# Hobbit's Sting: X is your creatures (Gingerbrute and Memnite) plus your Foods (Gingerbrute and Golden Egg), so 4: the Food
+# creature counts in both. The opponent's Gingerbrute counts in neither. A 0/5 takes exactly 4.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Memnite
+Gingerbrute
+Golden Egg
+Black Lotus
+Hobbit's Sting
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island
+Gingerbrute
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gingerbrute.Cast
+Bot1.Hand.Golden Egg.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Gingerbrute.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hobbit's Sting.Cast(Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Damage = 4
+Bot2.Battlefield.Gingerbrute.Damage = 0
