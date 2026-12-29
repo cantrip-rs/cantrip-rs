@@ -1,0 +1,51 @@
+# Burnout {1}{R}: "Counter target instant spell if it's blue. Draw a card at the beginning of the next turn's upkeep." On turn 4 Bot2 casts
+# Lightning Bolt at Bot1 and then Burnout at that Bolt. The Bolt is red, so Burnout does not counter it: the Bolt resolves (Bot1 goes 20 to
+# 17), and Burnout still schedules its draw for turn 5's upkeep, so Bot2 has 5 cards then.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Burnout
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Burnout.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Hand.Count = 5

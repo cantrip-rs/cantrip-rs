@@ -1,0 +1,36 @@
+# Burnout {1}{R}: "Target instant spell" (CR 115.1a, 112.1). On turn 3 Bot1 casts Ceta Disciple, a blue creature spell. Bot2 holds
+# Burnout with mana available and tries to aim it at the creature spell: that is refused, because a creature spell is not an instant.
+# Bot2 then passes, the Ceta resolves, and Bot2 still has Burnout in hand (6 cards).
+
+[Bot1 Deck]
+Island
+Ceta Disciple
+Island x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Burnout
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+! Bot2.Hand.Burnout.Cast(Stack.Ceta Disciple)
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ceta Disciple.Tapped = false
+Bot2.Hand.Count = 6

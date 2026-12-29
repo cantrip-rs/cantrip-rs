@@ -1,0 +1,62 @@
+# Burnout {1}{R}: "Counter target instant spell if it's blue. Draw a card at the beginning of the next turn's upkeep." On turn 4 Bot2 casts
+# Lightning Bolt at Bot1; Bot1 answers with Unified Will (a blue instant) aimed at the Bolt, and Bot2 answers that with Burnout. Burnout
+# counters the blue Unified Will, so the Bolt resolves (Bot1 goes 20 to 17). Burnout's draw comes at the upkeep of turn 5: Bot2 has
+# 5 cards then. Bot2 pays with Mountain, Mox Ruby and a second Mountain.
+
+[Bot1 Deck]
+Island
+Ceta Disciple
+Unified Will
+Island
+Island
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Burnout
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Unified Will.Cast(Stack.Lightning Bolt)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Burnout.Cast(Stack.Unified Will)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Hand.Count = 5
