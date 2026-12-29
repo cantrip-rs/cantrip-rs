@@ -1,0 +1,51 @@
+# Two Headstones target the same Lightning Bolt in the graveyard. The one that resolves first exiles it; the other has no legal
+# target and does not resolve (CR 608.2b), so only one card is drawn at the upkeep of turn 2.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Lightning Bolt
+Headstone x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Headstone.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Headstone.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+? Bot1.Library.Count = 20
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Library.Count = 19
