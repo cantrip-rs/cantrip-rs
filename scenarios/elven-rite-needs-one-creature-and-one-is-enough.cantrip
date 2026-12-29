@@ -1,0 +1,34 @@
+# Elven Rite (CR 601.2c): "one or two target creatures" is at least one. With the mana in the pool and no creature on the battlefield the cast
+# is refused; once Memnite is there, alone, the spell can be cast and Memnite gets both counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Elven Rite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Elven Rite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elven Rite.Cast
+Bot1.Divide(Bot1.Battlefield.Memnite: 2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
