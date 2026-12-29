@@ -1,0 +1,27 @@
+# Scrib Nibblers: "target player" may be Bot1. The top card of Bot1's library is a Forest, a land, so Bot1 exiles it and gains
+# 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Scrib Nibblers
+Island x6
+Forest x20
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scrib Nibblers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scrib Nibblers.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Forest
+Bot1.Life = 21
+Bot2.Life = 20

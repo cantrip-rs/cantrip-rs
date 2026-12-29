@@ -1,0 +1,8 @@
+{
+  "name": "Scrib Nibblers",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Rat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Exile the top card of target player's library. If it's a land card, you gain 1 life.\nLandfall — Whenever a land you control enters, you may untap this creature."
+}

@@ -1,0 +1,44 @@
+# Scrib Nibblers: "you may untap this creature" (CR 603.2): declined on Bot1's own landfall, it stays tapped from its turn-3
+# ability and cannot activate again (CR 602.2, its {T} cost). Turn 1 Black Lotus (black) pays for the Nibblers; turn 3 it exiles
+# Bot2's Black Lotus (a nonland, no life), and the Forest Bot1 plays does not untap it once Bot1 declines.
+
+[Bot1 Deck]
+Black Lotus
+Scrib Nibblers
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x8
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scrib Nibblers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scrib Nibblers.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Scrib Nibblers.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Scrib Nibblers.Tapped = true
