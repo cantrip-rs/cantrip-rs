@@ -1,0 +1,46 @@
+# Even the Score wants one opponent to have drawn four: Bot2 and Bot3 drawing two each (Sign in Blood) on Bot1's turn gives no
+# discount.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Black Lotus
+Sign in Blood
+Sign in Blood
+Even the Score
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Sign in Blood.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sign in Blood.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Even the Score.Cast(Mana: short)
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Hand.Even the Score.Colors.Count = 1

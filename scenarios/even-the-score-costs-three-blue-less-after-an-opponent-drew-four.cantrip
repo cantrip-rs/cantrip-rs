@@ -1,0 +1,55 @@
+# Even the Score: "This spell costs {U}{U}{U} less to cast if an opponent has drawn four or more cards this turn. Draw X
+# cards." Bot1 draws four on turn 3 (its draw and an Ancestral Recall) and Bot2 three (a Recall on it): no discount, so with
+# {U}{U}{B}{R} in the pool the Score can't be cast. On Bot2's turn 4 its draw and a Recall make four, and Bot1 casts the Score
+# for X = 2 with {U}{U} alone.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Black Lotus
+Even the Score
+Ancestral Recall
+Island
+Ancestral Recall
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Even the Score.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Even the Score.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 17
+Bot1.Mana =
