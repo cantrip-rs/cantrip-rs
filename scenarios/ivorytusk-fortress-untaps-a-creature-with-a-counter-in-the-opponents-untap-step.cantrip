@@ -1,0 +1,73 @@
+# Ivorytusk Fortress (2WBG, 5/7): "Untap each creature you control with a +1/+1 counter on it during each other player's untap step."
+# Turn 1 Forest, Mox Emerald and Woodland Champion. Turn 3 Plains and Thraben Inspector: its Clue makes one token, so the Champion
+# gets a counter (3/3). Turn 5 Ivorytusk (five mana: Forest, Plains and three Moxen) and Champion and Thraben attack unblocked.
+# In Bot2's turn 6 untap step the Champion (with a counter) untaps; Thraben (no counter) stays tapped.
+
+[Bot1 Deck]
+Forest
+Woodland Champion
+Mox Emerald
+Mox Pearl
+Mox Jet
+Thraben Inspector
+Plains
+Ivorytusk Fortress
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Woodland Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodland Champion.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ivorytusk Fortress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ivorytusk Fortress.Power = 5
+Bot1.Attack(Woodland Champion > Bot2; Thraben Inspector > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Woodland Champion.Tapped = false
+? Bot1.Battlefield.Thraben Inspector.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ivorytusk Fortress.Power = 5
+Bot1.Battlefield.Woodland Champion.Tapped = false
+Bot1.Battlefield.Thraben Inspector.Tapped = true
+Bot2.Life = 16
+Stack.Count = 0

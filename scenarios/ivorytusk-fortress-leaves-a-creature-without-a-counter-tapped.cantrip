@@ -1,0 +1,57 @@
+# Ivorytusk Fortress: Twiddle taps Arcbound Worker, which has a +1/+1 counter, and Grizzly Bears, which have none. In Bot2's untap step only
+# the Worker untaps.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ivorytusk Fortress
+Arcbound Worker
+Grizzly Bears
+Twiddle
+Island
+Island x20
+[Bot2 Deck]
+Mox Sapphire
+Twiddle
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Ivorytusk Fortress.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Arcbound Worker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Bot1.Battlefield.Arcbound Worker.Tapped = false
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Arcbound Worker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+[T3 Bot1.Main1]
+Bot1.Attack(Arcbound Worker > Bot2)
+? Bot1.Battlefield.Arcbound Worker.Tapped = true
+[T4 Bot2.Main1]
+[Expect]
+Bot1.Battlefield.Arcbound Worker.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Tapped = false
