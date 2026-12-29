@@ -1609,22 +1609,8 @@ impl<'a> Projector<'a> {
             // Its own text prints a protection: what resolved effects gave it besides (Mother of Runes on herself) is shown
             // on its own line, read from the effects. (A static ability of another permanent giving more is not told apart.)
             let mut given = *c;
-            given.protection = ColorSet::NONE;
-            given.protection_spared = SparedProtection::NONE;
-            given.protection_colorless = false;
-            given.protection_players = 0;
-            given.protection_types = TypeSet::NONE;
-            given.protection_subtypes = SubtypeSet::NONE;
-            given.protection_creatures_without = SubtypeSet::NONE;
-            given.protection_mana_values = ManaValueSet::NONE;
-            given.protection_colored_spells = false;
-            given.protection_spell_types = TypeSet::NONE;
-            given.protection_multicolored = false;
-            given.protection_snow = false;
-            given.protection_corrupted = false;
-            given.protection_ring_bearers = false;
-            given.protection_everything = false;
-            given.protection_name = None;
+            given.lose_protection();
+            let mut lost = false;
             for e in self.game.state.effects.iter().filter(|e| e.affected == id) {
                 match e.kind {
                     EffectKind::Protection(colors) => given.protection = ColorSet(given.protection.0 | colors.0),
@@ -1641,11 +1627,25 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromRingBearers => given.protection_ring_bearers = true,
                     EffectKind::ProtectionFromEverything => given.protection_everything = true,
                     EffectKind::ProtectionFromPlayer(p) => given.protection_players |= 1 << p.0,
+                    // What was given before it is lost with the printed one (CR 613.7).
+                    EffectKind::LoseProtection => {
+                        given.lose_protection();
+                        lost = true;
+                    }
                     _ => {}
                 }
             }
             if let Some(text) = self.protection_text(&given) {
                 view.granted_abilities.push(AbilityTextView { text, spent: false });
+            }
+            // The protection its own line of keywords prints ("Flying, protection from black"), lost alone; lost with all its
+            // abilities, the walk below names the line.
+            let its_own = |line: &str| {
+                let words = without_reminder(line).to_lowercase();
+                (words.starts_with("protection from") || words.contains(", protection from")) && !words.contains('.')
+            };
+            if lost && !Query::lost_all_abilities(self.game, id) && view.oracle_text.split('\n').any(its_own) {
+                view.lost_abilities.push("Protection".to_string());
             }
         }
         let printed = |ability: AbilityRef| {
@@ -3068,6 +3068,37 @@ mod tests {
             game.state.effect_push(ContinuousEffect { source: id, controller: owner, timestamp, affected: id,
                 kind: EffectKind::LoseAllAbilities, duration: Duration::Indefinite, words: Words::NONE });
             assert_eq!(lost(&game).iter().filter(|l| *l == line).count(), 1, "{name}: all lost, named once");
+        }
+    }
+
+    /// Printed protection lost alone (`EffectKind::LoseProtection`, CR 613.1f) is named lost, protection given before it is shown no
+    /// more, and protection given after it is (CR 613.7).
+    #[test]
+    fn lost_protection_is_named_lost_and_only_what_was_given_later_is_shown() {
+        let owner = PlayerId(0);
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        let def: &'static CardDef = Box::leak(Box::new(CardDef { name: "Knight", types: TypeSet::of(&[CardType::Creature]),
+            protection: ColorSet::of(Color::Black), text: "First strike, protection from black", ..CardDef::BLANK }));
+        let cards = Box::leak(Box::new(CardTable::new([def])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let id = game.state.push_obj(Obj::new(cards.id_of(def), owner, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, id);
+        let protection = |color| EffectKind::Protection(ColorSet::of(color));
+        let steps = [
+            (protection(Color::Red), vec!["Protection from red"], vec![]),
+            (EffectKind::LoseProtection, vec![], vec!["Protection"]),
+            (protection(Color::Green), vec!["Protection from green"], vec!["Protection"]),
+        ];
+        for (kind, granted, lost) in steps {
+            let timestamp = game.state.timestamp();
+            game.state.effect_push(ContinuousEffect { source: id, controller: owner, timestamp, affected: id, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+            let projector = Projector { game: &game, viewer: PlayerId(1), names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let handle = handles.handle(id);
+            let shown = projector.describe(id, handle, None, &mut handles);
+            assert_eq!(shown.granted_abilities.iter().map(|a| a.text.as_str()).collect::<Vec<_>>(), granted);
+            assert_eq!(shown.lost_abilities, lost);
         }
     }
 

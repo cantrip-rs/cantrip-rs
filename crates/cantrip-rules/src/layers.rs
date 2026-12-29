@@ -2300,6 +2300,8 @@ fn part_rank(kind: &EffectKind) -> u8 {
         | EffectKind::CantHaveKeywords(_)
         | EffectKind::LoseBandsWithOthers
         | EffectKind::LoseFlanking
+        | EffectKind::LoseProtection
+        | EffectKind::LoseWard
         | EffectKind::LoseEnchant(_)
         | EffectKind::LosePrevention { .. }
         | EffectKind::SetColors(_) => 1,
@@ -4240,6 +4242,8 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::CantHaveKeywords(_)
         | EffectKind::LoseBandsWithOthers
         | EffectKind::LoseFlanking
+        | EffectKind::LoseProtection
+        | EffectKind::LoseWard
         | EffectKind::AddAbility(_)
         | EffectKind::Enchant(_)
         | EffectKind::LoseEnchant(_)
@@ -4300,6 +4304,15 @@ fn lose_bands_with_others(cards: &CardTable, chars: &mut Chars) {
 fn lose_flanking(cards: &CardTable, chars: &mut Chars) {
     for slot in &mut chars.abilities {
         if slot.is_some_and(|a| matches!(cards.ability(a), AbilityDef::Triggered(t) if t.flanking)) {
+            *slot = None;
+        }
+    }
+}
+
+/// CR 702.21a: every ward ability it has at this timestamp, printed or granted and whatever its cost, goes.
+fn lose_ward(cards: &CardTable, chars: &mut Chars) {
+    for slot in &mut chars.abilities {
+        if slot.is_some_and(|a| matches!(cards.ability(a), AbilityDef::Triggered(t) if t.ward)) {
             *slot = None;
         }
     }
@@ -4421,6 +4434,8 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::LoseFlanking) => {
                 lose_flanking(cards, chars);
             }
+            (Layer::Ability, EffectKind::LoseProtection) => chars.lose_protection(),
+            (Layer::Ability, EffectKind::LoseWard) => lose_ward(cards, chars),
             (Layer::Ability, EffectKind::AddAbility(ability)) => {
                 if let Some(slot) = chars.abilities.iter().position(|a| a.is_none()) {
                     chars.abilities[slot] = Some(ability);

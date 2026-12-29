@@ -670,8 +670,9 @@ impl Chars {
         self.lost_all = true;
     }
 
-    fn clear_abilities(&mut self) {
-        self.keywords = Keywords::NONE;
+    /// "Loses protection" (CR 702.16a, 613.1f): every protection ability it has now goes, from every quality (CR 702.16j) and with
+    /// every "this effect doesn't remove" (CR 702.16n). What is granted after it, in timestamp order, it keeps (CR 613.7).
+    pub fn lose_protection(&mut self) {
         self.protection = ColorSet::NONE;
         self.protection_spared = SparedProtection::NONE;
         self.protection_colorless = false;
@@ -688,6 +689,11 @@ impl Chars {
         self.protection_ring_bearers = false;
         self.protection_everything = false;
         self.protection_name = None;
+    }
+
+    fn clear_abilities(&mut self) {
+        self.keywords = Keywords::NONE;
+        self.lose_protection();
         self.hexproof_from = HexproofFrom::NONE;
         self.must_attack = 0;
         self.toxic = 0;

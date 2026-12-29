@@ -226,6 +226,8 @@ mod monarch_tests;
 #[cfg(test)]
 mod ascend_tests;
 #[cfg(test)]
+mod lose_protection_and_ward_tests;
+#[cfg(test)]
 mod rule_sources_tests;
 #[cfg(test)]
 mod can_gain_life_tests;

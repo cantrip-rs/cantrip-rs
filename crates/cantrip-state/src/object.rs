@@ -2309,6 +2309,13 @@ pub enum EffectKind {
     /// turn" (Barbed Foliage). Flanking is a triggered ability, each instance its own (CR 702.25b), so no keyword of
     /// `LoseKeywords`. What is granted after it is kept.
     LoseFlanking,
+    /// Loses every protection ability, whatever its quality (CR 702.16a, 702.16j, 613.1f), layer 6, at the effect's timestamp:
+    /// "permanents your opponents control lose hexproof, indestructible, protection, shroud, and ward" (Shay Cormac). What is
+    /// granted after it is kept.
+    LoseProtection,
+    /// Loses every ward ability, whatever its cost (CR 702.21a, 613.1f), layer 6, at the effect's timestamp. Ward is a triggered
+    /// ability, so no keyword of `LoseKeywords`. What is granted after it is kept.
+    LoseWard,
     /// Gains this ability (activated, triggered or a supported static rule), layer 6.
     AddAbility(AbilityRef),
     /// Protection from a player (CR 702.16a): their spells and abilities can't target it, their creatures can't block

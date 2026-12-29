@@ -535,7 +535,8 @@ shapes have an example:
   `g.add_effect(id, id, EffectKind::Harnessed, Duration::Indefinite)`, read by a static that grants the infinity ability
   (The Mind Stone). `Duration::UntilNextTurnOf(p)` is "until your next turn".
 - **"Loses hexproof and shroud and can't have hexproof or shroud"** (CR 113.11, Arcane Lighthouse) is
-  `EffectKind::CantHaveKeywords(..)` on each affected object, which is the loss too; "loses" alone is `LoseKeywords`.
+  `EffectKind::CantHaveKeywords(..)` on each affected object, which is the loss too; "loses" alone is `LoseKeywords`,
+  and for what is no keyword bit `LoseProtection` (every quality), `LoseWard` (every cost) and `LoseFlanking`.
 - **Cost changes** are `CardDef.cost_changes` (Thalia-likes, Bilbo, Anointed Peacekeeper), a spell's own
   `own_cost_changes` (affinity; asked by the core only as the card is cast, never for an ability of it or a special
   action, so it needs no `Costed` check), `commander_tax_in_life` ("pay 2 life that many times" rather than the commander
