@@ -1,0 +1,6 @@
+{
+  "name": "Drag to the Underworld",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "This spell costs {X} less to cast, where X is your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)\nDestroy target creature."
+}

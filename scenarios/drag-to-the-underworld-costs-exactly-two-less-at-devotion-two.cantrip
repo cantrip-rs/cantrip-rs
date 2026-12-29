@@ -1,0 +1,56 @@
+# Drag to the Underworld: "costs {X} less, where X is your devotion to black" (CR 601.2f, 118.7a, 700.5). Bot1's Vampire Nighthawk
+# ({1}{B}{B}: two black symbols) gives devotion 2, so the spell costs {2}{B}{B} less 2 = {B}{B}: two Swamps pay it exactly and the
+# pool is empty after. A value one off would be refused with two Swamps (devotion 1, cost {1}{B}{B}) or leave one mana floating
+# (devotion 3, cost {B}). It destroys Bot2's Savannah Lions, an opponent's creature.
+
+[Bot1 Deck]
+Drag to the Underworld
+Vampire Nighthawk
+Swamp x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Drag to the Underworld.Cast(Bot2)
+Bot1.Hand.Drag to the Underworld.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Graveyard = Drag to the Underworld
+Bot1.Battlefield.Vampire Nighthawk.Power = 2
