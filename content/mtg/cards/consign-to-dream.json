@@ -1,0 +1,6 @@
+{
+  "name": "Consign to Dream",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Return target permanent to its owner's hand. If that permanent is red or green, put it on top of its owner's library instead."
+}
