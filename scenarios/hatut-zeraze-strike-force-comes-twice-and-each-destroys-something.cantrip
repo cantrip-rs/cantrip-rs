@@ -1,0 +1,62 @@
+# Hatut Zeraze Strike Force with the commander cast once: the copy becomes a token (CR 707.10f), and each has its own enters
+# ability. The token's destroys an enchantment, a creature being no target; the card's, "up to one", takes none and leaves
+# the artifact (CR 115.1).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Mox Pearl
+Hatut Zeraze Strike Force
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Emerald
+Black Lotus
+Grizzly Bears
+Leyline of Anticipation
+Island x20
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hatut Zeraze Strike Force.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Leyline of Anticipation)
+? Bot1.Battlefield.Hatut Zeraze Strike Force.Token = true
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leyline of Anticipation = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Hatut Zeraze Strike Force#2.Token = (absent)
+Bot2.Battlefield = Mox Emerald; Sol Ring; Grizzly Bears

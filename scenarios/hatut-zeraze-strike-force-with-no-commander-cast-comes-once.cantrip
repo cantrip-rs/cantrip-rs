@@ -1,0 +1,40 @@
+# Hatut Zeraze Strike Force: the commander not cast, there is no copy. Its ability destroys Bot2's Sol Ring, an artifact.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Hatut Zeraze Strike Force
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Emerald
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hatut Zeraze Strike Force.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Sol Ring)
+
+[Expect]
+Bot2.Graveyard = Sol Ring
+Bot1.Battlefield.Hatut Zeraze Strike Force#2 = (absent)
