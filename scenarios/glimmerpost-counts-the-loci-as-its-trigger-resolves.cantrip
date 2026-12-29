@@ -1,0 +1,33 @@
+# Glimmerpost counts the Loci as its trigger resolves (CR 608.2c; the ruling of 2011-01-01), not as it triggers: with Bot1's
+# Cloudpost there are two as it enters, but Bot2 destroys the Glimmerpost with Strip Mine in response. The trigger still
+# resolves, for the one Locus left: 20 to 21.
+
+[Bot1 Deck]
+Cloudpost
+Glimmerpost
+Island x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Cloudpost.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Glimmerpost.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Glimmerpost)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Glimmerpost
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 21

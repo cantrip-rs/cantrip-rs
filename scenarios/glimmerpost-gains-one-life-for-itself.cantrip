@@ -1,0 +1,20 @@
+# Glimmerpost: "When this land enters, you gain 1 life for each Locus on the battlefield." (CR 603.6a, 119.3). Glimmerpost is itself a
+# Locus, so played alone on turn 1 it gains 1 life: 20 to 21.
+
+[Bot1 Deck]
+Glimmerpost
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Glimmerpost.Play
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21

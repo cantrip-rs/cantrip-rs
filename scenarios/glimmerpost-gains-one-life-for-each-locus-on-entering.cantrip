@@ -1,0 +1,36 @@
+# Glimmerpost's "you gain 1 life for each Locus on the battlefield" counts the Loci of every player (CR 109.2; the ruling:
+# "count each Locus on the battlefield regardless of who controls it"). Bot2 plays Cloudpost on turn 2. On turn 3 Bot1's
+# Glimmerpost counts itself and that Cloudpost, not Bot1's Island: 20 to 22. On turn 4 Bot2's Glimmerpost counts all three
+# Loci, and only Bot2 gains: 20 to 23.
+
+[Bot1 Deck]
+Island
+Glimmerpost
+Island x20
+
+[Bot2 Deck]
+Cloudpost
+Glimmerpost
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Cloudpost.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Glimmerpost.Play
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Glimmerpost.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 22
+Bot2.Life = 23
