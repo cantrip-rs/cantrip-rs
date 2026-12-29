@@ -1,0 +1,30 @@
+# Caress of Phyrexia, sorcery {3}{B}{B}: "Target player draws three cards, loses 3 life, and gets three poison counters." On turn 3 Bot1
+# pays five with Black Lotus (BBB), Swamp and Island and targets Bot2. Bot2 draws three, so its library goes from 20 to 13 on opening
+# then to 12 on turn 2, then to 9. Bot2 is at 17 life with 3 poison counters. Bot1 draws a card on turn 3, leaving 13.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Caress of Phyrexia
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Caress of Phyrexia.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Poison = 3
+Bot2.Library.Count = 9
+Bot1.Library.Count = 13
