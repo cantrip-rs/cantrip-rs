@@ -280,6 +280,8 @@ mod targeter_tests;
 #[cfg(test)]
 mod mode_counts_tests;
 #[cfg(test)]
+mod choose_x_modes_tests;
+#[cfg(test)]
 mod opponent_modes_tests;
 #[cfg(test)]
 mod pawprint_tests;

@@ -122,6 +122,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-195](#ki-195-a-question-about-putting-more-than-255-counters-says-255) | A question about putting more than 255 counters says 255 | Pri-3 | Open |
 | [KI-197](#ki-197-a-freely-chosen-amount-of-damage-is-at-most-10000000) | A freely chosen amount of damage is at most 10,000,000 | Pri-3 | Won't fix: beyond practical scale |
 | [KI-198](#ki-198-nihiloors-question-doesnt-say-which-opponent-the-creature-is-tapped-for) | Nihiloor's question doesn't say which opponent the creature is tapped for | Pri-2 | Open |
+| [KI-200](#ki-200-a-spell-that-chooses-x-modes-is-announced-with-an-x-of-at-most-255) | A spell that chooses X modes is announced with an X of at most 255 | Pri-3 | Won't fix: beyond practical scale |
 
 ## Issues
 
@@ -1559,3 +1560,13 @@ The page asks "Kick Pyromatics?" for a mana replicate cost. `Squad` is set for e
 Bolt (Replicate - Pay {E}{E}{E}) is asked "Pay squad for Reiterating Bolt?". The cost shown, the limit and what is paid are right. The
 fix sends the name of the optional cost, read from the face being cast, in place of the `Squad` flag (a new protocol version), and
 the page and the language model player word every question with it: "Pay replicate for Pyromatics?". Display only.
+
+### KI-200: A spell that chooses X modes is announced with an X of at most 255
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-3 | Won't fix: beyond practical scale | engine (`crates/cantrip-api/src/card.rs`, `ModalDef::choose_x`) | 2026-12-29, reviewing Doomsday Confluence (#5157) |
+
+**Notes.** The modes chosen are kept as a count for each mode, eight bits for each of at most four, so "Choose X. You may choose the same
+mode more than once." can choose one mode 255 times and no more. An X above 255 is not offered and is refused, never cut down. Doomsday
+Confluence ({X}{X}{B}) needs 513 mana for an X of 256, and the player would then choose 256 modes by hand.

@@ -1424,7 +1424,7 @@ impl ModeDef {
 
 /// "Choose one —" (CR 700.2): the modes, in printed order.
 pub const fn modes(modes: &'static [ModeDef]) -> ModalDef {
-    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false, at_random_unless: None, opponent_chooses: false, may: None }
+    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false, at_random_unless: None, opponent_chooses: false, may: None, choose_x: false }
 }
 
 impl ModalDef {
@@ -1483,6 +1483,18 @@ impl ModalDef {
     /// "You may choose the same mode more than once" (CR 700.2d).
     pub const fn repeat(self) -> ModalDef {
         ModalDef { repeat: true, ..self }
+    }
+
+    /// "Choose X. You may choose the same mode more than once." (CR 601.2b, 700.2d): `ModalDef::choose_x`, of up to four modes
+    /// that have no target and no cost of their own. Doomsday Confluence prints it.
+    pub const fn choose_x(self) -> ModalDef {
+        assert!(self.modes.len() <= 4, "a choice of X modes counts four modes at most");
+        let mut i = 0;
+        while i < self.modes.len() {
+            assert!(self.modes[i].targets.is_empty(), "a choice of X modes is of modes without targets");
+            i += 1;
+        }
+        ModalDef { choose_x: true, min: 0, max: 0, repeat: true, ..self }
     }
 
     /// "Choose up to `budget` {P} worth of modes. You may choose the same mode more than once." (CR 700.2i, 700.2d): any

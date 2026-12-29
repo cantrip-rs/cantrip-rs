@@ -2759,6 +2759,11 @@ pub struct ModalDef {
     /// it chooses no mode and is removed (`ModalDef::may`). Not asked where that many modes can't be chosen. A triggered
     /// ability's alone: a spell or an activated ability does not read it.
     pub may: Option<&'static Question>,
+    /// "Choose X. You may choose the same mode more than once." (CR 601.2b, 700.2d): a spell's modes are exactly as many as the X
+    /// of its mana cost, which is announced before them; with X 0 there are none, and no question of them. `min` and `max` are not
+    /// read. A mask holds up to 255 of each of four modes (`ModalDef::choose_x`), the most X such a spell can be announced
+    /// with. Doomsday Confluence prints it.
+    pub choose_x: bool,
 }
 
 impl ModalDef {
@@ -2770,7 +2775,7 @@ impl ModalDef {
 
     /// The most modes it may choose now: `up_to_if`'s maximum while its condition holds, else `max`, with `counted` the count
     /// a `COUNTED` maximum reads. More than it has modes only
-    /// matters for a modal that repeats; a count past a byte allows 255, more choices than any mask holds (`COUNT_BITS`).
+    /// matters for a modal that repeats; a count past a byte allows 255, more choices than any mask holds (`count_bits`).
     pub fn most(&self, q: &dyn Query, asker: &Asker, counted: u32) -> u8 {
         let max = self.up_to_if
             .filter(|(condition, _)| condition(q, asker))
@@ -2779,22 +2784,28 @@ impl ModalDef {
     }
 
     /// How many bits a mode's count takes in a `StackItem::modes` mask, for a modal that repeats: counts up to 15, past the
-    /// five the Seasons choose of one mode (CR 700.2d), for up to eight modes.
-    const COUNT_BITS: usize = 4;
-    const COUNT_MAX: u32 = (1 << Self::COUNT_BITS) - 1;
+    /// five the Seasons choose of one mode (CR 700.2d), for up to eight modes. One that chooses X takes eight for each of up to
+    /// four (`choose_x`).
+    pub const fn count_bits(&self) -> usize {
+        if self.choose_x { 8 } else { 4 }
+    }
+
+    /// The most times one mode can be chosen: 1, or what its count's bits hold for a modal that repeats.
+    pub const fn most_times(&self) -> u32 {
+        if self.repeat { (1 << self.count_bits()) - 1 } else { 1 }
+    }
 
     /// Where mode `i`'s bit, or its count's bits for a modal that repeats, are in a mask: `None` past the mask's width.
     fn shift(&self, i: usize) -> Option<u32> {
-        let at = if self.repeat { Self::COUNT_BITS * i } else { i };
+        let at = if self.repeat { self.count_bits() * i } else { i };
         (at < 32).then_some(at as u32)
     }
 
     /// How many times mode `i` is chosen in a `StackItem::modes` mask. A mask holds a bit for each mode, or, for a
-    /// modal that repeats, four bits for each: its count.
+    /// modal that repeats, four bits for each, or eight (`count_bits`): its count.
     pub fn times(&self, mask: u32, i: usize) -> u8 {
         let Some(at) = self.shift(i) else { return 0 };
-        let width = if self.repeat { Self::COUNT_MAX } else { 1 };
-        ((mask >> at) & width) as u8
+        ((mask >> at) & self.most_times()) as u8
     }
 
     /// The mask of mode `i` chosen once.
@@ -2809,7 +2820,7 @@ impl ModalDef {
         if !self.repeat {
             return mask | (1 << at);
         }
-        if u32::from(self.times(mask, i)) >= Self::COUNT_MAX { mask } else { mask + (1 << at) }
+        if u32::from(self.times(mask, i)) >= self.most_times() { mask } else { mask + (1 << at) }
     }
 
     /// How many modes a mask chooses, repeats included.
@@ -7209,6 +7220,19 @@ impl CardTable {
                 card.name
             );
             assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_) | AbilityDef::GameEnd(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_))), "{}: a printed rule about losing and winning is in its loss_rules and win_rules, a printed replacement or prevention effect is in its replacements or preventions, and a printed convoke, delve, improvise or assist in its pay_with", card.name);
+            // "Choose X" is built for the {X} of a spell's mana cost, which an activated or triggered ability has no reading of
+            // (`ModalDef::choose_x`).
+            let of_x = |m: Option<&ModalDef>| m.is_some_and(|m| m.choose_x);
+            assert!(
+                (!of_x(card.modal) || card.cost.x > 0 && card.modal.is_some_and(|m| m.modes.iter().all(|mode| mode.cost.is_zero())))
+                    && card.abilities.iter().chain(card.delayed).all(|a| match a {
+                        AbilityDef::Activated(a) => !of_x(a.modal),
+                        AbilityDef::Triggered(t) => !of_x(t.modal),
+                        _ => true,
+                    }),
+                "{}: only a spell with {{X}} in its mana cost chooses X modes, and they cost nothing of their own",
+                card.name
+            );
             // "Choose one at random" is built for a triggered ability's one mode (`ModalDef::at_random`).
             let random = |m: Option<&ModalDef>| m.is_some_and(|m| m.at_random);
             assert!(

@@ -246,6 +246,8 @@ pub fn decide(game: &Game, random: &mut Random, request: &Request) -> Answer {
                 Answer::Targets(kept)
             }
         }
+        // Where a mode may be chosen again (CR 700.2d), each choice is made from all of them.
+        RequestKind::ChooseModes { eligible, count, repeat: true, .. } => Answer::Modes((0..*count).flat_map(|_| random.some(eligible, 1)).collect()),
         RequestKind::ChooseModes { eligible, count, .. } => Answer::Modes(random.some(eligible, *count as usize)),
         RequestKind::ChooseColors { choices, count, .. } => {
             let colors: Vec<Color> = choices.iter().collect();
