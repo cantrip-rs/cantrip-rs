@@ -1,0 +1,11 @@
+{
+  "name": "Mirror-Shield Hoplite",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhenever a creature you control becomes the target of a backup ability, copy that ability. You may choose new targets for the copy. This ability triggers only once each turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
