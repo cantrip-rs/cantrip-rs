@@ -1,0 +1,6 @@
+{
+  "name": "Gloomlance",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. If that creature was green or white, its controller discards a card."
+}
