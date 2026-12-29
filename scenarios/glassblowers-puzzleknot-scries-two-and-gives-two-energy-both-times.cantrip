@@ -1,0 +1,43 @@
+# On entering Bot1 keeps Shock on top and puts Lightning Bolt on the bottom. On turn 3 the {2}{U} ability is refused without the blue mana; then it
+# puts Memnite and Giant Growth on the bottom, so that turn 5 draws Raging Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Glassblower's Puzzleknot
+Sol Ring
+Mox Sapphire
+Island
+Island
+Island
+Lightning Bolt
+Shock
+Memnite
+Giant Growth
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Glassblower's Puzzleknot.Cast
+Bot1.Arrange(Shock | Lightning Bolt)
+? Bot1.Energy = 2
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Island; Island; Mox Sapphire; Shock
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Glassblower's Puzzleknot.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Glassblower's Puzzleknot.Activate
+? Bot1.Graveyard = Glassblower's Puzzleknot; Black Lotus
+? Bot1.Mana =
+Bot1.Arrange( | Memnite; Giant Growth)
+? Bot1.Energy = 4
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Raging Goblin; Shock
