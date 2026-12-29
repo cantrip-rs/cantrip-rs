@@ -1,0 +1,38 @@
+# Flay takes the last card of Bot2's hand. "Unless they pay {1}" is a choice Bot2 has all the same (CR 118.12a): they pay with their Island
+# though there is no other card to discard.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Flay
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot2.Hand.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Flay.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Island.Tapped = true
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 1

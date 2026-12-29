@@ -1,0 +1,6 @@
+{
+  "name": "Flay",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards a card at random. Then that player discards another card at random unless they pay {1}."
+}
