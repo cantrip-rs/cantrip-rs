@@ -1,0 +1,60 @@
+# Daredevil Dragster: the second attack in a row gives it its second velocity counter at end of combat, so it is sacrificed and its
+# controller draws two cards. Turn 1 casts the Dragster and Grizzly Bears (as in A). Turn 3 and turn 5 each attack Bot2 unblocked for 4:
+# Bot2 goes from 20 to 16 to 12. After turn 5's end of combat the Dragster is in the graveyard with Black Lotus (sacrificed for mana).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Daredevil Dragster
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Daredevil Dragster.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Daredevil Dragster.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+[Bot1.BeginCombat]
+Bot1.Attack(Daredevil Dragster > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Daredevil Dragster.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+[Bot1.BeginCombat]
+Bot1.Attack(Daredevil Dragster > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Daredevil Dragster = (absent)
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 4
