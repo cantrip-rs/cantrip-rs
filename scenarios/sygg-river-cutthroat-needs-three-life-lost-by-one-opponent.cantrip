@@ -1,0 +1,70 @@
+# Turn 1: Bot2 and Bot3 lose 2 each to Shock, 4 in all but 3 by neither: no trigger. Turn 2: Bot2 loses 3 to Lightning Bolt,
+# and at Bot2's end step Sygg's controller draws. Turn 3: nobody loses life in it, no trigger. Turn 4: Bot3 loses 3 and the draw
+# is declined.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Sygg, River Cutthroat
+Shock
+Shock
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sygg, River Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Shock.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Accept
+[T3 Bot3.End]
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+[T4 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 4
+Bot2.Life = 15
+Bot3.Life = 15
+Bot1.Hand.Count = 1
