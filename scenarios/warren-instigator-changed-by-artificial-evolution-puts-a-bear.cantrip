@@ -1,0 +1,42 @@
+# Artificial Evolution changes Goblin to Bear in Warren Instigator's text (CR 612.1): it offers Grizzly Bears, not Goblin
+# Piker.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Warren Instigator
+Artificial Evolution
+Goblin Piker
+Grizzly Bears
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Warren Instigator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Warren Instigator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Bear)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Warren Instigator)
+[T3 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Goblin Piker)
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Goblin Piker.Power = 2

@@ -1,0 +1,63 @@
+# Unblocked, Warren Instigator's double strike deals damage to Bot2 twice, so it triggers twice (the rulings): first a
+# Goblin Piker is put onto the battlefield (not Tarfire, a Goblin that is no creature, nor Grizzly Bears), then nothing is
+# chosen. Later Chandra's Ignition makes it deal noncombat damage, and it triggers again.
+
+[Bot1 Deck]
+Black Lotus
+Warren Instigator
+Goblin Piker
+Goblin Balloon Brigade
+Grizzly Bears
+Tarfire
+Chandra's Ignition
+Black Lotus
+Mox Pearl
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Warren Instigator.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Warren Instigator)
+[T3 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Tarfire)
+Bot1.Choose(Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Goblin Piker.Power = 2
+? Bot1.Hand.Count = 5
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chandra's Ignition.Cast(Warren Instigator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Balloon Brigade)
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Battlefield.Goblin Balloon Brigade.Power = 1
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Hand.Tarfire.Colors = Red
+Bot1.Battlefield.Warren Instigator.Types = Creature
+Bot1.Battlefield.Warren Instigator.Subtypes = Berserker; Goblin
+Bot1.Battlefield.Warren Instigator.Power = 1
+Bot1.Battlefield.Warren Instigator.Toughness = 1

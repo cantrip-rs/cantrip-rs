@@ -1,0 +1,11 @@
+{
+  "name": "Warren Instigator",
+  "manaCost": "{R}{R}",
+  "type": "Creature — Goblin Berserker",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Double strike\nWhenever this creature deals damage to an opponent, you may put a Goblin creature card from your hand onto the battlefield.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
