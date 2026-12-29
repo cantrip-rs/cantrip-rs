@@ -1,0 +1,40 @@
+# Titania's Chosen: "Whenever a player casts a green spell" is any player's spell. On turn 1 Bot1 pays {2}{G} with Black Lotus and
+# Mox Emerald for Titania's Chosen. On turn 2 Bot2 plays a Forest and casts Giant Growth (green) on it; the opponent's green spell
+# puts one counter on Titania's Chosen (2/2 before Giant Growth's +3/+3 until end of turn).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Titania's Chosen
+Forest
+Island x14
+
+[Bot2 Deck]
+Giant Growth
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Titania's Chosen.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Titania's Chosen)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Titania's Chosen.Counters.PlusOnePlusOne = 1
