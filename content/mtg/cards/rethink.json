@@ -1,0 +1,6 @@
+{
+  "name": "Rethink",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell unless its controller pays {X}, where X is its mana value."
+}

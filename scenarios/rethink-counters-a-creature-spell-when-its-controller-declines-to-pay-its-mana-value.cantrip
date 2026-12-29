@@ -1,0 +1,50 @@
+# "Counter target spell unless its controller pays {X}, where X is its mana value." (CR 701.6a, 118.12a, 202.3): on turn 4 Bot2 casts
+# Grizzly Bears, mana value 2, with both Forests and keeps its two Moxen untapped. Bot1 casts Rethink with its Islands and Mox
+# Sapphire. Bot2 declines to pay {2}, so the Bears is countered and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Rethink
+Island
+Island x25
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Mox Ruby
+Mox Jet
+Forest x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rethink.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Rethink
+Bot2.Graveyard = Grizzly Bears
