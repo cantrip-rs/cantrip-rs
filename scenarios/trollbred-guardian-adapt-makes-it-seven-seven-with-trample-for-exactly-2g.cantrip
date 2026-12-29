@@ -1,0 +1,47 @@
+# Trollbred Guardian {4}{G}: a 5/5 that, with its "{2}{G}: Adapt 2" (CR 701.46a), puts two counters on itself, so it is a 7/7
+# and its static gives it trample (CR 613.1f). Cast on turn 9 with five Forests; adapt on turn 11 is paid exactly by three.
+
+[Bot1 Deck]
+Trollbred Guardian
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Trollbred Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Trollbred Guardian.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Trollbred Guardian.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Trollbred Guardian.Power = 7
+Bot1.Battlefield.Trollbred Guardian.Toughness = 7
+Bot1.Battlefield.Trollbred Guardian.Keywords = Trample
