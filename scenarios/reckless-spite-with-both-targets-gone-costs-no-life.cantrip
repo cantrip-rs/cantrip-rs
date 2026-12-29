@@ -1,0 +1,47 @@
+# Reckless Spite: Bot2 returns both targets to its hand in response. The spell doesn't resolve, so no life is lost (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox x3
+Reckless Spite
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Ornithopter
+Unsummon
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Reckless Spite.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard = Reckless Spite
+Bot2.Battlefield = Gleemox; Gleemox

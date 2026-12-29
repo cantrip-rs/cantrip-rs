@@ -1,0 +1,54 @@
+# Reckless Spite destroys two target nonblack creatures, here Bot1's own Memnite and Bot2's; Bot2's black Typhoid Rats can't be a
+# target and neither can one creature alone be chosen. Bot1 loses 5 life. {1}{B}{B} is not paid with one black.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Reckless Spite
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Ornithopter
+Typhoid Rats
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Typhoid Rats.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+! Bot1.Hand.Reckless Spite.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Reckless Spite.Cast
+! Bot1.Target(Bot2.Battlefield.Typhoid Rats)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 15
+Bot2.Life = 20
+Bot1.Graveyard = Reckless Spite; Memnite
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Gleemox; Ornithopter; Typhoid Rats
