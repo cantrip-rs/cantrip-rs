@@ -1,0 +1,35 @@
+# Scouring Swarm: only "a land" and only "you" (CR 109.5). Bot1's Black Lotus sacrificed is no land, and Bot2's Island
+# sacrificed to Bot2's Zuran Orb is not Bot1's; nothing triggers for either.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Scouring Swarm
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Zuran Orb
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scouring Swarm.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Mana = {G}{G}{G}{G}
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Zuran Orb.Cast
+Bot2.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+? Stack.Count = 1
+
+[Expect]
+Bot2.Life = 22
+Bot1.Battlefield.Insect Token = (absent)
+Bot1.Battlefield.Scouring Swarm#2 = (absent)

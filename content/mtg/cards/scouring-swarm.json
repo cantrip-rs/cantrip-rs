@@ -1,0 +1,11 @@
+{
+  "name": "Scouring Swarm",
+  "manaCost": "{1}{B}{G}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever you sacrifice a land, create a tapped token that's a copy of this creature if seven or more land cards are in your graveyard. Otherwise, create a tapped 1/1 black Insect creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
