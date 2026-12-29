@@ -1,0 +1,50 @@
+# Artificial Evolution changes Hero to Goblin in Team Transmitter's text (CR 612.2), so it reads "Whenever a Goblin you
+# control enters": Darwin, Adaptive Mutant, a Mutant Hero, does not trigger it, and Goblin Fireslinger does: 20 to 21.
+
+[Bot1 Deck]
+Black Lotus
+Team Transmitter
+Mox Sapphire
+Artificial Evolution
+Mox Emerald
+Mox Ruby
+Goblin Fireslinger
+Darwin, Adaptive Mutant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Team Transmitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Team Transmitter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Hero)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Darwin, Adaptive Mutant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Types = Creature
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Fireslinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
