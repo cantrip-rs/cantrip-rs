@@ -1,0 +1,16 @@
+# The Dross Pits: "This land enters tapped." (CR 614.1d). Played on turn 1 it enters tapped; the land is on the battlefield with the Tapped flag set.
+
+[Bot1 Deck]
+The Dross Pits
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.The Dross Pits.Play
+? Bot1.Battlefield.The Dross Pits.Tapped = True
+
+[Expect]
+Bot1.Battlefield.The Dross Pits.Tapped = true
+Bot1.Life = 20
