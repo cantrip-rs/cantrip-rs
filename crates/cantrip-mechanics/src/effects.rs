@@ -1872,6 +1872,17 @@ pub fn destroy_all_artifacts_creatures_and_lands_no_regen(g: &mut dyn Game, _: &
     Ok(())
 }
 
+/// "Destroy all [card type]. You gain `LIFE` life for each [of them] destroyed this way", `TYPE` a `CardType` as `u8`: every permanent of
+/// that type on the battlefield as the spell resolves, whoever controls it, destroyed at once (CR 701.8a, 101.4), then one life gain for the
+/// number really destroyed (CR 119.3, 608.2c): an indestructible one buys no life. Paraselene (enchantments, 1 life) and Multani's Decree
+/// (enchantments, 2 life) print it.
+pub fn destroy_all_of_type_and_gain_life_for_each<const TYPE: u8, const LIFE: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let doomed: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).types.0 & (1 << TYPE) != 0).collect();
+    let destroyed = g.destroy_all(&doomed);
+    g.gain_life(item.controller, LIFE * destroyed.count() as i32);
+    Ok(())
+}
+
 /// "Destroy all [card type]" as a spell's whole effect, `TYPE` a `CardType` as `u8`: every permanent of that type on the
 /// battlefield as the spell resolves, whoever controls it, destroyed at once (CR 701.8a, 608.2c, 101.4); regeneration and
 /// indestructible are the verb's business. Armageddon (lands) and Tranquility (enchantments) print it.
