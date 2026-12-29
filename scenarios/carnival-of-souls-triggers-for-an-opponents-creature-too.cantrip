@@ -1,0 +1,32 @@
+# Carnival of Souls: "Whenever a creature enters, you lose 1 life and add {B}." Any creature: Bot2's Memnite, cast on turn 2, makes the
+# Carnival's controller, Bot1, lose 1 life and get the {B}. Bot2 loses no life and gets no mana.
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Carnival of Souls
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Carnival of Souls.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana = {B}
+? Bot2.Mana =
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
