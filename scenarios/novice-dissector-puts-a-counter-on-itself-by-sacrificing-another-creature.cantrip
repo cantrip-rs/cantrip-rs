@@ -1,0 +1,60 @@
+# Voracious Null ({2}{B}, 2/2) is cast on turn 5 and Novice Dissector ({3}{B}, 3/3) on turn 7. On turn 9 (sorcery speed) Bot1 pays {1} and sacrifices
+# the Null to put a +1/+1 counter on the Dissector: it becomes a 4/4 and the Null is in the graveyard.
+
+[Bot1 Deck]
+Swamp x3
+Voracious Null
+Novice Dissector
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Voracious Null.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Novice Dissector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Novice Dissector.Activate(Bot1.Battlefield.Novice Dissector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Novice Dissector.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Novice Dissector.Power = 4
+Bot1.Graveyard = Voracious Null
+Stack.Count = 0
