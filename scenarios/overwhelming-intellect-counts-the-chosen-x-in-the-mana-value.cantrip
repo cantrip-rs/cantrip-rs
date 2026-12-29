@@ -1,0 +1,42 @@
+# Overwhelming Intellect: "Counter target creature spell. Draw cards equal to that spell's mana value." Bot2 casts Walking
+# Ballista ({X}{X}) with X = 1. On the stack X is the chosen number (CR 202.3e), so its mana value is 2 and Bot1 draws two
+# cards: from 2 in hand to 4.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Overwhelming Intellect
+Island x22
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Walking Ballista
+Mountain x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Overwhelming Intellect.Cast(Stack.Walking Ballista)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot2.Graveyard = Walking Ballista

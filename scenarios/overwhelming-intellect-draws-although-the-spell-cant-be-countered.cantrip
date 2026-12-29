@@ -1,0 +1,43 @@
+# Overwhelming Intellect {4}{U}{U}: "Counter target creature spell. Draw cards equal to that spell's mana value." Bot2's
+# Allosaurus Shepherd ({G}) can't be countered (CR 101.2), and Bot1 still draws one card: from 2 in hand to 3. The Shepherd
+# resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Overwhelming Intellect
+Island x22
+
+[Bot2 Deck]
+Forest
+Allosaurus Shepherd
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Allosaurus Shepherd.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Overwhelming Intellect.Cast(Stack.Allosaurus Shepherd)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot2.Battlefield.Count = 2

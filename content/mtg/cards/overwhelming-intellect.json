@@ -1,0 +1,6 @@
+{
+  "name": "Overwhelming Intellect",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature spell. Draw cards equal to that spell's mana value."
+}
