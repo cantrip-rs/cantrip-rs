@@ -1,0 +1,33 @@
+# The channel costs {1}{R}: Mox Ruby alone pays one mana, so the activation is refused. The Ornithopter stays 0/2 without
+# trample, and the Boar stays in hand (CR 602.2).
+
+[Bot1 Deck]
+Mox Ruby
+Ornithopter
+Ironhoof Boar
+Plains x20
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ironhoof Boar.Activate(Bot1.Battlefield.Ornithopter; Mana: short)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Graveyard =
+Stack.Count = 0

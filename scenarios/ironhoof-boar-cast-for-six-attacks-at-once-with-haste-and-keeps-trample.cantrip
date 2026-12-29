@@ -1,0 +1,38 @@
+# Ironhoof Boar printed as {5}{R}: five Moxen (Ruby, Pearl, Jet, Sapphire, Emerald) and a Mountain pay exactly six.
+# Its printed Haste lets it attack the turn it is cast (20 - 5 = 15), and its printed Trample shows in its keywords.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ironhoof Boar
+Plains x20
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ironhoof Boar.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Attack(Ironhoof Boar > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Ironhoof Boar.Power = 5
+Bot1.Battlefield.Ironhoof Boar.Toughness = 4
+Bot1.Battlefield.Ironhoof Boar.Keywords = Haste; Trample
+Stack.Count = 0
