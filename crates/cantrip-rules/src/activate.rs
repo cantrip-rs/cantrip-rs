@@ -150,10 +150,11 @@ pub(crate) fn note_activation(cx: &mut Cx, id: ObjectId, index: usize, def: &Act
 }
 
 /// Whether the total of an activation whose cost starts from `base` waits on what is announced with it (CR 601.2b by way of
-/// 602.2b): an {X} its controller announces, which an X the text defines (CR 107.3c) is not, or the mana of a way of paying it
-/// the player chooses, or of what its cost takes (`PayRule::more_mana`), which an alternative cost leaves unchosen (CR 118.9).
+/// 602.2b): an {X} its controller announces, or the mana of a way of paying it the player chooses, or of what its cost takes
+/// (`PayRule::more_mana`), which an alternative cost leaves unchosen (CR 118.9). An X the text defines (CR 107.3c) is not announced:
+/// one read of a player still to be chosen counts at its least (`with_defined_x`).
 pub(crate) fn activation_total_waits(def: &ActivatedDef, base: ManaCost, paid_by: Option<Grant>) -> bool {
-    (base.x > 0 && def.x_defined.is_none()) || (paid_by.is_none() && (def.cost.parts.adds_mana() || def.cost_choice.iter().any(|way| !way.cost.mana.is_zero())))
+    (base.x > 0 && def.x_defined.is_none() && !crate::x_rules::defines(def.x_rule)) || (paid_by.is_none() && (def.cost.parts.adds_mana() || def.cost_choice.iter().any(|way| !way.cost.mana.is_zero())))
 }
 
 /// The cost an activation of `def` on `source` starts from (CR 602.2b), as `activate` pays it: the ability's own activation
@@ -656,7 +657,12 @@ fn activate_worded(
             targets_later: def.modal.is_some() || (!def.targets.is_empty() && (def.divide.is_some() || !targets_with_activation(def))),
             ..untargeted_x(mana, XCosted::Ability(instance, by))
         };
-        let n = announce(cx, player, source, &paid, sized.map_or(0, |s| s.least).max(least_x(def.x_cant_be_zero)), cap)?;
+        let least = sized.map_or(0, |s| s.least).max(least_x(def.x_cant_be_zero));
+        // An X that is a value of a player (CR 107.3c, `ActivatedDef::x_rule`): that player is chosen now, and no number announced.
+        let n = match crate::x_rules::choose(cx, &Asker::ability(source, player, instance, by), def.x_rule, least, cap)? {
+            Some(n) => n,
+            None => announce(cx, player, source, &paid, least, cap)?,
+        };
         mana = x_total(&paid, n);
         item.x = n;
     }

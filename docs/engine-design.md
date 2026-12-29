@@ -420,7 +420,8 @@ the cast's announcement and by what judges whether it may be cast, never by a te
 bounds the X announced ("X can't be greater than the number of snow lands you control": Winter's Chill). `XRule::OfPlayer`
 defines it as a value of a player the caster chooses among those it allows, asked as a player choice and never a target
 ("X is the number of artifact and/or creature cards in an opponent's graveyard": Spoils of War); whether it may be cast
-searches only the values those players have. An activated ability's defined X is `ActivatedDef::x_defined`.
+searches only the values those players have. An activated ability's defined X is `ActivatedDef::x_defined`, or, a value of a player
+its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an opponent's hand": Bargaining Table).
 
 ### Characteristics
 

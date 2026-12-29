@@ -809,12 +809,12 @@ pub type CostChange = fn(&dyn Query, ObjectId, PlayerId, Costed, &[Target]) -> C
 pub type AbilityCostChange = fn(&dyn Query, &Asker, Costed, &[Target]) -> CostDelta;
 
 /// The value of the X in an activated ability's activation cost where the ability's text defines it (CR 107.3c, by way of
-/// 602.2b): "X is the number of cards in an opponent's hand" (Bargaining Table), "X is twice the mana value of that spell"
-/// (Reflecting Mirror), "X is the mana value of the exiled card" (Soul Foundry). Its controller announces no X (CR 107.3a
+/// 602.2b): "X is twice the mana value of that spell" (Reflecting Mirror), "X is the mana value of the exiled card" (Soul Foundry). Its controller announces no X (CR 107.3a
 /// is for an X the text leaves undefined): X is read from the game as the total cost is determined, once the targets are
 /// announced (CR 601.2f), asked as the ability (`asker` names its source and the player activating it) with `targets` the
 /// ones announced. That value is what its cost is paid with, kept as the ability's `StackItem::x`; an effect that reads X
-/// reads the definition again as it resolves, since the value may change while the ability is on the stack (CR 107.3c).
+/// reads the definition again as it resolves, since the value may change while the ability is on the stack (CR 107.3c). An X that
+/// is a value of a player its controller chooses is `XRule::OfPlayer` (`ActivatedDef::x_rule`).
 pub type DefinedX = fn(&dyn Query, &Asker, &[Target]) -> u32;
 
 /// A static ability that applies an additional cost of permanents to a spell or ability (CR 118.8, 601.2f): "spells cost an
@@ -1586,7 +1586,8 @@ pub struct SuspendDef {
 pub type ActivationPlayers = fn(&dyn Query, &Asker, PlayerId) -> bool;
 
 /// What a spell's text says of the X of its mana cost (CR 107.3, 601.2b): the core owns the announcement and the cost, the
-/// card supplies the number. An activated ability's X its text defines is `ActivatedDef::x_defined`.
+/// card supplies the number. An activated ability's X its text defines is `ActivatedDef::x_defined`, or `ActivatedDef::x_rule` where a
+/// player is chosen for it.
 #[derive(Clone, Copy)]
 pub enum XRule {
     /// "X can't be greater than [a value]" (CR 107.3a, 601.2b): X is announced up to it (Winter's Chill's snow lands,
@@ -1594,8 +1595,8 @@ pub enum XRule {
     /// cast, if any.
     AtMost(DefinedX),
     /// "X is [a value of a player]" (CR 107.3c, 601.2b): the caster chooses which of the players `players` allows X is read
-    /// of as it is cast, and X is that player's value (Spoils of War's "an opponent's graveyard"). The player chosen is not
-    /// a target.
+    /// of as it is cast, and X is that player's value (Spoils of War's "an opponent's graveyard"); so does the activator of an
+    /// ability (CR 602.2b; Bargaining Table's "an opponent's hand"). The player chosen is not a target.
     OfPlayer {
         players: fn(&dyn Query, &Asker, PlayerId) -> bool,
         value: fn(&dyn Query, &Asker, PlayerId) -> u32,
@@ -1751,6 +1752,10 @@ pub struct ActivatedDef {
     /// "X is [a value]" (CR 107.3c): the X of its activation cost is defined by its text, not announced, and is determined
     /// with the total cost (`DefinedX`). Written `.x_is(..)`. None for an X its controller announces (CR 107.3a).
     pub x_defined: Option<DefinedX>,
+    /// "X is the number of cards in an opponent's hand" (CR 107.3c; Bargaining Table): the X of its activation cost is a value of
+    /// a player its controller chooses as the ability is announced (CR 601.2b by way of 602.2b), and is read then. Written
+    /// `.x_is_of_a_player(..)`, always `XRule::OfPlayer`. None for most.
+    pub x_rule: Option<XRule>,
     /// "Spend only [type] mana on X" (CR 107.3, 601.2h by way of 602.2b): what mana may pay the X of its activation cost
     /// (Crypt Rats, Crimson Hellkite, Atalya, Samite Master's modes), `XMana::ANY` for most. Written `.x_mana(..)`; held to
     /// the Oracle text by `cantrip-cards/tests/x_mana_matches_oracle.rs`.
@@ -1850,6 +1855,7 @@ impl ActivatedDef {
         forecast: false,
         x_cant_be_zero: false,
         x_defined: None,
+        x_rule: None,
         x_mana: XMana::ANY,
         spend_only: None,
         cant_be_copied: false,

@@ -1129,6 +1129,19 @@ impl AbilityDef {
         AbilityDef::Activated(ActivatedDef { x_defined: Some(x), ..def })
     }
 
+    /// "X is [a value] of [a player]" (CR 107.3c; Bargaining Table's "the number of cards in an opponent's hand"): the activator chooses
+    /// one of the players `players` allows as the ability is announced, no target, and X is `value` of that player then
+    /// (`XRule::OfPlayer`). Not for a mana ability, as `x_is`.
+    pub const fn x_is_of_a_player(
+        self,
+        players: fn(&dyn crate::game::Query, &Asker, PlayerId) -> bool,
+        value: fn(&dyn crate::game::Query, &Asker, PlayerId) -> u32,
+    ) -> AbilityDef {
+        let def = activated(self, "only an activated ability has an X in its cost");
+        assert!(def.cost.mana.x > 0 && !def.is_mana_ability(), "an X the text defines is an {{X}} in a non-mana ability's cost");
+        AbilityDef::Activated(ActivatedDef { x_rule: Some(XRule::OfPlayer { players, value }), ..def })
+    }
+
     /// "Spend only [type] mana on X" (CR 107.3, 601.2h by way of 602.2b): only that mana may pay the X of its activation cost.
     pub const fn x_mana(self, x_mana: XMana) -> AbilityDef {
         AbilityDef::Activated(ActivatedDef { x_mana, ..activated(self, "only an activated ability announces an X") })

@@ -31,6 +31,25 @@ static TABLE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "An opponent."
+fn an_opponent(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
+    player != asker.controller
+}
+
+/// "The number of cards in that player's hand."
+fn cards_in_their_hand(q: &dyn Query, _: &Asker, player: PlayerId) -> u32 {
+    cantrip_state::count_u32(q.state().zone(Zone::hand(player)).len())
+}
+
+/// "{X}, {T}: Nothing. X is the number of cards in an opponent's hand", as Bargaining Table's.
+static BARGAIN: CardDef = CardDef {
+    name: "Defined X Bargain",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(of_mana(mana("{X}")).and(TAP), nothing, "{X}, {T}: Nothing. X is the number of cards in an opponent's hand.")
+        .x_is_of_a_player(an_opponent, cards_in_their_hand)],
+    ..CardDef::BLANK
+};
+
 /// "This ability costs {1} less to activate" (CR 601.2f by way of 602.2b): its own cost change.
 fn one_less(_: &dyn Query, _: &Asker, _: Costed, _: &[Target]) -> CostDelta {
     CostDelta::less(1)
@@ -80,9 +99,14 @@ static LEDGER: CardDef = CardDef {
 
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &TABLE, &TOLL, &LEDGER])));
+    game_of(2)
+}
+
+/// `game` with `players` players.
+fn game_of(players: usize) -> Game {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &TABLE, &TOLL, &LEDGER, &BARGAIN])));
     let deck = || vec![table.id_of(&FILLER); 20];
-    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+    let mut g = Game::new(table, &Setup { decks: (0..players).map(|_| deck()).collect(), ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
     }
@@ -183,6 +207,83 @@ fn an_x_the_text_defines_composes_with_a_phyrexian_symbol_paid_with_life_and_the
     assert_eq!(g.state.stack.last().map(|i| (i.object, i.x)), Some((toll, hand)), "X is the cards in your hand");
     assert_eq!(g.state.player(YOU).pool.total(), 0, "X less {{1}} paid with mana");
     assert_eq!(g.state.player(YOU).life, 18, "{{W/P}} paid with 2 life");
+}
+
+/// The Bargain in a game of three players whose hands have three cards (you), two more than `few` and `few`, with `mana` in your pool.
+fn bargain(mana: u32, few: u32) -> (Game, ObjectId) {
+    let mut g = game_of(3);
+    for (player, cards) in [(YOU, 3), (PlayerId(1), few + 2), (PlayerId(2), few)] {
+        let hand = Zone::hand(player);
+        for id in g.state.zone(hand).to_vec() {
+            g.state.zone_remove(hand, id);
+        }
+        for _ in 0..cards {
+            let id = g.state.push_obj(Obj::new(g.cards.id_of(&FILLER), player, hand));
+            g.state.zone_push(hand, id);
+        }
+    }
+    let source = put(&mut g, &BARGAIN, Zone::BATTLEFIELD);
+    add_mana(&mut g, &vec![Mana::C; mana as usize]);
+    (g, source)
+}
+
+/// Activates `source`'s ability and answers its payment; the players it asked to choose among, if it asked, with `choice` taken.
+fn activate_bargain(g: &mut Game, source: ObjectId, choice: PlayerId) -> Option<Vec<PlayerId>> {
+    let r = next(g);
+    let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+    let option = options.iter().find(|o| o.source == Some(source)).expect("it is offered").clone();
+    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+    let mut asked = None;
+    loop {
+        let r = next(g);
+        match &r.kind {
+            RequestKind::PayCosts { announcing: true, .. } => panic!("X is not announced (CR 107.3c)"),
+            RequestKind::ChoosePlayer { candidates, .. } => {
+                asked = Some(candidates.clone());
+                g.answer(r.id, r.player, Answer::Player(choice)).expect("one of them");
+            }
+            RequestKind::PayCosts { options, .. } => {
+                let confirm = options.iter().find(|o| o.kind == ActionKind::ConfirmCasting).expect("the pool pays it").clone();
+                g.answer(r.id, r.player, Answer::Act(Action::of(&confirm))).expect("a legal answer");
+            }
+            RequestKind::Priority { .. } => return asked,
+            other => panic!("unexpected question {other:?}"),
+        }
+    }
+}
+
+#[test]
+fn an_x_read_of_an_opponent_is_that_of_the_one_chosen_as_the_ability_is_activated() {
+    let (few, many) = (PlayerId(2), PlayerId(1));
+    for (choice, x) in [(few, 2), (many, 4)] {
+        let (mut g, source) = bargain(4, 2);
+        let mut asked = activate_bargain(&mut g, source, choice).expect("two opponents X can be read of");
+        asked.sort_unstable();
+        assert_eq!(asked, [many, few], "each opponent, not you");
+        let item = g.state.stack.last().expect("on the stack");
+        assert_eq!((item.object, item.x, item.target_count), (source, x, 0), "X is the cards in that hand, and no one is a target");
+        assert_eq!(g.state.player(YOU).pool.total(), 4 - x, "paid as that many");
+    }
+}
+
+#[test]
+fn an_x_read_of_an_opponent_is_judged_by_the_least_that_can_be_chosen() {
+    let (mut g, source) = bargain(1, 2);
+    assert!(!offered(&mut g, source), "one mana for hands of four and two");
+    add_mana(&mut g, &[Mana::C]);
+    assert!(offered(&mut g, source), "two mana pays for the hand of two");
+    let asked = activate_bargain(&mut g, source, PlayerId(2)).expect("the hand of four may be chosen too: its payment finds it can't be paid");
+    assert_eq!(asked.len(), 2);
+    assert_eq!(g.state.stack.last().map(|i| (i.object, i.x)), Some((source, 2)));
+    assert_eq!(g.state.player(YOU).pool.total(), 0);
+}
+
+#[test]
+fn an_x_read_of_an_empty_hand_is_nothing() {
+    let (mut g, source) = bargain(0, 0);
+    assert!(offered(&mut g, source), "nothing to pay for an empty hand");
+    activate_bargain(&mut g, source, PlayerId(2)).expect("both opponents");
+    assert_eq!(g.state.stack.last().map(|i| (i.object, i.x)), Some((source, 0)));
 }
 
 /// The Ledger with `counters` page counters and three lands on the battlefield, its ability just activated.

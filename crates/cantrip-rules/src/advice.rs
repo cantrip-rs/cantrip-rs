@@ -58,7 +58,7 @@ pub fn activation_costs(advice: &Advice, player: PlayerId, source: ObjectId, ind
 /// Whether the total cost of activating `def` may be other than its base: something changes costs, its own text does, or says what
 /// may pay it.
 fn changes_total(advice: &Advice, def: &ActivatedDef) -> bool {
-    advice.changers() || def.cost_change.is_some() || def.x_defined.is_some() || def.spend_only.is_some()
+    advice.changers() || def.cost_change.is_some() || def.x_defined.is_some() || def.x_rule.is_some() || def.spend_only.is_some()
 }
 
 /// An activation's row asked of the advice copy: the ability as it is asked (CR 607.5, its own change reading its own
