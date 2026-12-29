@@ -1,0 +1,40 @@
+# Lightning Bolt is a noncreature spell, so prowess makes Cyclops Superconductor 3/3 before the Bolt kills it. Bot1 pays its three energy; the
+# reflexive trigger may not target Mox Ruby, and deals 3 damage to Bot2, the power it last had (CR 603.12, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Cyclops Superconductor
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cyclops Superconductor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cyclops Superconductor)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cyclops Superconductor.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot2.Life = 17
