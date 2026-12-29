@@ -1,0 +1,35 @@
+# With Memnite, Ornithopter and Grizzly Bears in hand, Fleshgrafter's cost refuses the Bears, a creature card that is no
+# artifact card. Bot1 discards the Ornithopter: Fleshgrafter is 4/4 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Fleshgrafter
+Memnite
+Ornithopter
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fleshgrafter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Fleshgrafter.Activate
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fleshgrafter.Power = 4
+? Bot1.Battlefield.Fleshgrafter.Toughness = 4
+? Bot1.Graveyard = Ornithopter; Black Lotus
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Fleshgrafter.Power = 2
+? Bot1.Battlefield.Fleshgrafter.Toughness = 2
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Ornithopter; Black Lotus
