@@ -1,0 +1,42 @@
+# Council's Deliberation is in Bot1's graveyard after turn 1. On turn 3 Bot1 controls an Island, so Opt's scry triggers it; Bot1
+# accepts, the card is exiled and draws (hand 4 + 1 from the trigger + 1 from Opt = 6). The Opt scry keeps the Island on top.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Council's Deliberation
+Opt
+Island
+Island
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Council's Deliberation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Arrange(Island | )
+Bot1.Accept
+
+[Expect]
+Exile = Council's Deliberation
+Bot1.Graveyard = Opt
+Bot1.Hand.Count = 6

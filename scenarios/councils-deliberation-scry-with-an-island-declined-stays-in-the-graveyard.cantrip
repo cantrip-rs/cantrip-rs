@@ -1,0 +1,42 @@
+# The same board as the accepted scenario, but Bot1 declines the "may" on the scry trigger. Council's Deliberation stays in the
+# graveyard and draws nothing; only Opt's own draw happens (hand 4 + 1 = 5).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Council's Deliberation
+Opt
+Island
+Island
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Council's Deliberation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Arrange(Island | )
+Bot1.Decline
+? Bot1.Graveyard = Opt; Council's Deliberation
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Hand.Count = 5

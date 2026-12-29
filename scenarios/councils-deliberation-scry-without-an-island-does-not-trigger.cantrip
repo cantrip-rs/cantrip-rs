@@ -1,0 +1,42 @@
+# Bot1 controls no Island on turn 3 (Mox Sapphire pays for Opt; the Island stays in hand), so the "if you control an Island"
+# intervening condition fails and the graveyard trigger does not go on the stack. Council's Deliberation stays in the graveyard,
+# and the scry and Opt's own draw are the only effects (hand 5 + 1 = 6 after Opt's draw).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Council's Deliberation
+Opt
+Island
+Island
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Council's Deliberation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Arrange(Island | )
+? Stack.Count = 0
+? Bot1.Graveyard = Opt; Council's Deliberation
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Hand.Count = 6
