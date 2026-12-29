@@ -1,0 +1,11 @@
+{
+  "name": "Charging Tuskodon",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nIf this creature would deal combat damage to a player, it deals double that damage to that player instead.",
+  "keywords": [
+    "Trample"
+  ]
+}
