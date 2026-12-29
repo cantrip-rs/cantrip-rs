@@ -1,0 +1,46 @@
+# Snapping Creeper: landfall gives it vigilance until end of turn (CR 611.2a). It has vigilance after Bot1's Forest on turn 1
+# and none at the start of turn 3; after the Forest of turn 3 it attacks without tapping (CR 702.20b), and on turn 4 vigilance
+# is gone.
+
+[Bot1 Deck]
+Black Lotus
+Snapping Creeper
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Snapping Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapping Creeper.Keywords = Vigilance
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Snapping Creeper.Keywords = (absent)
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapping Creeper.Keywords = Vigilance
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Snapping Creeper > Bot2)
+? Bot1.Battlefield.Snapping Creeper.Tapped = false
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Snapping Creeper.Power = 2
+Bot1.Battlefield.Snapping Creeper.Toughness = 3
+Bot1.Battlefield.Snapping Creeper.Keywords = (absent)
