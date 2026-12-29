@@ -1,0 +1,67 @@
+# Vault 87: chapter I takes the opponent's Hill Giant (Young Deathclaws, a Mutant, is not a target) for as long as you
+# control the Saga; chapter II puts a counter on your Memnite, which becomes a Mutant; chapter III draws for the greatest
+# power among Mutants you control, 2 - not the 4 of the opponent's Deathclaws, nor the stolen Giant's. The Saga is then
+# sacrificed and the Giant returns.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Memnite
+Vault 87: Forced Evolution
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Black Lotus
+Mox Ruby
+Young Deathclaws
+Hill Giant
+Island x25
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Young Deathclaws.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vault 87: Forced Evolution.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Young Deathclaws)
+Bot1.Target(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T7 Bot1.Main1]
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Mutant
+? Bot1.Battlefield.Memnite.Power = 2
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Young Deathclaws.Power = 4
+Bot1.Battlefield.Memnite.Subtypes = Construct; Mutant
+Bot1.Graveyard.Vault 87: Forced Evolution.Colors.Count = 2
