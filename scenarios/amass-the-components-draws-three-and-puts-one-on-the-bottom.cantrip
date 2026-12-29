@@ -1,0 +1,31 @@
+# Amass the Components, {3}{U} sorcery: "Draw three cards, then put a card from your hand on the bottom of your library." Bot1 casts
+# it on turn 3 with Black Lotus (UUU) and an Island, draws three, and puts one Island back on the bottom. Library: 21 cards, 7
+# opening, the draw of turn 3 leaves 13; three draws leave 10, the card on the bottom makes it 11, and the draw of turn 5 leaves 10.
+# Graveyard: Black Lotus and Amass.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Amass the Components
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Amass the Components.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Library.Count = 11
+[T5 Bot1.Main1]
+
+
+[Expect]
+Bot1.Library.Count = 10
