@@ -1,0 +1,50 @@
+# Necrotic Wound with X = 1 on Bot2's Memnite (1/1): turn 3, Bot1's Scorching Lava kills its own Misery's Shadow first, so the Shadow's
+# replacement is gone when Necrotic Wound resolves. The -1/-1 kills Memnite and it is exiled instead of going to Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Mountain
+Misery's Shadow
+Scorching Lava
+Necrotic Wound
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Misery's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scorching Lava.Cast(Bot1.Battlefield.Misery's Shadow)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Necrotic Wound.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Memnite
+Exile.Count = 1
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Necrotic Wound; Misery's Shadow; Scorching Lava
+Bot1.Graveyard.Count = 3
