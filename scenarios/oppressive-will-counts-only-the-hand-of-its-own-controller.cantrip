@@ -1,0 +1,46 @@
+# Oppressive Will {2}{U}: "Counter target spell unless its controller pays {1} for each card in your hand." When it resolves
+# Bot1 holds one card and Bot2 five, so {1} is asked: Bot2 pays with its last Mox and the Bolt resolves, 17.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Oppressive Will
+Memnite
+Ornithopter
+Island x21
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Mountain x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Oppressive Will.Cast(Stack.Lightning Bolt)
+? Bot1.Hand.Count = 1
+? Bot2.Hand.Count = 5
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
