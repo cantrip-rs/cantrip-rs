@@ -1,0 +1,70 @@
+# Seraph of the Masses ({5}{W}{W}, convoke; power and toughness equal the creatures you control): on turn 5 Bot1 pays WW from two Plains and
+# {5} from five convoking Memnites. On Bot2's turn 6, Merfolk Trickster ({U}{U}) enters and taps Seraph and makes it lose all abilities until end
+# of turn. Without its characteristic-defining ability Seraph is 0/0, so it dies at once; a 0/1 would have survived.
+
+[Bot1 Deck]
+Seraph of the Masses
+Plains
+Plains
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Merfolk Trickster
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Seraph of the Masses.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4, Memnite#5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Seraph of the Masses.Power = 6
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Merfolk Trickster.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Seraph of the Masses)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Seraph of the Masses = (absent)
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Battlefield.Seraph of the Masses = (absent)
+Bot1.Graveyard = Seraph of the Masses
