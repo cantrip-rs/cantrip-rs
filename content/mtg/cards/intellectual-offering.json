@@ -1,0 +1,6 @@
+{
+  "name": "Intellectual Offering",
+  "manaCost": "{4}{U}",
+  "type": "Instant",
+  "oracleText": "Choose an opponent. You and that player each draw three cards.\nChoose an opponent. Untap all nonland permanents you control and all nonland permanents that player controls."
+}
