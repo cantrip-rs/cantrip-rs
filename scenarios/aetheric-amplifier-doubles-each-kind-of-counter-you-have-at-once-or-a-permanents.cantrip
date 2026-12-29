@@ -1,0 +1,87 @@
+# Aetheric Amplifier: "{T}: Add one mana of any color. {4}, {T}: Choose one. Activate only as a sorcery. - Double the number of each kind of
+# counter on target permanent. - Double the number of each kind of counter you have." Turn 1: Ichor Rats gives each player a poison
+# counter and Aether Hub Bot1 an energy counter. Turn 3: the Amplifier adds {R}. Turn 7: not in the upkeep, only as
+# a sorcery; then the second mode gives Bot1 two poison and two {E} at once (CR 701.10e), so All Will Be One triggers once, for 2 damage
+# (CR 603.2c), and Bot2 still has one poison counter. Turn 9: the first mode doubles the three mining counters on Bot2's Gemstone Mine to
+# six, All Will Be One triggering for 3.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ichor Rats
+Aetheric Amplifier
+Aether Hub
+Black Lotus
+All Will Be One
+Plains x11
+
+[Bot2 Deck]
+Gemstone Mine
+Island x19
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Aether Hub.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ichor Rats.Cast
+[T2 Bot2.Main1]
+? Bot1.Poison = 1
+? Bot1.Energy = 1
+Bot2.Hand.Gemstone Mine.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Aetheric Amplifier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Aetheric Amplifier.Activate(Ability: Add; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.All Will Be One.Cast
+[T7 Bot1.Upkeep]
+! Bot1.Battlefield.Aetheric Amplifier.Activate(Ability: Choose one)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Aetheric Amplifier.Activate(Ability: Choose one)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Poison = 2
+? Bot1.Energy = 2
+? Bot2.Poison = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Aetheric Amplifier.Activate(Ability: Choose one)
+Bot1.Modes(1)
+Bot1.Target(Gemstone Mine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Gemstone Mine.Counters.Mining = 6
+Bot2.Life = 15
+Bot1.Poison = 2
