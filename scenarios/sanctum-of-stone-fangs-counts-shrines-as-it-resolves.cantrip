@@ -1,0 +1,64 @@
+# Sanctum of Stone Fangs counts its Shrines as the ability resolves. Turn 3: with two Shrines, Bot2 destroys the Sanctum of
+# Tranquil Light with Disenchant in response, so only 1 is drained. Turn 5: Bot2 destroys Stone Fangs itself in response;
+# Bot1 then controls no Shrine and no one gains or loses anything (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Sanctum of Stone Fangs
+Sanctum of Tranquil Light
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Disenchant
+Disenchant
+Plains x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sanctum of Stone Fangs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanctum of Tranquil Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Sanctum of Tranquil Light)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Bot1.Life = 21
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Sanctum of Stone Fangs)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot1.Battlefield = Mox Jet; Mox Pearl

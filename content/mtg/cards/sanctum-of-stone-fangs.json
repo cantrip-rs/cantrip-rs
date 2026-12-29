@@ -1,0 +1,6 @@
+{
+  "name": "Sanctum of Stone Fangs",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Enchantment — Shrine",
+  "oracleText": "At the beginning of your first main phase, each opponent loses X life and you gain X life, where X is the number of Shrines you control."
+}
