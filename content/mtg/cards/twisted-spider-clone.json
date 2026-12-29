@@ -1,0 +1,8 @@
+{
+  "name": "Twisted Spider-Clone",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Spider Human",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, put a +1/+1 counter on each creature you control with a +1/+1 counter on it."
+}
