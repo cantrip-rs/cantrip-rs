@@ -1,0 +1,75 @@
+# "{3}{W}, Exile this card from your graveyard: Create two 1/1 white Spirit creature tokens with flying. Activate only if you
+# control an enchantment and only as a sorcery." (CR 602.2, 602.5b, 602.5d, 111.1): Absolute Law (an enchantment, {1}{W}) is
+# cast on turn 3, and on turn 5 the ability is refused in the upkeep with every Mox untapped; in the main phase Mox Pearl (W),
+# Mox Ruby, Mox Jet and Mox Sapphire pay {3}{W} exactly, leaving Mox Emerald untapped; two Spirits enter.
+
+[Bot1 Deck]
+Heron-Blessed Geist
+Absolute Law
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Heron-Blessed Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Heron-Blessed Geist)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Absolute Law.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Graveyard.Heron-Blessed Geist.Activate
+? Step = Upkeep
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Heron-Blessed Geist.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Heron-Blessed Geist
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Jet; Mox Sapphire; Mox Emerald; Absolute Law; Spirit Token; Spirit Token
+Bot1.Battlefield.Spirit Token#1.Token = true
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#1.Toughness = 1
+Bot1.Battlefield.Spirit Token#1.Colors = White
+Bot1.Battlefield.Spirit Token#1.Subtypes = Spirit
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+Bot1.Battlefield.Spirit Token#2.Token = true
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#2.Toughness = 1
+Bot1.Battlefield.Spirit Token#2.Colors = White
+Bot1.Battlefield.Spirit Token#2.Keywords = Flying
+Stack.Count = 0
