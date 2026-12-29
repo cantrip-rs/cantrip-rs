@@ -1,0 +1,75 @@
+# Three artifact spells give three energy, Shock none. Bot1 pays them at combat and, when it does, copies its Island; Bot2's Memnite is refused. The
+# token is a 5/5 artifact creature land with haste, attacks, and is sacrificed at the end step.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Island
+Saheeli, Radiant Creator
+Memnite
+Shock
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Saheeli, Radiant Creator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T5 Bot1.BeginCombat]
+Bot1.Accept
+? Bot1.Energy = 0
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Island; Memnite; Memnite; Mox Emerald; Mox Ruby; Mox Sapphire; Ornithopter; Saheeli, Radiant Creator
+? Bot1.Battlefield.Island#2.Token = true
+? Bot1.Battlefield.Island#2.Types = Land; Artifact; Creature
+? Bot1.Battlefield.Island#2.Subtypes = Island
+? Bot1.Battlefield.Island#2.Power = 5
+? Bot1.Battlefield.Island#2.Toughness = 5
+? Bot1.Battlefield.Island#2.Keywords = Haste
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Island#2 > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 13
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield = Island; Memnite; Memnite; Mox Emerald; Mox Ruby; Mox Sapphire; Ornithopter; Saheeli, Radiant Creator
