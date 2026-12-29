@@ -1,0 +1,59 @@
+# CR 509.1g, 602.2b. Bot2's Ornithopter blocks Bot1's Memnite, and its Storm Crow stays out of combat. Venomspout
+# Brackus refuses the Storm Crow, a flyer that neither attacks nor blocks, and deals 5 damage to the blocking
+# Ornithopter.
+
+[Bot1 Deck]
+Venomspout Brackus
+Black Lotus x2
+Mox Emerald
+Mox Jet
+Memnite
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Storm Crow
+Mox Sapphire
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Venomspout Brackus.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Storm Crow.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Venomspout Brackus.Activate(Bot2.Battlefield.Storm Crow)
+Bot1.Battlefield.Venomspout Brackus.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Battlefield.Venomspout Brackus.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Storm Crow.Power = 1
+Bot1.Mana =

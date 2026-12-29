@@ -1,0 +1,58 @@
+# Venomspout Brackus (Morph {3}{G}{G}; "{1}{G}, {T}: deals 5 damage to target attacking or blocking creature with flying"; a 5/5 Beast). Cast
+# face down on turn 1 for {3} (Forest, Mox Emerald, Mox Sapphire), turned face up on turn 3 for {3}{G}{G} from Black Lotus and two Forests, with Mox
+# Emerald and Mox Sapphire left untapped. On turn 4 Bot2 attacks with Wind Drake, a flyer, and Brackus taps for {1}{G} to deal 5 damage to it, so the Drake
+# dies before combat damage and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Venomspout Brackus
+Forest
+Forest
+Island
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island x26
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Venomspout Brackus.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Venomspout Brackus.Power = 5
+? Bot1.Battlefield.Venomspout Brackus.Toughness = 5
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake > Bot1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Venomspout Brackus.Activate(Bot2.Battlefield.Wind Drake)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Wind Drake; Black Lotus
+? Bot1.Battlefield.Venomspout Brackus.Tapped = true
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Wind Drake; Black Lotus
+Bot1.Battlefield.Venomspout Brackus.Power = 5
+Bot1.Battlefield.Venomspout Brackus.Toughness = 5
