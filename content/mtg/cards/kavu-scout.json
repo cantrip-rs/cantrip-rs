@@ -1,0 +1,8 @@
+{
+  "name": "Kavu Scout",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Kavu Scout",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Domain — This creature gets +1/+0 for each basic land type among lands you control."
+}
