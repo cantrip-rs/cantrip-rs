@@ -1,0 +1,6 @@
+{
+  "name": "Ordered Migration",
+  "manaCost": "{3}{W}{U}",
+  "type": "Sorcery",
+  "oracleText": "Domain — Create a 1/1 blue Bird creature token with flying for each basic land type among lands you control."
+}
