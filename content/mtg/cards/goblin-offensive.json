@@ -1,0 +1,6 @@
+{
+  "name": "Goblin Offensive",
+  "manaCost": "{X}{1}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Create X 1/1 red Goblin creature tokens."
+}
