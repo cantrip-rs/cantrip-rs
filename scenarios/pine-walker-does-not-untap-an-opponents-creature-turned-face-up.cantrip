@@ -1,0 +1,41 @@
+# "Another creature you control": Bot2's attacking Riptide Pilferer is turned face up while Bot1 controls Pine Walker;
+# nothing triggers and it stays tapped.
+
+[Bot1 Deck]
+Pine Walker
+Island
+Black Lotus x3
+Mox Emerald
+Forest
+Island x13
+
+[Bot2 Deck]
+Riptide Pilferer
+Black Lotus
+Mox Sapphire
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pine Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Riptide Pilferer.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(#1 > Bot1)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Riptide Pilferer.Tapped = true
+Bot2.Battlefield.Riptide Pilferer.FaceDown = (absent)

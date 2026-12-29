@@ -1,0 +1,49 @@
+# CR 700.7. "This creature" names Pine Walker itself whatever it is. The face-down Pine Walker attacks and Bot1 puts Swift
+# Reconfiguration on it: a Vehicle artifact, no longer a creature, still tapped. Turned face up it is no creature either, and
+# its ability triggers for itself and untaps it.
+
+[Bot1 Deck]
+Pine Walker
+Black Lotus x2
+Mox Emerald
+Mox Pearl
+Forest
+Swift Reconfiguration
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Pine Walker.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.#1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Types = Artifact
+? Bot1.Battlefield..Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Pine Walker.Types = Artifact
+? Bot1.Battlefield.Pine Walker.Tapped = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Pine Walker.Types = Artifact
+Bot1.Battlefield.Pine Walker.Tapped = false
