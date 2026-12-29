@@ -1,0 +1,56 @@
+# Bamboo Grove Archer's channel, "{4}{G}, Discard this card: Destroy target creature with flying." It is activated from hand, so
+# the card goes to the graveyard as the cost (CR 602.2b, 601.2h) and the Ornithopter, the only flyer, is destroyed. The five green
+# mana are a Black Lotus kept from turn 1, two Moxes and a Forest. Bot2's Memnite has no flying.
+
+[Bot1 Deck]
+Forest
+Mox Emerald x2
+Black Lotus
+Bamboo Grove Archer
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bamboo Grove Archer.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Bamboo Grove Archer; Black Lotus
+Bot2.Battlefield.Memnite.Power = 1

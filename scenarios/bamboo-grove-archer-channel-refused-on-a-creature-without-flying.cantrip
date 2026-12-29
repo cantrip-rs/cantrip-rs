@@ -1,0 +1,51 @@
+# Bamboo Grove Archer's channel costs {4}{G}: on turn 3 Bot1 has four mana (Black Lotus's three green and a Forest), and the channel is
+# refused for the Ornithopter as one mana short. The second Forest gives the fifth mana. Bot2's Memnite has no flying and is refused as the
+# target (CR 115.1); the Ornithopter is accepted and destroyed.
+
+[Bot1 Deck]
+Forest x2
+Black Lotus
+Bamboo Grove Archer
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Bamboo Grove Archer.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Hand.Bamboo Grove Archer.Activate(Bot2.Battlefield.Memnite)
+Bot1.Hand.Bamboo Grove Archer.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Bamboo Grove Archer; Black Lotus

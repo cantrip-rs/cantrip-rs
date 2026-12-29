@@ -1,0 +1,27 @@
+# Bamboo Grove Archer ({1}{G}, 3/3, Defender, Reach) cast as a creature. Turn 1 Bot1 plays a Forest and Mox Emerald, taps both for green,
+# and pays {1}{G}. The Archer on the battlefield keeps its printed Defender and Reach (CR 702.3, 702.17), listed sorted as
+# "Defender; Reach", with power 3.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Bamboo Grove Archer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bamboo Grove Archer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bamboo Grove Archer.Keywords = Defender; Reach
+Bot1.Battlefield.Bamboo Grove Archer.Power = 3

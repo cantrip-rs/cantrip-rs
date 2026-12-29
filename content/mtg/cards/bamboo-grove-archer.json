@@ -1,0 +1,12 @@
+{
+  "name": "Bamboo Grove Archer",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment Creature — Snake Archer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Defender, reach\nChannel — {4}{G}, Discard this card: Destroy target creature with flying.",
+  "keywords": [
+    "Defender",
+    "Reach"
+  ]
+}

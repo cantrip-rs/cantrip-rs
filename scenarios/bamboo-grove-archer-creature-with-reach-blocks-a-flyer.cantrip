@@ -1,0 +1,38 @@
+# Bamboo Grove Archer's printed Reach (CR 702.17b): cast as a creature on turn 1, it blocks Bot2's Ornithopter, a 0/2 flyer that attacks
+# on turn 4. The block is accepted only because the Archer has reach; without reach the block would be refused.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Bamboo Grove Archer
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bamboo Grove Archer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Bamboo Grove Archer > Ornithopter)
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Bamboo Grove Archer.Keywords = Defender; Reach
+Bot1.Life = 20
