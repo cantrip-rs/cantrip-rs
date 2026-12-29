@@ -1,0 +1,47 @@
+# Flowstone Slide with X = 2 (6 mana) on turn 11: all creatures get +2/-2. Bot1's own Grizzly Bears (2/2) becomes 4/0 and
+# dies, since its toughness is no more than X. The cost {X}{2}{R}{R} is paid in full: the pool is empty afterwards.
+[Bot1 Deck]
+Forest x2
+Mountain x3
+Grizzly Bears
+Flowstone Slide
+Mountain x15
+
+[Bot2 Deck]
+Forest x2
+Llanowar Elves
+Forest x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Hand.Flowstone Slide.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Battlefield.Count = 6
