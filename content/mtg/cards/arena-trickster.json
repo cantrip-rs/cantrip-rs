@@ -1,0 +1,8 @@
+{
+  "name": "Arena Trickster",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast your first spell during each opponent's turn, put a +1/+1 counter on this creature."
+}
