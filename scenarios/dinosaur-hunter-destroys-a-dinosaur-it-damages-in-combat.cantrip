@@ -1,0 +1,47 @@
+# Dinosaur Hunter (2/2): "Whenever this creature deals damage to a Dinosaur, destroy that creature." Drowsing Tyrannodon (3/3) blocks
+# it, would survive the 2 damage, and is destroyed by the ability; the Tyrannodon's damage kills the Hunter.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Dinosaur Hunter
+Island x30
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Drowsing Tyrannodon
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dinosaur Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Drowsing Tyrannodon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dinosaur Hunter)
+Bot2.Block(Drowsing Tyrannodon > Dinosaur Hunter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Drowsing Tyrannodon
+Bot1.Graveyard = Dinosaur Hunter
+Turn = 3

@@ -1,0 +1,43 @@
+# Ruling on Dinosaur Hunter: damage dealt to an opponent's Dinosaur with enrage during your turn puts both abilities on the stack, and
+# the enrage ability resolves first. Ripjaw Raptor (4/5) blocks: Bot2 draws a card while the Raptor is still there, then the Raptor is
+# destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Dinosaur Hunter
+Island x30
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Ripjaw Raptor
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dinosaur Hunter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ripjaw Raptor.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dinosaur Hunter)
+Bot2.Block(Ripjaw Raptor > Dinosaur Hunter)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 2
+? Bot2.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Hand.Count = 6
+? Bot2.Battlefield.Ripjaw Raptor.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ripjaw Raptor = (absent)
+Turn = 3

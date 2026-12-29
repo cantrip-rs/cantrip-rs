@@ -1,0 +1,8 @@
+{
+  "name": "Dinosaur Hunter",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals damage to a Dinosaur, destroy that creature."
+}
