@@ -1,0 +1,60 @@
+# Bleed Dry on Bot1's own Unhallowed Phalanx (1/13), 4/16 after Giant Growth: it lives at exactly -9/3. Bot2's Lightning Bolt kills
+# it later the same turn, and it is exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Unhallowed Phalanx
+Bleed Dry
+Giant Growth
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Unhallowed Phalanx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Unhallowed Phalanx)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bleed Dry.Cast(Bot1.Battlefield.Unhallowed Phalanx)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Unhallowed Phalanx.Power = -9
+? Bot1.Battlefield.Unhallowed Phalanx.Toughness = 3
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Unhallowed Phalanx)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Unhallowed Phalanx
+Bot1.Graveyard = Bleed Dry; Giant Growth
