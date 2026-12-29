@@ -1,0 +1,6 @@
+{
+  "name": "Expanded Anatomy",
+  "manaCost": "{3}",
+  "type": "Sorcery — Lesson",
+  "oracleText": "Put two +1/+1 counters on target creature. It gains vigilance until end of turn."
+}
