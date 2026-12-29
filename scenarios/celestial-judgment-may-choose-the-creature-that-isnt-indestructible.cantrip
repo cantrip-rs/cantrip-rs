@@ -1,0 +1,46 @@
+# Celestial Judgment: "you may choose any of them, even if one of them wouldn't be destroyed." Bot1 keeps Ornithopter of the two
+# creatures with power 0, and Darksteel Myr, not chosen, has indestructible and stays too.
+
+[Bot1 Deck]
+Gleemox x5
+Darksteel Myr
+Ornithopter
+Celestial Judgment
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Darksteel Myr.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Celestial Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Ornithopter)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Darksteel Myr; Ornithopter
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Phyrexian Walker; Island
