@@ -1,0 +1,6 @@
+{
+  "name": "Ravnica at War",
+  "manaCost": "{3}{W}",
+  "type": "Sorcery",
+  "oracleText": "Exile all multicolored permanents."
+}

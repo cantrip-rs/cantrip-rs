@@ -1,0 +1,58 @@
+# Ravnica at War: "Exile all multicolored permanents." (CR 105.2b.) Both players' two-color creatures are exiled (Watchwolf, Boros
+# Swiftblade); Dryad Arbor (green alone), an artifact Howling Mine and a Bayou, which has no color though it makes two, stay.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Watchwolf
+Ravnica at War
+Howling Mine
+Island x20
+
+[Bot2 Deck]
+Bayou
+Black Lotus
+Boros Swiftblade
+Dryad Arbor
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Howling Mine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Bayou.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Boros Swiftblade.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravnica at War.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Boros Swiftblade; Watchwolf
+Bot1.Battlefield = Howling Mine; Mox Pearl
+Bot2.Battlefield = Bayou; Mox Ruby
