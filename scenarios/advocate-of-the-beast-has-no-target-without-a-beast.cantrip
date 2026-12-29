@@ -1,0 +1,40 @@
+# Advocate of the Beast (2/3, {2}{G}) is cast on turn 5 with no Beast under Bot1's control. Its end step trigger has no legal target and is
+# removed from the stack (CR 603.3d): nothing gets a counter and the Advocate stays a 2/3.
+
+[Bot1 Deck]
+Forest x5
+Advocate of the Beast
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Advocate of the Beast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Advocate of the Beast.Power = 2
+Bot1.Battlefield.Advocate of the Beast.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0
