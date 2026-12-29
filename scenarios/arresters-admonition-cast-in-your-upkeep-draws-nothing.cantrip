@@ -1,0 +1,36 @@
+# Arrester's Admonition: "during your main phase" (CR 505.1). Bot1 casts it in the upkeep of its own turn 3, so it draws only the card of
+# the draw step.
+
+[Bot1 Deck]
+Gleemox x3
+Arrester's Admonition
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Library.Count = 17
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Arrester's Admonition.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Memnite.Colors =
+? Bot1.Library.Count = 17
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Library.Count = 16
