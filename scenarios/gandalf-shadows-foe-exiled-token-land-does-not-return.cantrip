@@ -1,0 +1,55 @@
+# Gandalf, Shadow's Foe: a token that has been exiled can't return to the battlefield (CR 111.8). Bot1 targets its Forest and
+# the Forest Dryad token made by Awaken the Woods: only the Forest returns, so landfall triggers once and Gandalf is 4/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Gandalf, Shadow's Foe
+Awaken the Woods
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Awaken the Woods.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest Dryad Token.Activate
+Bot1.Hand.Gandalf, Shadow's Foe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Forest; Bot1.Battlefield.Forest Dryad Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Forest.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Forest Dryad Token = (absent)
+Bot1.Battlefield.Gandalf, Shadow's Foe.Power = 4
+Bot1.Hand.Count = 1

@@ -1,0 +1,53 @@
+# Gandalf, Shadow's Foe returns each land "under their owner's control". Bot1 controls Bot2's Mountain through Annex. Exiled
+# and returned, the Mountain is Bot2's again, tapped, and no land entered under Bot1's control, so landfall does not trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Annex
+Gandalf, Shadow's Foe
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Forest x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Annex.Cast(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Gandalf, Shadow's Foe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mountain = (absent)
+Bot2.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Gandalf, Shadow's Foe.Power = 3

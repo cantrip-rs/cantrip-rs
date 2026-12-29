@@ -1,0 +1,11 @@
+{
+  "name": "Gandalf, Shadow's Foe",
+  "manaCost": "{5}{U}{U}",
+  "type": "Legendary Creature — Avatar Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Vigilance\nWhen Gandalf enters, exile up to three target lands you control, then return them to the battlefield tapped under their owner's control.\nLandfall — Whenever a land you control enters, draw a card and put a +1/+1 counter on Gandalf.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
