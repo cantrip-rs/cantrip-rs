@@ -1,0 +1,51 @@
+# Epic Experiment ({X}{U}{R}), X = 3: of the top three cards, Lightning Bolt and Divination (mana value 3) are cast without
+# paying their costs, Grizzly Bears (a creature) is not offered. The last cast resolves first; the Bears goes to the graveyard.
+# It is a sorcery: not offered in combat with its mana ready (CR 307.1).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Epic Experiment
+Island
+Island
+Lightning Bolt
+Grizzly Bears
+Divination
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+! Bot1.Hand.Epic Experiment.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Epic Experiment.Cast(X: 3)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Divination)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile =
+Bot1.Graveyard.Count = 5
+Bot1.Hand.Count = 5

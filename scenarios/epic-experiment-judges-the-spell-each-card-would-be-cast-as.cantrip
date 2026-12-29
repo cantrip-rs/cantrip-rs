@@ -1,0 +1,53 @@
+# Epic Experiment, X = 3, judges the spell a card would be cast as (CR 601.3e, 709.3a). Bonecrusher Giant is cast only as its Adventure
+# Stomp, an instant (nothing asks which face, though the Giant's own mana value is 3 too); Fire // Ice (mana value 4) as Fire,
+# of 2; and Blaze ({X}{R}) with X = 0 (CR 107.3b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Epic Experiment
+Island
+Island
+Island
+Fire // Ice
+Bonecrusher Giant
+Blaze
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Epic Experiment.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonecrusher Giant)
+Bot1.Target(Bot2)
+Bot1.Choose(Blaze)
+Bot1.Target(Bot2)
+Bot1.Choose(Fire // Ice)
+Bot1.Modes(Fire)
+Bot1.Divide(Bot2: 2)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Exile = Bonecrusher Giant
+Bot1.Graveyard = Blaze; Fire // Ice; Epic Experiment; Black Lotus
