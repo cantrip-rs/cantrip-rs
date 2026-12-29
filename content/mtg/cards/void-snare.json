@@ -1,0 +1,6 @@
+{
+  "name": "Void Snare",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Return target nonland permanent to its owner's hand."
+}
