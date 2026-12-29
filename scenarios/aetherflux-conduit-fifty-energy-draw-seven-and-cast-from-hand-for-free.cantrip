@@ -1,0 +1,116 @@
+# With three energy from Gray Ogre, six from the first Aether Refinery and twelve from the second, then 24 from Craw Wurm and four from Unsummon,
+# Bot1 has 49 energy: one short of the ability. Shock's four more make 53. Paying fifty draws seven cards, and Bot1 casts Memnite and then Serra
+# Angel from the hand, not the Island, without paying. Fear of Isolation's additional cost returns Mox Sapphire to the hand, and it is cast as
+# well. What is not cast stays in hand; the free spells give no energy (CR 608.2g, 118.9).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aetherflux Conduit
+Black Lotus
+Gray Ogre
+Black Lotus
+Black Lotus
+Aether Refinery
+Black Lotus
+Black Lotus
+Aether Refinery
+Black Lotus
+Black Lotus
+Craw Wurm
+Mox Sapphire
+Mox Ruby
+Unsummon
+Shock
+Memnite
+Serra Angel
+Fear of Isolation
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aetherflux Conduit.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aether Refinery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 9
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aether Refinery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 21
+[T15 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 45
+[T21 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 49
+! Bot1.Battlefield.Aetherflux Conduit.Activate(Cost: short)
+[T23 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 53
+? Bot1.Hand = Gray Ogre
+Bot1.Battlefield.Aetherflux Conduit.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Memnite)
+Bot1.Choose(Serra Angel)
+Bot1.Choose(Fear of Isolation)
+Bot1.Choose(Bot1.Battlefield.Mox Sapphire)
+Bot1.Choose(Mox Sapphire)
+Bot1.Choose()
+[T23 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 3
+Bot1.Battlefield = Aetherflux Conduit; Aether Refinery; Aether Refinery; Craw Wurm; Fear of Isolation; Memnite; Mox Ruby; Mox Sapphire; Serra Angel
+Bot1.Library.Count = 21
