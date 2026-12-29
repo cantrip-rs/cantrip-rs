@@ -1,0 +1,11 @@
+{
+  "name": "Storm Entity",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Elemental",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nThis creature enters with a +1/+1 counter on it for each other spell cast this turn.",
+  "keywords": [
+    "Haste"
+  ]
+}
