@@ -1,0 +1,48 @@
+# Bot1 has four energy, declines, and no land is destroyed; Memnite blocks.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+The Motherlode, Excavator
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Fastbond
+Wasteland
+Karplusan Forest
+Mishra's Factory
+Strip Mine
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Hand.Wasteland.Play
+Bot2.Hand.Karplusan Forest.Play
+Bot2.Hand.Mishra's Factory.Play
+Bot2.Hand.Strip Mine.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Motherlode, Excavator.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(The Motherlode, Excavator > Bot2)
+Bot1.Decline
+Bot2.Block(Memnite > The Motherlode, Excavator)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 4
+Bot2.Life = 17
+Bot2.Battlefield.Count = 6
+Bot2.Graveyard = Memnite

@@ -1,0 +1,8 @@
+{
+  "name": "The Motherlode, Excavator",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When The Motherlode enters, choose target opponent. You get an amount of {E} (energy counters) equal to the number of nonbasic lands that player controls.\nWhenever The Motherlode attacks, you may pay {E}{E}{E}{E}. When you do, destroy target nonbasic land defending player controls, and creatures that player controls without flying can't block this turn."
+}

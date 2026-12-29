@@ -1,0 +1,56 @@
+# The Motherlode attacks Jace Beleren: the defending player is Bot2, who controls it (CR 508.5). Wasteland is destroyed and Memnite can't block;
+# four damage put Jace, at three loyalty, into the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+The Motherlode, Excavator
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Fastbond
+Wasteland
+Karplusan Forest
+Mishra's Factory
+Strip Mine
+Black Lotus
+Jace Beleren
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Hand.Wasteland.Play
+Bot2.Hand.Karplusan Forest.Play
+Bot2.Hand.Mishra's Factory.Play
+Bot2.Hand.Strip Mine.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Motherlode, Excavator.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(The Motherlode, Excavator > Bot2.Battlefield.Jace Beleren)
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Wasteland)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > The Motherlode, Excavator)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Jace Beleren; Wasteland; Black Lotus
