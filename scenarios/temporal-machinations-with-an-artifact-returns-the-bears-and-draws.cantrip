@@ -1,0 +1,44 @@
+# Temporal Machinations with an artifact: Bot1 controls Mox Sapphire, so after the Bears leave it draws a card (CR 608.2c). The Mox
+# is cast on turn 1 for no mana and taps for {U} on turn 5 with two Islands.
+
+[Bot1 Deck]
+Island
+Temporal Machinations
+Mox Sapphire
+Island x17
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Temporal Machinations.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Library.Count = 10
+Bot1.Graveyard = Temporal Machinations
+Bot2.Hand.Grizzly Bears.Colors = Green
