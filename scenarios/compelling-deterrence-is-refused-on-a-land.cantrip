@@ -1,0 +1,31 @@
+# Compelling Deterrence returns a nonland permanent: Bot2's Forest is refused, and its Gleemox, a noncreature artifact, is returned
+# (CR 115.1).
+
+[Bot1 Deck]
+Gleemox x2
+Compelling Deterrence
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Compelling Deterrence.Cast(Target: Bot2.Battlefield.Forest)
+Bot1.Hand.Compelling Deterrence.Cast(Bot2.Battlefield.Gleemox)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Hand.Gleemox.Colors =
+Bot2.Battlefield.Forest.Types = Land
