@@ -178,9 +178,10 @@ fn each_candidate(
 
 /// Whether the targets are announced with the action (a single slot for one target), rather than asked slot by
 /// slot once the spell or ability has begun to be put on the stack, as the C# engine does for anything else. A slot an
-/// opponent chooses the targets of (CR 601.7, 602.3) is asked of them then.
+/// opponent chooses the targets of (CR 601.7, 602.3) is asked of them then, and one chosen at random (`TargetSpec::at_random`)
+/// is chosen by the game then.
 pub fn targets_with_action(specs: &[TargetSpec]) -> bool {
-    specs.len() == 1 && specs[0].max == 1 && !specs[0].opponent_chooses
+    specs.len() == 1 && specs[0].max == 1 && !specs[0].opponent_chooses && !specs[0].at_random
 }
 
 /// Whether an activated ability's targets are announced with the action: one slot of one target, unless they wait for X
@@ -410,6 +411,15 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
             if cx.concessions_here() {
                 cx.still_casting()?;
                 continue;
+            }
+            // "Chosen at random": the game chooses among the legal targets and no player is asked (`TargetSpec::at_random`). The
+            // choice made, the action may no longer be taken back by its player (CR 734.1), who would else choose what to keep.
+            if spec.at_random {
+                let from = cx.g.log.len();
+                let chosen = cx.choose_at_random(candidates.len());
+                targets.push(candidates[chosen]);
+                crate::takeback::paid(cx.g, from);
+                break 'slot;
             }
             // No more than there are candidates to choose (CR 601.2c: each target is a different object or player).
             let count = most.min(cantrip_state::count_u32(candidates.len()));
