@@ -1,0 +1,42 @@
+# Citanul Stalwart: "{T}, Tap an untapped artifact or creature you control: Add one mana of any color." The Stalwart is tapped by its
+# own {T}, so the other permanent is Llanowar Elves. On turn five the Elves (untapped again) are tapped for the cost and the
+# Stalwart adds one red mana, chosen when the ability is activated.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Citanul Stalwart
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Citanul Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Citanul Stalwart.Activate(Color: Red; Tap: Llanowar Elves)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Citanul Stalwart.Tapped = true
