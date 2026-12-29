@@ -1,0 +1,42 @@
+# Twinblade Assassins, {3}{B}{G} 5/4: "At the beginning of your end step, if a creature died this turn, draw a card." Bot1 casts it on turn 3 with
+# Black Lotus (BBB), Swamp and Forest. On turn 5 Peppersmoke kills Bot2's Memnite, so at Bot1's end step a creature has died this turn and the
+# trigger draws. Library: 21 cards, 7 opening, natural draws on turns 3 and 5 and the trigger's draw leave 11.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Forest
+Twinblade Assassins
+Peppersmoke
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Twinblade Assassins.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Peppersmoke.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 11

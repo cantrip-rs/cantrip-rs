@@ -1,0 +1,8 @@
+{
+  "name": "Twinblade Assassins",
+  "manaCost": "{3}{B}{G}",
+  "type": "Creature — Elf Assassin",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "At the beginning of your end step, if a creature died this turn, draw a card."
+}

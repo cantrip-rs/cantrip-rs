@@ -1,0 +1,33 @@
+# Twinblade Assassins, {3}{B}{G} 5/4: "At the beginning of your end step, if a creature died this turn, draw a card." Bot1 casts it on turn 3 and
+# nothing dies on turn 3 or turn 5, so neither end step draws. Library: 21 cards, 7 opening, and natural draws on turns 3 and 5 leave 12.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Forest
+Twinblade Assassins
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Twinblade Assassins.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 12
