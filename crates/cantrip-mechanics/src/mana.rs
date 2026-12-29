@@ -29,6 +29,12 @@ pub fn opponents_land_colors(q: &dyn Query, me: &Asker) -> ColorSet {
     colors
 }
 
+/// "Unspent mana you have" (CR 106.4): all the mana in `player`'s pool, the restricted mana kept apart from it included. Ozai,
+/// the Phoenix King and Omnath, Locus of the Void count it.
+pub fn unspent(state: &GameState, player: PlayerId) -> u32 {
+    state.player(player).pool.total() + state.restricted_of(player).map(|(_, pool)| pool.total()).sum::<u32>()
+}
+
 /// "You don't lose unspent red mana as steps and phases end" (CR 106.4, 500.5): the red mana of the permanent's controller,
 /// restricted or not, stays in their pool while the permanent is on the battlefield; once it leaves, it is lost as the step or
 /// phase that is under way ends. "Red" is a color word, read through the permanent's words (CR 612.1, 612.2): a text change makes

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::firebending;
+use cantrip_mechanics::{firebending, mana};
 use cantrip_oracle as oracle;
 
 /// "If you would lose unspent mana, that mana becomes red instead" (CR 106.4, 614.1a): the controller's mana only. "Red" is
@@ -12,9 +12,7 @@ fn your_unspent_mana_becomes_red(q: &dyn Query, asker: &Asker, player: PlayerId)
 /// controller's pool, the restricted mana kept apart from it included. The mana that lasts past its step is part of the pool.
 fn itself_with_six_unspent_mana(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     let state = q.state();
-    let you = state.obj(source).controller;
-    let unspent = state.player(you).pool.total() + state.restricted_of(you).map(|(_, pool)| pool.total()).sum::<u32>();
-    source == affected && unspent >= 6
+    source == affected && mana::unspent(state, state.obj(source).controller) >= 6
 }
 
 fn have_flying_and_indestructible(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
