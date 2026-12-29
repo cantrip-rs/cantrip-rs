@@ -1,0 +1,53 @@
+# "Whenever a Samurai or Warrior you control attacks alone": Changeling Outcast, every creature type (CR 702.73a), attacks alone on turn 3
+# and Akki Ronin triggers; Bot1 discards nothing and draws nothing. Bot2's Changeling Outcast alone on turn 4, and Memnite, no Samurai or
+# Warrior, alone on turn 5 do not trigger it.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Akki Ronin
+Changeling Outcast
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Changeling Outcast
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akki Ronin.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Changeling Outcast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Changeling Outcast.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Changeling Outcast > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand.Count = 2
+? Bot1.Library.Count = 19
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Changeling Outcast > Bot1)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Life = 19
+Bot2.Life = 18

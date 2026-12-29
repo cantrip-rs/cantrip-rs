@@ -1,0 +1,8 @@
+{
+  "name": "Akki Ronin",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Samurai",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever a Samurai or Warrior you control attacks alone, you may discard a card. If you do, draw a card."
+}
