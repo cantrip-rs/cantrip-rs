@@ -1,0 +1,69 @@
+# Flare of Cultivation cast for its alternative cost (CR 118.9): Bot1 sacrifices a nontoken green creature, choosing between
+# Grizzly Bears and Llanowar Elves - not its green Saproling tokens - and finds two basic lands, choosing which enters tapped.
+# A second copy is paid with {1}{G}{G} and finds only one basic land, which goes onto the battlefield tapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Grizzly Bears
+Saproling Migration
+Flare of Cultivation
+Llanowar Elves
+Flare of Cultivation
+Island
+Island
+Island
+Forest
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Saproling Migration.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Flare of Cultivation.Cast(Ability: Sacrifice)
+! Bot1.Choose(Saproling Token#1)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest; Mountain)
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Graveyard.Grizzly Bears.Colors = Green
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Flare of Cultivation.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Searches = 2
+Bot1.Shuffles = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Island.Tapped = true

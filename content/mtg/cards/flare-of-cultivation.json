@@ -1,0 +1,6 @@
+{
+  "name": "Flare of Cultivation",
+  "manaCost": "{1}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "You may sacrifice a nontoken green creature rather than pay this spell's mana cost.\nSearch your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+}

@@ -2915,7 +2915,8 @@ pub mod filters {
     }
     /// "A nontoken [color] creature" (CR 111.1, 105.2, 701.21a): a creature that is no token, of the color as the layers made it, the color
     /// word read through the asking object's own text (CR 612.2). `COLOR` is `cost_reduction::color(Color::Red)` and so on. Flare of
-    /// Duplication (red), Flare of Fortitude (white) and Flare of Malice (black) sacrifice one.
+    /// Duplication (red), Flare of Fortitude (white), Flare of Malice (black), Flare of Denial (blue) and Flare of Cultivation
+    /// (green) sacrifice one.
     pub fn nontoken_creature_of_color<const COLOR: u8>(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
         let chars = q.chars(id);
         !q.obj(id).token && chars.is(CardType::Creature) && chars.colors.has(q.words(asker.source).color(Color::ALL[COLOR as usize]))
