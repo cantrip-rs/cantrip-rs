@@ -1,0 +1,70 @@
+# Void Maw: Bot2's Memnite, exiled by Swords to Plowshares, was not exiled with Void Maw and can't pay for it. The Ornithopter
+# that Shock killed can. With Leyline of the Void in play its card is exiled again instead of reaching Bot2's graveyard: the
+# cost is paid, but it is no longer a card exiled with Void Maw (CR 400.7), so it can't pay a second time.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Void Maw
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Swords to Plowshares
+Shock
+Leyline of the Void
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Void Maw.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+! Bot1.Battlefield.Void Maw.Activate(Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Leyline of the Void.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Void Maw.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Void Maw.Power = 6
+! Bot1.Battlefield.Void Maw.Activate(Cost: short)
+
+[Expect]
+Exile = Memnite; Ornithopter
+Bot2.Graveyard.Count = 0
