@@ -1,0 +1,63 @@
+# Satya can't target itself. The tapped and attacking copy of Grizzly Bears deals 2 beside Satya's 3. At the end step Bot1 pays two energy, the mana
+# value of the token, and keeps it. On turn 3 the token is no legal target; Bot1 copies the card again, declines to pay, and that token is
+# sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Satya, Aetherflux Genius
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Satya, Aetherflux Genius.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Satya, Aetherflux Genius > Bot2)
+! Bot1.Target(Bot1.Battlefield.Satya, Aetherflux Genius)
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+? Bot1.Battlefield.Grizzly Bears#2.Token = true
+? Bot1.Battlefield.Grizzly Bears#2.Tapped = true
+? Bot1.Battlefield.Grizzly Bears#1.Tapped = false
+? Combat.Attackers.Count = 2
+[T1 Bot1.Main2]
+? Bot2.Life = 15
+[T1 Bot1.End]
+Bot1.Accept
+? Bot1.Energy = 0
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Grizzly Bears#2.Token = true
+Bot1.Attack(Satya, Aetherflux Genius > Bot2)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears#2)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Decline
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Battlefield = Grizzly Bears; Grizzly Bears; Island; Mox Pearl; Mox Ruby; Mox Sapphire; Satya, Aetherflux Genius
+Bot2.Life = 10
