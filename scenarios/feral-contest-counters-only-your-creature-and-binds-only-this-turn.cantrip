@@ -1,0 +1,46 @@
+# Feral Contest: its first target must be a creature Bot1 controls, so Bot2's Ornithopter is refused there. Cast on turn 1, it asks nothing
+# of the Ornithopter on turn 3, when Hill Giant attacks and Bot2 declares no block.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Grizzly Bears
+Feral Contest
+Island
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Feral Contest.Cast(Ability: Without paying)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hill Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+Bot2.Life = 16
+Stack.Count = 0

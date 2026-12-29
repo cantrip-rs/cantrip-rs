@@ -1,0 +1,6 @@
+{
+  "name": "Feral Contest",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Put a +1/+1 counter on target creature you control. Another target creature blocks it this turn if able."
+}
