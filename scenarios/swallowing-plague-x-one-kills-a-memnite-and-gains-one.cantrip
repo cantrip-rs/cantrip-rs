@@ -1,0 +1,25 @@
+# Swallowing Plague, X = 1: 1 damage to Bot2's Memnite (dies) and Bot1 gains 1 life (20 -> 21). Black Lotus (black) pays {1}{B}{B}.
+[Bot1 Deck]
+Black Lotus
+Swallowing Plague
+Mountain x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Swallowing Plague.Cast(Bot2.Battlefield.Memnite; X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Graveyard = Memnite

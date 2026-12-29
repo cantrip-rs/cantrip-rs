@@ -1,0 +1,6 @@
+{
+  "name": "Swallowing Plague",
+  "manaCost": "{X}{B}{B}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Swallowing Plague deals X damage to target creature and you gain X life."
+}
