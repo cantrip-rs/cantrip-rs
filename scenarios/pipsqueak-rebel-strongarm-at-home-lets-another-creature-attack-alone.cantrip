@@ -1,0 +1,31 @@
+# Pipsqueak, Rebel Strongarm: "Pipsqueak can't attack alone" restricts him only. On turn 3 he has no counter and stays home, and Memnite,
+# which has no counter either, attacks alone for 1.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Pipsqueak, Rebel Strongarm
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pipsqueak, Rebel Strongarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Alone: yes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Pipsqueak, Rebel Strongarm.Tapped = false
+Bot2.Life = 19
