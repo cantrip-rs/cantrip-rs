@@ -1,0 +1,54 @@
+# "Counter target spell. Its controller can't cast spells this turn." (CR 701.6, 611.2a): on turn 2 Bot2 casts Lightning Bolt at
+# Bot1 and holds a second Bolt that its untapped Mox Ruby could pay for. Bot1 answers with Render Silent (Plains and two Mox
+# Sapphires make {W}{U}{U}) and counters the first Bolt; Bot2 is refused the second Bolt for the rest of turn 2, and on turn 4,
+# when the effect has ended, it casts that Bolt at Bot1: 20 - 3 = 17.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Sapphire
+Render Silent
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Render Silent.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Life = 20
+[T2 Bot2.Main2]
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Render Silent
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
