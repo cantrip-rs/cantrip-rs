@@ -1,0 +1,33 @@
+# Ugin's Insight with nothing above mana value 0 (two Moxen): X is 0, so there is no scry at all (CR 701.22, the card's
+# ruling) - no arrangement is asked - and three cards are drawn.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Mox Jet
+Ugin's Insight
+Island
+Island x6
+Swamp
+Forest
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ugin's Insight.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Ugin's Insight; Black Lotus

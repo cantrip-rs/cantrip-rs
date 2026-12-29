@@ -1,0 +1,56 @@
+# Ugin's Insight: X is the greatest mana value among permanents you control (CR 202.3, 608.2h) - Mind Stone's 2, not Bot2's
+# Gilded Lotus at 5. After the turn's draw of the Swamp, two cards are scried - Forest and Mountain; Bot1 sends the Mountain
+# to the bottom and keeps the Forest on top, then draws three (CR 701.22, 121.1): Forest, Plains and an Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Mind Stone
+Ugin's Insight
+Island
+Swamp
+Forest
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Gilded Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mind Stone.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gilded Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ugin's Insight.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Mountain)
+
+[Expect]
+Bot1.Graveyard = Ugin's Insight; Black Lotus
+Bot1.Hand.Count = 5
+Bot1.Library.Top = Island
+Stack.Count = 0

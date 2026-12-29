@@ -1,0 +1,6 @@
+{
+  "name": "Ugin's Insight",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Scry X, where X is the greatest mana value among permanents you control, then draw three cards."
+}
