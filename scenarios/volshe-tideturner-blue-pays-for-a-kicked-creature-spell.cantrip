@@ -1,0 +1,37 @@
+# Volshe Tideturner's {U} may be spent on "a kicked spell" that is neither an instant nor a sorcery (CR 106.6, 702.33d): on turn 3 it
+# pays one of the generic mana of a kicked Gnarlid Colony ({1}{G} and kicker {2}{G}), and three Moxen and a Forest pay the rest.
+
+[Bot1 Deck]
+Black Lotus
+Volshe Tideturner
+Gnarlid Colony
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Volshe Tideturner.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Volshe Tideturner.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gnarlid Colony.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Gnarlid Colony.Counters.PlusOnePlusOne = 2
