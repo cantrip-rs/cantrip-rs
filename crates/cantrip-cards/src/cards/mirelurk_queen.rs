@@ -11,20 +11,13 @@ fn target_player_gets_two_rad(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     Ok(())
 }
 
-/// "... draw a card, then put a +1/+1 counter on this creature" (CR 608.2c).
-fn draw_then_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::draw(g, item, 1)?;
-    g.end_sentence();
-    effects::plus_one_counter_on_this(g, item)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ENTERS, target_player_gets_two_rad, "When this creature enters, target player gets two rad counters.")
             .targets(&[targets::PLAYER]),
         triggered(
             A_NONLAND_CARD_IS_MILLED,
-            draw_then_counter,
+            effects::draw_a_card_then_put_a_counter_on_this::<{ CounterKind::PlusOne as usize }>,
             "Whenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.",
         )
         .once_per_batch()
