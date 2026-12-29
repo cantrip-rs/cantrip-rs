@@ -1,0 +1,47 @@
+# Ivorytusk Fortress untaps creatures: Smuggler's Copter has a +1/+1 counter from Seven-Tail Mentor but is no creature in Bot2's untap
+# step, so, tapped by Twiddle, it stays tapped.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ivorytusk Fortress
+Smuggler's Copter
+Seven-Tail Mentor
+Twiddle
+Island x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Ivorytusk Fortress.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Smuggler's Copter.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Seven-Tail Mentor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Smuggler's Copter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Smuggler's Copter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Smuggler's Copter.Tapped = true
