@@ -1,0 +1,57 @@
+# Grizzly Ghoul (CR 614.1c, 616.1): Rhythm of the Wild gives it riot. Bot1 applies riot first and takes the counter, and the Memnite that
+# Lightning Bolt killed this turn gives the Ghoul one of its own: two counters, a 6/5.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Black Lotus
+Rhythm of the Wild
+Lightning Bolt
+Grizzly Ghoul
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rhythm of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Haste)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(riot)
+Bot1.Name(+1/+1 counter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Ghoul.Power = 6
+Bot1.Battlefield.Grizzly Ghoul.Toughness = 5
+Bot1.Battlefield.Grizzly Ghoul.Counters.PlusOnePlusOne = 2

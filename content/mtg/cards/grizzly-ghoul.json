@@ -1,0 +1,11 @@
+{
+  "name": "Grizzly Ghoul",
+  "manaCost": "{2}{B}{G}",
+  "type": "Creature — Zombie Bear",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Trample\nThis creature enters with a +1/+1 counter on it for each creature that died this turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
