@@ -1,0 +1,11 @@
+{
+  "name": "Umara Raptor",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Ally",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature or another Ally you control enters, you may put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
