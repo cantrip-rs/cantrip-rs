@@ -1,0 +1,70 @@
+# Bramblewood Paragon: an Elvish Warrior enters with one counter; a second Paragon (itself an Elf Warrior) gets one from
+# the first; a Warrior entering after both gets two (the 2008-04-01 rulings). A non-Warrior Memnite, the Paragon itself
+# and the opponent's Elvish Warrior get none. The opponent's Gift of the Viper gives its Memnite counters, which grant it no
+# trample, since only your creatures with a +1/+1 counter have it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Bramblewood Paragon
+Memnite
+Elvish Warrior
+Bramblewood Paragon
+Black Lotus
+Elvish Warrior
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Elvish Warrior
+Memnite
+Gift of the Viper
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bramblewood Paragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Warrior.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gift of the Viper.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Warrior.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Elvish Warrior.Keywords = Trample
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bramblewood Paragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bramblewood Paragon#1.Power = 2
+Bot1.Battlefield.Bramblewood Paragon#2.Power = 3
+Bot1.Battlefield.Elvish Warrior#2.Power = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Elvish Warrior.Power = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Keywords = Deathtouch; Reach
