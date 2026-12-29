@@ -4,6 +4,7 @@
 //!
 //! | Oracle text | Written as |
 //! | --- | --- |
+//! | "Support N." of a spell with no other target | `spell(&[targets::CREATURE.between(0, N)], support::support)` (Lead by Example) |
 //! | "Support X." of a spell | `support::X_TARGETS` among its targets, and `support::support(g, item)?` where the text says it |
 //! | "Support N." of a spell that has other targets | `CREATURE.between(0, N)` among its targets, and `support::support_targets_of(g, item, spec)` |
 //! | "When this [permanent] enters, support X." | `support::enters_support_x(text)` among its abilities |
