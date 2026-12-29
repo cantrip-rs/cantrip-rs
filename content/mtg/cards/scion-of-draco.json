@@ -1,0 +1,11 @@
+{
+  "name": "Scion of Draco",
+  "manaCost": "{12}",
+  "type": "Artifact Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Domain — This spell costs {2} less to cast for each basic land type among lands you control.\nFlying\nEach creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.",
+  "keywords": [
+    "Flying"
+  ]
+}

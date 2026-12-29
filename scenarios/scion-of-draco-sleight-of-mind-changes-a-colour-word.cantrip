@@ -1,0 +1,44 @@
+# Scion of Draco: Sleight of Mind changes "black" to "green" in its text (CR 612.2), so the green Llanowar Elves has lifelink and trample.
+
+[Bot1 Deck]
+Scion of Draco
+Tundra
+Bayou
+Mox Pearl
+Mox Emerald
+Llanowar Elves
+Sleight of Mind
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Bayou.Activate(Ability: {G})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scion of Draco.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Trample
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Scion of Draco)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Keywords = Lifelink; Trample
