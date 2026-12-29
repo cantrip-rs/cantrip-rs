@@ -1,0 +1,56 @@
+# "Counter target spell unless its controller pays {3}. If you control a Wizard, draw a card." (CR 701.6a, 118.12a, 121.1): Bot1 has Ceta
+# Disciple, a Wizard, on the battlefield. Bot2 aims Lightning Bolt at Bot1 on turn 4 and declines to pay {3}, so the Bolt is countered,
+# and Bot1 draws a card for controlling a Wizard. Bot1 keeps 20 life and has four cards in hand.
+
+[Bot1 Deck]
+Island
+Ceta Disciple
+Sage's Dousing
+Mox Sapphire
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sage's Dousing.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot2.Graveyard = Lightning Bolt
