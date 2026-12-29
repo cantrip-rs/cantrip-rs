@@ -1,0 +1,33 @@
+# Territorial Scythecat: "Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature" (CR 603.6a, 122.1).
+# Turn 1 Black Lotus pays for the Scythecat. Turn 3 Bot1 plays a second Forest, so the 2/1 becomes a 3/2 with one counter.
+# The Scythecat keeps its printed Trample (oracle data).
+
+[Bot1 Deck]
+Black Lotus
+Territorial Scythecat
+Forest x5
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Territorial Scythecat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Territorial Scythecat.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#2.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Territorial Scythecat.Power = 3
+Bot1.Battlefield.Territorial Scythecat.Toughness = 2
+Bot1.Battlefield.Territorial Scythecat.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Territorial Scythecat.Keywords = Trample

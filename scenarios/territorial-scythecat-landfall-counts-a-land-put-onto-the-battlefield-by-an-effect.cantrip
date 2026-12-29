@@ -1,0 +1,47 @@
+# Territorial Scythecat: landfall is about a land entering, not a land being played (CR 603.6a). On turn three Bot1 plays no
+# land and casts Rampant Growth: the basic land it puts onto the battlefield gives the Scythecat one +1/+1 counter, so the 2/1
+# is a 3/2 (CR 122.1a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Territorial Scythecat
+Rampant Growth
+Forest
+Island x3
+Forest x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Territorial Scythecat.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Territorial Scythecat.Power = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Territorial Scythecat.Power = 3
+Bot1.Battlefield.Territorial Scythecat.Toughness = 2
+Bot1.Battlefield.Territorial Scythecat.Counters.PlusOnePlusOne = 1
