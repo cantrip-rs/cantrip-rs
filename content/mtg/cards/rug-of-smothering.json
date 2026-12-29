@@ -1,0 +1,11 @@
+{
+  "name": "Rug of Smothering",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever a player casts a spell, they lose 1 life for each spell they've cast this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
