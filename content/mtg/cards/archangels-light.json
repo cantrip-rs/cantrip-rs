@@ -1,0 +1,6 @@
+{
+  "name": "Archangel's Light",
+  "manaCost": "{7}{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain 2 life for each card in your graveyard, then shuffle your graveyard into your library."
+}

@@ -1,0 +1,42 @@
+# Archangel's Light ({7}{W}) cast by Bot1 on turn 3. Two Black Lotuses, sacrificed for its mana, are the two cards in Bot1's graveyard, so
+# Bot1 gains 4 (20 -> 24); the Lotus in Bot2's graveyard is neither counted nor shuffled. Then Bot1's two Lotuses go into its library,
+# which grows from 12 cards to 14, and only the spell itself is left in its graveyard.
+
+[Bot1 Deck]
+Plains x2
+Black Lotus x2
+Archangel's Light
+Island x2
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+? Bot1.Library.Count = 12
+Bot1.Hand.Archangel's Light.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 24
+Bot1.Library.Count = 14
+Bot1.Graveyard = Archangel's Light
+Bot2.Graveyard = Black Lotus
