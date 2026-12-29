@@ -294,6 +294,10 @@ pub struct DamageEvent {
 /// event. Tokens an effect adds to the event are its `ReplacementDef::plus`, not a change to the group.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TokenCreation {
+    /// Who creates them, and so owns them (CR 111.2): whom "if you would create" is about. No effect changes it.
+    pub creator: PlayerId,
+    /// Under whose control they are created: whom "if tokens would be created under your control" is about. The creator, unless
+    /// an effect of `ReplacementDef::of_whose_control` has changed it (Crafty Cutpurse, CR 616.1b).
     pub controller: PlayerId,
     pub token: CardId,
     pub count: u32,
@@ -302,7 +306,7 @@ pub struct TokenCreation {
     pub copy: Option<Copiable>,
 }
 
-/// Tokens a replacement effect adds to a token creation (CR 614.1a), created under the same player in the same event as
+/// Tokens a replacement effect adds to a token creation (CR 614.1a), created by and under the same players in the same event as
 /// the group it applied to (`ReplacementDef::plus`): "those tokens plus a Clue token are created instead", "instead create
 /// one of each". Each is a group of the event from then on: the effects that have not yet applied to the event meet it
 /// (CR 616.1f), and the one that added it, having had its opportunity at the event, does not (CR 614.5). Its copy values
@@ -820,6 +824,11 @@ pub struct GrantedReplacementDef {
     /// permanent as it enters (`ops::carry_effects`); an effect about a spell otherwise ends as the spell leaves the stack
     /// (CR 400.7).
     pub becomes: bool,
+    /// It changes under whose control an object would enter, or a token would be created, and nothing else (CR 616.1b): Gather
+    /// Specimens' "it enters under your control instead", Crafty Cutpurse's "is created under your control instead". The core
+    /// applies those before every other replacement effect of the event (`replace::next_whose_control`), the player under whose
+    /// control it would be so far choosing among several.
+    pub whose_control: bool,
     /// The effect's words, as its card's Oracle text prints them (the sentence that makes it, and what it does besides): what
     /// tells whether it refers to its own source while it waits to apply (CR 609.7a, `CardTable::names_its_source`), as Torch
     /// the Tower's "If a permanent dealt damage by Torch the Tower would die this turn, exile it instead" does. A shared

@@ -6,7 +6,7 @@ use cantrip_state::{ChoiceRecord, Choices, Entered, Kept, PendingTrigger, TokenF
 
 use crate::layers::{self, live};
 use crate::takeback::{self, Rule};
-use crate::replace::Doing;
+use crate::replace::{Doing, NewToken};
 use crate::timestamp_order::{self, Receiving};
 use crate::{Cx, R, counters, replace, settle};
 
@@ -2059,7 +2059,12 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // permanents enter as a copy still does: it is a creature entering, and a copy face down (CR 708.10).
     if turned_face_down(cx, cx.s().obj(entering.object)).is_some() {
         if !entry_forbidden(cx, entering) {
-            enter_as_copies(cx, entering, false)?;
+            let mut applied = cx.lineage.clone();
+            let under = entering.controller;
+            enters_under_whom(cx, entering, false, false, &mut applied)?;
+            if entering.controller == under || !entry_forbidden(cx, entering) {
+                enter_as_copies(cx, entering, false, &mut applied)?;
+            }
         }
         return Ok(());
     }
@@ -2080,15 +2085,17 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // (CR 400.7a): one that took its abilities, or set its land subtypes (CR 305.7) - looked for only where it has a
     // replacement of its own to lose.
     let lost = |cx: &mut Cx, entering: &Entering| lost_as_it_enters(cx, entering, may_lose);
-    // CR 616.1b: before the copies, the one that has it enter under another player's control: that of the text it would have now
-    // (and then that of each thing it becomes a copy of, CR 616.1f: `enter_as_copies`).
+    // CR 616.1b: before the copies, those that have it enter under another player's control: that of the text it would have now
+    // (and then that of each thing it becomes a copy of, CR 616.1f: `enter_as_copies`), and those of lasting effects, each of
+    // which applies once (CR 614.5, `applied`).
+    let mut applied = cx.lineage.clone();
     let under = entering.controller;
-    its_text_enters_under(cx, entering, may_lose)?;
+    enters_under_whom(cx, entering, may_lose, true, &mut applied)?;
     // Judged again under that player (CR 614.17d).
     if entering.controller != under && entry_forbidden(cx, entering) {
         return Ok(());
     }
-    if !enter_as_copies(cx, entering, may_lose)? {
+    if !enter_as_copies(cx, entering, may_lose, &mut applied)? {
         return Ok(());
     }
     copy_effects_counters(cx, entering);
@@ -2138,6 +2145,33 @@ fn its_text_enters_under(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -
     }
 }
 
+/// Applies every replacement of whose control it enters under (CR 616.1b): its own text's, where `own` says that has not had its
+/// turn, and those of lasting effects not yet `applied` (`GrantedReplacementDef::whose_control`: Gather Specimens), judged on it as
+/// it would exist under the player it would enter under so far (CR 614.12), who chooses among several (CR 616.1).
+fn enters_under_whom(cx: &mut Cx, entering: &mut Entering, may_lose: bool, mut own: bool, applied: &mut Vec<replace::Applied>) -> R<()> {
+    if !replace::whose_control_may_change(cx, ReplacementKind::ZoneChange) {
+        return if own { its_text_enters_under(cx, entering, may_lose) } else { Ok(()) };
+    }
+    loop {
+        let card = entering_card(cx, entering);
+        own = own && cx.cards().get(card).enters_under.is_some() && !lost_as_it_enters(cx, entering, may_lose);
+        let would = as_it_would_exist(cx, entering);
+        let outer = cx.entering.replace(would);
+        let moving = Moving { entering: Some(*entering), ..Moving::to(entering.object, Zone::BATTLEFIELD) };
+        let (_, change) = moving_proposal(cx, moving, ZoneReason::Other);
+        let next = replace::next_whose_control(cx, &Proposal::ZoneChange(change), own.then_some((entering.object, card)), applied);
+        cx.entering = outer;
+        match next {
+            None => return Ok(()),
+            Some(replace::WhoseControl::Own) => {
+                own = false;
+                its_text_enters_under(cx, entering, may_lose)?;
+            }
+            Some(replace::WhoseControl::Player { under, .. }) => entering.controller = under,
+        }
+    }
+}
+
 /// Whether the permanent `entering` describes would have lost its abilities on the battlefield (`as_it_would_exist`), its own
 /// "enters" replacements among them. `may_lose`: a static ability could take them there (`prepare_own_entry`); what a resolved
 /// spell or ability did to it as a permanent spell (CR 400.7a) is looked for here.
@@ -2173,8 +2207,9 @@ enum CopyEntry {
 /// Impersonator that already enters as a copy of an artifact is no creature entering.
 ///
 /// False once a static ability keeps it from entering as what it has become (`entry_forbidden`): nothing more modifies its entry
-/// (CR 614.17c). `may_lose` as `lost_as_it_enters` has it.
-fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<bool> {
+/// (CR 614.17c). `may_lose` as `lost_as_it_enters` has it; `under` the effects of whose control it enters under that have applied
+/// (`enters_under_whom`).
+fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool, under: &mut Vec<replace::Applied>) -> R<bool> {
     let face = cx.cards().face(cx.s().obj(entering.object).card, entering.transformed);
     let rules = crate::static_rules::copy_entry_possible(cx);
     let next = cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::NextEnterAsCopies { .. }));
@@ -2231,8 +2266,9 @@ fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<bo
         // The abilities it gained by the copy effect have the X they define, or 0 (CR 107.3j, an exception to 107.3i): not the X its
         // spell was cast with. Its copy effect's own X has been read by now (Altered Ego's counters, `CopyAlso::counters`).
         entering.x = 0;
-        // What it has become a copy of may have it enter under another player's control (CR 616.1b, 616.1f).
-        its_text_enters_under(cx, entering, may_lose)?;
+        // What it has become a copy of may have it enter under another player's control (CR 616.1b, 616.1f), as may an effect that
+        // applies to it only as that.
+        enters_under_whom(cx, entering, may_lose, true, under)?;
         // Judged again on what it has become a copy of (CR 614.17d: a Clone entering as a copy of Dryad Arbor under Worms of
         // the Earth), which may have a copy replacement of its own still to come.
         if entry_forbidden(cx, entering) {
@@ -4856,7 +4892,8 @@ fn create_tokens_entering(
     // CR 614.1a: how many of each there are is decided by what would replace the creation, before any of them is made. The
     // token a copy of a permanent spell becomes as it resolves is not created (CR 111.13, 707.10f), so nothing replaces it.
     let replaced = if spell.is_some() { None } else { replace::token_batch(cx, &proposed) };
-    let tokens = replaced.as_ref().map_or(&proposed[..], |(tokens, _)| &tokens[..]);
+    let as_asked: Vec<NewToken> = if replaced.is_some() { Vec::new() } else { proposed.iter().map(NewToken::asked).collect() };
+    let tokens = replaced.as_ref().map_or(&as_asked[..], |(tokens, _)| &tokens[..]);
     // Which token asked for each one made is one of "those tokens" for, if any (`replace::token_batch`).
     let stands_for = |place: usize| replaced.as_ref().map_or(Some(place), |(_, stands)| stands[place]).map(|place| asked[place]);
     let before: Vec<ObjectId> = cx.s().battlefield().to_vec();
@@ -4872,7 +4909,7 @@ fn create_tokens_entering(
     })?;
     cx.event_happens();
     // A player who conceded at a question a later token's entry asked (CR 104.3a) has left the game before any of them enters.
-    arriving.retain(|token| cx.s().in_game(token.entering.controller));
+    arriving.retain(|token| token.can_still_enter(cx));
     // The copy of a permanent spell becomes one token (CR 707.10f, 608.3f), linked as it was made (above), so that its entry,
     // and what triggers on it, finds the spell it was and the spell's cast ("if you cast it", CR 707.12, 603.4). A token that
     // did not arrive - not a permanent after all, kept out, an Aura with nothing to enchant, sent elsewhere instead - never
@@ -4965,10 +5002,18 @@ struct TokenEntry {
     rank: usize,
 }
 
+impl TokenEntry {
+    /// No token is created under the control of a player who has left the game (CR 800.4b), nor one such a player would own
+    /// (CR 800.4d).
+    fn can_still_enter(&self, cx: &Cx) -> bool {
+        cx.s().in_game(self.entering.controller) && cx.s().in_game(cx.s().obj(self.entering.object).owner)
+    }
+}
+
 /// The tokens that will enter of those `create_tokens_entering` makes, each with its entry worked out.
 fn token_entries(
     cx: &mut Cx,
-    tokens: &[(CardId, Option<Copiable>, PlayerId)],
+    tokens: &[NewToken],
     tapped: bool,
     with: &[(CounterKind, i32)],
     spell: Option<&StackItem>,
@@ -4983,7 +5028,7 @@ fn token_entries(
 
 fn each_token_entry(
     cx: &mut Cx,
-    tokens: &[(CardId, Option<Copiable>, PlayerId)],
+    tokens: &[NewToken],
     tapped: bool,
     with: &[(CounterKind, i32)],
     spell: Option<&StackItem>,
@@ -5005,17 +5050,19 @@ fn each_token_entry(
     // permanent spell becomes is not created, and is not held to it.
     let mut rooms: Vec<(PlayerId, usize)> = Vec::new();
     // What each enters with is its controller's to choose, in turn order (CR 101.4).
-    let order = replace::in_turn_order(cx, tokens.iter().map(|t| t.2));
+    let order = replace::in_turn_order(cx, tokens.iter().map(|t| t.controller));
     let mut places: Vec<usize> = Vec::new();
     for n in 0..tokens.len() {
         let place = order.as_ref().map_or(n, |order| order[n]);
-        let (card, copy, controller) = tokens[place];
+        let NewToken { card, copy, creator, controller } = tokens[place];
         let made_for = controller;
         if spell.is_none() && *room_left(cx.s(), &mut rooms, made_for) == 0 {
             continue;
         }
         let (card, copy, back_up, faces) = token_faces(cx.cards(), card, copy);
-        let mut token = Obj::new(card, controller, Zone::GONE);
+        // Its owner is the player who creates it, whoever will control it (CR 111.2).
+        let mut token = Obj::new(card, creator, Zone::GONE);
+        token.controller = controller;
         token.copy = copy;
         token.transformed = back_up;
         token.token_faces = faces;
@@ -5121,7 +5168,7 @@ fn each_token_entry(
         // A token enters the battlefield as it is created (CR 111.1): the replacements of a permanent's entry apply to it
         // as to any other's (CR 614.1c-d), "enters tapped" and the counters one gives as it arrives.
         let (from, reason) = if spell.is_some() { (Zone::STACK, ZoneReason::Resolve) } else { (Zone::GONE, ZoneReason::Created) };
-        let put_by = PutBy::Player(spell.map_or(controller, |spell| spell.controller));
+        let put_by = PutBy::Player(spell.map_or(creator, |spell| spell.controller));
         let (_, proposed) = moving_proposal(cx, Moving { entering: Some(entering), put_by, ..Moving::to(id, Zone::BATTLEFIELD) }, reason);
         let proposed = ZoneChange { from, ..proposed };
         let change = entry_replacements(cx, &mut entering, proposed);
@@ -7406,7 +7453,7 @@ impl Alongside<'_> {
     /// Judged once more when every question of the event is answered, before any of it happens (CR 101.2, 101.4): a player
     /// who conceded at one has left (CR 800.4a-b).
     fn retain(&mut self, cx: &Cx) {
-        self.tokens.retain(|token| cx.s().in_game(token.entering.controller));
+        self.tokens.retain(|token| token.can_still_enter(cx));
         for counters in &mut self.counters {
             counters.retain_allowed(cx);
         }
@@ -7472,7 +7519,7 @@ fn alongside<'a>(cx: &mut Cx, parts: &[(Option<&Doing>, Together)], changes: Vec
         }
         if !tokens.is_empty() {
             let entering = as_one(cx, parts, creates, |cx| {
-                let tokens = replace::token_batch(cx, &tokens).map_or(tokens, |(tokens, _)| tokens);
+                let tokens = replace::token_batch(cx, &tokens).map_or_else(|| tokens.iter().map(NewToken::asked).collect(), |(tokens, _)| tokens);
                 token_entries(cx, &tokens, false, &[], None, &[], &|_| None)
             })?;
             with.tokens.extend(entering);

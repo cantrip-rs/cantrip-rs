@@ -148,7 +148,7 @@ fn create(g: &mut Game, asked: &[(&'static CardDef, PlayerId)]) -> Option<(Vec<(
     let mut cx = Cx { g, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let out = token_batch(&mut cx, &asked);
     assert!(cx.s().agenda[frame].pending.is_none(), "every question was answered");
-    out.map(|(tokens, stands)| (tokens.into_iter().map(|(card, _, p)| (card, p)).collect(), stands))
+    out.map(|(tokens, stands)| (tokens.into_iter().map(|t| (t.card, t.controller)).collect(), stands))
 }
 
 /// How many of each of `defs` the tokens made are, in order.
