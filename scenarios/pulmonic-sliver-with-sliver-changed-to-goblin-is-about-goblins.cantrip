@@ -1,0 +1,80 @@
+# Artificial Evolution changes "Sliver" to "Goblin" on Pulmonic Sliver, its type and both abilities (CR 612.2): Raging
+# Goblin now flies, and when Murder would destroy it Bot1 may put it on top of its library. Muscle Sliver doesn't fly,
+# and a second Murder just kills it.
+
+[Bot1 Deck]
+Black Lotus x4
+Pulmonic Sliver
+Muscle Sliver
+Artificial Evolution
+Raging Goblin
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Murder x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pulmonic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Muscle Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Pulmonic Sliver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Goblin)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pulmonic Sliver.Subtypes = Goblin
+? Bot1.Battlefield.Pulmonic Sliver.Keywords = Flying
+? Bot1.Battlefield.Raging Goblin.Keywords = Flying; Haste
+? Bot1.Battlefield.Muscle Sliver.Keywords = (absent)
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Muscle Sliver)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Library.Top = Raging Goblin
+Bot1.Graveyard = Muscle Sliver; Artificial Evolution; Black Lotus; Black Lotus; Black Lotus; Black Lotus

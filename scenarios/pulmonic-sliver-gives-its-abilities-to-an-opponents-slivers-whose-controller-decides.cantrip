@@ -1,0 +1,50 @@
+# Bot2 has Muscle Sliver, which flies because of Bot1's Pulmonic Sliver. When Bot1's Murder would destroy it, its
+# controller Bot2 chooses to put it on top of Bot2's library.
+
+[Bot1 Deck]
+Black Lotus x3
+Pulmonic Sliver
+Murder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Muscle Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pulmonic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Muscle Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Muscle Sliver.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot2.Battlefield.Muscle Sliver)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Library.Top = Muscle Sliver
+Bot2.Graveyard = Black Lotus

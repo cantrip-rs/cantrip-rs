@@ -1,0 +1,61 @@
+# Wrath of God would destroy Pulmonic Sliver, Muscle Sliver and Memnite. Both Slivers have flying and the ability,
+# which still counts as they leave together; Memnite has neither. Bot1 puts Pulmonic Sliver on top of its library,
+# lets Muscle Sliver die, and isn't asked about Memnite.
+
+[Bot1 Deck]
+Black Lotus x4
+Pulmonic Sliver
+Muscle Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Wrath of God
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pulmonic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Muscle Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Muscle Sliver.Keywords = Flying
+? Bot1.Battlefield.Pulmonic Sliver.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Decline
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Library.Top = Pulmonic Sliver
+Bot1.Graveyard.Count = 5
