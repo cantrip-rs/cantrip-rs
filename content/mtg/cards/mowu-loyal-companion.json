@@ -1,0 +1,12 @@
+{
+  "name": "Mowu, Loyal Companion",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Creature — Dog",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance, trample\nIf one or more +1/+1 counters would be put on Mowu, that many plus one +1/+1 counters are put on it instead.",
+  "keywords": [
+    "Vigilance",
+    "Trample"
+  ]
+}

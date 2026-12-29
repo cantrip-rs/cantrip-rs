@@ -1,0 +1,47 @@
+# Bot1 has Mowu and Doubling Season, and Bond Beetle would put one +1/+1 counter on Mowu. Bot1 lets Mowu apply first
+# (CR 616.1): 1 + 1 is 2, doubled to 4.
+
+[Bot1 Deck]
+Black Lotus x4
+Mowu, Loyal Companion
+Doubling Season
+Bond Beetle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mowu, Loyal Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bond Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mowu, Loyal Companion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Mowu, Loyal Companion)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mowu, Loyal Companion.Counters.PlusOnePlusOne = 4
