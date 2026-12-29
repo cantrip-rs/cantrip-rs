@@ -1,0 +1,6 @@
+{
+  "name": "Aether Mutation",
+  "manaCost": "{3}{G}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return target creature to its owner's hand. Create X 1/1 green Saproling creature tokens, where X is that creature's mana value."
+}
