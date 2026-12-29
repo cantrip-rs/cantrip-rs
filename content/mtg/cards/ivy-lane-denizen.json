@@ -1,0 +1,8 @@
+{
+  "name": "Ivy Lane Denizen",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever another green creature you control enters, put a +1/+1 counter on target creature."
+}
