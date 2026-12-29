@@ -1,0 +1,74 @@
+# "{3}{G}{G}, Exile this card from your graveyard: Create two 2/2 green Bear creature tokens. Activate only as a sorcery." (CR
+# 602.2, 111.1, 602.5d): Bot2's Shock kills Bot1's Mother Bear on turn 2. On Bot1's turn 3 five sources pay {3}{G}{G} exactly
+# (two of them green: Mox Emerald and the Forest), the pool is empty afterwards, the card is exiled as the cost, and two 2/2
+# green Bears enter. Mox Sapphire stays untapped, so the cost is not paid by the sixth source.
+
+[Bot1 Deck]
+Mother Bear
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Shock
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mother Bear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Mother Bear)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Mother Bear.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mother Bear
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Jet; Mox Sapphire; Mox Emerald; Forest; Bear Token; Bear Token
+Bot1.Battlefield.Bear Token#1.Token = true
+Bot1.Battlefield.Bear Token#1.Power = 2
+Bot1.Battlefield.Bear Token#1.Toughness = 2
+Bot1.Battlefield.Bear Token#1.Colors = Green
+Bot1.Battlefield.Bear Token#1.Subtypes = Bear
+Bot1.Battlefield.Bear Token#2.Token = true
+Bot1.Battlefield.Bear Token#2.Power = 2
+Bot1.Battlefield.Bear Token#2.Toughness = 2
+Bot1.Battlefield.Bear Token#2.Colors = Green
+Bot1.Battlefield.Bear Token#2.Subtypes = Bear
+Stack.Count = 0
