@@ -1,0 +1,47 @@
+# Somberwald Sage: "{T}: Add three mana of any one color. Spend this mana only to cast creature spells." Cast on turn three with
+# pooled {G} (Mox Emerald), {U} and {W}. On turn five it adds {G}{G}{G}, and the Llanowar Elves (a creature spell) is paid from it,
+# leaving {G}{G} in the pool.
+
+[Bot1 Deck]
+Mox Emerald
+Island
+Plains
+Forest
+Somberwald Sage
+Llanowar Elves
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Somberwald Sage.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Somberwald Sage.Activate(Color: Green)
+? Bot1.Mana = {G}{G}{G} (CreatureSpells)
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana = {G}{G} (CreatureSpells)
+
+[Expect]
+Bot1.Mana = {G}{G} (CreatureSpells)
+Bot1.Battlefield = Forest; Island; Llanowar Elves; Mox Emerald; Plains; Somberwald Sage
+Bot1.Hand.Count = 3

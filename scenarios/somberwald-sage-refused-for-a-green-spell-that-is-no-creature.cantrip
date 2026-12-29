@@ -1,0 +1,23 @@
+# Somberwald Sage's three mana are spent only on creature spells (CR 106.6). Sylvan Scrying ({1}{G}) is a green sorcery: the
+# {G}{G}{G} would cover its cost, but it can't be cast with them, and the mana stays in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Somberwald Sage
+Sylvan Scrying
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Somberwald Sage.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Somberwald Sage.Activate(Color: Green)
+! Bot1.Hand.Sylvan Scrying.Cast(Mana: short)
+? Bot1.Mana = {G}{G}{G} (CreatureSpells)
+
+[Expect]
+Bot1.Battlefield = Somberwald Sage
