@@ -1,0 +1,64 @@
+# Skatewing Spy: "Each creature you control with a +1/+1 counter on it has flying." Battlegrowth's counter is enough for Bot1's
+# Grizzly Bears, which gains flying. Memnite and the Spy itself have no counter and no flying, and neither does Bot2's Hill Giant,
+# whose counter came from Battlegrowth too. Vampire Hexmage removes the Bears' counter and the flying goes with it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Skatewing Spy
+Grizzly Bears
+Memnite
+Battlegrowth x2
+Vampire Hexmage
+Island x10
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Skatewing Spy.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Skatewing Spy.Keywords = (absent)
+? Bot2.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+Bot1.Hand.Vampire Hexmage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)

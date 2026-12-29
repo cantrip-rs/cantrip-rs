@@ -1,0 +1,8 @@
+{
+  "name": "Skatewing Spy",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Vedalken Rogue Mutant",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{5}{U}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\nEach creature you control with a +1/+1 counter on it has flying."
+}
