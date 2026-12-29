@@ -1,0 +1,54 @@
+# Flowstone Wyvern's ability costs {R}: with one {B} in the pool it is refused, and with {R} added it is paid and leaves the
+# {B}. The 5/1 Wyvern attacks: Bot2's Memnite can't block a creature with flying (CR 702.9b), so it deals 5. It is 3/3 again
+# next turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Flowstone Wyvern
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flowstone Wyvern.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Flowstone Wyvern.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Flowstone Wyvern.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Flowstone Wyvern.Power = 5
+? Bot1.Battlefield.Flowstone Wyvern.Toughness = 1
+Bot1.Attack(Flowstone Wyvern > Bot2)
+! Bot2.Block(Memnite > Flowstone Wyvern)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Flowstone Wyvern.Power = 3
+? Bot1.Battlefield.Flowstone Wyvern.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot2.Life = 15
