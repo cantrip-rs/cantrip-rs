@@ -1,0 +1,61 @@
+# Soothsaying: "{3}{U}{U}: Shuffle your library. {X}: Look at the top X cards of your library, then put them back in any order." With X
+# 0 nothing is looked at or asked; X 2 reorders the top two; the shuffle costs {3}{U}{U}.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Soothsaying
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soothsaying.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Soothsaying.Activate(X: 0; Ability: Look)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Soothsaying.Activate(X: 2; Ability: Look)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Hill Giant; Grizzly Bears)
+? Bot1.Library.Count = 22
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Soothsaying.Activate(Ability: Shuffle)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Hill Giant.Power = 3
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
