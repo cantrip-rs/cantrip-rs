@@ -1,0 +1,12 @@
+{
+  "name": "Zurgo and Ojutai",
+  "manaCost": "{2}{U}{R}{W}",
+  "type": "Legendary Creature — Orc Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, haste\nZurgo and Ojutai has hexproof as long as it entered this turn.\nWhenever one or more Dragons you control deal combat damage to a player or battle, look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. You may return one of those Dragons to its owner's hand.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

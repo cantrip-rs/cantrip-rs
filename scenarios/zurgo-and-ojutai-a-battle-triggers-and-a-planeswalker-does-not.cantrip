@@ -1,0 +1,73 @@
+# Zurgo and Ojutai hits a battle while Dragon Whelp hits a planeswalker: one trigger, for the battle, and only Zurgo is one
+# of those Dragons that may return to hand (CR 603.2c, 310.6).
+
+[Bot1 Deck]
+Zurgo and Ojutai
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Dragon Whelp
+Invasion of Dominaria
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Jace Beleren
+Black Lotus
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zurgo and Ojutai.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invasion of Dominaria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Zurgo and Ojutai > Invasion of Dominaria; Dragon Whelp > Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island#1 | Island#2; Island#3)
+! Bot1.Choose(Dragon Whelp)
+Bot1.Choose(Zurgo and Ojutai)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Zurgo and Ojutai = (absent)
+Bot1.Battlefield.Invasion of Dominaria.Counters.Defense = 1
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
