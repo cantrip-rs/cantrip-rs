@@ -1,0 +1,6 @@
+{
+  "name": "Don't Move",
+  "manaCost": "{3}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all tapped creatures. Until your next turn, whenever a creature becomes tapped, destroy it."
+}

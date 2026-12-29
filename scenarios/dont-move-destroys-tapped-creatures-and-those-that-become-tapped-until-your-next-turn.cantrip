@@ -1,0 +1,71 @@
+# Bot2's Memnite that attacked is still tapped on Bot1's turn and is destroyed. Until Bot1's next turn, each creature that
+# becomes tapped is destroyed: Bot1's own Llanowar Elves as it taps for mana, Bot2's Memnite as it attacks on turn 6. A creature
+# that enters tapped (Diregraf Ghoul) doesn't become tapped. On turn 7 the effect has ended.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: hand 9
+
+[Bot1 Deck]
+Gleemox x8
+Llanowar Elves
+Memnite
+Don't Move
+Diregraf Ghoul
+Island x30
+
+[Bot2 Deck]
+Memnite x3
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Don't Move.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Forest
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Llanowar Elves; Don't Move
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Diregraf Ghoul.Tapped = true
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Memnite; Forest
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Diregraf Ghoul.Power = 2
+Bot2.Life = 19
