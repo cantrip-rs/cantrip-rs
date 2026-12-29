@@ -1,0 +1,34 @@
+# Faithful Watchdog ({G}{W}): "Vigilance. This creature enters with three +1/+1 counters on it." (CR 614.1c, 122.1, 702.20). It enters as a 3/3;
+# on turn 3 it attacks, deals 3 to Bot2 (20 to 17) and stays untapped because of vigilance.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Faithful Watchdog
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Faithful Watchdog.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Faithful Watchdog > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Faithful Watchdog.Power = 3
+Bot1.Battlefield.Faithful Watchdog.Toughness = 3
+Bot1.Battlefield.Faithful Watchdog.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Faithful Watchdog.Tapped = false
+Bot1.Battlefield.Faithful Watchdog.Keywords = Vigilance
+Bot2.Life = 17

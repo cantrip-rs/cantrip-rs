@@ -1,0 +1,31 @@
+# Faithful Watchdog ({G}{W}): refused without white mana. Mox Emerald gives {G} and Mox Jet {B}, so the {W} pip cannot be paid and the cast is refused
+# (CR 601.2h). With Mox Pearl's {W} it is cast, and the {B} is left over.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Faithful Watchdog
+Mox Pearl
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Faithful Watchdog.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Faithful Watchdog.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Graveyard =
+Bot1.Battlefield.Faithful Watchdog.Power = 3
