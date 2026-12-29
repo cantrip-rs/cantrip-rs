@@ -1,0 +1,6 @@
+{
+  "name": "Vessel of Volatility",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "{1}{R}, Sacrifice this enchantment: Add {R}{R}{R}{R}."
+}
