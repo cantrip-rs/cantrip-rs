@@ -1,0 +1,39 @@
+# Royal Warden {3}{B}{B} (3/2 artifact creature). On turn 9 five Swamps pay for it exactly, BB from two of them. Its enters trigger
+# creates two tapped 2/2 black Necron Warrior tokens (CR 111.1, 111.4), so the battlefield holds five lands, the Warden and two
+# tokens: eight permanents. Hand: five cards (one Swamp and four Islands).
+
+[Bot1 Deck]
+Royal Warden
+Swamp x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Royal Warden.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Royal Warden.Power = 3
+Bot1.Hand.Count = 5

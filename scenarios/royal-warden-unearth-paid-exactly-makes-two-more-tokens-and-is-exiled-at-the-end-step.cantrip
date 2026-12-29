@@ -1,0 +1,69 @@
+# Royal Warden {3}{B}{B} (3/2) dies to a Lightning Bolt from Bot2 on turn 10. On turn 11 Bot1 pays its unearth {3}{B} exactly from four of
+# its five lands: the Warden returns, its enters trigger makes two more tapped Necron Warrior tokens (four in all), and it is exiled at the
+# end step (CR 702.84a). One Swamp is left untapped.
+
+[Bot1 Deck]
+Royal Warden
+Swamp
+Swamp
+Island x5
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x10
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Royal Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Royal Warden)
+Bot1.Pass
+? Bot1.Graveyard = Royal Warden
+[T11 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Royal Warden.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main2]
+[T11 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Royal Warden
+Bot1.Battlefield.Count = 9
