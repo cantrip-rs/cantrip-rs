@@ -1,0 +1,35 @@
+# Karametra's Acolyte: a hybrid symbol counts once toward devotion to each of its colors (CR 700.5). Figure of Fable {G/W} is
+# one green symbol, so with the Acolyte's own {G} devotion to green is 2 and the Acolyte taps for {G}{G}, not {G}{G}{G}{G}.
+
+[Bot1 Deck]
+Karametra's Acolyte
+Figure of Fable
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Karametra's Acolyte.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Figure of Fable.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Karametra's Acolyte.Activate
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Bot1.Battlefield.Karametra's Acolyte.Tapped = true

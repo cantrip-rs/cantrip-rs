@@ -1,0 +1,51 @@
+# "Green" in Karametra's Acolyte's text under Sleight of Mind is "blue" (CR 612.1): {T} adds {G} - a mana symbol, not a
+# color word - for Bot1's devotion to blue, Fugitive Wizard's {U} and Apprentice Wizard's {U}{U}: three, not one for the
+# Acolyte's own {G}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Karametra's Acolyte
+Fugitive Wizard
+Apprentice Wizard
+Sleight of Mind
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Apprentice Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Karametra's Acolyte.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Karametra's Acolyte)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Karametra's Acolyte.Activate
+
+[Expect]
+Bot1.Mana = {G}{G}{G}

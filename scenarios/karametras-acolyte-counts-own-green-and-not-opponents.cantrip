@@ -1,0 +1,39 @@
+# Karametra's Acolyte: devotion to green counts the green symbols of the permanents its controller controls (CR 700.5). Bot1's
+# Llanowar Elves {G} and the Acolyte {3}{G} make 2; Bot2's Llanowar Elves is not Bot1's, so the Acolyte taps for {G}{G}, not {G}{G}{G}.
+
+[Bot1 Deck]
+Karametra's Acolyte
+Llanowar Elves
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Karametra's Acolyte.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Karametra's Acolyte.Activate
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Bot1.Battlefield.Karametra's Acolyte.Tapped = true

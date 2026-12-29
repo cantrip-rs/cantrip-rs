@@ -1,0 +1,29 @@
+# Karametra's Acolyte: "{T}: Add an amount of {G} equal to your devotion to green" (CR 700.5, 605.3b). Its own {G} is the only
+# green symbol among Bot1's permanents, so devotion to green is 1 and the Acolyte taps for one {G}.
+
+[Bot1 Deck]
+Karametra's Acolyte
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Karametra's Acolyte.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Karametra's Acolyte.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Karametra's Acolyte.Tapped = true

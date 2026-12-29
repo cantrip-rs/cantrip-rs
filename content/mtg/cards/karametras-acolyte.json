@@ -1,0 +1,8 @@
+{
+  "name": "Karametra's Acolyte",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{T}: Add an amount of {G} equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)"
+}
