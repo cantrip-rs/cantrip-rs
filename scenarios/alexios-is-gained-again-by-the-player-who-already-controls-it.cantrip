@@ -1,0 +1,33 @@
+# Alexios, Deimos of Kosmos: "that player gains control of Alexios" each upkeep, and the counter and haste come also when they
+# already control it (Bot1's extra turn from Time Walk).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Alexios, Deimos of Kosmos
+Time Walk
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alexios, Deimos of Kosmos.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Time Walk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+? Bot1.Battlefield.Alexios, Deimos of Kosmos.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Alexios, Deimos of Kosmos.Keywords = CantAttackItsOwner; CantBeSacrificed; Haste; Trample
+Bot1.Attack(Alexios, Deimos of Kosmos > Bot2)
+[T2 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
