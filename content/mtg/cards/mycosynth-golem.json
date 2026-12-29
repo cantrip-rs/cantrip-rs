@@ -1,0 +1,8 @@
+{
+  "name": "Mycosynth Golem",
+  "manaCost": "{11}",
+  "type": "Artifact Creature — Golem",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nArtifact creature spells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)"
+}
