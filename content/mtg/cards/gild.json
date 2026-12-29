@@ -1,0 +1,6 @@
+{
+  "name": "Gild",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Exile target creature. Create a Gold token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")"
+}

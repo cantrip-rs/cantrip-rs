@@ -1,0 +1,54 @@
+# Gild exiles Bot2's Darksteel Myr, which indestructible doesn't stop, and the Gold token is Bot1's: sacrificed, it adds one mana of any
+# color. {3}{B} is not paid without black, and a noncreature permanent can't be the target.
+
+[Bot1 Deck]
+Gleemox x4
+Gild
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Darksteel Myr
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+! Bot1.Hand.Gild.Cast(Bot2.Battlefield.Darksteel Myr; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+! Bot1.Hand.Gild.Cast(Bot2.Battlefield.Gleemox#1)
+Bot1.Hand.Gild.Cast(Bot2.Battlefield.Darksteel Myr)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+? Bot1.Battlefield.Gold Token.Tapped = false
+Bot1.Battlefield.Gold Token.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Exile = Darksteel Myr
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Memnite
