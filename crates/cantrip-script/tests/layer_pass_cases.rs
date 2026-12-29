@@ -671,6 +671,10 @@ const INERT: &[(&str, &str)] = &[
         "Tuvasa the Sunlit",
         "its effect counts the enchantments its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each enchantment it controls",
     ),
+    (
+        "Omnath, Locus of the Void",
+        "its effect counts the unspent mana of its controller, and no synthetic player has any; its scenario shows +1/+1 for each, restricted mana included, as it is added and kept",
+    ),
 ];
 
 /// The contract of every static ability's effect (`StaticApply`), across the whole card table: applied to synthetic objects

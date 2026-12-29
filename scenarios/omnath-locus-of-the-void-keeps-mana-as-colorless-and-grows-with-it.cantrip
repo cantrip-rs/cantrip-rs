@@ -1,0 +1,47 @@
+# Omnath, Locus of the Void: a land entering adds {C}{C} (8/8 at once); green mana and Ancient Ziggurat's blue, for creature
+# spells only, make it 10/10, and as steps end it all stays, the green and the blue becoming colorless and the Ziggurat's still
+# for creature spells only (ruling).
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Omnath, Locus of the Void
+Ancient Ziggurat
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Omnath, Locus of the Void.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Omnath, Locus of the Void.Power = 6
+[T3 Bot1.Main1]
+Bot1.Hand.Ancient Ziggurat.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}{C}
+? Bot1.Battlefield.Omnath, Locus of the Void.Power = 8
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+? Bot1.Battlefield.Omnath, Locus of the Void.Toughness = 9
+Bot1.Battlefield.Ancient Ziggurat.Activate(Color: Blue)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Mana = {C}{C}{C} {C} (CreatureSpells)
+Bot1.Battlefield.Omnath, Locus of the Void.Power = 10
+Bot1.Battlefield.Omnath, Locus of the Void.Toughness = 10
