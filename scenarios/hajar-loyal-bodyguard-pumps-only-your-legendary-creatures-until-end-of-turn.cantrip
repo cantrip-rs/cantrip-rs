@@ -1,0 +1,70 @@
+# Bot1 sacrifices Hajar: its legendary Isamaru gets +1/+0 and indestructible, its nonlegendary Memnite and Bot2's Isamaru
+# nothing. Sygg, legendary but entering after the ability resolved, gets nothing (CR 611.2c). On turn 4 it is over.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Isamaru, Hound of Konda
+Hajar, Loyal Bodyguard
+Memnite
+Sygg, River Guide
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hajar, Loyal Bodyguard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hajar, Loyal Bodyguard.Types = Creature
+? Bot1.Battlefield.Hajar, Loyal Bodyguard.Supertypes = Legendary
+? Bot1.Battlefield.Hajar, Loyal Bodyguard.Subtypes = Human; Soldier
+? Bot1.Battlefield.Hajar, Loyal Bodyguard.Power = 3
+? Bot1.Battlefield.Hajar, Loyal Bodyguard.Toughness = 3
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hajar, Loyal Bodyguard.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Indestructible
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sygg, River Guide.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sygg, River Guide.Power = 2
+? Bot1.Battlefield.Sygg, River Guide.Keywords = Islandwalk
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Hajar, Loyal Bodyguard
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
