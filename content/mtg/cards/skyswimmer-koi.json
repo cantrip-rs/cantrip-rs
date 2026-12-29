@@ -1,0 +1,11 @@
+{
+  "name": "Skyswimmer Koi",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Fish",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever an artifact you control enters, you may draw a card. If you do, discard a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
