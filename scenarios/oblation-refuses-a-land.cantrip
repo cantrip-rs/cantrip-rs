@@ -1,0 +1,39 @@
+# Oblation, instant {2}{W}: "The owner of target nonland permanent" — Plains is a land, so the cast on Bot1's Plains is refused.
+# Bot1 then shuffles Bot2's Memnite into Bot2's library and Bot2 draws two. Bot2's library ends with 10 cards and Bot1's with 12.
+
+[Bot1 Deck]
+Plains
+Oblation
+Island x19
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Oblation.Cast(Bot1.Battlefield.Plains)
+Bot1.Hand.Oblation.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 10
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 1
