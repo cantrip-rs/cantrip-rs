@@ -1,0 +1,6 @@
+{
+  "name": "Bubble Matrix",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Prevent all damage that would be dealt to creatures."
+}
