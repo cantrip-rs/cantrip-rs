@@ -1,0 +1,6 @@
+{
+  "name": "Read the Tides",
+  "manaCost": "{5}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Draw three cards.\n• Return up to two target creatures to their owners' hands."
+}
