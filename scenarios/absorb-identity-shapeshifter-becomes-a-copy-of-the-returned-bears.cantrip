@@ -1,0 +1,46 @@
+# Absorb Identity: Bot2's Grizzly Bears returns to hand, and Bot1's Changeling Outcast (a Shapeshifter) becomes a copy of it, a 2/2 Grizzly Bears, until end of turn (CR 707.2, 611.2c).
+
+[Bot1 Deck]
+Swamp
+Changeling Outcast
+Island
+Absorb Identity
+Island x16
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Changeling Outcast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Absorb Identity.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Absorb Identity
+Bot2.Hand.Grizzly Bears.Colors = Green

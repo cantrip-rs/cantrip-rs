@@ -1,0 +1,72 @@
+# Absorb Identity (CR 707.2): Bot2 controls a Shapeshifter, which is not under Bot1's control. Bot1 returns its own Grizzly Bears, and
+# is not asked whether Shapeshifters it controls become copies, since it controls none (the Shapeshifter must be controlled by the caster).
+
+[Bot1 Deck]
+Forest
+Island
+Grizzly Bears
+Absorb Identity
+Island x17
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Shapeshifter
+Forest x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T12 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Battlefield.Forest#4.Activate
+Bot2.Battlefield.Forest#5.Activate
+Bot2.Battlefield.Forest#6.Activate
+Bot2.Hand.Shapeshifter.Cast
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Absorb Identity.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 13
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Absorb Identity
+Bot1.Hand.Grizzly Bears.Colors = Green
