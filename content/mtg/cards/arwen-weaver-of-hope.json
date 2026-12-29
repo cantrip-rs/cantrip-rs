@@ -1,0 +1,8 @@
+{
+  "name": "Arwen, Weaver of Hope",
+  "manaCost": "{1}{G}{G}",
+  "type": "Legendary Creature — Elf Noble",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Each other creature you control enters with a number of additional +1/+1 counters on it equal to Arwen's toughness."
+}
