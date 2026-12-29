@@ -1,0 +1,24 @@
+# Trapfinder's Trick targeting its own caster: Bot1's hand holds Archive Trap and four Islands, so Bot1 reveals the hand and
+# discards Archive Trap (CR 701.9a); the four Islands stay in hand.
+
+[Bot1 Deck]
+Black Lotus
+Trapfinder's Trick
+Archive Trap
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trapfinder's Trick.Cast(Target: Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Trapfinder's Trick",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player reveals their hand and discards all Trap cards."
+}
