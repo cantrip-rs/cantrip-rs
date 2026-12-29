@@ -1,0 +1,6 @@
+{
+  "name": "Dying Wail",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen enchanted creature dies, target player discards two cards."
+}

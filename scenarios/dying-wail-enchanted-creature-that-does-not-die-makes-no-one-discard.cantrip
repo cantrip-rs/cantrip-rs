@@ -1,0 +1,36 @@
+# Dying Wail enchants Memnite and nothing kills it: the trigger never fires, so Bot2 keeps all seven cards in hand.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Dying Wail
+Island x30
+
+[Bot2 Deck]
+Plains
+Forest
+Mountain
+Swamp
+Island
+Island
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dying Wail.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0

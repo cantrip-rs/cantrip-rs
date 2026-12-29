@@ -1,0 +1,50 @@
+# Dying Wail (Bot1) enchants Bot1's own Memnite (0 cost), paid for with Black Lotus (BBB). Shrivel (B, Bot1's Swamp) gives Memnite -1/-1
+# and it dies, so the trigger fires; Bot1 targets Bot2, who discards two cards of Bot2's choice from a hand of 7 (Plains, Forest, Mountain, Swamp, Island x3).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Dying Wail
+Shrivel
+Swamp
+Island x30
+
+[Bot2 Deck]
+Plains
+Forest
+Mountain
+Swamp
+Island
+Island
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dying Wail.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dying Wail.AttachedTo = Memnite
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Shrivel.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Plains; Forest)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 4
