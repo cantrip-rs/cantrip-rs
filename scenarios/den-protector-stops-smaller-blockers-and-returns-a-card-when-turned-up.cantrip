@@ -1,0 +1,48 @@
+# Den Protector (CR 509.1b, 702.37b): turned face up it gets a megamorph counter (3/2) and returns the Black Lotus from Bot1's
+# graveyard. Then Bot2's 2/2 Bears can't block it (power 2 < 3) and the 3/3 Hill Giant can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Den Protector
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Den Protector.Cast(Ability: Megamorph)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Den Protector > Bot2)
+! Bot2.Block(Grizzly Bears > Den Protector)
+Bot2.Block(Hill Giant > Den Protector)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Den Protector
+Bot2.Graveyard = Hill Giant; Black Lotus; Black Lotus

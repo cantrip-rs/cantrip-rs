@@ -1,0 +1,37 @@
+# Den Protector turned face up by Bot2's Break Open, not for its megamorph cost: no +1/+1 counter (CR 702.37b; the ruling,
+# 2015-02-25), and its trigger still returns the Black Lotus from Bot1's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Den Protector
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Break Open
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Den Protector.Cast(Ability: Megamorph)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Break Open.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Den Protector.Power = 2
+Bot1.Battlefield.Den Protector.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Black Lotus.Colors.Count = 0
