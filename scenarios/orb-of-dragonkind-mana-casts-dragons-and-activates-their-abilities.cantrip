@@ -1,0 +1,55 @@
+# "Add two mana in any combination of colors. Spend this mana only to cast Dragon spells or activate abilities of Dragons."
+# The mana casts no Grizzly Bears and activates no Stonework Packbeast; it casts Dragon Hatchling, and pays its "{R}: +1/+0"
+# twice next turn, with no other red source left.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Orb of Dragonkind
+Dragon Hatchling
+Grizzly Bears
+Stonework Packbeast
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Stonework Packbeast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Orb of Dragonkind.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Orb of Dragonkind.Activate(Ability: Add two mana)
+Bot1.Colors(Red; Green)
+? Stack.Count = 0
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+! Bot1.Battlefield.Stonework Packbeast.Activate(Mana: short)
+Bot1.Hand.Dragon Hatchling.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Orb of Dragonkind.Activate(Ability: Add two mana)
+Bot1.Colors(Red; Red)
+Bot1.Battlefield.Dragon Hatchling.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dragon Hatchling.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dragon Hatchling.Power = 2
+Bot1.Mana =

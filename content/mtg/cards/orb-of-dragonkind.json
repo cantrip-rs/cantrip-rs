@@ -1,0 +1,6 @@
+{
+  "name": "Orb of Dragonkind",
+  "manaCost": "{1}{R}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon spells or activate abilities of Dragons.\n{R}, {T}, Sacrifice this artifact: Look at the top seven cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+}
