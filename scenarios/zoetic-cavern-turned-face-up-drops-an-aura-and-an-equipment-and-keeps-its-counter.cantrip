@@ -1,0 +1,51 @@
+# CR 704.5m, 704.5n, 708.8 (the 2018-03-16 ruling). The face-down Zoetic Cavern has Holy Strength, Bonesplitter and a +1/+1
+# counter: a 6/5. Turned face up it is a land: Holy Strength goes to the graveyard, Bonesplitter stays on the battlefield
+# attached to nothing, and the counter stays on the Cavern.
+
+[Bot1 Deck]
+Zoetic Cavern
+Black Lotus x2
+Bonesplitter
+Holy Strength
+Battlegrowth
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Zoetic Cavern.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.#1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Power = 6
+? Bot1.Battlefield..Toughness = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Bot1.Battlefield.Zoetic Cavern.Types = Land
+Bot1.Battlefield.Zoetic Cavern.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Holy Strength; Battlegrowth; Black Lotus; Black Lotus
+Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)

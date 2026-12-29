@@ -1,0 +1,41 @@
+# CR 702.37e (the 2018-03-16 ruling). Face up under Blood Moon Zoetic Cavern would be a Mountain with no morph ability, so with
+# four mana in the pool its morph cost {2} may not be paid. Once Disenchant has destroyed Blood Moon the {2} left turns it up.
+
+[Bot1 Deck]
+Zoetic Cavern
+Black Lotus x3
+Blood Moon
+Disenchant
+Mox Sapphire
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Zoetic Cavern.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Blood Moon.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{W}{W}{U}
+! Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Blood Moon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Blood Moon = (absent)
+Bot1.Battlefield.Zoetic Cavern.FaceDown = (absent)
+Bot1.Battlefield.Zoetic Cavern.Types = Land
