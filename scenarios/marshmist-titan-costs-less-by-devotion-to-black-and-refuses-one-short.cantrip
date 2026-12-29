@@ -1,0 +1,45 @@
+# Marshmist Titan: "This spell costs {X} less to cast, where X is your devotion to black" (CR 601.2f, 118.7a, 700.5). Bot1's two
+# black symbols before the Titan are Vampire Nighthawk's {1}{B}{B}: devotion 2, so the Titan costs {4}{B} (five mana, not seven).
+# With four lands it is refused for the mana (`Mana: short`); with five it is cast, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Marshmist Titan
+Vampire Nighthawk
+Swamp x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Marshmist Titan.Cast(Mana: short)
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Marshmist Titan.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Marshmist Titan.Tapped = false
+Bot1.Battlefield.Vampire Nighthawk.Tapped = false

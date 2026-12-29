@@ -1,0 +1,8 @@
+{
+  "name": "Marshmist Titan",
+  "manaCost": "{6}{B}",
+  "type": "Creature — Giant",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "This spell costs {X} less to cast, where X is your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)"
+}

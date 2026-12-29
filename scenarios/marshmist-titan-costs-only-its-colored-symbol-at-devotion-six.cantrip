@@ -1,0 +1,52 @@
+# Marshmist Titan: at a devotion to black of six or more, the reduction takes off all six generic mana and no more: the Titan
+# costs {B} (ruling of 2014-02-01; CR 118.7a). Bot1 casts three Vampire Nighthawks ({1}{B}{B}), six black symbols, on turns 5, 7 and 9.
+# On turn 11 the Titan is cast for one Swamp, and the pool is empty after it.
+
+[Bot1 Deck]
+Marshmist Titan
+Vampire Nighthawk
+Vampire Nighthawk
+Vampire Nighthawk
+Swamp x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Marshmist Titan.Cast
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Marshmist Titan.Tapped = false
