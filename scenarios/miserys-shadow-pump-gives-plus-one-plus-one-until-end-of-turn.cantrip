@@ -1,0 +1,56 @@
+# Misery's Shadow's "{1}: This creature gets +1/+1 until end of turn" on turn 3: base 2/2, one activation makes it 3/3, a second makes it 4/4.
+# On turn 4 the bonus has ended and it is back to 2/2 (CR 514.2: until end of turn effects end in the cleanup step).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Mountain
+Misery's Shadow
+Plains x16
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Misery's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Misery's Shadow.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Misery's Shadow.Power = 3
+? Bot1.Battlefield.Misery's Shadow.Toughness = 3
+Bot1.Battlefield.Misery's Shadow.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Misery's Shadow.Power = 4
+? Bot1.Battlefield.Misery's Shadow.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Misery's Shadow.Power = 2
+Bot1.Battlefield.Misery's Shadow.Toughness = 2
