@@ -1,0 +1,33 @@
+# Zephyr Singer costs {2}{U}{U}: with two Plains and two convoking Memnites (four mana, none blue), the cast is refused; the Memnites keep no counters.
+
+[Bot1 Deck]
+Plains
+Plains
+Zephyr Singer
+Memnite
+Memnite
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Zephyr Singer.Cast(Convoke: Memnite#1, Memnite#2; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Tapped = false
+Bot1.Graveyard.Count = 0

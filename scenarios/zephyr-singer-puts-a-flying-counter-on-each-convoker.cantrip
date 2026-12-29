@@ -1,0 +1,49 @@
+# Zephyr Singer ({2}{U}{U}; "When this creature enters, put a flying counter on each creature that convoked it"): cast on turn 3 with two Islands
+# and two convoking Memnites. Both Memnites gain flying, the third Memnite (not convoking) does not, and Zephyr Singer is a 3/4 with flying and vigilance.
+
+[Bot1 Deck]
+Island
+Island
+Zephyr Singer
+Memnite
+Memnite
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Zephyr Singer.Cast(Convoke: Memnite#1, Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite#1.Keywords = Flying
+? Bot1.Battlefield.Memnite#2.Keywords = Flying
+? Bot1.Battlefield.Memnite#3.Keywords = (absent)
+? Bot1.Battlefield.Zephyr Singer.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Memnite#1.Counters.Flying = 1
+? Bot1.Battlefield.Memnite#2.Counters.Flying = 1
+? Bot1.Battlefield.Memnite#3.Counters.Flying = (absent)
+
+[Expect]
+Bot1.Battlefield.Zephyr Singer.Power = 3
+Bot1.Battlefield.Zephyr Singer.Toughness = 4
