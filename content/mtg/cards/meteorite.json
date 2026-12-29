@@ -1,0 +1,6 @@
+{
+  "name": "Meteorite",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, it deals 2 damage to any target.\n{T}: Add one mana of any color."
+}
