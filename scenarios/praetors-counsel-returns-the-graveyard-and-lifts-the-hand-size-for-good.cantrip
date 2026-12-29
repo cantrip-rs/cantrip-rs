@@ -1,0 +1,52 @@
+# Every card in the graveyard returns (the spell itself is still on the stack, then exiled). Turns later Bot1 keeps more than
+# seven cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Sol Ring
+Praetor's Counsel
+Lightning Bolt
+Plains x30
+
+[Bot2 Deck]
+Plains x35
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Praetor's Counsel.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Praetor's Counsel
+? Bot1.Graveyard.Count = 0
+[T19 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 10
+Bot1.Graveyard.Count = 0
+Exile = Praetor's Counsel
