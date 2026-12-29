@@ -1,0 +1,37 @@
+# Shay Cormac without its first ability activated: Armored Armadillo's ward {1} triggers beside Shay's own ability, and Bot1, with no
+# mana left, has Lightning Bolt countered. The bounty counter is put all the same (the 2024-07-05 ruling).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Shay Cormac
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Armored Armadillo
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shay Cormac.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Armored Armadillo.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Armored Armadillo)
+? Stack.Count = 3
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Armored Armadillo.Damage = 0
+Bot2.Battlefield.Armored Armadillo.Counters.Bounty = 1
+Bot1.Graveyard = Lightning Bolt

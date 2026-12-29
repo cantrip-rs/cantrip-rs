@@ -1,0 +1,46 @@
+# Shay Cormac: losing hexproof is losing "hexproof from [quality]" too (CR 702.11e). Bot1's white Swords to Plowshares can't target Bot2's
+# Knight of Malice, "hexproof from white", before Shay's {1} ability has resolved; afterwards it can, and the Knight is exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Shay Cormac
+Swords to Plowshares
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Knight of Malice
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shay Cormac.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Knight of Malice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+! Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Knight of Malice)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Shay Cormac.Activate
+? Bot2.Battlefield.Knight of Malice.HexproofFrom = White
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Knight of Malice.HexproofFrom = (absent)
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Knight of Malice)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Exile.Knight of Malice.Power = 2
+Bot2.Battlefield = Mox Jet; Mox Pearl

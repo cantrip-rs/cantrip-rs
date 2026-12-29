@@ -1,0 +1,50 @@
+# Shay Cormac: "whenever a creature an opponent controls becomes the target". Bot1's Shatter at Bot2's Darksteel Myr, an artifact creature,
+# triggers it, and the Myr has a bounty counter; the second Shatter, at Bot2's Sol Ring, triggers nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Shay Cormac
+Shatter
+Shatter
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Darksteel Myr
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shay Cormac.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Darksteel Myr)
+? Stack.Count = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Sol Ring)
+? Stack.Count = 1
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Counters.Bounty = 1
+Bot2.Graveyard = Sol Ring; Black Lotus

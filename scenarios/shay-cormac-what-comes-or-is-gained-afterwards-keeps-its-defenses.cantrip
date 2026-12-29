@@ -1,0 +1,64 @@
+# Shay Cormac's {1} ability is about the permanents there as it resolves (CR 611.2c) and takes what they have then (CR 613.7). Scryb Ranger,
+# flashed in afterwards, has protection from blue (the 2024-07-05 ruling). Darksteel Myr has lost indestructible; Blacksmith's Skill, cast
+# in response to Lightning Bolt, gives it hexproof and indestructible, and the Bolt does nothing. The Myr has one bounty counter, for the
+# Bolt: Blacksmith's Skill is Bot2's spell, not "a spell or ability you control".
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Shay Cormac
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Darksteel Myr
+Scryb Ranger
+Blacksmith's Skill
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shay Cormac.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shay Cormac.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Darksteel Myr.Keywords = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Scryb Ranger.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Scryb Ranger.ProtectionFrom = Blue
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Blacksmith's Skill.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Darksteel Myr.Keywords = Hexproof; Indestructible
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Damage = 0
+Bot2.Battlefield.Darksteel Myr.Counters.Bounty = 1
+Bot1.Graveyard = Lightning Bolt

@@ -1,0 +1,78 @@
+# Shay Cormac {1}: "Permanents your opponents control lose hexproof, indestructible, protection, shroud, and ward until end of turn."
+# Lightning Bolt can't target Bot2's Repentant Blacksmith (protection from red) before; afterwards it can. Bassara Tower Archer has lost
+# hexproof and keeps reach, Argothian Enchantress shroud, and the land Razortide Bridge indestructible; Bot1's own Bridge keeps it. All
+# of it is back once the turn has ended.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Shay Cormac
+Razortide Bridge
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Repentant Blacksmith
+Argothian Enchantress
+Bassara Tower Archer
+Razortide Bridge
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Razortide Bridge.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shay Cormac.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Razortide Bridge.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Repentant Blacksmith.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Argothian Enchantress.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Bassara Tower Archer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Repentant Blacksmith)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shay Cormac.Activate
+? Bot2.Battlefield.Repentant Blacksmith.ProtectionFrom = Red
+? Bot2.Battlefield.Bassara Tower Archer.Keywords = Hexproof; Reach
+? Bot2.Battlefield.Argothian Enchantress.Keywords = Shroud
+? Bot2.Battlefield.Razortide Bridge.Keywords = Indestructible
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Repentant Blacksmith.ProtectionFrom = (absent)
+? Bot2.Battlefield.Bassara Tower Archer.Keywords = Reach
+? Bot2.Battlefield.Argothian Enchantress.Keywords = (absent)
+? Bot2.Battlefield.Razortide Bridge.Keywords = (absent)
+? Bot1.Battlefield.Razortide Bridge.Keywords = Indestructible
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Repentant Blacksmith)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Repentant Blacksmith; Black Lotus
+Bot2.Battlefield.Bassara Tower Archer.Keywords = Hexproof; Reach
+Bot2.Battlefield.Argothian Enchantress.Keywords = Shroud
+Bot2.Battlefield.Razortide Bridge.Keywords = Indestructible

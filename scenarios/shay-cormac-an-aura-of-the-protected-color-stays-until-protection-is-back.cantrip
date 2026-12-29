@@ -1,0 +1,44 @@
+# Shay Cormac: with its protection from red lost, Repentant Blacksmith can be enchanted by Bot1's red Firebreathing, which state-based
+# actions leave there (CR 702.16c) until the turn ends and protection is back: then it is put into its owner's graveyard (CR 704.5m).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Shay Cormac
+Firebreathing
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Repentant Blacksmith
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shay Cormac.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Repentant Blacksmith.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shay Cormac.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firebreathing.Cast(Bot2.Battlefield.Repentant Blacksmith)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Firebreathing.AttachedTo = Repentant Blacksmith
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Firebreathing
+Bot2.Battlefield.Repentant Blacksmith.ProtectionFrom = Red

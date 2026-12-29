@@ -1,0 +1,42 @@
+# Shay Cormac: Lightning Bolt's 3 damage stays marked on Bot2's Darksteel Myr, a 0/1 with indestructible. When Shay's first ability
+# resolves later that turn the Myr is destroyed (the 2024-07-05 ruling), with the bounty counter the Bolt gave it: two +1/+1 counters.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Shay Cormac
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shay Cormac.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Darksteel Myr.Damage = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shay Cormac.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Darksteel Myr; Black Lotus
+Bot1.Battlefield.Shay Cormac.Power = 3
