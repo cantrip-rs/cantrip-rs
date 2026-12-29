@@ -1,0 +1,6 @@
+{
+  "name": "Elemental Spectacle",
+  "manaCost": "{5}{G}",
+  "type": "Sorcery",
+  "oracleText": "Vivid — Create a number of 5/5 red and green Elemental creature tokens equal to the number of colors among permanents you control. Then you gain life equal to the number of creatures you control."
+}

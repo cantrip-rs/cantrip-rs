@@ -1,0 +1,55 @@
+# Elemental Spectacle: two colors among your permanents (Devoted Hero and Grizzly Bears) make two 5/5 red and green tokens, and
+# then the four creatures you control give 4 life. The opponent's black creature counts for nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Emerald
+Devoted Hero
+Grizzly Bears
+Elemental Spectacle
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Walking Corpse
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Walking Corpse.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elemental Spectacle.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elemental Token#1.Power = 5
+Bot1.Battlefield.Elemental Token#1.Colors = Green; Red
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Devoted Hero; Grizzly Bears; Forest; Elemental Token; Elemental Token
+Bot1.Life = 24
