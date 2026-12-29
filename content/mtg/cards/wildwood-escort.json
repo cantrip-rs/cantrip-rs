@@ -1,0 +1,8 @@
+{
+  "name": "Wildwood Escort",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, return target creature or battle card from your graveyard to your hand.\nIf this creature would die, exile it instead."
+}

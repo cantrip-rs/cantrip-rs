@@ -1,0 +1,50 @@
+# Wildwood Escort: Invasion of Zendikar, a battle card in Bot1's graveyard, can be targeted as well as Memnite; Manalith can't.
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Bot1 Deck]
+Wildwood Escort
+Black Lotus
+Black Lotus
+Mox Sapphire
+Tome Scour
+Swamp
+Swamp
+Invasion of Zendikar
+Memnite
+Manalith
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wildwood Escort.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Manalith)
+Bot1.Target(Invasion of Zendikar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp; Swamp; Invasion of Zendikar
