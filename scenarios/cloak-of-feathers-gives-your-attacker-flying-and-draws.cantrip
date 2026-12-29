@@ -1,0 +1,32 @@
+# Cloak of Feathers, sorcery {U}: "Target creature gains flying until end of turn. Draw a card." Bot1's Memnite, cast on turn 1, gains flying
+# in Bot1's main phase on turn 3 and attacks; Bot2 has no creature, so Bot2 takes 1 (life 19). The flying is gone on Bot2's next turn.
+
+[Bot1 Deck]
+Island
+Memnite
+Cloak of Feathers
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Cloak of Feathers.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Cloak of Feathers
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Count = 12
