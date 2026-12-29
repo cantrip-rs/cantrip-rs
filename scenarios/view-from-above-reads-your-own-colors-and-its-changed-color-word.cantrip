@@ -1,0 +1,50 @@
+# View from Above asks of your permanents (CR 608.2h): Bot2's Isamaru doesn't bring the first one back. The second's "white"
+# is made "green" by Sleight of Mind (CR 612.2), so Bot1's Grizzly Bears counts.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+View from Above
+View from Above
+Sleight of Mind
+Black Lotus
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.View from Above.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = View from Above; Black Lotus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.View from Above.Cast(Grizzly Bears)
+Bot1.Hand.Sleight of Mind.Cast(Stack.View from Above)
+Bot1.Colors(White)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.View from Above.Colors = Blue
+Bot1.Graveyard = Sleight of Mind; Black Lotus; View from Above; Black Lotus

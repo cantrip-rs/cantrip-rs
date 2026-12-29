@@ -1,0 +1,6 @@
+{
+  "name": "View from Above",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Target creature gains flying until end of turn. If you control a white permanent, return View from Above to its owner's hand."
+}

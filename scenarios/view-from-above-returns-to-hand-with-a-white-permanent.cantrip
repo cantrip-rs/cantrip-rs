@@ -1,0 +1,40 @@
+# View from Above (CR 608.2n): Bot1 controls white Isamaru, so View goes from the stack back to its hand; Grizzly Bears
+# flies until the cleanup step.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Black Lotus
+Isamaru, Hound of Konda
+Grizzly Bears
+View from Above
+Island x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.View from Above.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Graveyard = Black Lotus
+? Bot1.Hand.View from Above.Colors = Blue
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Hand.View from Above.Colors = Blue
