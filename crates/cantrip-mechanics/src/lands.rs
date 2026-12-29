@@ -9,7 +9,7 @@
 
 use crate::library::{ask_may_search, find_to_battlefield, find_to_hand, find_to_top, search_to_battlefield, Find};
 use crate::select;
-use crate::{choose, effects, mana, targets, tokens, triggers};
+use crate::{animate, choose, effects, mana, targets, tokens, triggers, Animation};
 use cantrip_api::*;
 
 /// "A basic land card" (CR 205.4a, 305.6): a land card with the basic supertype, as the library search of every fetch below
@@ -893,6 +893,39 @@ pub fn becomes_creature_with_ability_until_end_of_turn(
         ability,
     };
     crate::animate(g, item.object, item.object, &animation, Duration::EndOfTurn);
+}
+
+/// The question asked of the controller before a landfall animates a land (CR 603.5): the text's "you may".
+const ANIMATE_LAND_ASK: Question = Question::new(
+    "AnimateLand",
+    "have target land you control become a 3/3 Elemental creature with haste until end of turn?",
+    "",
+    "Animate",
+    "Don't",
+);
+
+/// "Landfall \u{2014} Whenever a land you control enters, you may have target land you control become a 3/3 Elemental creature
+/// with haste until end of turn. It's still a land." (CR 603.5, 611.2a, 613.1d). The animation adds the creature type and the
+/// haste and keeps every land type the land has (CR 613.1d); the colors are not named, so they are kept. Nothing is asked if
+/// the target is no longer legal (CR 608.2b). Embodiment of Fury and Embodiment of Insight print it.
+pub fn may_animate_target_land_as_3_3_elemental_with_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(land) = targets::object(g, item, 0) else { return Ok(()) };
+    if !effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ANIMATE_LAND_ASK))? {
+        return Ok(());
+    }
+    let animation = Animation {
+        power: 3,
+        toughness: 3,
+        colors: None,
+        types: TypeSet::NONE,
+        subtypes: &[g.words(item.object).subtype(Subtype::Elemental)],
+        all_creature_types: false,
+        replaces_creature_types: false,
+        keywords: Keywords::of(&[Keyword::Haste]),
+        ability: None,
+    };
+    animate(g, item.object, land, &animation, Duration::EndOfTurn);
+    Ok(())
 }
 
 /// The Genju Auras' animation (CR 613.1d, 613.4b): "{2}: Enchanted Forest becomes a P/T [colors] [subtype] creature with
