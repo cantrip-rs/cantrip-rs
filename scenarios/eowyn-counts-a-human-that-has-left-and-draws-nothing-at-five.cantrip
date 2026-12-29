@@ -1,0 +1,49 @@
+# Turn 3: two Eager Cadets enter and two knights are made, five Humans in all: no card. Turn 5: a third Cadet enters and is
+# killed before combat, which still counts as another Human having entered; two more knights make seven, and Bot1 draws.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Éowyn, Shieldmaiden
+Eager Cadet
+Eager Cadet
+Lightning Bolt
+Eager Cadet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Éowyn, Shieldmaiden.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+[T3 Bot1.Main2]
+? Bot1.Hand = Lightning Bolt
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Eager Cadet)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Human Knight Token#4.Power = 2
