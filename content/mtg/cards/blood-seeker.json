@@ -1,0 +1,8 @@
+{
+  "name": "Blood Seeker",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a creature an opponent controls enters, you may have that player lose 1 life."
+}
