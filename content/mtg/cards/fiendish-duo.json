@@ -1,0 +1,11 @@
+{
+  "name": "Fiendish Duo",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Devil",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "First strike (This creature deals combat damage before creatures without first strike.)\nIf a source would deal damage to an opponent, it deals double that damage to that player instead.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
