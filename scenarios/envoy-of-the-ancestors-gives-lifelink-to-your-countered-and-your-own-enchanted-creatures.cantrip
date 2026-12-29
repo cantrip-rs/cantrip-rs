@@ -1,0 +1,65 @@
+# Envoy of the Ancestors: outlast puts a counter on the Envoy, which then has lifelink; your Memnite enchanted by your own
+# Holy Strength has it, the one enchanted by the opponent's Holy Strength does not, and an unmodified one does not; the
+# opponent's countered creature does not (CR 700.9 and the rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Envoy of the Ancestors
+Memnite
+Memnite
+Memnite
+Holy Strength
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Holy Strength
+Gift of the Viper
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Envoy of the Ancestors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Gift of the Viper.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Envoy of the Ancestors.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Envoy of the Ancestors.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Envoy of the Ancestors.Keywords = Lifelink
+Bot1.Battlefield.Memnite#1.Keywords = (absent)
+Bot1.Battlefield.Memnite#2.Keywords = Lifelink
+Bot1.Battlefield.Memnite#3.Keywords = (absent)
+Bot2.Battlefield.Memnite.Keywords = Deathtouch; Reach
