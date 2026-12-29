@@ -1,0 +1,44 @@
+# Mina and Denn: after they resolve Bot1 plays two lands in turn 1 (a third is refused). The ability returns one of Bot1's
+# lands to hand and gives the target creature trample, until the turn ends.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mina and Denn, Wildborn
+Forest
+Mountain
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mina and Denn, Wildborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mina and Denn, Wildborn.Activate(Mina and Denn, Wildborn)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mina and Denn, Wildborn.Keywords = Trample
+? Bot1.Hand.Count = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mina and Denn, Wildborn.Keywords = (absent)
+Bot1.Battlefield = Mina and Denn, Wildborn; Mountain; Mox Emerald; Mox Ruby
