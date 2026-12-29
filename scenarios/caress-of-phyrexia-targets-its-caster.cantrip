@@ -1,0 +1,29 @@
+# Caress of Phyrexia, sorcery {3}{B}{B}: the target player can be the caster. On turn 3 Bot1 targets itself with Black Lotus, Swamp and Island.
+# Bot1 draws three cards on top of the turn-3 draw, so its library goes 21 to 14 on opening to 13 after the turn-3 draw to 10. Bot1 ends at
+# 17 life with three poison counters.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Caress of Phyrexia
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Caress of Phyrexia.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Poison = 3
+Bot1.Library.Count = 10

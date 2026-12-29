@@ -1,0 +1,6 @@
+{
+  "name": "Caress of Phyrexia",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player draws three cards, loses 3 life, and gets three poison counters."
+}
