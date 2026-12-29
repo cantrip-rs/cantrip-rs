@@ -1,0 +1,38 @@
+# Mizzium Tank, "becomes an artifact creature and gets +1/+1 until end of turn": Mox Ruby, a noncreature spell, makes it a 4/3 artifact
+# creature. On Bot2's turn it is an artifact that is no creature, and crewed on turn 3 it is 3/2.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mizzium Tank
+Mox Ruby
+Memnite
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mizzium Tank.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Mizzium Tank.Types = Artifact; Creature
+? Bot1.Battlefield.Mizzium Tank.Power = 4
+? Bot1.Battlefield.Mizzium Tank.Toughness = 3
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mizzium Tank.Types = Artifact
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mizzium Tank.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mizzium Tank.Types = Artifact; Creature
+Bot1.Battlefield.Mizzium Tank.Power = 3
+Bot1.Battlefield.Mizzium Tank.Toughness = 2
