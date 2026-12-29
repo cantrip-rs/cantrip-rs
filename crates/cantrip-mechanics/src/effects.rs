@@ -7764,14 +7764,22 @@ pub fn may_pay_to_transform(g: &mut dyn Game, item: &StackItem, cost: ManaCost) 
 /// spell's text (CR 612), read through its words. With the target gone or no longer a creature, nothing happens (CR 608.2b).
 pub fn loses_all_abilities_and_becomes(g: &mut dyn Game, item: &StackItem, slot: usize, color: Color, kind: Subtype, power: i32, toughness: i32) {
     let Some(creature) = crate::targets::object(g, item, slot) else { return };
+    each_loses_all_abilities_and_becomes(g, item, &[creature], color, kind, power, toughness);
+}
+
+/// The same for every creature of a set, all one instruction (CR 608.2c, 611.2c): the set is what the caller read as the
+/// effect resolved. Polymorphist's Jest ("each creature target player controls") prints it of a set.
+pub fn each_loses_all_abilities_and_becomes(g: &mut dyn Game, item: &StackItem, creatures: &[ObjectId], color: Color, kind: Subtype, power: i32, toughness: i32) {
     let words = g.words(item.object);
     let source = item.object;
     // One instruction (CR 608.2c): the state triggers see it all done.
     instruction(g, |g| {
-        g.add_effect(source, creature, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
-        g.add_effect(source, creature, EffectKind::SetCreatureType(words.subtype(kind)), Duration::EndOfTurn);
-        g.add_effect(source, creature, EffectKind::SetColors(words.colors(ColorSet::of(color))), Duration::EndOfTurn);
-        g.add_effect(source, creature, EffectKind::SetPt(power, toughness), Duration::EndOfTurn);
+        for &creature in creatures {
+            g.add_effect(source, creature, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+            g.add_effect(source, creature, EffectKind::SetCreatureType(words.subtype(kind)), Duration::EndOfTurn);
+            g.add_effect(source, creature, EffectKind::SetColors(words.colors(ColorSet::of(color))), Duration::EndOfTurn);
+            g.add_effect(source, creature, EffectKind::SetPt(power, toughness), Duration::EndOfTurn);
+        }
     });
 }
 
