@@ -1,0 +1,56 @@
+# Sleight of Mind turns Grand Architect's "blue" into "red" (CR 612.2): each Raging Goblin gets +1/+1 and can be tapped
+# for {C}{C}, while the blue Merfolk of the Pearl Trident gets nothing
+# and pays nothing: with both Goblins tapped the ability is refused, though the Architect and the Merfolk are untapped and blue.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grand Architect
+Sleight of Mind
+Raging Goblin
+Raging Goblin
+Merfolk of the Pearl Trident
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Grand Architect.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Grand Architect)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 1
+Bot1.Battlefield.Grand Architect.Activate(Ability: Tap an untapped; Tap: Raging Goblin#1)
+Bot1.Battlefield.Grand Architect.Activate(Ability: Tap an untapped; Tap: Raging Goblin#2)
+! Bot1.Battlefield.Grand Architect.Activate(Ability: Tap an untapped)
+
+[Expect]
+Bot1.Battlefield.Raging Goblin#1.Power = 2
+Bot1.Battlefield.Raging Goblin#1.Tapped = true
+Bot1.Battlefield.Raging Goblin#2.Tapped = true
+Bot1.Battlefield.Merfolk of the Pearl Trident.Tapped = false

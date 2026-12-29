@@ -1,0 +1,56 @@
+# Grand Architect: "Other blue creatures you control get +1/+1. {U}: Target artifact creature becomes blue until end of turn. Tap an
+# untapped blue creature you control: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts."
+# Memnite made blue (losing no color, having none) gets +1/+1 and is tapped for {C}{C} though it came this turn; so is the Architect.
+# The mana casts Juggernaut, not Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Grand Architect
+Memnite
+Juggernaut
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grand Architect.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Grand Architect.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Grand Architect.Activate(Bot1.Battlefield.Memnite; Ability: Target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Colors = Blue
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Grand Architect.Activate(Ability: Tap an untapped; Tap: Memnite)
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Mana = {C}{C} (ArtifactSpellsOrAbilitiesOfArtifacts)
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Battlefield.Grand Architect.Activate(Ability: Tap an untapped; Tap: Grand Architect)
+? Bot1.Battlefield.Grand Architect.Tapped = true
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Juggernaut.Power = 5
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Colors = (absent)
+Bot1.Battlefield.Memnite.Power = 1
