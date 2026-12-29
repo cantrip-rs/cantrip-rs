@@ -1,0 +1,70 @@
+# Kangee, Aerie Keeper's kicker {X}{2} paid with X = 0 costs {2} and kicks the spell (CR 702.33d, and the 2024-11-08 ruling that a
+# kicker cost paid is what "kicked" means): refused on five mana, on six Saproling Infestation sees a kicked spell and Kangee
+# triggers, putting no counters on itself. Cast unkicked for {2}{W}{U}, a second one does neither.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Saproling Infestation
+Kangee, Aerie Keeper
+Kangee, Aerie Keeper
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Saproling Infestation.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kangee, Aerie Keeper.Cast(Kicked: 1; X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kangee, Aerie Keeper.Cast(Kicked: 1; X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Stack = Kangee, Aerie Keeper
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kangee, Aerie Keeper.Counters.Feather = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kangee, Aerie Keeper.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Choose(Kangee, Aerie Keeper#1)
+
+[Expect]
+Turn = 3
+Stack.Count = 0

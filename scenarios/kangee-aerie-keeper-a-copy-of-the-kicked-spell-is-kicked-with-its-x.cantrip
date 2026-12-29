@@ -1,0 +1,77 @@
+# Lithoform Engine copies Kangee, Aerie Keeper kicked with X = 1: the copy was kicked too, and so is the token it becomes (the
+# 2024-11-08 ruling, CR 707.10), which puts one feather counter on itself. A Clone that enters as a copy of the token was not kicked
+# and triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Lithoform Engine
+Kangee, Aerie Keeper
+Clone
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lithoform Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kangee, Aerie Keeper.Cast(Kicked: 1; X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Lithoform Engine.Activate(Ability: Copy target permanent; Stack.Kangee, Aerie Keeper)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kangee, Aerie Keeper.Token = true
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kangee, Aerie Keeper.Counters.Feather = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kangee, Aerie Keeper#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kangee, Aerie Keeper.Token = true
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Kangee, Aerie Keeper#2)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Kangee, Aerie Keeper.Token = (absent)
+Bot1.Battlefield.Kangee, Aerie Keeper.Counters.Feather = (absent)

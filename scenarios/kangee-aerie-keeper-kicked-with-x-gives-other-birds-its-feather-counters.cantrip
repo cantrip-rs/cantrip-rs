@@ -1,0 +1,74 @@
+# Kangee, Aerie Keeper, {2}{W}{U} with kicker {X}{2}: kicked with X = 2 it takes all of eight mana, and it puts two feather counters
+# on itself. Each other Bird creature, Bot2's Suntail Hawk too, gets +2/+2; Kangee and Memnite do not. Blinked by
+# Cloudshift it is a new object put onto the battlefield without being cast, not kicked (the 2024-11-08 ruling): it triggers
+# nothing and the Birds shrink.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Suntail Hawk
+Cloudshift
+Memnite
+Kangee, Aerie Keeper
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Suntail Hawk
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Kangee, Aerie Keeper.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Suntail Hawk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Suntail Hawk.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Kangee, Aerie Keeper.Cast(Kicked: 1; X: 2)
+Bot1.Choose(Confirm X)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kangee, Aerie Keeper.Counters.Feather = 2
+? Bot1.Battlefield.Kangee, Aerie Keeper.Power = 2
+? Bot1.Battlefield.Kangee, Aerie Keeper.Toughness = 2
+? Bot1.Battlefield.Kangee, Aerie Keeper.Subtypes = Bird; Wizard
+? Bot1.Battlefield.Kangee, Aerie Keeper.Keywords = Flying
+? Bot1.Battlefield.Suntail Hawk.Power = 3
+? Bot1.Battlefield.Suntail Hawk.Toughness = 3
+? Bot2.Battlefield.Suntail Hawk.Power = 3
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Kangee, Aerie Keeper)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Kangee, Aerie Keeper.Counters.Feather = (absent)
+Bot1.Battlefield.Suntail Hawk.Power = 1

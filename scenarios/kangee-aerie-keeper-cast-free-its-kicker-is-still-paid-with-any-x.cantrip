@@ -1,0 +1,36 @@
+# Kangee, Aerie Keeper cast with Omniscience without paying its mana cost: its kicker {X}{2} is an additional cost, still paid (CR
+# 118.9d), and its X is any number, since the mana cost has no {X} (CR 107.3a). X = 1 takes all three of Black Lotus's mana, and
+# one feather counter is put on it.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Show and Tell
+Omniscience
+Kangee, Aerie Keeper
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kangee, Aerie Keeper.Cast(Ability: Without paying; Kicked: 1; X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Kangee, Aerie Keeper.Counters.Feather = 1
