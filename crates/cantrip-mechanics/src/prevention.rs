@@ -30,6 +30,14 @@ pub const ANY_DAMAGE: GrantedPreventionDef = GrantedPreventionDef { hint: "preve
 /// Peace). The card gives its own words (`.text(..)`).
 pub const COMBAT_DAMAGE: GrantedPreventionDef = GrantedPreventionDef { hint: "prevents all combat damage", damage: "combat damage", of_it: None, applies: combat, portion: None, then: None, gain_prevented: false, text: "" };
 
+fn combat_to_players(_: &dyn Query, _: &Asker, _: ObjectId, d: &DamageEvent) -> bool {
+    d.combat && matches!(d.target, Target::Player(_))
+}
+
+/// Combat damage (CR 510.2) dealt to a player (CR 120.3): "prevent all combat damage that would be dealt to players this turn"
+/// (Defend the Hearth, Commencement of Festivities). The card gives its own words (`.text(..)`).
+pub const COMBAT_DAMAGE_TO_PLAYERS: GrantedPreventionDef = GrantedPreventionDef { hint: "prevents all combat damage dealt to players", damage: "combat damage", of_it: None, applies: combat_to_players, portion: None, then: None, gain_prevented: false, text: "" };
+
 /// "Prevent all combat damage that would be dealt this turn by non-[subtype] creatures" (CR 615.1, 611.2a, 510.2), as a granted
 /// prevention's `applies`: combat damage whose source lacks `SUBTYPE` as the damage would be dealt. The effect changes no
 /// characteristics, so the set of sources is not fixed as it resolves (CR 611.2c): a creature that gains the subtype later is
@@ -425,6 +433,17 @@ pub fn next_time_chosen_source_would_damage_first_target(g: &mut dyn Game, item:
     let to = g.state().target(item, 0);
     if let Some(source) = choose_source(g, item, SOURCE)? {
         g.add_effect(item.object, source, EffectKind::Prevention { card: item.ability.card, index: 0, to, shield: Shield::NextTime }, Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
+/// "Prevent all damage a source of your choice would deal this turn" (CR 609.7a, 615.1, 611.2a): the spell or ability's controller
+/// chooses a source as it resolves (`choose_source`), and all the damage that source would deal this turn is prevented - the effect
+/// is about it, so the card lists `FROM_CHOSEN_SOURCE` first (index 0) in its `granted_preventions`. Pay No Heed and Prahv, Spires of
+/// Order print it. None is chosen when there is no source the rule allows.
+pub fn all_damage_from_chosen_source_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(source) = choose_source(g, item, SOURCE)? {
+        g.add_effect(item.object, source, EffectKind::Prevention { card: item.ability.card, index: 0, to: Target::None, shield: Shield::All }, Duration::EndOfTurn);
     }
     Ok(())
 }
