@@ -175,7 +175,7 @@ pub const ANY_TARGET_OTHER_THAN_THOSE_CHOSEN: TargetSpec = target(any_target_oth
 pub const CREATURE: TargetSpec = target(creature_filter);
 
 /// "Target creature that crewed it this turn" (CR 115.1, 702.122c): a creature on the battlefield that was tapped to pay the cost of
-/// this Vehicle's crew ability this turn, asked of the history. Subterranean Schooner and Turtle Van print it.
+/// this Vehicle's crew ability this turn, asked of the history. Subterranean Schooner, Turtle Van and Getaway Car print it.
 pub fn creature_that_crewed_it_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.history().crewed(asker.source).any(|c| c == id))
 }

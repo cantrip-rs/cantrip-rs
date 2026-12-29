@@ -3717,8 +3717,18 @@ pub static WARRIOR_WHITE: CardDef = CardDef {
     ..token!(Warrior)
 };
 
-/// The 2/2 black Necron Warrior artifact creature token (CR 111.1). Biotransference makes it; the card file lists it in its
+/// The 1/1 white Mouse creature token (CR 111.1). Three Blind Mice and Enchanted Carriage make it; the card file lists it in its
 /// `EXTRA`.
+pub static MOUSE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Mouse)
+};
+
+/// The 2/2 black Necron Warrior artifact creature token (CR 111.1). Biotransference, Night Scythe and Necron Monolith make it; the
+/// card file lists it in its `EXTRA`.
 pub static NECRON_WARRIOR: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
