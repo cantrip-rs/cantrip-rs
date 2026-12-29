@@ -1,0 +1,62 @@
+# End Hostilities, ruling: "All creatures and all permanents attached to creatures are destroyed at the same time."
+# Hammer of Nazahn gives Bot2's Memnite indestructible (CR 702.12b), and is not indestructible itself. The Hammer
+# entered first, and still the Memnite is indestructible as everything is destroyed: the Hammer goes to the graveyard
+# and the Memnite stays.
+
+[Bot1 Deck]
+End Hostilities
+Plains
+Plains
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Hammer of Nazahn
+Memnite
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hammer of Nazahn.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Hammer of Nazahn.Activate(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.End Hostilities.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Memnite; Island
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Hammer of Nazahn; Black Lotus
