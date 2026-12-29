@@ -1,0 +1,8 @@
+{
+  "name": "Knighted Myr",
+  "manaCost": "{2}{W}",
+  "type": "Artifact Creature — Myr Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{W}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)\nWhenever one or more +1/+1 counters are put on this creature, it gains double strike until end of turn."
+}
