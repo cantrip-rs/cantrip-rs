@@ -1,0 +1,6 @@
+{
+  "name": "Victory Chimes",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Untap this artifact during each other player's untap step.\n{T}: A player of your choice adds {C}."
+}

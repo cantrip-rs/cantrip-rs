@@ -1,0 +1,36 @@
+# Victory Chimes: "Untap this artifact during each other player's untap step. {T}: A player of your choice adds {C}." (CR 502.3, 605.1a, 608.2d).
+# On turn 1 Bot1 gives the mana to Bot2 (Bot2's pool, not Bot1's) without using the stack. The Chimes untaps in Bot2's untap step on
+# turn 2, when Bot1 takes the mana itself, and again in its own on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Victory Chimes
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Victory Chimes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Victory Chimes.Activate
+Bot1.ChoosePlayer(Bot2)
+? Stack.Count = 0
+? Bot2.Mana = {C}
+? Bot1.Mana =
+? Bot1.Battlefield.Victory Chimes.Tapped = true
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Victory Chimes.Tapped = false
+Bot1.Battlefield.Victory Chimes.Activate
+Bot1.ChoosePlayer(Bot1)
+? Turn = 2
+? Bot1.Mana = {C}
+? Bot2.Mana =
+[T3 Bot1.Upkeep]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Victory Chimes.Tapped = false
