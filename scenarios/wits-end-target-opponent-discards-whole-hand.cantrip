@@ -1,0 +1,43 @@
+# Wit's End ("Target player discards their hand."), targeting an opponent in a two-player game. Bot1 plays a Swamp on each of its
+# seven turns (1, 3, ... 13) and casts Wit's End on its seventh with exactly seven lands. Bot2's seven-card hand (Grizzly Bears and
+# six Plains, the draws discarded at each cleanup) all goes to its graveyard together, and Bot1 keeps the five Swamps in its hand.
+[Bot1 Deck]
+Wit's End
+Swamp x6
+Swamp x30
+
+[Bot2 Deck]
+Grizzly Bears
+Plains x6
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Wit's End.Cast(Target: Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand =
+Bot2.Graveyard.Count = 13
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Wit's End
