@@ -1,0 +1,74 @@
+# Bot1 has enchanted Bot2 and controls Bot2's Memnite through Control Magic. When Murder destroys the Memnite it would
+# go to its owner Bot2's graveyard, so it goes to the bottom of Bot2's library. A Goblin token of Bot2's that dies
+# isn't a card and leaves the library as it is.
+
+[Bot1 Deck]
+Black Lotus x4
+Wheel of Sun and Moon
+Control Magic
+Murder
+Mox Ruby
+Gut Shot
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Dragon Fodder
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wheel of Sun and Moon.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Library.Count = 12
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 13
+? Bot2.Graveyard.Count = 0
+[T5 Bot1.Main1]
+? Bot2.Library.Count = 12
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gut Shot.Cast(Bot2.Battlefield.Goblin Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Goblin Token
+Bot2.Library.Count = 12
+Bot2.Graveyard.Count = 0

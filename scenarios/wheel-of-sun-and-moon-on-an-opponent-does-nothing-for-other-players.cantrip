@@ -1,0 +1,44 @@
+# Three players. Bot1 enchants Bot2 with Wheel of Sun and Moon. Tome Scour on Bot2 changes the size of no zone of
+# Bot2's, and Tome Scour itself, Bot1's card, goes to Bot1's graveyard, as do five cards of Bot3's with a second one.
+
+[Bot1 Deck]
+Black Lotus x2
+Wheel of Sun and Moon
+Tome Scour x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wheel of Sun and Moon.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Tome Scour.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 0
+Bot3.Graveyard.Count = 5
+Bot1.Graveyard.Count = 4

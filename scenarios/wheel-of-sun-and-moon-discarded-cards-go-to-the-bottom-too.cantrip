@@ -1,0 +1,35 @@
+# On turn 2 Bot2, enchanted by Bot1's Wheel of Sun and Moon, casts One with Nothing and discards its hand of six
+# cards. They and One with Nothing go to the bottom of Bot2's library. It had twelve cards left there: now it has
+# nineteen.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Sun and Moon
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wheel of Sun and Moon.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Count = 0
+Bot2.Library.Count = 19
+Bot2.Graveyard.Count = 0

@@ -1,0 +1,39 @@
+# Bot2, enchanted by Bot1's Wheel of Sun and Moon, has no cards left in its library when it discards six cards to One with Nothing.
+# They go to the bottom of its library together, and Bot2 chooses their order (CR 401.4): Lightning Bolt first, so it is on top.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Sun and Moon
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Gut Shot
+Lightning Bolt
+Island x4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wheel of Sun and Moon.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Library.Count = 0
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Lightning Bolt; Gut Shot; Island; Island; Island; Island)
+
+[Expect]
+Bot2.Hand.Count = 0
+Bot2.Library.Count = 7
+Bot2.Library.Top = Lightning Bolt
+Bot2.Graveyard.Count = 0
