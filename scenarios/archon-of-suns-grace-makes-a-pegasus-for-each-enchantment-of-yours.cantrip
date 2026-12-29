@@ -1,0 +1,47 @@
+# Archon of Sun's Grace: "Pegasus creatures you control have lifelink. Constellation — Whenever an enchantment you control
+# enters, create a 2/2 white Pegasus creature token with flying." The Archon itself makes none; Bot1's Glorious Anthem makes one
+# (3/3 with it); Bot2's Anthem makes none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Archon of Sun's Grace
+Glorious Anthem
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Glorious Anthem
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archon of Sun's Grace.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Pegasus Token.Power = 3
+Bot1.Battlefield.Pegasus Token.Keywords = Flying; Lifelink
+Bot1.Battlefield = Mox Pearl; Archon of Sun's Grace; Glorious Anthem; Pegasus Token
