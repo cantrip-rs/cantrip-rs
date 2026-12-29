@@ -1,0 +1,37 @@
+# Ideas Unbound cast on turn 1 with Black Lotus: it draws three (Dark Ritual, Giant Growth, Shock from the top of the library), so
+# the hand holds eight cards. At the beginning of the end step Bot1 chooses three to discard (Island, Plains, Mountain), leaving five.
+
+[Bot1 Deck]
+Black Lotus
+Ideas Unbound
+Island
+Plains
+Mountain
+Forest
+Swamp
+Dark Ritual
+Giant Growth
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ideas Unbound.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+[T1 Bot1.End]
+Bot1.Choose(Island; Plains; Mountain)
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Hand = Forest; Swamp; Dark Ritual; Giant Growth; Shock
+Bot1.Graveyard.Count = 5
+Stack.Count = 0

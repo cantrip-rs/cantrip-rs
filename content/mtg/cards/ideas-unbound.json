@@ -1,0 +1,6 @@
+{
+  "name": "Ideas Unbound",
+  "manaCost": "{U}{U}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Draw three cards. Discard three cards at the beginning of the next end step."
+}
