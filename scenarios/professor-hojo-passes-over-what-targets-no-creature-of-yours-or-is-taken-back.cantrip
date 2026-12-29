@@ -1,0 +1,71 @@
+# What is no "activated ability you activate that targets a creature you control" neither uses up Professor Hojo's {2} nor draws its
+# card (CR 601.2f, 602.2b, 603.2). On turn 5 Bot1 activates Mox Ruby's mana ability, which never targets (CR 605.1a), Goblin
+# Bombardment's ability at Bot2 and at Bot2's Ornithopter, casts Giant Growth on Hojo, a spell, and takes back an equip on it (CR
+# 734.1): Bot1's hand gains nothing. The equip {3} after them still costs {1}, and draws.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Black Lotus
+Professor Hojo
+Goblin Bombardment
+Accorder's Shield
+Memnite
+Memnite
+Giant Growth
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Accorder's Shield.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Professor Hojo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2.Battlefield.Ornithopter; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Giant Growth
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Professor Hojo)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Accorder's Shield.Activate(Bot1.Battlefield.Professor Hojo; Ability: Equip)
+Bot1.Cancel
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Accorder's Shield.Activate(Bot1.Battlefield.Professor Hojo; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Professor Hojo.Toughness = 8
