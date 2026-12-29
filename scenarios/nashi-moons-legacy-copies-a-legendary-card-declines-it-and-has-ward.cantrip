@@ -1,0 +1,76 @@
+# Nashi, Moon's Legacy: a legendary card, Mox Amber, is a target too; one's copy is not cast and ceases to exist, the card
+# staying exiled (CR 707.10a). On turn 5 the other is not chosen, "up to one". Ward {1} counters Bot2's Shock, not paid for
+# (CR 702.21a); on turn 4 the last {1} Bot2 has pays for the second, which deals its 2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Nashi, Moon's Legacy
+One with Nothing
+Mox Amber
+Mox Jet
+Mox Amber
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Mox Jet
+Shock
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nashi, Moon's Legacy.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.One with Nothing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Nashi, Moon's Legacy)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot2.Graveyard = Shock
+? Bot1.Battlefield.Nashi, Moon's Legacy.Damage = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nashi, Moon's Legacy > Bot2)
+Bot1.Target(Bot1.Graveyard.Mox Amber#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Exile = Mox Amber
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Nashi, Moon's Legacy)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nashi, Moon's Legacy.Damage = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nashi, Moon's Legacy > Bot2)
+Bot1.Target()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = One with Nothing; Mox Amber
+Bot1.Battlefield.Mox Amber = (absent)
+Exile = Mox Amber

@@ -1,0 +1,86 @@
+# Nashi, Moon's Legacy attacks: Memnite, neither legendary nor a Rat, is no target, nor is Bot2's Ravenous Rats; Bot1's Rats
+# card is exiled and copied, and the copy cast for its {1}{B} (CR 707.12), becomes a token (CR 707.10f) whose own ability
+# makes Bot2 discard. Menace: Bot2's one creature can't block.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Nashi, Moon's Legacy
+Viscera Seer
+Mox Jet
+Memnite
+Ravenous Rats
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Viscera Seer
+Black Lotus
+Ravenous Rats
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nashi, Moon's Legacy.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ravenous Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Memnite)
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Ravenous Rats)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Viscera Seer.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Ravenous Rats.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Viscera Seer.Activate(Sacrifice: Ravenous Rats)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nashi, Moon's Legacy > Bot2)
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot2.Graveyard.Ravenous Rats)
+Bot1.Target(Bot1.Graveyard.Ravenous Rats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Exile = Ravenous Rats
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Viscera Seer > Nashi, Moon's Legacy)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ravenous Rats.Token = true
+Bot2.Life = 17
+Exile = Ravenous Rats
