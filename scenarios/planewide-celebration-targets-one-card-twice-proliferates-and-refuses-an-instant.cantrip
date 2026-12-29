@@ -1,0 +1,55 @@
+# The return mode chosen twice may target the same card for each instance (CR 115.3); the second finds it gone. Proliferate
+# adds to Arcbound Worker's counter. A Lightning Bolt in the graveyard is no permanent card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Arcbound Worker
+Sol Ring
+Lightning Bolt
+Planewide Celebration
+Forest x20
+
+[Bot2 Deck]
+Forest x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Planewide Celebration.Cast
+Bot1.Modes(2; 2; 3; 4)
+! Bot1.Target(Lightning Bolt)
+Bot1.Target(Black Lotus)
+Bot1.Target(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Arcbound Worker)
+
+[Expect]
+Bot1.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 2
+Bot1.Graveyard.Count = 2
+Bot1.Life = 24

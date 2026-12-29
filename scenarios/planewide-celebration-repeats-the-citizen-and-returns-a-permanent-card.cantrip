@@ -1,0 +1,43 @@
+# "You may choose the same mode more than once": two all-colors 2/2 Citizens, the Black Lotus (spent to cast it, so a
+# permanent card in the graveyard) returned, and 4 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Sol Ring
+Planewide Celebration
+Forest x20
+
+[Bot2 Deck]
+Forest x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Planewide Celebration.Cast
+Bot1.Modes(1; 1; 2; 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Citizen Token; Citizen Token; Mox Emerald; Mox Jet; Mox Ruby; Sol Ring
+Bot1.Battlefield.Citizen Token#1.Power = 2
+Bot1.Battlefield.Citizen Token#1.Toughness = 2
+Bot1.Battlefield.Citizen Token#1.Colors = Black; Blue; Green; Red; White
+Bot1.Hand = Black Lotus; Forest
+Bot1.Life = 24
+Bot1.Graveyard = Planewide Celebration
