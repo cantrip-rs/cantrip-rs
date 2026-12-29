@@ -1,0 +1,51 @@
+# Bot2 attacks Bot1 with two creatures while Bot1 has Windborn Muse: {4} is paid to declare them (CR 508.1h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Windborn Muse
+Island x14
+
+[Bot2 Deck]
+Memnite
+Savannah Lions
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Windborn Muse.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Savannah Lions)
+? Combat.AttackCost = {4}
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 17
+Bot1.Battlefield.Windborn Muse.Keywords = Flying
+Bot1.Battlefield.Windborn Muse.Types = Creature
+Bot1.Battlefield.Windborn Muse.Subtypes = Spirit
+Bot1.Battlefield.Windborn Muse.Power = 2
+Bot1.Battlefield.Windborn Muse.Toughness = 3
