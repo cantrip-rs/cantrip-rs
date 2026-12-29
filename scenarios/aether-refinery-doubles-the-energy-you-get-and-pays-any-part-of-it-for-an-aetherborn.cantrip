@@ -1,0 +1,47 @@
+# Aether Refinery's "you get {E}" is doubled by its own replacement effect (CR 614.1a), so its ability gives two on turn 1; one is paid for a 1/1
+# black Aetherborn. On turn 3 two more make three, more can't be paid, and three make a 3/3. Bot2's Tune the Narrative gives Bot2 its usual two.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aether Refinery
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Tune the Narrative
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aether Refinery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Aether Refinery.Activate
+! Bot1.Number(3)
+Bot1.Number(1)
+? Bot1.Energy = 1
+? Bot1.Battlefield.Aetherborn Token.Power = 1
+? Bot1.Battlefield.Aetherborn Token.Toughness = 1
+? Bot1.Battlefield.Aetherborn Token.Colors = Black
+? Bot1.Battlefield.Aetherborn Token.Token = true
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tune the Narrative.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Energy = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Aether Refinery.Activate
+Bot1.Number(3)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield = Aether Refinery; Aetherborn Token; Aetherborn Token
+Bot1.Battlefield.Aetherborn Token#2.Power = 3
+Bot1.Battlefield.Aetherborn Token#2.Toughness = 3

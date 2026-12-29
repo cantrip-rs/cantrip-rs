@@ -1,0 +1,34 @@
+# Artificial Evolution changes "Aetherborn" to "Elf" in Aether Refinery's text (CR 612.2), so its ability creates a black Elf.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aether Refinery
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aether Refinery.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Aether Refinery)
+Bot1.Modes(Aetherborn)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Aether Refinery.Activate
+Bot1.Number(2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Battlefield.Elf Token.Colors = Black
+Bot1.Battlefield.Elf Token.Power = 2
