@@ -1,0 +1,6 @@
+{
+  "name": "Conjurer's Closet",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your end step, you may exile target creature you control, then return that card to the battlefield under your control."
+}

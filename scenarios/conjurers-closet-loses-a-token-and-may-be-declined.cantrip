@@ -1,0 +1,66 @@
+# Conjurer's Closet: at turn 3's end step Bot1 flickers one of Dragon Fodder's Goblin tokens, which does not come back (CR
+# 111.7). At turn 5's end step Bot1 targets the Memnite wearing Bonesplitter and declines the "may": it is never exiled, so
+# it keeps the Bonesplitter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Memnite
+Conjurer's Closet
+Dragon Fodder
+Bonesplitter
+Mountain x10
+
+[Bot2 Deck]
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Conjurer's Closet.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Target(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield = Bonesplitter; Conjurer's Closet; Goblin Token; Memnite; Mountain; Mox Ruby; Mox Ruby
