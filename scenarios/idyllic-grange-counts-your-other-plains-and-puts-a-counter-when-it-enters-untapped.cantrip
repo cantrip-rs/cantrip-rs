@@ -1,0 +1,57 @@
+# Idyllic Grange (CR 614.1d, 305.6): with two other Plains (Plains and Tundra, a nonbasic Plains) the first Grange enters
+# tapped and triggers nothing; Bot2's Plains do not count, nor does the Grange itself. The second Grange sees three other
+# Plains (the first Grange is one), enters untapped and puts a +1/+1 counter on a creature Bot1 controls, not on Bot2's.
+
+[Bot1 Deck]
+Plains
+Tundra
+Idyllic Grange
+Idyllic Grange
+Savannah Lions
+Expedition Envoy
+Island
+Island x15
+
+[Bot2 Deck]
+Plains
+Plains
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Hand.Expedition Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Idyllic Grange.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Idyllic Grange.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Hand.Idyllic Grange.Play
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Expedition Envoy)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Idyllic Grange#2.Tapped = false
+Bot1.Battlefield.Idyllic Grange#2.Activate
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Expedition Envoy.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
