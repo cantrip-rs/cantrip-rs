@@ -1,0 +1,6 @@
+{
+  "name": "Sleeper's Robe",
+  "manaCost": "{U}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has fear. (It can't be blocked except by artifact creatures and/or black creatures.)\nWhenever enchanted creature deals combat damage to an opponent, you may draw a card."
+}

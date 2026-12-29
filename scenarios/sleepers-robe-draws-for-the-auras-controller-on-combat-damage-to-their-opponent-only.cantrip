@@ -1,0 +1,80 @@
+# Sleeper's Robe on Bot2's Savannah Lions, cast by Bot1. The Lions get fear: Bot3's white Elite Vanguard can't block them.
+# Damage to Bot3, an opponent of Bot1, asks Bot1 (the Aura's controller, not the creature's) whether to draw. Damage to Bot1
+# is no opponent's damage, and a blocked hit (on Bot3's Phyrexian Walker) is none to a player.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Sleeper's Robe
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Elite Vanguard
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Elite Vanguard.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sleeper's Robe.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot3)
+! Bot3.Block(Elite Vanguard > Savannah Lions)
+[T5 Bot2.CombatDamage]
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 6
+Bot1.Accept
+? Bot1.Hand.Count = 7
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot3)
+Bot3.Block(Phyrexian Walker > Savannah Lions)
+[T8 Bot2.CombatDamage]
+? Stack.Count = 0
+[T8 Bot2.Main2]
+? Bot1.Hand.Count = 7
+[T11 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T11 Bot2.CombatDamage]
+? Stack.Count = 0
+[T11 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot3.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Sleeper's Robe.Subtypes = Aura
