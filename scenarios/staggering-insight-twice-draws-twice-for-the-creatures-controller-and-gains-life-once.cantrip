@@ -1,0 +1,67 @@
+# Two Staggering Insights from Bot1 on Bot2's Bears: 4/4, lifelink once (4 damage, 4 life), and two draws for Bot2, the
+# creature's controller (ruling 2020-01-24). A second attack, blocked by Bot1's Walker, hits no player: no card (lifelink still gains).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Phyrexian Walker
+Staggering Insight
+Staggering Insight
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Staggering Insight.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Staggering Insight.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Battlefield.Grizzly Bears.Toughness = 4
+? Bot2.Battlefield.Grizzly Bears.Keywords = Lifelink
+? Bot2.Hand.Count = 7
+[T6 Bot2.DeclareAttackers]
+? Bot2.Hand.Count = 8
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.Main2]
+? Bot2.Life = 24
+? Bot1.Life = 16
+? Bot2.Hand.Count = 10
+[T7 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Phyrexian Walker > Grizzly Bears)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot2.Life = 28
+Bot1.Life = 16
+Bot1.Battlefield.Staggering Insight#1.Subtypes = Aura
