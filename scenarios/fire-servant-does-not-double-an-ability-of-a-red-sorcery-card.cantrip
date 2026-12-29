@@ -1,0 +1,49 @@
+# Painter's Servant makes every card red. Gut Shot, a spell, deals 2 to Bot2. Tome Scour then mills Creeping Chill,
+# and its triggered ability deals 3: its source is a red sorcery card, but not a spell. Bot2 has 15 life.
+
+[Bot1 Deck]
+Black Lotus x3
+Fire Servant
+Painter's Servant
+Tome Scour
+Gut Shot
+Creeping Chill
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fire Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gut Shot.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 23

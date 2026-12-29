@@ -1,0 +1,62 @@
+# Sleight of Mind changes the word "red" of Fire Servant to "blue" (CR 612.2). Psionic Blast then deals 8 to Bot2 and
+# 4 to Bot1, and Lightning Bolt only 3: Bot2 has 9 life, Bot1 16.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Ruby
+Fire Servant
+Sleight of Mind
+Psionic Blast
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fire Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Fire Servant)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Hand.Psionic Blast.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 12
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 9
+Bot1.Life = 16
