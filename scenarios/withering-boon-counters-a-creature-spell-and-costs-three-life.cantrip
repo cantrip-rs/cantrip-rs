@@ -1,0 +1,42 @@
+# Withering Boon {1}{B}: "As an additional cost to cast this spell, pay 3 life. Counter target creature spell." (CR 118.8).
+# Bot2 casts Grizzly Bears on turn 4 with two Forests, and Bot1 answers with Withering Boon on two Swamps. Bot1 pays 3 life as the
+# additional cost, going from 20 to 17, and the Bears are countered into Bot2's graveyard.
+
+[Bot1 Deck]
+Swamp
+Withering Boon
+Swamp
+Swamp
+Swamp x25
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Withering Boon.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Grizzly Bears

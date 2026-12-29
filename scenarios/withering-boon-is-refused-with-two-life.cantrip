@@ -1,0 +1,31 @@
+# Withering Boon {1}{B}: "As an additional cost to cast this spell, pay 3 life. Counter target creature spell." Bot1 has the
+# mana and a creature spell to counter but only 2 life, so it can't pay the cost and can't cast the spell (CR 119.4).
+# Ornithopter resolves.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Withering Boon
+Swamp x24
+
+[Bot2 Deck]
+Ornithopter
+Swamp x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Withering Boon.Cast(Stack.Ornithopter; Cost: short)
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 2
+Bot2.Battlefield.Count = 1
