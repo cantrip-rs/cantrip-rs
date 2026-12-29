@@ -1,0 +1,36 @@
+# Foe-liage: "during your turn" (CR 603.2), so Bot2 playing its Forest on its own turn 2 puts no counter on Foe-liage; it stays a
+# 3/3 with no +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Foe-liage
+Island
+Forest
+Island x20
+[Bot2 Deck]
+Forest
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Foe-liage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Foe-liage.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Foe-liage.Power = 3
