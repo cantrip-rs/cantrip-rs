@@ -1,0 +1,50 @@
+# Hive Mind, three players: Bot1 casts Shock at Bot2, and Bot2, then Bot3, in turn order each put a copy on the stack (CR
+# 101.4, 707.10c). Bot2 aims theirs at Bot1; Bot3 keeps the target. Bot1, who cast it, gets no copy: Bot2 is dealt 2 + 2,
+# Bot1 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hive Mind
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hive Mind.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Target(Bot1)
+Bot3.Target()
+? Stack.Count = 3
+? Stack.Shock#1.Controller = Bot3
+? Stack.Shock#2.Controller = Bot2
+? Stack.Shock#3.Controller = Bot1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16
+Bot3.Life = 20
