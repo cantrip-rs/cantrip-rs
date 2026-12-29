@@ -1,0 +1,55 @@
+# Reciprocate {W} (instant): "Exile target creature that dealt damage to you this turn." Alpine Grizzly attacks on turn 8 and hits Bot1; Memnite stays home and is refused.
+# Bot1 casts Reciprocate in Bot2's end step, the same turn, with one untapped Plains.
+
+[Bot1 Deck]
+Reciprocate
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Memnite
+Alpine Grizzly
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Alpine Grizzly)
+[T8 Bot2.End]
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Reciprocate.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Reciprocate.Cast(Bot2.Battlefield.Alpine Grizzly)
+
+[Expect]
+Stack.Count = 0
+Exile = Alpine Grizzly
+Bot1.Graveyard = Reciprocate
+Bot2.Battlefield.Count = 4

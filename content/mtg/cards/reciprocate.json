@@ -1,0 +1,6 @@
+{
+  "name": "Reciprocate",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature that dealt damage to you this turn."
+}

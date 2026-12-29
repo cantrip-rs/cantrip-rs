@@ -1,0 +1,35 @@
+# "Dealt damage to you this turn": on turn 5 Reciprocate is refused against Bot2's Memnite, which dealt its damage to Bot1 on turn 4, and
+# against Bot1's own Savannah Lions, which dealt damage this turn, but to Bot2.
+
+[Bot1 Deck]
+Gleemox
+Savannah Lions
+Reciprocate
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T5 Bot1.DeclareAttackers]
+? Bot1.Life = 19
+Bot1.Attack(Savannah Lions)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Reciprocate.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Hand.Reciprocate.Cast(Bot1.Battlefield.Savannah Lions)
+
+[Expect]
+Turn = 5
+Exile.Count = 0
