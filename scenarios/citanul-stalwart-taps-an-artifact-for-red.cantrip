@@ -1,0 +1,43 @@
+# Citanul Stalwart: "{T}, Tap an untapped artifact or creature you control: Add one mana of any color." The other permanent here is
+# Sol Ring, an artifact, not a creature. The Stalwart is cast on turn one for {G} from the Forest; Sol Ring is cast on turn three
+# from the Island. On turn five Sol Ring (untapped) is tapped for the cost and the Stalwart adds one red mana.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Citanul Stalwart
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Citanul Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Citanul Stalwart.Activate(Color: Red; Tap: Sol Ring)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Sol Ring.Tapped = true
+Bot1.Battlefield.Citanul Stalwart.Tapped = true
