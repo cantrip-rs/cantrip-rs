@@ -1,0 +1,44 @@
+# Frenzied Raider's trigger is for a boast ability that is activated (CR 702.142a). Fearless Pup's boast is refused on turn 3 when it
+# has not attacked this turn, though Bot1 has mana for {2}{R}; no boast is activated, so the Raider gets no counter and stays 2/2.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Frenzied Raider
+Fearless Pup
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frenzied Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Fearless Pup.Activate
+
+[Expect]
+Bot1.Battlefield.Frenzied Raider.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Frenzied Raider.Power = 2
+Bot1.Battlefield.Fearless Pup.Power = 1

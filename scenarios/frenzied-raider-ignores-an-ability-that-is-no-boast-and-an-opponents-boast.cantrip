@@ -1,0 +1,58 @@
+# Frenzied Raider: "you activate a boast ability". On turn 3 Bot1 activates Chronomaton's ability, which is no boast ability, and only
+# that ability is on the stack. On turn 4 Bot2 attacks with Usher of the Fallen and activates its boast: not Bot1's activation, so again
+# nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Frenzied Raider
+Mox Ruby
+Mox Pearl
+Chronomaton
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Usher of the Fallen
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Frenzied Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chronomaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Usher of the Fallen.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Chronomaton.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronomaton.Counters.PlusOnePlusOne = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Usher of the Fallen > Bot1)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Usher of the Fallen.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Human Warrior Token.Power = 1
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Frenzied Raider.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Frenzied Raider.Power = 2
