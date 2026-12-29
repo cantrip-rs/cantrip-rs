@@ -1,0 +1,6 @@
+{
+  "name": "Withering Boon",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "As an additional cost to cast this spell, pay 3 life.\nCounter target creature spell."
+}
