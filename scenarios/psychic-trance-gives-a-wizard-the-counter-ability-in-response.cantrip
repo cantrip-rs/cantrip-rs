@@ -1,0 +1,55 @@
+# Psychic Trance {2}{U}{U}: "Until end of turn, Wizards you control gain "{T}: Counter target spell."" Azure Mage (a Human Wizard) is cast
+# on turn 1, so it can use {T} on turn 4. Bot2 casts Lightning Bolt at Bot1 on turn 4; Bot1 answers with Psychic Trance, paying with
+# two Islands, Mox Sapphire and Mox Jet. Once Psychic Trance resolves, Azure Mage taps to counter the Bolt, and Bot1 stays at 20.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Azure Mage
+Psychic Trance
+Island x12
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Azure Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychic Trance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Azure Mage.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Psychic Trance
+Bot1.Battlefield.Azure Mage.Tapped = true

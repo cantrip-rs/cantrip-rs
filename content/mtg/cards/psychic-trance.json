@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Trance",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, Wizards you control gain \"{T}: Counter target spell.\""
+}

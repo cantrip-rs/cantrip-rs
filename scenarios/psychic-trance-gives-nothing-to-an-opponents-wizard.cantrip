@@ -1,0 +1,51 @@
+# Psychic Trance {2}{U}{U}: "Until end of turn, Wizards you control gain "{T}: Counter target spell."" Bot2's Azure Mage has
+# been out since turn 2. On turn 4 Bot2 Bolts Bot1 and Bot1's Psychic Trance resolves; the Azure Mage, a Wizard Bot1 doesn't
+# control, can't counter the Bolt. Bot1 goes to 17.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Psychic Trance
+Island x22
+
+[Bot2 Deck]
+Island
+Mox Jet
+Azure Mage
+Mox Ruby
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Azure Mage.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Psychic Trance.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+! Bot2.Battlefield.Azure Mage.Activate(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Graveyard = Psychic Trance
