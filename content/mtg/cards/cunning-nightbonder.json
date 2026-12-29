@@ -1,0 +1,11 @@
+{
+  "name": "Cunning Nightbonder",
+  "manaCost": "{U/B}{U/B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nSpells with flash you cast cost {1} less to cast and can't be countered.",
+  "keywords": [
+    "Flash"
+  ]
+}
