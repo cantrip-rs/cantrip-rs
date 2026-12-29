@@ -1,0 +1,73 @@
+# Renewed Solidarity (CR 205.3m, 707.2, 608.2h): choose Soldier; Soldiers you control get +1/+0; at your end step each Soldier
+# token you control that entered this turn is copied. Turn 3: the two Soldiers from Recruit the Worthy are copied (four) but
+# the Dragon Fodder Goblins aren't, nor Bot1's nontoken Elite Vanguard, a Soldier pumped to 3/1, nor Bot2's Soldier. Turn 5: nothing entered this turn, so nothing more - the copies aren't
+# copied.
+
+[Bot1 Deck]
+Renewed Solidarity
+Black Lotus
+Black Lotus
+Black Lotus
+Recruit the Worthy
+Recruit the Worthy
+Dragon Fodder
+Elite Vanguard
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Recruit the Worthy
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Renewed Solidarity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Soldier)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Recruit the Worthy.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Recruit the Worthy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Recruit the Worthy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+? Bot1.Battlefield.Elite Vanguard.Power = 3
+? Bot1.Battlefield.Soldier Token#4.Power = 2
+? Bot2.Battlefield.Count = 1
+? Bot2.Battlefield.Soldier Token.Power = 1
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Soldier Token#4.Toughness = 1
+Bot1.Battlefield.Goblin Token#1.Power = 1
