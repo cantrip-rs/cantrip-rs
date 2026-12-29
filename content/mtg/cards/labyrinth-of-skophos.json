@@ -1,0 +1,5 @@
+{
+  "name": "Labyrinth of Skophos",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{4}, {T}: Remove target attacking or blocking creature from combat."
+}

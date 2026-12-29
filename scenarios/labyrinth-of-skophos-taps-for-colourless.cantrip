@@ -1,0 +1,17 @@
+# Labyrinth of Skophos: "{T}: Add {C}." (CR 605.1a). Played on turn 1 it taps for {C}.
+
+[Bot1 Deck]
+Labyrinth of Skophos
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Labyrinth of Skophos.Play
+Bot1.Battlefield.Labyrinth of Skophos.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Labyrinth of Skophos.Tapped = true
+Bot1.Life = 20
