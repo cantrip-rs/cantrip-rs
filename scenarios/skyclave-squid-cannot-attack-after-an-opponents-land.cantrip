@@ -1,0 +1,33 @@
+# Skyclave Squid (3/2 defender): landfall is a land its controller plays, so an opponent's land does not let it attack (CR
+# 603.2, 702.3b). Bot2 plays an Island on turn 2; on turn 3 Bot1 passes and the combat step is skipped, since the Squid still
+# has defender and nothing can attack (Bot2 stays at 20).
+
+[Bot1 Deck]
+Black Lotus
+Skyclave Squid
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Skyclave Squid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Skyclave Squid.Keywords = Defender
