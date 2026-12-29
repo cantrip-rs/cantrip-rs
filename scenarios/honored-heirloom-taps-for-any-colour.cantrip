@@ -1,0 +1,27 @@
+# Honored Heirloom: "{T}: Add one mana of any color." (CR 605.1a, 106.1a). Black Lotus pays its {3} for three red mana; on turn 3 the
+# Heirloom taps for blue.
+
+[Bot1 Deck]
+Black Lotus
+Honored Heirloom
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Honored Heirloom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Honored Heirloom.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Honored Heirloom.Tapped = true
+Bot1.Battlefield.Black Lotus = (absent)
+Bot1.Life = 20

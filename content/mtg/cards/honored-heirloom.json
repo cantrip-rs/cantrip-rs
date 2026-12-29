@@ -1,0 +1,6 @@
+{
+  "name": "Honored Heirloom",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add one mana of any color.\n{2}, {T}: Exile target card from a graveyard."
+}
