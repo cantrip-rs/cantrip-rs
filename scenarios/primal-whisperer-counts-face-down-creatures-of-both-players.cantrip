@@ -1,0 +1,53 @@
+# CR 613.4c, 708.2a. Primal Whisperer is 2/2 alone, 4/4 with Bot1's face-down Whipcorder, 6/6 with Bot2's face-down
+# Riptide Pilferer too; Bot2's face-up Memnite does not count. When the Whipcorder is turned face up it is 4/4.
+
+[Bot1 Deck]
+Primal Whisperer
+Whipcorder
+Black Lotus x2
+Mox Emerald
+Mox Pearl
+Forest
+Island x13
+
+[Bot2 Deck]
+Riptide Pilferer
+Black Lotus
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Primal Whisperer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Primal Whisperer.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Whipcorder.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Primal Whisperer.Power = 4
+? Bot1.Battlefield.Primal Whisperer.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Riptide Pilferer.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Primal Whisperer.Power = 6
+? Bot1.Battlefield.Primal Whisperer.Toughness = 6
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Bot1.Battlefield.Primal Whisperer.Power = 4
+Bot1.Battlefield.Primal Whisperer.Toughness = 4

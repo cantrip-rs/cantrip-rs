@@ -1,0 +1,41 @@
+# CR 613.4b, 613.4c. Diminish gives Primal Whisperer base power and toughness 1/1 until end of turn. Its own +2/+2 for
+# the one face-down creature is applied after that: 3/3.
+
+[Bot1 Deck]
+Primal Whisperer
+Whipcorder
+Black Lotus x2
+Mox Emerald
+Diminish
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Primal Whisperer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Primal Whisperer.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Whipcorder.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Diminish.Cast(Bot1.Battlefield.Primal Whisperer)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Primal Whisperer.Power = 3
+Bot1.Battlefield.Primal Whisperer.Toughness = 3
