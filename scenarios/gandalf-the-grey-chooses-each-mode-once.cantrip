@@ -1,0 +1,86 @@
+# Gandalf the Grey: "choose one that hasn't been chosen". On turn 3 Bot1 casts Ancestral Recall and copies it (six cards), then
+# a Lightning Bolt and taps Bot2's Gleemox: the copy mode isn't offered again; then a second Bolt and 3 damage; then Shock, when
+# only the last mode is left, and Gandalf goes on top of the library.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Gandalf the Grey
+Ancestral Recall
+Lightning Bolt
+Lightning Bolt
+Gleemox x4
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Gandalf the Grey.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Modes(Copy target instant)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Modes(Copy target instant)
+Bot1.Modes(tap or untap target permanent)
+Bot1.Target(Bot2.Battlefield.Gleemox)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Gleemox.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Modes(tap or untap target permanent)
+Bot1.Modes(3 damage to each opponent)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gandalf the Grey = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 9
+Bot1.Hand.Gandalf the Grey = (absent)
+Bot1.Graveyard.Gandalf the Grey = (absent)

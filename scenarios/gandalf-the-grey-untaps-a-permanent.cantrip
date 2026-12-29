@@ -1,0 +1,41 @@
+# Gandalf the Grey, first mode: "You may tap or untap target permanent." Gandalf has attacked, and Bot1 untaps it with the
+# ability.
+
+[Bot1 Deck]
+Gleemox x5
+Gandalf the Grey
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Gandalf the Grey.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gandalf the Grey > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Modes(tap or untap target permanent)
+Bot1.Target(Bot1.Battlefield.Gandalf the Grey)
+? Bot1.Battlefield.Gandalf the Grey.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gandalf the Grey.Tapped = false
+Bot2.Life = 15

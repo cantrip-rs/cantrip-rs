@@ -1,0 +1,68 @@
+# Gandalf the Grey, "If Gandalf the Grey leaves the battlefield (possibly because of the fourth mode of its ability) and then
+# returns to the battlefield later, it will be a new object with no memory of the modes chosen when it was last on the
+# battlefield." (2023-06-16). Bot1 chooses the damage and then the library, draws Gandalf, casts it again and chooses the damage
+# again.
+
+[Bot1 Deck]
+Gleemox x5
+Gandalf the Grey
+Shock
+Shock
+Island
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Gandalf the Grey.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Modes(3 damage to each opponent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+! Bot1.Modes(3 damage to each opponent)
+Bot1.Modes(top of its owner's library)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+? Bot1.Battlefield.Count = 5
+[T5 Bot1.Main1]
+? Bot1.Hand = Gandalf the Grey
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Gandalf the Grey.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Modes(3 damage to each opponent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.Gandalf the Grey.Power = 3
