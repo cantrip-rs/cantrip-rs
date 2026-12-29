@@ -1,0 +1,50 @@
+# Keeper of Fables: one card when one or more non-Human creatures you control deal combat damage to a player. Glory Seeker (a
+# Human) alone draws nothing; Grizzly Bears and Keeper of Fables together draw one card, not two.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Keeper of Fables
+Grizzly Bears
+Glory Seeker
+Black Lotus
+Black Lotus
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Keeper of Fables.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glory Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Glory Seeker > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Grizzly Bears > Bot2; Keeper of Fables > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Hand.Count = 3

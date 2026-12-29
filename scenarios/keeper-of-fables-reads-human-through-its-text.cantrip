@@ -1,0 +1,54 @@
+# Keeper of Fables reads "non-Human" through its text: after Artificial Evolution turns Human into Bear, Grizzly Bears (a Bear)
+# dealing combat damage draws nothing and Avacyn's Pilgrim (a Human) does.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Keeper of Fables
+Grizzly Bears
+Avacyn's Pilgrim
+Black Lotus
+Island
+Artificial Evolution
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Keeper of Fables.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Avacyn's Pilgrim.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Keeper of Fables)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Bear)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Avacyn's Pilgrim > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 2

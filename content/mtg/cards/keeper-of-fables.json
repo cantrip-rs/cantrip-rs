@@ -1,0 +1,8 @@
+{
+  "name": "Keeper of Fables",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Cat",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Whenever one or more non-Human creatures you control deal combat damage to a player, draw a card."
+}
