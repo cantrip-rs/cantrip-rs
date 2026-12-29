@@ -1,0 +1,12 @@
+{
+  "name": "Kabira Takedown",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Kabira Takedown deals damage equal to the number of creatures you control to target creature or planeswalker.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Kabira Plateau",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {W}."
+  }
+}
