@@ -1,0 +1,9 @@
+{
+  "name": "Wreak Havoc",
+  "manaCost": "{2}{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "This spell can't be countered.\nDestroy target artifact or land.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}

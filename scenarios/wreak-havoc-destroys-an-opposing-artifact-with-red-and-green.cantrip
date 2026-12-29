@@ -1,0 +1,54 @@
+# Wreak Havoc: "This spell can't be countered. Destroy target artifact or land." Costs {2}{R}{G}. On turn three Bot1 pays with Mox Ruby (R), Mox Emerald (G),
+# Mox Pearl and Mox Jet (generic) and destroys Bot2's Mox Jet, an artifact (CR 701.8a, 202.1a).
+
+[Bot1 Deck]
+Wreak Havoc
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Savannah Lions
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wreak Havoc.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard = Mox Jet
+Bot2.Battlefield = Plains; Savannah Lions
+Bot1.Graveyard = Wreak Havoc
