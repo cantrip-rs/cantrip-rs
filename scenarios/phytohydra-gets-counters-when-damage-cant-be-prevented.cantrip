@@ -1,0 +1,47 @@
+# Phytohydra replaces damage and does not prevent it (the ruling; CR 614.1a): after Flaring Pain ("Damage can't be prevented
+# this turn.") Lightning Bolt still puts three counters on it and deals it no damage.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 5; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Phytohydra
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Flaring Pain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Phytohydra.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Flaring Pain.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phytohydra)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Phytohydra.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Phytohydra.Damage = 0
