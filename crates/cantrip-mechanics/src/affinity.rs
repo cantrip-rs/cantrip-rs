@@ -1,7 +1,8 @@
-//! Affinity (CR 702.41a): affinity for artifacts (Emry, Lurker of the Loch and Thoughtcast, and Sami, Wildcat Captain's spells you cast) and for a basic land type
-//! (Sapling Nursery's Forests), a creature type (Scales of Shale's Lizards), creatures (Witherbloom, the Balancer) and
-//! artifact creatures (Borg Cube, Urza, Chief Artificer), outlaws (Hellspur Brute), planeswalkers (Tomik, Wielder of Law) and Auras
-//! (the enchantment spells of Pearl-Ear, Imperial Advisor's controller).
+//! Affinity (CR 702.41a): affinity for artifacts (Emry, Lurker of the Loch and Thoughtcast, and Sami, Wildcat Captain's spells you
+//! cast) and for a basic land type (Sapling Nursery's Forests), a creature type (Scales of Shale's Lizards), creatures (Witherbloom,
+//! the Balancer) and artifact creatures (Borg Cube, Urza, Chief Artificer), outlaws (Hellspur Brute), planeswalkers (Tomik, Wielder
+//! of Law), enchantments (Brine Giant), Equipment (Rebel Salvo) and Auras (the enchantment spells of Pearl-Ear, Imperial Advisor's
+//! controller).
 
 use cantrip_api::*;
 
@@ -34,6 +35,18 @@ pub fn for_artifact_creatures(q: &dyn Query, _: ObjectId, player: PlayerId, _: C
         let c = q.chars(id);
         c.is(CardType::Artifact) && c.is(CardType::Creature)
     })
+}
+
+/// "Affinity for enchantments" (CR 702.41a): this spell costs {1} less to cast for each enchantment you control. Brine Giant
+/// and Sky-Blessed Samurai print it.
+pub fn for_enchantments(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    less_for_each_permanent(q, player, |id| q.chars(id).is(CardType::Enchantment))
+}
+
+/// "Affinity for Equipment" (CR 702.41a): this spell costs {1} less to cast for each Equipment you control. Oxidda Finisher,
+/// Rebel Salvo, Goldwardens' Gambit and Nahiri, Forged in Fury print it.
+pub fn for_equipment(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    less_for_each_permanent(q, player, |id| q.chars(id).has_subtype(Subtype::Equipment))
 }
 
 /// "Affinity for [basic land type]es" (CR 702.41a): this spell costs {1} less to cast for each land of that type you control,
