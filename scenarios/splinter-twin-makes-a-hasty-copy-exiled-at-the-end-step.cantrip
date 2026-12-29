@@ -1,0 +1,37 @@
+# Splinter Twin on Memnite: tapped, it makes a token copy with haste that attacks at once (CR 707.9a), without the Aura's
+# ability, which is no copiable value (CR 707.2), and is exiled at the beginning of the next end step (CR 603.7).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Memnite
+Splinter Twin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Splinter Twin.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Tapped = true
+? Bot1.Battlefield.Memnite#2.Token = true
+? Bot1.Battlefield.Memnite#2.Keywords = Haste
+! Bot1.Battlefield.Memnite#2.Activate
+Bot1.Attack(Memnite#2 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Token = (absent)
+Bot1.Battlefield.Memnite#2 = (absent)
+Exile.Count = 0
