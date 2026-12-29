@@ -1,0 +1,62 @@
+# Millicent, Restless Revenant's trigger (CR 603.2) fires when another nontoken Spirit you control dies. Turn 5: Spectral Sailor (1/1 flying
+# Spirit, Bot1's) attacks Bot2; Bot2's own Spectral Sailor (also a flyer, cast on turn 2) blocks. Both 1/1s die; Bot1's Sailor is a nontoken
+# Spirit dying, so Millicent makes a 1/1 white flying Spirit token. No combat damage reaches Bot2: it stays at 20.
+
+[Bot1 Deck]
+Spectral Sailor
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Millicent, Restless Revenant
+Island
+Plains
+Island x18
+
+[Bot2 Deck]
+Spectral Sailor
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Millicent, Restless Revenant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Spectral Sailor > Bot2)
+Bot2.Block(Spectral Sailor > Spectral Sailor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying
