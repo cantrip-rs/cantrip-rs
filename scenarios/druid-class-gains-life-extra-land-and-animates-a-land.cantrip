@@ -1,0 +1,80 @@
+# Druid Class: landfall gains 1 life. A second land is refused at level 1 and played at level 2. At level 3 the Forest becomes a
+# hasty creature whose power and toughness are the number of lands Bot1 controls, changing as more enter.
+# Taken by Bot2 with Act of Treason, it counts the lands Bot2 controls: itself alone.
+
+[Bot1 Deck]
+Gleemox x4
+Druid Class
+Forest
+Mountain
+Plains
+Island
+Island x12
+
+[Bot2 Deck]
+Gleemox x3
+Act of Treason
+Island x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Druid Class.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+! Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Druid Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Druid Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 2
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 3
+? Bot1.Battlefield.Forest.Toughness = 3
+? Bot1.Battlefield.Forest.Keywords = Haste
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 23
+Bot2.Battlefield.Forest.Types = Land; Creature
+Bot2.Battlefield.Forest.Power = 1
+Bot2.Battlefield.Forest.Toughness = 1
