@@ -1,0 +1,89 @@
+# Sultai Charm. "Destroy target monocolored creature": Ornithopter (colorless) and Watchwolf (two colors) are refused, the
+# Grizzly Bears dies. The second Charm destroys a Sol Ring; the third draws two cards, then discards the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Sultai Charm
+Sultai Charm
+Sultai Charm
+Black Lotus
+Black Lotus
+Memnite
+Island x3
+Forest
+Forest
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Watchwolf
+Ornithopter
+Sol Ring
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sultai Charm.Cast
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Watchwolf)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+Bot1.Hand.Sultai Charm.Cast
+Bot1.Modes(2)
+Bot1.Target(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Sol Ring.Colors.Count = 0
+Bot1.Hand.Sultai Charm.Cast
+Bot1.Modes(3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Graveyard.Memnite.Power = 1
+Bot2.Battlefield = Mox Emerald; Mox Pearl; Ornithopter; Watchwolf

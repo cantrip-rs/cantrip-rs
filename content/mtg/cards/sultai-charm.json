@@ -1,0 +1,6 @@
+{
+  "name": "Sultai Charm",
+  "manaCost": "{B}{G}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Destroy target monocolored creature.\n• Destroy target artifact or enchantment.\n• Draw two cards, then discard a card."
+}
