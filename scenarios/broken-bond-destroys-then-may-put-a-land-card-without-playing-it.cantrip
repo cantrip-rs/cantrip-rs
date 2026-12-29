@@ -1,0 +1,64 @@
+# Broken Bond: "Destroy target artifact or enchantment. You may put a land card from your hand onto the battlefield." (CR 701.8a,
+# 305.4.) Bot1 has played its land this turn. The first Bond destroys Bot2's Mox Ruby and puts a Forest (not the Black Lotus) from
+# hand. The second destroys Bot2's Mox Jet and Bot1 declines, a Plains in hand. The third targets Bot1's own Black Lotus, which Bot1
+# sacrifices for mana in response: the target is illegal, so nothing is asked and the Plains stays in hand (CR 608.2b).
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Pearl
+Broken Bond
+Black Lotus
+Forest
+Plains
+Broken Bond
+Broken Bond
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Broken Bond.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Broken Bond.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand = Black Lotus; Broken Bond; Plains
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Broken Bond.Cast(Black Lotus)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield = Forest; Island; Mox Emerald; Mox Pearl
+Bot1.Hand = Island; Plains
+Bot1.Graveyard.Count = 4
