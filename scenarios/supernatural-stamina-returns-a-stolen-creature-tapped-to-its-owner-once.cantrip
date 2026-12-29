@@ -1,0 +1,62 @@
+# Supernatural Stamina on a creature taken with Act of Treason: +2/+0, and when it dies it comes back tapped under its owner's
+# control (CR 110.2a). The returned creature is a new object, so a second death that same turn leaves it in the graveyard (the
+# ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Act of Treason
+Supernatural Stamina
+Lightning Bolt
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Supernatural Stamina.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield = Mox Emerald; Forest
