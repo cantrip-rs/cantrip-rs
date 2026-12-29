@@ -1,0 +1,46 @@
+# Sunspring Expedition: one Island per turn for three turns gives three quest counters; then the sacrifice ability (cost: remove
+# three counters and sacrifice it, no mana) gains Bot1 8 life, 20 to 28 (CR 701.21a). The enchantment is in Bot1's graveyard
+# afterwards.
+
+[Bot1 Deck]
+Mox Pearl
+Sunspring Expedition
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sunspring Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Sunspring Expedition.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Sunspring Expedition.Counters.Quest = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Sunspring Expedition.Counters.Quest = 3
+Bot1.Battlefield.Sunspring Expedition.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 28
+Bot1.Graveyard = Sunspring Expedition
