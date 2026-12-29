@@ -1,0 +1,6 @@
+{
+  "name": "Zendikar's Roil",
+  "manaCost": "{3}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Landfall — Whenever a land you control enters, create a 2/2 green Elemental creature token."
+}
