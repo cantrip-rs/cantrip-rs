@@ -1,0 +1,42 @@
+# CR 205.3m, 308.2, 602.2b. "Sacrifice a Wizard" is not limited to creatures: Bot1 sacrifices Diviner's Wand, a Kindred
+# Artifact with the types Wizard and Equipment, and keeps the Prodigy. Bot2's Ornithopter is countered.
+
+[Bot1 Deck]
+Voidmage Prodigy
+Diviner's Wand
+Black Lotus x3
+Mox Sapphire
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Voidmage Prodigy.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Diviner's Wand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Voidmage Prodigy.Activate(Stack.Ornithopter)
+Bot1.Choose(Diviner's Wand)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Diviner's Wand = (absent)
+Bot1.Battlefield.Voidmage Prodigy.Power = 2

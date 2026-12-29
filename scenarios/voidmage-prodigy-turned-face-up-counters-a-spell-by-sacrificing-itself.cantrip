@@ -1,0 +1,57 @@
+# Voidmage Prodigy (Morph {U}; "{U}{U}, Sacrifice a Wizard: Counter target spell"; a 2/1 Wizard). Cast face down on turn 1 with Black Lotus, and turned face
+# up on turn 3 for {U} with Mox Sapphire. Its own counter ability costs {U}{U} from the two Islands, which stay untapped through turn 4, when Bot2 casts
+# Memnite. Bot1 sacrifices the Prodigy itself (the only Wizard it controls) to counter the Memnite, which goes to Bot2's graveyard, and the Prodigy goes to
+# Bot1's graveyard with Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Voidmage Prodigy
+Island
+Island
+Plains
+Plains
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Voidmage Prodigy.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Voidmage Prodigy.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Voidmage Prodigy.Activate(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Voidmage Prodigy = (absent)
+? Bot1.Graveyard = Voidmage Prodigy; Black Lotus
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Voidmage Prodigy; Black Lotus
+Bot1.Battlefield.Voidmage Prodigy = (absent)
