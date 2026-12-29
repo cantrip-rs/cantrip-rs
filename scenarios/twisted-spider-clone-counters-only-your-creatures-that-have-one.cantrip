@@ -1,0 +1,68 @@
+# Twisted Spider-Clone (4/4, {3}{G}): "When this creature enters, put a +1/+1 counter on each creature you control with a +1/+1 counter on
+# it." Bot1 casts five moxen and an Ornithopter on turn 1; Bot2's Ornithopter arrives on turn 2. On turn 3 Bot1 casts Angelic
+# Quartermaster, whose counter goes on Bot1's Ornithopter and Bot2's Ornithopter. On turn 5 the Clone (drawn that turn) enters: Bot1's
+# Ornithopter, which has a counter, gets a second. Bot2's Ornithopter is Bot2's, so it stays at one. The Quartermaster has no counter and
+# the Clone itself is not affected.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gleemox
+Angelic Quartermaster
+Ornithopter
+Plains
+Twisted Spider-Clone
+Plains x11
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Angelic Quartermaster.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Twisted Spider-Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Angelic Quartermaster.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Angelic Quartermaster.Power = 3
+Bot1.Battlefield.Twisted Spider-Clone.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Twisted Spider-Clone.Power = 4

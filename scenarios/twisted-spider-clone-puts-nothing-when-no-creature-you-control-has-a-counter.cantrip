@@ -1,0 +1,56 @@
+# Twisted Spider-Clone (4/4, {3}{G}): "When this creature enters, put a +1/+1 counter on each creature you control with a +1/+1 counter on
+# it." No creature of Bot1's has a counter when the Clone enters on turn 5, so the trigger puts nothing anywhere. Bot1 casts the Clone
+# with Mox Pearl, Mox Sapphire, Mox Jet and Gleemox (Green), leaving Mox Ruby untapped. Bot2's Ornithopter has no counter either.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gleemox
+Angelic Quartermaster
+Ornithopter
+Plains
+Twisted Spider-Clone
+Plains x11
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Twisted Spider-Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Twisted Spider-Clone.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Twisted Spider-Clone.Power = 4
