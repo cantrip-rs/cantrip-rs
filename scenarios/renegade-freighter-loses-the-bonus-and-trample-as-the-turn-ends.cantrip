@@ -1,0 +1,47 @@
+# Renegade Freighter, "gets +1/+1 and gains trample until end of turn": blocked by Ornithopter (toughness 2) it is 5/4 and tramples for 3.
+# Crewed again on turn 5 and not attacking, it is 4/3 without trample.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Renegade Freighter
+Memnite
+Universal Automaton
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Renegade Freighter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Renegade Freighter.Activate(Ability: Crew)
+Bot1.Choose(Memnite; Universal Automaton)
+[Bot1.BeginCombat]
+Bot1.Attack(Renegade Freighter > Bot2)
+Bot2.Block(Ornithopter > Renegade Freighter)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Renegade Freighter.Keywords = Trample
+[T5 Bot1.Main1]
+Bot1.Battlefield.Renegade Freighter.Activate(Ability: Crew)
+Bot1.Choose(Memnite; Universal Automaton)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Renegade Freighter.Power = 4
+Bot1.Battlefield.Renegade Freighter.Toughness = 3
+Bot1.Battlefield.Renegade Freighter.Keywords = (absent)
