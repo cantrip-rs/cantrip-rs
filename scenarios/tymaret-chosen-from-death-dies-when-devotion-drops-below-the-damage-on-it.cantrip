@@ -1,0 +1,47 @@
+# Tymaret, Chosen from Death's toughness is Bot1's devotion to black: three with its own {B}{B} and Muck Rats' {B}.
+# Shock's 2 damage does not kill it. A second Shock kills Muck Rats, the toughness is 2, and the 2 damage marked on
+# Tymaret is lethal (CR 704.5g).
+
+[Bot1 Deck]
+Black Lotus
+Tymaret, Chosen from Death
+Muck Rats
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tymaret, Chosen from Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Muck Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Tymaret, Chosen from Death)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tymaret, Chosen from Death.Damage = 2
+? Bot1.Battlefield.Tymaret, Chosen from Death.Toughness = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Muck Rats)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,54 @@
+# Tymaret, Chosen from Death: "Exile up to two target cards from graveyards." Zero targets is a legal choice of "up to two": Bot1 activates
+# {1}{B} with no target chosen, nothing is exiled, and Bot1 gains no life (20 stays 20).
+# Bot1 has a Blood Pet in its graveyard as a decoy that the activation does not touch.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Tymaret, Chosen from Death
+Blood Pet
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Blood Pet
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tymaret, Chosen from Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Blood Pet.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Blood Pet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Blood Pet.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Tymaret, Chosen from Death.Activate(Ability: {1}{B})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 1

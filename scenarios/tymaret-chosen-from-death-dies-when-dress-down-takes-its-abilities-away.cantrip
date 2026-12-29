@@ -1,0 +1,45 @@
+# Tymaret's printed toughness is 0 and its toughness is its black devotion (CR 208.2a). Dress Down removes that ability (layer 6,
+# CR 604.3), leaving a 2/0 that dies to state-based actions (CR 704.5f). Black Lotus and a Swamp pay Tymaret on turn one (its own
+# {B}{B}), Mox Sapphire and a Swamp pay Dress Down on turn three, and Tymaret and the Lotus are both in the graveyard after it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Tymaret, Chosen from Death
+Mox Sapphire
+Dress Down
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tymaret, Chosen from Death.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Dress Down.Types = Enchantment
