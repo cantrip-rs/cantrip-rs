@@ -1,0 +1,69 @@
+# Bitter Downfall {3}{B}, {3} less if its target was dealt damage this turn (CR 601.2f, 120.2). Bot1's Prodigal Sorcerer pings
+# Bot2's Rumbling Baloth on turn 5 and its Hill Giant on turn 7. On turn 7 one black mana is not enough for the Baloth,
+# damaged only on an earlier turn, but destroys the Giant, and Bot2 loses 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Prodigal Sorcerer
+Bitter Downfall
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Rumbling Baloth
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Rumbling Baloth.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2.Battlefield.Rumbling Baloth)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bitter Downfall.Cast(Bot2.Battlefield.Rumbling Baloth)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Bitter Downfall.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Rumbling Baloth.Damage = 0
+Bot2.Battlefield.Hill Giant = (absent)
+Bot1.Graveyard = Bitter Downfall; Black Lotus

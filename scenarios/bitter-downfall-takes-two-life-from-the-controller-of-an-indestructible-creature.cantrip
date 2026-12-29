@@ -1,0 +1,40 @@
+# Bot1 takes Bot2's Darksteel Myr with Act of Treason and aims Bitter Downfall at it: it is not destroyed, and Bot1 - its
+# controller, not its owner - loses 2 life all the same (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Act of Treason
+Bitter Downfall
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bitter Downfall.Cast(Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Darksteel Myr.Power = 0

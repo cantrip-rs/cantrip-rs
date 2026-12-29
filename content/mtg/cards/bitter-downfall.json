@@ -1,0 +1,6 @@
+{
+  "name": "Bitter Downfall",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "This spell costs {3} less to cast if it targets a creature that was dealt damage this turn.\nDestroy target creature. Its controller loses 2 life."
+}
