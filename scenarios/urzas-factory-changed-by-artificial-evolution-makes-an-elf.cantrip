@@ -1,0 +1,47 @@
+# Artificial Evolution changes Assembly-Worker to Elf in Urza's Factory's text (CR 612.2, 612.2a), so on turn 3 it creates a
+# 2/2 colorless Elf artifact creature token.
+
+[Bot1 Deck]
+Urza's Factory
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Urza's Factory.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Urza's Factory)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assembly-Worker)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Urza's Factory.Activate(Ability: {7}, {T})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Elf Token.Types = Artifact; Creature
+Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Battlefield.Elf Token.Power = 2
+Bot1.Battlefield.Elf Token.Toughness = 2

@@ -1,0 +1,56 @@
+# Urza's Factory's "{7}, {T}: Create a 2/2 colorless Assembly-Worker artifact creature token." (CR 111.1): on turn 3 three
+# Moxes and Black Lotus are six mana, one short, and it is refused. On turn 5 four Moxes and a second Lotus make seven, and
+# one token is created.
+
+[Bot1 Deck]
+Urza's Factory
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Urza's Factory.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Urza's Factory.Activate(Ability: {7}, {T}; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Urza's Factory.Activate(Ability: {7}, {T})
+? Bot1.Mana =
+? Bot1.Battlefield.Urza's Factory.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Assembly-Worker Token.Types = Artifact; Creature
+Bot1.Battlefield.Assembly-Worker Token.Subtypes = Assembly-Worker
+Bot1.Battlefield.Assembly-Worker Token.Colors = (absent)
+Bot1.Battlefield.Assembly-Worker Token.Power = 2
+Bot1.Battlefield.Assembly-Worker Token.Toughness = 2
+Bot1.Battlefield.Assembly-Worker Token.Tapped = false
