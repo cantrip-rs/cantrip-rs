@@ -1,0 +1,48 @@
+# Skyfisher Spider: "When this creature dies, you may gain 1 life for each creature card in your graveyard. If you do, exile this
+# card from your graveyard" (CR 603.10a, 118.4). Turn 1 Bot1 casts the Spider from four Moxen and declines its entering sacrifice;
+# Turn 2 Bot2's Lightning Bolt kills it. The only creature card in Bot1's graveyard is the Spider itself, so Bot1 gains 1 life and
+# the card is exiled rather than left there.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Skyfisher Spider
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skyfisher Spider.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Skyfisher Spider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 21
+? Bot1.Graveyard =
+? Bot2.Battlefield = Mountain
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard =
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Mountain
