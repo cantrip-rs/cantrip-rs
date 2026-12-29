@@ -1,0 +1,35 @@
+# Strength of Unity: on Bot1's Memnite (1/1) with a Tundra, two basic land types, it makes a 3/3. A Bayou played on turn 3 makes four types and a 5/5.
+
+[Bot1 Deck]
+Strength of Unity
+Memnite
+Tundra
+Bayou
+Mox Pearl
+Mox Jet
+Mox Ruby
+Memnite x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Hand.Strength of Unity.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 5
