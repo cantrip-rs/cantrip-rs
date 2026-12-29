@@ -1,0 +1,53 @@
+# Titania's Boon ({3}{G}): "Put a +1/+1 counter on each creature you control." (CR 122.1a). Bot1 has two Memnites and Bot2 has an
+# Ornithopter. Both Memnites get one counter (2/2); the Ornithopter is not "you control" for Bot1, so it stays 0/2 with no counter.
+# Emerald pays the green pip; the four Moxen pay {3}{G} and the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Memnite
+Memnite
+Titania's Boon
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Titania's Boon.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 2
+Bot1.Battlefield.Memnite#1.Toughness = 2
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#2.Power = 2
+Bot1.Battlefield.Memnite#2.Toughness = 2
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Titania's Boon
