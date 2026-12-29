@@ -1,0 +1,48 @@
+# Commune with Dinosaurs: from the top five (Grizzly Bears, Frenzied Raptor, Forest, Lightning Bolt, Plains) a Dinosaur or land
+# card may be taken: not the Bears. The rest go to the bottom in the order chosen. The second Commune declines.
+
+[Bot1 Deck]
+Forest
+Commune with Dinosaurs
+Commune with Dinosaurs
+Mox Emerald
+Island
+Island
+Island
+Grizzly Bears
+Frenzied Raptor
+Forest
+Lightning Bolt
+Plains
+Island
+Hill Giant
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Commune with Dinosaurs.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Frenzied Raptor; Forest)
+Bot1.Choose(Frenzied Raptor)
+Bot1.Arrange(Plains; Grizzly Bears; Forest; Lightning Bolt)
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Commune with Dinosaurs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Arrange(Island; Hill Giant; Swamp; Mountain; Island)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Frenzied Raptor
+Bot1.Revealed = Frenzied Raptor

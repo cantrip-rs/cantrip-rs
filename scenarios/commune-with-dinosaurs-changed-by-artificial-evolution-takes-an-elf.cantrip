@@ -1,0 +1,39 @@
+# Commune with Dinosaurs under Artificial Evolution (CR 612.2): "Dinosaur or land" is "Elf or land", so an Elf may be taken and a
+# Dinosaur may not.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Commune with Dinosaurs
+Artificial Evolution
+Island
+Island
+Island
+Frenzied Raptor
+Elvish Ranger
+Lightning Bolt
+Hill Giant
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Commune with Dinosaurs.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Commune with Dinosaurs)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Frenzied Raptor)
+Bot1.Choose(Elvish Ranger)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Elvish Ranger
