@@ -1,0 +1,54 @@
+# Copper-Leaf Angel (2/2 Flying, {5}): "{T}, Sacrifice X lands: Put X +1/+1 counters on this creature." On turn 1 Bot1 pays {5}
+# with Black Lotus (GGG) and three Moxen. On turn 3 Bot1 has an Island and a Swamp (played that turn) and sacrifices both as X = 2:
+# the Angel gets two counters (4/4), is tapped, and keeps Flying. Black Lotus, Island and Swamp are in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Copper-Leaf Angel
+Island
+Island
+Swamp
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Copper-Leaf Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Copper-Leaf Angel.Activate(X: 2)
+Bot1.Choose(Island; Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Copper-Leaf Angel; Mox Emerald; Mox Jet; Mox Pearl
+Bot1.Battlefield.Copper-Leaf Angel.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Copper-Leaf Angel.Power = 4
+Bot1.Battlefield.Copper-Leaf Angel.Toughness = 4
+Bot1.Battlefield.Copper-Leaf Angel.Tapped = true
+Bot1.Battlefield.Copper-Leaf Angel.Keywords = Flying
+Bot1.Graveyard.Count = 3
