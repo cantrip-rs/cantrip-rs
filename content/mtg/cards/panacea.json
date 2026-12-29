@@ -1,0 +1,6 @@
+{
+  "name": "Panacea",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{X}{X}, {T}: Prevent the next X damage that would be dealt to any target this turn."
+}
