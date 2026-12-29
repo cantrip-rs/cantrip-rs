@@ -1,0 +1,6 @@
+{
+  "name": "Bladebrand",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gains deathtouch until end of turn.\nDraw a card."
+}
