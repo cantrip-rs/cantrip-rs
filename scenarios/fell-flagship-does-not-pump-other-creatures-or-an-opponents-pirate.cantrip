@@ -1,0 +1,38 @@
+# Fell Flagship, "Pirates you control get +1/+0": Bot1's Universal Automaton (1/1, every creature type) is 2/1. Its Memnite, no
+# Pirate, and Bot2's Universal Automaton stay 1/1.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Fell Flagship
+Universal Automaton
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Universal Automaton
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fell Flagship.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Universal Automaton.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Universal Automaton.Power = 2
+Bot1.Battlefield.Universal Automaton.Toughness = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Universal Automaton.Power = 1
