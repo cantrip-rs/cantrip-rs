@@ -1,0 +1,57 @@
+# Larceny ({3}{B}{B}): whenever a creature you control deals combat damage to a player, that player discards a card. Bot1 casts
+# Vampire Hounds (a non-artifact creature) on turn 1 with three Moxen; on turn 3 five Moxen pay
+# for Larceny and Hounds attacks. Bot2's hand has one Plains among Islands, so Bot2 must choose the Plains (not a random card).
+# Bot2 draws to eight on turn 2 and plays an Island first, so its cleanup keeps seven (CR 514.1, no discard there); Larceny leaves six.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Vampire Hounds
+Larceny
+Island x30
+
+[Bot2 Deck]
+Plains
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Vampire Hounds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Larceny.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire Hounds > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Plains)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Plains
