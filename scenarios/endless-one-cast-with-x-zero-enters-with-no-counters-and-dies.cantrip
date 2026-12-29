@@ -1,0 +1,18 @@
+# Endless One ({X}): "This creature enters with X +1/+1 counters on it." (CR 614.1c, 122.1, 107.3). Cast with X = 0 it enters with no
+# counters, is a 0/0 and is put into the graveyard as a state-based action (CR 704.5f).
+
+[Bot1 Deck]
+Endless One
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Endless One.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Endless One

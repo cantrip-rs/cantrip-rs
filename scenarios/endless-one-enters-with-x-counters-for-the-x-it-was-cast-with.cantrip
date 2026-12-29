@@ -1,0 +1,27 @@
+# Endless One ({X}): "This creature enters with X +1/+1 counters on it." (CR 614.1c, 122.1, 107.3). Cast with X = 2 on turn 1, paid by two
+# Moxen; it enters as a 2/2 with two counters. The pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Endless One
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Endless One.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Endless One.Power = 2
+Bot1.Battlefield.Endless One.Toughness = 2
+Bot1.Battlefield.Endless One.Counters.PlusOnePlusOne = 2
