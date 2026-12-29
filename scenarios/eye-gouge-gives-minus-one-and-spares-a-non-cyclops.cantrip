@@ -1,0 +1,40 @@
+# Eye Gouge: "Target creature gets -1/-1 until end of turn. If it's a Cyclops, destroy it." Bot2's Grizzly Bears (2/2) is not a Cyclops, so
+# it gets -1/-1 and survives as a 1/1 for the rest of the turn.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Eye Gouge
+Island x30
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eye Gouge.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Turn = 3

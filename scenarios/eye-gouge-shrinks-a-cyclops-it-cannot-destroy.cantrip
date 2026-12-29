@@ -1,0 +1,44 @@
+# Ruling on Eye Gouge: "If the target creature is a Cyclops, it will get -1/-1 before it's destroyed." Boros Charm has made Bot2's
+# Bloodrock Cyclops (3/3) indestructible: it stays, as a 2/2.
+
+[Bot1 Deck]
+Mox Jet
+Eye Gouge
+Island x30
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Black Lotus
+Bloodrock Cyclops
+Boros Charm
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Bloodrock Cyclops.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eye Gouge.Cast(Bot2.Battlefield.Bloodrock Cyclops)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Boros Charm.Cast
+Bot2.Modes(2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Bloodrock Cyclops.Power = 2
+Bot2.Battlefield.Bloodrock Cyclops.Toughness = 2
+Bot1.Graveyard = Eye Gouge
+Turn = 3
