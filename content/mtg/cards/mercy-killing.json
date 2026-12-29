@@ -1,0 +1,6 @@
+{
+  "name": "Mercy Killing",
+  "manaCost": "{2}{G/W}",
+  "type": "Instant",
+  "oracleText": "Target creature's controller sacrifices it, then creates X 1/1 green and white Elf Warrior creature tokens, where X is that creature's power."
+}

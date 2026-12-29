@@ -1,0 +1,46 @@
+# Mercy Killing: "Target creature's controller sacrifices it, then creates X 1/1 green and white Elf Warrior creature tokens,
+# where X is that creature's power." Bot1 takes Bot2's Trained Armodon (3/3) with Act of Treason and kills it: Bot1, its controller,
+# sacrifices it and gets the three Elves; the Armodon goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Act of Treason
+Mercy Killing
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Trained Armodon
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Trained Armodon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mercy Killing.Cast(Trained Armodon)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Elf Warrior Token#3.Colors = Green; White
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Trained Armodon; Black Lotus
