@@ -1,0 +1,24 @@
+# Ghost-Lit Redeemer is held in hand, never cast. On turn 3 Bot1 channels it: {1}{W}, discard this card, from the hand (CR 602.2),
+# paid by two Plains. Bot1 gains four life, from twenty to twenty-four, and the Redeemer is in the graveyard.
+
+[Bot1 Deck]
+Ghost-Lit Redeemer
+Plains x2
+Plains x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ghost-Lit Redeemer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard = Ghost-Lit Redeemer

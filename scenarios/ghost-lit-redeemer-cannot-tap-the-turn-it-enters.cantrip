@@ -1,0 +1,22 @@
+# Ghost-Lit Redeemer is cast on turn 1 with a Plains, and it has summoning sickness, so its {W}, {T} ability is refused (CR 302.6).
+# No mana is left after the cast, and the ability stays off: Bot1 keeps twenty life.
+
+[Bot1 Deck]
+Ghost-Lit Redeemer
+Plains x2
+Plains x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ghost-Lit Redeemer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ghost-Lit Redeemer.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ghost-Lit Redeemer.Power = 1

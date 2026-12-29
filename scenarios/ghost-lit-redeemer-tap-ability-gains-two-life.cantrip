@@ -1,0 +1,26 @@
+# Ghost-Lit Redeemer ({W}) is cast on turn 1 with a Plains. On turn 3, with no summoning sickness, {W}, {T}: Bot1 gains two life
+# (CR 602.2, 119.3), paid by a second Plains. Bot1 goes from twenty to twenty-two life; the Redeemer is tapped.
+
+[Bot1 Deck]
+Ghost-Lit Redeemer
+Plains x2
+Plains x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ghost-Lit Redeemer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ghost-Lit Redeemer.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
