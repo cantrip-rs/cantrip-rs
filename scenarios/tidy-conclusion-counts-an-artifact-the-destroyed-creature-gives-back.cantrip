@@ -1,0 +1,44 @@
+# Tidy Conclusion counts the artifacts after the creature is destroyed. Bot2's Fairgrounds Warden holds Bot1's Memnite in exile; the
+# Memnite is back the moment the Warden leaves (CR 610.3), so it counts beside the two Moxes: 3 life (20 -> 23).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+Memnite
+Tidy Conclusion
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Fairgrounds Warden
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Fairgrounds Warden.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tidy Conclusion.Cast(Bot2.Battlefield.Fairgrounds Warden)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl
