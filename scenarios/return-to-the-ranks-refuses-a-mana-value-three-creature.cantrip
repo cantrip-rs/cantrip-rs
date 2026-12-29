@@ -1,0 +1,73 @@
+# Return to the Ranks (X=1; "Return X target creature cards with mana value 2 or less from your graveyard to the battlefield"): Grizzly Bears (mana
+# value 2) and Shadowmage Infiltrator (mana value 3, {1}{U}{B}) die to Bot2's Lightning Bolts on turns 4 and 6. On turn 9 Bot1 pays with two Plains
+# and a Forest. Choosing Shadowmage Infiltrator is refused as mana value three; choosing Grizzly Bears returns it.
+
+[Bot1 Deck]
+Forest
+Swamp
+Island
+Grizzly Bears
+Shadowmage Infiltrator
+Plains
+Plains
+Return to the Ranks
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shadowmage Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Shadowmage Infiltrator)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Return to the Ranks.Cast(X: 1)
+! Bot1.Target(Bot1.Graveyard.Shadowmage Infiltrator)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Return to the Ranks; Shadowmage Infiltrator
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

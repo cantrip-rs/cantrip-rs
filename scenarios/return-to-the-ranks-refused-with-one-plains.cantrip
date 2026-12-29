@@ -1,0 +1,42 @@
+# Return to the Ranks (X=1) is refused on turn 3 with one Plains on the battlefield: the second Plains stays in hand. The Memnite in the
+# graveyard and the surviving convoking Memnite are both legal, so the refusal tests only the second {W}.
+
+[Bot1 Deck]
+Return to the Ranks
+Plains
+Plains
+Memnite
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Return to the Ranks.Cast(X: 1; Convoke: Memnite#1; Mana: short)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Lightning Bolt
