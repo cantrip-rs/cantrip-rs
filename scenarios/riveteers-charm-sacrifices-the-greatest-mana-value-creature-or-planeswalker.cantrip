@@ -1,0 +1,76 @@
+# Riveteers Charm ({B}{R}{G}), first mode: Bot2's Hill Giant and Jace, the Mind Sculptor tie for the greatest mana value (4)
+# among its creatures and planeswalkers, so Bot2 chooses which to sacrifice (the ruling), and Grizzly Bears (2) is not a choice.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Riveteers Charm
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Black Lotus
+Hill Giant
+Grizzly Bears
+Jace, the Mind Sculptor
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Riveteers Charm.Cast
+Bot1.Modes(1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot2.Choose(Grizzly Bears)
+Bot2.Choose(Jace, the Mind Sculptor)
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard.Count = 3
+Bot2.Battlefield.Hill Giant.Power = 3

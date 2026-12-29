@@ -1,0 +1,6 @@
+{
+  "name": "Riveteers Charm",
+  "manaCost": "{B}{R}{G}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Target opponent sacrifices a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control.\n• Exile the top three cards of your library. Until your next end step, you may play those cards.\n• Exile target player's graveyard."
+}

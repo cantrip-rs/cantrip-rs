@@ -1,0 +1,43 @@
+# Riveteers Charm, second mode, cast in Bot1's own end step: "your next end step" is the one of its next turn (that step has
+# begun already), so on turn 3 the exiled Memnite is still cast.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Riveteers Charm
+Island
+Island
+Island
+Mountain
+Memnite
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Riveteers Charm.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Mox Pearl.Cast
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Exile = Mountain; Mox Pearl
