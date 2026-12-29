@@ -1,0 +1,81 @@
+# Wurmskin Forger ({5}{G}{G}, 2/2) is cast on turn 13 with seven Forests, beside Memnite and Ornithopter (both cost {0}). Its enters trigger
+# distributes three +1/+1 counters among one, two or three target creatures (CR 601.2d): it refuses an empty divide, then puts one counter on each
+# of the three creatures: Forger 3/3, Memnite and Ornithopter each get one.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Memnite
+Ornithopter
+Wurmskin Forger
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Hand.Wurmskin Forger.Cast
+! Bot1.Divide()
+Bot1.Divide(Wurmskin Forger: 1; Memnite: 1; Ornithopter: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wurmskin Forger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Wurmskin Forger.Power = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Stack.Count = 0
