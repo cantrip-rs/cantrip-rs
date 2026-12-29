@@ -1,0 +1,6 @@
+{
+  "name": "Scroll of Avacyn",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{1}, Sacrifice this artifact: Draw a card. If you control an Angel, you gain 5 life."
+}
