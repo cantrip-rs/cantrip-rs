@@ -1,0 +1,46 @@
+# Channel {3}{R} is an activated ability from the hand: four Moxen pay exactly four, the pool is empty afterwards, and the
+# Raider is discarded to the graveyard while its 4 damage kills the 0/2 Ornithopter (CR 602.2, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Ghost-Lit Raider
+Ornithopter
+Plains x20
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghost-Lit Raider.Activate(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Sapphire; Mox Emerald
+Bot1.Graveyard = Ornithopter; Ghost-Lit Raider
+Stack.Count = 0

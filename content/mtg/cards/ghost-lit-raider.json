@@ -1,0 +1,8 @@
+{
+  "name": "Ghost-Lit Raider",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}{R}, {T}: This creature deals 2 damage to target creature.\nChannel — {3}{R}, Discard this card: It deals 4 damage to target creature."
+}
