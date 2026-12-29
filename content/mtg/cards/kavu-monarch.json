@@ -1,0 +1,8 @@
+{
+  "name": "Kavu Monarch",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Kavu",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Kavu creatures have trample.\nWhenever another Kavu enters, put a +1/+1 counter on this creature."
+}
