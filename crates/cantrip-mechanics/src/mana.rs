@@ -43,26 +43,6 @@ pub fn your_land_colors(q: &dyn Query, me: &Asker) -> ColorSet {
     colors
 }
 
-/// "Two mana of different colors" (CR 105.1, 106.1a): the ten pairs of two colors, for `add_one_bundle_of`, which has the player
-/// choose the pair as one choice. The card's `labels` are `TWO_DIFFERENT_COLORS_LABELS`, in the same order. Component Pouch and
-/// Firemind Vessel print it.
-pub const TWO_DIFFERENT_COLORS: &[ManaPool] = &[
-    ManaPool([1, 1, 0, 0, 0, 0]),
-    ManaPool([1, 0, 1, 0, 0, 0]),
-    ManaPool([1, 0, 0, 1, 0, 0]),
-    ManaPool([1, 0, 0, 0, 1, 0]),
-    ManaPool([0, 1, 1, 0, 0, 0]),
-    ManaPool([0, 1, 0, 1, 0, 0]),
-    ManaPool([0, 1, 0, 0, 1, 0]),
-    ManaPool([0, 0, 1, 1, 0, 0]),
-    ManaPool([0, 0, 1, 0, 1, 0]),
-    ManaPool([0, 0, 0, 1, 1, 0]),
-];
-
-/// What each pair of `TWO_DIFFERENT_COLORS` is called where it is chosen, in the same order.
-pub const TWO_DIFFERENT_COLORS_LABELS: &[&str] =
-    &["Add {W}{U}", "Add {W}{B}", "Add {W}{R}", "Add {W}{G}", "Add {U}{B}", "Add {U}{R}", "Add {U}{G}", "Add {B}{R}", "Add {B}{G}", "Add {R}{G}"];
-
 /// "You don't lose unspent red mana as steps and phases end" (CR 106.4, 500.5): the red mana of the permanent's controller,
 /// restricted or not, stays in their pool while the permanent is on the battlefield; once it leaves, it is lost as the step or
 /// phase that is under way ends. "Red" is a color word, read through the permanent's words (CR 612.1, 612.2): a text change makes
@@ -766,7 +746,7 @@ pub fn add_of_any_one_color<const N: u32>(g: &mut dyn Game, item: &StackItem) ->
 }
 
 /// "Two mana of different colors" (CR 105.1, 106.1a): the ten pairs of two colors, for `add_one_bundle_of` with a card's `labels`
-/// being `TWO_DIFFERENT_COLORS_LABELS`. Component Pouch and Interplanar Beacon print it.
+/// being `TWO_DIFFERENT_COLORS_LABELS`. Component Pouch, Firemind Vessel and Interplanar Beacon print it.
 pub const TWO_DIFFERENT_COLORS: &[ManaPool] = &[
     ManaPool([1, 1, 0, 0, 0, 0]),
     ManaPool([1, 0, 1, 0, 0, 0]),
