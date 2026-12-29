@@ -1,0 +1,6 @@
+{
+  "name": "Capashen Standard",
+  "manaCost": "{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +1/+1.\n{2}, Sacrifice this Aura: Draw a card."
+}
