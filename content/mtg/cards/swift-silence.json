@@ -1,0 +1,6 @@
+{
+  "name": "Swift Silence",
+  "manaCost": "{2}{W}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter all other spells. Draw a card for each spell countered this way."
+}

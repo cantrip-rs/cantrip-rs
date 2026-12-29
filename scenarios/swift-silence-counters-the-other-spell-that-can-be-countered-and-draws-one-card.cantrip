@@ -1,0 +1,57 @@
+# Swift Silence (CR 701.6a, 608.2c): on turn 2 Bot2 casts Ornithopter and then Abrupt Decay, which can't be countered, aimed at
+# Bot1's Mox Ruby. Bot1 answers with Swift Silence, paid by its five Moxen. Swift Silence counters the Ornithopter and not the
+# Decay, so it draws one card. The Decay still resolves and destroys Mox Ruby; Swift Silence goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swift Silence
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Forest
+Ornithopter
+Abrupt Decay
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Abrupt Decay.Cast(Bot1.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Swift Silence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Sapphire; Mox Jet
+Bot1.Graveyard = Mox Ruby; Swift Silence
+Bot1.Hand.Count = 2
+Bot2.Graveyard = Abrupt Decay; Ornithopter
