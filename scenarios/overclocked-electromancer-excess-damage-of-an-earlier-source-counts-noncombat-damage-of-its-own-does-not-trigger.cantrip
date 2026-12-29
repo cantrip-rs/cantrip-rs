@@ -1,0 +1,69 @@
+# Bite Down makes the Electromancer deal 2 damage to Memnite, 1 of it excess, but that is no combat damage: no energy. Shock deals Darksteel Myr 1
+# excess damage. It blocks, two Giant Growth make it 6/7, and the 4 combat damage beside Shock's 2 are not lethal; still the Myr was dealt excess
+# damage this turn, so Bot1 gets one energy.
+
+[Bot1 Deck]
+Black Lotus
+Overclocked Electromancer
+Mox Emerald
+Forest
+Bite Down
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Mox Emerald
+Forest
+Giant Growth
+Giant Growth
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Overclocked Electromancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bite Down.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Black Lotus
+? Bot1.Energy = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Overclocked Electromancer > Bot2)
+Bot2.Block(Darksteel Myr > Overclocked Electromancer)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Darksteel Myr.Toughness = 7
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Battlefield.Darksteel Myr.Damage = 6

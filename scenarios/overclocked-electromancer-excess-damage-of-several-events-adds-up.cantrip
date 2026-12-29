@@ -1,0 +1,54 @@
+# Shock and twice Fiery Confluence each deal Darksteel Myr 1 excess damage: three events, two of them of one source. Giant Growth keeps the
+# Electromancer alive, and its 10 combat damage make thirteen energy.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Overclocked Electromancer
+Black Lotus
+Shock
+Fiery Confluence
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Overclocked Electromancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Overclocked Electromancer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fiery Confluence.Cast
+Bot1.Modes(1; 1; 2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Overclocked Electromancer > Bot2)
+Bot2.Block(Darksteel Myr > Overclocked Electromancer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 13

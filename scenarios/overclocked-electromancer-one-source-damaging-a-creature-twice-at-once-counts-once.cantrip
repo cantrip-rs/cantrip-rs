@@ -1,0 +1,56 @@
+# With Rancor the Electromancer attacks as an 8/2 with trample. It deals 1 damage to the blocking Memnite and 7 to Bot2, and Palisade Giant, a 2/7,
+# is dealt both parts instead: 8 at once from one source, 1 of it excess, so Bot1 gets one energy (CR 120.10, 603.2c).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Overclocked Electromancer
+Rancor
+Island x20
+
+[Bot2 Deck]
+Gleemox x6
+Palisade Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Overclocked Electromancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+Bot2.Battlefield.Gleemox#5.Activate(Color: White)
+Bot2.Battlefield.Gleemox#6.Activate(Color: White)
+Bot2.Hand.Palisade Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Overclocked Electromancer)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Overclocked Electromancer > Bot2)
+Bot2.Block(Memnite > Overclocked Electromancer)
+Bot1.AssignDamage(Overclocked Electromancer > Memnite: 1; Overclocked Electromancer > Bot2: 7)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Graveyard = Palisade Giant

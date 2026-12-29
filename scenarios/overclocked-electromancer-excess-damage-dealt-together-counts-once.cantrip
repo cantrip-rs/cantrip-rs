@@ -1,0 +1,35 @@
+# It blocks Memnite on turn 4 and deals 1 excess damage: one energy. On turn 6 it blocks the other one together with Bot1's Memnite, and their 3
+# damage has an excess of 2: two more (CR 120.10).
+
+[Bot1 Deck]
+Black Lotus
+Overclocked Electromancer
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Overclocked Electromancer.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Overclocked Electromancer > Memnite)
+[T4 Bot2.Main2]
+? Bot1.Energy = 1
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Overclocked Electromancer > Memnite; Memnite > Memnite)
+Bot2.AssignDamage(Memnite > Overclocked Electromancer: 1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Energy = 3

@@ -1,0 +1,52 @@
+# Overclocked Electromancer gets a +1/+1 counter and attacks as a 6/3. Grizzly Bears block, and the excess damage of 4 gives four energy beside the
+# one left. On Bot2's turn its power is 3 again.
+
+[Bot1 Deck]
+Black Lotus
+Overclocked Electromancer
+Mox Sapphire
+Tune the Narrative
+Tune the Narrative
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Overclocked Electromancer.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+[T3 Bot1.BeginCombat]
+Bot1.Accept
+? Bot1.Energy = 1
+? Bot1.Battlefield.Overclocked Electromancer.Counters.PlusOnePlusOne = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Overclocked Electromancer > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Overclocked Electromancer.Power = 6
+? Bot1.Battlefield.Overclocked Electromancer.Toughness = 3
+Bot2.Block(Grizzly Bears > Overclocked Electromancer)
+[T3 Bot1.Main2]
+? Bot1.Energy = 5
+? Bot2.Life = 20
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Overclocked Electromancer.Power = 3
+Bot2.Graveyard = Grizzly Bears; Black Lotus

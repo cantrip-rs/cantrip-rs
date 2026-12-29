@@ -1,0 +1,54 @@
+# Bot1 keeps four energy. Shock dealt Darksteel Myr 1 excess damage, and the doubled power of 4 deals 4 more, all of it excess: five energy in all.
+# Unblocked on turn 5 it deals 4 to Bot2 and gives none.
+
+[Bot1 Deck]
+Black Lotus
+Overclocked Electromancer
+Mox Sapphire
+Tune the Narrative
+Tune the Narrative
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Overclocked Electromancer.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Decline
+? Bot1.Energy = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Overclocked Electromancer > Bot2)
+Bot2.Block(Darksteel Myr > Overclocked Electromancer)
+[T3 Bot1.Main2]
+? Bot1.Energy = 9
+[T5 Bot1.BeginCombat]
+Bot1.Decline
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Overclocked Electromancer > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 9
+Bot2.Life = 16
