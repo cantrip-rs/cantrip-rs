@@ -1,0 +1,8 @@
+{
+  "name": "Grazilaxx, Illithid Scholar",
+  "manaCost": "{1}{U}{U}",
+  "type": "Legendary Creature — Horror",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever a creature you control becomes blocked, you may return it to its owner's hand.\nWhenever one or more creatures you control deal combat damage to a player, draw a card."
+}

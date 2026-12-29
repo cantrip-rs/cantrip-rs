@@ -1,0 +1,78 @@
+# Grazilaxx, Illithid Scholar. "Whenever a creature you control becomes blocked, you may return it to its owner's hand." (CR
+# 509.1h) triggers once for each blocked creature: one is returned (it deals no damage), one is kept. "Whenever one or more
+# creatures you control deal combat damage to a player, draw a card." (CR 603.2c): Grazilaxx and Memnite hit Bot2 (one card)
+# and a Memnite hits Bot3 (another card).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Grazilaxx, Illithid Scholar
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grazilaxx, Illithid Scholar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Grazilaxx, Illithid Scholar > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2; Memnite#4 > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Block(Ornithopter#1 > Memnite#1; Ornithopter#2 > Memnite#2)
+Bot1.Triggers(Grazilaxx, Illithid Scholar; Grazilaxx, Illithid Scholar)
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Decline
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Grazilaxx, Illithid Scholar.Subtypes = Horror
+Bot1.Battlefield.Grazilaxx, Illithid Scholar.Power = 3
+Bot1.Battlefield.Grazilaxx, Illithid Scholar.Toughness = 2
