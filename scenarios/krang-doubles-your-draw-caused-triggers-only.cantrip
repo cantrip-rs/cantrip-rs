@@ -1,0 +1,77 @@
+# Krang, the All-Powerful: "If a player drawing a card causes a triggered ability of a permanent you control to trigger, that
+# ability triggers an additional time." Bot1's Underworld Dreams takes 2 from Bot2 for each card it draws, and Krang's own
+# second-card-each-turn ability, for either player's second draw, puts two counters. Bot2's Underworld Dreams, not Bot1's
+# permanent, deals Bot1 only 1 a card. Bond Beetle's enters ability, caused by no draw, puts one counter.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Krang, the All-Powerful
+Underworld Dreams
+Mox Sapphire
+Opt
+Bond Beetle
+Mox Emerald
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Underworld Dreams
+Mox Sapphire
+Opt
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Krang, the All-Powerful.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Underworld Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Underworld Dreams.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Life = 16
+? Bot1.Life = 19
+? Bot1.Battlefield.Krang, the All-Powerful.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Krang, the All-Powerful.Counters.PlusOnePlusOne = 4
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bond Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Krang, the All-Powerful)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Krang, the All-Powerful.Counters.PlusOnePlusOne = 5
+Bot1.Life = 18
+Bot2.Life = 16
