@@ -1,0 +1,6 @@
+{
+  "name": "Cracked Earth Technique",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery — Lesson",
+  "oracleText": "Earthbend 3, then earthbend 3. You gain 3 life. (To earthbend 3, target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)"
+}
