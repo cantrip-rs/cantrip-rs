@@ -1,0 +1,42 @@
+# CR 612.2. Artificial Evolution changes the word Wizard to Goblin on Nameless One, in its text and its type line. It is
+# then a Goblin itself and counts Raging Goblin and itself: 2/2.
+
+[Bot1 Deck]
+Nameless One
+Black Lotus x2
+Artificial Evolution
+Mox Sapphire
+Raging Goblin
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Nameless One.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nameless One.Power = 1
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Nameless One)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wizard)
+Bot1.Modes(Goblin)
+
+[Expect]
+Bot1.Battlefield.Nameless One.Subtypes = Avatar; Goblin
+Bot1.Battlefield.Nameless One.Power = 2
+Bot1.Battlefield.Nameless One.Toughness = 2

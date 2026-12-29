@@ -1,0 +1,44 @@
+# CR 604.3, 613.4a, 708.2a. Two Nameless Ones: one in Bot1's hand has its size there too. It counts Bot1's Fugitive
+# Wizard (1), not the other Nameless One while that is face down; then Bot2's Fugitive Wizard as well (2). Turned face
+# up on turn 3, the other counts itself: both are 3/3.
+
+[Bot1 Deck]
+Nameless One x2
+Black Lotus x2
+Mox Sapphire
+Fugitive Wizard
+Island x14
+
+[Bot2 Deck]
+Fugitive Wizard
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Nameless One.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Nameless One.Power = 1
+? Bot1.Hand.Nameless One.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Nameless One.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Bot1.Battlefield.Nameless One.Power = 3
+Bot1.Battlefield.Nameless One.Toughness = 3
+Bot1.Hand.Nameless One.Power = 3

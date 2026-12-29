@@ -1,0 +1,37 @@
+# CR 604.3. A characteristic-defining ability works in every zone. Discarded to Careful Study with a Wizard on the
+# battlefield, Nameless One is a 1/1 card in the graveyard, and a 2/2 card when Bot2 has a Wizard too. The Fugitive
+# Wizard card in Bot1's graveyard is not on the battlefield and does not count.
+
+[Bot1 Deck]
+Nameless One
+Fugitive Wizard x2
+Careful Study
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Fugitive Wizard
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Nameless One; Fugitive Wizard)
+? Bot1.Graveyard.Nameless One.Power = 1
+? Bot1.Graveyard.Nameless One.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Nameless One.Power = 2
+Bot1.Graveyard.Nameless One.Toughness = 2

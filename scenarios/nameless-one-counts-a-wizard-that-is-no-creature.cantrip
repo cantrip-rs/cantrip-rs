@@ -1,0 +1,35 @@
+# CR 205.3m, 308.2, 604.3. "Wizards on the battlefield" is not limited to creatures: Diviner's Wand, a Kindred Artifact
+# with the types Wizard and Equipment, counts. Cast face up beside it, Nameless One counts the Wand and itself: 2/2.
+# Bot1 does not attach the Wand.
+
+[Bot1 Deck]
+Nameless One
+Diviner's Wand
+Black Lotus x2
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Diviner's Wand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nameless One.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Nameless One.Power = 2
+Bot1.Battlefield.Nameless One.Toughness = 2

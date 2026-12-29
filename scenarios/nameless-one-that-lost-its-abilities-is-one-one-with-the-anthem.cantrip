@@ -1,0 +1,52 @@
+# Nameless One's power and toughness are each the number of Wizards on the battlefield, which it loses with its abilities (CR 208.2a, 613.1f):
+# then the base is 0/0. Nameless One cast face up on turn 3 is 1/1 with Glorious Anthem's +1/+1: 2/2. Dress Down takes its abilities on turn 5,
+# so it is 0/0 and 1/1 with the Anthem. A mutant that sets toughness or power to 1 would make it 2/1 or 1/2.
+
+[Bot1 Deck]
+Snow-Covered Island
+Black Lotus
+Mox Pearl
+Glorious Anthem
+Mox Sapphire
+Mox Emerald
+Nameless One
+Island
+Dress Down
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nameless One.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nameless One.Power = 2
+? Bot1.Battlefield.Nameless One.Toughness = 2
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nameless One.Power = 1
+Bot1.Battlefield.Nameless One.Toughness = 1
