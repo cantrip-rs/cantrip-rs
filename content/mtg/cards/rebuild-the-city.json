@@ -1,0 +1,6 @@
+{
+  "name": "Rebuild the City",
+  "manaCost": "{3}{B}{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose target land. Create three tokens that are copies of it, except they're 3/3 creatures in addition to their other types and they have vigilance and menace. (They're affected by summoning sickness.)"
+}

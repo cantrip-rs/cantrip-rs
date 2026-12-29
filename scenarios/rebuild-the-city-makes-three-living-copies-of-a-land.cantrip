@@ -1,0 +1,75 @@
+# Rebuild the City: three tokens of Bot2's Darksteel Citadel are 3/3 artifact creature lands with indestructible, vigilance
+# and menace (CR 707.9b). Clone copies one with all of that, copiable values (CR 707.2). On turn 3 one attacks and stays
+# untapped, and one blocker can't block it (CR 702.111b). A creature is no target.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Black Lotus
+Rebuild the City
+Mox Emerald
+Mox Ruby
+Black Lotus
+Mox Sapphire
+Clone
+Island x20
+
+[Bot2 Deck]
+Darksteel Citadel
+Memnite
+Ornithopter
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Rebuild the City.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Rebuild the City.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darksteel Citadel#3.Token = true
+? Bot1.Battlefield.Darksteel Citadel#3.Types = Artifact; Land; Creature
+? Bot1.Battlefield.Darksteel Citadel#3.Power = 3
+? Bot1.Battlefield.Darksteel Citadel#3.Toughness = 3
+? Bot1.Battlefield.Darksteel Citadel#4 = (absent)
+? Bot2.Battlefield.Darksteel Citadel.Types = Artifact; Land
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Darksteel Citadel#1)
+? Bot1.Battlefield.Darksteel Citadel#4.Token = (absent)
+? Bot1.Battlefield.Darksteel Citadel#4.Power = 3
+? Bot1.Battlefield.Darksteel Citadel#4.Types = Artifact; Land; Creature
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Darksteel Citadel#1 > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Darksteel Citadel#1)
+Bot2.Block(Memnite > Darksteel Citadel#1; Ornithopter > Darksteel Citadel#1)
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Darksteel Citadel#1.Tapped = false
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Darksteel Citadel.Power = (absent)
