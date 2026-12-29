@@ -1,0 +1,66 @@
+# Celestial Ancient (3/3, Flying) is cast on turn 9 with five Plains and attacks on turn 11. Bot2's only creature is Memnite, which has no flying or
+# reach, so the block is refused and the Ancient's 3 damage goes through: Bot2 20 to 17.
+
+[Bot1 Deck]
+Plains x6
+Celestial Ancient
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Celestial Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+[T11 Bot1.Attackers]
+Bot1.Attack(Celestial Ancient > Bot2)
+! Bot2.Block(Memnite > Celestial Ancient)
+[T11 Bot1.Main2]
+
+[Expect]
+Turn = 11
+Bot2.Life = 17
+Stack.Count = 0

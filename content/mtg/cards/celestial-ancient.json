@@ -1,0 +1,11 @@
+{
+  "name": "Celestial Ancient",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast an enchantment spell, put a +1/+1 counter on each creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}
