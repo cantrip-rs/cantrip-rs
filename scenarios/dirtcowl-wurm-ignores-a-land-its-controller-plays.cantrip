@@ -1,0 +1,36 @@
+# Dirtcowl Wurm: "an opponent plays a land" (CR 102.2), so Bot1 playing its own Forest on its turn 3 puts no counter on the Wurm;
+# it stays a 3/4 with no +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Dirtcowl Wurm
+Island
+Island
+Forest
+Island x20
+[Bot2 Deck]
+Forest
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dirtcowl Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Dirtcowl Wurm.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Dirtcowl Wurm.Power = 3

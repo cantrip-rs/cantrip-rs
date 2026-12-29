@@ -1,0 +1,45 @@
+# Dirtcowl Wurm: "plays a land" is not "a land enters" (CR 305.4). On turn 3 Bot1's Path to Exile exiles Bot2's Memnite and Bot2 puts an
+# Island from its library onto the battlefield: that land was not played, so nothing triggers and the Wurm stays a 3/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Dirtcowl Wurm
+Path to Exile
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dirtcowl Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Path to Exile.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot2.Search(Island)
+? Bot2.Battlefield.Island.Tapped = true
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Dirtcowl Wurm.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Dirtcowl Wurm.Power = 3

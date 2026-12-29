@@ -1,0 +1,37 @@
+# Dirtcowl Wurm: Bot1 casts it with Black Lotus (green), Mox Emerald and Mox Jet. When Bot2 plays a Forest, the trigger puts one
+# +1/+1 counter on the Wurm, making it a 4/5 (CR 603.2, 122.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Dirtcowl Wurm
+Island
+Island
+Forest
+Island x20
+[Bot2 Deck]
+Forest
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dirtcowl Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Dirtcowl Wurm.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dirtcowl Wurm.Power = 4
+Bot1.Battlefield.Dirtcowl Wurm.Toughness = 5

@@ -1,0 +1,8 @@
+{
+  "name": "Dirtcowl Wurm",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Wurm",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Whenever an opponent plays a land, put a +1/+1 counter on this creature."
+}
