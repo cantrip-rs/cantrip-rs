@@ -1,0 +1,40 @@
+# Pendant of Prosperity, "If Pendant of Prosperity's controller leaves the game, Pendant of Prosperity is exiled (assuming that
+# player wasn't also Pendant of Prosperity's owner)." (2019-08-23; CR 800.4a). It is still controlled by Bot2, who left, as
+# nothing else gave Bot2 control of it. It doesn't come back to Bot1.
+
+[Bot1 Deck]
+Gleemox x3
+Pendant of Prosperity
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Pendant of Prosperity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Concede
+[T3 Bot3.Main1]
+
+[Expect]
+Exile = Pendant of Prosperity
+Bot1.Battlefield.Count = 3
+Bot3.Battlefield.Count = 0

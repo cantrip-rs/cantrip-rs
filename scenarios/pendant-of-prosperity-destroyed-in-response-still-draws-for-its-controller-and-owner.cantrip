@@ -1,0 +1,46 @@
+# Pendant of Prosperity destroyed by Bot1's Disenchant in response to its ability: Bot2, who activated it, still draws and may
+# put a land, which it declines; Bot1, who owned it, draws and has no land to put (CR 608.2h).
+
+[Bot1 Deck]
+Gleemox x5
+Pendant of Prosperity
+Disenchant
+Shock x30
+
+[Bot2 Deck]
+Gleemox x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Pendant of Prosperity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Pendant of Prosperity.Activate
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Pendant of Prosperity)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Disenchant; Pendant of Prosperity
+? Bot2.Hand.Count = 6
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose()
+Bot1.Choose()
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Battlefield.Count = 2
+Bot1.Hand = Shock

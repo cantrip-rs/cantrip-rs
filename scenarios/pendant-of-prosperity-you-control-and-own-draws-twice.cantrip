@@ -1,0 +1,60 @@
+# Pendant of Prosperity, "If you control your own Pendant of Prosperity and activate its last ability, you'll draw a card, then
+# you may put a land card onto the battlefield, then you'll draw a second card, then you may once again put a land card onto the
+# battlefield." (2019-08-23). Bot1 takes it back with Steal Artifact, puts the Forest it draws first, and may not put a land it
+# has not drawn yet; then it draws a Swamp and puts it.
+
+[Bot1 Deck]
+Gleemox x4
+Pendant of Prosperity
+Steal Artifact
+Gleemox
+Gleemox
+Shock
+Forest
+Swamp
+Shock x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Pendant of Prosperity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+? Bot2.Battlefield = Pendant of Prosperity
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Steal Artifact.Cast(Bot2.Battlefield.Pendant of Prosperity)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pendant of Prosperity.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Pendant of Prosperity.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Shock; Forest
+! Bot1.Choose(Shock)
+Bot1.Choose(Forest)
+? Bot1.Hand = Shock; Swamp
+? Bot1.Battlefield.Forest.Tapped = false
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.Hand = Shock
+Bot1.Battlefield.Swamp.Tapped = false
+Bot2.Hand.Count = 7
