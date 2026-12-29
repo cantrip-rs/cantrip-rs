@@ -1,0 +1,43 @@
+# Ichor Rats gives each player a poison counter: that is no energy, and Izzet Generatorium adds nothing. Aether Hub
+# then gives Bot1 one energy counter, and Bot1 gets two.
+
+[Bot1 Deck]
+Black Lotus x3
+Izzet Generatorium
+Ichor Rats
+Aether Hub
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Izzet Generatorium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Poison = 1
+? Bot1.Energy = 0
+Bot1.Hand.Aether Hub.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Poison = 1

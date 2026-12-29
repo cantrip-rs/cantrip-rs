@@ -1,0 +1,55 @@
+# Harnessed Lightning gives Bot1 four energy counters instead of three. It pays three of them, and the draw ability
+# can't be activated yet. A second Harnessed Lightning gives four more and Bot1 pays one: four this turn, over two
+# payments. Now it draws. On turn 3 nothing has been paid and the ability can't be activated.
+
+[Bot1 Deck]
+Black Lotus x3
+Izzet Generatorium
+Harnessed Lightning x2
+Darksteel Myr
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Izzet Generatorium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Harnessed Lightning.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+? Bot1.Energy = 1
+! Bot1.Battlefield.Izzet Generatorium.Activate
+Bot1.Hand.Harnessed Lightning.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+? Bot1.Energy = 4
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Izzet Generatorium.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Izzet Generatorium.Activate
+
+[Expect]
+Bot1.Battlefield.Izzet Generatorium.Tapped = false
+Bot1.Hand.Count = 2
