@@ -1,0 +1,8 @@
+{
+  "name": "Kumano's Pupils",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "If a creature dealt damage by this creature this turn would die, exile it instead."
+}
