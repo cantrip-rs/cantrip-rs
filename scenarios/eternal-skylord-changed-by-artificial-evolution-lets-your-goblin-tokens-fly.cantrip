@@ -1,0 +1,49 @@
+# Eternal Skylord changed to say Goblin where it said Zombie, after its amass resolved: your Goblin tokens fly, and the
+# Zombie Army no longer does (CR 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Eternal Skylord
+Artificial Evolution
+Island
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Eternal Skylord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Army Token.Keywords = Flying
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Eternal Skylord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Keywords = Flying
+Bot1.Battlefield.Goblin Token#2.Keywords = Flying
+Bot1.Battlefield.Zombie Army Token.Keywords = (absent)

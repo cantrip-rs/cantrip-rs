@@ -1,0 +1,51 @@
+# Eternal Skylord: entering, amass Zombies 2 makes a Zombie Army with two +1/+1 counters; your Zombie tokens (the Army and
+# those of Moan of the Unhallowed) fly, the opponent's Zombie tokens do not, and a nontoken Zombie does not (CR 613.1f,
+# 701.47a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Walking Corpse
+Eternal Skylord
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Moan of the Unhallowed
+Mox Jet
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Moan of the Unhallowed.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eternal Skylord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Zombie Army Token.Power = 2
+Bot1.Battlefield.Zombie Army Token.Keywords = Flying
+Bot1.Battlefield.Walking Corpse.Keywords = (absent)
+Bot2.Battlefield.Zombie Token#1.Keywords = (absent)
+Bot2.Battlefield.Zombie Token#2.Keywords = (absent)
