@@ -1,0 +1,29 @@
+# Amped Raptor is cast from hand: two energy, then Forest and Shock are exiled. Bot1 casts Shock at Bot2 by paying one energy instead of {R} (CR
+# 107.14, 118.9); Forest stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+Amped Raptor
+Island x5
+Forest
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Amped Raptor.Cast
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T1 Bot1.Main2]
+
+[Expect]
+Exile = Forest
+Bot2.Life = 18
+Bot1.Graveyard = Shock; Black Lotus

@@ -1,0 +1,25 @@
+# With one energy from Aether Hub before the Raptor's two, Bot1 can pay three for Gray Ogre.
+
+[Bot1 Deck]
+Black Lotus
+Amped Raptor
+Aether Hub
+Island x4
+Gray Ogre
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Aether Hub.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Amped Raptor.Cast
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Energy = 0
+Bot1.Battlefield = Aether Hub; Amped Raptor; Gray Ogre

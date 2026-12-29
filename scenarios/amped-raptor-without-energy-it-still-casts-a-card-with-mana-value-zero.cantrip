@@ -1,0 +1,29 @@
+# Bot2's Solemnity keeps Bot1 from getting energy. Memnite has mana value 0, so Bot1 casts it by paying no {E}.
+
+[Bot1 Deck]
+Black Lotus
+Amped Raptor
+Island x6
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Solemnity
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Solemnity.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Amped Raptor.Cast
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield = Amped Raptor; Memnite

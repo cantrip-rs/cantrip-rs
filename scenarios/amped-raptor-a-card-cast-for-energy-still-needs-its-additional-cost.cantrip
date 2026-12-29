@@ -1,0 +1,28 @@
+# Altar's Reap is cast by paying two energy instead of {1}{B}, and its additional cost is paid as well: Bot1 sacrifices Ornithopter and draws two
+# cards (CR 118.8, 118.9d).
+
+[Bot1 Deck]
+Black Lotus
+Amped Raptor
+Ornithopter
+Island x4
+Altar's Reap
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Amped Raptor.Cast
+Bot1.Accept
+Bot1.Choose(Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Amped Raptor
+Bot1.Graveyard = Altar's Reap; Ornithopter; Black Lotus
