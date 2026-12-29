@@ -1,0 +1,51 @@
+# Mirri the Cursed has first strike (3/2). Turn 2: Bot2 casts Academy Drake (2/2 flying) with three Moxen. Turn 3: Mirri attacks and the
+# Drake blocks. First strike deals Mirri's 3 damage before the Drake strikes back, so the Drake dies and Mirri survives with its
+# counter (CR 510.4, 702.7b). Without first strike both would deal damage together and Mirri (toughness 2) would die.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Mirri the Cursed
+Swamp x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Academy Drake
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Academy Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mirri the Cursed.Cast
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mirri the Cursed > Bot2)
+? Turn = 3
+Bot2.Block(Academy Drake > Mirri the Cursed)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Academy Drake = (absent)
+Bot1.Battlefield.Mirri the Cursed.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mirri the Cursed.Power = 4
+Bot1.Battlefield.Mirri the Cursed.Toughness = 3
