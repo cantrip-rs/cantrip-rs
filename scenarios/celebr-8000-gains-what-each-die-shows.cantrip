@@ -1,0 +1,41 @@
+# Celebr-8000 rolls two dice at each of its controller's combats. 1 and 1: two +1/+1 and double strike. 2 and 3: menace and
+# vigilance. 4 and 5: lifelink and flying. 6 and 6: indestructible and double strike. Each lasts until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Celebr-8000
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 1; 2; 3; 4; 5; 6; 6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Celebr-8000.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Celebr-8000.Power = 5
+? Bot1.Battlefield.Celebr-8000.Toughness = 5
+? Bot1.Battlefield.Celebr-8000.Keywords = DoubleStrike
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Celebr-8000.Power = 3
+? Bot1.Battlefield.Celebr-8000.Keywords = (absent)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Celebr-8000.Power = 3
+? Bot1.Battlefield.Celebr-8000.Keywords = Menace; Vigilance
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Celebr-8000.Keywords = Flying; Lifelink
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Celebr-8000.Keywords = DoubleStrike; Indestructible
+Bot1.Battlefield.Celebr-8000.Power = 3

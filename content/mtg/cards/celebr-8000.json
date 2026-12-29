@@ -1,0 +1,8 @@
+{
+  "name": "Celebr-8000",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Clown Robot",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, roll two six-sided dice. For each result of 1, this creature gets +1/+1 until end of turn. For each other result, it gains the indicated ability until end of turn. If you rolled doubles, it also gains double strike until end of turn.\n• 2 — menace\n• 3 — vigilance\n• 4 — lifelink\n• 5 — flying\n• 6 — indestructible"
+}
