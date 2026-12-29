@@ -1,0 +1,8 @@
+{
+  "name": "Lu Su, Wu Advisor",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Draw a card. Activate only during your turn, before attackers are declared."
+}
