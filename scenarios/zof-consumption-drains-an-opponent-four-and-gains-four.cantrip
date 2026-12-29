@@ -1,0 +1,72 @@
+# Two Swamps and four Islands give six mana on turn 11; Zof Consumption makes Bot2 lose 4 (20 -> 16) and Bot1 gain 4 (20 -> 24),
+# and the spell goes to the graveyard. The back face (Zof Bloodbog) is not played here.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Zof Consumption
+Island x4
+Island x16
+
+[Bot2 Deck]
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Zof Consumption.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot2.Life = 16
+
+[Expect]
+Turn = 11
+Bot1.Life = 24
+Bot2.Life = 16

@@ -1,0 +1,20 @@
+# Zof Consumption played as its back face, Zof Bloodbog, on turn 1: the land enters tapped and nobody's life changes. On turn 3 it taps for {B}.
+
+[Bot1 Deck]
+Zof Consumption
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Zof Consumption.Play
+? Bot1.Battlefield.Zof Bloodbog.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Zof Bloodbog.Activate
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
