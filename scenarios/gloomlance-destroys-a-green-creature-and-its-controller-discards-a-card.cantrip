@@ -1,0 +1,41 @@
+# Gloomlance: "Destroy target creature. If that creature was green or white, its controller discards a card." Bot2 casts Grizzly Bears
+# (green) on turn 4. Bot1 holds two Black Lotus until turn 5 and casts Gloomlance on the Bears (5 black mana from six). The Bears
+# are destroyed and Bot2, the controller, discards a card: all its cards in hand are Islands, so no choice is asked. Bot2's hand is
+# 6 before the discard (2 cards drawn on turns 2 and 4 among its Forests, Bears and Islands) and 5 after; the graveyard holds the
+# Bears and the discarded Island.
+
+[Bot1 Deck]
+Black Lotus x2
+Gloomlance
+Island x20
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gloomlance.Cast(Grizzly Bears)
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Grizzly Bears = (absent)

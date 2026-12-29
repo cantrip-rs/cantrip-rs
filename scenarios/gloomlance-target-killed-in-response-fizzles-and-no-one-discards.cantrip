@@ -1,0 +1,54 @@
+# Gloomlance: Bot2's green Grizzly Bears is the only target. In response Bot2 Lightning Bolts its own Bears (Bolt paid with Black Lotus
+# red), so the target is illegal when Gloomlance resolves: nothing is destroyed and Bot2 discards nothing (CR 608.2b). Bot2's hand
+# is 4 at the end (Bolt and Lotus gone, Bears gone, no discard); its graveyard holds exactly the Lotus, the Bears and the Bolt.
+# Bot1 plays an Island on turn 3 so its cleanup discard does not prompt.
+
+[Bot1 Deck]
+Black Lotus x2
+Gloomlance
+Island x20
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Lightning Bolt
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gloomlance.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Count = 2
+Bot2.Graveyard.Count = 3
+Bot2.Hand.Count = 4
+Bot1.Graveyard.Count = 3

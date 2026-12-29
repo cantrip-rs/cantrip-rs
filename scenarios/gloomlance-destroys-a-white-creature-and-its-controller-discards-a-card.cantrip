@@ -1,0 +1,33 @@
+# Gloomlance: Savannah Lions is white, so its controller discards a card. Bot2 plays Plains and casts Savannah Lions on turn 2
+# (one white mana). On turn 3 Bot1 casts Gloomlance on the Lions; Bot2's hand is six Islands and a Plains, and it discards an Island
+# (no choice is asked, the Islands are identical). The Lions and that Island are in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus x2
+Gloomlance
+Island x20
+
+[Bot2 Deck]
+Plains x2
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gloomlance.Cast(Savannah Lions)
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Savannah Lions = (absent)
