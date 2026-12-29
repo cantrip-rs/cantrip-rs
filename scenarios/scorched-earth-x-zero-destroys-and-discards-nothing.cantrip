@@ -1,0 +1,24 @@
+# Scorched Earth with X 0: no land is discarded and no land is destroyed; the spell is cast and goes to the graveyard (CR 107.3a).
+[Bot1 Deck]
+Mountain
+Scorched Earth
+Mountain
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scorched Earth.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Scorched Earth

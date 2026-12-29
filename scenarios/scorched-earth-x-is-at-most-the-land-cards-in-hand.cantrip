@@ -1,0 +1,37 @@
+# X land cards are discarded as an additional cost (CR 601.2b, 118.3), so X cannot be more than the land cards in hand: with one, the
+# Forest, X = 2 is refused although Black Lotus's three red mana would pay {2}{R} and two lands are there to target. Announced for 1,
+# the spell takes Bot2's Island and the Forest is discarded.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Scorched Earth
+Forest
+Memnite
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scorched Earth.Cast(X: 1)
+! Bot1.Hand.Scorched Earth.Cast(X: 2)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot1.Hand = Grizzly Bears; Grizzly Bears; Grizzly Bears; Memnite
+Bot1.Graveyard = Scorched Earth; Forest; Black Lotus
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Island
