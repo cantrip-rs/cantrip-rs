@@ -1,0 +1,50 @@
+# Crash the Party ({5}{G}), cast after blockers with two of Bot1's three creatures attacking (tapped): two tapped 4/4 Rhino
+# Warrior tokens, not attacking (the 2022 ruling). Bot1's untapped third creature and Bot2's creature count for nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Memnite
+Memnite
+Memnite
+Crash the Party
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crash the Party.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rhino Warrior Token#1.Tapped = true
+Bot1.Battlefield.Rhino Warrior Token#2.Tapped = true
+Bot1.Battlefield.Rhino Warrior Token#1.Power = 4
+Bot1.Battlefield.Count = 8
+Bot2.Life = 18

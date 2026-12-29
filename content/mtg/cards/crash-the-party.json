@@ -1,0 +1,6 @@
+{
+  "name": "Crash the Party",
+  "manaCost": "{5}{G}",
+  "type": "Instant",
+  "oracleText": "Create a tapped 4/4 green Rhino Warrior creature token for each tapped creature you control."
+}
