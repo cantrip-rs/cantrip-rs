@@ -1,0 +1,54 @@
+# Soldevi Adnate: "{T}, Sacrifice a black or artifact creature: Add an amount of {B} equal to the sacrificed creature's mana
+# value." A green Elf is no candidate, nor is a Mox, an artifact that is no creature; Hypnotic Specter (mana value 3, power 2) gives three; the artifact Memnite (mana value
+# 0) none; the black Adnate itself (mana value 2) two.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+Mox Emerald
+Soldevi Adnate
+Hypnotic Specter
+Llanowar Elves
+Memnite
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hypnotic Specter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soldevi Adnate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Soldevi Adnate.Activate(Sacrifice: Llanowar Elves)
+! Bot1.Battlefield.Soldevi Adnate.Activate(Sacrifice: Mox Pearl)
+Bot1.Battlefield.Soldevi Adnate.Activate(Sacrifice: Hypnotic Specter)
+? Bot1.Mana = {B}{B}{B}
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Soldevi Adnate.Activate(Sacrifice: Memnite)
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Battlefield.Soldevi Adnate.Activate(Sacrifice: Soldevi Adnate)
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Bot1.Graveyard = Soldevi Adnate; Memnite; Hypnotic Specter; Black Lotus

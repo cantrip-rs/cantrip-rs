@@ -1,0 +1,42 @@
+# Sleight of Mind changes "black" to "green" on Soldevi Adnate (CR 612.2): a green Elf is now a candidate and adds {B} equal to
+# its mana value (the symbol is no word).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Soldevi Adnate
+Llanowar Elves
+Sleight of Mind
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soldevi Adnate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Soldevi Adnate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Battlefield.Soldevi Adnate.Activate(Sacrifice: Llanowar Elves)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Graveyard = Llanowar Elves; Sleight of Mind
