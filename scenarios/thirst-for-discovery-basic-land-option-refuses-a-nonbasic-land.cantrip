@@ -1,0 +1,38 @@
+# Thirst for Discovery ({2}{U}) draws three, then the basic-land option needs a basic land card. Hand after the draw: Bayou (nonbasic),
+# Grizzly Bears, and Memnite x3 (no basic land). Mode 1 (discard a basic land) is chosen, so the helper falls back to discarding two
+# cards: Bayou and Grizzly Bears. Bayou must not qualify as the basic land, or the helper would ask for one card only.
+# Graveyard objects carry Subtypes only for creatures, so Bayou is shown by the Choose that names it and the graveyard count of three.
+# The Choose asks for two discards, so the nonbasic Bayou (not a basic land) is one of them.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thirst for Discovery
+Bayou
+Grizzly Bears
+Memnite
+Memnite
+Memnite
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Thirst for Discovery.Cast
+Bot1.Modes(Discard a basic land card)
+Bot1.Choose(Bayou; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard.Grizzly Bears.Subtypes = Bear
+Bot1.Graveyard.Thirst for Discovery.Colors = Blue

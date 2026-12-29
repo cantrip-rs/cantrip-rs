@@ -1,0 +1,30 @@
+# Thirst for Discovery ({2}{U}) is cast on turn 1 with three Mox Sapphires. It draws three cards, so Bot1 holds a Plains and five
+# Islands; then Bot1 chooses to discard a basic land card (CR 608.2d), which takes one Plains alone and no second card. Bot1 ends
+# with five cards in hand. The graveyard holds the discarded Plains and Thirst for Discovery, newest first (CR 400.7).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thirst for Discovery
+Plains
+Island x2
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Thirst for Discovery.Cast
+Bot1.Modes(Discard a basic land card)
+Bot1.Choose(Plains)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Thirst for Discovery; Plains
