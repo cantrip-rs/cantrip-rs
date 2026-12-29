@@ -1,0 +1,35 @@
+# Murder of Crows: "Whenever another creature dies, you may draw a card. If you do, discard a card." It blocks Bot2's Memnite on turn 4,
+# which dies. Bot1 declines to draw, so it discards nothing either: the two Black Lotus are its whole graveyard.
+
+[Bot1 Deck]
+Black Lotus x2
+Murder of Crows
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x26
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Murder of Crows.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Murder of Crows > Memnite)
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Black Lotus; Black Lotus

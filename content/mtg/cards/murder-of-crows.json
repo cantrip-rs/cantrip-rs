@@ -1,0 +1,11 @@
+{
+  "name": "Murder of Crows",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Bird",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever another creature dies, you may draw a card. If you do, discard a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
