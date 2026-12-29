@@ -1,0 +1,43 @@
+# Stony Strength ({G}): "Put a +1/+1 counter on target creature you control. Untap that creature." (CR 122.1a, 701.26). Memnite attacks on
+# turn 3 and is tapped. Bot2's Ornithopter is on the battlefield, and Stony Strength cannot target it (not a creature you control, CR 115.1):
+# refused. On Memnite it puts the counter and untaps it.
+
+[Bot1 Deck]
+Forest
+Forest
+Memnite
+Stony Strength
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Hand.Stony Strength.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Stony Strength.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
