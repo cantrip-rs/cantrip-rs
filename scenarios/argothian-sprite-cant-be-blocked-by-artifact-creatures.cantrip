@@ -1,0 +1,62 @@
+# Argothian Sprite (CR 509.1b): "can't be blocked by artifact creatures". Bot2's Ornithopter (a colourless artifact creature) may not block the
+# Sprite, so the refused block is rejected; Bot2's Grizzly Bears (not an artifact) may block it, and the two 2/2s trade.
+
+[Bot1 Deck]
+Forest
+Forest
+Argothian Sprite
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Grizzly Bears
+Forest x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Argothian Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Argothian Sprite > Bot2)
+! Bot2.Block(Ornithopter > Argothian Sprite)
+Bot2.Block(Grizzly Bears > Argothian Sprite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Stack.Count = 0

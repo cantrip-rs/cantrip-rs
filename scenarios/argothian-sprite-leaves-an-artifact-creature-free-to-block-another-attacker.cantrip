@@ -1,0 +1,41 @@
+# Argothian Sprite and Grizzly Bears attack together. Bot2's Memnite, an artifact creature, may not block the Sprite but may block the
+# Bears, so only the Sprite's 2 damage reaches Bot2.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Argothian Sprite
+Grizzly Bears
+Island
+Island
+Island x20
+[Bot2 Deck]
+Memnite
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Argothian Sprite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Argothian Sprite > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Argothian Sprite)
+Bot2.Block(Memnite > Grizzly Bears)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Memnite = (absent)
+Stack.Count = 0
