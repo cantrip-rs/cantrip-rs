@@ -1,0 +1,34 @@
+# CR 509.1h, 708.2a. Face down, Mystic of the Hidden Way has no "can't be blocked", so Bot2's Memnite may block it.
+# Turned face up after blocks it stays blocked: Bot2 loses no life and the Memnite dies to its 3 damage.
+
+[Bot1 Deck]
+Mystic of the Hidden Way
+Black Lotus x2
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mystic of the Hidden Way.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+Bot2.Block(Memnite > #1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Mystic of the Hidden Way.Power = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Mystic of the Hidden Way.Damage = 1
