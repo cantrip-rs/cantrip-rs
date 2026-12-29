@@ -1,0 +1,6 @@
+{
+  "name": "Evacuation",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Return all creatures to their owners' hands."
+}
