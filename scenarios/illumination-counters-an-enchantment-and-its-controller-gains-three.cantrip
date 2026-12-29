@@ -1,0 +1,38 @@
+# Illumination {W}{W}: "Counter target artifact or enchantment spell. Its controller gains life equal to its mana value."
+# Glorious Anthem costs {1}{W}{W}, so Bot2 goes to 23 and the Anthem to its graveyard; Bot1's life doesn't change.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Illumination
+Plains x24
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Glorious Anthem
+Plains x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Illumination.Cast(Stack.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 23
+Bot1.Life = 20
+Bot2.Graveyard = Glorious Anthem

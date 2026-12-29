@@ -1,0 +1,6 @@
+{
+  "name": "Illumination",
+  "manaCost": "{W}{W}",
+  "type": "Instant",
+  "oracleText": "Counter target artifact or enchantment spell. Its controller gains life equal to its mana value."
+}
