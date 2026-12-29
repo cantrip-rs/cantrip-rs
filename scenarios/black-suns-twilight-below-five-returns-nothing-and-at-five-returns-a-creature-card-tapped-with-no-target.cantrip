@@ -1,0 +1,64 @@
+# Black Sun's Twilight: at X = 4 Bot2's Craw Wurm gets -4/-4 and dies, and nothing is returned; at X = 5 with no target ("up to
+# one"; no creature is left to target) the Hill Giant card returns tapped, and the Craw Wurm card (mana value 6) can't be chosen.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Sun's Twilight
+Buried Alive
+Black Sun's Twilight
+Island x10
+Grizzly Bears
+Hill Giant
+Craw Wurm
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Hill Giant; Craw Wurm)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Black Sun's Twilight.Cast(Bot2.Battlefield.Craw Wurm; X: 4)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Craw Wurm.Power = 6
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Sun's Twilight.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Craw Wurm)
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Hill Giant
+Bot1.Battlefield.Hill Giant.Tapped = true

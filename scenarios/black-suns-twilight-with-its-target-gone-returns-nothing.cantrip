@@ -1,0 +1,47 @@
+# Black Sun's Twilight (CR 608.2b): its one target is destroyed in response, so the spell doesn't resolve and the creature card
+# isn't returned although X is 5.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Entomb
+Black Sun's Twilight
+Fatal Push
+Island x10
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Sun's Twilight.Cast(Bot2.Battlefield.Ornithopter; X: 5)
+Bot1.Choose(Confirm X)
+Bot1.Hand.Fatal Push.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Hill Giant.Power = 3
