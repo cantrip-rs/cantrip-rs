@@ -1,0 +1,8 @@
+{
+  "name": "Harabaz Druid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Druid Ally",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "{T}: Add X mana of any one color, where X is the number of Allies you control."
+}

@@ -1,0 +1,52 @@
+# Artificial Evolution changes Ally to Elf in all of Harabaz Druid's text, its type line included (CR 612.2, 612.2a): it is
+# then a Human Druid Elf that counts Elves. With Llanowar Elves beside it X is 2, and Earth King's Lieutenant, an Ally and no
+# Elf, is not counted.
+
+[Bot1 Deck]
+Harabaz Druid
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Llanowar Elves
+Artificial Evolution
+Earth King's Lieutenant
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harabaz Druid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Harabaz Druid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ally)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Earth King's Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Harabaz Druid.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Harabaz Druid.Subtypes = Druid; Elf; Human
+Bot1.Battlefield.Earth King's Lieutenant.Types = Creature
