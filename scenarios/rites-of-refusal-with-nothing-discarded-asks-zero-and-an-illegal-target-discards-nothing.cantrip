@@ -1,0 +1,60 @@
+# Rites of Refusal with nothing discarded still asks {0} (CR 118.5): Bot2 declines and its Grizzly Bears is countered. A
+# second Rites whose target Bot1 counters first does not resolve, so Bot1 discards nothing for it (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Rites of Refusal
+Rites of Refusal
+Counterspell
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Grizzly Bears
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Hand.Rites of Refusal.Cast(Stack.Grizzly Bears)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Decline
+? Bot2.Graveyard = Grizzly Bears
+[T4 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Hand.Rites of Refusal.Cast(Stack.Grizzly Bears)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Stack.Grizzly Bears)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Grizzly Bears
+Bot1.Graveyard.Count = 5
+Bot1.Hand.Count = 1

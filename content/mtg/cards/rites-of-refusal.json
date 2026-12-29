@@ -1,0 +1,6 @@
+{
+  "name": "Rites of Refusal",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Discard any number of cards. Counter target spell unless its controller pays {3} for each card discarded this way."
+}
