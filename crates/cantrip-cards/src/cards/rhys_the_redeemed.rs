@@ -2,19 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::tokens;
 use cantrip_oracle as oracle;
 
-/// The 1/1 green and white Elf Warrior creature token of Rhys's first ability (CR 111.1, 111.4). No printed card on main makes this
-/// token, and tokens::ELF_WARRIOR is green only, so it is defined here and listed in EXTRA.
-static ELF_WARRIOR_GREEN_AND_WHITE: CardDef = CardDef {
-    colors: Some(ColorSet(ColorSet::of(Color::Green).0 | ColorSet::of(Color::White).0)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    ..token!(Elf Warrior)
-};
-
 /// "{2}{G/W}, {T}: Create a 1/1 green and white Elf Warrior creature token." (CR 111.1).
 fn create_a_green_and_white_elf_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &ELF_WARRIOR_GREEN_AND_WHITE, 1)?;
+    tokens::create(g, item.controller, &tokens::ELF_WARRIOR_GREEN_AND_WHITE, 1)?;
     Ok(())
 }
 
@@ -41,4 +31,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::RHYS_THE_REDEEMED
 };
 
-pub static EXTRA: &[&CardDef] = &[&ELF_WARRIOR_GREEN_AND_WHITE];
+pub static EXTRA: &[&CardDef] = &[&tokens::ELF_WARRIOR_GREEN_AND_WHITE];

@@ -3531,6 +3531,15 @@ pub static ELF_WARRIOR: CardDef = CardDef {
     ..token!(Elf Warrior)
 };
 
+/// The 1/1 green and white Elf Warrior creature token (CR 111.1, 111.4). Rhys the Redeemed and Mercy Killing make it.
+pub static ELF_WARRIOR_GREEN_AND_WHITE: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Green).0 | ColorSet::of(Color::White).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Elf Warrior)
+};
+
 /// "Create a 1/1 green Elf Warrior creature token" as an ability's whole effect (CR 111.1, 701.7a): one, under its controller.
 /// Elfsworn Giant and Dwynen's Elite print it.
 pub fn create_an_elf_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
