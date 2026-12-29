@@ -1,0 +1,36 @@
+# Summoner's Pact copied (CR 707.10, 603.7d): Bot2's Twincast copy searches Bot2's library and owes Bot2's own payment at Bot2's next
+# upkeep, on turn 4. Bot2 declines it and loses (CR 104.3e); Bot1's own payment would have been turn 5's.
+
+[Bot1 Deck]
+Summoner's Pact
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Twincast
+Island x4
+Island x4
+Grizzly Bears
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Summoner's Pact.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twincast.Cast(Stack.Summoner's Pact)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Search(Grizzly Bears)
+[T4 Bot2.Upkeep]
+Bot2.Decline
+
+[Expect]
+Result = Bot1 won

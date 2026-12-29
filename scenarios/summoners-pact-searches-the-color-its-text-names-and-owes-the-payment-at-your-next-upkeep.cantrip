@@ -1,0 +1,66 @@
+# Summoner's Pact: "Search your library for a green creature card, reveal it, put it into your hand, then shuffle. At the beginning of
+# your next upkeep, pay {2}{G}{G}. If you don't, you lose the game." (CR 612.2, 603.7, 118.12.) Sleight of Mind changes the Pact's
+# "green" to "red" in response: it is the Hill Giant that may be found, not the Grizzly Bears. The mana symbols don't change, so on
+# turn 3 Bot1 pays {2}{G}{G} with a Black Lotus and a Mox Emerald and lives. The Pact is green by its color indicator (CR 204).
+# A second Pact is countered by Counterspell, so on turn 5 nothing is owed (the 2021-03-19 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Summoner's Pact
+Summoner's Pact
+Sleight of Mind
+Island
+Grizzly Bears
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Summoner's Pact#1.Colors = Green
+Bot1.Hand.Summoner's Pact.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Summoner's Pact)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Hill Giant)
+? Bot1.Revealed = Hill Giant
+? Bot1.Hand = Hill Giant; Island; Summoner's Pact
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Summoner's Pact.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Summoner's Pact)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Result = InProgress
+Bot1.Graveyard = Summoner's Pact; Black Lotus; Summoner's Pact; Sleight of Mind
+Bot1.Shuffles = 1
