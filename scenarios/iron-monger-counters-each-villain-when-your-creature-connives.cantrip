@@ -1,0 +1,45 @@
+# Iron Monger, Sadistic Tycoon (CR 701.50b): Doctor Doom connives (discarding Memnite): a counter on each Villain Bot1 controls, Iron
+# Monger and Doom (on top of the connive counter), none on Bot1's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Doctor Doom, King of Latveria
+Iron Monger, Sadistic Tycoon
+Memnite
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doctor Doom, King of Latveria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Iron Monger, Sadistic Tycoon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Doctor Doom, King of Latveria.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Iron Monger, Sadistic Tycoon.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
