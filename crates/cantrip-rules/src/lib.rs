@@ -224,6 +224,8 @@ mod control_ban_tests;
 #[cfg(test)]
 mod monarch_tests;
 #[cfg(test)]
+mod ascend_tests;
+#[cfg(test)]
 mod rule_sources_tests;
 #[cfg(test)]
 mod can_gain_life_tests;
@@ -5942,6 +5944,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn become_monarch(&mut self, player: PlayerId) {
         designations::become_monarch(self, player);
+    }
+
+    fn ascend(&mut self, player: PlayerId) {
+        designations::ascend(self, player);
     }
 
     fn take_initiative(&mut self, player: PlayerId) {

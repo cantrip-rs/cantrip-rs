@@ -338,6 +338,19 @@ pub fn keyword_designations(cx: &mut Cx) -> bool {
     crate::takeback::settled(cx, crate::takeback::Rule::Designations, designations_given)
 }
 
+/// "If you control ten or more permanents and you don't have the city's blessing, you get the city's blessing for the rest of
+/// the game" (CR 702.131a-b) for `player`: at once, on the board as it is. What ascend does each time a permanent's ability
+/// applies (`keyword_designations`) and as the instant or sorcery spell that has it follows its instructions. A phased-out
+/// permanent isn't on the battlefield (CR 702.26b), nor is the spell. Whether they got it.
+pub fn ascend(cx: &mut Cx, player: PlayerId) -> bool {
+    let p = cx.s().player(player);
+    if p.lost || p.citys_blessing || cx.s().battlefield().iter().filter(|&&id| cx.s().obj(id).controller == player).count() < 10 {
+        return false;
+    }
+    cx.st().update_player(player, |pl| pl.citys_blessing = true);
+    true
+}
+
 fn designations_given(cx: &mut Cx) -> bool {
     // Bit `p` of each: player `p` controls a permanent with the keyword and does not have its designation.
     let (mut blessing, mut story) = (0u32, 0u32);
@@ -369,14 +382,15 @@ fn designations_given(cx: &mut Cx) -> bool {
         if (blessing | story) & bit == 0 {
             continue;
         }
-        let mine: Vec<ObjectId> = cx.s().battlefield().iter().copied().filter(|&id| cx.s().obj(id).controller == p).collect();
-        if blessing & bit != 0 && mine.len() >= 10 {
-            cx.st().update_player(p, |pl| pl.citys_blessing = true);
-            got = true;
+        if blessing & bit != 0 {
+            got |= ascend(cx, p);
         }
         if story & bit != 0 {
-            let storied = mine
+            let storied = cx
+                .s()
+                .battlefield()
                 .iter()
+                .filter(|&&id| cx.s().obj(id).controller == p)
                 .filter(|&&id| {
                     let chars = cx.chars(id);
                     chars.is(CardType::Artifact) || chars.has_subtype(Subtype::Saga) || chars.supertypes.legendary

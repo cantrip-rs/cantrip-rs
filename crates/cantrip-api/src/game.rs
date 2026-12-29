@@ -3302,6 +3302,10 @@ pub trait Game: Query {
     fn allow_play_own_exiled_with(&mut self, by: Linked, player: PlayerId, grant: PlayGrant);
     /// `player` becomes the monarch (CR 726.1) and whoever was stops being it (CR 726.3).
     fn become_monarch(&mut self, player: PlayerId);
+    /// `player` gets the city's blessing for the rest of the game if they control ten or more permanents now and don't have it (CR
+    /// 702.131a): ascend on an instant or sorcery spell (`cantrip_mechanics::ascend::ascend`). A permanent with ascend says
+    /// `CardDef::ascend`, and the rules see to it.
+    fn ascend(&mut self, player: PlayerId);
     /// `player` takes the initiative (CR 727.1): whoever had it stops, and the taker ventures into Undercity
     /// (CR 727.2), even one who already had it (CR 727.5).
     fn take_initiative(&mut self, player: PlayerId);

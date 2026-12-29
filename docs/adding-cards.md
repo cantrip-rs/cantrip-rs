@@ -492,6 +492,7 @@ shapes have an example:
   and a card asks `g.state().player(p).enduring_story`. The rules give them (`designations::keyword_designations`)
   with the state-based actions and as each event happens, before what it triggers is looked for (CR 702.131d,
   702.195c), so a token that is the tenth permanent gives the blessing in time for the rest of the ability that made it.
+  An instant or sorcery with ascend calls `ascend::ascend(g, item)` as it resolves instead (CR 702.131a).
   The scenario keys are `BotN.CitysBlessing` and `BotN.EnduringStory`.
 - **Speed** (CR 702.179) is `Player.speed`, none until set. A card with start your engines! says
   `start_your_engines: true`, and the rules give its controller speed 1 as a state-based action (CR 704.5aa,

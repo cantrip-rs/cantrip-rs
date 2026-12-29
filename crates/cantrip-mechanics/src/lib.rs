@@ -8,6 +8,7 @@ pub mod afflict;
 pub mod afterlife;
 pub mod amass;
 pub mod amplify;
+pub mod ascend;
 pub mod assist;
 pub mod assimilate;
 pub mod attach;
