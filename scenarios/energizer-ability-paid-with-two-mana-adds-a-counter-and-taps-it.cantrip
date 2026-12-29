@@ -1,0 +1,39 @@
+# Energizer, "{2}, {T}: Put a +1/+1 counter on this creature.": turn 1 four Moxen pay for it (cost {4}), it is summoning sick
+# until turn 3; on turn 3 two Moxen pay exactly {2} and the tap makes it a 3/3 with one counter (CR 302.6, 602.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Energizer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Energizer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Energizer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Energizer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Energizer.Power = 3
+Bot1.Battlefield.Energizer.Toughness = 3
+Bot1.Battlefield.Energizer.Tapped = true
