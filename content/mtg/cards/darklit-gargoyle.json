@@ -1,0 +1,11 @@
+{
+  "name": "Darklit Gargoyle",
+  "manaCost": "{1}{W}",
+  "type": "Artifact Creature — Gargoyle",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\n{B}: This creature gets +2/-1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
