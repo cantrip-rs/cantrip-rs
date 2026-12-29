@@ -1,0 +1,48 @@
+# Saheeli's Artistry with both modes (CR 700.2d): a token of Mox Pearl, and a token of Grizzly Bears that is an artifact in
+# addition to its other types (CR 707.9b). The land is no target of either.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Grizzly Bears
+Black Lotus
+Black Lotus
+Saheeli's Artistry
+Memnite
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Saheeli's Artistry.Cast
+Bot1.Modes(1; 2)
+! Bot1.Target(Forest)
+Bot1.Target(Mox Pearl)
+! Bot1.Target(Mox Pearl)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl#2.Token = true
+? Bot1.Battlefield.Mox Pearl#2.Types = Artifact
+? Bot1.Battlefield.Grizzly Bears#1.Types = Creature
+? Bot1.Battlefield.Grizzly Bears#2.Types = Creature; Artifact
+? Bot1.Battlefield.Grizzly Bears#2.Power = 2
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#2.Token = true
+Bot1.Battlefield.Memnite#2 = (absent)
