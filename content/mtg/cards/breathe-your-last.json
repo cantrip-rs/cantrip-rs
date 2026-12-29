@@ -1,0 +1,6 @@
+{
+  "name": "Breathe Your Last",
+  "manaCost": "{1}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature or planeswalker. You gain 1 life for each of its colors."
+}
