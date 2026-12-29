@@ -1,0 +1,22 @@
+# Paraselene with no enchantment on the battlefield destroys nothing and gains no life: Bot1 stays at 20 and Black Lotus (WWW) is spent.
+
+[Bot1 Deck]
+Black Lotus
+Paraselene
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Paraselene.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Paraselene; Black Lotus

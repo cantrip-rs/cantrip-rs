@@ -1,0 +1,6 @@
+{
+  "name": "Paraselene",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all enchantments. You gain 1 life for each enchantment destroyed this way."
+}
