@@ -1,0 +1,6 @@
+{
+  "name": "Exterminate!",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Replicate—Tap an untapped Dalek you control. (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nDestroy target creature. Its controller loses 3 life."
+}

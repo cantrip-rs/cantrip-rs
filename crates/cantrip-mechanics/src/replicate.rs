@@ -2,7 +2,8 @@
 //! When you cast this spell, if a replicate cost was paid for it, copy it for each time its replicate cost was paid. If
 //! the spell has targets, you may choose new targets for any of the copies." Lose Focus prints it.
 //!
-//! A card with replicate gives the cost as a multi `kicker` and lists `trigger(text)` among its `abilities`.
+//! A card with replicate gives the cost as a multi `kicker` and lists `trigger(text)` among its `abilities`. One whose cost is to tap a
+//! permanent gives it as its `optional_cost`, `by_tapping(filter)`, and lists `trigger_by_tapping(text)` (Exterminate!).
 //!
 //! Replicate another object gives a spell (Hugh, First of Many's "artifact spells you cast have replicate {2}{U}") is
 //! `granted(cost, text)`: the giving card lists it among its `delayed` abilities and grants it with
@@ -31,6 +32,26 @@ fn copy_per_payment(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub const fn trigger(text: &'static str) -> AbilityDef {
     triggered(when_this_spell_is_cast(replicated), copy_per_payment, text)
+}
+
+/// "Replicate - Tap an untapped [permanent] you control" (CR 702.56a), the cost: paying it any number of times is tapping that many of
+/// them, one optional cost that taps one or more. Exterminate! prints it.
+pub const fn by_tapping(filter: ObjectFilter) -> OptionalCost {
+    OptionalCost::new(tap_one_or_more(filter))
+}
+
+/// The triggered ability of a spell whose replicate cost is `by_tapping`.
+pub const fn trigger_by_tapping(text: &'static str) -> AbilityDef {
+    triggered(when_this_spell_is_cast(replicated_by_tapping), copy_per_payment, text)
+}
+
+/// `replicated` for a cost paid `by_tapping`: each permanent tapped for it is one time it was paid.
+fn replicated_by_tapping(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    if !matches!(event, Event::SpellCast { spell, .. } if *spell == source) {
+        return None;
+    }
+    let times = q.history().spell_cost_objects(source, CostOrigin::Optional, CostPart(0)).count() as u32;
+    (times > 0).then_some(Fired { subject: Target::None, data: [times, 0] })
 }
 
 /// Replicate another object gives a spell (CR 702.56a-b): "It has replicate [cost]". The cost is an optional additional

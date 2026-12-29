@@ -1,0 +1,69 @@
+# Exterminate!: two Dalek Squadrons tapped, the one just come among them (CR 302.6 speaks of {T} alone), pay replicate twice
+# (CR 702.56a). Davros is no Dalek. Two copies, each given a new target, and the original: three creatures destroyed, and
+# each one's controller loses 3 life, Bot1 for its own Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Dalek Squadron
+Black Lotus
+Dalek Squadron
+Black Lotus
+Mox Jet
+Davros, Dalek Creator
+Memnite
+Black Lotus
+Exterminate!
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Storm Crow
+Black Lotus
+Memnite
+Island x20
+
+[Variant]
+Bot1: hand 13; maximum 13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dalek Squadron.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dalek Squadron.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Davros, Dalek Creator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Exterminate!.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Modes(2)
+! Bot1.Choose(Davros, Dalek Creator)
+Bot1.Choose(Dalek Squadron#1; Dalek Squadron#2)
+? Bot1.Battlefield.Dalek Squadron#1.Tapped = true
+? Bot1.Battlefield.Dalek Squadron#2.Tapped = true
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 3
+
+[Expect]
+Bot2.Battlefield =
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Life = 14
+Bot1.Life = 17

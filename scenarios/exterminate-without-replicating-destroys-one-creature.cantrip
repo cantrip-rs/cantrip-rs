@@ -1,0 +1,43 @@
+# Exterminate! cast for {2}{B} alone, its replicate not paid though a Dalek stands untapped: no copy (CR 702.56a). The one
+# creature targeted is destroyed and its controller, not its owner, loses 3 life; Bot2 had stolen Memnite from Bot1 (CR
+# 109.5).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Dalek Squadron
+Black Lotus
+Exterminate!
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dalek Squadron.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Exterminate!.Cast(Bot2.Battlefield.Memnite)
+Bot1.Modes(1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dalek Squadron.Tapped = false
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Graveyard.Count = 4
