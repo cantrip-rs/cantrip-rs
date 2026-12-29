@@ -1,0 +1,58 @@
+# "Stonework Packbeast is also a Cleric, Rogue, Warrior, and Wizard" applies in all zones (CR 604.3, the ruling): in the hand, on the
+# battlefield and in the graveyard. "{2}: Add one mana of any color." Artificial Evolution changes "Cleric" to "Goblin" on the
+# battlefield (CR 612.2); in the graveyard the change is gone.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Stonework Packbeast
+Artificial Evolution
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x14
+
+[Actions]
+? Bot1.Hand.Stonework Packbeast.Subtypes = Beast; Cleric; Rogue; Warrior; Wizard
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stonework Packbeast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stonework Packbeast.Subtypes = Beast; Cleric; Rogue; Warrior; Wizard
+? Bot1.Battlefield.Stonework Packbeast.Types = Artifact; Creature
+? Bot1.Battlefield.Stonework Packbeast.Power = 2
+? Bot1.Battlefield.Stonework Packbeast.Toughness = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Stonework Packbeast.Activate(Color: White)
+? Stack.Count = 0
+? Bot1.Mana = {W}
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Stonework Packbeast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cleric)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Stonework Packbeast.Subtypes = Beast; Goblin; Rogue; Warrior; Wizard
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Stonework Packbeast)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Stonework Packbeast.Subtypes = Beast; Cleric; Rogue; Warrior; Wizard

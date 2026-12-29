@@ -1,0 +1,8 @@
+{
+  "name": "Stonework Packbeast",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Beast",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Stonework Packbeast is also a Cleric, Rogue, Warrior, and Wizard.\n{2}: Add one mana of any color."
+}
