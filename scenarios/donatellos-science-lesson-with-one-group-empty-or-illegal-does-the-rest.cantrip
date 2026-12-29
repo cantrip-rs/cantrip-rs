@@ -1,0 +1,61 @@
+# Each group is "up to two". The first Lesson has no creature target and one player: Bot2 draws. The second targets Memnite and
+# Bot1, and Lightning Bolt kills the Memnite in response: one legal target is left, so the spell resolves and Bot1 draws (CR
+# 608.2b).
+
+[Variant]
+Bot1: hand 11; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Donatello's Science Lesson x2
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Donatello's Science Lesson.Cast
+Bot1.Target()
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 19
+? Bot1.Library.Count = 20
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Donatello's Science Lesson.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Library.Count = 19
+Bot2.Library.Count = 19

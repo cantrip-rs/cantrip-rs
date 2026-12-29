@@ -1,0 +1,46 @@
+# Donatello's Science Lesson, {2}{U}: "Tap up to two target creatures. Up to two target players each draw a card." Two groups of
+# targets, each with its own up to two (CR 115.1a): Bot2's Ornithopter is tapped, and Bot1 and Bot2 (different players, CR 115.3)
+# each draw one card after the creature is tapped. Bot2 discards a Forest at its cleanup on turn 4 (hand of eight), then draws.
+
+[Bot1 Deck]
+Donatello's Science Lesson
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Donatello's Science Lesson.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island
+Bot1.Graveyard = Donatello's Science Lesson
+Bot1.Hand.Count = 6
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Graveyard.Count = 1
+Bot2.Hand.Count = 8
