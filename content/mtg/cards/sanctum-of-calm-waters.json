@@ -1,0 +1,6 @@
+{
+  "name": "Sanctum of Calm Waters",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Enchantment — Shrine",
+  "oracleText": "At the beginning of your first main phase, you may draw X cards, where X is the number of Shrines you control. If you do, discard a card."
+}

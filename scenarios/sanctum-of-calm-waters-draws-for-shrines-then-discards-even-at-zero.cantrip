@@ -1,0 +1,70 @@
+# Sanctum of Calm Waters: turn 3 Bot1 has two Shrines, draws two and discards one. Turn 5 Bot1 declines and draws and
+# discards nothing. Turn 7 Bot2 destroys both Shrines in response: X is 0, Bot1 may still choose to draw none and discard
+# (the ruling), and does.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Sanctum of Calm Waters
+Sanctum of Tranquil Light
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Disenchant
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sanctum of Calm Waters.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanctum of Tranquil Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Hill Giant)
+? Bot1.Hand.Count = 4
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand.Count = 5
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Sanctum of Tranquil Light)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Sanctum of Calm Waters)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Grizzly Bears)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Grizzly Bears; Sanctum of Calm Waters; Sanctum of Tranquil Light; Hill Giant; Black Lotus
+Bot1.Hand.Count = 5
