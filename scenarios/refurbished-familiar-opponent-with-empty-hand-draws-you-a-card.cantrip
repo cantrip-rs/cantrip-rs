@@ -1,0 +1,57 @@
+# Refurbished Familiar (CR 101.4, 701.9): "each opponent discards a card. For each opponent who can't, you draw a card." Bot2's hand is
+# empty when the trigger resolves: on turn 2 it plays its eighth card (an Island) and casts its seven zero-cost artifacts (Moxen,
+# Memnite, Ornithopter), so it has no card to discard. Turn 3: Bot1 casts Familiar for {B} (five artifacts pay the generic part, Mox
+# Jet pays B) and draws one card for the opponent who could not discard, so Bot1 holds two cards. Mutants that draw two, none, or skip
+# the draw leave a different hand count.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Refurbished Familiar
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Memnite
+Ornithopter
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Refurbished Familiar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Refurbished Familiar.Power = 2
+Bot1.Hand.Count = 2
