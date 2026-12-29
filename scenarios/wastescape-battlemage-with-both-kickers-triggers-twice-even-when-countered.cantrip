@@ -1,0 +1,62 @@
+# Wastescape Battlemage kicked with {G} and with {1}{U}: two cast triggers, exiling Bot2's Mox Ruby and returning its Grizzly
+# Bears. Bot2 counters the creature spell; the triggers still resolve.
+
+[Bot1 Deck]
+Black Lotus
+Wastescape Battlemage
+Sol Ring
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Mox Ruby
+Counterspell
+Mox Jet
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wastescape Battlemage.Cast(Kicked: 1)
+Bot1.Modes(Kicker {1}{U}: return an opponent's creature)
+Bot1.Triggers(exile; return)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Wastescape Battlemage)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Count = 4
+Exile = Mox Ruby
+Bot1.Graveyard = Wastescape Battlemage; Black Lotus
