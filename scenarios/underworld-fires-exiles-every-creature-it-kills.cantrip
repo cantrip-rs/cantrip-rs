@@ -1,0 +1,56 @@
+# Underworld Fires (1 damage to each creature): all three Memnites die and all are exiled. Bot1's own Memnite is covered too.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Memnite
+Underworld Fires
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Underworld Fires.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Memnite; Memnite; Memnite
+Exile.Count = 3
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Underworld Fires

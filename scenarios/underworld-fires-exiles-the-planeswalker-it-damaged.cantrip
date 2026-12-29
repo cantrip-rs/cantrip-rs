@@ -1,0 +1,44 @@
+# Underworld Fires deals 1 damage to each planeswalker too: Bot2's Liliana of the Veil goes from loyalty 3 to 2. "If a
+# permanent dealt damage this way would die this turn": Lightning Bolt then takes the rest of her loyalty, and she is exiled.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lightning Bolt
+Underworld Fires
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Underworld Fires.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Liliana of the Veil
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Black Lotus
