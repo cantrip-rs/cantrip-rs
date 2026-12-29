@@ -220,6 +220,16 @@ pub fn add_and_hurt<const M: u8, const N: u32, const DAMAGE: u32>(g: &mut dyn Ga
     Ok(())
 }
 
+/// "Add {A}{B}. Draw a card." (CR 605.3b, 121.1): one mana of each kind `A` and `B` (`Mana::X as u8`), then the controller
+/// draws a card, the mana and the draw as the mana ability resolves, at once. The Eggs print it: Mossfire Egg (`R`, `G`),
+/// Skycloud Egg (`W`, `U`), Sungrass Egg (`G`, `W`), Darkwater Egg (`U`, `B`) and Shadowblood Egg (`B`, `R`).
+pub fn add_two_and_draw<const A: u8, const B: u8>(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::ALL[A as usize], 1);
+    g.add_mana(asker.controller, Mana::ALL[B as usize], 1);
+    g.draw(asker.controller, 1);
+    Ok(())
+}
+
 /// "{T}: Add {A} or {B}. This land doesn't untap during your next untap step." (CR 605.1a, 608.2c, 611.2a, 502.3): the chosen
 /// color, named as the ability is activated, is added, then, as a separate instruction (CR 608.2c), this land doesn't untap
 /// during its controller's next untap step (`Duration::DuringNextUntapStepOf`), if it is still on the battlefield. Tranquil
