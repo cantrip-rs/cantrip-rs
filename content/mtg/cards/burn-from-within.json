@@ -1,0 +1,6 @@
+{
+  "name": "Burn from Within",
+  "manaCost": "{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "Burn from Within deals X damage to any target. If a creature is dealt damage this way, it loses indestructible until end of turn. If that creature would die this turn, exile it instead."
+}
