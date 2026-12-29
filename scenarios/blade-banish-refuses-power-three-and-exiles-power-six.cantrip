@@ -1,0 +1,54 @@
+# "Power 4 or greater": Blade Banish refuses Bot2's Centaur Courser (power 3), one below the limit, and exiles Colossal Dreadmaw (power 6),
+# above it.
+
+[Bot1 Deck]
+Gleemox x4
+Blade Banish
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Centaur Courser
+Colossal Dreadmaw
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot2.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+! Bot1.Hand.Blade Banish.Cast(Bot2.Battlefield.Centaur Courser)
+Bot1.Hand.Blade Banish.Cast(Bot2.Battlefield.Colossal Dreadmaw)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Colossal Dreadmaw
+Bot2.Battlefield.Centaur Courser.Power = 3
