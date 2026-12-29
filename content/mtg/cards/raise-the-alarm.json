@@ -1,0 +1,6 @@
+{
+  "name": "Raise the Alarm",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Create two 1/1 white Soldier creature tokens."
+}
