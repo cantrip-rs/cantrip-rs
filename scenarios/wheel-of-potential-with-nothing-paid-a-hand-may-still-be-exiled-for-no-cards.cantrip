@@ -1,0 +1,23 @@
+# Bot1 keeps its three energy and its hand. Bot2 exiles its hand and draws none.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Potential
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Potential.Cast
+Bot1.Number(0)
+Bot1.Decline
+Bot2.Accept
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Energy = 3
+Bot2.Hand.Count = 0
