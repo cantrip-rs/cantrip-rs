@@ -1,0 +1,60 @@
+# Oxidda Finisher: "Affinity for Equipment" (CR 702.41a) costs {1} less for each Equipment its caster controls: {5}{R}{R} less two = {3}{R}{R}.
+# Bot1 has two Bonesplitters (Equipment) and, on turn 5, three Mountains; two Moxen are artifacts that are not Equipment. Bot2's Bonesplitter does not count.
+# On turn 5, before anything else is cast, four sources (two Mountains and the Moxen) are one short of the five needed: refused.
+# The third Mountain then makes five; the pool is empty.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Bonesplitter
+Bonesplitter
+Mox Sapphire
+Mox Pearl
+Oxidda Finisher
+Mountain
+Island x17
+
+[Bot2 Deck]
+Island
+Bonesplitter
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Oxidda Finisher.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oxidda Finisher.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Oxidda Finisher.Types = Creature
+Bot1.Battlefield.Oxidda Finisher.Power = 7
+Bot1.Battlefield.Oxidda Finisher.Toughness = 5
