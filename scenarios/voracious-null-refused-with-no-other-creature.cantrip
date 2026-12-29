@@ -1,0 +1,48 @@
+# Voracious Null ({2}{B}) is cast on turn 5 with no other creature. On turn 7 its ability ("sacrifice another creature") cannot be paid with the Null
+# itself, so it is refused though the mana is there: the Null stays a 2/2 with no counters.
+
+[Bot1 Deck]
+Swamp x3
+Voracious Null
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Voracious Null.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Voracious Null.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voracious Null.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Voracious Null.Power = 2
+Stack.Count = 0

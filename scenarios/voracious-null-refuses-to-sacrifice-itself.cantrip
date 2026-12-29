@@ -1,0 +1,59 @@
+# Voracious Null (2/2, {2}{B}) is cast on turn 5. On turn 7 it is activated sacrificing Bot1's Memnite: two counters (4/4). Then the ability
+# sacrificing Voracious Null itself is refused: the cost says "another creature".
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Memnite
+Voracious Null
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Voracious Null.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Voracious Null.Activate(Ability: {1}{B})
+! Bot1.Choose(Voracious Null)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voracious Null.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Voracious Null.Power = 4
+Bot1.Battlefield.Memnite = (absent)
+Stack.Count = 0
