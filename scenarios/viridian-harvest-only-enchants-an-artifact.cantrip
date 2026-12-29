@@ -1,0 +1,19 @@
+# Viridian Harvest: "Enchant artifact". A Forest is a land, not an artifact, so Harvest can't be cast onto it (CR 303.4a). Bot1 holds
+# the mana to pay {G} from its Forest, so the refusal is about the target alone.
+
+[Bot1 Deck]
+Viridian Harvest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Viridian Harvest.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20

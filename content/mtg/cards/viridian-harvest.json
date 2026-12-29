@@ -1,0 +1,6 @@
+{
+  "name": "Viridian Harvest",
+  "manaCost": "{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant artifact\nWhen enchanted artifact is put into a graveyard, you gain 6 life."
+}
