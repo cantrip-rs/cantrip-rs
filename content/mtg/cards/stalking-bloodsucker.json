@@ -1,0 +1,11 @@
+{
+  "name": "Stalking Bloodsucker",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\n{1}{B}, Discard a card: This creature gets +2/+2 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
