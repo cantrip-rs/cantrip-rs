@@ -1,0 +1,47 @@
+# Angel of Suffering: "that many" is the damage that would be dealt, prevented or not (the ruling; CR 615.12). After Flaring
+# Pain ("Damage can't be prevented this turn.") Lightning Bolt deals Bot1 its 3, and Bot1 mills 6 all the same.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 5; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Angel of Suffering
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Flaring Pain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Angel of Suffering.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Flaring Pain.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 17
+Bot1.Graveyard.Count = 6
