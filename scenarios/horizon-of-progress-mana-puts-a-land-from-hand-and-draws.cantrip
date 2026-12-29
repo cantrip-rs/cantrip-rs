@@ -1,0 +1,72 @@
+# Horizon of Progress (CR 106.7, 305.4): alone it could produce no type, so its first ability pays 1 life for nothing; with
+# an Island it adds blue without asking; with Wastes too it asks among blue and colorless, never Bot2's Mountain's red. Its
+# second ability puts Plains from hand onto the battlefield tapped, and an Island is still played that turn; declined, a Forest stays.
+# Its last ability draws a card.
+
+[Bot1 Deck]
+Horizon of Progress
+Island
+Wastes
+Mox Pearl
+Plains
+Forest
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Horizon of Progress.Play
+Bot1.Battlefield.Horizon of Progress.Activate(Ability: any type)
+? Bot1.Life = 19
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Horizon of Progress.Activate(Ability: any type)
+! Bot1.Modes
+? Bot1.Mana = {U}
+? Bot1.Life = 18
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Horizon of Progress.Activate(Ability: any type)
+! Bot1.Modes(R)
+Bot1.Modes(C)
+? Bot1.Mana = {C}
+? Bot1.Life = 17
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Horizon of Progress.Activate(Ability: put a land)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Battlefield.Plains.Tapped = true
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Horizon of Progress.Activate(Ability: put a land)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Battlefield.Forest = (absent)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Horizon of Progress.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Horizon of Progress
+Bot1.Battlefield = Island; Island; Mox Pearl; Plains; Wastes
+Bot1.Life = 17
