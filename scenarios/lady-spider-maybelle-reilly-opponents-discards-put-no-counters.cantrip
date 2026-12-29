@@ -1,0 +1,37 @@
+# Lady Spider, Maybelle Reilly: "Whenever YOU discard a card". Bot1's Lady Spider is out on turn 1; on turn 2 Bot2 loots with Faithless
+# Looting and discards two Plains. Nothing triggers for an opponent's discard, so Lady Spider keeps no counter and stays a 1/3.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Lady Spider, Maybelle Reilly
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lady Spider, Maybelle Reilly.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Plains; Plains)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Lady Spider, Maybelle Reilly.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Lady Spider, Maybelle Reilly.Power = 1
+Bot2.Graveyard.Count = 3

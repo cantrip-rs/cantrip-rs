@@ -1,0 +1,46 @@
+# Artificial Evolution changes Spider to Construct in Lady Spider's text (CR 612.2), so its triggers target a Construct Bot1 controls:
+# Memnite gets both counters.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Lady Spider, Maybelle Reilly
+Artificial Evolution
+Memnite
+Faithless Looting
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lady Spider, Maybelle Reilly.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Lady Spider, Maybelle Reilly)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spider)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Plains)
+Bot1.Target(Memnite)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Lady Spider, Maybelle Reilly.Counters.PlusOnePlusOne = (absent)

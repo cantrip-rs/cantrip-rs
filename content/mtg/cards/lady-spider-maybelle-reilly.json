@@ -1,0 +1,11 @@
+{
+  "name": "Lady Spider, Maybelle Reilly",
+  "manaCost": "{1}{R}",
+  "type": "Legendary Creature — Spider Human Hero",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Reach\nWhenever you discard a card, put a +1/+1 counter on target Spider you control.",
+  "keywords": [
+    "Reach"
+  ]
+}

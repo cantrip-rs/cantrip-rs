@@ -1,0 +1,39 @@
+# Lady Spider, Maybelle Reilly ({1}{R}, 1/3, Reach): a creature with reach can block a flyer (CR 702.17b). Turn 1 Bot1 casts Lady Spider
+# with Mox Ruby and the Mountain. Turn 2 Bot2 casts Ornithopter, a 0/2 flyer. On turn 4 it attacks Bot1, and Lady Spider blocks it. The block
+# is accepted only because Lady Spider has reach; without reach the block would be refused.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Lady Spider, Maybelle Reilly
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lady Spider, Maybelle Reilly.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Lady Spider, Maybelle Reilly > Ornithopter)
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Lady Spider, Maybelle Reilly.Keywords = Reach
+Bot1.Life = 20
