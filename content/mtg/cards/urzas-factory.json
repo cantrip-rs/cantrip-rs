@@ -1,0 +1,5 @@
+{
+  "name": "Urza's Factory",
+  "type": "Land — Urza's",
+  "oracleText": "{T}: Add {C}.\n{7}, {T}: Create a 2/2 colorless Assembly-Worker artifact creature token."
+}
