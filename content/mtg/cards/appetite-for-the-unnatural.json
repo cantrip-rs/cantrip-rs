@@ -1,0 +1,6 @@
+{
+  "name": "Appetite for the Unnatural",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment. You gain 2 life."
+}
