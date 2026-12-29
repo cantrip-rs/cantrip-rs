@@ -1,0 +1,35 @@
+# Artificial Evolution (CR 612.2) turns "Zombie" into "Elf" on Vizier of the Scorpion: its Zombie Army token, still a Zombie,
+# loses deathtouch.
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Black Lotus
+Vizier of the Scorpion
+Artificial Evolution
+Swamp x14
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vizier of the Scorpion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Army Token.Keywords = Deathtouch
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Vizier of the Scorpion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Army Token.Keywords = (absent)

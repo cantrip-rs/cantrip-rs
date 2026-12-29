@@ -1,0 +1,39 @@
+# Vizier of the Scorpion: "When this creature enters, amass Zombies 1" and "Zombie tokens you control have deathtouch." Bot1's Army
+# token is a Zombie with deathtouch; the Vizier, a Zombie but no token, has none; Bot2's Zombie Army (Lazotep Reaver) has none.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Vizier of the Scorpion
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Lazotep Reaver
+Swamp x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vizier of the Scorpion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Lazotep Reaver.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Army Token.Keywords = Deathtouch
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vizier of the Scorpion.Keywords = (absent)
+Bot2.Battlefield.Zombie Army Token.Keywords = (absent)
