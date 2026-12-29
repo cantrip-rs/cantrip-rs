@@ -1,0 +1,8 @@
+{
+  "name": "Skirsdag Flayer",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{3}{B}, {T}, Sacrifice a Human: Destroy target creature."
+}
