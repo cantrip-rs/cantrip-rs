@@ -1,0 +1,57 @@
+# Rebel Salvo: "Affinity for Equipment" (CR 702.41a) and "deals 5 damage to target creature or planeswalker. That permanent loses
+# indestructible until end of turn" (CR 120.3, 611.2a, 704.5g, 702.12b). Bot1 casts Vashta Nerada (1/1, indestructible) on turn 3, paid
+# by Mox Jet, Swamp and Mountain, then Bonesplitter, one Equipment, paid by Mox Ruby: the cost {2}{R} less one is {1}{R}. On turn 5 Mox Ruby and Swamp pay two, exactly. The 5 damage does not
+# destroy Vashta while it is indestructible; the loss is part of the same resolution, so the state-based check that follows finds no
+# indestructible and Vashta dies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Mountain
+Mountain
+Vashta Nerada
+Bonesplitter
+Rebel Salvo
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vashta Nerada.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vashta Nerada.Power = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rebel Salvo.Cast(Bot1.Battlefield.Vashta Nerada)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vashta Nerada = (absent)
+Bot1.Graveyard = Vashta Nerada; Rebel Salvo

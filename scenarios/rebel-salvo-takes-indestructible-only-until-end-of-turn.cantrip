@@ -1,0 +1,37 @@
+# "That permanent loses indestructible until end of turn" (CR 611.2a, 514.2): Darksteel Colossus (11/11) survives the 5 damage without its
+# indestructible, and has it again on the next turn.
+
+[Bot1 Deck]
+Black Lotus x5
+Darksteel Colossus
+Rebel Salvo
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Darksteel Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darksteel Colossus.Keywords = Indestructible; Trample
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rebel Salvo.Cast(Darksteel Colossus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darksteel Colossus.Damage = 5
+? Bot1.Battlefield.Darksteel Colossus.Keywords = Trample
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Darksteel Colossus.Keywords = Indestructible; Trample
