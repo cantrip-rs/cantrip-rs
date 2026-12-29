@@ -1,0 +1,27 @@
+# Pillar of the Paruns: "{T}: Add one mana of any color. Spend this mana only to cast a multicolored spell." (CR 105.2b): it adds {W},
+# the color chosen, which with Mox Ruby's {R} pays for Lightning Helix ({R}{W}). Bot2 loses 3 life and Bot1 gains 3.
+
+[Bot1 Deck]
+Pillar of the Paruns
+Mox Ruby
+Lightning Helix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Pillar of the Paruns.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Pillar of the Paruns.Activate(Color: White)
+? Bot1.Mana = {W} (MulticoloredSpells)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 23
+Bot1.Battlefield.Pillar of the Paruns.Tapped = true
