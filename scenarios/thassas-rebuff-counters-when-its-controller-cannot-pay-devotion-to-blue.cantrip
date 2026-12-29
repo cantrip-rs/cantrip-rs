@@ -1,0 +1,57 @@
+# Thassa's Rebuff: X is Bot2's devotion to blue, 2 (Apprentice Wizard, {1}{U}{U}). Bot1 has played one Island, so it holds one mana and
+# cannot pay {2}: the bare refusal says paying is not offered, Bot1 declines, and Mox Pearl is countered. Bot1 passes its turns
+# without playing a land, so it discards Islands to its graveyard at cleanup; the Expect therefore counts the battlefield (one Island,
+# Mox Pearl not resolved) rather than the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Apprentice Wizard
+Thassa's Rebuff
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Apprentice Wizard.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Hand.Thassa's Rebuff.Cast(Stack.Mox Pearl)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot1.PayCost
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 1
+Bot2.Graveyard = Thassa's Rebuff

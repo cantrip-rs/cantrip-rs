@@ -1,0 +1,6 @@
+{
+  "name": "Thassa's Rebuff",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell unless its controller pays {X}, where X is your devotion to blue. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)"
+}

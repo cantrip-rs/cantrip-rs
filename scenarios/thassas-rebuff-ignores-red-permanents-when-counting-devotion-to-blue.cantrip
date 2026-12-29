@@ -1,0 +1,65 @@
+# Thassa's Rebuff: X is Bot2's devotion to blue, 2 from Apprentice Wizard. Bot2's Bellows Lizard ({R}) is a red permanent with no blue
+# symbol and must not add to it: were it counted, X would be 3 and Bot1's two Islands would not pay it (the question would be unanswered
+# and Mox Pearl countered). Bot1 pays exactly 2 with three Islands out, the spell resolves, and the pool is empty.
+
+[Bot1 Deck]
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Apprentice Wizard
+Bellows Lizard
+Thassa's Rebuff
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Apprentice Wizard.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Bellows Lizard.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Hand.Thassa's Rebuff.Cast(Stack.Mox Pearl)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+
+[Expect]
+Stack.Count = 0
+Bot1.Mana =
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Thassa's Rebuff
