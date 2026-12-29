@@ -1,0 +1,6 @@
+{
+  "name": "Strength of Unity",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nDomain — Enchanted creature gets +1/+1 for each basic land type among lands you control."
+}
