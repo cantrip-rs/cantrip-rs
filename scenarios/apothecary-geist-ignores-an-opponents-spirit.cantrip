@@ -1,0 +1,35 @@
+# Apothecary Geist: "if you control another Spirit". The only other Spirit is Bot2's Eidolon of Philosophy, so the ability does not
+# trigger at all (CR 603.4) and Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Apothecary Geist
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Eidolon of Philosophy
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Eidolon of Philosophy.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Apothecary Geist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Apothecary Geist.Power = 2
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

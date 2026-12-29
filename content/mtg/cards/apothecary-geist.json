@@ -1,0 +1,11 @@
+{
+  "name": "Apothecary Geist",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, if you control another Spirit, you gain 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}
