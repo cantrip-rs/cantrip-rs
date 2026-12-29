@@ -1,0 +1,6 @@
+{
+  "name": "Briar Patch",
+  "manaCost": "{1}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature attacks you, it gets -1/-0 until end of turn."
+}
