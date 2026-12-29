@@ -1,0 +1,63 @@
+# Chandra's Regulator asks for a Mountain card or a red card. Magical Hack makes that a Swamp card and Sleight
+# of Mind a black card (CR 612.1): Mountain and Lightning Bolt can't be discarded then, Swamp and, a turn cycle
+# later, Duress can.
+
+[Variant]
+Bot1: hand 14; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Chandra's Regulator
+Magical Hack
+Sleight of Mind
+Mountain
+Swamp
+Lightning Bolt
+Duress
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Chandra's Regulator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(Chandra's Regulator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Swamp)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Chandra's Regulator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Chandra's Regulator.Activate
+! Bot1.Choose(Mountain)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Chandra's Regulator.Activate
+Bot1.Choose(Duress)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Duress; Swamp; Sleight of Mind; Magical Hack
