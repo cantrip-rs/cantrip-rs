@@ -1,0 +1,42 @@
+# "For each card drawn this way": under Spirit of the Labyrinth ("Each player can't draw more than one card each turn") Read the Runes
+# with X = 3 draws only the Mountain (CR 101.2), so Bot1 is asked once. It does not sacrifice and discards its Plains.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Spirit of the Labyrinth
+Read the Runes
+Plains
+Mountain
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Read the Runes.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Choose(Plains)
+! Bot1.Accept
+
+[Expect]
+Bot1.Hand = Mountain
+Bot1.Graveyard = Read the Runes; Plains; Black Lotus
+Bot1.Library.Count = 12

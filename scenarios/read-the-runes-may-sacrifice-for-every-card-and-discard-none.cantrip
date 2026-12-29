@@ -1,0 +1,38 @@
+# With X = 2 Bot1 sacrifices Mox Sapphire and Mox Jet, one for each card drawn (CR 118.12a). Nothing is left to discard for, so no
+# discard is asked for and the spell has resolved.
+
+[Bot1 Deck]
+Read the Runes
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Plains
+Forest
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Read the Runes.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Mox Sapphire)
+Bot1.Accept
+Bot1.Choose(Mox Jet)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Pearl
+Bot1.Hand = Island; Plains; Forest; Mountain; Swamp
+Bot1.Graveyard = Read the Runes; Mox Jet; Mox Sapphire

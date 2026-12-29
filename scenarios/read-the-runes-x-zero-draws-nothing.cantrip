@@ -1,0 +1,30 @@
+# Read the Runes with X = 0 ({U}, paid by Mox Sapphire): X is 0, so no card is drawn and there is no card to discard or sacrifice for
+# (CR 107.3a, 121.1). The hand keeps its five cards, the library its twelve, and the spell goes to the graveyard.
+
+[Bot1 Deck]
+Read the Runes
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Plains
+Forest
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Read the Runes.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Read the Runes
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 12
