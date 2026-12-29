@@ -1,0 +1,67 @@
+# Elf Replica: "{1}{G}, Sacrifice this creature: Destroy target enchantment." On turn 3 Bot1 has three non-green mana (Mox Pearl,
+# Mox Sapphire, Mox Jet) and no Forest in play: the amount is right, the colour is wrong, so the activation against Bot2's Arcane
+# Laboratory is refused. On turn 5 a Forest and Mox Pearl pay {1}{G} exactly: Bot2's Mox Sapphire (an artifact, not an enchantment)
+# is refused first, then the Laboratory is destroyed and the pool is empty. CR 602.2, 115.1.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Elf Replica
+Forest x14
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Arcane Laboratory
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Elf Replica.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Arcane Laboratory.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Elf Replica.Activate(Bot2.Battlefield.Arcane Laboratory; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Elf Replica.Activate(Bot2.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Elf Replica.Activate(Bot2.Battlefield.Arcane Laboratory)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Arcane Laboratory
+Bot1.Graveyard = Elf Replica

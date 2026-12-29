@@ -1,0 +1,8 @@
+{
+  "name": "Elf Replica",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Elf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{G}, Sacrifice this creature: Destroy target enchantment."
+}
