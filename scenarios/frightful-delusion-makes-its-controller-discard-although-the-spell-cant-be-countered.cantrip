@@ -1,0 +1,45 @@
+# Frightful Delusion {2}{U}: "Counter target spell unless its controller pays {1}. That player discards a card." Bot2 doesn't
+# pay for Allosaurus Shepherd, which can't be countered (CR 101.2): it stays on the stack, Bot2 still discards the Mountain,
+# and the Shepherd resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Frightful Delusion
+Island x23
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Allosaurus Shepherd
+Mountain
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Allosaurus Shepherd.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frightful Delusion.Cast(Stack.Allosaurus Shepherd)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot2.Choose(Mountain)
+? Stack.Count = 1
+? Bot2.Graveyard = Mountain
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Count = 3
+Bot2.Graveyard = Mountain
+Bot2.Hand.Count = 4

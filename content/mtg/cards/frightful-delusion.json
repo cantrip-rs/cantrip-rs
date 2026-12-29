@@ -1,0 +1,6 @@
+{
+  "name": "Frightful Delusion",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell unless its controller pays {1}. That player discards a card."
+}
