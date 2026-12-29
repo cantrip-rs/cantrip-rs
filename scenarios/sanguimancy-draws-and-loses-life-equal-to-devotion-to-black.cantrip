@@ -1,0 +1,50 @@
+# Sanguimancy: "You draw X cards and you lose X life, where X is your devotion to black" (CR 121.1, 119.3, 700.5). Bot1's black
+# symbols are Blood Pet {B} and Vampire Nighthawk {1}{B}{B}: devotion 3. Bot2's Blood Pet is not Bot1's, so X is 3, not 4.
+# Bot1 draws on turns 3, 5, 7 and 9 from a library of 16 (no draw on turn 1): 12 before Sanguimancy, 9 after its 3 cards.
+
+[Bot1 Deck]
+Blood Pet
+Vampire Nighthawk
+Sanguimancy
+Swamp x20
+
+[Bot2 Deck]
+Blood Pet
+Swamp x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Blood Pet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Blood Pet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Sanguimancy.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Library.Count = 9
+Bot1.Battlefield.Vampire Nighthawk.Tapped = false
