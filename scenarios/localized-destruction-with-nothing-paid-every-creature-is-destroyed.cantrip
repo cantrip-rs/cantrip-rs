@@ -1,0 +1,29 @@
+# Bot1 pays none of its one energy, which is not one or more, so even its Ornithopter with power 0 is destroyed.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Localized Destruction
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Localized Destruction.Cast
+Bot1.Number(0)
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Battlefield = Mox Pearl; Mox Sapphire
