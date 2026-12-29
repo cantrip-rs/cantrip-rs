@@ -1,0 +1,8 @@
+{
+  "name": "Phytohydra",
+  "manaCost": "{2}{G}{W}{W}",
+  "type": "Creature — Plant Hydra",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "If damage would be dealt to this creature, put that many +1/+1 counters on it instead."
+}
