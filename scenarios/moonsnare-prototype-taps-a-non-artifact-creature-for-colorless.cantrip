@@ -1,0 +1,39 @@
+# The mana ability taps the Prototype and "another untapped artifact or creature you control" (CR 605.1a, 118.3). Benalish Hero
+# is a creature that is not an artifact, and may be the one tapped for {C}.
+
+[Bot1 Deck]
+Island
+Moonsnare Prototype
+Mox Pearl
+Benalish Hero
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Moonsnare Prototype.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Benalish Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Moonsnare Prototype.Activate(Tap: Benalish Hero)
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Benalish Hero.Tapped = true
+Bot1.Battlefield.Moonsnare Prototype.Tapped = true
