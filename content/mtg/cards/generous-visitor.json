@@ -1,0 +1,8 @@
+{
+  "name": "Generous Visitor",
+  "manaCost": "{G}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever you cast an enchantment spell, put a +1/+1 counter on target creature."
+}
