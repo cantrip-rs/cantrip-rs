@@ -1,0 +1,63 @@
+# Artificial Evolution turns Grimoire of the Dead's "Zombie" into "Elf" (CR 612.2): the creatures enter as black Elves in addition.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Grimoire of the Dead
+Grizzly Bears
+Grizzly Bears
+Island
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Hill Giant x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grimoire of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Grimoire of the Dead.Activate(Ability: Discard)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grimoire of the Dead.Counters.Study = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Grimoire of the Dead.Activate(Ability: Discard)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Grimoire of the Dead.Activate(Ability: Discard)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Grimoire of the Dead)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Grimoire of the Dead.Activate(Ability: Remove)
+? Bot1.Battlefield.Grimoire of the Dead = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#1.Subtypes = Bear; Elf
+Bot1.Battlefield.Hill Giant#1.Subtypes = Elf; Giant
+Bot1.Battlefield.Hill Giant#1.Colors = Black; Red
