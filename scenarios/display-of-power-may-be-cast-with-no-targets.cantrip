@@ -1,0 +1,32 @@
+# Display of Power: "any number" of targets may be none (CR 115.6). It resolves and copies nothing, though a Shock is on the
+# stack: the one Shock deals 2.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Shock
+Display of Power
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Display of Power.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack = Shock
+? Bot1.Graveyard = Display of Power; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

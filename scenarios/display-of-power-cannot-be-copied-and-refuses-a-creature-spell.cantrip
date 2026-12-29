@@ -1,0 +1,49 @@
+# Display of Power: a creature spell is no target for it (CR 115.1), and the Shock cast in response is. Fury Storm targets
+# the Display and copies nothing, for it can't be copied (CR 707.10, 101.2): the Shock and one copy of it deal 4.
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Black Lotus
+Black Lotus
+Shock
+Display of Power
+Fury Storm
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Display of Power.Cast
+! Bot1.Target(Stack.Memnite)
+Bot1.Target(Stack.Shock)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Fury Storm.Cast(Stack.Display of Power)
+? Stack.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack = Display of Power; Shock; Memnite
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack = Shock; Shock; Memnite
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Token = (absent)
