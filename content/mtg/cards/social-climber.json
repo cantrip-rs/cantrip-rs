@@ -1,0 +1,8 @@
+{
+  "name": "Social Climber",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Druid",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Alliance — Whenever another creature you control enters, you gain 1 life."
+}
