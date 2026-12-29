@@ -1,0 +1,6 @@
+{
+  "name": "Strength of the Pack",
+  "manaCost": "{4}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Put two +1/+1 counters on each creature you control."
+}
