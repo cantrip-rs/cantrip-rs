@@ -1,0 +1,57 @@
+# Wild Magic Surge (CR 701.20a, 303.4f): Bot2's Glorious Anthem is destroyed; Bot2 reveals an Island, a Sol Ring and a
+# Lightning Bolt, which share no type with an enchantment, then Pacifism, which does. Bot2 puts it onto the battlefield,
+# choosing what it enchants. Bot1's own permanents are no targets.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Mox Emerald
+Mox Pearl
+Wild Magic Surge
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Black Lotus
+Glorious Anthem
+Memnite
+Island
+Island
+Island
+Island
+Island
+Sol Ring
+Lightning Bolt
+Pacifism
+Forest
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+! Bot1.Hand.Wild Magic Surge.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Hand.Wild Magic Surge.Cast(Bot2.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+Bot2.Target(Grizzly Bears)
+
+[Expect]
+Bot2.Graveyard = Glorious Anthem; Black Lotus
+Bot2.Battlefield.Pacifism.AttachedTo = Grizzly Bears
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Library.Count = 4

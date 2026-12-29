@@ -1,0 +1,6 @@
+{
+  "name": "Wild Magic Surge",
+  "manaCost": "{R}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target permanent an opponent controls. Its controller reveals cards from the top of their library until they reveal a permanent card that shares a card type with that permanent. They put that card onto the battlefield and the rest on the bottom of their library in a random order."
+}
