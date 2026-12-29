@@ -1,0 +1,8 @@
+{
+  "name": "Tideforce Elemental",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{U}, {T}: You may tap or untap another target creature.\nLandfall — Whenever a land you control enters, you may untap this creature."
+}

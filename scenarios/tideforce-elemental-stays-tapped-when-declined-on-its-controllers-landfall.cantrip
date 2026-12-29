@@ -1,0 +1,45 @@
+# Tideforce Elemental: landfall's "you may untap this creature" (CR 603.2, 608.2d) is a choice. Same board as the accepted
+# scenario: Bot1 taps Bot2's Memnite with the Elemental's {U}, {T} ability on turn 3, then plays an Island and declines, so the
+# Elemental stays tapped.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Tideforce Elemental
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tideforce Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Tideforce Elemental.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Tideforce Elemental.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Tideforce Elemental.Tapped = true
