@@ -1,0 +1,67 @@
+# Beamsaw Prospector is an Artificer and no artifact: casting it gives one energy. After Artificial Evolution changes Artificer to Elf, Llanowar
+# Elves give one, and the second Beamsaw Prospector none (CR 612.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Island
+Saheeli, Radiant Creator
+Artificial Evolution
+Beamsaw Prospector
+Mox Jet
+Llanowar Elves
+Beamsaw Prospector
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Saheeli, Radiant Creator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Energy = 0
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Energy = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beamsaw Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Saheeli, Radiant Creator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Artificer)
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Beamsaw Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 3
+Bot1.Battlefield = Beamsaw Prospector; Beamsaw Prospector; Island; Llanowar Elves; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Saheeli, Radiant Creator
