@@ -1,0 +1,41 @@
+# War Report: both players' creatures and artifacts, an artifact creature once in each number. Creatures: two Ornithopters and
+# Grizzly Bears (3). Artifacts: two Ornithopters, Mox Pearl and Mox Emerald (4). The Black Lotus is gone by the time it resolves.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Black Lotus
+War Report
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Ornithopter
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.War Report.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 27
+Bot2.Life = 20
