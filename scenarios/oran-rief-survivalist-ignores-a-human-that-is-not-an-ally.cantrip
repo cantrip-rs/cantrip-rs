@@ -1,0 +1,50 @@
+# Oran-Rief Survivalist (1/1 Human Warrior Ally, {1}{G}): its trigger is for "this creature or another Ally you control". On turn 3
+# Bot1 casts it with Gleemox (green) and Mox Sapphire, declines its own counter, then casts Abu Ja'far (a 0/1 Human, not an Ally) paid
+# with Mox Pearl. Abu's entering offers no counter (`! Bot1.Accept`); Oran-Rief stays a 1/1 with no counter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gleemox
+Oran-Rief Survivalist
+Abu Ja'far
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Oran-Rief Survivalist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Abu Ja'far.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Oran-Rief Survivalist.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Oran-Rief Survivalist.Power = 1
+Bot1.Battlefield.Abu Ja'far.Power = 0
