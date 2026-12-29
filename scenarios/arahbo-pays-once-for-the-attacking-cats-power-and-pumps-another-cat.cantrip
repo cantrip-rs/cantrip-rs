@@ -1,0 +1,73 @@
+# On the battlefield: the eminence target is another Cat you control - not Arahbo, not Bot2's Cat. Attacking with Lions #1 (5 power
+# after eminence) and paying {1}{G}{W} once gives +5/+5 and trample; declining gives nothing; Arahbo's own attack triggers
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Arahbo, Roar of the World
+Savannah Lions
+Savannah Lions
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arahbo, Roar of the World.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Target(Arahbo, Roar of the World)
+! Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot1.Battlefield.Savannah Lions#1)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions#1 > Bot2; Arahbo, Roar of the World > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Savannah Lions#1.Power = 10
+? Bot1.Battlefield.Savannah Lions#1.Toughness = 9
+? Bot1.Battlefield.Savannah Lions#1.Keywords = Trample
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions#1.Keywords = (absent)
+Bot1.Target(Bot1.Battlefield.Savannah Lions#2)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Savannah Lions#2.Power = 5
+? Bot1.Battlefield.Savannah Lions#2.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Savannah Lions#2.Toughness = 4

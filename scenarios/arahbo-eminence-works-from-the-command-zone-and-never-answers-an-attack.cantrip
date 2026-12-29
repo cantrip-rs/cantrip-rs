@@ -1,0 +1,34 @@
+# Eminence (CR 113.6b): from the command zone "at the beginning of combat on your turn ... another target Cat you control gets
+# +3/+3 until end of turn", on Bot1's turns only. Arahbo's attack trigger does nothing from there.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Arahbo, Roar of the World
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T1 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Savannah Lions.Power = 5
+? Bot1.Battlefield.Savannah Lions.Toughness = 4
+[T2 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Savannah Lions.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 35

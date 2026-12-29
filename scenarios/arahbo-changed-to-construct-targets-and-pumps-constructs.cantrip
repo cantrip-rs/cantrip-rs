@@ -1,0 +1,45 @@
+# Artificial Evolution (CR 612.2) turns "Cat" into "Construct" in Arahbo's text: Memnite is the eminence target, and its attack
+# triggers the second ability, which is declined.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Arahbo, Roar of the World
+Memnite
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arahbo, Roar of the World.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Arahbo, Roar of the World)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cat)
+Bot1.Modes(Construct)
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Memnite.Power = 4
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 4
