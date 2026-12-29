@@ -54,6 +54,10 @@ pub(super) fn cast_modes(
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, acquisition: Option<AbilityAcquisition>, ability: AbilityRef, modal: &ModalDef, range: (u8, u8), base: ManaCost, by: Option<Linked>, any: AnyMana, opponent: &mut Option<PlayerId>) -> R<u32> {
     let (least, max) = range;
+    // "Choose X" with X 0 chooses no mode (CR 700.2d), and there is nothing to ask.
+    if modal.choose_x && max == 0 {
+        return Ok(0);
+    }
     let asks = acquisition.map_or(Asking::Spell, |acquisition| Asking::Ability(AbilityInstance { ability, acquisition }));
     let asker = Asker::asking(source, player, asks, by);
     let eligible = eligible_modes(cx, &asker, modal);

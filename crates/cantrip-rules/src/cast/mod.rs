@@ -403,9 +403,9 @@ pub(crate) fn cast(
 
     // CR 601.2b: a modal spell's modes are chosen first (CR 700.2), each adding its cost (spree, escalate) - unless how
     // many it chooses is defined by whether its optional additional cost is paid or it is kicked, which is announced in
-    // the same step: then that is announced first and the modes after it (below).
+    // the same step, or is X ("choose X", CR 700.2d): then that is announced first and the modes after it (below).
     let mut mask = 0u32;
-    let modes_after_costs = def.modal.is_some_and(|modal| modal.when_paid.is_some());
+    let modes_after_costs = def.modal.is_some_and(|modal| modal.when_paid.is_some() || modal.choose_x);
     if let Some(modal) = def.modal
         && !modes_after_costs
     {
@@ -662,6 +662,8 @@ pub(crate) fn cast(
         let cap = cap.min(crate::x_rules::upper(cx, &x_asker, x_rule, targets));
         // Cast now only by its own permission for an X that is no more than this, a greater X is no legal choice (CR 601.3b, 601.2e).
         let cap = if of_x { cap.min(flash_x.unwrap_or(u32::MAX)) } else { cap };
+        // One that is how many modes are chosen is no more than a mask counts (`ModalDef::choose_x`).
+        let cap = def.modal.filter(|modal| modal.choose_x).map_or(cap, |modal| cap.min(modal.most_times()));
         // An X that can't be 0 starts at 1 (CR 107.3a). A kicker's announces 0 as not kicking it (`kicked_by_x`), so a kicked
         // one has X 1 or more as it is.
         let least = if kicker.is_none() && less_each == 0 { u32::from(least_x(def.x_cant_be_zero)) } else { 0 };
@@ -684,7 +686,8 @@ pub(crate) fn cast(
             off: fixed_off,
             tapped: tapped_less,
             costed: XCosted::Spell,
-            modes: (!modes_after_costs).then_some(mask),
+            // The modes "choose X" chooses cost nothing, so they are as good as chosen.
+            modes: (!modes_after_costs || def.modal.is_some_and(|modal| modal.choose_x)).then_some(mask),
             targets: targets.to_vec(),
             targets_later: def.modal.is_some() || (!specs.is_empty() && (def.divide.is_some() || resolving || !with_the_cast)),
             mana_cost: mana_cost_share,
@@ -745,11 +748,16 @@ pub(crate) fn cast(
         }
     }
     // CR 601.2b, 700.2a: the modes of a spell that chooses "both instead" when its additional cost was paid (or "any
-    // number instead" when it was kicked), now that the intention to pay is announced.
+    // number instead" when it was kicked), now that the intention to pay is announced; of one that chooses X (CR 700.2d), X of
+    // them, now that X is.
     if let Some(modal) = def.modal
-        && let Some(paid_range) = modal.when_paid
+        && modes_after_costs
     {
-        let range = if item.paid > 0 || item.kicked > 0 { paid_range } else { (modal.min, modal.max) };
+        let range = match modal.when_paid {
+            _ if modal.choose_x => { let x = item.x.min(modal.most_times()) as u8; (x, x) }
+            Some(paid_range) if item.paid > 0 || item.kicked > 0 => paid_range,
+            _ => (modal.min, modal.max),
+        };
         mask = cast_modes(cx, player, spell, &mut item, modal, range, &mut cost, &mut extra, any)?;
         if let Some(escalate) = modal.escalate {
             for i in 1..usize::from(modal.chosen(mask)) { extra_parts.push((CostOrigin::Modal(i - 1), escalate)); }

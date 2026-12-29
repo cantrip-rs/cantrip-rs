@@ -124,6 +124,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-198](#ki-198-nihiloors-question-doesnt-say-which-opponent-the-creature-is-tapped-for) | Nihiloor's question doesn't say which opponent the creature is tapped for | Pri-2 | Open |
 | [KI-313](#ki-313-exponential-growth-stops-doubling-where-a-power-would-pass-32-bits) | Exponential Growth stops doubling where a power would pass 32 bits | Pri-3 | Won't fix: beyond practical scale |
 | [KI-319](#ki-319-illusion-of-choices-questions-dont-say-whose-vote-is-chosen) | Illusion of Choice's questions don't say whose vote is chosen | Pri-2 | Open |
+| [KI-200](#ki-200-a-spell-that-chooses-x-modes-is-announced-with-an-x-of-at-most-255) | A spell that chooses X modes is announced with an X of at most 255 | Pri-3 | Won't fix: beyond practical scale |
 
 ## Issues
 
@@ -1589,3 +1590,14 @@ of 31, 64 mana. Mana can be gathered to that size by hand, so the spell stops th
 cannot reach is a game that tells the two powers apart: a life total, a toughness or a loyalty above a billion, which a life total of 40
 needs twenty-five doublings for. Only this spell stops: another effect that then doubles the same power, or triples its damage, is
 plain 32-bit arithmetic and would wrap.
+
+### KI-200: A spell that chooses X modes is announced with an X of at most 255
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-3 | Won't fix: beyond practical scale | engine (`crates/cantrip-api/src/card.rs`, `ModalDef::choose_x`) | 2026-12-29, reviewing Doomsday Confluence (#5157) |
+
+**Notes.** The modes chosen are kept as a count for each mode, eight bits for each of at most four, so "Choose X. You may choose the same
+mode more than once." can choose one mode 255 times and no more. An X above 255 is not offered and is refused, never cut down. Doomsday
+Confluence ({X}{X}{B}), the only card that chooses X modes, needs 513 mana for an X of 256. A combination of mana doublers can add that
+much, but the player would then have to name 256 modes one at a time, by hand and on a clock, before the spell is cast.

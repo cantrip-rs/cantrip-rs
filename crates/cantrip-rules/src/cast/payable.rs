@@ -653,16 +653,16 @@ fn named_by_changes(cx: &Cx, a: &Available, costed: ObjectId) -> Vec<ObjectId> {
 fn mode_masks(cx: &Cx, asker: &Asker, modal: &ModalDef, range: (u8, u8)) -> Vec<u32> {
     fn go(modal: &ModalDef, eligible: &[u8], at: usize, chosen: u8, mask: u32, (min, max): (u8, u8), out: &mut Vec<u32>) {
         let Some(&mode) = eligible.get(at) else {
-            // A modal counted in pawprints may choose none (CR 700.2i).
-            if chosen >= if modal.pawprints > 0 { min } else { min.max(1) } {
+            // A modal counted in pawprints may choose none (CR 700.2i), and one that chooses X chooses none before X is known.
+            if chosen >= if modal.pawprints > 0 || modal.choose_x { min } else { min.max(1) } {
                 out.push(mask);
             }
             return;
         };
         // What one choice of the mode takes of `max`: its pawprints (CR 107.18), or one mode.
         let weight = if modal.pawprints > 0 { modal.modes.get(usize::from(mode)).map_or(1, |m| m.pawprints.max(1)) } else { 1 };
-        let most = if modal.repeat { (max.saturating_sub(chosen) / weight).min(15) } else { u8::from(chosen < max) };
-        let shift = if modal.repeat { 4 * u32::from(mode) } else { u32::from(mode) };
+        let most = if modal.repeat { (max.saturating_sub(chosen) / weight).min(modal.most_times() as u8) } else { u8::from(chosen < max) };
+        let shift = if modal.repeat { modal.count_bits() as u32 * u32::from(mode) } else { u32::from(mode) };
         if shift >= 32 {
             return go(modal, eligible, at + 1, chosen, mask, (min, max), out);
         }
