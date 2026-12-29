@@ -1,0 +1,42 @@
+# Rose attacks only Bot2's Jace Beleren: raid is met and it triggers, but no opponent was attacked, so no Junk. On Bot1's
+# next turn without an attack, nothing triggers at end of combat.
+
+[Bot1 Deck]
+Black Lotus
+Rose, Cutthroat Raider
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rose, Cutthroat Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Rose, Cutthroat Raider > Jace Beleren)
+[T3 Bot1.EndOfCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.EndOfCombat]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Rose, Cutthroat Raider

@@ -1,0 +1,11 @@
+{
+  "name": "Rose, Cutthroat Raider",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "First strike\nRaid — At end of combat on your turn, if you attacked this turn, create a Junk token for each opponent you attacked. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")\nWhenever you sacrifice a Junk, add {R}.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

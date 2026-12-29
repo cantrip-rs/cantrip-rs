@@ -1,0 +1,56 @@
+# Rose attacks Bot3 and Grizzly Bears attacks Bot2: at end of combat, two Junk. Sacrificing one (to use it) triggers "add {R}",
+# which goes on the stack above the Junk ability (no mana ability, CR 605.1b) and resolves into the pool.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rose, Cutthroat Raider
+Grizzly Bears
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rose, Cutthroat Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Rose, Cutthroat Raider > Bot3; Grizzly Bears > Bot2)
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Junk Token#1.Types = Artifact
+Bot1.Battlefield.Junk Token#1.Activate
+? Stack.Count = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {R}
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 17
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Rose, Cutthroat Raider.Keywords = FirstStrike
