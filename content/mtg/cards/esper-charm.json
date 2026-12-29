@@ -1,0 +1,6 @@
+{
+  "name": "Esper Charm",
+  "manaCost": "{W}{U}{B}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Destroy target enchantment.\n• Draw two cards.\n• Target player discards two cards."
+}

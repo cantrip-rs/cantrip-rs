@@ -1,0 +1,38 @@
+# Esper Charm, third mode, aimed at Bot2: Bot2 chooses two cards to discard (CR 700.2, 701.9a). Mox Pearl, Mox Sapphire and Mox Jet pay {W}{U}{B}.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Esper Charm
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Mountain
+Forest
+Island
+Grizzly Bears
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Esper Charm.Cast
+Bot1.Modes(Target player discards two cards)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Plains; Mountain)
+
+[Expect]
+Bot1.Graveyard = Esper Charm
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 5
