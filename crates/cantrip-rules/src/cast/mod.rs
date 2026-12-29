@@ -1437,7 +1437,7 @@ fn cast_during_resolution_inner(cx: &mut Cx, card: ObjectId, terms: CastTerms) -
         // Cast for a cost a permanent gives it, it is cast that way as it is with priority: what the way makes of the spell
         // and leaves behind is read by its grant (warp's exile at the next end step, CR 702.185a).
         way = choices[chosen].index;
-        by = choices[chosen].made_by(&*cx, cx.cards()).1;
+        by = choices[chosen].made_by(&*cx, cx.cards(), player).1;
     } else if pays_mana_cost && !face.has_cost {
         return Ok(false);
     } else if terms.discard > 0 {

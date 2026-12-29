@@ -317,7 +317,7 @@ fn a_disturb_cast_is_judged_by_its_front_faces_mana_value() {
 fn a_disturbed_spell_is_its_back_face_on_the_stack() {
     let (mut game, card) = disturb_game(&HAUNTED, Zone::graveyard(YOU), YOU, &[]);
     let cx_ = &mut cx(&mut game);
-    let (terms, by) = crate::cast::ways::Way::named(&*cx_, cx_.cards(), YOU, card, 1, None, None).expect("the disturb").made_by(&*cx_, cx_.cards());
+    let (terms, by) = crate::cast::ways::Way::named(&*cx_, cx_.cards(), YOU, card, 1, None, None).expect("the disturb").made_by(&*cx_, cx_.cards(), YOU);
     assert!(crate::cast::cast(cx_, YOU, card, 1, &[], terms, by, false).is_ok(), "nothing is asked");
     let spell = game.state.stack.last().expect("the spell").object;
     assert!(game.state.obj(spell).transformed);
@@ -412,7 +412,7 @@ fn a_converted_cast_is_judged_by_its_back_face_with_the_front_faces_mana_value()
 fn a_spell_cast_converted_is_its_back_face_on_the_stack() {
     let (mut game, card) = convert_game(&ROBOT, Zone::hand(YOU), None);
     let cx_ = &mut cx(&mut game);
-    let (terms, by) = crate::cast::ways::Way::named(&*cx_, cx_.cards(), YOU, card, 1, None, None).expect("the way").made_by(&*cx_, cx_.cards());
+    let (terms, by) = crate::cast::ways::Way::named(&*cx_, cx_.cards(), YOU, card, 1, None, None).expect("the way").made_by(&*cx_, cx_.cards(), YOU);
     assert!(crate::cast::cast(cx_, YOU, card, 1, &[], terms, by, false).is_ok(), "nothing is asked");
     let spell = game.state.stack.last().expect("the spell").object;
     assert!(game.state.obj(spell).transformed);

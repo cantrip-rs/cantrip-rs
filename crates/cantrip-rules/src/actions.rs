@@ -159,7 +159,7 @@ pub fn act(cx: &mut Cx, player: PlayerId) -> R<Flow> {
             // alternative cost the option names, if any (CR 118.9).
             let (terms, by) = Way::named(&*cx, cx.cards(), player, source, action.index, action.granted_by, action.paid_by)
                 .expect("an offered cast names what it is made by")
-                .made_by(&*cx, cx.cards());
+                .made_by(&*cx, cx.cards(), player);
             cast(cx, player, source, action.index, &action.targets, terms, by, false)?
         }
         ActionKind::ActivateAbility if action.index >= PLAYER_SPECIAL_ACTION_END => return Err(Stop::Cancel),
