@@ -1,0 +1,41 @@
+# Eyeblight Massacre gives each non-Elf creature -2/-2. Wall of Roots (0/5, {1}{G}, not an Elf) survives as -2/3. Its power and toughness
+# are probed while the effect lasts, so a break that takes one more power (-3/-2) shows up as Power -3.
+
+[Bot1 Deck]
+Forest x2
+Wall of Roots
+Eyeblight Massacre
+Swamp x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Wall of Roots.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Eyeblight Massacre.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Roots.Power = -2
+? Bot1.Battlefield.Wall of Roots.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Wall of Roots.Power = -2
+Bot1.Battlefield.Wall of Roots.Toughness = 3

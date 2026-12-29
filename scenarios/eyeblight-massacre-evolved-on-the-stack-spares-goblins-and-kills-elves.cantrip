@@ -1,0 +1,50 @@
+# "Elf" is a word of Eyeblight Massacre's text (CR 612.2). Artificial Evolution changes it to Goblin while the spell is on the
+# stack: Bot2's Mons's Goblin Raiders (1/1) lives and its Llanowar Elves dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Eyeblight Massacre
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Mox Ruby
+Mons's Goblin Raiders
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eyeblight Massacre.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Eyeblight Massacre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield.Mons's Goblin Raiders.Power = 1
