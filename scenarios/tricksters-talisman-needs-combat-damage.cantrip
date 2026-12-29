@@ -1,0 +1,34 @@
+# Trickster's Talisman: the equipped Goblin Fireslinger deals 1 damage to Bot2 with its own ability, which is not combat
+# damage (CR 510.2), and nothing triggers.
+
+[Bot1 Deck]
+Mox Ruby
+Goblin Fireslinger
+Mox Sapphire
+Trickster's Talisman
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Fireslinger.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trickster's Talisman.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Trickster's Talisman.Activate(Bot1.Battlefield.Goblin Fireslinger)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Fireslinger.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Trickster's Talisman.AttachedTo = Goblin Fireslinger
+Bot1.Battlefield.Goblin Fireslinger.Power = 2

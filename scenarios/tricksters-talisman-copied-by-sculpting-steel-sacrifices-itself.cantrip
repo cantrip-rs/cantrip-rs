@@ -1,0 +1,55 @@
+# Sculpting Steel enters as a copy of Trickster's Talisman and is attached to Memnite. The ability it grants
+# sacrifices the Talisman that granted it (CR 607.2), the Sculpting Steel, and Bot1's other Talisman stays.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Memnite
+Trickster's Talisman
+Sculpting Steel
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Trickster's Talisman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Trickster's Talisman)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Trickster's Talisman#2.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Memnite#2.Token = true
+Bot1.Graveyard = Sculpting Steel
+Bot1.Battlefield.Trickster's Talisman.AttachedTo = (absent)

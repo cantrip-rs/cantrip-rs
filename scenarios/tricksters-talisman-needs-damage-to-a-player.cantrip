@@ -1,0 +1,35 @@
+# Trickster's Talisman: the equipped Memnite is blocked by Ornithopter and deals its damage there (CR 510.1c), so its
+# ability, which asks for combat damage to a player, does not trigger.
+
+[Bot1 Deck]
+Memnite
+Mox Sapphire
+Trickster's Talisman
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trickster's Talisman.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Trickster's Talisman.Activate(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Trickster's Talisman.AttachedTo = Memnite

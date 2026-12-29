@@ -1,0 +1,55 @@
+# Trickster's Talisman: Memnite, equipped for exactly {2} (CR 702.6a), is 2/2 and deals combat damage to Bot2. Declined on
+# turn 3; on turn 5 the Talisman is sacrificed and a token copies the creature as printed, a 1/1 (CR 707.2), Memnite being
+# 1/1 again too.
+
+[Bot1 Deck]
+Memnite
+Mox Sapphire
+Trickster's Talisman
+Sol Ring
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trickster's Talisman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Trickster's Talisman.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Trickster's Talisman.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Memnite#2.Token = true
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Graveyard = Trickster's Talisman
