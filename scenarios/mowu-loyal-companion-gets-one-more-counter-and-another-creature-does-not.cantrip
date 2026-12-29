@@ -1,0 +1,37 @@
+# Travel Preparations puts a +1/+1 counter on Mowu and one on Memnite. Mowu gets two, a 5/5, and Memnite one.
+
+[Bot1 Deck]
+Black Lotus x2
+Mowu, Loyal Companion
+Memnite
+Travel Preparations
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mowu, Loyal Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Travel Preparations.Cast
+Bot1.Target(Bot1.Battlefield.Mowu, Loyal Companion; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mowu, Loyal Companion.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mowu, Loyal Companion.Power = 5
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mowu, Loyal Companion.Keywords = Trample; Vigilance

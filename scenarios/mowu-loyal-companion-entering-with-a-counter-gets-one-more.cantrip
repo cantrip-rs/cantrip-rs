@@ -1,0 +1,32 @@
+# Metallic Mimic, with Dog chosen, makes Mowu enter with an additional +1/+1 counter. Mowu's own ability applies to
+# the counters it enters with (CR 614.12): two.
+
+[Bot1 Deck]
+Black Lotus x2
+Metallic Mimic
+Mowu, Loyal Companion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dog)
+Bot1.Hand.Mowu, Loyal Companion.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mowu, Loyal Companion.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mowu, Loyal Companion.Toughness = 5
