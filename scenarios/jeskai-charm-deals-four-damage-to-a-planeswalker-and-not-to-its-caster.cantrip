@@ -1,0 +1,46 @@
+# The second mode's target is an opponent or a planeswalker: Bot1 itself is refused, and Bot2's Jace Beleren, at five loyalty,
+# is dealt 4 damage and keeps one counter (CR 120.3).
+
+[Bot1 Deck]
+Gleemox x3
+Jeskai Charm
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Jace Beleren
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Jace Beleren.Activate(Ability: Each player draws)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Jeskai Charm.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot2.Life = 20
+Bot1.Life = 20
