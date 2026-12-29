@@ -1,0 +1,46 @@
+# Put Away: "Counter target spell. You may shuffle up to one target card from your graveyard into your library." Bot1 aims it
+# at Bot2's Ornithopter and at the Black Lotus in its own graveyard, keeps priority and counters the Ornithopter with Essence
+# Capture first. The Lotus is still a legal target, and Bot1 shuffles it into its library (CR 608.2b).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Put Away
+Essence Capture
+Island x21
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Put Away.Cast
+Bot1.Target(Stack.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Hand.Essence Capture.Cast
+Bot1.Target(Stack.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Put Away; Essence Capture
+Bot1.Shuffles = 1
+Bot1.Library.Count = 21
+Bot2.Graveyard = Ornithopter

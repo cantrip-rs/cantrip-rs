@@ -1,0 +1,56 @@
+# Put Away {2}{U}{U}: "Counter target spell. You may shuffle up to one target card from your graveyard into your library." Bot1 chooses
+# no card. Bot2's Rending Volley cannot be countered (CR 101.2), and Bot1 still may shuffle: it accepts and shuffles its library with no
+# card added. The Volley is not shuffled away: it resolves and destroys Bot1's Merfolk.
+
+[Bot1 Deck]
+Island
+Merfolk of the Pearl Trident
+Mox Sapphire
+Mox Pearl
+Put Away
+Island x25
+
+[Bot2 Deck]
+Mountain
+Rending Volley
+Mountain x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Rending Volley.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Put Away.Cast
+Bot1.Target(Stack.Rending Volley)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Shuffles = 1
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard = Merfolk of the Pearl Trident; Put Away
+Bot2.Graveyard = Rending Volley

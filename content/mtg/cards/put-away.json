@@ -1,0 +1,6 @@
+{
+  "name": "Put Away",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. You may shuffle up to one target card from your graveyard into your library."
+}
