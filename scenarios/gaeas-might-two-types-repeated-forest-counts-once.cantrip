@@ -1,0 +1,37 @@
+# Gaea's Might ({G}): "Domain — Target creature gets +1/+1 until end of turn for each basic land type among lands you control." Bot1 has
+# three Forests and an Island: two types, so Grizzly Bears (2/2) becomes 4/4 (the three Forests count once).
+
+[Bot1 Deck]
+Forest
+Island
+Grizzly Bears
+Gaea's Might
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gaea's Might.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
