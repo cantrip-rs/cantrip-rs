@@ -1,0 +1,25 @@
+# Raze: "As an additional cost to cast this spell, sacrifice a land." Bot1 has {R} from Mox Ruby and Bot2's Forest to target, but
+# controls no land to sacrifice.
+
+[Bot1 Deck]
+Mox Ruby
+Raze
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Forest
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Raze.Cast(Bot2.Battlefield.Forest; Cost: short)
+
+[Expect]
+Bot2.Battlefield = Forest
+Turn = 3
