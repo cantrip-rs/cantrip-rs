@@ -1,0 +1,53 @@
+# Torment on Bot2's Icy Manipulator: it has the upkeep drain as an artifact, and -1/-1 only once March of the Machines makes it
+# a 4/4 creature.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Clawing Torment
+March of the Machines
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Icy Manipulator
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Icy Manipulator.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clawing Torment.Cast(Icy Manipulator)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Icy Manipulator.Power = (absent)
+[T4 Bot2.Main1]
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.March of the Machines.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Icy Manipulator.Power = 3
+Bot2.Battlefield.Icy Manipulator.Toughness = 3
+Bot2.Life = 19
