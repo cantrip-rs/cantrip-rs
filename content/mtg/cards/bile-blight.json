@@ -1,0 +1,6 @@
+{
+  "name": "Bile Blight",
+  "manaCost": "{B}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature and all other creatures with the same name as that creature get -3/-3 until end of turn."
+}

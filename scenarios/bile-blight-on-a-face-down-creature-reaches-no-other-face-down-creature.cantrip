@@ -1,0 +1,42 @@
+# A face-down creature has no name, so it shares none with another face-down one (CR 201.2a, 708.2a). Each player casts a
+# Willbender face down (a nameless 2/2); Bile Blight on Bot2's kills only it.
+
+[Bot1 Deck]
+Black Lotus
+Willbender
+Black Lotus
+Bile Blight
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Willbender
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Willbender.Cast(Ability: Morph)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Willbender.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bile Blight.Cast(Bot2.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Toughness = 2
+Bot2.Graveyard = Willbender; Black Lotus
