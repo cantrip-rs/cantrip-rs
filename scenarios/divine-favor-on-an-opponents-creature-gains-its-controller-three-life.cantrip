@@ -1,0 +1,40 @@
+# Divine Favor: "When this Aura enters, you gain 3 life." Bot1 enchants Bot2's Ondu War Cleric. "You" is the Aura's controller, so Bot1
+# gains 3 (20 to 23) and Bot2, who controls the creature, gains nothing but a 3/5 Cleric.
+
+[Bot1 Deck]
+Black Lotus
+Divine Favor
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Ondu War Cleric
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ondu War Cleric.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Divine Favor.Cast(Bot2.Battlefield.Ondu War Cleric)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot2.Battlefield.Ondu War Cleric.Power = 3
+Bot2.Battlefield.Ondu War Cleric.Toughness = 5
+Bot1.Life = 23
+Bot2.Life = 20

@@ -1,0 +1,21 @@
+# Divine Favor: "Enchant creature". A Plains is not a creature (CR 303.4a), so the Aura can't be cast onto it. Bot1's Lotus pool holds
+# enough white to pay {1}{W}, so the refusal is about the target alone. Bot1's life stays 20.
+
+[Bot1 Deck]
+Black Lotus
+Divine Favor
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Divine Favor.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
