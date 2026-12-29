@@ -1,0 +1,6 @@
+{
+  "name": "Iridian Maelstrom",
+  "manaCost": "{W}{U}{B}{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy each creature that isn't all colors."
+}
