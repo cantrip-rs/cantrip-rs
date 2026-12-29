@@ -1,0 +1,61 @@
+# Words of Wilding and Words of Waste each activated once: Bot1 chooses which to use up for the first draw of Ancestral Recall
+# (the ruling; CR 616.1). It chooses the Bear; the second draw is Bot2's discard, and the third is drawn.
+
+[Variant]
+Bot1: hand 12; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Words of Wilding
+Words of Waste
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Words of Wilding.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Words of Waste.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Words of Wilding.Activate
+Bot1.Battlefield.Words of Waste.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Words of Wilding)
+? Bot1.Battlefield.Bear Token.Token = true
+? Bot2.Graveyard.Count = 0
+Bot2.Choose(Shock)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Library.Count = 19
+Bot2.Graveyard = Shock
+Bot1.Battlefield.Bear Token.Power = 2
+Bot1.Battlefield.Bear Token.Colors = Green

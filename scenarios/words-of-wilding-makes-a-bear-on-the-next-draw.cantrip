@@ -1,0 +1,42 @@
+# Words of Wilding: "{1}: The next time you would draw a card this turn, create a 2/2 green Bear creature token instead." Bot1
+# casts it on turn 1 with Black Lotus's green mana, then on turn 3 pays {1} and casts Ancestral Recall. The first draw is replaced
+# by a 2/2 Bear token, and Ancestral draws only two cards for Bot1.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Words of Wilding
+Mox Sapphire
+Forest
+Forest
+Ancestral Recall
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Words of Wilding.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Words of Wilding.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bear Token.Power = 2
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7
