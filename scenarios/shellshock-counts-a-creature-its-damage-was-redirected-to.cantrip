@@ -1,0 +1,41 @@
+# Shellshock with X = 2 at Nomads en-Kor, whose ability has the next 1 damage dealt to Bot2's Memnite instead (CR 614.9). Each is dealt 1: two
+# creatures dealt damage this way, one of them no target, and two Mutagen tokens.
+
+[Bot1 Deck]
+Gleemox x3
+Shellshock
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Nomads en-Kor
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Nomads en-Kor.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Shellshock.Cast(X: 2)
+Bot1.Target(Bot2.Battlefield.Nomads en-Kor)
+Bot1.Pass
+Bot2.Battlefield.Nomads en-Kor.Activate(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Mutagen Token; Mutagen Token
+Bot2.Battlefield = Gleemox

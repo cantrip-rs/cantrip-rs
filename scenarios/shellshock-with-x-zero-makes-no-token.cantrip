@@ -1,0 +1,28 @@
+# Shellshock with X = 0 deals its target no damage, so no creature is dealt damage this way and no Mutagen token is made.
+
+[Bot1 Deck]
+Gleemox
+Shellshock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shellshock.Cast(X: 0)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Gleemox
+Bot2.Battlefield = Memnite
+Bot1.Graveyard = Shellshock
