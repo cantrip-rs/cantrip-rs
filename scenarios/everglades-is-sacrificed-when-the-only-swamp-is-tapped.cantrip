@@ -1,0 +1,27 @@
+# Everglades: "unless you return an UNTAPPED SWAMP you control". On turn 5 Bot1's Swamp is tapped and its untapped land is an Island: neither can
+# be returned, so Everglades is sacrificed as the trigger resolves, without a question.
+
+[Bot1 Deck]
+Swamp
+Island
+Everglades
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Everglades.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Swamp; Island
+Bot1.Graveyard = Everglades

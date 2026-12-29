@@ -1,0 +1,29 @@
+# Everglades taps for {C}{B} once it is untapped (CR 605.1a): on turn 3 Bot1 pays its trigger by returning the Swamp, and on turn 5
+# the Swamp is played again. Everglades then taps for exactly {C} and {B}, with the pool empty before the activation.
+
+[Bot1 Deck]
+Swamp
+Everglades
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Everglades.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Swamp)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Mana =
+Bot1.Battlefield.Everglades.Activate
+? Bot1.Mana = {B}{C}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Everglades; Swamp
+Bot1.Battlefield.Everglades.Tapped = true

@@ -1,0 +1,22 @@
+# Everglades' return is a payment its controller may decline (CR 118.12): with an untapped Swamp on the battlefield Bot1 declines,
+# and Everglades is sacrificed while the Swamp stays.
+
+[Bot1 Deck]
+Swamp
+Everglades
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Everglades.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Swamp
+Bot1.Graveyard = Everglades
