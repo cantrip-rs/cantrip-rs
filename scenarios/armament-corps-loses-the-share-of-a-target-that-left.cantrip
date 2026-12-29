@@ -1,0 +1,40 @@
+# Armament Corps divides its two counters as the ability goes on the stack (CR 601.2d): one each for itself and Grizzly Bears. The Bears die
+# to Shock in response, and their counter is lost: the Corps still gets only one.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Armament Corps
+Grizzly Bears
+Shock
+Island
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Armament Corps.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide(Armament Corps: 1; Grizzly Bears: 1)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Armament Corps.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Armament Corps.Power = 5
+Stack.Count = 0
