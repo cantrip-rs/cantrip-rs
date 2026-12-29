@@ -1,0 +1,55 @@
+# Goblin Charbelcher: "{3}, {T}: Reveal cards ... until you reveal a land card. ... damage equal to the number of nonland cards ... If the
+# revealed land card was a Mountain, ... double ... Put the revealed cards on the bottom in any order." Turn 1 reveals two creatures
+# and a Volcanic Island (a nonbasic Mountain): 4 damage. Turn 3 reveals one creature and an Island: 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Goblin Charbelcher
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island
+Grizzly Bears
+Hill Giant
+Volcanic Island
+Memnite
+Serra Angel
+Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Charbelcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Goblin Charbelcher.Activate(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Volcanic Island; Hill Giant; Grizzly Bears)
+? Bot2.Life = 16
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Goblin Charbelcher.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Serra Angel; Island)
+
+[Expect]
+Bot2.Life = 15

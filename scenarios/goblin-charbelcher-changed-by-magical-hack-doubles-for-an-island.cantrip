@@ -1,0 +1,43 @@
+# Magical Hack changes Goblin Charbelcher's "Mountain" to "Island" (CR 612.2): one creature and an Island revealed deal 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Goblin Charbelcher
+Mox Pearl
+Mox Sapphire
+Magical Hack
+Island
+Grizzly Bears
+Island
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Charbelcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Goblin Charbelcher)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Island)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Goblin Charbelcher.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Grizzly Bears)
+
+[Expect]
+Bot2.Life = 18
