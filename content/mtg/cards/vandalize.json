@@ -1,0 +1,6 @@
+{
+  "name": "Vandalize",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose one or both —\n• Destroy target artifact.\n• Destroy target land."
+}
