@@ -1,0 +1,43 @@
+# Sram's Expertise: three 1/1 colorless Servo artifact creature tokens, then a free cast from hand of a spell with mana value
+# 3 or less. Hill Giant (mana value 4) and a Mountain (no spell) are refused; Gray Ogre (mana value 3) is cast with no mana
+# while the Expertise is still resolving. Bot2's Gray Ogre stays in its hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sram's Expertise
+Gray Ogre
+Hill Giant
+Mountain
+Island x10
+
+[Bot2 Deck]
+Gray Ogre
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sram's Expertise.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hill Giant)
+! Bot1.Choose(Mountain)
+Bot1.Choose(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gray Ogre; Mox Pearl; Servo Token; Servo Token; Servo Token
+Bot1.Battlefield.Servo Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Servo Token#1.Colors = (absent)
+Bot1.Battlefield.Servo Token#1.Power = 1
+Bot1.Battlefield.Servo Token#1.Toughness = 1
+Bot1.Hand = Hill Giant; Island; Mountain
+Bot2.Battlefield =
+Bot1.Mana =
+Bot1.Graveyard = Sram's Expertise; Black Lotus

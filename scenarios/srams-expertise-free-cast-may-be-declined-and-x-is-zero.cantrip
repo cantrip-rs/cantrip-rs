@@ -1,0 +1,43 @@
+# Sram's Expertise: the free cast is optional. The first Expertise's is declined. The second casts Chalice of the Void without
+# paying its cost, so X is 0 (CR 107.3b, the ruling): it enters with no charge counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sram's Expertise
+Sram's Expertise
+Chalice of the Void
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sram's Expertise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand = Chalice of the Void; Sram's Expertise
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sram's Expertise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Chalice of the Void)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chalice of the Void.Counters.Charge = (absent)
+Bot1.Battlefield = Chalice of the Void; Mox Pearl; Mox Sapphire; Servo Token; Servo Token; Servo Token; Servo Token; Servo Token; Servo Token
