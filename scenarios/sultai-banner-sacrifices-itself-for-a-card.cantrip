@@ -1,0 +1,34 @@
+# "{B}{G}{U}, {T}, Sacrifice this artifact: Draw a card." Black Lotus pays the {3} on turn 1 with the moxes cast beside it. On turn 3
+# the moxes float exactly {B}{G}{U} and the untapped artifact is sacrificed: Bot1 draws one card, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Sultai Banner
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sultai Banner.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sultai Banner.Activate(Ability: Draw)
+? Bot1.Mana = 
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Sultai Banner; Black Lotus
+Bot1.Hand.Count = 4
