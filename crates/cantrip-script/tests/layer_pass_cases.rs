@@ -548,6 +548,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect grants the activated abilities of the land cards exiled with it, a link no synthetic state makes; its scenarios show a Forest's, a Strip Mine's and a Mountain's",
     ),
     (
+        "Rex, Cyber-Hound",
+        "its effect grants the activated abilities of the cards in exile with a brain counter, and the synthetic boards hold no such card; a scenario shows Rex use the activated ability of a creature card it exiled from a graveyard",
+    ),
+    (
         "Idris, Soul of the TARDIS",
         "its +X/+X reads the mana value of the card exiled with it and it grants that card's abilities, both through the link to the exiled card (`Obj::exiled`), which no synthetic state makes; its scenarios show 4/4 while Sol Ring is exiled, the mana ability of an exiled Sol Ring, the triggered ability of an exiled Dragon's Claw, and 6/6 with the abilities of both cards when two are exiled",
     ),
