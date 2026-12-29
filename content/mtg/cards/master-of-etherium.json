@@ -1,0 +1,8 @@
+{
+  "name": "Master of Etherium",
+  "manaCost": "{2}{U}",
+  "type": "Artifact Creature — Vedalken Wizard",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Master of Etherium's power and toughness are each equal to the number of artifacts you control.\nOther artifact creatures you control get +1/+1."
+}
