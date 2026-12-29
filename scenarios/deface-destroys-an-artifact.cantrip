@@ -1,0 +1,39 @@
+# Deface's first mode: "Destroy target artifact." Bot2 has two artifacts, Mox Pearl and Sol Ring. Wall of Wood, a creature with
+# defender that is no artifact, is refused; the Mox is destroyed.
+
+[Bot1 Deck]
+Mountain
+Deface
+Island x30
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Sol Ring
+Wall of Wood
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Deface.Cast
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Wall of Wood)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot2.Battlefield = Forest; Sol Ring; Wall of Wood
+Turn = 3
