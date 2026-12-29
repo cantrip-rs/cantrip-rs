@@ -1,0 +1,9 @@
+{
+  "name": "Worldsoul Colossus",
+  "manaCost": "{X}{G}{W}",
+  "type": "Creature — Elemental",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nThis creature enters with X +1/+1 counters on it.",
+  "convoke": true
+}
