@@ -5,14 +5,16 @@ fn family(line:&str)->Option<KeywordFamily> {
     if line.starts_with("Cumulative upkeep") {Some(KeywordFamily::CumulativeUpkeep)}
     else if line.starts_with("Rampage") || line.starts_with("Trample; rampage") {Some(KeywordFamily::Rampage)}
     else if line.starts_with("Exploit") {Some(KeywordFamily::Exploit)}
-    else if line.starts_with("Evolve") {Some(KeywordFamily::Evolve)} else {None}
+    else if line.starts_with("Evolve") {Some(KeywordFamily::Evolve)}
+    else if line.starts_with("Backup") {Some(KeywordFamily::Backup)} else {None}
 }
 #[test]
 fn printed_triggered_keyword_families_are_tagged() {
     let table=CardTable::new(cantrip_cards::all());let mut wrong=Vec::new();let mut checked=0;
     for card in &table.cards {
-        for kind in [KeywordFamily::CumulativeUpkeep, KeywordFamily::Rampage, KeywordFamily::Exploit, KeywordFamily::Evolve] {
-            let expected=card.text.lines().filter(|l|family(l)==Some(kind)).count();
+        for kind in [KeywordFamily::CumulativeUpkeep, KeywordFamily::Rampage, KeywordFamily::Exploit, KeywordFamily::Evolve, KeywordFamily::Backup] {
+            // One line may print backup more than once ("Backup 1, backup 1, backup 1"): each is an ability.
+            let expected:usize=card.text.lines().filter(|l|family(l)==Some(kind)).map(|l|if kind==KeywordFamily::Backup {l.split('(').next().unwrap_or(l).split(", ").filter(|k|k.trim_start().to_ascii_lowercase().starts_with("backup")).count()} else {1}).sum();
             let got=card.abilities.iter().filter(|a|matches!(a,AbilityDef::Triggered(t) if t.keyword_family==Some(kind))).count();
             checked+=expected;if expected!=got {wrong.push(format!("{}: {kind:?} expected {expected}, tagged {got}",card.name));}
         }

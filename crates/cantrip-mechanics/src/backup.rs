@@ -15,6 +15,7 @@ use cantrip_api::*;
 pub const fn trigger(text: &'static str, effect: fn(&mut dyn Game, &StackItem) -> Result<(), Suspend>) -> AbilityDef {
     triggered(THIS_ENTERS, effect, text)
         .targets(&[targets::CREATURE])
+        .keyword_family(KeywordFamily::Backup)
 }
 
 /// Put `n` +1/+1 counters on the target creature; if that is another creature, it gains `keywords` and, if given, the
