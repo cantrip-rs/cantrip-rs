@@ -1,0 +1,94 @@
+# Bot1 and Bot2 each control a green and white Watchwolf, and Bot1 two of them: each draws one card. Bot3's Grizzly Bears has one color: no
+# card. Then all four creatures are destroyed.
+
+[Variant]
+Bot1: hand 11; maximum 40
+Bot2: hand 3; maximum 40
+Bot3: hand 3; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Watchwolf x2
+Depopulate
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Watchwolf
+Island x20
+
+[Bot3 Deck]
+Gleemox x2
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Gleemox.Activate(Color: Green)
+Bot3.Battlefield.Gleemox.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+? Bot1.Library.Count = 18
+? Bot2.Library.Count = 19
+? Bot3.Library.Count = 19
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Depopulate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Library.Count = 17
+Bot2.Library.Count = 18
+Bot3.Library.Count = 19
+Bot1.Battlefield.Count = 8
+Bot2.Graveyard = Watchwolf
+Bot3.Graveyard = Grizzly Bears
