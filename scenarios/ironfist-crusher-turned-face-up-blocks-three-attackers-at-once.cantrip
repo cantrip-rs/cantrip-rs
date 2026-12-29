@@ -1,0 +1,48 @@
+# CR 509.1b. Bot2 attacks with Memnite, Mons's Goblin Raiders and Raging Goblin. Bot1's Shield Sphere may not block two
+# of them; Ironfist Crusher, turned face up on turn 3, blocks all three. Each deals 1 damage to it and none to Bot1.
+
+[Bot1 Deck]
+Ironfist Crusher
+Black Lotus x2
+Shield Sphere
+Plains
+Island x15
+
+[Bot2 Deck]
+Memnite
+Mons's Goblin Raiders
+Raging Goblin
+Mountain
+Mox Ruby
+Mountain x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ironfist Crusher.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Mons's Goblin Raiders > Bot1; Raging Goblin > Bot1)
+! Bot1.Block(Shield Sphere > Memnite; Shield Sphere > Raging Goblin)
+Bot1.Block(Ironfist Crusher > Memnite; Ironfist Crusher > Mons's Goblin Raiders; Ironfist Crusher > Raging Goblin)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ironfist Crusher.Damage = 3
