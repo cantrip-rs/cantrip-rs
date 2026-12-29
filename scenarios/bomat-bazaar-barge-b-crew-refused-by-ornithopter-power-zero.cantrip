@@ -1,0 +1,35 @@
+# Bomat Bazaar Barge, Crew 3: its only creature is Ornithopter (power 0), so the crew activation is refused (CR 702.122a). The ETB
+# draw still happens on turn 1 (CR 603.2), and on turn 3 Bomat stays an uncrewed artifact: Bot2 stays at 20 and Bot1 holds the two
+# cards left after the turn-3 draw (the Island drawn by the ETB trigger, and the turn-3 draw).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Bomat Bazaar Barge
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bomat Bazaar Barge.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Bomat Bazaar Barge.Activate(Ability: Crew; Cost: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Bomat Bazaar Barge.Tapped = false
+Bot1.Hand.Count = 2
