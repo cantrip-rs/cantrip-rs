@@ -1,0 +1,66 @@
+# Avatar of Woe: with nine creature cards in all graveyards it costs its full {6}{B}{B}, which two Swamps cannot pay. Bot1's Moxen,
+# Lotus and Hour are non-creature cards in the graveyards and do not count; Bot2's five Memnites make the ninth creature card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Memnite
+Memnite
+Memnite
+Memnite
+Hour of Revelation
+Avatar of Woe
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Hour of Revelation.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Avatar of Woe.Cast(Mana: short)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Count = 8
+Bot2.Graveyard.Count = 5

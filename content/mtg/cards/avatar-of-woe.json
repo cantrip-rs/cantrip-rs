@@ -1,0 +1,11 @@
+{
+  "name": "Avatar of Woe",
+  "manaCost": "{6}{B}{B}",
+  "type": "Creature — Avatar",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "If there are ten or more creature cards total in all graveyards, this spell costs {6} less to cast.\nFear (This creature can't be blocked except by artifact creatures and/or black creatures.)\n{T}: Destroy target creature. It can't be regenerated.",
+  "keywords": [
+    "Fear"
+  ]
+}
