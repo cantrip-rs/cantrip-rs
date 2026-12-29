@@ -1,0 +1,78 @@
+# Gustha's Scepter: Bot1 exiles Memnite face down (only Bot1 may look), returns it, and exiles Grizzly Bears. Bot2 takes the
+# Scepter with Steal Artifact: with the trigger still waiting, Bot2's "return a card you own" finds none, then the trigger puts
+# the Bears into Bot1's graveyard. Bot2 exiles an Ornithopter with it; Bot1's Disenchant destroys the Scepter and Bot2's loss of
+# control puts the Ornithopter into Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Gustha's Scepter
+Memnite
+Grizzly Bears
+Black Lotus
+Disenchant
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Steal Artifact
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gustha's Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gustha's Scepter.Activate(Ability: face down)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Exile.FaceDown = Memnite
+? Bot1.Sees.Bot1.FaceDownExile = Memnite
+? Bot2.Sees.Bot1.FaceDownExile =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gustha's Scepter.Activate(Ability: Return)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Exile =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gustha's Scepter.Activate(Ability: face down)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Gustha's Scepter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Gustha's Scepter.Activate(Ability: Return)
+Bot2.Pass
+Bot1.Pass
+? Exile.FaceDown = Grizzly Bears
+Bot2.Pass
+Bot1.Pass
+? Exile =
+? Bot1.Graveyard = Grizzly Bears; Plains
+[T10 Bot2.Main1]
+Bot2.Battlefield.Gustha's Scepter.Activate(Ability: face down)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Ornithopter)
+? Exile.FaceDown = Ornithopter
+? Bot1.Sees.Bot2.FaceDownExile =
+[T11 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Gustha's Scepter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard = Ornithopter; Steal Artifact; Black Lotus; Island; Island; Island

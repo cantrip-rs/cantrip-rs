@@ -1,0 +1,6 @@
+{
+  "name": "Gustha's Scepter",
+  "manaCost": "{0}",
+  "type": "Artifact",
+  "oracleText": "{T}: Exile a card from your hand face down. You may look at it for as long as it remains exiled.\n{T}: Return a card you own exiled with this artifact to your hand.\nWhen you lose control of this artifact, put all cards exiled with this artifact into their owner's graveyard."
+}
