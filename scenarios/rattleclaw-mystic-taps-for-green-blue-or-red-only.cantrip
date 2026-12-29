@@ -1,0 +1,31 @@
+# CR 605.1a. Rattleclaw Mystic's {T} ability adds one mana, {G}, {U} or {R}, and it is refused for white and for black.
+# It taps for blue on turn 3 and for red on turn 5.
+
+[Bot1 Deck]
+Rattleclaw Mystic
+Forest
+Mox Sapphire
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rattleclaw Mystic.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Rattleclaw Mystic.Activate(Color: White)
+! Bot1.Battlefield.Rattleclaw Mystic.Activate(Color: Black)
+Bot1.Battlefield.Rattleclaw Mystic.Activate(Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Rattleclaw Mystic.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Rattleclaw Mystic.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Rattleclaw Mystic.Tapped = true

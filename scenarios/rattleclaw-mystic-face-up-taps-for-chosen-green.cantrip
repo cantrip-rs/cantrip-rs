@@ -1,0 +1,32 @@
+# Rattleclaw Mystic ({1}{G}) cast face up on turn 1 with Forest (G) and Mox Sapphire (1). On turn 3 it is no longer summoning sick, and its
+# "{T}: Add {G}, {U}, or {R}" (CR 605.1a) is activated choosing green: exactly {G} goes into the pool.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Rattleclaw Mystic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rattleclaw Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rattleclaw Mystic.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rattleclaw Mystic.Power = 2
+Bot1.Battlefield.Rattleclaw Mystic.Toughness = 1
