@@ -1,0 +1,50 @@
+# Lotus Blossom: "At the beginning of your upkeep, you may put a petal counter on this artifact." and "{T}, Sacrifice this
+# artifact: Add X mana of any one color, where X is the number of petal counters on this artifact." Two counters taken, one
+# declined, two mana of one color as the sacrificed Blossom last had them; a second Blossom with none adds nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Lotus Blossom
+Lotus Blossom
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lotus Blossom#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lotus Blossom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Blossom#2.Activate(Color: Black)
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Lotus Blossom.Counters.Petal = 1
+[T5 Bot1.Upkeep]
+Bot1.Accept
+[T7 Bot1.Upkeep]
+Bot1.Decline
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Lotus Blossom.Counters.Petal = 2
+Bot1.Battlefield.Lotus Blossom.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 2
