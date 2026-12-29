@@ -1,0 +1,11 @@
+{
+  "name": "Honor Troll",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Troll Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Vigilance\nIf you would gain life, you gain that much life plus 1 instead.\nThis creature gets +2/+1 as long as you have 25 or more life.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,43 @@
+# Bot1 has 22 life and gains 2 + 1 from Radiant Fountain: at 25 Honor Troll is a 4/4. Bot2's Gut Shot takes 1, and at
+# 24 it is a 2/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Honor Troll
+Radiant Fountain
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Gut Shot
+Island x20
+
+[Life]
+Bot1: 22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Honor Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Radiant Fountain.Play
+[T1 Bot1.Main2]
+? Bot1.Life = 25
+? Bot1.Battlefield.Honor Troll.Power = 4
+? Bot1.Battlefield.Honor Troll.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gut Shot.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Honor Troll.Power = 2
+Bot1.Battlefield.Honor Troll.Toughness = 3

@@ -1,0 +1,42 @@
+# Bot1's Radiant Fountain gives 3 life instead of 2. At 23 life Honor Troll is a 2/3; the Fountain of turn 3 makes it
+# 26 and the Troll a 4/4. On turn 3 the Troll attacks for 4 (Bot2 had gained 2 on turn 2) and has vigilance.
+
+[Bot1 Deck]
+Black Lotus
+Honor Troll
+Radiant Fountain x2
+Island x20
+
+[Bot2 Deck]
+Radiant Fountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Honor Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Radiant Fountain.Play
+[T1 Bot1.Main2]
+? Bot1.Life = 23
+? Bot1.Battlefield.Honor Troll.Power = 2
+? Bot1.Battlefield.Honor Troll.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Radiant Fountain.Play
+[T2 Bot2.Main2]
+? Bot2.Life = 22
+[T3 Bot1.Main1]
+Bot1.Hand.Radiant Fountain.Play
+[T3 Bot1.DeclareAttackers]
+? Bot1.Life = 26
+Bot1.Attack(Honor Troll > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Honor Troll.Power = 4
+Bot1.Battlefield.Honor Troll.Toughness = 4
+Bot1.Battlefield.Honor Troll.Tapped = false

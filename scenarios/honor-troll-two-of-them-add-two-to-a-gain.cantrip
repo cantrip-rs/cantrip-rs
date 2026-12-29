@@ -1,0 +1,31 @@
+# Two Honor Trolls each add 1 to the 2 life of Radiant Fountain: 4, so Bot1 has 24.
+
+[Bot1 Deck]
+Black Lotus x2
+Honor Troll x2
+Radiant Fountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Honor Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Honor Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Radiant Fountain.Play
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
