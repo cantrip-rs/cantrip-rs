@@ -1,0 +1,53 @@
+# Monk of the Open Hand: the flurry trigger counts only Bot1's own second spell each turn. Turn 2: Bot2 casts two Ornithopters, and
+# its second spell does not touch Bot1's Monk (still 1/1). Turn 3: Mox Sapphire (Bot1's first spell) adds nothing, Ornithopter
+# (its second) gives one counter (2/2), and Mox Ruby (its third) adds nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Monk of the Open Hand
+Mox Sapphire
+Ornithopter
+Mox Ruby
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Monk of the Open Hand.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monk of the Open Hand.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Monk of the Open Hand.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monk of the Open Hand.Power = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monk of the Open Hand.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Monk of the Open Hand.Power = 2
+Bot1.Battlefield.Monk of the Open Hand.Toughness = 2
+Bot1.Battlefield.Monk of the Open Hand.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Monk of the Open Hand",
+  "manaCost": "{W}",
+  "type": "Creature — Elf Monk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flurry of Blows — Whenever you cast your second spell each turn, put a +1/+1 counter on this creature."
+}
