@@ -1,0 +1,81 @@
+# Wose Pathfinder's "{T}: Add one mana of any color" (CR 605.1a, 106.1) puts {R} in the pool on turn 5, chosen by the scenario. On turn 7 the
+# Forest, five Moxen and an Island - seven mana, none from Wose - pay {6}{G} with an empty pool after. Wose is refused as its own target. Bot2's
+# Grizzly Bears gets +3/+3 and trample until end of turn: 5/5 with trample on turn 7, 2/2 without it on turn 9.
+
+[Bot1 Deck]
+Forest
+Wose Pathfinder
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wose Pathfinder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate(Ability: {G})
+Bot2.Battlefield.Island.Activate(Ability: {U})
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Wose Pathfinder.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Wose Pathfinder.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate(Ability: {U})
+! Bot1.Battlefield.Wose Pathfinder.Activate(Ability: {6}{G}, {T}; Bot1.Battlefield.Wose Pathfinder)
+Bot1.Battlefield.Wose Pathfinder.Activate(Ability: {6}{G}, {T}; Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 5
+? Bot2.Battlefield.Grizzly Bears.Toughness = 5
+? Bot2.Battlefield.Grizzly Bears.Keywords = Trample
+? Bot1.Battlefield.Wose Pathfinder.Tapped = true
+[T9 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2

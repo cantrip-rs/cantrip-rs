@@ -1,0 +1,67 @@
+# Wose Pathfinder's {6}{G} cost is short on turn 7: the Forest and five Moxen float six mana and the Island is never played, so the
+# ability is refused (CR 602.2, 118.3) with the pool still holding its six mana. Bot2's Grizzly Bears stays 2/2 with no trample.
+
+[Bot1 Deck]
+Forest
+Wose Pathfinder
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wose Pathfinder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate(Ability: {G})
+Bot2.Battlefield.Island.Activate(Ability: {U})
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Wose Pathfinder.Activate(Ability: {6}{G}, {T}; Bot2.Battlefield.Grizzly Bears; Cost: short)
+? Bot1.Battlefield.Wose Pathfinder.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Wose Pathfinder.Tapped = false
