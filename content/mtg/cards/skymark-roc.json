@@ -1,0 +1,11 @@
+{
+  "name": "Skymark Roc",
+  "manaCost": "{2}{W}{U}",
+  "type": "Creature — Bird",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks, you may return target creature defending player controls with toughness 2 or less to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
