@@ -1,0 +1,6 @@
+{
+  "name": "Marshal's Anthem",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Multikicker {1}{W} (You may pay an additional {1}{W} any number of times as you cast this spell.)\nCreatures you control get +1/+1.\nWhen this enchantment enters, return up to X target creature cards from your graveyard to the battlefield, where X is the number of times this enchantment was kicked."
+}
