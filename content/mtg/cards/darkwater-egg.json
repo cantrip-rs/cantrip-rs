@@ -1,0 +1,6 @@
+{
+  "name": "Darkwater Egg",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}, Sacrifice this artifact: Add {U}{B}. Draw a card. (Activate only as an instant.)"
+}

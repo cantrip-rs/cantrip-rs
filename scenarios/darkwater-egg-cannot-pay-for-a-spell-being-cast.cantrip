@@ -1,0 +1,35 @@
+# Darkwater Egg's "Add {U}{B}. Draw a card." moves a card from a library, so it is no mana ability (CR 605.1a): with {B}{R} in the pool and
+# the Egg untapped, Merfolk of the Pearl Trident ({U}) can't be cast. {B}{R} pays for the Egg instead, whose ability resolves from the stack,
+# and its {U} then casts the spell.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Darkwater Egg
+Merfolk of the Pearl Trident
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darkwater Egg.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Merfolk of the Pearl Trident.Cast(Mana: short)
+Bot1.Battlefield.Darkwater Egg.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{B}
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+? Bot1.Mana = {B}
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Darkwater Egg
+Bot1.Battlefield = Merfolk of the Pearl Trident; Mox Jet; Mox Ruby
