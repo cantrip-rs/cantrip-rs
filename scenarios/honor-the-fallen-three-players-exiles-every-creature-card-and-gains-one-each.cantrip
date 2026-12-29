@@ -1,0 +1,65 @@
+# Honor the Fallen (CR 406.2, 608.2c, 119.3) in a three-player game: both opponents' Memnites, one in Bot2's graveyard and one in Bot3's,
+# are exiled together, and Bot1 gains 1 for each (20 -> 22). Bot2 and Bot3 stay at 20. Two Disfigures (B) kill them first, on turns 4 and 7.
+
+[Bot1 Deck]
+Swamp
+Disfigure
+Disfigure
+Honor the Fallen
+Plains
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Bot3 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Disfigure.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+[T6 Bot3.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Disfigure.Cast(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Honor the Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Exile = Memnite; Memnite
+Bot3.Life = 20
+Bot1.Graveyard = Honor the Fallen; Disfigure; Disfigure

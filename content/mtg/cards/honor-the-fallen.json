@@ -1,0 +1,6 @@
+{
+  "name": "Honor the Fallen",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Exile all creature cards from all graveyards. You gain 1 life for each card exiled this way."
+}
