@@ -1,0 +1,47 @@
+# Tuktuk Grunts (2/2 Haste, {4}{R}): "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter on this
+# creature." On turn 3 Bot1 taps all five mana sources ({4}{R}: Ruby makes the red) and casts Tuktuk Grunts. Bot1 accepts the counter:
+# a 3/3 with one counter, and still has haste.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gleemox
+Tuktuk Grunts
+Expedition Envoy
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Tuktuk Grunts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Tuktuk Grunts.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tuktuk Grunts.Power = 3
+Bot1.Battlefield.Tuktuk Grunts.Toughness = 3
+Bot1.Battlefield.Tuktuk Grunts.Keywords = Haste
