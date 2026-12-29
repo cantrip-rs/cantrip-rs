@@ -1,0 +1,43 @@
+# Myr Enforcer: "Affinity for artifacts" (CR 702.41a) costs {1} less for each artifact its caster controls: {7} less three = {4}.
+# Three Moxen are the artifacts, cast on turn 1 and resolved. Refused one mana short on turn 3 before anything else is cast
+# (three against four); then the Island makes four and all four pay, leaving the pool empty.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Myr Enforcer
+Island
+Island
+Island x17
+
+[Bot2 Deck]
+Island
+Bonesplitter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Myr Enforcer.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Myr Enforcer.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Myr Enforcer.Types = Artifact; Creature
+Bot1.Battlefield.Myr Enforcer.Power = 4
+Bot1.Battlefield.Myr Enforcer.Toughness = 4
