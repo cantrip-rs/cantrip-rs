@@ -1,0 +1,64 @@
+# Sanguine Glorifier (CR 603.3d): "another target Vampire you control". With two of Bot1's Vampires legal, the Glorifier itself, Bot1's
+# Memnite (no Vampire) and Bot2's Pulse Tracker (a Vampire) are each refused; Vampire of the Dire Moon is taken and is a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Pulse Tracker
+Vampire of the Dire Moon
+Memnite
+Sanguine Glorifier
+Plains
+Island x20
+
+[Bot2 Deck]
+Swamp
+Pulse Tracker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pulse Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Pulse Tracker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanguine Glorifier.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Sanguine Glorifier)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Pulse Tracker)
+Bot1.Target(Bot1.Battlefield.Vampire of the Dire Moon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Vampire of the Dire Moon.Power = 2
+Bot1.Battlefield.Vampire of the Dire Moon.Toughness = 2
+Bot1.Battlefield.Vampire of the Dire Moon.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Pulse Tracker.Power = 1
+Bot1.Battlefield.Pulse Tracker.Toughness = 1
+Bot1.Battlefield.Pulse Tracker.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Sanguine Glorifier.Power = 3
+Bot1.Battlefield.Sanguine Glorifier.Toughness = 3
+Bot1.Battlefield.Sanguine Glorifier.Counters.PlusOnePlusOne = (absent)
