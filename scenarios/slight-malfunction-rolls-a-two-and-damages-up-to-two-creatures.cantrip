@@ -1,0 +1,46 @@
+# Slight Malfunction, second mode, with a 2 rolled: the reflexive ability takes up to two target creatures (three are refused),
+# and deals 1 to each. A third creature is untouched.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Memnite
+Slight Malfunction
+Island x10
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slight Malfunction.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2)
+Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Memnite.Damage = 0

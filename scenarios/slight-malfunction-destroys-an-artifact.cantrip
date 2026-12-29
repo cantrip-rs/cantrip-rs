@@ -1,0 +1,36 @@
+# Slight Malfunction ({1}{R}), first mode: destroy target artifact.
+# It is a sorcery: not offered in the upkeep with its mana ready (CR 307.1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Slight Malfunction
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Hand.Slight Malfunction.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slight Malfunction.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Sapphire
