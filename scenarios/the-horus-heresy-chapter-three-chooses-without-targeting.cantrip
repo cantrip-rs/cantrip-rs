@@ -1,0 +1,60 @@
+# The Horus Heresy, chapter III: each player chooses a creature as it resolves, starting with Bot1, and nothing is targeted (CR
+# 115.10a). Bot1 chooses Bot2's Gladecover Scout, which has hexproof; Bot2, choosing after, may choose any creature but no
+# artifact, and chooses the legendary Hope of Ghirapur. Both are destroyed; the Darksteel Myr nobody chose stays.
+
+[Bot1 Deck]
+Gleemox x6
+The Horus Heresy
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Gladecover Scout
+Hope of Ghirapur
+Darksteel Myr
+Gleemox x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Hope of Ghirapur.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Horus Heresy.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+[T7 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot2.Battlefield.Gladecover Scout)
+! Bot2.Choose(Bot2.Battlefield.Gleemox#1)
+Bot2.Choose(Hope of Ghirapur)
+
+[Expect]
+Bot2.Graveyard = Hope of Ghirapur; Gladecover Scout
+Bot2.Battlefield.Darksteel Myr.Power = 0
+Bot1.Graveyard = The Horus Heresy
