@@ -1,0 +1,56 @@
+# Frostwielder (cast T1 for 2RR using Ruby and a Mountain) pings Bot2's Memnite#1 on T3: 1 damage, exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mountain
+Mountain
+Frostwielder
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Frostwielder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Frostwielder.Activate(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Memnite
+Exile.Count = 1
+Bot2.Life = 20
+Bot2.Graveyard.Count = 0
