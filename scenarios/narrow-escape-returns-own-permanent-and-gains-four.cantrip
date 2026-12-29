@@ -1,0 +1,31 @@
+# Narrow Escape: "Return target permanent you control to its owner's hand. You gain 4 life." (CR 119.3, 400.7) Bot1 returns its own
+# Memnite to hand and gains 4. Mox Pearl (W) and Black Lotus (three white) pay {2}{W}; the Memnite is the only creature Bot1 controls.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Black Lotus
+Narrow Escape
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Narrow Escape.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield = Mox Pearl
+Bot1.Graveyard = Narrow Escape; Black Lotus
