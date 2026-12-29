@@ -88,6 +88,7 @@ static SLINGER: CardDef = CardDef {
         cost: InsteadOfManaCost::Cost(Cost::mana(TWO)),
         flash: false,
         kind: WayKind::WebSlinging,
+        ..SpellAlternative::PLAIN
     }],
     ..CardDef::BLANK
 };

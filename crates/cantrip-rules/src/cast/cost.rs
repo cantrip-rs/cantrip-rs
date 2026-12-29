@@ -237,8 +237,8 @@ pub(crate) struct CastParts {
     /// The generic mana the permission it is cast by takes off the total (`CastTerms::reduced`), a change of its cost
     /// (`cast_change`).
     pub(crate) reduced: u32,
-    /// Cast for its flashback cost (CR 702.34a, `casts_for_flashback`).
-    pub(crate) flashback: bool,
+    /// The keyword whose cost it is cast for (CR 118.9, `casts_for`).
+    pub(crate) kind: Option<WayKind>,
 }
 
 pub(crate) fn cast_parts(advice: &Advice, player: PlayerId, option: &ActionOption, card: ObjectId) -> Option<CastParts> {
@@ -284,22 +284,24 @@ pub(super) fn cast_parts_by(
         // A waterbend cost among them is paid with the mana, which `base` has (`Cost::bends`), and no step of its own.
         owed: [def.additional_cost.unwrap_or(Cost::NONE).without_bends(), by.additional.without_bends()],
         reduced: terms.reduced,
-        flashback: casts_for_flashback(whole, option.index, &terms, &by),
+        kind: casts_for(whole, option.index, &terms, &by),
     })
 }
 
-/// Whether a cast of a card (`whole`) by its way `way`, made by `by` on `terms`, is for its flashback cost (CR 702.34a): the one it
-/// prints, or one a permission or a permanent gives it. Not where it is cast for another alternative cost (CR 118.9a), nor by
-/// aftermath or harmonize, which exile the spell as flashback does (CR 702.127a, 702.180a).
-pub(super) fn casts_for_flashback(whole: &CardDef, way: u8, terms: &CastTerms, by: &CastBy) -> bool {
-    terms.flashback
-        || match &by.way {
-            Some(given) => given.what.kind == WayKind::Flashback,
-            None => {
-                let own = usize::from(way).checked_sub(1).and_then(|n| whole.ways.get(n));
-                terms.instead.is_none() && by.alternative.is_none() && own.is_some_and(|own| own.kind == WayKind::Flashback)
-            }
-        }
+/// The keyword whose cost a cast of a card (`whole`) by its way `way`, made by `by` on `terms`, is for (CR 118.9, 702.34a, 702.152a):
+/// the way of its own it is cast by, or the one a permission or a permanent gives it. Only the one alternative cost it is cast for
+/// (CR 118.9a); aftermath and harmonize, which exile the spell as flashback does (CR 702.127a, 702.180a), are no flashback.
+pub(super) fn casts_for(whole: &CardDef, way: u8, terms: &CastTerms, by: &CastBy) -> Option<WayKind> {
+    if terms.flashback {
+        return Some(WayKind::Flashback);
+    }
+    if let Some(given) = &by.way {
+        return Some(given.what.kind);
+    }
+    if terms.instead.is_some() {
+        return None;
+    }
+    by.alternative_kind.or_else(|| usize::from(way).checked_sub(1).and_then(|n| whole.ways.get(n)).map(|own| own.kind))
 }
 
 /// Whether anything could change what casting `card` as `def` costs (CR 601.2f): a cost changer in play, one of the face's
@@ -1663,19 +1665,20 @@ impl Drop for CastChange<'_> {
     }
 }
 
-/// While the value lives, `card` is judged as cast for its flashback cost where `flashback` says so (`Game::flashback_cast`): what
-/// changes that cost changes the total the advice reckons, as it will the cast's (CR 601.2f).
-pub(crate) struct JudgedFlashback<'a> {
-    cell: &'a std::cell::Cell<Option<crate::FlashbackCast>>,
-    was: Option<crate::FlashbackCast>,
+/// While the value lives, `card` is judged as cast for the cost of the keyword `kind` (`Game::cast_for`): what changes that cost
+/// changes the total the advice reckons, as it will the cast's (CR 601.2f).
+pub(crate) struct JudgedFor<'a> {
+    cell: &'a std::cell::Cell<Option<crate::CastFor>>,
+    was: Option<crate::CastFor>,
 }
 
-pub(crate) fn judged_flashback<'a>(cx: &'a Cx, card: ObjectId, flashback: bool) -> JudgedFlashback<'a> {
-    let cell = &cx.g.flashback_cast;
-    JudgedFlashback { cell, was: cell.replace(flashback.then_some(crate::FlashbackCast { spell: card, for_its_cost: true, had: true })) }
+pub(crate) fn judged_for<'a>(cx: &'a Cx, card: ObjectId, kind: Option<WayKind>) -> JudgedFor<'a> {
+    let cell = &cx.g.cast_for;
+    let judged = kind.map(|k| crate::CastFor { spell: card, kind, had_flashback: k == WayKind::Flashback });
+    JudgedFor { cell, was: cell.replace(judged) }
 }
 
-impl Drop for JudgedFlashback<'_> {
+impl Drop for JudgedFor<'_> {
     fn drop(&mut self) {
         self.cell.set(self.was);
     }

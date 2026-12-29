@@ -17,7 +17,7 @@ pub static CARD: CardDef = CardDef {
         applies: |_, _, _, _| true,
         cost: InsteadOfManaCost::Cost(discard(1, shares_a_color_with_that_spell)),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::DREAM_HALLS
 };

@@ -36,7 +36,7 @@ pub static CARD: CardDef = CardDef {
         applies: once_each_turn_creature_cast_from_exile,
         cost: InsteadOfManaCost::Mana(ManaCost::ZERO),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     adventure: Some(&RETRIEVE_PREY),
     ..oracle::TLINCALLI_HUNTER

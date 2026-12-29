@@ -578,7 +578,7 @@ fn a_ban_is_lifted_by_an_x_that_only_a_cost_change_at_that_x_makes_payable() {
 static CAT: CardDef = CardDef {
     name: "X Paid Test Cat",
     types: TypeSet::of(&[CardType::Artifact]),
-    spell_alternatives: &[SpellAlternative { text: "Pay {X}", applies: |_, asker, _, player| player == asker.controller, cost: InsteadOfManaCost::XIsManaValue, flash: false, kind: WayKind::Other }],
+    spell_alternatives: &[SpellAlternative { text: "Pay {X}", applies: |_, asker, _, player| player == asker.controller, cost: InsteadOfManaCost::XIsManaValue, ..SpellAlternative::PLAIN }],
     ..CardDef::BLANK
 };
 /// {1}{C}{C}, which only colorless mana pays.

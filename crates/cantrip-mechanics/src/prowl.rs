@@ -37,7 +37,7 @@ pub fn a_source_of_its_type_dealt_combat_damage(q: &dyn Query, player: PlayerId,
 /// `applies` says which spells have it and must ask `a_source_of_its_type_dealt_combat_damage` of them; `mana` is its cost
 /// and `text` what the menu calls it. It is an alternative cost offered wherever the spell may be cast from (CR 118.9).
 pub const fn granted(applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool, mana: ManaCost, text: &'static str) -> SpellAlternative {
-    SpellAlternative { text, applies, cost: InsteadOfManaCost::Mana(mana), flash: false, kind: WayKind::Prowl }
+    SpellAlternative { text, applies, cost: InsteadOfManaCost::Mana(mana), kind: WayKind::Prowl, ..SpellAlternative::PLAIN }
 }
 
 /// The alternative cost of prowl: `cost` rather than the mana cost (CR 118.9). `text` is the keyword as printed ("Prowl

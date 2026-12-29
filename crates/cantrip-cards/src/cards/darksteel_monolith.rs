@@ -20,7 +20,7 @@ pub static CARD: CardDef = CardDef {
         applies: once_each_turn_colorless_spell_from_hand,
         cost: InsteadOfManaCost::Mana(ManaCost::ZERO),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::DARKSTEEL_MONOLITH
 };

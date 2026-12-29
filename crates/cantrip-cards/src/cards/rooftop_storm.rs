@@ -16,7 +16,7 @@ pub static CARD: CardDef = CardDef {
         applies: zombie_creature_spells_you_cast,
         cost: InsteadOfManaCost::Mana(ManaCost::ZERO),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::ROOFTOP_STORM
 };

@@ -256,7 +256,7 @@ static FREE_ALTERNATIVE: CardDef = CardDef {
         applies: spells_you_cast,
         cost: InsteadOfManaCost::Mana(ManaCost::ZERO),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..CardDef::BLANK
 };
@@ -269,7 +269,7 @@ static LIFE_ALTERNATIVE: CardDef = CardDef {
         applies: spells_you_cast,
         cost: InsteadOfManaCost::LifeForManaValue,
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..FREE_ALTERNATIVE
 };

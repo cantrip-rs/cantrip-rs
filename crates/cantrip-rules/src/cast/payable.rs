@@ -116,8 +116,8 @@ impl Query for Announcing<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -319,8 +319,8 @@ impl Query for Watch<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -937,7 +937,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     let from = cx.s().obj(card).zone.kind();
     let own_card = cx.s().obj(card).owner == player;
     let commander = cx.s().obj(card).commander && own_card;
-    let flashback = from == ZoneKind::Graveyard && (cx.casting_for_flashback(card) || has_flashback(cx, card));
+    let flashback = from == ZoneKind::Graveyard && (cx.casting_for(card, WayKind::Flashback) || has_flashback(cx, card));
     if !a.reads_subtypes_or_colors() {
         return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, symbols };
     }

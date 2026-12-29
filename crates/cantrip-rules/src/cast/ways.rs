@@ -257,7 +257,8 @@ impl<'a> Ways<'a> {
             When::Resolution { .. } => self.spells.iter().find(|&&(w, _)| w == way).and_then(|&(_, chars)| chars),
         };
         let mut applying = alternatives_for(self.cx, self.cx.cards(), all, self.player, card, face, whole, spell);
-        applying.retain(|a| self.keeps_x(face, a.what.cost.cost().mana.x));
+        // A cost that is the mana cost of a card that has none can't be paid (CR 118.6).
+        applying.retain(|a| (face.has_cost || !matches!(a.what.cost, InsteadOfManaCost::ItsManaCost)) && self.keeps_x(face, a.what.cost.cost_for(face.cost).mana.x));
         applying
     }
 
@@ -1011,7 +1012,8 @@ impl Way {
             additional: *route.additional,
             additional_choice: route.choice(),
             life_for_mana_value: route.life() || paid_by.is_some_and(|a| a.what.cost.life()),
-            alternative: paid_by.map(|a| a.what.cost.cost_for(self.face.cost.mana_value())),
+            alternative: paid_by.map(|a| a.what.cost.cost_for(self.face.cost)),
+            alternative_kind: paid_by.map(|a| a.what.kind),
             paid_by: paid_by.map(|a| (a.grant, a.acquired)),
             flash_alternative: paid_by.filter(|a| a.what.flash).map(|a| a.grant),
             acquired: match way {
@@ -1428,13 +1430,13 @@ pub(crate) mod tests {
     static GENESIS: CardDef = CardDef {
         name: "Alternative Test Genesis",
         types: TypeSet::of(&[CardType::Enchantment]),
-        spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: dragon_spells_you_cast, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
+        spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: dragon_spells_you_cast, cost: InsteadOfManaCost::WithoutPaying, ..SpellAlternative::PLAIN }],
         ..CardDef::BLANK
     };
     static ARCHMAGE: CardDef = CardDef {
         name: "Alternative Test Archmage",
         types: TypeSet::of(&[CardType::Enchantment]),
-        spell_alternatives: &[SpellAlternative { text: "Pay {W}{U}{B}{R}{G} rather than pay its mana cost", applies: spells_you_cast, cost: InsteadOfManaCost::Mana(mana("{W}{U}{B}{R}{G}")), flash: false, kind: WayKind::Other }],
+        spell_alternatives: &[SpellAlternative { text: "Pay {W}{U}{B}{R}{G} rather than pay its mana cost", applies: spells_you_cast, cost: InsteadOfManaCost::Mana(mana("{W}{U}{B}{R}{G}")), ..SpellAlternative::PLAIN }],
         ..CardDef::BLANK
     };
     /// "You may cast spells from among cards in exile" (a permanent's permission, CR 601.3).

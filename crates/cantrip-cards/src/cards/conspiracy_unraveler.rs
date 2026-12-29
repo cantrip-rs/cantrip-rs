@@ -14,7 +14,7 @@ pub static CARD: CardDef = CardDef {
         applies: statics::spells_you_cast,
         cost: InsteadOfManaCost::Cost(collect_evidence::cost(10)),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::CONSPIRACY_UNRAVELER
 };

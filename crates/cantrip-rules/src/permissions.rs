@@ -1148,8 +1148,9 @@ fn flash_of_its_own(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) ->
 /// as `face` (CR 118.9, 601.2b), `whole` when that is the card itself: judged on that face (CR 709.3a, 716.3a, 712.6a), in
 /// the zone the card is in, the spell's characteristics those it would have on the stack under `player` where they are not
 /// the card's there (`spell`, `SpellsAsCast`: Dracogenesis's "Dragon spells" finds an opponent's creature card the caster's
-/// Arcane Adaptation makes a Dragon as their spell). One that two permanents of a player give (two copies of a card) is offered once, by the first,
-/// since paying it is one choice.
+/// Arcane Adaptation makes a Dragon as their spell). One that two permanents of a player give (two copies of a card) is offered once,
+/// by the first, since paying it is one choice - but for one that leaves a delayed ability only while its giver still gives it
+/// (`SpellAlternative::end_step_rider`): each permanent's is an instance of its own (CR 702.152b), and which is used is a choice.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn alternatives_for(
     q: &dyn Query,
@@ -1177,7 +1178,8 @@ pub(crate) fn alternatives_for(
     };
     let mut applying: Vec<Given<SpellAlternative>> = Vec::new();
     for given in all {
-        if applying.iter().any(|a| a.controller == given.controller && std::ptr::eq(a.what, given.what)) {
+        let alike = |a: &Given<SpellAlternative>| a.controller == given.controller && std::ptr::eq(a.what, given.what);
+        if applying.iter().any(|a| alike(a) && (a.source == given.source || given.what.end_step_rider.is_none())) {
             continue;
         }
         // One a resolved spell or ability made reads its source's text through the words it was made with (CR 612.1, 608.2h).
@@ -1186,11 +1188,42 @@ pub(crate) fn alternatives_for(
             Some(view) => view,
             None => judged,
         };
-        if (given.what.applies)(reads, &given.asker(), card, player) {
+        let applies = |q: &dyn Query, asker: &Asker, card: ObjectId| (given.what.applies)(q, asker, card, player);
+        // An X still to be announced for a cost that is the mana cost may be what gives the spell the quality (CR 601.4).
+        let x_to_come = matches!(given.what.cost, InsteadOfManaCost::ItsManaCost) && !q.obj(card).zone.is(ZoneKind::Stack);
+        if if x_to_come { allowed_with_some_x(reads, &given.asker(), applies, card) } else { applies(reads, &given.asker(), card) } {
             applying.push(*given);
         }
     }
     applying
+}
+
+/// Whether the static ability that gave `spell`, on the stack, the alternative cost it was cast for (`by`, and which `instance`
+/// of it, as `Event::PaidAlternative` records them) gives it to the spell now, and what it says (CR 611.3a, 702.152b): it
+/// is still there, and the spell still has the quality it asks for (`SpellAlternative::applies`), its X announced (CR 202.3e).
+pub(crate) fn still_gives_alternative(cx: &Cx, by: Grant, instance: AbilityAcquisition, player: PlayerId, spell: ObjectId) -> Option<Given<SpellAlternative>> {
+    let _others = cx.others_text();
+    let given = spell_alternatives_of(cx.cards(), cx.s(), &cx.g.log)
+        .into_iter()
+        .find(|a| a.grant == by && AbilityInstance::new(by.ability, a.acquired).acquisition == instance)?;
+    let with_words = given.words.map(|words| WithWords { q: cx, source: given.source, words, into: Target::None, value: 0, player: None });
+    let reads: &dyn Query = match &with_words {
+        Some(view) => view,
+        None => cx,
+    };
+    (given.what.applies)(reads, &given.asker(), spell, player).then_some(given)
+}
+
+/// "If you do, it gains [ability]": `spell`, put on the stack to be cast by `player` for the alternative cost `by` gives, gains what
+/// that says (`SpellAlternative::gains`, CR 611.3d), as a spell cast by a way does (`give_way_spell_effects`), with the timestamp
+/// of the static ability that gives it (`rule_timestamp`). Whether it gained any.
+pub(crate) fn give_alternative_gains(cx: &mut Cx, by: Grant, player: PlayerId, spell: ObjectId) -> bool {
+    let Some(given) = named_alternative(cx, cx.cards(), by) else { return false };
+    let Some(n) = given.what.gains else { return false };
+    let words = given.words.unwrap_or_else(|| cantrip_api::words(cx.cards(), cx.s(), given.source));
+    let timestamp = if given.words.is_some() { cx.st().timestamp() } else { rule_timestamp(cx.cards(), cx.s(), &cx.g.log, given.source, by.ability) };
+    give_ability(cx, by.object, player, spell, AbilityRef::delayed(by.ability.card, n), timestamp, words);
+    true
 }
 
 /// Which faces a permission lets be cast (CR 601.3e): each is judged as the spell it would be (CR 709.3a, 716.3a, 712.6a).
@@ -1236,7 +1269,7 @@ pub(crate) const MOST_MANA_VALUE_TRIED: u32 = 64;
 /// proposal lifts a ban (CR 601.3a). The spell with its X announced is judged again once its proposal is complete, and the
 /// cast taken back if the X chosen does not give it the quality (CR 601.6, `cast`). X is read through the spell's mana value
 /// alone (CR 202.3e), so a permission that never asks it is judged once, with X as 0 off the stack (CR 107.3).
-fn allowed_with_some_x(q: &dyn Query, asker: &Asker, f: fn(&dyn Query, &Asker, ObjectId) -> bool, card: ObjectId) -> bool {
+fn allowed_with_some_x(q: &dyn Query, asker: &Asker, f: impl Fn(&dyn Query, &Asker, ObjectId) -> bool, card: ObjectId) -> bool {
     let as_zero = WithX { q, spell: card, more: 0, read: std::cell::Cell::new(false) };
     if f(&as_zero, asker, card) {
         return true;

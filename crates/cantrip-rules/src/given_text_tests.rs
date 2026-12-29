@@ -1233,7 +1233,7 @@ static RULES: CardDef = CardDef {
         applies: |q, me, _, _| hear(q, me.source, "spell alternative", false),
         cost: InsteadOfManaCost::WithoutPaying,
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     exile_casts: &[ExileCast { allows: |q, me, _, _| hear(q, me.source, "exile cast", false), from: ZoneKind::Exile, lands: true, ..cantrip_mechanics::cast_from_your_graveyard::PERMISSION }],
     granted_miracles: &[GrantedMiracle { text: "", has: |q, me, _| hear(q, me.source, "miracle", false), cost: |_, _| None, less: 0 }],

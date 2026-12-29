@@ -514,7 +514,8 @@ pub trait LayerQuery {
     }
     /// The definition the static ability being asked of `source` is printed on (CR 607.1): the one `source` has now
     /// (`CardTable::current`), or - for an ability of one of a merged permanent's other components (CR 702.140e) - that
-    /// component's card. What "the card's delayed ability" a static ability gives is named by.
+    /// component's card, or for one an effect gave `source` (CR 613.1f) the card that ability is of. What "the card's delayed
+    /// ability" a static ability gives is named by.
     fn text_of(&self, source: ObjectId) -> CardId {
         self.cards().current(self.state().obj(source))
     }
@@ -3054,13 +3055,21 @@ pub enum InsteadOfManaCost {
     /// "By paying life equal to its mana value rather than paying its mana cost" (Access Maze): life equal to the mana value
     /// of the face cast (CR 119.4, 709.3a), no mana, and X is 0 (CR 107.3b). As `ExileCast::life_for_mana_value` pays.
     LifeForManaValue,
+    /// "The blitz cost is equal to its mana cost" (Henzie "Toolbox" Torre): the mana cost of the face cast, as an alternative cost
+    /// (CR 118.9), its {X} announced as the mana cost's would be (CR 107.3a). No spell with no mana cost is cast for it (CR 118.6).
+    /// `cost_for` gives it; `mana` and `cost`, which know no spell, give none of it.
+    ItsManaCost,
 }
 
 impl InsteadOfManaCost {
     /// The mana paid rather than the mana cost.
     pub const fn mana(self) -> ManaCost {
         match self {
-            InsteadOfManaCost::WithoutPaying | InsteadOfManaCost::Energy(_) | InsteadOfManaCost::LifeForManaValue | InsteadOfManaCost::XIsManaValue => ManaCost::ZERO,
+            InsteadOfManaCost::WithoutPaying
+            | InsteadOfManaCost::Energy(_)
+            | InsteadOfManaCost::LifeForManaValue
+            | InsteadOfManaCost::XIsManaValue
+            | InsteadOfManaCost::ItsManaCost => ManaCost::ZERO,
             InsteadOfManaCost::Mana(mana) => mana,
             InsteadOfManaCost::Cost(cost) => cost.mana,
         }
@@ -3081,11 +3090,12 @@ impl InsteadOfManaCost {
         matches!(self, InsteadOfManaCost::LifeForManaValue)
     }
 
-    /// The whole of what is paid rather than the mana cost of a spell whose mana value is `mana_value` (CR 601.2f), its {X}
-    /// defined as that where it is (`XIsManaValue`).
-    pub const fn cost_for(self, mana_value: u32) -> Cost {
+    /// The whole of what is paid rather than `mana_cost`, the mana cost of the face cast (CR 601.2f): its {X} defined as that
+    /// cost's mana value (`XIsManaValue`), or that cost itself (`ItsManaCost`).
+    pub fn cost_for(self, mana_cost: ManaCost) -> Cost {
         match self {
-            InsteadOfManaCost::XIsManaValue => Cost::mana(ManaCost::defined_x(mana_value)),
+            InsteadOfManaCost::XIsManaValue => Cost::mana(ManaCost::defined_x(mana_cost.mana_value())),
+            InsteadOfManaCost::ItsManaCost => Cost::mana(mana_cost),
             other => other.cost(),
         }
     }
@@ -3104,8 +3114,9 @@ impl InsteadOfManaCost {
 /// alternative cost of that cast (CR 118.9a), so it is not offered where the cast already is for one: flashback, a
 /// permission's own "without paying" or "rather than", life for its mana value, a card's own alternative cost (evoke,
 /// bestow, overload), a way a permanent grants. Additional costs (kicker, a permission's "in addition", CR 118.9d) and what
-/// raises or lowers the total (CR 601.2f) apply to it as to the mana cost; X is 0 (CR 107.3b). A card with no mana cost may
-/// be cast for it (CR 118.6a). It functions while the permanent is on the battlefield with its abilities.
+/// raises or lowers the total (CR 601.2f) apply to it as to the mana cost; X is 0 (CR 107.3b), but where the cost is the mana
+/// cost itself (`ItsManaCost`). A card with no mana cost may be cast for any other (CR 118.6a). It functions while the permanent
+/// is on the battlefield with its abilities.
 #[derive(Clone, Copy)]
 pub struct SpellAlternative {
     /// What the cast is called on the menu (and what a scenario's `Ability:` names it by): "Without paying its mana cost".
@@ -3113,7 +3124,9 @@ pub struct SpellAlternative {
     /// Whether `player` may cast `spell` for it (CR 118.9): asked of the permanent (`Asker`, its controller "you"), with the
     /// spell as the face that would be cast (a Room's door, an Adventure, a back face through a view of that face alone,
     /// CR 709.3a, 716.3a, 712.6a), in the zone it is cast from, before it moves (CR 601.2a). "Spells you cast" asks
-    /// `player == asker.controller`; "Dragon spells", the face's subtypes.
+    /// `player == asker.controller`; "Dragon spells", the face's subtypes. One for a cost that is the mana cost, or with an
+    /// `end_step_rider`, says which spells have a keyword, and is asked of the spell on the stack too: once its X is announced,
+    /// where it has one (CR 601.4, 202.3e), and as it resolves. So it names no zone.
     pub applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool,
     /// What is paid rather than the mana cost.
     pub cost: InsteadOfManaCost,
@@ -3125,6 +3138,28 @@ pub struct SpellAlternative {
     /// Spider-Man gives (`cantrip_mechanics::web_slinging::granted`), so a spell cast for it is known to have been cast using
     /// web-slinging (CR 702.188a) whatever zone it was cast from. `WayKind::Other` for a cost no keyword names.
     pub kind: WayKind,
+    /// The index in the granting card's `delayed` abilities of what the keyword gives the permanent whose cost was paid for it, as
+    /// `GrantedWay::gains`: the spell cast for this cost has it from then on, and so does the permanent it becomes, whether or not
+    /// what gave it is still there (CR 611.3d, 400.7b). Blitz's haste and draw (`cantrip_mechanics::blitz::granted`).
+    pub gains: Option<u8>,
+    /// The index in the granting card's `delayed` abilities of the delayed triggered ability the permanent leaves for the next end
+    /// step, as `GrantedWay::end_step_rider`: blitz's sacrifice. The static ability that makes it functions while the spell is
+    /// on the stack (CR 702.152a, 608.3g), so it makes one only where the spell still has that keyword from the same ability as it
+    /// resolves (CR 611.3a-b): what gave it is still there, and `applies` still holds.
+    pub end_step_rider: Option<u8>,
+}
+
+impl SpellAlternative {
+    /// An alternative cost that is no keyword's and gives the spell nothing, for the fields a card does not name.
+    pub const PLAIN: SpellAlternative = SpellAlternative {
+        text: "",
+        applies: |_, _, _, _| false,
+        cost: InsteadOfManaCost::WithoutPaying,
+        flash: false,
+        kind: WayKind::Other,
+        gains: None,
+        end_step_rider: None,
+    };
 }
 
 /// A static ability of a permanent that lets a player cast cards in exile (CR 601.3, 604.1): "you may cast spells from among

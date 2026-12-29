@@ -267,7 +267,7 @@ fn creature_spell_you_cast(q: &dyn Query, asker: &Asker, spell: ObjectId, player
 static PRAYERS: CardDef = CardDef {
     name: "Morph Test Prayers",
     types: TypeSet::of(&[CardType::Enchantment]),
-    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: creature_spell_you_cast, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
+    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: creature_spell_you_cast, cost: InsteadOfManaCost::WithoutPaying, ..SpellAlternative::PLAIN }],
     ..CardDef::BLANK
 };
 

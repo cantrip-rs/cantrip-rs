@@ -31,7 +31,7 @@ pub static WARPED_SPACE: CardDef = CardDef {
         applies: once_each_turn_cast_from_exile,
         cost: InsteadOfManaCost::Mana(ManaCost::ZERO),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::WARPED_SPACE
 };

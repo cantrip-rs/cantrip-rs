@@ -3384,7 +3384,7 @@ Zombie creature spells you cast" (Rooftop Storm), "you may cast spells from your
 (Omniscience) and "you may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If
 you cast a spell this way, you may cast it as though it had flash" (Primal Prayers) are `CardDef::spell_alternatives`
 (`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
-107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4) or an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
+107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4), an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat) or the mana cost itself (`ItsManaCost`, below), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
 cast the player may already make of a face for that face's mana cost - from a hand, a graveyard (Yawgmoth's Will, the card's
 own say-so, aftermath, retrace, Lurrus), exile (an Adventure, `ExileCast`, a `PlayPermission`), a library's top - as an
 option of its own (`paid_by`), and the cast goes on as that face's own with that cost as `instead`. A `flash` one's casts are
@@ -3401,6 +3401,16 @@ of Defiance's "you may cast that card") announces the cost as it is cast (CR 601
 `Label::ManaCost`, each of the card's own ways open from where it is (`Label::Way`: evoke from exile; flashback from its
 owner's graveyard only, CR 702.34a) and each `Label::AlternativeCost` that applies. The battlefield is searched for these once
 per offer, and only once something could be cast.
+A keyword with an alternative cost that a permanent gives to spells wherever they are cast from is one too, `kind` naming the
+keyword: Amazing Spider-Man's web-slinging, and "each creature spell you cast with mana value 4 or greater has blitz. The blitz
+cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`). That cost is announced as the mana cost is, its {X}
+too, so the card is offered where some X would give it the mana value, and the cast is taken back when the one announced doesn't
+(CR 601.4, 202.3e). What the keyword does to the spell comes of the giver's `delayed` abilities, as a `GrantedWay`'s does: `gains`
+(haste and the draw) is given as the spell is cast and stays with the permanent whatever becomes of the giver (CR 611.3d);
+`end_step_rider` (the sacrifice) is of a static ability that works as the spell resolves, so it is made only if the giver still
+gives the spell the keyword then (`kept_end_step_rider`, CR 608.3g, 611.3b). What reads or changes a keyword's cost - "blitz costs
+you pay cost {1} less", Catalyst Stone's flashback costs - asks `Query::casting_for(spell, kind)`, true of the card's own way, a
+given way and a given alternative cost alike, and answered for the advice as for the cast (`judged_for`, `Game::cast_for`).
 One a resolved spell or ability gave the next spell ("the next red or green creature spell you cast this turn can be cast
 without paying its mana cost", World War Hulk's chapter I) is a player effect, `EffectKind::SpellAlternative` naming one of
 its card's `lasting_spell_alternatives` (`Game::next_spell_alternative_this_turn`, CR 611.2a/c): offered as a static one is,

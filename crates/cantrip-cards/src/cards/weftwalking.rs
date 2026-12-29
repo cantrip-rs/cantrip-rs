@@ -26,6 +26,6 @@ pub static CARD: CardDef = CardDef {
         "When this enchantment enters, if you cast it, shuffle your hand and graveyard into your library, then draw seven cards.",
     )
     .condition(if_you_cast_it)],
-    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: first_spell_in_own_turn, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
+    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: first_spell_in_own_turn, cost: InsteadOfManaCost::WithoutPaying, ..SpellAlternative::PLAIN }],
     ..oracle::WEFTWALKING
 };

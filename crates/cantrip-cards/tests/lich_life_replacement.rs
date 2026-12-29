@@ -15,7 +15,7 @@ impl Query for UnusedQuery {
         fn colorless_as_damage_source(&self, _: ObjectId, _: ColorSet) -> bool { unreachable!() }
         fn has_granted_way(&self, _: ObjectId) -> bool { unreachable!() }
         fn has_given_flashback(&self, _: ObjectId) -> bool { unreachable!() }
-        fn casting_for_flashback(&self, _: ObjectId) -> bool { unreachable!() }
+        fn casting_for(&self, _: ObjectId, _: WayKind) -> bool { unreachable!() }
     fn state(&self) -> &GameState { panic!("predicate does not inspect state") }
     fn card(&self, _: CardId) -> &'static CardDef { panic!("unused") }
     fn card_table(&self) -> &CardTable { panic!("unused") }

@@ -608,7 +608,8 @@ struct View<'a> {
     /// effect's are the text the object has (`CardTable::linked_to`).
     asking: Option<Linked>,
     /// The card the static ability being asked is printed on, where it is one of a merged permanent's components other than
-    /// the one it has now (CR 702.140e; `LayerQuery::text_of`), with `asking` that component's link.
+    /// the one it has now (CR 702.140e; `LayerQuery::text_of`), with `asking` that component's link, or one an effect gave its object
+    /// (`as_given`).
     text: Option<CardId>,
     /// The words of the text the static ability being asked is (CR 612.3), with `asking` where an effect gave it its object
     /// (`given_text`), which `words` of that object answers: a given ability's own, not those of the object that has it. None
@@ -622,9 +623,10 @@ impl<'a> View<'a> {
     }
 
     /// This view, asking as a static ability an effect gave an object: linked as `by` (CR 607.5), in the words of the text it is
-    /// (`given_text`, CR 612.3).
-    fn as_given(&self, by: Linked, words: Option<WordsKey>) -> View<'a> {
-        View { asking: Some(by), given_words: words, ..*self }
+    /// (`given_text`, CR 612.3), printed on the card `ability` is of, not on its new object's (`text_of`): blitz's haste and draw,
+    /// given by Henzie "Toolbox" Torre, gives the draw his card lists. After layer 6, where no ability is given, `by` says it.
+    fn as_given(&self, by: Linked, ability: Option<AbilityRef>, words: Option<WordsKey>) -> View<'a> {
+        View { asking: Some(by), text: Some(ability.map_or(by.text, |a| a.card)), given_words: words, ..*self }
     }
 
     /// This view, asking as a static ability printed on another component of a merged permanent (`by`, CR 702.140e) where it
@@ -2717,7 +2719,7 @@ fn applies(view: &View, o: &ObjCtx, entry: &GEntry, snap: &Snap) -> bool {
         GKind::Given { holder, st, ability, by, words, .. } => {
             o.on_battlefield
                 && ability.is_none_or(|a| view.chars(holder).abilities.contains(&Some(a)))
-                && (st.affects)(&view.as_given(by, words), holder, id, &snap.chars)
+                && (st.affects)(&view.as_given(by, ability, words), holder, id, &snap.chars)
         }
         // One part alone: where its zone and the object admit it (`part_applies`).
         GKind::Effect(e, parts) if parts.n <= 1 => {
@@ -2869,11 +2871,11 @@ fn apply_written(view: &View, layer: Layer, o: &ObjCtx, entry: &GEntry, chars: &
     match entry.kind {
         GKind::Retained { effect, st, binding, .. } => apply_static(st, &view.as_text(binding.by), effect.source, id, chars),
         GKind::Static { source, st, by, .. } => apply_static(st, &view.as_text(by), source, id, chars),
-        GKind::Given { holder, st, by, words, .. } => apply_static(st, &view.as_given(by, words), holder, id, chars),
+        GKind::Given { holder, st, ability, by, words, .. } => apply_static(st, &view.as_given(by, ability, words), holder, id, chars),
         GKind::Effect(e, parts) if parts.n <= 1 => apply_effect(view.cards, &e, layer, chars),
         // Every part of one effect in this layer, together (CR 613.6).
         GKind::Effect(e, parts) => apply_parts(view.cards, view.state, o, e, parts, layer, chars),
-        GKind::Granted { st, by, words, .. } => (st.apply)(&view.as_given(by, words), id, chars),
+        GKind::Granted { st, ability, by, words, .. } => (st.apply)(&view.as_given(by, ability, words), id, chars),
         GKind::Bestow { aura, .. } if layer == Layer::Type => {
             let aura = view.cards.get(aura);
             (chars.types, chars.subtypes) = (aura.types, aura.subtypes);

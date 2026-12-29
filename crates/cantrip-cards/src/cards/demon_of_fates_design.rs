@@ -36,7 +36,7 @@ pub static CARD: CardDef = CardDef {
         applies: once_each_of_your_turns_for_an_enchantment,
         cost: InsteadOfManaCost::LifeForManaValue,
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::DEMON_OF_FATES_DESIGN
 };

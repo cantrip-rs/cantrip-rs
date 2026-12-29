@@ -4,7 +4,7 @@
 
 use cantrip_state::*;
 
-use crate::card::{CounterTo, CountersIf, Entering, EntersAs, FaceDown, LibraryPlace, NewTimestamp, TurnUp, WayDef};
+use crate::card::{CounterTo, CountersIf, Entering, EntersAs, FaceDown, LibraryPlace, NewTimestamp, TurnUp, WayDef, WayKind};
 use crate::card::{AbilityDef, ActivatedDef, Asker, CardDef, CardTable, CauseKind, PlayerCounter, TriggeredDef};
 use crate::chars::{settled_subtypes, Chars};
 use crate::history::{History, Record};
@@ -1502,11 +1502,12 @@ pub trait Query {
     /// (`flashback::has_flashback`).
     fn has_given_flashback(&self, card: ObjectId) -> bool;
 
-    /// Whether `spell` is being cast for its flashback cost (CR 702.34a: "by paying [cost] rather than its mana cost"), its own or
-    /// one an effect gives it, or is a card judged as cast so: what a change of that cost asks as the total cost is determined (CR
-    /// 601.2f; "this spell costs {X} less to cast this way", "flashback costs you pay cost {2} less"). False once it has become
-    /// cast, which `History::cast_of` tells of, and where flashback isn't what it is cast by, though it has it (CR 118.9a).
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool;
+    /// Whether `spell` is being cast for the cost of the keyword `kind` (CR 702.34a flashback, 702.152a blitz: "by paying [cost]
+    /// rather than its mana cost"), its own or one an effect gives it, or is a card judged as cast so: what a change of that cost
+    /// asks as the total cost is determined (CR 601.2f; "this spell costs {X} less to cast this way", "flashback costs you pay cost
+    /// {2} less", "blitz costs you pay cost {1} less for each ..."). False once it has become cast, which `History::cast_of` tells
+    /// of, and where that keyword isn't what it is cast by, though it has it (CR 118.9a).
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool;
 }
 
 /// Changing the game.

@@ -27,7 +27,7 @@ pub static ACCESS_MAZE: CardDef = CardDef {
         applies: once_each_of_your_turns,
         cost: InsteadOfManaCost::LifeForManaValue,
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::ACCESS_MAZE
 };
