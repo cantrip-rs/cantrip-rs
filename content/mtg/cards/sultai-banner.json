@@ -1,0 +1,6 @@
+{
+  "name": "Sultai Banner",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {B}, {G}, or {U}.\n{B}{G}{U}, {T}, Sacrifice this artifact: Draw a card."
+}

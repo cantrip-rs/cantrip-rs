@@ -1,0 +1,22 @@
+# "{T}: Add {B}, {G}, or {U}." Black Lotus pays the {3}; the artifact then taps for Green alone: the pool holds Green and nothing else.
+
+[Bot1 Deck]
+Black Lotus
+Sultai Banner
+Island x14
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sultai Banner.Cast
+? Bot1.Mana = 
+Bot1.Battlefield.Sultai Banner.Activate(Ability: Add; Color: Green)
+? Bot1.Mana = {G}
+? Bot1.Life = 20
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Sultai Banner.Tapped = true
