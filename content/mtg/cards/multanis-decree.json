@@ -1,0 +1,6 @@
+{
+  "name": "Multani's Decree",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all enchantments. You gain 2 life for each enchantment destroyed this way."
+}
