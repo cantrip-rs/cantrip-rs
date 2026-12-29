@@ -1,0 +1,11 @@
+{
+  "name": "Skyclave Squid",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Squid",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Defender\nLandfall — Whenever a land you control enters, this creature can attack this turn as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}
