@@ -1,0 +1,49 @@
+# Phyrexian Rebirth costs {4}{W}{W}: with one white among seven mana it can't be cast, with a second white it can and two red are
+# left. With no creature on the battlefield X is 0, and the 0/0 Horror is put into the graveyard at once (CR 704.5f).
+
+[Bot1 Deck]
+Gleemox x6
+Phyrexian Rebirth
+Plains
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Phyrexian Rebirth.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Phyrexian Rebirth.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Plains
+Bot1.Graveyard = Phyrexian Rebirth

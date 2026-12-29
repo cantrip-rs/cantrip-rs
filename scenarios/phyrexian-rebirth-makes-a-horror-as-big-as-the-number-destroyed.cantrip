@@ -1,0 +1,55 @@
+# Phyrexian Rebirth destroys every creature of both players: Bot1's Memnite and Bot2's Memnite, Ornithopter and Phyrexian
+# Walker are four, so the token is a 4/4 colorless Phyrexian Horror artifact creature under Bot1's control. Darksteel Myr has
+# indestructible: "If a creature regenerates or has indestructible, it won't be counted when determining the value of X."
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Darksteel Myr
+Phyrexian Rebirth
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Darksteel Myr.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Phyrexian Rebirth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Darksteel Myr; Phyrexian Horror Token
+Bot1.Battlefield.Phyrexian Horror Token.Power = 4
+Bot1.Battlefield.Phyrexian Horror Token.Toughness = 4
+Bot1.Battlefield.Phyrexian Horror Token.Colors = (absent)
+Bot1.Battlefield.Phyrexian Horror Token.Types = Artifact; Creature
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Phyrexian Walker; Ornithopter; Memnite
