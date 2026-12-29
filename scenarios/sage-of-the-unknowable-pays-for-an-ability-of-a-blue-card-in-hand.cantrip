@@ -1,0 +1,30 @@
+# Sage of the Unknowable's {C} may be spent "to activate an ability", any ability, whatever its source's color or zone (CR 113.7a): on
+# turn 3 it and Mox Jet pay for the cycling {2} of Cloud of Faeries, a blue card in Bot1's hand (CR 702.29a), and Bot1 draws a card.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Sage of the Unknowable
+Cloud of Faeries
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sage of the Unknowable.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sage of the Unknowable.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cloud of Faeries.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Cloud of Faeries
+Bot1.Hand.Count = 5
