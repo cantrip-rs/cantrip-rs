@@ -1,0 +1,6 @@
+{
+  "name": "Bargaining Table",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "{X}, {T}: Draw a card. X is the number of cards in an opponent's hand."
+}
