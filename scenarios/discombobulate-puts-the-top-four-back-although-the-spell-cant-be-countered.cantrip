@@ -1,0 +1,49 @@
+# Discombobulate {2}{U}{U}: "Counter target spell. Look at the top four cards of your library, then put them back in any
+# order." Bot2's Allosaurus Shepherd can't be countered (CR 101.2), and Bot1 still looks at Mountain, Forest, Plains, Swamp
+# and puts them back the other way round. The Shepherd resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Discombobulate
+Island
+Island
+Mountain
+Forest
+Plains
+Swamp
+Island
+Island
+
+[Bot2 Deck]
+Forest
+Allosaurus Shepherd
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Allosaurus Shepherd.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Discombobulate.Cast(Stack.Allosaurus Shepherd)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp; Plains; Forest; Mountain)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library = Swamp; Plains; Forest; Mountain; Island; Island
+Bot2.Battlefield.Count = 2

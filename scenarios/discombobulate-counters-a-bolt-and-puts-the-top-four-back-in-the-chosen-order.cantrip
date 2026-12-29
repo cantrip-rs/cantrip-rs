@@ -1,0 +1,54 @@
+# Discombobulate {2}{U}{U}: "Counter target spell. Look at the top four cards of your library, then put them back in any order."
+# Bot1 pays four mana on turn 4 (Island, Mox Sapphire, Mox Jet, Mox Ruby) to counter Bot2's Lightning Bolt. The Bolt is countered,
+# and Bot1 puts the top four (Mountain, Forest, Plains, Swamp) back as Swamp, Plains, Forest, Mountain. The filler Island drawn on
+# turn 3 keeps the four cards on top until the counter resolves. Bot1 stays at 20.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Discombobulate
+Island
+Island
+Island
+Mountain
+Forest
+Plains
+Swamp
+Island
+Island
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Discombobulate.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp; Plains; Forest; Mountain)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Library = Swamp; Plains; Forest; Mountain; Island; Island
