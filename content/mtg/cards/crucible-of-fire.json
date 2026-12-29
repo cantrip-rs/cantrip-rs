@@ -1,0 +1,6 @@
+{
+  "name": "Crucible of Fire",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "Dragon creatures you control get +3/+3."
+}

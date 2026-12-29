@@ -1,0 +1,48 @@
+# Bot1's Shivan Dragon is 8/8 under Crucible of Fire; Memnite, no Dragon, and Bot2's Shivan Dragon are unchanged.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Crucible of Fire
+Shivan Dragon
+Memnite
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Shivan Dragon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crucible of Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Shivan Dragon.Power = 8
+Bot1.Battlefield.Shivan Dragon.Toughness = 8
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Shivan Dragon.Power = 5
