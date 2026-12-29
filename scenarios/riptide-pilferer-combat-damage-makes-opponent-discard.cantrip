@@ -1,0 +1,39 @@
+# CR 510.2, 701.9b. Riptide Pilferer, turned face up on turn 3, deals 1 combat damage to Bot2, who discards a card of
+# its own choice: Memnite, out of Memnite, Ornithopter and Islands. Bot1 discards nothing.
+
+[Bot1 Deck]
+Riptide Pilferer
+Black Lotus
+Mox Sapphire
+Island x17
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Riptide Pilferer.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Riptide Pilferer > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
+Bot1.Graveyard.Count = 1
