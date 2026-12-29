@@ -1,0 +1,11 @@
+{
+  "name": "Patron of the Valiant",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, put a +1/+1 counter on each creature you control with a +1/+1 counter on it.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,51 @@
+# Patron of the Valiant: "When this creature enters, put a +1/+1 counter on each creature you control with a +1/+1 counter on
+# it." Bot1's Arcbound Worker has a counter and gets another; Bot1's Grizzly Bears has none and gets none, the Patron neither;
+# Bot2's Worker is not Bot1's.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Arcbound Worker
+Grizzly Bears
+Black Lotus
+Patron of the Valiant
+Plains x14
+
+[Bot2 Deck]
+Mox Jet
+Arcbound Worker
+Swamp x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Patron of the Valiant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Patron of the Valiant.Keywords = Flying
+Bot1.Battlefield.Patron of the Valiant.Power = 4
+Bot1.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 1
