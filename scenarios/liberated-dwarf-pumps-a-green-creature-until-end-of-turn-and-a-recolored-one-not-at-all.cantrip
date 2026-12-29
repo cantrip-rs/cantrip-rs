@@ -1,0 +1,74 @@
+# Liberated Dwarf (CR 608.2b). The black Scathe Zombies may not be targeted; a Dwarf gives Grizzly Bears +1/+0 and first strike until end of turn. A second Dwarf
+# targets the Bears, which Chaoslace turns red in response: the ability does nothing. On turn 3 the pump has ended.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Liberated Dwarf
+Liberated Dwarf
+Grizzly Bears
+Scathe Zombies
+Chaoslace
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Liberated Dwarf.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Liberated Dwarf.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Scathe Zombies.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Liberated Dwarf.Activate(Bot1.Battlefield.Scathe Zombies)
+Bot1.Battlefield.Liberated Dwarf.Activate(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Liberated Dwarf.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Hand.Chaoslace.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Colors = Red
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Liberated Dwarf = (absent)
+Bot1.Graveyard.Liberated Dwarf#2.Power = 1
