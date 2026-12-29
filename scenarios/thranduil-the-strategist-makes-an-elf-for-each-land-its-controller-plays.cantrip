@@ -1,0 +1,60 @@
+# Thranduil the Strategist: "Landfall — Whenever a land you control enters, create a 1/1 green Elf creature token" (CR 603.2,
+# 111.1), and "Other Elves you control have '{T}: Add {G} or {U}.'" (CR 613.1f). Turn 1 Black Lotus and two Moxes pay for
+# Thranduil. Turn 3 Bot1 plays a Forest and gets one Elf; turn 5 that Elf (no longer summoning sick) taps for {U} from the
+# granted ability, and then an Island makes a second Elf. Thranduil is refused the ability it gives to other Elves (CR 613.1f:
+# "other").
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Thranduil the Strategist
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thranduil the Strategist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Thranduil the Strategist.Activate(Color: Green)
+Bot1.Battlefield.Elf Token.Activate(Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Thranduil the Strategist.Power = 4
+Bot1.Battlefield.Count = 7
