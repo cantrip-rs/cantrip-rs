@@ -1,0 +1,51 @@
+# Bot2 attacks with two Memnites and an Ornithopter on turn 4. Bot1 holds two cards beside Vengeful Dreams, so X = 3 is refused though
+# there are three attackers (CR 118.3). With X = 2 Bot1's own Ornithopter, which is not attacking, is no legal target; Bot1 discards both
+# cards and exiles a Memnite and Bot2's Ornithopter. The other Memnite deals 1.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Vengeful Dreams
+Ornithopter
+Memnite
+Grizzly Bears
+Grizzly Bears
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1; Memnite#2; Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vengeful Dreams.Cast(X: 2)
+! Bot1.Hand.Vengeful Dreams.Cast(X: 3)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Memnite; Ornithopter
+Bot1.Life = 19
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield = Memnite
