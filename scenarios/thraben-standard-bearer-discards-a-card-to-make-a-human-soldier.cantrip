@@ -1,0 +1,31 @@
+# Thraben Standard Bearer ({W}) is cast on turn 1 with a Plains. On turn 3, {1}{W}, {T}, discard a card: Bot1 pays with two Plains and
+# discards an Island (its hand holds only Islands, so no choice is offered; CR 602.2, 118.12), and creates a 1/1 white Human Soldier creature token (CR 111.4). The Bearer is
+# tapped and the Human Soldier is on the battlefield. Bot1 keeps the Bearer and the token; the Island is in the graveyard.
+
+[Bot1 Deck]
+Thraben Standard Bearer
+Plains x2
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Standard Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Thraben Standard Bearer.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Battlefield.Thraben Standard Bearer.Tapped = true
+Bot1.Battlefield.Thraben Standard Bearer.Power = 1
+Bot1.Graveyard = Island

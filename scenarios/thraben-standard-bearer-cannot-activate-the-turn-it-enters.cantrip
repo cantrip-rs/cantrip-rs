@@ -1,0 +1,22 @@
+# Thraben Standard Bearer is cast on turn 1 with a Plains, and it is summoning sick (CR 302.6): its {T} cost is not payable, and the
+# ability stays off. Bot1 makes no Human Soldier and discards nothing.
+
+[Bot1 Deck]
+Thraben Standard Bearer
+Plains x2
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Standard Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Thraben Standard Bearer.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Thraben Standard Bearer.Power = 1
+Bot1.Hand.Count = 5
