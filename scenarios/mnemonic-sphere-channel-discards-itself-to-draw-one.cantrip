@@ -1,0 +1,28 @@
+# Mnemonic Sphere's channel, from hand: "Channel — {U}, Discard this card: Draw a card." Bot1 plays the Island for {U}, then channels the
+# Sphere: the discard of the card itself is part of the cost (CR 207.2c, 602.1a), so the Sphere goes to the graveyard before the ability
+# resolves, and one card is drawn.
+
+[Bot1 Deck]
+Mnemonic Sphere
+Island
+Plains
+Forest
+Island
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mnemonic Sphere.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mnemonic Sphere
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 9

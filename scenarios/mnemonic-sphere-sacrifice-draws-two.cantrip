@@ -1,0 +1,37 @@
+# Mnemonic Sphere ({1}{U}, paid by Mox Sapphire and Mox Jet) is cast; then "{1}{U}, Sacrifice this artifact: Draw two cards" is activated
+# with the Island ({U}) and Mox Pearl ({1}). The sacrifice is part of the cost (CR 602.1a, 701.21a), so the Sphere goes to the graveyard
+# and Bot1 draws two Islands (CR 121.1).
+
+[Bot1 Deck]
+Mnemonic Sphere
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mnemonic Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mnemonic Sphere.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mnemonic Sphere
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 8

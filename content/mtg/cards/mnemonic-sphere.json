@@ -1,0 +1,6 @@
+{
+  "name": "Mnemonic Sphere",
+  "manaCost": "{1}{U}",
+  "type": "Artifact",
+  "oracleText": "{1}{U}, Sacrifice this artifact: Draw two cards.\nChannel — {U}, Discard this card: Draw a card."
+}
