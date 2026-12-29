@@ -1,0 +1,47 @@
+# Okina's "{G}, {T}" on turn 5 is paid with the Forest's floating {G}, which leaves the pool empty, and taps Okina. Black Tom Cassidy
+# (1/3, legendary) gets +1/+1 until end of turn (CR 611.2a): 2/4 that turn, 1/3 on turn 7. On turn 7, with the Forest and Black Tom tapped and their {G}
+# gone with the first main phase, the {U} of the one Island that is left does not pay the {G}.
+# Okina taps for {G} on turn 3 and both Forest and Okina float {G} to pay the cast of Black Tom Cassidy.
+
+[Bot1 Deck]
+Okina, Temple to the Grandfathers
+Forest
+Black Tom Cassidy
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Okina, Temple to the Grandfathers.Play
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Okina, Temple to the Grandfathers.Activate
+Bot1.Hand.Black Tom Cassidy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Okina, Temple to the Grandfathers.Activate(Ability: {G}, {T}; Bot1.Battlefield.Black Tom Cassidy)
+? Bot1.Mana =
+? Bot1.Battlefield.Okina, Temple to the Grandfathers.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Tom Cassidy.Power = 2
+? Bot1.Battlefield.Black Tom Cassidy.Toughness = 4
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Black Tom Cassidy.Power = 1
+? Bot1.Battlefield.Black Tom Cassidy.Toughness = 3
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Black Tom Cassidy.Activate
+[T7 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Okina, Temple to the Grandfathers.Activate(Ability: {G}, {T}; Mana: short; Bot1.Battlefield.Black Tom Cassidy)
+
+[Expect]
+Bot1.Battlefield.Black Tom Cassidy.Power = 1
+Bot1.Battlefield.Black Tom Cassidy.Toughness = 3
+Bot1.Battlefield.Okina, Temple to the Grandfathers.Tapped = false

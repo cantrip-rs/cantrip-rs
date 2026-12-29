@@ -1,0 +1,69 @@
+# Okina's pump takes only a legendary creature: on turn 5 the Forest's floating {G} pays for it and Bot2's Fynn, the Fangbearer (1/3, legendary)
+# is pumped to 2/4 until end of turn. A player is refused as the target. On turn 7, with {G} floating, Bot2's Grizzly Bears (not legendary) is
+# refused, and Fynn is pumped to 2/4 again; Bot2's Grizzly Bears stays 2/2.
+
+[Bot1 Deck]
+Okina, Temple to the Grandfathers
+Forest
+Black Tom Cassidy
+Island x19
+
+[Bot2 Deck]
+Forest
+Fynn, the Fangbearer
+Grizzly Bears
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Okina, Temple to the Grandfathers.Play
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Okina, Temple to the Grandfathers.Activate
+Bot1.Hand.Black Tom Cassidy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate(Ability: {G})
+Bot2.Battlefield.Island.Activate(Ability: {U})
+Bot2.Hand.Fynn, the Fangbearer.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+! Bot1.Battlefield.Okina, Temple to the Grandfathers.Activate(Ability: {G}, {T}; Bot2)
+Bot1.Battlefield.Okina, Temple to the Grandfathers.Activate(Ability: {G}, {T}; Bot2.Battlefield.Fynn, the Fangbearer)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Fynn, the Fangbearer.Power = 2
+? Bot2.Battlefield.Fynn, the Fangbearer.Toughness = 4
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate(Ability: {G})
+Bot2.Battlefield.Island.Activate(Ability: {U})
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+! Bot1.Battlefield.Okina, Temple to the Grandfathers.Activate(Ability: {G}, {T}; Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Okina, Temple to the Grandfathers.Activate(Ability: {G}, {T}; Bot2.Battlefield.Fynn, the Fangbearer)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot2.Battlefield.Fynn, the Fangbearer.Power = 2
+
+[Expect]
+Bot2.Battlefield.Fynn, the Fangbearer.Power = 2
+Bot2.Battlefield.Fynn, the Fangbearer.Toughness = 4
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
