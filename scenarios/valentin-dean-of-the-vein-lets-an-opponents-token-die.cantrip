@@ -1,0 +1,48 @@
+# Valentin, Dean of the Vein says "nontoken creature": Lightning Bolt kills one of Bot2's Goblin tokens with {R}{R} floating,
+# and nothing is put on the stack to pay {2} for. Valentin is a 1/1 with lifelink and menace.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Valentin, Dean of the Vein
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Valentin, Dean of the Vein.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Goblin Token
+Bot1.Battlefield = Swamp; Valentin, Dean of the Vein
+Bot1.Battlefield.Valentin, Dean of the Vein.Keywords = Lifelink; Menace

@@ -1,0 +1,48 @@
+# Lisette, Dean of the Root, the back face of Valentin (CR 712.3): cast as Lisette from hand for {2}{G}{G}, a 4/4 Human Druid. Bot1
+# gains 3 life from Healing Salve, so its "whenever you gain life" trigger asks to pay {1}. Bot1 has mana in its pool from its
+# Lotuses before the trigger resolves, so it pays {1} from the pool. Each creature Bot1 controls gets a +1/+1 counter, so Lisette is
+# 5/5 and Memnite 2/2; both have trample until end of turn (CR 611.2c). Bot1 ends at 23 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Valentin, Dean of the Vein
+Memnite
+Healing Salve
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Valentin, Dean of the Vein.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}{W}
+Bot1.PayCost
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Lisette, Dean of the Root.Keywords = Trample
+? Bot1.Battlefield.Memnite.Power = 2
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Lisette, Dean of the Root.Power = 5
+Bot1.Battlefield.Lisette, Dean of the Root.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
