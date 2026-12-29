@@ -1,0 +1,47 @@
+# Consumptive Goo (CR 115.1, 611.2a): a player is refused as the target. Phyrexian Walker (0/3) becomes -1/2 for the turn while the Goo gets its
+# counter; on turn 2 the Walker is a 0/3 again and the Goo is still a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Consumptive Goo
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Consumptive Goo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Consumptive Goo.Activate(Bot2)
+Bot1.Battlefield.Consumptive Goo.Activate(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = -1
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 2
+? Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Consumptive Goo.Power = 2
+? Bot1.Battlefield.Consumptive Goo.Toughness = 2
+? Bot1.Battlefield.Consumptive Goo.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Consumptive Goo.Power = 2
+Bot1.Battlefield.Consumptive Goo.Toughness = 2
+Bot1.Battlefield.Consumptive Goo.Counters.PlusOnePlusOne = 1
