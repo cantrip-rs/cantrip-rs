@@ -1,0 +1,6 @@
+{
+  "name": "Lost in the Mist",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Return target permanent to its owner's hand."
+}
