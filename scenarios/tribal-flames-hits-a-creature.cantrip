@@ -1,0 +1,29 @@
+# Tribal Flames, "any target": with a Volcanic Island, two basic land types, it deals 2 damage to Bot2's Phyrexian Walker (0/3).
+
+[Bot1 Deck]
+Tribal Flames
+Volcanic Island
+Mox Pearl
+Memnite x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Volcanic Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Volcanic Island.Activate(Ability: {R})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tribal Flames.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Life = 20
