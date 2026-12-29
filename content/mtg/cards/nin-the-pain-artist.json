@@ -1,0 +1,8 @@
+{
+  "name": "Nin, the Pain Artist",
+  "manaCost": "{U}{R}",
+  "type": "Legendary Creature — Vedalken Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{X}{U}{R}, {T}: Nin deals X damage to target creature. That creature's controller draws X cards."
+}

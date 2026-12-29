@@ -1,0 +1,79 @@
+# Nin's rulings: X = 3 on Bot2's Darksteel Myr with 1 of the damage prevented by Bandage still draws Bot2 three cards. Two turns later
+# the Myr is sacrificed to Goblin Bombardment in response, and the ability with no target left draws nothing (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nin, the Pain Artist
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Bandage
+Mox Pearl
+Black Lotus
+Goblin Bombardment
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Nin, the Pain Artist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Bombardment.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot2.Hand.Count = 3
+Bot1.Battlefield.Nin, the Pain Artist.Activate(Bot2.Battlefield.Darksteel Myr; X: 3)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Bandage.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Darksteel Myr.Damage = 2
+? Bot2.Hand.Count = 6
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Nin, the Pain Artist.Activate(Bot2.Battlefield.Darksteel Myr; X: 3)
+Bot1.Pass
+? Bot2.Hand.Count = 7
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Hand.Count = 7
