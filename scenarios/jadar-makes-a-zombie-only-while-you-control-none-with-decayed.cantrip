@@ -1,0 +1,53 @@
+# Jadar: turn 1's end step creates a Zombie with decayed; turn 2 Bot2's own Jadar does the same for Bot2; turn 3 Bot1 already
+# has one, so nothing triggers. At turn 5 the Zombie attacks and is sacrificed at end of combat, so that end step makes
+# another. Bot2's Zombie does not count for Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Jadar, Ghoulcaller of Nephalia
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Jadar, Ghoulcaller of Nephalia
+Swamp x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Jadar, Ghoulcaller of Nephalia.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token.Keywords = Decayed
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Jadar, Ghoulcaller of Nephalia.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Zombie Token > Bot2)
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot2.Battlefield.Count = 2
+Bot2.Life = 18
