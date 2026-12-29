@@ -1,0 +1,6 @@
+{
+  "name": "Artillery Blast",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Domain — Artillery Blast deals X damage to target tapped creature, where X is 1 plus the number of basic land types among lands you control."
+}
