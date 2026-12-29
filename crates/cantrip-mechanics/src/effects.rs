@@ -5789,6 +5789,22 @@ pub fn may_pay_to_return_first_target_to_hand(g: &mut dyn Game, item: &StackItem
     Ok(())
 }
 
+const RETURNED_UNLESS_ITS_CONTROLLER_PAYS: Question =
+    Question::new("ReturnedUnlessPaid", "pay {cost}, or {subject} is returned to its owner's hand?", "", "Pay {cost}", "Let it return");
+
+/// "Return target creature to its owner's hand unless its controller pays {1}" (CR 118.12, 608.2c): the target in `SLOT` is
+/// returned unless its controller pays {1}, which they may make mana for while asked (CR 118.12a); nothing is
+/// asked if that target is no longer a legal one (CR 608.2b). Each `SLOT` of one spell is judged on its own. Crystal Shard
+/// and Erratic Portal print it for the first target (`SLOT` 0), and Withdraw for its second (`SLOT` 1).
+pub fn return_target_to_hand_unless_its_controller_pays<const SLOT: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, SLOT) else { return Ok(()) };
+    let payer = g.controller(permanent);
+    if !g.may_pay_worded(g.item_asker(item, payer), permanent, Cost::mana(generic(1)), Wording::fixed(&RETURNED_UNLESS_ITS_CONTROLLER_PAYS))? {
+        g.return_to_hand(&[permanent]);
+    }
+    Ok(())
+}
+
 /// "[Player] may cast [card] without paying its mana cost" as the effect resolves (CR 608.2g, 118.9): `player` casts it then
 /// or not at all, its timing waived, X 0 (CR 107.3b), its additional costs paid. Nothing is asked when they could not cast
 /// it at all (a land, no legal target for them, split second on the stack), unless the card is hidden from another player
