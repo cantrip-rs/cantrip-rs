@@ -1,0 +1,43 @@
+# Illumination: "Counter target artifact or enchantment spell. Its controller gains life equal to its mana value." With
+# Allosaurus Shepherd out, Bot2's green spells can't be countered (CR 101.2). Concordant Crossroads ({G}) stays on the stack,
+# Bot2 still gains 1 life, and the Crossroads resolves as Bot2's fourth permanent.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Illumination
+Plains x24
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Allosaurus Shepherd
+Concordant Crossroads
+Forest x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Allosaurus Shepherd.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Concordant Crossroads.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Illumination.Cast(Stack.Concordant Crossroads)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Life = 21
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 21
+Bot2.Battlefield.Count = 4
