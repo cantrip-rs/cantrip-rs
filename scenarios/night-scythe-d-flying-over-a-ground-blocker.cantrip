@@ -1,0 +1,71 @@
+# Night Scythe has flying (CR 702.9b): a creature without flying or reach may not block it. Its Necron Warrior token crews it on turn 5,
+# and Bot2's Goblin Piker (2/1, no flying, cast on turn 4) may not block it. Juggernaut must attack each combat if able (CR 508.1d) and is
+# unblocked: Night Scythe and Juggernaut (5/3) deal 3 + 5, so Bot2 goes from 20 to 12.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Night Scythe
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Mountain
+Goblin Piker
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Night Scythe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Night Scythe.Activate(Ability: Crew)
+Bot1.Choose(Necron Warrior Token)
+[Bot1.BeginCombat]
+Bot1.Attack(Night Scythe > Bot2; Juggernaut > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Goblin Piker > Night Scythe)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Night Scythe.Tapped = true
