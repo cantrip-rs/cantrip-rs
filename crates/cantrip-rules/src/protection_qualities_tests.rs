@@ -394,8 +394,9 @@ fn protection_from_spells_of_a_card_type_covers_no_ability_of_such_a_card() {
 }
 
 /// Protection from spells and from permanents that were cast this turn (CR 702.16a, Emrakul, the World Anew): of the permanents, only
-/// what a spell cast this turn became is covered - not one cast on an earlier turn, not one put onto the battlefield - as is a spell,
-/// by the other quality alone. What an effect grants covers the same, and goes with every ability (CR 613.1f).
+/// what a spell cast this turn became or, mutating, merged with (CR 702.140f; the owner's ruling, 2026-12-29) is covered - not one cast
+/// or mutated on an earlier turn, not one put onto the battlefield, not one a copy, which was not cast, merged with - as is a spell, by
+/// the other quality alone. What an effect grants covers the same, and goes with every ability (CR 613.1f).
 #[test]
 fn protection_from_permanents_cast_this_turn_reads_what_a_spell_of_this_turn_became() {
     fn from_both(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
@@ -418,24 +419,27 @@ fn protection_from_permanents_cast_this_turn_reads_what_a_spell_of_this_turn_bec
         grant(&mut game, lost, kind);
     }
     grant(&mut game, lost, EffectKind::LoseAllAbilities);
-    // One cast this turn, one cast the turn before, one put onto the battlefield, and one that a mutating spell cast this turn
-    // merged with.
-    let sources = [0, 1, 2, 3].map(|_| put(&mut game, &PLAIN_CREATURE, 1));
-    for (turn, permanent) in [(2, sources[1]), (3, sources[0]), (3, sources[3])] {
+    // One cast this turn, one cast the turn before, one put onto the battlefield, and three that a mutating spell merged with: cast
+    // this turn, cast the turn before, and a copy put onto the stack this turn.
+    let sources = [0, 1, 2, 3, 4, 5].map(|_| put(&mut game, &PLAIN_CREATURE, 1));
+    for (turn, permanent, was_cast, mutating) in
+        [(2, sources[1], true, false), (2, sources[4], true, true), (3, sources[0], true, false), (3, sources[3], true, true), (3, sources[5], false, true)]
+    {
         let spell = put(&mut game, &PLAIN_CREATURE, 1);
         game.state.update_obj(spell, |o| o.became = Some(permanent));
         let cast = Event::Cast(Cast { spell, player: PlayerId(1), types: TypeSet::of(&[CardType::Creature]), from: ZoneKind::Hand, way: 0, by: Grant::NONE, fact: 0 });
-        let mutated = (permanent == sources[3]).then_some(Event::Mutated { permanent, spell, on_top: true });
-        for event in [Some(cast), mutated].into_iter().flatten() {
+        let mutated = Event::Mutated { permanent, spell, on_top: true };
+        for event in [was_cast.then_some(cast), mutating.then_some(mutated)].into_iter().flatten() {
             game.log.push(Record { serial: 0, turn, step: Step::PrecombatMain, active: PlayerId(1), cause: Cause::Turn, event });
         }
     }
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
     let judged = |by: ObjectId| sources.map(|source| crate::layers::cast_this_turn_barred(&q.chars(by), q.state(), || q.history(), source));
-    assert_eq!(judged(warded), [true, false, false, false], "only the one cast this turn is covered: CR 731.2c, the merged one is the object it was");
-    assert_eq!(judged(granted), [true, false, false, false], "granted, it covers the same");
-    assert_eq!(judged(lost), [false; 4], "CR 613.1f: the protection is lost with every ability");
+    let cast_this_turn = [true, false, false, true, false, false];
+    assert_eq!(judged(warded), cast_this_turn, "the one cast this turn, and the one a spell cast this turn merged with");
+    assert_eq!(judged(granted), cast_this_turn, "granted, it covers the same");
+    assert_eq!(judged(lost), [false; 6], "CR 613.1f: the protection is lost with every ability");
     // The other quality covers a spell, which is no permanent, and no permanent.
     let spell = Chars { spell: true, ..q.chars(sources[2]) };
     let from = |by: ObjectId, source: &Chars| q.chars(by).protected_from_by(source, || 0, PlayerId(1));

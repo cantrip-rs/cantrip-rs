@@ -29,19 +29,18 @@ pub fn source_chars(cards: &CardTable, state: &GameState, log: &[Record], id: Ob
 }
 
 /// Whether `protected`'s protection from permanents that were cast this turn (CR 702.16a) covers `source`: a permanent, or one as it last
-/// was (CR 608.2h), that a spell cast this turn became (CR 608.3), or the spell itself, judged as the permanent it is about to be. A
-/// permanent put onto the battlefield, a token a copy of a spell became (CR 707.10), a card a spell became elsewhere and the
-/// creature a mutating spell merged with, which is the object it was (CR 731.2c), were not cast.
+/// was (CR 608.2h), that a spell cast this turn became (CR 608.3), or the permanent spell itself, judged as the permanent it is about to
+/// be. A creature that a mutating creature spell cast this turn merged with is one, on top or underneath: what refers to the spell refers
+/// to the merged permanent (CR 702.140f; the owner's ruling, 2026-12-29), which the spell links as it does a permanent it became. A
+/// permanent put onto the battlefield, what a copy of a spell became or merged with (CR 707.10) and a card a spell became elsewhere were
+/// not cast.
 /// The history is read only for a protection that asks. Beside `Chars::protected_from`, wherever the rules judge a source by it.
 pub(crate) fn cast_this_turn_barred<'a>(protected: &Chars, state: &GameState, history: impl FnOnce() -> History<'a>, source: ObjectId) -> bool {
     protected.protection_cast_this_turn && {
         let zone = state.obj(source).zone.kind();
         let permanent = matches!(zone, ZoneKind::Battlefield | ZoneKind::PhasedOut);
-        let history = history();
-        // What a mutating spell became part of links it as a permanent links the spell it was.
-        let merged = |spell: ObjectId| history.this_turn().iter().any(|r| matches!(r.event, Event::Mutated { spell: s, .. } if s == spell));
-        let is_source = |spell: ObjectId| spell == source || permanent && state.obj(spell).became == Some(source) && !merged(spell);
-        history.casts().any(|cast| is_source(cast.spell))
+        let permanent_spell = |cast: &Cast| !cast.is(CardType::Instant) && !cast.is(CardType::Sorcery);
+        history().casts().any(|cast| cast.spell == source && permanent_spell(cast) || permanent && state.obj(cast.spell).became == Some(source))
     }
 }
 
