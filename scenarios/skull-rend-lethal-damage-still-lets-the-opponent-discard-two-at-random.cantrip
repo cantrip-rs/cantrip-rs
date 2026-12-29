@@ -1,0 +1,40 @@
+# Skull Rend (five mana from Moxen) deals 2 damage to Bot2, which starts at 2 life. Bot2 is at 0 once the spell has resolved, so it
+# loses the game (CR 704.5a), but state-based actions are checked only when a player would receive priority (CR 704.3): Bot2's two
+# random discards happen first, and Bot1 wins with Bot2 holding five cards.
+
+[Life]
+Bot2: 2
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Skull Rend
+Island
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Skull Rend.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Result = Bot1 won
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2

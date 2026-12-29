@@ -1,0 +1,6 @@
+{
+  "name": "Skull Rend",
+  "manaCost": "{3}{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Skull Rend deals 2 damage to each opponent. Those players each discard two cards at random."
+}

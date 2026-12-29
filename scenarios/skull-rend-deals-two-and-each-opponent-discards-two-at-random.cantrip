@@ -1,0 +1,54 @@
+# Skull Rend deals 2 damage to each opponent, and each of them discards two cards at random (CR 701.9b), asked for nothing: in a game of
+# three, the dice pick Bot2's Swamp and Forest and Bot3's Mountain and Swamp.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Skull Rend
+Island
+Island x30
+
+[Bot2 Deck]
+Plains
+Swamp
+Mountain
+Forest
+Island x20
+
+[Bot3 Deck]
+Plains
+Swamp
+Mountain
+Forest
+Island x20
+
+[Dice]
+2; 3; 3; 1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Skull Rend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Forest; Swamp
+Bot3.Life = 18
+Bot3.Hand.Count = 5
+Bot3.Graveyard = Swamp; Mountain
