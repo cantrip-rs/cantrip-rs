@@ -1,0 +1,103 @@
+# Prowess of the Fair: "Whenever another nontoken Elf is put into your graveyard from the battlefield, you may create a 1/1
+# green Elf Warrior creature token." (CR 603.10a.) Doom Blade kills Cylian Elf: one token. Akroma's Vengeance then destroys two
+# Prowesses, Elvish Warrior, that token and Bot2's Cylian Elf together. Each Prowess sees the other one (a Kindred Elf, no
+# creature; ruling 2007-10-01) and the Warrior, not itself ("another"), not the token, not Bot2's Elf: four triggers. Two are
+# taken and two declined, leaving two new tokens (the Vengeance takes the Moxen too).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Prowess of the Fair
+Elvish Warrior
+Cylian Elf
+Doom Blade
+Prowess of the Fair
+Black Lotus
+Akroma's Vengeance
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Cylian Elf
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Prowess of the Fair.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Cylian Elf.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cylian Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Doom Blade.Cast(Bot1.Battlefield.Cylian Elf)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Elf Warrior Token.Power = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Prowess of the Fair.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akroma's Vengeance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Prowess of the Fair; Prowess of the Fair; Prowess of the Fair; Prowess of the Fair)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Elf Warrior Token; Elf Warrior Token
+Bot2.Battlefield =
