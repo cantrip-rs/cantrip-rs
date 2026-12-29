@@ -1,0 +1,56 @@
+# Wave-Wing Elemental: landfall counts a land put onto the battlefield by an effect (CR 603.2, 701.23). Turn 1 Bot1 pays for the
+# Elemental with Black Lotus, two Moxes and a Forest; turn 3 Rampant Growth (paid with a Mox and the Forest) puts an Island onto
+# the battlefield tapped, and the Elemental is 5/6 until the end of the turn (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Wave-Wing Elemental
+Forest
+Rampant Growth
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wave-Wing Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wave-Wing Elemental.Power = 5
+? Bot1.Battlefield.Wave-Wing Elemental.Toughness = 6
+? Bot1.Battlefield.Island.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Wave-Wing Elemental.Power = 3
+Bot1.Battlefield.Wave-Wing Elemental.Toughness = 4
+Bot1.Battlefield.Island.Tapped = true
