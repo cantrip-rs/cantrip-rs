@@ -1,0 +1,8 @@
+{
+  "name": "Novice Dissector",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Troll Warlock",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}, Sacrifice another creature: Put a +1/+1 counter on target creature. Activate only as a sorcery."
+}
