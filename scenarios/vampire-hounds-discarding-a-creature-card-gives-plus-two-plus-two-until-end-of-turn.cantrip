@@ -1,0 +1,43 @@
+# Vampire Hounds (2/2): "Discard a creature card: This creature gets +2/+2 until end of turn." Black Lotus pays {2}{B} on turn 1;
+# Grizzly Bears is discarded for the cost (CR 602.2, 701.9a) and the Hounds become 4/4 once the ability resolves (CR 611.2a).
+# On turn 3 the effect has ended and the Hounds are 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Vampire Hounds
+Grizzly Bears
+Swamp x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Hounds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hounds.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Hounds.Power = 4
+? Bot1.Battlefield.Vampire Hounds.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Vampire Hounds.Power = 2
+? Bot1.Battlefield.Vampire Hounds.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vampire Hounds.Power = 2
+Bot1.Graveyard = Grizzly Bears; Black Lotus
