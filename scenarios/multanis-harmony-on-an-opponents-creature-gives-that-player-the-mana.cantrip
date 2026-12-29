@@ -1,0 +1,32 @@
+# Multani's Harmony can enchant any creature (CR 303.4a), and the ability it grants is the creature's own: with the Aura on
+# Bot2's Memnite, Bot2 taps Memnite for {W} on turn 4 (CR 602.2).
+
+[Bot1 Deck]
+Mox Emerald
+Multani's Harmony
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Multani's Harmony.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Memnite.Activate(Color: White)
+? Bot2.Mana = {W}
+? Bot1.Mana =
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Multani's Harmony.AttachedTo = Memnite
+Bot2.Battlefield.Memnite.Tapped = true

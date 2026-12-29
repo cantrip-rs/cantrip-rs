@@ -1,0 +1,34 @@
+# Multani's Harmony: "Enchanted creature has '{T}: Add one mana of any color.'" (CR 303.4, 613.1f). The Aura is attached to Memnite#1 only.
+# Memnite#2 is not enchanted, so it has no mana ability and cannot be activated for mana.
+
+[Bot1 Deck]
+Forest
+Memnite
+Memnite
+Multani's Harmony
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Multani's Harmony.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Memnite#2.Activate(Color: Red)
+
+[Expect]
+Bot1.Battlefield.Memnite#2.Tapped = false
+Bot1.Life = 20
