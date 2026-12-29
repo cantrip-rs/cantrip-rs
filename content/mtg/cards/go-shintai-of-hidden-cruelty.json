@@ -1,0 +1,11 @@
+{
+  "name": "Go-Shintai of Hidden Cruelty",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Enchantment Creature — Shrine",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nAt the beginning of your end step, you may pay {1}. When you do, destroy target creature with toughness X or less, where X is the number of Shrines you control.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

@@ -1,0 +1,93 @@
+# Go-Shintai of Hidden Cruelty with two Shrines may target a creature of toughness 2 or less: Hill Giant is refused, Grizzly
+# Bears destroyed. At turn 3 Bot2 destroys Bot1's other Shrine in response, so X is 1 and the second Bears (toughness 2) is
+# no longer a legal target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Pearl
+Go-Shintai of Hidden Cruelty
+Sanctum of Tranquil Light
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Grizzly Bears
+Grizzly Bears
+Hill Giant
+Disenchant
+Black Lotus
+Plains x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Go-Shintai of Hidden Cruelty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanctum of Tranquil Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+! Bot1.Target(Hill Giant)
+Bot1.Target(Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Grizzly Bears.Colors = Green
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Sanctum of Tranquil Light)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Go-Shintai of Hidden Cruelty.Keywords = Deathtouch
