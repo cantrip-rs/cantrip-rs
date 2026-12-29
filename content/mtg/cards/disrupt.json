@@ -1,0 +1,6 @@
+{
+  "name": "Disrupt",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Counter target instant or sorcery spell unless its controller pays {1}.\nDraw a card."
+}
