@@ -1,0 +1,81 @@
+# Slay: "Destroy target green creature. It can't be regenerated." On turn five Bot1 has {2}{B} ready. Savannah Lions (white) on Bot2's battlefield is refused,
+# and the green Wall of Brambles is the legal target. Bot2 pays {G} from its untapped Forest to regenerate the Wall in response, but Slay says the
+# Wall can't be regenerated, so it is destroyed anyway (CR 701.19a, 701.19c).
+
+[Bot1 Deck]
+Slay
+Mox Jet
+Swamp x3
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Wall of Brambles
+Forest
+Savannah Lions
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wall of Brambles.Cast
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Slay.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Hand.Slay.Cast(Bot2.Battlefield.Wall of Brambles)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Wall of Brambles.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard = Wall of Brambles
+Bot2.Battlefield = Mox Emerald; Mox Pearl; Mox Sapphire; Forest; Plains; Savannah Lions
+Bot1.Graveyard = Slay

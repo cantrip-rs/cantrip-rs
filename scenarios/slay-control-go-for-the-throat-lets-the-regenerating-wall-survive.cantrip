@@ -1,0 +1,62 @@
+# Control for Slay: Go for the Throat has no "can't be regenerated" text, so the same regenerating Wall of Brambles survives it (CR 701.19a).
+# Bot1 pays {1}{B} with two Swamps on turn three; Bot2 pays {G} from its untapped Forest to regenerate in response.
+
+[Bot1 Deck]
+Go for the Throat
+Mox Jet
+Swamp x3
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Wall of Brambles
+Forest
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wall of Brambles.Cast
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Go for the Throat.Cast(Bot2.Battlefield.Wall of Brambles)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Wall of Brambles.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Wall of Brambles.Tapped = true
+Bot2.Battlefield.Count = 5
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Go for the Throat
