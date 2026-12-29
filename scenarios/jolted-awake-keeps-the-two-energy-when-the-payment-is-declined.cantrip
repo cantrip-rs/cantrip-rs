@@ -1,0 +1,33 @@
+# Grizzly Bears could come back, but Bot1 declines.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Mox Ruby
+Shock
+Mox Pearl
+Jolted Awake
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Jolted Awake.Cast(Bot1.Graveyard.Grizzly Bears)
+Bot1.Decline
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Graveyard = Jolted Awake; Grizzly Bears; Shock; Black Lotus

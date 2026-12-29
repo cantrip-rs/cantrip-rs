@@ -1,0 +1,38 @@
+# The first is cast with no target. The second is cycled for {2}: one mana is one short, two draw the next card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Jolted Awake
+Mox Ruby
+Jolted Awake
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jolted Awake.Cast()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Jolted Awake.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jolted Awake.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Hand = Island; Island; Island; Memnite
+Bot1.Graveyard = Jolted Awake; Jolted Awake; Black Lotus
