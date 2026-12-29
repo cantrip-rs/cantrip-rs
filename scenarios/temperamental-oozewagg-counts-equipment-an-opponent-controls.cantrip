@@ -1,0 +1,62 @@
+# Temperamental Oozewagg: a creature is equipped whoever controls the Equipment (CR 700.9; the ruling). Bot2's Hill Giant wears
+# Bot2's Bonesplitter; Bot1 takes the Giant with Act of Treason on turn 3, and it has trample beside its haste while Bot1
+# controls it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Temperamental Oozewagg
+Act of Treason
+Island x12
+
+[Bot2 Deck]
+Omniscience
+Hill Giant
+Bonesplitter
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Temperamental Oozewagg.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Bonesplitter.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 5
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 5
+Bot1.Battlefield.Hill Giant.Keywords = Haste; Trample
+Bot2.Battlefield.Bonesplitter.Tapped = false

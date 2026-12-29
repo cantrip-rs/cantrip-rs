@@ -1,0 +1,33 @@
+# Temperamental Oozewagg {3}{G} is four mana: with three Forests in play on turn 5 the cast is refused (CR 601.2h). On turn 7
+# it is cast with four Forests and is a 4/4 with no counters.
+
+[Bot1 Deck]
+Temperamental Oozewagg
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Temperamental Oozewagg.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Temperamental Oozewagg.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Temperamental Oozewagg.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Temperamental Oozewagg.Power = 4
+Bot1.Battlefield.Temperamental Oozewagg.Toughness = 4
