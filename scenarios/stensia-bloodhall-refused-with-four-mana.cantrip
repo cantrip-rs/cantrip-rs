@@ -1,0 +1,46 @@
+# Stensia Bloodhall's ability costs {3}{B}{R} and {T}, so five mana is needed. On turn five only four mana is in the pool (no land was
+# played for turn three), so the ability is refused: Bot2 stays at 20 and the Bloodhall stays untapped.
+
+[Bot1 Deck]
+Stensia Bloodhall
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Stensia Bloodhall.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{B}{R}{G}
+! Bot1.Battlefield.Stensia Bloodhall.Activate(Bot2; Mana: short)
+? Bot1.Mana = {W}{B}{R}{G}
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Stensia Bloodhall.Tapped = false
+Bot1.Mana = {W}{B}{R}{G}
