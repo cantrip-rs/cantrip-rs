@@ -1,0 +1,6 @@
+{
+  "name": "Ephara's Radiance",
+  "manaCost": "{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has \"{1}{W}, {T}: You gain 3 life.\""
+}

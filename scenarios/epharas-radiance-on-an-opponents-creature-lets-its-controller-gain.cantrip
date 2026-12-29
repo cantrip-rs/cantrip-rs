@@ -1,0 +1,40 @@
+# Ephara's Radiance on Bot2's Memnite: the creature has the ability, so Bot2 activates it and Bot2 is "you". Two blue mana do not pay
+# {1}{W} (Mana: short); with one white beside them it is paid and one blue is left. Bot2 20 -> 23, Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Ephara's Radiance
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire x2
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephara's Radiance.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Battlefield.Memnite.Activate(Mana: short)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Memnite.Activate
+? Bot2.Mana = {U}
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 23
