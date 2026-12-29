@@ -1,0 +1,56 @@
+# Zar Ojanen, Scion of Efrava, "each creature you control with toughness less than": Tundra and Badlands are four basic land types. Twiddle taps Zar
+# on turn 7: Memnite gets a +1/+1 counter; Sky Skiff, a Vehicle with toughness 3 that is not a creature, does not.
+
+[Bot1 Deck]
+Zar Ojanen, Scion of Efrava
+Twiddle
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Tundra
+Badlands
+Sky Skiff
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Hand.Zar Ojanen, Scion of Efrava.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tundra.Activate(Ability: {U})
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Zar Ojanen, Scion of Efrava)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Sky Skiff.Counters.PlusOnePlusOne = (absent)
