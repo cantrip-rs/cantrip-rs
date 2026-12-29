@@ -1,0 +1,23 @@
+# Battlegrowth ({G}): its only target is a creature, and CR 601.2c has the player announce an appropriate object for each target, so with no creature on the battlefield it cannot be cast. Turn 1: Bot1 has
+# a Forest and no creature, so the cast is refused and Battlegrowth stays in hand. Nothing is put on any permanent.
+
+[Bot1 Deck]
+Forest
+Battlegrowth
+Forest
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Battlegrowth.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Battlegrowth; Forest; Island; Island; Island; Island
+Bot1.Graveyard =
