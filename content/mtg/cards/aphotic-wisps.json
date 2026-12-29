@@ -1,0 +1,6 @@
+{
+  "name": "Aphotic Wisps",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Target creature becomes black and gains fear until end of turn. (It can't be blocked except by artifact creatures and/or black creatures.)\nDraw a card."
+}

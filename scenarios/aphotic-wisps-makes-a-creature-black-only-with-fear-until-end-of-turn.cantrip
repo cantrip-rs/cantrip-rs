@@ -1,0 +1,48 @@
+# Aphotic Wisps: Bot1's green Grizzly Bears becomes black only (the card's ruling) with fear, so Bot2's green Grizzly Bears can't
+# block it (CR 702.36b), and Bot1 draws a card. Both wear off at end of turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Aphotic Wisps
+Island x2
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aphotic Wisps.Cast(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Colors = Black
+? Bot1.Battlefield.Grizzly Bears.Keywords = Fear
+? Bot1.Hand.Count = 4
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Grizzly Bears > Grizzly Bears)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Colors = Green
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
