@@ -1,0 +1,8 @@
+{
+  "name": "Ink-Treader Nephilim",
+  "manaCost": "{R}{G}{W}{U}",
+  "type": "Creature — Nephilim",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a player casts an instant or sorcery spell, if that spell targets only this creature, copy the spell for each other creature that spell could target. Each copy targets a different one of those creatures."
+}
