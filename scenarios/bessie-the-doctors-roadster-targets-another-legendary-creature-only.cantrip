@@ -1,0 +1,45 @@
+# Bessie, the Doctor's Roadster, "another target legendary creature": Bessie, legendary itself, is not another, and Memnite is not
+# legendary. Both are refused. Bot2's legendary Rograkh, Son of Rohgahh may be chosen, whoever controls it.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Bessie, the Doctor's Roadster
+Isamaru, Hound of Konda
+Grizzly Bears
+Memnite
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Rograkh, Son of Rohgahh
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Bessie, the Doctor's Roadster.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Rograkh, Son of Rohgahh.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bessie, the Doctor's Roadster.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+[Bot1.BeginCombat]
+Bot1.Attack(Bessie, the Doctor's Roadster > Bot2; Isamaru, Hound of Konda > Bot2)
+! Bot1.Target(Bessie, the Doctor's Roadster)
+! Bot1.Target(Memnite)
+Bot1.Target(Bot2.Battlefield.Rograkh, Son of Rohgahh)
+Bot2.Block(Rograkh, Son of Rohgahh > Isamaru, Hound of Konda)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Rograkh, Son of Rohgahh

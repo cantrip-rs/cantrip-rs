@@ -1,0 +1,47 @@
+# Bessie, the Doctor's Roadster, "can't be blocked this turn", of another legendary creature: on turn 3 Bot2's Phyrexian Walker may not
+# block Isamaru, Hound of Konda. On turn 5 Isamaru attacks without Bessie and the Walker blocks it.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Bessie, the Doctor's Roadster
+Isamaru, Hound of Konda
+Grizzly Bears
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Bessie, the Doctor's Roadster.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bessie, the Doctor's Roadster.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+[Bot1.BeginCombat]
+Bot1.Attack(Bessie, the Doctor's Roadster > Bot2; Isamaru, Hound of Konda > Bot2)
+! Bot2.Block(Phyrexian Walker > Isamaru, Hound of Konda)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+Bot2.Block(Phyrexian Walker > Isamaru, Hound of Konda)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
