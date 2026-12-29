@@ -1,0 +1,43 @@
+# Niveous Wisps makes the green and white Watchwolf white and nothing else: its old colors are gone (CR 105.3). In the next turn it
+# is green and white again.
+
+[Variant]
+Bot1: hand 5; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Watchwolf
+Niveous Wisps
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Watchwolf.Colors = Green; White
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Niveous Wisps.Cast(Bot1.Battlefield.Watchwolf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Watchwolf.Colors = White
+? Bot1.Battlefield.Watchwolf.Tapped = true
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Library.Count = 19
+Bot1.Battlefield.Watchwolf.Colors = Green; White
+Bot1.Battlefield.Watchwolf.Tapped = true

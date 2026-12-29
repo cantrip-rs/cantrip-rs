@@ -1,0 +1,29 @@
+# Niveous Wisps ({W}): Bot1 taps its Plains and targets its own Ornithopter on its turn 1. The Ornithopter becomes white until end of turn
+# (CR 611.2a, 105.3) and is tapped (CR 701.26a), and Bot1 draws a card.
+
+[Bot1 Deck]
+Niveous Wisps
+Ornithopter
+Plains x2
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Niveous Wisps.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Colors = White
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Graveyard = Niveous Wisps
+Bot1.Hand.Count = 5

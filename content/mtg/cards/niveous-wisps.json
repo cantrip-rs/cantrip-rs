@@ -1,0 +1,6 @@
+{
+  "name": "Niveous Wisps",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Target creature becomes white until end of turn. Tap that creature.\nDraw a card."
+}
