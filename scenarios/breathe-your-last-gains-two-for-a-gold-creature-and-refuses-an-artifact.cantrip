@@ -1,0 +1,35 @@
+# Breathe Your Last gains 1 life for each colour of the destroyed permanent: Bot2's Galina's Knight is white and blue, so Bot1 gains 2
+# (20 -> 22). Bot2's Mox Pearl, neither a creature nor a planeswalker, is refused as a target first.
+
+[Bot1 Deck]
+Black Lotus
+Breathe Your Last
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Galina's Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Galina's Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Breathe Your Last.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Hand.Breathe Your Last.Cast(Bot2.Battlefield.Galina's Knight)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Graveyard = Galina's Knight

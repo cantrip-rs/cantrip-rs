@@ -1,0 +1,40 @@
+# Breathe Your Last: Bot1's green Balduvian Bears is destroyed by Bot2's Breathe (paid by Black Lotus, three black). Bears is one colour,
+# so Bot2 (the caster) gains 1 life: Bot2 ends at 21 and Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Balduvian Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Breathe Your Last
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Breathe Your Last.Cast(Bot1.Battlefield.Balduvian Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 21
+Bot1.Graveyard = Balduvian Bears
