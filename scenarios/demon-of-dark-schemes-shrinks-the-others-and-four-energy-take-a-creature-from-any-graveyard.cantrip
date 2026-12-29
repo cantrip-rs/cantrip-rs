@@ -1,0 +1,78 @@
+# As Demon of Dark Schemes enters, Memnite, Gray Ogre and Ornithopter die to -2/-2, one energy each: three are one short. Shock kills Phyrexian
+# Walker for a fourth. The ability can't target Black Lotus's card; it puts Bot2's Gray Ogre onto the battlefield tapped under Bot1's control.
+# Shield Sphere is 0/6 again next turn and can't block the flying Demon, which deals 5.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Demon of Dark Schemes
+Memnite
+Phyrexian Walker
+Mox Ruby
+Shock
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gray Ogre
+Ornithopter
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demon of Dark Schemes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+? Bot1.Battlefield.Demon of Dark Schemes.Power = 5
+? Bot2.Battlefield.Shield Sphere.Power = -2
+? Bot2.Battlefield.Shield Sphere.Toughness = 4
+! Bot1.Battlefield.Demon of Dark Schemes.Activate(Bot2.Graveyard.Gray Ogre; Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Demon of Dark Schemes.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Battlefield.Demon of Dark Schemes.Activate(Bot2.Graveyard.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gray Ogre.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Shield Sphere.Toughness = 6
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Demon of Dark Schemes > Bot2)
+! Bot2.Block(Shield Sphere > Demon of Dark Schemes)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield = Demon of Dark Schemes; Gray Ogre; Mox Ruby
+Bot2.Life = 15
