@@ -1,0 +1,127 @@
+# Esior, Wardwing Familiar (CR 601.2f, 903.3d; the rulings). Bot1's commanders are Esior and Isamaru; Bot1 also takes Bot2's Raging Goblin, a commander Bot1
+# now controls. Bot2's Bolt at the Goblin costs {3} more (four Moxen, nothing left floating); at the Grizzly Bears it costs {R}. Forked Bolt at both Esior and
+# Isamaru is taxed once: four Moxen pay {R} and {3}. Bot1's own Bolt at Esior costs only {R}.
+# Prodigal Sorcerer's ability at Esior costs no mana more, with one Mox left untapped: it is no spell.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Esior, Wardwing Familiar
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Grizzly Bears
+Control Magic
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Prodigal Sorcerer
+Lightning Bolt
+Lightning Bolt
+Forked Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Prodigal Sorcerer)
+Bot1.Hand.Mox Sapphire.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Esior, Wardwing Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Raging Goblin; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Raging Goblin)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Esior, Wardwing Familiar)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Esior, Wardwing Familiar.Damage = 1
+? Bot2.Battlefield.Mox Emerald.Tapped = false
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forked Bolt.Cast
+Bot2.Divide(Bot1.Battlefield.Isamaru, Hound of Konda: 1; Bot1.Battlefield.Esior, Wardwing Familiar: 1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Esior, Wardwing Familiar)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Esior, Wardwing Familiar = (absent)
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Grizzly Bears = (absent)
