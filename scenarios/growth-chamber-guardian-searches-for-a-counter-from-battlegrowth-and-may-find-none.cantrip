@@ -1,0 +1,42 @@
+# Growth-Chamber Guardian: the trigger is for +1/+1 counters put on it by any means. Bot1 gets the search for Battlegrowth's one
+# counter on turn 3 and accepts; no other Growth-Chamber Guardian is in the library, so nothing is found and the hand stays as it
+# was.
+
+[Bot1 Deck]
+Growth-Chamber Guardian
+Forest
+Mox Emerald
+Battlegrowth
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Growth-Chamber Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Growth-Chamber Guardian)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Growth-Chamber Guardian.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Count = 4
+Bot1.Hand = Forest; Island; Island; Island

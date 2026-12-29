@@ -1,0 +1,44 @@
+# Growth-Chamber Guardian {1}{G} (2/2). Its "{2}{G}: Adapt 2" on turn 5 puts two counters on it (CR 701.46a), which triggers
+# "you may search your library for a card named Growth-Chamber Guardian" (CR 701.23). The library holds one copy (below five
+# Islands, so not drawn by turn 5). Accepted: the copy goes to hand (5 -> 6 cards), then the library is shuffled.
+
+[Bot1 Deck]
+Growth-Chamber Guardian
+Forest x6
+Island x5
+Growth-Chamber Guardian
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Growth-Chamber Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Growth-Chamber Guardian.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Growth-Chamber Guardian)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Growth-Chamber Guardian.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Growth-Chamber Guardian.Power = 4
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 23
+Bot1.Searches = 1
+Bot1.Shuffles = 1

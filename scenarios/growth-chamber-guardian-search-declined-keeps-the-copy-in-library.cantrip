@@ -1,0 +1,38 @@
+# Growth-Chamber Guardian: the same adapt on turn 5 puts two counters on it and triggers the "you may search" ability. Declined,
+# nothing is searched and the second copy stays in the library, so the hand holds five cards, not six.
+
+[Bot1 Deck]
+Growth-Chamber Guardian
+Forest x6
+Island x5
+Growth-Chamber Guardian
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Growth-Chamber Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Growth-Chamber Guardian.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Growth-Chamber Guardian.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Count = 5
