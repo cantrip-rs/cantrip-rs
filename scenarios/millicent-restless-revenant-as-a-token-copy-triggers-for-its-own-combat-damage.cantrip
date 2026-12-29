@@ -1,0 +1,43 @@
+# "Millicent or another nontoken Spirit you control": a token copy of Millicent is no nontoken Spirit, but it is the Millicent of its own
+# ability (CR 201.5, 707.2). Cackling Counterpart makes the token and the legend rule (CR 704.5j) puts the first Millicent into the graveyard:
+# each of the two triggers for that death. The token's combat damage on turn 3 makes a third Spirit.
+
+[Variant]
+Bot1: hand 9; maximum 12
+
+[Bot1 Deck]
+Black Lotus x4
+Cackling Counterpart
+Millicent, Restless Revenant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Millicent, Restless Revenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cackling Counterpart.Cast(Millicent, Restless Revenant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Millicent, Restless Revenant#2)
+[T1 Bot1.End]
+? Bot1.Battlefield.Millicent, Restless Revenant.Token = true
+? Bot1.Battlefield = Millicent, Restless Revenant; Spirit Token; Spirit Token
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Millicent, Restless Revenant > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Battlefield = Millicent, Restless Revenant; Spirit Token; Spirit Token; Spirit Token

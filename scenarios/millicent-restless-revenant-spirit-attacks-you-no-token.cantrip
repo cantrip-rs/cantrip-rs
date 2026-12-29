@@ -1,0 +1,60 @@
+# Millicent, Restless Revenant (CR 603.2, 510.2): the damage trigger is for combat damage dealt by a nontoken Spirit YOU control to a player.
+# Turn 4: Bot2's own Spectral Sailor (a nontoken Spirit, 1/1 flying) attacks Bot1 unblocked. It deals combat damage to Bot1, but Bot2
+# controls it, so Bot1's Millicent makes no token. Bot1 takes 1: 19. A mutant that drops the controller check would make a token.
+
+[Bot1 Deck]
+Spectral Sailor
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Millicent, Restless Revenant
+Island
+Plains
+Island x18
+
+[Bot2 Deck]
+Spectral Sailor
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Millicent, Restless Revenant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Spectral Sailor > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Spirit Token = (absent)

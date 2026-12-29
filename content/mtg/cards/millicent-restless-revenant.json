@@ -1,0 +1,11 @@
+{
+  "name": "Millicent, Restless Revenant",
+  "manaCost": "{5}{W}{U}",
+  "type": "Legendary Creature — Spirit Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Affinity for Spirits (This spell costs {1} less to cast for each Spirit you control.)\nFlying\nWhenever Millicent or another nontoken Spirit you control dies or deals combat damage to a player, create a 1/1 white Spirit creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
