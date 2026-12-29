@@ -1,0 +1,38 @@
+# Tyrannize ("Target player discards their hand unless they pay 7 life."), targeting an opponent at 20 life who pays. Bot1 plays a
+# Swamp on each of its five turns and casts Tyrannize on its fifth with exactly five mana. Bot2 pays 7 life (20 to 13), so its seven-card
+# hand is kept: the exact amount, a value one off would leave another life total.
+[Bot1 Deck]
+Tyrannize
+Swamp x6
+Swamp x30
+
+[Bot2 Deck]
+Grizzly Bears
+Plains x6
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Tyrannize.Cast(Target: Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.PayCost
+
+[Expect]
+Bot2.Life = 13
+Bot2.Hand = Grizzly Bears; Plains; Plains; Plains; Plains; Plains; Plains
+Bot1.Graveyard = Tyrannize
+

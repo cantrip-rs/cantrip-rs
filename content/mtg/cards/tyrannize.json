@@ -1,0 +1,6 @@
+{
+  "name": "Tyrannize",
+  "manaCost": "{3}{B/R}{B/R}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards their hand unless they pay 7 life."
+}

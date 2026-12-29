@@ -1,0 +1,37 @@
+# Tyrannize with the same board, but the targeted opponent declines to pay: its whole hand is discarded together and it stays at
+# 20 life, the seven-card hand going to the graveyard with nothing kept.
+[Bot1 Deck]
+Tyrannize
+Swamp x6
+Swamp x30
+
+[Bot2 Deck]
+Grizzly Bears
+Plains x6
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Tyrannize.Cast(Target: Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand =
+Bot1.Graveyard = Tyrannize
+
