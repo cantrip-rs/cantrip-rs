@@ -1,0 +1,6 @@
+{
+  "name": "Access Denied",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Create X 1/1 colorless Thopter artifact creature tokens with flying, where X is that spell's mana value."
+}

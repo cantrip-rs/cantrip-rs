@@ -1,0 +1,55 @@
+# Bot2 casts Walking Ballista with X = 3, a spell of mana value 6 on the stack (CR 202.3e). Access Denied counters it and
+# makes six colorless Thopter artifact creature tokens with flying.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Access Denied
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Walking Ballista
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Walking Ballista.Cast(X: 3)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Access Denied.Cast(Stack.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Walking Ballista
+Bot1.Battlefield.Thopter Token#6.Power = 1
+Bot1.Battlefield.Thopter Token#6.Keywords = Flying
+Bot1.Battlefield.Thopter Token#6.Types = Artifact; Creature
+Bot1.Battlefield.Thopter Token#6.Colors = (absent)
+Bot1.Battlefield.Count = 11
