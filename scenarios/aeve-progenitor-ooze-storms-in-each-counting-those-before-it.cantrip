@@ -1,0 +1,56 @@
+# Aeve, Progenitor Ooze: two Black Lotuses cast before it are storm for two (CR 702.40a). The copies become tokens (CR
+# 707.10f) one after another: with Scavenging Ooze there already the first has one +1/+1 counter, the next two, and Aeve
+# itself three (CR 614.12). Bot2's Ooze is not counted. The tokens aren't legendary, so all three stay.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Scavenging Ooze
+Black Lotus
+Black Lotus
+Aeve, Progenitor Ooze
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Scavenging Ooze
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scavenging Ooze.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Scavenging Ooze.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Aeve, Progenitor Ooze.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aeve, Progenitor Ooze.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aeve, Progenitor Ooze#2.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aeve, Progenitor Ooze#1.Token = true
+Bot1.Battlefield.Aeve, Progenitor Ooze#1.Supertypes = (absent)
+Bot1.Battlefield.Aeve, Progenitor Ooze#2.Supertypes = (absent)
+Bot1.Battlefield.Aeve, Progenitor Ooze#3.Token = (absent)
+Bot1.Battlefield.Aeve, Progenitor Ooze#3.Supertypes = Legendary
+Bot1.Battlefield.Aeve, Progenitor Ooze#3.Power = 5
+Bot2.Battlefield.Scavenging Ooze.Counters.PlusOnePlusOne = (absent)

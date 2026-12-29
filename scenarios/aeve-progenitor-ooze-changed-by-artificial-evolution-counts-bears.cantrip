@@ -1,0 +1,66 @@
+# Artificial Evolution changes Ooze to Bear in the spell's text (CR 612.1) while its storm waits: as it enters
+# Aeve counts the two Bears, and not the token its storm made. A text change is not copied (CR 707.2), so that
+# token is an Ooze that counted Oozes, and found none.
+
+[Variant]
+Bot1: hand 14; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Grizzly Bears
+Runeclaw Bear
+Aeve, Progenitor Ooze
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Aeve, Progenitor Ooze.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Aeve, Progenitor Ooze)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ooze)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aeve, Progenitor Ooze#1.Token = true
+Bot1.Battlefield.Aeve, Progenitor Ooze#1.Subtypes = Ooze
+Bot1.Battlefield.Aeve, Progenitor Ooze#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Aeve, Progenitor Ooze#2.Counters.PlusOnePlusOne = 2

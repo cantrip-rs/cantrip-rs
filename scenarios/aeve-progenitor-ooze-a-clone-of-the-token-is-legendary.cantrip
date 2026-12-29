@@ -1,0 +1,39 @@
+# Aeve, Progenitor Ooze: "isn't legendary if it's a token" is an ability, and being legendary a copiable value (CR 707.2).
+# Bot2's Clone, no token, copies Aeve's token and is legendary; it enters under Bot2, who controls no other Ooze, with no
+# counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aeve, Progenitor Ooze
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Clone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Aeve, Progenitor Ooze.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot1.Battlefield.Aeve, Progenitor Ooze#1)
+
+[Expect]
+Bot1.Battlefield.Aeve, Progenitor Ooze#1.Supertypes = (absent)
+Bot1.Battlefield.Aeve, Progenitor Ooze#1.Token = true
+Bot2.Battlefield.Aeve, Progenitor Ooze.Supertypes = Legendary
+Bot2.Battlefield.Aeve, Progenitor Ooze.Power = 2
+Bot2.Battlefield.Aeve, Progenitor Ooze.Counters.PlusOnePlusOne = (absent)
