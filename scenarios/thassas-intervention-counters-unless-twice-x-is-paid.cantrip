@@ -1,0 +1,90 @@
+# Thassa's Intervention, second mode with X = 1: the Bolt's controller must pay {2}, and with both Moxen can, so it resolves. The
+# second time they have only one untapped, and it is countered. At X = 0 they may decline, and it is countered too.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Black Lotus
+Thassa's Intervention
+Thassa's Intervention
+Thassa's Intervention
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thassa's Intervention.Cast(X: 1)
+Bot1.Modes(2)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.PayCost
+? Bot2.Mana =
+? Bot2.Battlefield.Mox Emerald.Tapped = true
+? Bot2.Battlefield.Mox Jet.Tapped = true
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T4 Bot2.Upkeep]
+Bot2.Battlefield.Mox Emerald.Activate
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thassa's Intervention.Cast(X: 1)
+Bot1.Modes(2)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thassa's Intervention.Cast(X: 0)
+Bot1.Modes(2)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Stack.Count = 0
+Bot2.Graveyard.Count = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Thassa's Intervention",
+  "manaCost": "{X}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Look at the top X cards of your library. Put up to two of them into your hand and the rest on the bottom of your library in a random order.\n• Counter target spell unless its controller pays twice {X}."
+}
