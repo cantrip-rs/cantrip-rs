@@ -1,0 +1,67 @@
+# Disciple of the Vault: an artifact of either player going to a graveyard triggers it, and its controller chooses the
+# opponent as it is put on the stack and whether that opponent loses 1 life as it resolves (CR 603.10a, 608.2b). Bot1 accepts
+# for Ornithopter and declines for Bot2's Memnite.
+
+[Bot1 Deck]
+Disciple of the Vault
+Ornithopter
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x10
+
+[Bot3 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disciple of the Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+? Bot3.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 19
