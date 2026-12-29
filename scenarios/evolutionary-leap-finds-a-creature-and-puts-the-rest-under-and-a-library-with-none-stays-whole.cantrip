@@ -1,0 +1,61 @@
+# Evolutionary Leap (CR 701.20). The first activation sacrifices Memnite (the Leap itself is no creature) and reveals Swamp, Swamp, Grizzly Bears: the Bears go to
+# hand and the two Swamps to the bottom. With no {G} (a Mox Ruby's {R} floating) it is not offered. The second sacrifices Ornithopter: no creature card is left, so the whole library is revealed
+# and put back.
+
+[Bot1 Deck]
+Black Lotus
+Evolutionary Leap
+Mox Emerald
+Mox Ruby
+Memnite
+Ornithopter
+Island
+Swamp
+Swamp
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Evolutionary Leap.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Evolutionary Leap.Activate
+! Bot1.Choose(Evolutionary Leap)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Grizzly Bears.Power = 2
+? Bot1.Library.Count = 12
+? Bot1.Library.Top = Island
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Evolutionary Leap.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Evolutionary Leap.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard.Count = 3
