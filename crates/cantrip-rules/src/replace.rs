@@ -492,6 +492,7 @@ static NO_REPLACEMENT: ReplacementDef = ReplacementDef {
     own_everywhere: false,
     applies: nothing_applies,
     apply: nothing_done,
+    alternatives: &[],
     then: None,
     draws: 0,
     proliferates: 0,
@@ -1617,7 +1618,7 @@ fn prevents_all(cx: &Cx, c: &Candidate) -> bool {
 /// What a printed replacement effect would make of the event, as `apply_printed` and `apply_each` would leave it, where it is
 /// one that may be stacked with copies of itself without asking (`identical_sets`, RX-12): the effect of a static ability
 /// of a permanent on the battlefield that does nothing but reshape the event and what its definition says it does as it
-/// applies - no "you may" (`optional`), no choice of mana (`mana_types`), no card code run on the game as it applies or
+/// applies - no "you may" (`optional`), no choice of mana (`mana_types`) or of what it does (`alternatives`), no card code run on the game as it applies or
 /// after (`then`), no damage or tokens added beside the event (`damage`, `plus`), not functioning from a
 /// graveyard - and whose source is not what the event is about (nor the permanent entering), so the effect cannot be
 /// telling itself from its copies by the event. Its controller's draws ("draw two cards instead", `draws`), proliferates
@@ -1633,7 +1634,7 @@ fn stackable_probe(cx: &Cx, parts: &[Proposal], c: Candidate) -> Option<Vec<Prop
         return None;
     }
     let def = printed_replacement(cx, c.source, c.index);
-    if def.optional.is_some() || def.mana_types.is_some() || def.then.is_some()
+    if def.optional.is_some() || def.mana_types.is_some() || !def.alternatives.is_empty() || def.then.is_some()
         || def.damage.is_some() || def.plus.is_some() || def.chosen.is_some() || def.in_graveyard
     {
         return None;
@@ -2229,7 +2230,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     if group_once { return Some(DamageProgress::Expanded { added, applied }); }
                     continue;
                 }
-                apply_static(cx, proposal, chosen, &applied, &mut added);
+                apply_static(cx, proposal, chosen, None, &applied, &mut added);
             }
             Origin::Granted(timestamp) => {
                 let Some((&e, def)) = granted(cx, timestamp) else { continue };
@@ -2812,6 +2813,21 @@ fn static_taken(cx: &mut Cx, c: Candidate, proposal: &Proposal) -> bool {
     takes(cx, controller, c.source, question, Some(proposal))
 }
 
+/// Which of the ways a static ability's effect may change the event (`ReplacementDef::alternatives`) its controller chooses, once
+/// for all of the event it applies to; None for an effect with only the one way (`ReplacementDef::apply`).
+fn static_alternative(cx: &mut Cx, c: Candidate, proposal: &Proposal) -> Option<ReplacementApply> {
+    let ways = static_replacement(cx, c).alternatives;
+    if ways.is_empty() {
+        return None;
+    }
+    let player = static_controller(cx, c, proposal);
+    // The card whose text it is, that names the ways (`CardDef::labels`): of a copy, what it is a copy of.
+    let card = printed_replacements(cx, c.source).nth(c.index as usize).map_or_else(|| cx.s().obj(c.source).card, |p| p.card);
+    let ask = RequestKind::ChooseModes { source: c.source, modes: (0..ways.len() as u8).map(|n| Label::Card(card, n)).collect(), eligible: (0..ways.len() as u8).collect(), count: 1, at_most: 1, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
+    let chosen = match cx.ask_core(player, ask, false) { Ok(Answer::Modes(chosen)) => chosen.first().copied().unwrap_or(0) as usize, _ => 0 };
+    Some(ways[chosen])
+}
+
 /// Both standing and lasting effects use the same optional-choice procedure (CR 614.1a).
 fn candidate_optional(cx: &Cx, c: Candidate) -> bool {
     match c.origin {
@@ -2846,7 +2862,8 @@ fn normalize(proposal: &mut Proposal) {
 
 /// A static ability's effect (`is_static`), taken, applied to the event: what it changes of it, unless that is a redirection that can't be
 /// (CR 614.9), and what it does to the game besides, when an event of its kind has that happen (`ReplacementKind::more_done`).
-fn apply_static(cx: &mut Cx, proposal: &mut Proposal, c: Candidate, applied: &[Applied], added: &mut Vec<DamageComponent>) {
+/// `way` is what it does of its alternatives, for one that has some (`static_alternative`).
+fn apply_static(cx: &mut Cx, proposal: &mut Proposal, c: Candidate, way: Option<ReplacementApply>, applied: &[Applied], added: &mut Vec<DamageComponent>) {
     let source = c.source;
     let def = static_replacement(cx, c);
     let then = def.then;
@@ -2873,7 +2890,10 @@ fn apply_static(cx: &mut Cx, proposal: &mut Proposal, c: Candidate, applied: &[A
         }
     } else {
         let _text = words.map(|words| cx.ability_text(source, || words));
-        def.reshape(&*cx, &asker, &mut after);
+        match way {
+            Some(way) => way(&*cx, &asker, &mut after),
+            None => def.reshape(&*cx, &asker, &mut after),
+        }
     }
     normalize(&mut after);
     if !valid_redirection(&*cx, &before, |p| *p = after) { return; }
@@ -3466,11 +3486,12 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec
                     continue;
                 }
                 if one_number {
-                    apply_as_one_number(cx, parts, |cx, whole| apply_static(cx, whole, chosen, &applied, &mut Vec::new()));
+                    apply_as_one_number(cx, parts, |cx, whole| apply_static(cx, whole, chosen, None, &applied, &mut Vec::new()));
                     continue;
                 }
                 let theirs = chosen_for(cx, chosen, &parts[at]);
                 let (mut added, mut once) = (Vec::new(), None);
+                let way = static_alternative(cx, chosen, &parts[at]);
                 for j in (0..parts.len()).filter(|&j| meets(j)) {
                     if let (Some((asker, choice, object)), Proposal::TokenCreation(t)) = (&theirs, &mut parts[j]) {
                         let _text = static_text(cx, chosen);
@@ -3478,7 +3499,7 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec
                     }
                     let mut damage = Vec::new();
                     // Only a damage replacement adds damage (`ReplacementDef::with_damage`); these are no damage.
-                    apply_static(cx, &mut parts[j], chosen, &applied, &mut damage);
+                    apply_static(cx, &mut parts[j], chosen, way, &applied, &mut damage);
                     plus_of(cx, chosen, &parts[j], made_for[j], &mut added, &mut once);
                 }
                 let added = added.into_iter().chain(once.into_iter().flatten().map(|t| (t, None)));

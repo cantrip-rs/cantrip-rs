@@ -301,6 +301,14 @@ pub fn this_would_die(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool
         if z.object == asker.source && z.from.is(ZoneKind::Battlefield) && z.to.is(ZoneKind::Graveyard))
 }
 
+/// "... that many [tokens] are created instead" (CR 614.1a, 111.1): as many of `token` as there would have been, the token the text of
+/// the replacement's source names now (CR 612.4, 612.2a), as `plus_one`; what else the creating effect says of its tokens (tapped,
+/// attacking, exiled later) holds of these. Divine Visitation, Draconic Visitor and Jinnie Fay, Jetmir's Second print it.
+pub fn become_tokens(q: &dyn Query, me: &Asker, creation: &mut TokenCreation, token: &'static CardDef) {
+    creation.token = q.card_id(token);
+    creation.copy = q.token_copy(creation.token, me.source);
+}
+
 /// "... exile it instead" (CR 614.1a) as the `apply` of a permanent's `replacement(ReplacementKind::ZoneChange, ..)`: the
 /// object goes to the exile zone of the player whose zone it was headed for, in place of the zone it would have gone to.
 /// Rest in Peace and Garruk, Veiled Butcher print it.

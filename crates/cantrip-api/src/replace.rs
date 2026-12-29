@@ -707,7 +707,7 @@ pub struct FixedManaReplacement {
 /// A replacement effect of a static ability (CR 614.1, 604).
 ///
 /// Several of one such effect that only reshape the event, besides its `draws`, `proliferates` and `wins` (no `then`,
-/// `optional`, `mana_types`, `damage`, `plus` or `chosen`), are stacked without asking the player which applies first when they are
+/// `optional`, `mana_types`, `alternatives`, `damage`, `plus` or `chosen`), are stacked without asking the player which applies first when they are
 /// told apart by nothing they read (RX-12, `cantrip_rules::replace::same_effect`): `applies` and `apply` may read anything of
 /// the source the permanent's row and characteristics hold, but not its timestamp, whether it is a token, its copy row, when
 /// it came under its controller's control or the mana spent to cast it, nor anything of it kept outside its row (whether it
@@ -730,6 +730,10 @@ pub struct ReplacementDef {
     /// One effect may offer a choice of output types while retaining the produced amount (CR 614.5, 106.12b).
     /// Return distinct types when the effect applies, or none when it does not. The callback cannot inspect quantity.
     pub mana_types: Option<fn(&dyn Query, &Asker, ObjectId, PlayerId) -> Vec<Mana>>,
+    /// "... instead create that many [tokens] or that many [other tokens]" (CR 614.1a, 700.2): the ways the one effect may change the
+    /// event, one of which its controller chooses as it applies, for the whole event. Used instead of `apply` where there are any;
+    /// the nth is offered by the nth of its card's `labels`. Of a token creation only. Jinnie Fay, Jetmir's Second's.
+    pub alternatives: &'static [ReplacementApply],
     /// What the effect does besides reshaping the event (see [`ReplacementThen`], which says when): "instead exile that card
     /// and create a 2/2 black Zombie creature token" (Kalitas), "then sacrifices a land" (Land Equilibrium).
     pub then: Option<ReplacementThen>,
@@ -1019,6 +1023,7 @@ impl ReplacementDef {
         apply: nothing,
         fixed_mana: None,
         mana_types: None,
+        alternatives: &[],
         then: None,
         draws: 0,
         proliferates: 0,
