@@ -1,0 +1,6 @@
+{
+  "name": "Feed the Serpent",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Exile target creature or planeswalker."
+}

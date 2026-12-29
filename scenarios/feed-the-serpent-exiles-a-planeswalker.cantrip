@@ -1,0 +1,39 @@
+# "Target creature or planeswalker": Feed the Serpent exiles Bot2's Narset, Parter of Veils, a planeswalker that is no creature.
+
+[Bot1 Deck]
+Gleemox x4
+Feed the Serpent
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Narset, Parter of Veils
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Feed the Serpent.Cast(Bot2.Battlefield.Narset, Parter of Veils)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Narset, Parter of Veils
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox
