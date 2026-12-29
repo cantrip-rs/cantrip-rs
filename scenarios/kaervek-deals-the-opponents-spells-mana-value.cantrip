@@ -1,0 +1,56 @@
+# Bot2 casts Fireball with X = 2, mana value 3 (the rulings): Kaervek deals 3 damage to Bot2 while Fireball is still on the
+# stack. Bot1's own Lightning Bolt triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Kaervek the Merciless
+Mox Ruby
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Fireball
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kaervek the Merciless.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fireball.Cast(X: 2)
+Bot2.Target(Bot1.Battlefield.Kaervek the Merciless)
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 14
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Life = 14
+Bot1.Battlefield.Kaervek the Merciless.Damage = 2
+Bot1.Battlefield.Kaervek the Merciless.Types = Creature
+Bot1.Battlefield.Kaervek the Merciless.Supertypes = Legendary
+Bot1.Battlefield.Kaervek the Merciless.Subtypes = Human; Shaman
+Bot1.Battlefield.Kaervek the Merciless.Power = 5
+Bot1.Battlefield.Kaervek the Merciless.Toughness = 4
