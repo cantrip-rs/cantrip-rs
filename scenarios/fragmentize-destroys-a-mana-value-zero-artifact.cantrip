@@ -1,0 +1,35 @@
+# Fragmentize: "Destroy target artifact or enchantment with mana value 4 or less." Bot2's Mox Jet (mana value 0) is an artifact, so Bot1's
+# Fragmentize on turn 3 destroys it, paid by one Plains. CR 202.3, 701.8.
+
+[Bot1 Deck]
+Fragmentize
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fragmentize.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Mox Jet
