@@ -1,0 +1,43 @@
+# Ponyback Brigade cast face up for its printed {3}{R}{W}{B} on turn 1: Black Lotus (three red) pays {R} and two generic, Mox Sapphire pays
+# one generic, Mox Pearl pays {W} and Swamp pays {B}. "When this creature enters or is turned face up, create three 1/1 red Goblin
+# creature tokens" (CR 603.6a): the enters trigger creates Goblin Token#1 to #3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Swamp
+Ponyback Brigade
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ponyback Brigade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ponyback Brigade.Power = 2
+Bot1.Battlefield.Ponyback Brigade.Toughness = 2
+Bot1.Battlefield.Goblin Token#3.Power = 1
+Bot1.Battlefield.Goblin Token#4 = (absent)
