@@ -1,0 +1,8 @@
+{
+  "name": "Ninth Bridge Patrol",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dwarf Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another creature you control leaves the battlefield, put a +1/+1 counter on this creature."
+}
