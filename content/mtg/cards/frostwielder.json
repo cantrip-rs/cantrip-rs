@@ -1,0 +1,8 @@
+{
+  "name": "Frostwielder",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "If a creature dealt damage by this creature this turn would die, exile it instead.\n{T}: This creature deals 1 damage to any target."
+}
