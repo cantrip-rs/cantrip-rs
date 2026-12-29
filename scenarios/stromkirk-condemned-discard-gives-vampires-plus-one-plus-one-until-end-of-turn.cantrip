@@ -1,0 +1,44 @@
+# Stromkirk Condemned, a 2/2 Vampire for {B}{B}: "Discard a card: Vampires you control get +1/+1 until end of turn. Activate only
+# once each turn." On turn 3 it discards an Island and is a 3/3; on turn 5 the effect has ended and it is a 2/2 again (CR 611.2a,
+# 514.2). Bot1 draws on turn 3 and turn 5, so its hand is six cards before the discard on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Stromkirk Condemned
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Stromkirk Condemned.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Stromkirk Condemned.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stromkirk Condemned.Power = 3
+? Bot1.Battlefield.Stromkirk Condemned.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Stromkirk Condemned.Power = 2
+Bot1.Battlefield.Stromkirk Condemned.Toughness = 2
+Bot1.Hand.Count = 6
