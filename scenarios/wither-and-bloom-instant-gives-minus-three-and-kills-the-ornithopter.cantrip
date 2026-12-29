@@ -1,0 +1,38 @@
+# The instant costs {1}{B}: Mox Jet (B) and Mox Pearl pay it on Bot1's turn 3 against Bot2's Ornithopter (0/2), which dies.
+# The Wither and Bloom goes to the graveyard, not exile (CR 611.2a, 608.2b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Wither and Bloom
+Plains x20
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wither and Bloom.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Wither and Bloom
+Bot2.Battlefield =
+Stack.Count = 0

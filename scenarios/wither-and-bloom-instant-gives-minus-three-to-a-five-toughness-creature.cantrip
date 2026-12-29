@@ -1,0 +1,45 @@
+# Wither and Bloom's "-3/-3 until end of turn" on Bot2's Aegis Turtle (0/5): the Turtle becomes -3/2 and survives, and on turn 4
+# is 0/5 again (CR 611.2a, 613.4c). The instant goes to the graveyard (CR 608.2b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Wither and Bloom
+Plains x20
+[Bot2 Deck]
+Aegis Turtle
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wither and Bloom.Cast(Bot2.Battlefield.Aegis Turtle)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Aegis Turtle.Power = -3
+? Bot2.Battlefield.Aegis Turtle.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Power = 0
+Bot2.Battlefield.Aegis Turtle.Toughness = 5
+Bot1.Graveyard = Wither and Bloom
+Stack.Count = 0
