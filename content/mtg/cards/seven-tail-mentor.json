@@ -1,0 +1,8 @@
+{
+  "name": "Seven-Tail Mentor",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Fox Samurai",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters or dies, put a +1/+1 counter on target creature or Vehicle you control."
+}

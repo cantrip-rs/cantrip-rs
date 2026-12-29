@@ -1,0 +1,62 @@
+# Seven-Tail Mentor (2/3) is cast on turn 7 beside Smuggler's Copter, a Vehicle (CR 301.7) that Bot1 cast on turn 3. Its enters trigger
+# targets Smuggler's Copter, a Vehicle you control, so the Copter gets the counter (1), while the Mentor stays a 2/3.
+# On turn 9 Bot1 Bolts the Mentor. Its dies trigger has only the Copter as a legal target, so it puts a second counter on the Copter (2).
+
+[Bot1 Deck]
+Plains
+Plains
+Mountain
+Smuggler's Copter
+Seven-Tail Mentor
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Seven-Tail Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Seven-Tail Mentor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Smuggler's Copter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Seven-Tail Mentor = (absent)
+Stack.Count = 0

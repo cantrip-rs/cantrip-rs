@@ -1,0 +1,51 @@
+# Seven-Tail Mentor ({3}{W}, 2/3) is cast on turn 7 with four Plains. Its enters-or-dies trigger targets itself (the only creature you control):
+# it gets a +1/+1 counter and is a 3/4.
+
+[Bot1 Deck]
+Plains x3
+Seven-Tail Mentor
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Seven-Tail Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Seven-Tail Mentor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Seven-Tail Mentor.Power = 3
+Bot1.Battlefield.Seven-Tail Mentor.Toughness = 4
+Stack.Count = 0
