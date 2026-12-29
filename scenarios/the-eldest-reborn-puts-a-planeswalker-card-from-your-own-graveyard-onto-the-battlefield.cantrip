@@ -1,0 +1,43 @@
+# The Eldest Reborn's chapter III takes a planeswalker card as well as a creature card, and from any graveyard: Jace Beleren, put
+# into Bot1's own graveyard with Entomb, enters under Bot1's control with its three loyalty counters.
+
+[Bot1 Deck]
+The Eldest Reborn
+Black Lotus
+Black Lotus
+Entomb
+Island
+Island
+Island
+Island x10
+Jace Beleren
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Jace Beleren)
+Bot1.Hand.The Eldest Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Jace Beleren
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3

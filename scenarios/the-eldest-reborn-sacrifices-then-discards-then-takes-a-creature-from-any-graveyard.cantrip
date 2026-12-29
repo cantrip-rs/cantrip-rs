@@ -1,0 +1,92 @@
+# The Eldest Reborn (CR 714.2b, 101.4, 110.2a). I: each opponent sacrifices a creature or planeswalker of their choice - Bot2
+# picks its Grizzly Bears over its Hill Giant, Bot3 has a planeswalker, Jace Beleren. II: each opponent discards a card. III: a creature card from any
+# graveyard enters under Bot1's control - Bot2's Grizzly Bears, taken from Bot2's graveyard. Then the Saga is sacrificed.
+
+[Bot1 Deck]
+The Eldest Reborn
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Jace Beleren
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Jace Beleren.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Jace Beleren.Types = Planeswalker
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Eldest Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+Bot3.Pass
+? Bot2.Battlefield.Count = 1
+? Bot3.Battlefield.Count = 0
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.End]
+? Bot2.Graveyard.Count = 4
+? Bot3.Graveyard.Count = 3
+[T10 Bot1.Main1]
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.The Eldest Reborn = (absent)
+Bot2.Battlefield.Hill Giant.Power = 3
