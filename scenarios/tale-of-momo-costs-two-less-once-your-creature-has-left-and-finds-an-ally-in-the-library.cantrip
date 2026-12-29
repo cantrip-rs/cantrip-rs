@@ -1,0 +1,53 @@
+# Bouncing Bot2's creature reduces nothing: with two Gleemoxes untapped Tale of Momo ({2}{W}) is still refused. Bouncing
+# Bot1's own Memnite - no death - makes it cost {W} (CR 601.2f), and it searches the library for an Ally creature card, Kyoshi
+# Warriors, not Grizzly Bears, then shuffles.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 9
+
+[Bot1 Deck]
+Gleemox x3
+Memnite
+Unsummon x2
+Tale of Momo
+Island
+Island
+Kyoshi Warriors
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Tale of Momo.Cast(Mana: short)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Tale of Momo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Kyoshi Warriors)
+
+[Expect]
+Bot1.Hand.Kyoshi Warriors.Power = 3
+Bot1.Hand.Memnite.Power = 1
+Bot1.Shuffles = 1
+Bot1.Mana =

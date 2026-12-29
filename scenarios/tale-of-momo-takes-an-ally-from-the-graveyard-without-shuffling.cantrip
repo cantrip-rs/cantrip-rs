@@ -1,0 +1,42 @@
+# Haru is discarded, then Tale of Momo searches only the graveyard: it finds Haru, an Ally creature card, not the Memnite, and
+# the library is not shuffled. No creature of Bot1's left the battlefield, so it costs {2}{W}.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Faithless Looting
+Haru, Hidden Talent
+Memnite
+Tale of Momo
+Island x20
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Haru, Hidden Talent; Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Tale of Momo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Choose(Memnite)
+Bot1.Choose(Haru, Hidden Talent)
+
+[Expect]
+Bot1.Hand.Haru, Hidden Talent.Power = 1
+Bot1.Shuffles = 0
+Bot1.Graveyard = Tale of Momo; Faithless Looting; Memnite
