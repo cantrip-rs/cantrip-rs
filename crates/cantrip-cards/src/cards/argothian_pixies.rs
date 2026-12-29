@@ -1,17 +1,6 @@
 use cantrip_api::*;
+use cantrip_mechanics::combat;
 use cantrip_oracle as oracle;
-
-/// "This creature can't be blocked by artifact creatures. Prevent all damage that would be dealt to this creature by artifact creatures." (CR 604.1).
-fn creature_cant_be_blocked_by_rule(
-    q: &dyn Query,
-    source: ObjectId,
-    blocker: ObjectId,
-    attacker: ObjectId,
-) -> bool {
-    !(attacker == source
-        && (q.chars(blocker).is(CardType::Artifact)
-            && q.chars(blocker).is(CardType::Creature)))
-}
 
 /// "This creature can't be blocked by artifact creatures. Prevent all damage that would be dealt to this creature by artifact creatures." (CR 615.1).
 fn creature_cant_be_blocked_by_applies(
@@ -41,6 +30,6 @@ pub static CARD: CardDef = CardDef {
             then: None,
         },
     ],
-    block_rules: &[creature_cant_be_blocked_by_rule],
+    block_rules: &[combat::cant_be_blocked_by_artifact_creatures],
     ..oracle::ARGOTHIAN_PIXIES
 };

@@ -10,6 +10,12 @@ pub fn cant_be_blocked_by_subtype<const SUBTYPE: u16>(q: &dyn Query, source: Obj
     source != attacker || !q.chars(blocker).has_subtype(crate::lands::word(q, source, SUBTYPE))
 }
 
+/// "This creature can't be blocked by artifact creatures" (CR 509.1b) as a `CardDef::block_rules` entry: only a creature blocks, so
+/// a blocker that is an artifact is an artifact creature. Argothian Pixies, Argothian Sprite, Basalt Golem and Species 8472 print it.
+pub fn cant_be_blocked_by_artifact_creatures(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
+    source != attacker || !q.chars(blocker).is(CardType::Artifact)
+}
+
 /// "This creature can't be blocked by [color] creatures" (CR 509.1b) as a `CardDef::block_rules` entry, `COLOR` a `Color` as `u8`, read
 /// through the source's own text (CR 612.2). Elder Spawn (red) and Dauthi Horror (white) print it.
 pub fn cant_be_blocked_by_color<const COLOR: u8>(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {

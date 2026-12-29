@@ -1,13 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{effects, targets};
+use cantrip_mechanics::{combat, effects, targets};
 use cantrip_oracle as oracle;
-
-/// "This creature can't be blocked by artifact creatures" (CR 509.1b, 604.1): a blocker that is an artifact creature may
-/// not be declared against it. The rule is the source's own, so it is `block_rules`.
-fn cant_be_blocked_by_artifact_creatures(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
-    !(attacker == source && q.chars(blocker).is(CardType::Artifact) && q.chars(blocker).is(CardType::Creature))
-}
 
 /// "This creature can't be the target of abilities from artifact sources your opponents control" (CR 702.18a by way of
 /// CR 115.1, 604.1): a non-spell ability whose source is an artifact, controlled by an opponent of this creature's
@@ -24,7 +18,7 @@ pub static CARD: CardDef = CardDef {
         effects::gain_life_for_differently_named_lands,
         "Strange new worlds \u{2014} When this creature enters, you gain life equal to the number of differently named lands you control.",
     )],
-    block_rules: &[cant_be_blocked_by_artifact_creatures],
+    block_rules: &[combat::cant_be_blocked_by_artifact_creatures],
     targeting_rules: &[TargetingRule {
         kind: TargetingRuleKind::Forbid(cant_be_targeted_by_an_opponents_artifact_ability),
         applies: targets::is_rule_source,

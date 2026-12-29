@@ -1,13 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{delayed, tokens, triggers};
+use cantrip_mechanics::{combat, delayed, tokens, triggers};
 use cantrip_oracle as oracle;
-
-/// "This creature can't be blocked by artifact creatures" (CR 604.1, 509.1b): a blocker that is both an artifact and a
-/// creature can't be declared as blocking it.
-fn cant_be_blocked_by_artifact_creatures(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
-    let chars = q.chars(blocker);
-    !(attacker == source && chars.is(CardType::Artifact) && chars.is(CardType::Creature))
-}
 
 /// "That creature's controller sacrifices it at end of combat" (CR 603.7): sets up delayed ability 0 about the blocking creature.
 fn sacrifice_blocker_at_end_of_combat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -34,7 +27,7 @@ const SACRIFICE_AT_END_OF_COMBAT: AbilityDef = delayed_trigger(
 pub static EXTRA: &[&CardDef] = &[&tokens::WALL_0_2_ARTIFACT_DEFENDER];
 
 pub static CARD: CardDef = CardDef {
-    block_rules: &[cant_be_blocked_by_artifact_creatures],
+    block_rules: &[combat::cant_be_blocked_by_artifact_creatures],
     abilities: &[triggered(
         when_asked(EventMask::BLOCKS, triggers::becomes_blocked_by_a_creature),
         sacrifice_blocker_at_end_of_combat,

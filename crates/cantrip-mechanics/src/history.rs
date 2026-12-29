@@ -939,6 +939,16 @@ pub fn enters_with_a_plus_one_counter_if_a_creature_died(g: &mut dyn Game, enter
     enters_with_plus_one_counters_if_a_creature_died::<1>(g, entering)
 }
 
+/// "This creature enters with a +1/+1 counter on it if an opponent lost life this turn" (CR 614.1c, 119.3): judged as it enters, from
+/// the event history, for the player it enters under; an opponent who has since gained the life back still lost it. Cindering
+/// Cutthroat, Frilled Sparkshooter and Mounted Dreadknight print it.
+pub fn enters_with_a_plus_one_counter_if_an_opponent_lost_life(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    if an_opponent_lost_life_this_turn(g, entering.controller) {
+        entering.counters[CounterKind::PlusOne as usize] += 1;
+    }
+    Ok(())
+}
+
 /// "If you gained life this turn" (CR 603.4, 119.3): whether `player` has gained any life this turn. Ocelot Pride's and
 /// Enlightened Confidant's intervening ifs print it.
 pub fn gained_life_this_turn(q: &dyn Query, player: PlayerId) -> bool {
