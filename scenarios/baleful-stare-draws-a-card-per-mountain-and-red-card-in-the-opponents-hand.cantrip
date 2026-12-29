@@ -1,0 +1,36 @@
+# Baleful Stare, {2}{U} sorcery: "Target opponent reveals their hand. You draw a card for each Mountain and red card in it." Bot2's hand
+# after its turn-2 land: Mountain, Mountain, Lightning Bolt, Grizzly Bears, Island, Island, Plains. Two Mountains and the red Bolt count: three
+# cards. Bot1 pays {2}{U} with Black Lotus. Library: 21 cards, 7 opening, natural draw on turn 3 leaves 13; three draws leave 10.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Baleful Stare
+Island x18
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Grizzly Bears
+Island
+Island
+Island
+Plains
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Baleful Stare.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 10
+Bot1.Graveyard.Count = 2

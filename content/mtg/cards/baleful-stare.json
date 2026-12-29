@@ -1,0 +1,6 @@
+{
+  "name": "Baleful Stare",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent reveals their hand. You draw a card for each Mountain and red card in it."
+}

@@ -1,0 +1,44 @@
+# Bot1's Painter's Servant names red, so both cards in Bot2's hand are red, the Mountain too. A red Mountain is one card, counted once:
+# Baleful Stare draws two cards for the Mountain and the Island, not three.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Painter's Servant
+Baleful Stare
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Baleful Stare.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Painter's Servant.ChosenColor = Red
+Bot2.Hand = Mountain; Island
+Bot1.Library.Count = 18
