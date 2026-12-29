@@ -1,0 +1,83 @@
+# Reverse the Polarity, the other modes (CR 613.4d, 611.2c): the second mode switches Giant Spider to 4/2 and Darksteel Myr
+# to 1/0, which goes to the graveyard; Spike Jester, cast afterwards, is not switched. The third mode stops Bot2's
+# Grizzly Bears blocking, the Jester that entered later too, so 7 damage gets through. The switch ends at the cleanup step.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Giant Spider
+Reverse the Polarity
+Black Lotus
+Reverse the Polarity
+Black Lotus
+Spike Jester
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Darksteel Myr
+Grizzly Bears
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Giant Spider.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Reverse the Polarity.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giant Spider.Power = 4
+? Bot1.Battlefield.Giant Spider.Toughness = 2
+? Bot2.Graveyard = Darksteel Myr
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reverse the Polarity.Cast
+Bot1.Modes(3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spike Jester.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spike Jester.Power = 3
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Giant Spider > Bot2; Spike Jester > Bot2)
+[T7 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Giant Spider)
+! Bot2.Block(Grizzly Bears > Spike Jester)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Giant Spider.Power = 2
+Bot1.Battlefield.Giant Spider.Toughness = 4
