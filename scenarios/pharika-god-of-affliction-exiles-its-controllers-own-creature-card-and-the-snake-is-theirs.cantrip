@@ -1,0 +1,68 @@
+# Pharika, God of Affliction: a creature card in its controller's own graveyard is a legal target, and the Snake goes to that card's owner,
+# who is the same player here. Turn 1: Bot1 casts Memnite (costs nothing), then Pharika with Black Lotus and a Forest. Turn 3: Bot1's
+# Lightning Bolt kills its own Memnite. Pharika's ability is refused while only green is available (one black short), then taken with a
+# Forest and a Swamp, the pool empty after paying. Memnite is exiled, the Snake is Bot1's, and Bot2 gets nothing: its Island is the only
+# permanent it has.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Pharika, God of Affliction
+Mox Ruby
+Lightning Bolt
+Swamp
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pharika, God of Affliction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Memnite.Power = 1
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Pharika, God of Affliction.Activate(Bot1.Graveyard.Memnite; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Pharika, God of Affliction.Activate(Bot1.Graveyard.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Snake Token.Power = 1
+Bot1.Battlefield.Snake Token.Toughness = 1
+Bot1.Battlefield.Snake Token.Types = Enchantment; Creature
+Bot1.Battlefield.Snake Token.Colors = Black; Green
+Bot1.Battlefield.Snake Token.Keywords = Deathtouch
+Bot1.Battlefield.Snake Token.Token = true
+Bot2.Battlefield.Count = 1
+Bot2.Life = 20
