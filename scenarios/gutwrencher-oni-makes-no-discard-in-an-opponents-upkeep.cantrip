@@ -1,0 +1,27 @@
+# Gutwrencher Oni: "your upkeep", so Bot2's upkeep on turn 2 does not trigger it. Bot1 has no Ogre, but the trigger is only for
+# the controller's own upkeep; Bot1's hand is unchanged at the end of Bot2's upkeep.
+
+[Bot1 Deck]
+Black Lotus x2
+Gutwrencher Oni
+Swamp x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gutwrencher Oni.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 3

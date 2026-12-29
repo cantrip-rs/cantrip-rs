@@ -1,0 +1,35 @@
+# Gutwrencher Oni: "discard a card if you don't control an Ogre" ends in its "if", so the ability triggers every upkeep and looks for an
+# Ogre as it resolves (CR 608.2c). Turn 1: Oni and Crooked Custodian (Ogre Rogue) are both cast from two Black Lotus and a Swamp. At
+# turn 3's upkeep the ability goes on the stack, resolves with the Custodian there, and nothing is discarded: two Swamps stay in hand.
+
+[Bot1 Deck]
+Black Lotus x2
+Gutwrencher Oni
+Crooked Custodian
+Swamp x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gutwrencher Oni.Cast
+Bot1.Hand.Crooked Custodian.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 2

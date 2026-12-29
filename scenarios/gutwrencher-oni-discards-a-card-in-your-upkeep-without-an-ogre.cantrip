@@ -1,0 +1,31 @@
+# Gutwrencher Oni: "At the beginning of your upkeep, discard a card if you don't control an Ogre." Turn 1: Oni is cast with two
+# Black Lotus and a Swamp (7 black mana). Bot1 controls no Ogre at turn 3's upkeep, so the trigger goes on the stack and Bot1
+# chooses the Island to discard. The Expect is read in the upkeep, before the draw step: hand Swamp, Swamp; graveyard two Lotus and the Island.
+
+[Bot1 Deck]
+Black Lotus x2
+Gutwrencher Oni
+Swamp x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gutwrencher Oni.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Count = 2

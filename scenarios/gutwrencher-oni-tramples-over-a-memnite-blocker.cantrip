@@ -1,0 +1,43 @@
+# Gutwrencher Oni (5/4 trample) is cast on turn 1 with two Black Lotuses (five mana). On turn 3 its upkeep discard is taken (Bot1
+# discards an Island), then the Oni attacks Bot2, which blocks with Memnite (1/1). Trample assigns 1 to Memnite and 4 to Bot2: 16 life.
+
+[Bot1 Deck]
+Black Lotus x2
+Gutwrencher Oni
+Swamp x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gutwrencher Oni.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gutwrencher Oni > Bot2)
+Bot2.Block(Memnite > Gutwrencher Oni)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard.Count = 1

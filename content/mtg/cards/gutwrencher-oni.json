@@ -1,0 +1,11 @@
+{
+  "name": "Gutwrencher Oni",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Demon Spirit",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nAt the beginning of your upkeep, discard a card if you don't control an Ogre.",
+  "keywords": [
+    "Trample"
+  ]
+}
