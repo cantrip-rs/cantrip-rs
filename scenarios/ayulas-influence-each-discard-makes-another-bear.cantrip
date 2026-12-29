@@ -1,0 +1,44 @@
+# Ayula's Influence again, now activated on turn 3 and turn 5 with a Forest discarded each time. Each activation makes one
+# 2/2 green Bear (CR 602.2, 111.1): after two activations Bot1 has the enchantment and two Bear tokens, three permanents in total,
+# and two Forests plus the Black Lotus are in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Ayula's Influence
+Forest x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ayula's Influence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ayula's Influence.Activate
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ayula's Influence.Activate
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Forest; Forest; Black Lotus

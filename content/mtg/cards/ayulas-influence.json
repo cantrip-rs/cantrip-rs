@@ -1,0 +1,6 @@
+{
+  "name": "Ayula's Influence",
+  "manaCost": "{G}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Discard a land card: Create a 2/2 green Bear creature token."
+}

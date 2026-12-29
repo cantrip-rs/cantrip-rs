@@ -1,0 +1,33 @@
+# Ayula's Influence with no land card in hand: the discard cost cannot be paid (CR 118.3), so the ability cannot be activated
+# and no Bear is made. Bot1's hand is five Shocks and then a sixth Shock is drawn on turn 3, so the only discard target is absent.
+
+[Bot1 Deck]
+Black Lotus
+Ayula's Influence
+Shock x6
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ayula's Influence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ayula's Influence.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 1
+Bot1.Hand = Shock; Shock; Shock; Shock; Shock; Shock
