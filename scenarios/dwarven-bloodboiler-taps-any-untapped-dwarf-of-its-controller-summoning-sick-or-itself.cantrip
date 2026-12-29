@@ -1,0 +1,69 @@
+# Dwarven Bloodboiler: "Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn." No {T}: the
+# Bloodboiler taps itself the turn it enters (CR 302.6, its rulings). On turn 3 the Dwarven Soldier that came that turn pays
+# too; with both of Bot1's Dwarves tapped, Bot2's untapped Dwarf and Bot1's Memnite cannot pay. The boosts end with their turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Dwarven Bloodboiler
+Dwarven Soldier
+Memnite
+Island
+Mountain x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Grizzly Bears
+Dwarven Soldier
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dwarven Bloodboiler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dwarven Bloodboiler.Activate(Bot1.Battlefield.Dwarven Bloodboiler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dwarven Bloodboiler.Tapped = true
+? Bot1.Battlefield.Dwarven Bloodboiler.Power = 4
+? Bot1.Battlefield.Dwarven Bloodboiler.Toughness = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Dwarven Bloodboiler.Power = 2
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dwarven Soldier.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dwarven Soldier.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dwarven Bloodboiler.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Choose(Dwarven Soldier)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Dwarven Soldier.Tapped = true
+Bot1.Battlefield.Dwarven Bloodboiler.Activate(Bot2.Battlefield.Dwarven Soldier)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Dwarven Soldier.Tapped = false
+! Bot1.Battlefield.Dwarven Bloodboiler.Activate(Cost: short)
+
+[Expect]
+Bot2.Battlefield.Dwarven Soldier.Power = 4
+Bot1.Battlefield.Memnite.Tapped = false
