@@ -1,0 +1,36 @@
+# Bot1 casts Nightmare's Thirst at Bot2's Memnite and kills the Memnite with Lightning Bolt in response. The only target is gone, so the spell
+# does not resolve and Bot1 does not gain the 1 life either.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Lightning Bolt
+Nightmare's Thirst
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nightmare's Thirst.Cast(Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard = Nightmare's Thirst; Lightning Bolt
