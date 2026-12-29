@@ -1,0 +1,6 @@
+{
+  "name": "Chameleon Blur",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "Prevent all damage that creatures would deal to players this turn."
+}
