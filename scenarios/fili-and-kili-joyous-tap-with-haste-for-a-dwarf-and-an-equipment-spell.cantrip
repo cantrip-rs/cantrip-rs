@@ -1,0 +1,31 @@
+# Fíli and Kíli, Joyous: haste, and "{T}: Add {R}{R}. Spend this mana only to cast Dwarf, Equipment, and Saga spells." They tap on the
+# turn they are cast (CR 702.10c): one {R} casts Dwarven Trader ({R}), a Dwarf, and the other Bonesplitter ({1}), an Equipment.
+
+[Bot1 Deck]
+Black Lotus
+Fíli and Kíli, Joyous
+Dwarven Trader
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fíli and Kíli, Joyous.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Fíli and Kíli, Joyous.Activate
+? Bot1.Mana = {R}{R} (DwarfOrEquipmentOrSagaSpells)
+Bot1.Hand.Dwarven Trader.Cast
+? Bot1.Mana = {R} (DwarfOrEquipmentOrSagaSpells)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+? Bot1.Mana =
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Bonesplitter; Dwarven Trader; Fíli and Kíli, Joyous
