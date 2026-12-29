@@ -1,0 +1,67 @@
+# Solemn Doomguide (Bot1's) grants unearth only to creature cards in Bot1's own graveyard. Bot2's Acolyte of Xathrid (a Cleric) dies to Bot1's
+# Lightning Bolt on turn 3 and sits in Bot2's graveyard. On Bot2's turn 10, with three untapped Swamps, Bot2 may not unearth it: Solemn gives
+# no unearth to a card that is not in its controller's graveyard.
+
+[Bot1 Deck]
+Lightning Bolt
+Solemn Doomguide
+Mountain
+Swamp
+Swamp
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Acolyte of Xathrid
+Swamp
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Acolyte of Xathrid.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Acolyte of Xathrid)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Solemn Doomguide.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T10 Bot2.Main1]
+! Bot2.Graveyard.Acolyte of Xathrid.Activate(Ability: Unearth)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Acolyte of Xathrid
+Bot2.Life = 20
