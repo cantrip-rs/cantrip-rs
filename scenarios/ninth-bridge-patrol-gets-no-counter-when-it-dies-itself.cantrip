@@ -1,0 +1,58 @@
+# Ninth Bridge Patrol ({1}{W}) is cast on turn 3 and Bot2's Lightning Bolt kills it on turn 4. It reacts only to *another* creature leaving, so
+# it gets no counter; Bot1's graveyard holds the Patrol and Hada Freeblade stays a 0/1.
+
+[Bot1 Deck]
+Plains x3
+Hada Freeblade
+Ninth Bridge Patrol
+Plains x20
+
+[Bot2 Deck]
+Mountain x3
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hada Freeblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ninth Bridge Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ninth Bridge Patrol)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ninth Bridge Patrol
+Bot1.Battlefield.Hada Freeblade.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Hada Freeblade.Power = 0
+Stack.Count = 0

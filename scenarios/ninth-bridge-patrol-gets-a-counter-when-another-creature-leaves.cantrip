@@ -1,0 +1,57 @@
+# Hada Freeblade ({W}) is cast on turn 1 (counter declined) and Ninth Bridge Patrol ({1}{W}, 1/1) on turn 3. On turn 4 Bot2's Lightning Bolt kills
+# the Hada: the Patrol's trigger puts a +1/+1 counter on it (2/2).
+
+[Bot1 Deck]
+Plains x3
+Hada Freeblade
+Ninth Bridge Patrol
+Plains x20
+
+[Bot2 Deck]
+Mountain x3
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hada Freeblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ninth Bridge Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hada Freeblade)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ninth Bridge Patrol.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ninth Bridge Patrol.Power = 2
+Bot1.Graveyard = Hada Freeblade
+Stack.Count = 0

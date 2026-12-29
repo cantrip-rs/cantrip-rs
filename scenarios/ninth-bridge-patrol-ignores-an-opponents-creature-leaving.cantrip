@@ -1,0 +1,54 @@
+# Ninth Bridge Patrol (1/1) is cast on turn 3. On turn 5 Bot1 Bolts Bot2's Memnite: it leaves the battlefield, but it is not a creature Bot1
+# controls, so the Patrol gets no counter. The Patrol stays 1/1 and the Memnite is gone.
+
+[Bot1 Deck]
+Plains
+Plains
+Mountain
+Lightning Bolt
+Ninth Bridge Patrol
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ninth Bridge Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ninth Bridge Patrol.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ninth Bridge Patrol.Power = 1
+Bot2.Battlefield.Memnite = (absent)
+Stack.Count = 0
