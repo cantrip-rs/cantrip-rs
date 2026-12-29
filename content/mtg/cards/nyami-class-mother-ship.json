@@ -1,0 +1,13 @@
+{
+  "name": "N'Yami-Class Mother Ship",
+  "manaCost": "{6}",
+  "type": "Artifact — Vehicle",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Flying, vigilance, haste\nWhenever this Vehicle deals combat damage to a player, look at the top card of your library. If it's a permanent card, you may put it onto the battlefield. If you don't put it onto the battlefield, put it into your hand.\nCrew 3",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Haste"
+  ]
+}
