@@ -1,0 +1,36 @@
+# Floating-Dream Zubera, {1}{U} 1/2: "When this creature dies, draw a card for each Zubera that died this turn." Bot1 casts it on turn 3
+# with an Island and a Mountain, then Lightning Bolt kills it on turn 5: the one Zubera that died this turn draws one card.
+# Library: 21 cards, 7 opening, natural draws on turns 3 and 5 leave 12; the death trigger draws one and leaves 11.
+
+[Bot1 Deck]
+Island
+Mountain
+Floating-Dream Zubera
+Lightning Bolt
+Mountain
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Floating-Dream Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Floating-Dream Zubera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 2
