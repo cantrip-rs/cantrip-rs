@@ -1,0 +1,40 @@
+# Dragon Arch: Watchwolf (green and white, a creature) may be put onto the battlefield; Grizzly Bears (one color) and Fire // Ice
+# (two colors, not a creature) may not, and Bot2's Watchwolf is not put anywhere.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dragon Arch
+Watchwolf
+Grizzly Bears
+Fire // Ice
+Plains x20
+
+[Bot2 Deck]
+Watchwolf
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dragon Arch.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Dragon Arch.Activate
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Fire // Ice)
+Bot1.Choose(Watchwolf)
+
+[Expect]
+Bot1.Battlefield = Dragon Arch; Watchwolf
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Dragon Arch.Tapped = true
