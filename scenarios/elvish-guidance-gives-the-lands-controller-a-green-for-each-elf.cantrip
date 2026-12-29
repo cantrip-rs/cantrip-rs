@@ -1,0 +1,59 @@
+# Bot1's Guidance on Bot2's Forest: Bot2 taps it and gets {G} plus one per Elf on the battlefield - Bot1's Llanowar Elves,
+# Bot2's, and Firdoch Core, a changeling artifact that is no creature. The land's controller, not the Aura's, gets it.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Elvish Guidance
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Llanowar Elves
+Firdoch Core
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Firdoch Core.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elvish Guidance.Cast(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Firdoch Core.Activate(Ability: Add; Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {G}{G}{G}{G}
+? Bot1.Mana =
+
+[Expect]
+Turn = 4

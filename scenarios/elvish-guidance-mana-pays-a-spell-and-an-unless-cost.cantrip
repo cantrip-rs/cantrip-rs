@@ -1,0 +1,65 @@
+# Bot1's one land, a Forest with Elvish Guidance, makes {G}{G}{G} with Bot2's two Elves about. It alone casts Grizzly Bears, one
+# {G} being left over, though the guess of what looks payable misses it (KI-192), and pays the {3} of Mana Leak.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Elvish Guidance
+Grizzly Bears
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Llanowar Elves
+Llanowar Elves
+Mox Jet
+Mana Leak
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Guidance.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Grizzly Bears.Cast(Looks: unpayable)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mana Leak.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard.Mana Leak.Colors = Blue

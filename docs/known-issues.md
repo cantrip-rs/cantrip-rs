@@ -152,13 +152,15 @@ client does not light the play up and the in-process seats skip it (it is still 
 with {X} under a cost change, whose total `option_costs` leaves at its base while X waits to be announced (Stature, Size
 Shifter's power-up the turn she enters, its {U} off not applied; the `Cost` sent to the client is that base too); Asinine
 Antics cast under Teferi, Time Raveler's flash for sorceries, judged as owing its own {2} for flash; a bargained spell's
-reduction (Hamlet Glutton, Johann's Stopgap). Nothing in the rules depends on it.
+reduction (Hamlet Glutton, Johann's Stopgap); the {G} for each Elf that Elvish Guidance adds, which no `TriggeredMana` says
+(`Unstated`). Nothing in the rules depends on it.
 
 **Scenarios.** Each takes the play with `Looks: unpayable` and pays it:
 `stature-size-shifter-power-up-the-turn-it-enters-takes-a-blue-off-and-puts-x-counters`,
 `asinine-antics-under-teferi-time-ravelers-flash-for-sorceries-owes-nothing-and-is-cast-for-2uu`,
 `hamlet-glutton-bargained-costs-two-less-and-gains-three-life-when-it-enters`,
-`johanns-stopgap-bargained-costs-two-less-so-two-mana-bounces-and-draws`.
+`johanns-stopgap-bargained-costs-two-less-so-two-mana-bounces-and-draws`,
+`elvish-guidance-mana-pays-a-spell-and-an-unless-cost`.
 
 ### KI-191: A play that mana abilities acting make payable looks unpayable
 
