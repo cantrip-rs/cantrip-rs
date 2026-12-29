@@ -1,0 +1,88 @@
+# Willowdusk, Essence Seer: "a number of +1/+1 counters ... equal to the amount of life you gained this turn or the amount of life
+# you lost this turn, whichever is greater." On turn 3 Bot1 gains 3 (Healing Salve) and loses 2 (Shock): three counters on
+# Memnite, not five; the 4 life Bot2 loses to its own Shocks does not count. Willowdusk is no target of its own ability. On turn
+# 5, with no life gained or lost that turn, the ability puts none. On turn 7 Bot1 only loses 2, and it puts two.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Willowdusk, Essence Seer
+Memnite
+Shock
+Healing Salve
+Shock
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Shock
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Willowdusk, Essence Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock#1.Cast(Bot2)
+Bot2.Hand.Shock.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+! Bot1.Battlefield.Willowdusk, Essence Seer.Activate(Bot1.Battlefield.Willowdusk, Essence Seer)
+Bot1.Battlefield.Willowdusk, Essence Seer.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Willowdusk, Essence Seer.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Willowdusk, Essence Seer.Tapped = true
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Willowdusk, Essence Seer.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 5
+Bot1.Life = 19
+Bot2.Life = 16
