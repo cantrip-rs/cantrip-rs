@@ -1,0 +1,47 @@
+# Soul's Might: Bot1's Dirtcowl Wurm (power 3) is the target, so the spell puts three +1/+1 counters on it: a 6/7 (CR 122.1a).
+# On turn 3 Bot1 pays {4}{G} from its two Islands and its Mox Emerald (G), Mox Jet and Mox Pearl; Black Lotus was used for the Wurm.
+
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Dirtcowl Wurm
+Island
+Island
+Soul's Might
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dirtcowl Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Soul's Might.Cast(Bot1.Battlefield.Dirtcowl Wurm)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Dirtcowl Wurm.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Dirtcowl Wurm.Power = 6
+Bot1.Battlefield.Dirtcowl Wurm.Toughness = 7
