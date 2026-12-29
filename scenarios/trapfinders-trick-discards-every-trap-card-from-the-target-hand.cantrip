@@ -1,0 +1,28 @@
+# Trapfinder's Trick, "Target player reveals their hand and discards all Trap cards." Black Lotus pays {1}{U} on turn 1. Bot2's
+# hand holds Archive Trap and Mindbreak Trap (both Trap instants) with Grizzly Bears and four Islands: both Traps are discarded
+# together (CR 701.9a) and the rest of the hand stays (CR 701.20a reveal, nothing else leaves).
+
+[Bot1 Deck]
+Black Lotus
+Trapfinder's Trick
+Island x30
+
+[Bot2 Deck]
+Archive Trap
+Mindbreak Trap
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trapfinder's Trick.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Revealed = Archive Trap; Grizzly Bears; Island; Island; Island; Island; Mindbreak Trap
+Bot2.Hand = Grizzly Bears; Island; Island; Island; Island
+Bot2.Graveyard.Count = 2

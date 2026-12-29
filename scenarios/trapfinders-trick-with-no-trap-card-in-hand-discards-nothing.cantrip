@@ -1,0 +1,25 @@
+# Trapfinder's Trick on a hand with no Trap card: Bot2 holds Grizzly Bears and six Islands, so the reveal happens and nothing
+# is discarded (CR 701.20a, 701.9a: "discards all Trap cards" with none present). Bot2's graveyard stays empty.
+
+[Bot1 Deck]
+Black Lotus
+Trapfinder's Trick
+Island x30
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trapfinder's Trick.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Revealed = Grizzly Bears; Island; Island; Island; Island; Island; Island
+Bot2.Hand = Grizzly Bears; Island; Island; Island; Island; Island; Island
+Bot2.Graveyard.Count = 0
