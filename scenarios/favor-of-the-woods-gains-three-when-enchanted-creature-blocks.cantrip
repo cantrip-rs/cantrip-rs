@@ -1,0 +1,47 @@
+# Favor of the Woods on Bot1's Memnite. Turn 4, Bot2's Memnite attacks and Bot1's enchanted Memnite blocks: Bot1 gains 3 (20 -> 23).
+# Both 1/1s die in combat, and Bot2 takes nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Memnite
+Favor of the Woods
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x27
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Favor of the Woods.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+Bot1.Block(Memnite > Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20

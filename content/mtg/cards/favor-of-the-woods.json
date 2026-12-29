@@ -1,0 +1,6 @@
+{
+  "name": "Favor of the Woods",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhenever enchanted creature blocks, you gain 3 life."
+}
