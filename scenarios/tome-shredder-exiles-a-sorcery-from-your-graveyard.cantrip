@@ -1,0 +1,56 @@
+# Divination (a sorcery) goes to the graveyard on turn 5. On turn 7 Tome Shredder (haste) activates and exiles Divination from the graveyard: the
+# counter is put on it (2/2 to 3/3) and Divination leaves the graveyard. Only a sorcery is in the graveyard, so the instant-only branch is not used.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Divination
+Mountain
+Tome Shredder
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Tome Shredder.Cast
+Bot1.Battlefield.Tome Shredder.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tome Shredder.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tome Shredder.Power = 3
+Bot1.Graveyard.Divination = (absent)
+Stack.Count = 0
