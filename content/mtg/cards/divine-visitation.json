@@ -1,0 +1,6 @@
+{
+  "name": "Divine Visitation",
+  "manaCost": "{3}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "If one or more creature tokens would be created under your control, that many 4/4 white Angel creature tokens with flying and vigilance are created instead."
+}
