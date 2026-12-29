@@ -1,0 +1,29 @@
+# Shadow Summoning: two tapped 1/1 white Spirit tokens with flying, for {W}{B}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Shadow Summoning
+Island
+Island x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Shadow Summoning.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spirit Token#1.Tapped = true
+Bot1.Battlefield.Spirit Token#2.Tapped = true
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#2.Toughness = 1
+Bot1.Battlefield.Spirit Token#2.Colors = White
+Bot1.Battlefield.Spirit Token#2.Keywords = Flying
+Bot1.Battlefield.Count = 4

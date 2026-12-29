@@ -1,0 +1,6 @@
+{
+  "name": "Shadow Summoning",
+  "manaCost": "{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Create two tapped 1/1 white Spirit creature tokens with flying."
+}
