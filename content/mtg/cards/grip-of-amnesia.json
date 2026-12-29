@@ -1,0 +1,6 @@
+{
+  "name": "Grip of Amnesia",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell unless its controller exiles all cards from their graveyard.\nDraw a card."
+}

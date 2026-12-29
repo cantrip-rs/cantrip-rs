@@ -1,0 +1,38 @@
+# Grip of Amnesia {1}{U}: "Counter target spell unless its controller exiles all cards from their graveyard. Draw a card."
+# Bot2's graveyard is empty when Grip resolves; exiling all of its no cards is still something Bot2 may do, so it accepts,
+# nothing is exiled and the Bolt resolves: 17. Bot1 draws its card.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Grip of Amnesia
+Island x24
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grip of Amnesia.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Stack.Count = 1
+? Exile.Count = 0
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot1.Hand.Count = 5

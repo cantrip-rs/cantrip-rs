@@ -1,0 +1,56 @@
+# Grip of Amnesia {1}{U}: "Counter target spell unless its controller exiles all cards from their graveyard. Draw a card." Bot2 has
+# two Lightning Bolts in its graveyard by turn 5: the first resolved on turn 2 (Bot1 to 17) and the second on turn 4 (Bot1 to 14).
+# On turn 6 Bot2 casts a third Bolt and Bot1 answers with Grip. Bot2 accepts: BOTH graveyard cards are exiled (not just the first),
+# so Bot2's graveyard holds only the third Bolt once it resolves, and Bot1 goes from 14 to 11.
+
+[Bot1 Deck]
+Mox Sapphire
+Grip of Amnesia
+Island x12
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grip of Amnesia.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 11
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Grip of Amnesia
