@@ -1,0 +1,8 @@
+{
+  "name": "Quicksilver Behemoth",
+  "manaCost": "{6}{U}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)"
+}

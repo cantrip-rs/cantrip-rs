@@ -1,0 +1,40 @@
+# Quicksilver Behemoth blocks and kills Bot2's Memnite on turn four, and goes back to its owner's hand at end of combat.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Memnite
+Ornithopter
+Island
+Quicksilver Behemoth
+Forest
+Swamp
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Quicksilver Behemoth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Quicksilver Behemoth.Power = 4
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Quicksilver Behemoth > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Hand = Forest; Swamp; Quicksilver Behemoth
