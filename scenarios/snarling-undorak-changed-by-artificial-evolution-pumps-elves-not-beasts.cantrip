@@ -1,0 +1,60 @@
+# CR 612.2. Artificial Evolution changes the word Beast to Elf on Snarling Undorak, in its text and its type line. Its
+# ability then refuses Bot2's Axebane Beast and may target the Undorak itself, now an Elf: 4/4.
+
+[Bot1 Deck]
+Snarling Undorak
+Black Lotus x2
+Artificial Evolution
+Mox Emerald
+Mox Sapphire
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Axebane Beast
+Black Lotus
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Snarling Undorak.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Snarling Undorak)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Beast)
+Bot1.Modes(Elf)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Axebane Beast.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Snarling Undorak.Activate(Bot2.Battlefield.Axebane Beast)
+Bot1.Battlefield.Snarling Undorak.Activate(Bot1.Battlefield.Snarling Undorak)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Snarling Undorak.Subtypes = Elf
+Bot1.Battlefield.Snarling Undorak.Power = 4
+Bot1.Battlefield.Snarling Undorak.Toughness = 4
+Bot2.Battlefield.Axebane Beast.Power = 3
