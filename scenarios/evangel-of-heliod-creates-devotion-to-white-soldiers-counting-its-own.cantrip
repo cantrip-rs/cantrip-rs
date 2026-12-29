@@ -1,0 +1,62 @@
+# Evangel of Heliod: "create a number of 1/1 white Soldier creature tokens equal to your devotion to white" (CR 111.1, 700.5). Its own
+# {W}{W} is the only white symbol on the battlefield while the trigger resolves, so devotion 2: two Soldiers. Bot1's battlefield is
+# six Plains, Evangel and the two Soldiers = 9. Not counting itself would make one Soldier (8); counting it three times would make 3.
+
+[Bot1 Deck]
+Evangel of Heliod
+Plains x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Evangel of Heliod.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Evangel of Heliod.Toughness = 3

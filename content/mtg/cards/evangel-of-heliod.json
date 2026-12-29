@@ -1,0 +1,8 @@
+{
+  "name": "Evangel of Heliod",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, create a number of 1/1 white Soldier creature tokens equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)"
+}
