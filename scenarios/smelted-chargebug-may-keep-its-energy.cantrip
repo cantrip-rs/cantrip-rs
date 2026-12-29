@@ -1,0 +1,25 @@
+# Bot1 targets Memnite and declines to pay.
+
+[Bot1 Deck]
+Black Lotus
+Smelted Chargebug
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Smelted Chargebug.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Smelted Chargebug > Bot2; Memnite > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 2
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Keywords = (absent)
