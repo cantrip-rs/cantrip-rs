@@ -1,0 +1,75 @@
+# Kruphix, God of Horizons is not a creature at devotion six (one below seven, CR 700.5, 613.1d). Kruphix {3}{G}{U} gives 2 green and
+# blue symbols (turn 3); Oakhame Ranger's four hybrid {G/W} symbols give 4 more (turn 7), so the total is exactly 6 and Kruphix stays an
+# Enchantment. No Llanowar Elves is cast, so nothing else adds devotion. Turn 3 mana: Black Lotus {G}{G}{G}, Forest {G} and Mox Sapphire
+# {U} pay Kruphix's five exactly. Bot2 has only Islands.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Kruphix, God of Horizons
+Mox Sapphire
+Oakhame Ranger
+Forest x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kruphix, God of Horizons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Oakhame Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kruphix, God of Horizons.Types = Enchantment
+Bot2.Life = 20
+Stack.Count = 0
