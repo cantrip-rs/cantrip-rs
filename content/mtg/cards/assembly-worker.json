@@ -1,0 +1,8 @@
+{
+  "name": "Assembly-Worker",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Assembly-Worker",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Target Assembly-Worker creature gets +1/+1 until end of turn."
+}
