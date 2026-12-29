@@ -1,0 +1,39 @@
+# Ancient Tomb deals 2 damage to Bot1 before Gonti's Machinations enters, so Shock later in the turn is not the first loss and gives no energy.
+# Ancient Tomb on turn 3 is.
+
+[Bot1 Deck]
+Ancient Tomb
+Mox Jet
+Gonti's Machinations
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Battlefield.Ancient Tomb.Activate
+? Bot1.Life = 18
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gonti's Machinations.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+? Stack.Count = 0
+? Bot1.Energy = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot1.Energy = 1
