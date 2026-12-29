@@ -1,0 +1,59 @@
+# Stronghold Assassin: "{T}, Sacrifice a creature: Destroy target nonblack creature." On turn 1 Bot1 pays {1}{B}{B} with Swamp, Mox Jet and
+# Mox Pearl, and casts the Assassin. On turn 2 Bot2 casts Savannah Lions. On turn 3 the Assassin taps, sacrifices itself, and destroys the
+# white Lions. CR 602.2, 701.8, 105.2.
+
+[Bot1 Deck]
+Stronghold Assassin
+Mox Jet
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Savannah Lions
+Mox Pearl
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stronghold Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Stronghold Assassin.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Graveyard = Stronghold Assassin
