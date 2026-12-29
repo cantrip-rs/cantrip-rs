@@ -79,6 +79,17 @@ pub static DRONE: CardDef = CardDef {
     ..token!(Drone)
 };
 
+/// The 3/3 black Dalek artifact creature token with menace (CR 111.4, 702.111). Davros, Dalek Creator, Cult of Skaro and Doomsday
+/// Confluence create this exact token.
+pub static DALEK: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    keywords: Keywords::of(&[Keyword::Menace]),
+    ..token!(Dalek)
+};
+
 /// A 1/1 colorless Myr artifact creature token (CR 111). Memnarch, the Warden and Myr Battlesphere create this exact token.
 pub static MYR: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
