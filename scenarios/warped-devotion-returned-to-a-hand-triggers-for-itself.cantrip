@@ -1,0 +1,36 @@
+# Warped Devotion is a permanent itself: returned to its owner's hand by Boomerang, it triggers (CR 603.10a; the ruling, 2004-10-04), and
+# Bot1, whose hand it went to, discards it.
+
+[Bot1 Deck]
+Black Lotus
+Warped Devotion
+Mox Sapphire
+Mox Sapphire
+Boomerang
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Warped Devotion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Warped Devotion)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Mox Sapphire; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Warped Devotion)
+
+[Expect]
+Bot1.Graveyard = Warped Devotion; Boomerang; Black Lotus
+Bot1.Hand = Island; Island

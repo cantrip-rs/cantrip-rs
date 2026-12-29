@@ -1,0 +1,42 @@
+# Warped Devotion ({2}{B}) is cast on turn 1 with Black Lotus (black). On turn 2 Bot2 casts Memnite (CR 603.2). On turn 3 Bot1
+# returns Bot2's Memnite to its owner's hand with Unsummon: the permanent is returned to a player's hand, and that player, its
+# owner Bot2 and not the controller Bot1, discards a card (CR 701.9a). Bot2 chooses an Island. Bot2 ends with seven cards (the
+# returned Memnite included) and the discarded Island in its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Warped Devotion
+Unsummon
+Island x4
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Warped Devotion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Island
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Warped Devotion",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a permanent is returned to a player's hand, that player discards a card."
+}

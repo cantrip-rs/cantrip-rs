@@ -1,0 +1,40 @@
+# Warped Devotion ({2}{B}) is cast on turn 1 with Black Lotus (black), after Memnite is cast for no mana. On turn 3 Bot1 returns its own
+# Memnite to its hand with Unsummon. The owner, Bot1, is also the controller here, and it discards a card of its choice (CR 701.9a).
+# Bot1 ends with three cards in hand after the Memnite comes back and an Island is discarded. The graveyard holds the discarded Island,
+# Unsummon and Black Lotus, newest first.
+
+[Bot1 Deck]
+Black Lotus
+Warped Devotion
+Memnite
+Unsummon
+Island x3
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Warped Devotion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Island; Unsummon; Black Lotus
