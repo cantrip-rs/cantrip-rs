@@ -1,0 +1,56 @@
+# Atarka Monument: {4}{R}{G} makes it a 4/4 red and green Dragon artifact creature with flying until end of turn (CR 205.1b, 611.2a).
+# Six mana: Mox Ruby is {R}, Mox Emerald {G}, and four others pay the generic cost. Bot2's Memnite cannot block it (no flying).
+
+[Bot1 Deck]
+Black Lotus
+Atarka Monument
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Atarka Monument.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Atarka Monument.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Atarka Monument.Power = 4
+? Bot1.Battlefield.Atarka Monument.Toughness = 4
+? Bot1.Battlefield.Atarka Monument.Colors = Green; Red
+? Bot1.Battlefield.Atarka Monument.Subtypes = Dragon
+? Bot1.Battlefield.Atarka Monument.Types = Artifact; Creature
+Bot1.Attack(Atarka Monument > Bot2)
+! Bot2.Block(Memnite > Atarka Monument)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Atarka Monument.Types = Artifact
+? Bot1.Battlefield.Atarka Monument.Colors = (absent)
+
+[Expect]
+Turn = 4
+Bot2.Life = 16

@@ -1,0 +1,32 @@
+# Atarka Monument: "{T}: Add {R} or {G}." Blue is refused; red and then green are the only colors it makes (CR 106.1b, 605.1a).
+# Black Lotus pays its {3} on turn 1, and it taps for green on turn 3 and red on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Atarka Monument
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Atarka Monument.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Atarka Monument.Activate(Ability: Add; Color: Blue)
+Bot1.Battlefield.Atarka Monument.Activate(Ability: Add; Color: Green)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Atarka Monument.Activate(Ability: Add; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Atarka Monument.Tapped = true
