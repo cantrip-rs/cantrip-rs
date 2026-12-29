@@ -1,0 +1,37 @@
+# Jarad's Orders: a search may find just one creature card, which goes into the hand (the 2012 ruling); nothing is asked
+# about which. The library is shuffled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Jarad's Orders
+Island
+Island
+Grizzly Bears
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jarad's Orders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island; Island
+Bot1.Graveyard = Jarad's Orders
+Bot1.Shuffles = 1

@@ -1,0 +1,49 @@
+# Jarad's Orders ({2}{B}{G}): two creature cards are found and revealed, the one Bot1 names (Hill Giant) goes to the hand and the
+# other (Grizzly Bears) to the graveyard, then the library is shuffled (CR 701.23, 701.20, 701.24). A noncreature card in the
+# library is not eligible, and Bot2's creature cards stay in Bot2's library.
+# It is a sorcery: not offered in combat with its mana ready (CR 307.1).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Jarad's Orders
+Island
+Island
+Grizzly Bears
+Hill Giant
+Counterspell
+
+[Bot2 Deck]
+Grizzly Bears x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+! Bot1.Hand.Jarad's Orders.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jarad's Orders.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Counterspell)
+Bot1.Search(Grizzly Bears; Hill Giant)
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Bot1.Hand = Hill Giant; Island; Island
+Bot1.Graveyard = Jarad's Orders; Grizzly Bears
+Bot1.Library.Count = 1
+Bot1.Shuffles = 1
+Bot2.Library.Count = 13
+Bot2.Shuffles = 0
