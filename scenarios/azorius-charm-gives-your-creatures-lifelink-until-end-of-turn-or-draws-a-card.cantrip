@@ -1,0 +1,50 @@
+# Azorius Charm (CR 700.2): on turn 3 the first mode gives Bot1's Memnite lifelink, and its combat damage gains Bot1 a life;
+# Bot2's Memnite gets none. The lifelink is gone on turn 4, when a second Charm, cast at instant speed, draws a card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Memnite
+Azorius Charm
+Azorius Charm
+Island x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Azorius Charm.Cast
+Bot1.Modes(Creatures you control gain lifelink until end of turn.)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 21
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Azorius Charm.Cast
+Bot1.Modes(Draw a card.)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard = Azorius Charm; Azorius Charm

@@ -1,0 +1,46 @@
+# A token put on top of a library ceases to exist (CR 111.7): Bot1's Myr token attacks, Bot2 targets it with the third mode,
+# and Bot1's library keeps its count.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Master's Call
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Azorius Charm
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Master's Call.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 16
+Bot1.Attack(Myr Token#1 > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Azorius Charm.Cast
+Bot2.Modes(Put target attacking or blocking creature on top of its owner's library.)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Library.Count = 16
+Bot2.Life = 20
+Bot2.Graveyard = Azorius Charm
