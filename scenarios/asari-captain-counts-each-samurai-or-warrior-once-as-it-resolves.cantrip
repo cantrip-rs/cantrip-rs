@@ -1,0 +1,66 @@
+# "It gets +1/+0 until end of turn for each Samurai or Warrior you control." (CR 608.2h): the lone Dromoka Warrior counts itself, the
+# Captain and the Universal Automaton (every creature type, once), not Bot2's Warrior. The Automaton is bolted in response, so
+# the count is 2 and Dromoka attacks with 5 power, Bot2 to 15. The Captain has haste.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Asari Captain
+Dromoka Warrior
+Universal Automaton
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mox Pearl
+Mox Jet
+Dromoka Warrior
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Asari Captain.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dromoka Warrior.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dromoka Warrior.Cast
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dromoka Warrior > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Universal Automaton)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dromoka Warrior.Power = 5
+? Bot1.Battlefield.Dromoka Warrior.Toughness = 1
+? Bot1.Battlefield.Asari Captain.Power = 4
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

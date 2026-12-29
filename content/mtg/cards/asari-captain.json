@@ -1,0 +1,11 @@
+{
+  "name": "Asari Captain",
+  "manaCost": "{3}{R}{W}",
+  "type": "Creature — Human Samurai",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Haste\nWhenever a Samurai or Warrior you control attacks alone, it gets +1/+0 until end of turn for each Samurai or Warrior you control.",
+  "keywords": [
+    "Haste"
+  ]
+}
