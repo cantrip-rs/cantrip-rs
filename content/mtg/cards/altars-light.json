@@ -1,0 +1,6 @@
+{
+  "name": "Altar's Light",
+  "manaCost": "{2}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target artifact or enchantment."
+}

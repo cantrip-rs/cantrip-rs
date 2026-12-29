@@ -1,0 +1,44 @@
+# Altar's Light's other arm: Bot2's Memnite, an artifact creature, is exiled. A Forest is refused beside it, and Bot1 pays
+# {2}{W}{W} with the same mana as the other scenario: Mox Pearl and Plains for WW, Mox Ruby and Mox Jet for the generic part.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Altar's Light
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Memnite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Altar's Light.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Altar's Light.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Stack.Count = 0
+Exile = Memnite
+Bot1.Graveyard = Altar's Light
+Bot2.Battlefield = Fastbond; Forest
