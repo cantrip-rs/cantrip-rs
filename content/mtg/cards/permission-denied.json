@@ -1,0 +1,6 @@
+{
+  "name": "Permission Denied",
+  "manaCost": "{W}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target noncreature spell. Your opponents can't cast noncreature spells this turn."
+}
