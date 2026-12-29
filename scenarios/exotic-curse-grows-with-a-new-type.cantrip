@@ -1,0 +1,39 @@
+# Exotic Curse: with an Underground Sea, two basic land types, Bot2's Phyrexian Walker (0/3) is -2/1. A Forest played on turn 5 is a third type and
+# the Walker dies.
+
+[Bot1 Deck]
+Exotic Curse
+Underground Sea
+Mox Pearl
+Mox Jet
+Forest
+Memnite x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Underground Sea.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Underground Sea.Activate(Ability: {B})
+Bot1.Hand.Exotic Curse.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = -2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Graveyard = Exotic Curse
