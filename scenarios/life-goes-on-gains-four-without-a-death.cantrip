@@ -1,0 +1,22 @@
+# Life Goes On: "You gain 4 life. If a creature died this turn, you gain 8 life instead." No creature has died this turn, so Mox Emerald pays {G}
+# and Bot1 gains 4 (20 -> 24).
+
+[Bot1 Deck]
+Mox Emerald
+Life Goes On
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Life Goes On.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24

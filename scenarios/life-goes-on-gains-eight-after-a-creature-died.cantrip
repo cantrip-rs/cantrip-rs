@@ -1,0 +1,39 @@
+# Life Goes On gains 8 when a creature died this turn. Bot2's Memnite dies to Bot1's Lucky Offering (Mox Pearl, gain 3: 20 -> 23), then Life
+# Goes On (Mox Emerald) gains 8 more (23 -> 31).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Lucky Offering
+Life Goes On
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lucky Offering.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Life Goes On.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 31
+Bot2.Life = 20
+Bot2.Graveyard = Memnite

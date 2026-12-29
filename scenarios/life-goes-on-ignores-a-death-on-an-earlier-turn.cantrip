@@ -1,0 +1,32 @@
+# Life Goes On: "If a creature died this turn". Bot1's Memnite died on turn 1 (Innocent Blood); on turn 3 that is no longer this turn,
+# so Bot1 gains 4 (20 -> 24), not 8.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Memnite
+Innocent Blood
+Life Goes On
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Innocent Blood; Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Life Goes On.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20

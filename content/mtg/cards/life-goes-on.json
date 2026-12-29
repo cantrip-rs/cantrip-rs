@@ -1,0 +1,6 @@
+{
+  "name": "Life Goes On",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "You gain 4 life. If a creature died this turn, you gain 8 life instead."
+}
