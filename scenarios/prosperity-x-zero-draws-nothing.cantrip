@@ -1,0 +1,29 @@
+# Prosperity with X = 0 costs only {U}: each player draws zero cards. Bot2 and Bot3 keep their opening hands of seven, and
+# Prosperity goes to Bot1's graveyard after it resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Prosperity
+Island x5
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prosperity.Cast(X: 0)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot3.Pass
+? Turn = 1
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+
+[Expect]
+Bot1.Graveyard = Prosperity
