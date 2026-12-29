@@ -1,0 +1,39 @@
+# Forget draws "as many cards as they discarded this way": Tamiyo, Collector of Tales keeps Bot2 from being made to discard by Bot1's spell
+# (CR 101.2), so Bot2 discards none and draws none.
+
+[Bot1 Deck]
+Black Lotus
+Forget
+Island x20
+
+[Bot2 Deck]
+Tamiyo, Collector of Tales
+Black Lotus
+Mox Emerald
+Forest x4
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tamiyo, Collector of Tales.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forget.Cast(Target: Bot2)
+? Bot2.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Forget; Black Lotus
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Black Lotus
+Bot2.Library.Count = 19

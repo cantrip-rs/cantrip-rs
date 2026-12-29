@@ -1,0 +1,31 @@
+# Forget can target its controller (CR 601.2c): Bot1 targets itself on turn 1, chooses Swamp and Mountain from a hand of five, discards
+# them, and draws two, as many as were discarded this way. Bot1's hand is five cards at the end: three kept plus two drawn.
+
+[Bot1 Deck]
+Black Lotus
+Forget
+Island
+Swamp
+Mountain
+Forest
+Plains
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forget.Cast(Target: Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 4
