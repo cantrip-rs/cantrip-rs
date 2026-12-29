@@ -1146,6 +1146,10 @@ impl StateDump {
                     if let Some(color) = s.chosen_color(own) {
                         d.set(format!("{key}.ChosenColor"), color.name());
                     }
+                    // Colours chosen together (CR 607.2d), in the order white, blue, black, red, green.
+                    if let Some(colors) = s.chosen_colors(own) {
+                        d.set(format!("{key}.ChosenColors"), colors.iter().map(Color::name).collect::<Vec<_>>().join("; "));
+                    }
                     // A creature type chosen as it entered and kept on it (CR 614.12a).
                     if let Some(subtype) = s.chosen_subtype(own) {
                         d.set(format!("{key}.ChosenSubtype"), subtype.name());
@@ -1357,7 +1361,7 @@ const PERMANENT_KEYS: &[&str] = &[
     "ProtectionFromRingBearers",
     "ProtectionFromSpellTypes",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
-    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
+    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenColors", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
 ];
 
 /// The keys the dump writes of a card in a hand, a graveyard, a library, a sideboard or exile, after `BotN.<zone>.<name>.`,

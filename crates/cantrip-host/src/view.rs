@@ -1905,6 +1905,11 @@ impl<'a> Projector<'a> {
         if let Some(color) = s.chosen_color(text) {
             choices.push(ChoiceView { key: "color".into(), value: color.name().to_string(), ..Default::default() });
         }
+        // Colors chosen together as it entered (CR 607.2d) are one choice, said as one: "White and Blue".
+        if let Some(colors) = s.chosen_colors(text) {
+            let names: Vec<&str> = colors.iter().map(Color::name).collect();
+            choices.push(ChoiceView { key: "colors".into(), value: names.join(" and "), ..Default::default() });
+        }
         if let Some(sub) = s.chosen_subtype(text) {
             let key = crate::text::subtype_kind(sub);
             choices.push(ChoiceView { key: key.into(), value: sub.name().to_string(), ..Default::default() });

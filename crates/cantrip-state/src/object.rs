@@ -371,6 +371,8 @@ pub enum Kept {
     SubtypePair([Subtype; 2]),
     /// Two players chosen by one text as it entered (CR 607.2d).
     PlayerPair([PlayerId; 2]),
+    /// Two or more different colors chosen by one text as it entered (CR 607.2d), in no order.
+    Colors(ColorSet),
     Color(Color),
     /// One of the words an ability offered as it resolved (CR 607.2f), not as the permanent entered (`Choices::option`).
     Option(ChosenOption),
@@ -465,6 +467,8 @@ pub struct Entered {
     pub subtype_pair: Option<[Subtype; 2]>,
     /// The two players chosen as it entered (`Kept::PlayerPair`).
     pub player_pair: Option<[PlayerId; 2]>,
+    /// The different colors chosen together as it entered (`Kept::Colors`).
+    pub colors: Option<ColorSet>,
     pub player: Option<PlayerId>,
     /// The player chosen in secret, and the player who chose them (`Kept::SecretPlayer`).
     pub secret_player: Option<(PlayerId, PlayerId)>,
@@ -510,6 +514,7 @@ impl ChoiceRecord for Choices {
             made.card.map(Kept::Name),
             made.subtype_pair.map(Kept::SubtypePair),
             made.player_pair.map(Kept::PlayerPair),
+            made.colors.map(Kept::Colors),
             made.secret_player.map(|(player, chooser)| Kept::SecretPlayer(player, chooser)),
         ];
         debug_assert!(values.iter().flatten().count() <= CHOSEN_KEPT, "one text chose more as it entered than is kept");
@@ -576,7 +581,11 @@ impl ChoiceRecord for Choices {
             Kept::PlayerPair(pair) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some(pair),
             _ => None,
         });
-        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player_pair, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
+        let colors = self.kept.iter().flatten().find_map(|c| match c.value {
+            Kept::Colors(colors) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some(colors),
+            _ => None,
+        });
+        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player_pair, colors, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
     }
 
     fn objects_raw(&self) -> [Option<ObjectId>; 1 + CHOSEN_KEPT] {
@@ -635,6 +644,11 @@ impl Choices {
     /// Two players chosen by the linked text (CR 607.2d).
     pub fn player_pair(&self, by: Linked) -> Option<[PlayerId; 2]> {
         self.kept_to(by, |k| match k { Kept::PlayerPair(pair) => Some(pair), _ => None })
+    }
+
+    /// The different colors chosen together by the linked text (CR 607.2d).
+    pub fn colors(&self, by: Linked) -> Option<ColorSet> {
+        self.kept_to(by, |k| match k { Kept::Colors(colors) => Some(colors), _ => None })
     }
 
     /// The player chosen, to `by`: as the permanent entered, or by `by` as it resolved or as the permanent transformed.
@@ -5782,6 +5796,21 @@ mod tests {
         assert_eq!(choices.subtype_pair(Linked { text: CardId(5), ..own }), None);
         let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
         assert_eq!(choices.subtype_pair(Linked { acquired: copy, ..own }), None);
+    }
+
+    #[test]
+    fn colors_chosen_together_are_linked_to_their_text_and_are_not_the_one_chosen_color() {
+        let text = CardId(4);
+        let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
+        let two = ColorSet::of(Color::White).with(Color::Blue);
+        let choices = Choices::entered(text, Entered { colors: Some(two), ..Default::default() });
+        assert_eq!((choices.colors(own), choices.color(own)), (Some(two), None));
+        assert_eq!(choices.entered_raw(), (Some(text), Entered { colors: Some(two), ..Default::default() }));
+        assert_eq!(choices.colors(Linked { text: CardId(5), ..own }), None);
+        let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
+        assert_eq!(choices.colors(Linked { acquired: copy, ..own }), None);
+        let one = Choices::entered(text, Entered { color: Some(Color::White), ..Default::default() });
+        assert_eq!((one.colors(own), one.color(own)), (None, Some(Color::White)));
     }
 
     #[test]

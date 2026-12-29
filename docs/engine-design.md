@@ -758,7 +758,8 @@ searches only the values those players have. An activated ability's defined X is
 - **Ordered subtype choices (CR 614.12a, 607.2d)**: an entering permanent can choose a typed pair of subtypes.
   `Entering::chosen_subtype_pair` is kept in the existing linked `Choices` record and read through
   `GameState::chosen_subtype_pair`; the pair is not a copiable value, and each new object chooses for itself. The host
-  presents both values in order and labels their subtype families. A single chosen subtype uses its existing record. A
+  presents both values in order and labels their subtype families. A single chosen subtype uses its existing record. "Choose two
+  colors" is a color set kept the same way (`Entering::chosen_colors`, `GameState::chosen_colors`), shown as one choice. A
   chosen card type has no record of its own: it is the chosen option of a card whose `labels` are card types
   (`CardType::WORDS`, all fifteen of CR 205.2a), read as a `CardType` by `cantrip_mechanics::choose::chosen_card_type` and
   shown by the host as the "card type" chosen.

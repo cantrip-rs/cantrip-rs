@@ -1353,6 +1353,11 @@ impl GameState {
         self.obj(by.object).marks.choices.player_pair(by)
     }
 
+    /// The two or more different colors chosen together for this object by its linked text (CR 607.2d): "choose two colors".
+    pub fn chosen_colors(&self, by: Linked) -> Option<ColorSet> {
+        self.obj(by.object).marks.choices.colors(by)
+    }
+
     /// The creature type chosen in secret for `by`'s object, to `by`, and who chose it: the only player who may reveal it.
     pub fn secret_subtype(&self, by: Linked) -> Option<(Subtype, PlayerId)> {
         self.obj(by.object).marks.choices.secret_subtype(by)

@@ -279,6 +279,17 @@ pub fn enters_choosing_a_color(g: &mut dyn Game, entering: &mut Entering) -> Res
     Ok(())
 }
 
+/// "As this [permanent] enters, choose two colors" (CR 614.12a, 105.1): two different ones (the 2012-10-01 ruling), the second
+/// asked among the four the first leaves, kept on the permanent together (CR 607.2d) and read with `GameState::chosen_colors`. Tablet
+/// of the Guilds and Seal of the Guildpact print it.
+pub fn enters_choosing_two_colors(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let first = crate::choose_color(g, entering.controller, entering.object)?;
+    let others = ColorSet(0b11111 & !ColorSet::of(first).0);
+    let second = crate::choose_color_among(g, entering.controller, entering.object, others, ColorUse::Any)?;
+    entering.chosen_colors = Some(ColorSet::of(first).with(second));
+    Ok(())
+}
+
 /// "This creature enters with a [kind] counter on it" (CR 614.1c, 122.1): `KIND` is `CounterKind::X as usize`. A shield counter
 /// (Captain America, Super-Soldier) or a keyword counter (CR 122.1b: Leatherhead, Swamp Stalker's hexproof, Biting-Palm Ninja's
 /// menace) are printed this way.
