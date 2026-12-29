@@ -1,0 +1,39 @@
+# Five artifacts leave {3}{U}{U} of Broodstar's {8}{U}{U}: the four Gleemox alone are one short, and the Island makes it five.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Island
+Broodstar
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Broodstar.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Broodstar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Broodstar.Power = 5
+Bot1.Battlefield.Broodstar.Toughness = 5

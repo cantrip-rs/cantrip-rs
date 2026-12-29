@@ -1,0 +1,58 @@
+# Nine artifacts are one more than the {8} of Broodstar's mana cost: {U}{U} stays due (CR 118.7a), refused with Mox Sapphire as the only blue
+# source and paid once the Island is there. Broodstar, no artifact itself, is 9/9; with Welding Jar sacrificed it is 8/8, and Bot2's Memnite
+# adds nothing.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Memnite
+Ornithopter
+Welding Jar
+Bone Saw
+Island
+Broodstar
+Forest x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Welding Jar.Cast
+Bot1.Hand.Bone Saw.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Broodstar.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Broodstar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Broodstar.Power = 9
+? Bot1.Battlefield.Broodstar.Toughness = 9
+Bot1.Battlefield.Welding Jar.Activate(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Broodstar.Power = 8
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Broodstar.Power = 8
+Bot1.Battlefield.Broodstar.Toughness = 8
