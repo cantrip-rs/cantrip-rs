@@ -1,0 +1,47 @@
+# Jukai Preserver's channel costs {2}{G}. Bot1 has Mox Pearl (W), Mox Jet (B) and Mox Ruby (R): three mana and no green, so the
+# channel is refused (CR 602.2).
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Mox Jet
+Mox Ruby
+Jukai Preserver
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Jukai Preserver.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 0
+Stack.Count = 0
