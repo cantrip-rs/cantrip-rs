@@ -1,0 +1,58 @@
+# Great Intelligence's Plan in a game of three: Bot1 draws three cards, then its target Bot3 chooses to discard three, picking them itself. Bot2 is
+# not asked. Bot1 can't be the target. {4}{U}{B} is not paid without black.
+
+[Bot1 Deck]
+Gleemox x6
+Great Intelligence's Plan
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Zuran Orb
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+! Bot1.Hand.Great Intelligence's Plan.Cast(Bot3; Mana: short)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+! Bot1.Hand.Great Intelligence's Plan.Cast(Bot1)
+Bot1.Hand.Great Intelligence's Plan.Cast(Bot3)
+? Bot1.Mana =
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 5
+Bot3.Modes(Discard three cards)
+! Bot3.Choose(Memnite; Ornithopter)
+Bot3.Choose(Memnite; Ornithopter; Zuran Orb)
+! Bot2.Modes
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 4
+Bot3.Graveyard = Zuran Orb; Ornithopter; Memnite; Island

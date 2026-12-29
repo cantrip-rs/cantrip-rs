@@ -430,6 +430,7 @@ mod tests {
             "Frontier Siege | Dragons | label",
             "Frontier Siege | \u{2022} Dragons | label",
             "G'raha Tia | The Allagan Eye | label",
+            "Great Intelligence's Plan | Draw three cards. Then target opponent faces a villainous choice | rules text",
             "Green Goblin | Goblin Formula | label",
             "Ice Magic | {0} | rules text",
             "Ice Magic | {2} | rules text",

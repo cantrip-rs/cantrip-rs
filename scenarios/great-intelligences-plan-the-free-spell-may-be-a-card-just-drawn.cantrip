@@ -1,0 +1,41 @@
+# Great Intelligence's Plan: Bot2 chooses the other option, and Bot1 casts Hill Giant, one of the three cards it just drew, without paying its mana
+# cost. The Island drawn with it is no spell, and Bot2 discards nothing.
+
+[Bot1 Deck]
+Gleemox x6
+Great Intelligence's Plan
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Great Intelligence's Plan.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Great Intelligence's Plan's controller may cast a spell from their hand without paying its mana cost)
+! Bot1.Choose(Island#1)
+Bot1.Choose(Hill Giant)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Hill Giant
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 7
