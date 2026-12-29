@@ -1,0 +1,82 @@
+# Seht's Tiger cast with flash in response to a Lightning Bolt on Bot1, who chooses red (CR 702.16a-e): the Bolt has no legal
+# target, the Curse of Stalked Prey enchanting Bot1 goes to its owner's graveyard, Raging Goblin's damage is prevented and no red
+# spell may target Bot1; Memnite, colorless, deals its damage, and Bot2 is as before. On the next turn Bot1 is Bolted.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Black Lotus
+Seht's Tiger
+Lightning Bolt
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Curse of Stalked Prey
+Raging Goblin
+Memnite
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Seht's Tiger.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Curse of Stalked Prey.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+? Attached = Curse of Stalked Prey > Bot1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Seht's Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Colors(Red)
+? Bot2.Graveyard = Curse of Stalked Prey; Black Lotus
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin; Memnite)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+? Prevented = 1 Raging Goblin > Bot1 by Seht's Tiger
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Main1]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Seht's Tiger.Power = 3
+Bot1.Battlefield.Seht's Tiger.Toughness = 3
+Bot1.Battlefield.Seht's Tiger.Subtypes = Cat

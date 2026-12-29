@@ -1,0 +1,11 @@
+{
+  "name": "Seht's Tiger",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Cat",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, you gain protection from the color of your choice until end of turn. (You can't be targeted, dealt damage, or enchanted by anything of the chosen color.)",
+  "keywords": [
+    "Flash"
+  ]
+}
