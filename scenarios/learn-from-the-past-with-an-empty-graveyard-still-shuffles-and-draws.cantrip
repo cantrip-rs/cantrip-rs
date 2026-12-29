@@ -1,0 +1,29 @@
+# Bot2's graveyard is empty: its library is still shuffled (CR 701.24d) and Bot1 draws a card.
+
+[Bot1 Deck]
+Gleemox x4
+Learn from the Past
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Learn from the Past.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
