@@ -1,0 +1,28 @@
+# Turn 3: Charging Tuskodon, a 4/4, attacks and isn't blocked. It deals 8 to Bot2.
+
+[Bot1 Deck]
+Black Lotus x2
+Charging Tuskodon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Charging Tuskodon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Charging Tuskodon > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12

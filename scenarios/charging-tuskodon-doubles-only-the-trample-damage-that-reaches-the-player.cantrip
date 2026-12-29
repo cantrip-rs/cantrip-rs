@@ -1,0 +1,42 @@
+# Darksteel Myr, a 0/1, blocks Charging Tuskodon. One damage is lethal for it, so 3 are assigned to Bot2 (CR 702.19b).
+# The Myr is dealt 1 and the player 6.
+
+[Bot1 Deck]
+Black Lotus x2
+Charging Tuskodon
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Charging Tuskodon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Charging Tuskodon > Bot2)
+Bot2.Block(Darksteel Myr > Charging Tuskodon)
+Bot1.AssignDamage(Charging Tuskodon > Darksteel Myr: 1; Charging Tuskodon > Bot2: 3)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Damage = 1
+Bot2.Life = 14
