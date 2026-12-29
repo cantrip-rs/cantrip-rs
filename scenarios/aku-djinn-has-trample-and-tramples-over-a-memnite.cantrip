@@ -1,0 +1,72 @@
+# Aku Djinn (5/6, trample) is cast on turn 9 with five Swamps. Its upkeep trigger on turn 11 puts a counter on Bot2's Memnite (2/2). Aku attacks
+# and Bot2 blocks with the Memnite: trample assigns lethal (2) to it and the other 3 damage goes to Bot2: 20 to 17.
+
+[Bot1 Deck]
+Swamp x6
+Aku Djinn
+Swamp x19
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Hand.Aku Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+[T11 Bot1.Attackers]
+Bot1.Attack(Aku Djinn > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Aku Djinn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot2.Life = 17
+Bot2.Battlefield.Memnite = (absent)
+Stack.Count = 0

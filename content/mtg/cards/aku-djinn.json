@@ -1,0 +1,11 @@
+{
+  "name": "Aku Djinn",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Djinn",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Trample\nAt the beginning of your upkeep, put a +1/+1 counter on each creature each opponent controls.",
+  "keywords": [
+    "Trample"
+  ]
+}

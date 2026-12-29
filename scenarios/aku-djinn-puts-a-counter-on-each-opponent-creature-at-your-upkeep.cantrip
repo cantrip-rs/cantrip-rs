@@ -1,0 +1,71 @@
+# Aku Djinn (5/6 trample, {3}{B}{B}) is cast on turn 9 with five Swamps. Bot2's Spectral Sailor (1/1) has been on the battlefield since turn 2.
+# On turn 11, Aku's upkeep trigger puts a +1/+1 counter on each creature Bot2 controls: the Sailor is 2/2.
+
+[Bot1 Deck]
+Swamp x5
+Aku Djinn
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Hand.Aku Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Spectral Sailor.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Spectral Sailor.Power = 2
+Bot1.Battlefield.Aku Djinn.Power = 5
+Stack.Count = 0
