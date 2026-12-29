@@ -15,7 +15,7 @@ fn destroy_opposing_artifacts_and_enchantments(g: &mut dyn Game, item: &StackIte
         .flat_map(|&player| g.permanents_of(player))
         .filter(|&id| g.chars(id).is(CardType::Artifact) || g.chars(id).is(CardType::Enchantment))
         .collect();
-    effects::destroy_all_and_gain_life_for_each_destroyed(g, you, &doomed);
+    effects::destroy_all_and_gain_life_for_each_destroyed(g, you, &doomed, 1);
     Ok(())
 }
 

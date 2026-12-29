@@ -30,7 +30,7 @@ pub const fn optional(filter: ObjectFilter) -> OptionalCost {
 }
 
 /// "A [subtype] permanent", `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): any permanent of that subtype, a creature or not, the
-/// word read as the spell's text has it now (CR 612.2).
+/// word read as the spell's text has it now (CR 612.2). As a cost's "Sacrifice a [subtype]" it is Cabal Archon's Cleric.
 pub fn of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
     q.chars(id).has_subtype(crate::lands::word(q, asker.source, SUBTYPE))
 }

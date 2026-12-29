@@ -16,7 +16,7 @@ fn destroy_tapped_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
         .flat_map(|&player| g.permanents_of(player))
         .filter(|&id| g.obj(id).tapped && g.chars(id).is(CardType::Creature))
         .collect();
-    effects::destroy_all_and_gain_life_for_each_destroyed(g, you, &tapped);
+    effects::destroy_all_and_gain_life_for_each_destroyed(g, you, &tapped, 1);
     Ok(())
 }
 

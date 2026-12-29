@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// it resolves, destroyed together, and the life for those that really were.
 fn destroy_all_creatures_and_gain_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
-    effects::destroy_all_and_gain_life_for_each_destroyed(g, item.controller, &creatures);
+    effects::destroy_all_and_gain_life_for_each_destroyed(g, item.controller, &creatures, 1);
     Ok(())
 }
 
