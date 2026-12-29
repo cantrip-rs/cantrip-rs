@@ -1,0 +1,61 @@
+# Ob Nixilis's Cruelty (-5/-5) on Bot2's Unhallowed Phalanx (1/13): it survives at power -4 and toughness 8, so a -4 or -6 is
+# visible on each axis. The -5/-5 ends in cleanup, and on Bot2's turn 4 it is back to power 1 and toughness 13.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Ob Nixilis's Cruelty
+Plains x16
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Unhallowed Phalanx
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Unhallowed Phalanx.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ob Nixilis's Cruelty.Cast(Bot2.Battlefield.Unhallowed Phalanx)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Unhallowed Phalanx.Power = -4
+? Bot2.Battlefield.Unhallowed Phalanx.Toughness = 8
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Unhallowed Phalanx.Power = 1
+? Bot2.Battlefield.Unhallowed Phalanx.Toughness = 13
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot1.Graveyard = Ob Nixilis's Cruelty
+Bot2.Battlefield.Unhallowed Phalanx.Toughness = 13
