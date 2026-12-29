@@ -1,0 +1,41 @@
+# Falcon and Redwing destroyed with the damage trigger on the stack: the Bird is still made, and there's nothing to put a counter on
+# (CR 608.2h, 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Falcon and Redwing
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Go for the Throat
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Falcon and Redwing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp#1.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Falcon and Redwing > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Falcon and Redwing)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Bird Token; Mox Ruby

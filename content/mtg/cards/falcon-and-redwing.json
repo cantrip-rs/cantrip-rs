@@ -1,0 +1,11 @@
+{
+  "name": "Falcon and Redwing",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Bird Hero",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever Falcon and Redwing deal combat damage to a player, create that many 1/1 white Bird creature tokens with flying, then put a +1/+1 counter on Falcon and Redwing.",
+  "keywords": [
+    "Flying"
+  ]
+}

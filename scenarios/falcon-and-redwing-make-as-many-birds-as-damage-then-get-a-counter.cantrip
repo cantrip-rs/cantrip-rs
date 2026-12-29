@@ -1,0 +1,36 @@
+# Falcon and Redwing (CR 510.1, 608.2c): 1 damage makes one Bird, then a counter; two turns later 2 damage makes two more Birds.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Falcon and Redwing
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Falcon and Redwing.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Falcon and Redwing > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Falcon and Redwing.Power = 2
+? Bot1.Battlefield.Bird Token.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Falcon and Redwing > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Falcon and Redwing.Power = 3
+Bot1.Battlefield.Bird Token#3.Keywords = Flying
+Bot1.Battlefield = Bird Token; Bird Token; Bird Token; Falcon and Redwing; Mox Ruby
