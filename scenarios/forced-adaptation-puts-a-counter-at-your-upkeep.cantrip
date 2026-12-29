@@ -1,0 +1,40 @@
+# Forced Adaptation ({G} aura) enchants Scute Mob (1/1) on turn 3. At the beginning of Bot1's upkeep on turn 5 it puts a +1/+1 counter on the
+# enchanted Scute Mob: it is a 2/2.
+
+[Bot1 Deck]
+Forest
+Scute Mob
+Forest
+Forced Adaptation
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scute Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Forced Adaptation.Cast(Bot1.Battlefield.Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scute Mob.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Scute Mob.Power = 2
+Stack.Count = 0
