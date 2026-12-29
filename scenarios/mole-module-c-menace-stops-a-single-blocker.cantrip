@@ -1,0 +1,56 @@
+# Mole Module has menace (CR 702.111): a creature with menace can be blocked only by two or more creatures, so Bot2's lone
+# Ornithopter may not block it. Mole Module is cast on turn 1 with four Moxes and an Island, Juggernaut crews it on turn 3, and it
+# attacks Bot2. The refused block is checked before combat damage: Bot2 takes 6, and the mill still puts one Island onto the
+# battlefield (CR 509.1b, 702.111b).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mole Module
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mole Module.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mole Module.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Mole Module > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter > Mole Module)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 8
+Bot1.Battlefield.Mole Module.Tapped = true
