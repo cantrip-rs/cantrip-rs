@@ -1,0 +1,83 @@
+# Henzie "Toolbox" Torre's reduction is of the blitz cost alone (CR 601.2f; the owner's ruling, 2026-12-29), so the {1} that Bot2's
+# Sphere of Resistance adds to Atraxa, Praetors' Voice ({G}{W}{U}{B}) is paid whole after Bot1 has cast its commander once: four mana
+# can't pay it on turn 3. Cloud Key's "creature spells you cast cost {1} less" is of the whole total and takes it off: the same four pay
+# on turn 5.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot2 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Henzie "Toolbox" Torre
+Mox Pearl
+Mox Sapphire
+Atraxa, Praetors' Voice
+Cloud Key
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Sphere of Resistance
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Actions]
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Henzie "Toolbox" Torre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sphere of Resistance.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Atraxa, Praetors' Voice.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Cloud Key.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Creature)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Atraxa, Praetors' Voice.Cast(Ability: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Atraxa, Praetors' Voice.Keywords = Deathtouch; Flying; Haste; Lifelink; Vigilance

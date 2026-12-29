@@ -1,0 +1,60 @@
+# A card with blitz of its own has the one Henzie "Toolbox" Torre gives too, and each speaks only of the cost paid for it (CR 702.152b).
+# On turn 3 Bot1 casts Girder Goons ({4}{B}, blitz {3}{B}) for {4}{B} as a blitz cost and doesn't attack with it: it is sacrificed at the
+# end step all the same (the ruling), leaves its Rogue and draws one card. On turn 5 the second is cast for its own {3}{B}, and that draws
+# one card too.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Henzie "Toolbox" Torre
+Black Lotus
+Girder Goons
+Mountain
+Girder Goons
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Henzie "Toolbox" Torre.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Girder Goons.Cast(Ability: its mana cost)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Girder Goons.Keywords = Haste
+[T4 Bot2.Main1]
+? Bot1.Graveyard = Girder Goons; Black Lotus
+? Bot1.Battlefield = Henzie "Toolbox" Torre; Mountain; Mox Emerald; Mox Jet; Mox Ruby; Rogue Token
+? Bot1.Hand = Girder Goons; Mountain
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Girder Goons.Cast(Ability: Blitz {3}{B})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Girder Goons.Keywords = Haste
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Henzie "Toolbox" Torre; Mountain; Mox Emerald; Mox Jet; Mox Ruby; Rogue Token; Rogue Token
+Bot1.Hand = Mountain; Mountain; Mountain

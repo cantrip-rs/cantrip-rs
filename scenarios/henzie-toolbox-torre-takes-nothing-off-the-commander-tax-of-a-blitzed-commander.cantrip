@@ -1,0 +1,95 @@
+# "Blitz costs you pay cost {1} less for each time you've cast your commander from the command zone this game" takes generic mana off
+# the blitz cost and leaves the commander tax whole (CR 903.8, 118.7a; the owner's ruling, 2026-12-29): Progenitus, cast twice before
+# and countered by Pact of Negation, has {4} more to pay and a blitz cost of {W}{W}{U}{U}{B}{B}{R}{R}{G}{G} with no generic mana. Twelve
+# mana can't pay it, and fourteen do. Cast for its mana cost the second time, it costs {2} more.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Progenitus
+
+[Bot2 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Henzie "Toolbox" Torre
+Black Lotus x10
+Mana Crypt x3
+Mountain x20
+
+[Bot2 Deck]
+Pact of Negation
+Pact of Negation
+Island x20
+
+[Variant]
+Bot1: hand 17; maximum 20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Henzie "Toolbox" Torre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.Progenitus.Cast(Ability: #1)
+? Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Pass
+Bot2.Hand.Pact of Negation.Cast(Stack.Progenitus)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Command.Progenitus.Cast(Ability: #1; Spend: C, C)
+Bot1.Pass
+? Bot1.Mana = {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}
+Bot2.Hand.Pact of Negation.Cast(Stack.Progenitus)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Command.Progenitus.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Command.Progenitus.Cast(Ability: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Commander.Progenitus.CastCount = 3
+Bot1.Battlefield.Progenitus.Keywords = Haste

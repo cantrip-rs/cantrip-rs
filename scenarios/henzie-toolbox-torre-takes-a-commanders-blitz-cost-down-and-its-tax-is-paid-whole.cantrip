@@ -1,0 +1,71 @@
+# A blitz cost with generic mana enough loses all that Henzie "Toolbox" Torre takes off, and the commander tax is paid beside it (CR
+# 903.8, 601.2f; the owner's ruling, 2026-12-29): Solemn Simulacrum ({4}), cast once and countered by Pact of Negation, is blitzed for
+# {3} and the {2} tax. Four mana can't pay it, and five do.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Solemn Simulacrum
+
+[Bot2 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Henzie "Toolbox" Torre
+Mana Crypt x4
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Pact of Negation
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Henzie "Toolbox" Torre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Command.Solemn Simulacrum.Cast(Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Hand.Pact of Negation.Cast(Stack.Solemn Simulacrum)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Command.Solemn Simulacrum.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Solemn Simulacrum.Cast(Ability: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 1
+Bot1.Commander.Solemn Simulacrum.CastCount = 2
+Bot1.Battlefield.Solemn Simulacrum.Keywords = Haste

@@ -1,0 +1,66 @@
+# A spell cast for the blitz Henzie "Toolbox" Torre gives it keeps "it has haste and 'When this creature dies, draw a card'" once Henzie
+# is gone (CR 611.3d, 400.7b, 702.152a), but the ability that would have it sacrificed is one the spell no longer has as it resolves
+# (CR 611.3b, 608.3g). Bot2 exiles Henzie with Bot1's Juggernaut on the stack: Juggernaut attacks that turn, is not sacrificed, and
+# draws a card when Bot2 kills it on turn 4.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Henzie "Toolbox" Torre
+Black Lotus
+Juggernaut
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Swords to Plowshares
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Henzie "Toolbox" Torre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Juggernaut.Cast(Ability: Blitz)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Henzie "Toolbox" Torre)
+Bot2.Pass
+Bot1.Pass
+? Exile = Henzie "Toolbox" Torre
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Juggernaut.Keywords = Haste
+Bot1.Attack(Juggernaut > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 15
+? Bot1.Battlefield.Juggernaut.Damage = 0
+? Bot1.Hand.Count = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Juggernaut)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Juggernaut; Black Lotus
+Bot1.Hand.Count = 3

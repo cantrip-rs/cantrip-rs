@@ -1,0 +1,67 @@
+# A creature that enters as a copy of one cast for the blitz Henzie "Toolbox" Torre gives has no haste, no draw and no sacrifice: none of
+# it is a copiable value (CR 707.2; the ruling). Bot1's Clone, cast for its mana cost, copies the blitzed Juggernaut. At the end step
+# only the first is sacrificed and one card is drawn; Bot2's Lightning Bolt kills the copy on turn 4 and nothing is drawn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Henzie "Toolbox" Torre
+Black Lotus
+Juggernaut
+Clone
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Henzie "Toolbox" Torre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Juggernaut.Cast(Ability: Blitz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clone.Cast(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Juggernaut)
+? Bot1.Battlefield.Juggernaut#1.Keywords = Haste
+? Bot1.Battlefield.Juggernaut#2.Keywords = (absent)
+Bot1.Attack(Juggernaut#1 > Bot2)
+[T4 Bot2.Main1]
+? Bot1.Graveyard = Juggernaut; Black Lotus; Black Lotus
+? Bot1.Hand.Count = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Juggernaut)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 15
+Bot1.Graveyard = Clone; Juggernaut; Black Lotus; Black Lotus
+Bot1.Hand.Count = 1

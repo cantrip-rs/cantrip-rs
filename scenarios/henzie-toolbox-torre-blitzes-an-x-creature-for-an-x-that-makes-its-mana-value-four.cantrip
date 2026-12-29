@@ -1,0 +1,51 @@
+# A creature spell with {X} has the mana value of its announced X (CR 202.3e, 107.3a), so Hydroid Krasis ({X}{G}{U}) may be cast for the
+# blitz Henzie "Toolbox" Torre gives with X = 2, for {2}{G}{U}. With X = 1 its mana value is 3 and it has no blitz: the cast is taken back
+# (CR 601.4, 734.1), nothing spent. With X = 2 it is cast, has haste, and attacks as a 2/2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Henzie "Toolbox" Torre
+Black Lotus
+Mox Sapphire
+Hydroid Krasis
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Henzie "Toolbox" Torre.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hydroid Krasis.Cast(X: 1; Ability: Blitz)
+Bot1.Choose(Confirm X)
+? Bot1.Hand = Hydroid Krasis; Mountain
+? Bot1.Mana = {U}{G}{G}{G}
+Bot1.Hand.Hydroid Krasis.Cast(X: 2; Ability: Blitz)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydroid Krasis.Keywords = Flying; Haste; Trample
+Bot1.Attack(Hydroid Krasis > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot1.Graveyard = Hydroid Krasis; Black Lotus

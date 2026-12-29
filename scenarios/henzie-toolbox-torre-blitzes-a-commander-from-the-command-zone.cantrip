@@ -1,0 +1,58 @@
+# The blitz Henzie "Toolbox" Torre gives is for a spell cast from any zone (CR 702.152a, 903.8): Bot1 casts its commander, Hakoda
+# ({3}{W}), from the command zone for it. That cast is not yet one Bot1 has made as its cost is determined (CR 601.2f, 601.2i), so it
+# pays all of {3}{W}. Hakoda is sacrificed at the end step. On turn 5 the blitz cost of Juggernaut is {1} less: {3}.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Hakoda, Selfless Commander
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Henzie "Toolbox" Torre
+Black Lotus
+Mox Pearl
+Juggernaut
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Henzie "Toolbox" Torre.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Hakoda, Selfless Commander.Cast(Ability: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hakoda, Selfless Commander.Keywords = Haste; Vigilance
+Bot1.Accept
+[T5 Bot1.Main1]
+? Bot1.Command = Hakoda, Selfless Commander
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast(Ability: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Commander.Hakoda, Selfless Commander.CastCount = 1
+Bot1.Battlefield.Juggernaut.Keywords = Haste

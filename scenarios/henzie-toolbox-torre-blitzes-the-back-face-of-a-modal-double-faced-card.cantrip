@@ -1,0 +1,49 @@
+# A modal double-faced card whose back face is a creature with mana value 4 or greater may be cast with that face up for the blitz Henzie
+# "Toolbox" Torre gives (CR 712.8b-c; the ruling): The Incredible Hulk, for {2}{R}{R}{G}{G}. Its front face, Bruce Banner ({U}),
+# has no blitz. The Hulk attacks at once, and the card is in the graveyard on turn 4.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Henzie "Toolbox" Torre
+Black Lotus
+Mountain
+Bruce Banner
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Henzie "Toolbox" Torre.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Bruce Banner.Cast(Ability: Bruce Banner: Blitz)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruce Banner.Cast(Ability: The Incredible Hulk: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Incredible Hulk.Keywords = Haste; Reach; Trample
+Bot1.Attack(The Incredible Hulk > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 12
+Bot1.Graveyard = Bruce Banner; Black Lotus
+Bot1.Hand.Count = 2
