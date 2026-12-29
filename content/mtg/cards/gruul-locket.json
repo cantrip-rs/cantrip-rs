@@ -1,0 +1,6 @@
+{
+  "name": "Gruul Locket",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {R} or {G}.\n{R/G}{R/G}{R/G}{R/G}, {T}, Sacrifice this artifact: Draw two cards."
+}
