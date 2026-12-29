@@ -1,0 +1,47 @@
+# Growth-Chamber Guardian {1}{G} (2/2 Elf Crab Warrior). Its adapt ({2}{G}: Adapt 2) on turn 5 puts two counters on it, which
+# triggers "you may search your library for a card named Growth-Chamber Guardian". Two copies lie in the library and it says one card,
+# so searching for both at once is refused (CR 701.23). Searching for one is accepted: the hand goes from 5 to 6 cards and the
+# library holds one copy.
+
+[Bot1 Deck]
+Growth-Chamber Guardian
+Forest x6
+Island x5
+Growth-Chamber Guardian
+Growth-Chamber Guardian
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Growth-Chamber Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Growth-Chamber Guardian.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Growth-Chamber Guardian; Growth-Chamber Guardian)
+Bot1.Search(Growth-Chamber Guardian)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Growth-Chamber Guardian.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Growth-Chamber Guardian.Power = 4
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 24
+Bot1.Searches = 1
+Bot1.Shuffles = 1
