@@ -1,0 +1,41 @@
+# Desertion on Exalted Angel cast face down, which is a creature spell (CR 708.4): the card is put onto the battlefield face up,
+# as nothing says otherwise (CR 708.3), a 4/5 with flying and lifelink under Bot1's control.
+
+[Bot1 Deck]
+Gleemox x5
+Desertion
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Exalted Angel
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Exalted Angel.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Desertion.Cast(Stack.#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Exalted Angel.Power = 4
+Bot1.Battlefield.Exalted Angel.FaceDown = (absent)
+Bot2.Graveyard.Count = 0

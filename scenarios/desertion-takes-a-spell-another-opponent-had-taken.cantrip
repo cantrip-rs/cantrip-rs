@@ -1,0 +1,62 @@
+# Desertion in a three-player game: Bot3 has gained control of Bot2's Sol Ring spell with Commandeer, and Bot1 counters it. The
+# card enters under Bot1's control, whoever owned or controlled the spell; destroyed, it goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Gleemox x7
+Desertion
+Disenchant
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Sol Ring
+Island x30
+
+[Bot3 Deck]
+Commandeer
+Opt
+Brainstorm
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot3.Hand.Commandeer.Cast(Stack.Sol Ring; Ability: Exile two blue)
+Bot3.Choose(Opt; Brainstorm)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Sol Ring.Controller = Bot3
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Desertion.Cast(Stack.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Graveyard = Sol Ring
+Bot3.Battlefield.Count = 0
