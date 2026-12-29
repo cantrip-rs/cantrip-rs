@@ -1,0 +1,6 @@
+{
+  "name": "Staff of Nin",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your upkeep, draw a card.\n{T}: This artifact deals 1 damage to any target."
+}
