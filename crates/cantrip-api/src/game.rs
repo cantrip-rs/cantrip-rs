@@ -311,6 +311,49 @@ pub fn may_cause(q: &dyn Query, causer: PlayerId, player: PlayerId, kind: CauseK
     true
 }
 
+/// How many of the top cards of `library`'s library `searcher` searches when they would search it (CR 701.23f), or none when they
+/// search all of it: what the abilities of the permanents on the battlefield replace the search with (`CardDef.search_portions`, CR
+/// 614.1a). Of several the smallest portion is searched: each replaces the search with one of so many of the library's own top cards,
+/// so in whatever order the searcher applies them (CR 616.1) the same cards are left for Aven Mindcensor, the only card that prints it.
+/// An effect's searches of one library before it is shuffled are one search (CR 701.23h, `Cx::search_goes_on`), so a later one is of
+/// what is left of the cards the first was of (`gone_since_searched`: Claim Jumper).
+/// Read it before the search's cards are listed (`cantrip_mechanics::library::searched_portion`).
+pub fn search_portion(q: &dyn Query, searcher: PlayerId, library: PlayerId) -> Option<u32> {
+    let mut portion: Option<u32> = None;
+    for &id in q.state().battlefield() {
+        let o = q.obj(id);
+        let card = q.card_table().current(o);
+        let def = q.card(card);
+        // A permanent that has lost all its abilities replaces nothing (CR 613.1f).
+        if def.search_portions.is_empty() || q.lost_all_abilities(id) {
+            continue;
+        }
+        for (k, rule) in def.search_portions.iter().enumerate() {
+            let asker = Asker::rule(q.card_table(), q.state(), id, o.controller, None, card, crate::RuleList::SearchPortions, k);
+            if let Some(count) = rule(q, &asker, searcher, library) {
+                portion = Some(portion.map_or(count, |least| least.min(count)));
+            }
+        }
+    }
+    portion.map(|count| count.saturating_sub(gone_since_searched(q, searcher, library)))
+}
+
+/// How many cards have left `library`'s library since `searcher` searched it earlier in the effect being carried out; 0 when they
+/// have not, or it has been shuffled since.
+fn gone_since_searched(q: &dyn Query, searcher: PlayerId, library: PlayerId) -> u32 {
+    let mut gone = 0;
+    for r in q.history().all().iter().rev() {
+        match r.event {
+            Event::Searched { player, library: of } if player == searcher && of == library => return gone,
+            Event::Shuffled { player, .. } if player == library => return 0,
+            Event::Resolved { .. } => return 0,
+            Event::ZoneChange { from, .. } if from == Zone::library(library) => gone += 1,
+            _ => {}
+        }
+    }
+    0
+}
+
 /// An object's mana cost (CR 202.1) as its characteristics `c` give it (`Query::mana_cost`): the card's or the one it
 /// copies, none for a copy that has none (CR 707.9b) or a face-down permanent (CR 708.2a), and a Room's unlocked doors on
 /// the battlefield (CR 709.5).

@@ -4161,6 +4161,11 @@ pub enum CauseKind {
 /// "Spells and abilities your opponents control can't cause you to discard cards or sacrifice permanents."
 pub type CauseRule = fn(&dyn Query, &Asker, PlayerId, PlayerId, CauseKind) -> bool;
 
+/// A static ability that replaces searching a library with searching its top cards alone (CR 614.1a, 701.23f): how many, when the
+/// first player would search the second's library, or none when it doesn't apply. "If an opponent would search a library, that player
+/// searches the top four cards of that library instead."
+pub type SearchPortionRule = fn(&dyn Query, &Asker, PlayerId, PlayerId) -> Option<u32>;
+
 /// A static ability that says some damage can't be prevented (CR 615.12): true for the damage a source is about to deal to
 /// a recipient - whom the damage would be dealt to now, as the effects applied so far have left it (CR 616.1f) - `combat`
 /// or not. "Combat damage that would be dealt by creatures you control can't be prevented"; "if Lava Burst would deal
@@ -5626,6 +5631,9 @@ pub struct CardDef {
     pub activate_as_though_haste: &'static [ActivateAsThoughHasteRule],
     /// Its static abilities that forbid spells and abilities to cause discards or sacrifices (CR 101.2).
     pub cause_rules: &'static [CauseRule],
+    /// Its replacements of a library search with a search of the library's top cards (CR 701.23f), read by `search_portion`. Aven
+    /// Mindcensor prints it.
+    pub search_portions: &'static [SearchPortionRule],
     /// Its replacements of a turn beginning (CR 614.10): its controller's, or another player's.
     pub turn_begin: &'static [TurnBeginRule],
     /// Its replacements of its controller's draw step beginning (CR 614.10).
@@ -5880,6 +5888,7 @@ impl CardDef {
         exhaust_as_though_unactivated: false,
         activate_as_though_haste: &[],
         cause_rules: &[],
+        search_portions: &[],
         turn_begin: &[],
         step_begin: &[],
         lasting: &[],
@@ -5944,7 +5953,7 @@ impl CardDef {
     /// read through the walk (Torture Pit); a triggered ability that functions outside the battlefield,
     /// as a door has no text anywhere else; a keyword, which would be the whole card's whether or not the door is
     /// unlocked; and the rules that are read off the object's own card rather than its texts (a cast limit, a
-    /// designation keyword, a permanent's rule, a cleanup rider, basic land types, cause rules), or by a reader with no
+    /// designation keyword, a permanent's rule, a cleanup rider, basic land types, cause rules, search replacements), or by a reader with no
     /// card table (untap limits, `untap_limits::rules`), or off a card in its own zone (casting it from exile, ways to
     /// cast it). What a door does as a spell (its cost, targets and effect, its own cost changes) is its own.
     pub fn door_unsupported(&self) -> Option<&'static str> {
@@ -5961,6 +5970,7 @@ impl CardDef {
             (!self.exile_casts.is_empty(), "casting from exile it allows"),
             (!self.combat_groups.is_empty(), "combat group restrictions"),
             (!self.cause_rules.is_empty(), "cause rules"),
+            (!self.search_portions.is_empty(), "a search replacement"),
             (!self.untap_limits.is_empty(), "untap limits"),
             (self.ascend || self.storied || self.start_your_engines, "a designation keyword"),
             (self.may_not_untap || self.granted_once_each_turn.is_some() || !self.activation_allowances.is_empty() || self.exhaust_as_though_unactivated, "a permanent's rule"),
@@ -6332,6 +6342,7 @@ rule_lists! {
     }
     asked {
         CauseRules => |d| d.cause_rules.len(),
+        SearchPortions => |d| d.search_portions.len(),
         Enters => |d| usize::from(d.enters.is_some()),
         EnterAsCopyRules => |d| d.enter_as_copy_rules.len(),
         CantGainLife => |d| d.cant_gain_life.len(),

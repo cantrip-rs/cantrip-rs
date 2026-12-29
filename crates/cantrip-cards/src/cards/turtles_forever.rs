@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::choose;
-use cantrip_mechanics::library::searched_cards;
+use cantrip_mechanics::library::searched_portion;
 use cantrip_mechanics::select::{creature_cards, up_to, DIFFERENT_NAMES, LEGENDARY};
 use cantrip_oracle as oracle;
 
@@ -14,7 +14,7 @@ use cantrip_oracle as oracle;
 fn search_reveal_and_split(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let may_search = g.may_search(you, you);
-    let library = if may_search { searched_cards(g, you) } else { Vec::new() };
+    let library = if may_search { searched_portion(g, you, you) } else { Vec::new() };
     let outside = g.outside_the_game(you);
     let rule = creature_cards(up_to(4)).with(LEGENDARY).with(DIFFERENT_NAMES).called("legendary creature");
     let shown: Vec<ObjectId> = outside.iter().copied().chain(library).collect();
