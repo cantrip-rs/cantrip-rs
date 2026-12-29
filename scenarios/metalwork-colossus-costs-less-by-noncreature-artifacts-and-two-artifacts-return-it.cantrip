@@ -1,0 +1,75 @@
+# Metalwork Colossus (CR 601.2f, 202.3): Sol Ring (1), Mind Stone (2) and Worn Powerstone (3) take {6} off; Bot1's Bottle Gnomes
+# (an artifact creature, mana value 3), the Moxen (0) and Bot2's Sol Ring do not count, so it costs {5}: Sol Ring, Mind Stone and
+# two Moxen pay it exactly and the Powerstone is left untapped. From the graveyard, sacrificing two artifacts returns it to hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Sol Ring
+Mind Stone
+Worn Powerstone
+Bottle Gnomes
+Metalwork Colossus
+Ashnod's Altar
+Island x20
+
+[Bot2 Deck]
+Island
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bottle Gnomes.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Worn Powerstone.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mind Stone.Activate(Ability: Add)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Metalwork Colossus.Cast
+? Bot1.Mana =
+? Bot1.Battlefield.Worn Powerstone.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Metalwork Colossus)
+Bot1.Graveyard.Metalwork Colossus.Activate
+Bot1.Choose(Sol Ring; Mind Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Metalwork Colossus.Power = 10
+Bot1.Graveyard.Sol Ring.Colors =
+Bot1.Graveyard.Mind Stone.Colors =

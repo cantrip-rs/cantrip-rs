@@ -1,0 +1,8 @@
+{
+  "name": "Metalwork Colossus",
+  "manaCost": "{11}",
+  "type": "Artifact Creature — Construct",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "This spell costs {X} less to cast, where X is the total mana value of noncreature artifacts you control.\nSacrifice two artifacts: Return this card from your graveyard to your hand."
+}
