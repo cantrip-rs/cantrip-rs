@@ -1,0 +1,6 @@
+{
+  "name": "Magmatic Insight",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, discard a land card.\nDraw two cards."
+}

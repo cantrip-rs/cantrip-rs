@@ -1,0 +1,31 @@
+# Magmatic Insight ({R}) is cast on turn 1 with the red of Black Lotus. Its additional cost is a land card: Bot1 chooses an Island
+# from its hand to discard (CR 601.2b, 118.8), then the spell resolves and Bot1 draws two cards (CR 608.2c). Hand: six cards, the
+# Insight and five Islands; after the discard and the draws, five Islands and the drawn pair are six. Graveyard: Black Lotus (sacrificed
+# for mana), the discarded Island, and Magmatic Insight, newest first.
+
+[Bot1 Deck]
+Black Lotus
+Magmatic Insight
+Island
+Island
+Island
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magmatic Insight.Cast
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Magmatic Insight; Island; Black Lotus

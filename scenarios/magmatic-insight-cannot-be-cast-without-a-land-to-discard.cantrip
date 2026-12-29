@@ -1,0 +1,26 @@
+# Magmatic Insight's additional cost is a land card (CR 601.2b, 118.8): Bot1's opening hand has no land, so although Black Lotus pays
+# the {R}, the cast is refused for its cost (CR 601.2f). The Insight stays in hand and nothing is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Magmatic Insight
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Magmatic Insight.Cast(Cost: short)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Black Lotus
