@@ -1,0 +1,65 @@
+# Endless Obedience's target must be a creature card. On turn 5 Bot1 cannot target its own Lightning Bolt in its graveyard (refused, CR 115.1 with
+# the filter "creature card"), then targets Bot2's Memnite. The mana is paid exactly with BB, two Islands-and-Mox generic and two Memnites.
+
+[Bot1 Deck]
+Endless Obedience
+Lightning Bolt
+Mox Ruby
+Memnite
+Memnite
+Swamp
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Endless Obedience.Cast(Bot1.Graveyard.Lightning Bolt; Convoke: Memnite#1, Memnite#2)
+Bot1.Hand.Endless Obedience.Cast(Bot2.Graveyard.Memnite; Convoke: Memnite#1, Memnite#2)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Endless Obedience; Lightning Bolt
+Bot1.Battlefield.Memnite#3.Power = 1
+Bot1.Battlefield.Memnite#3.Tapped = false
