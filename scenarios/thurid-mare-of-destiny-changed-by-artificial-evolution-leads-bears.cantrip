@@ -1,0 +1,78 @@
+# Artificial Evolution changes Horse to Bear in Thurid, Mare of Destiny's text (CR 612.1), in both abilities:
+# Grizzly Bears is copied and gets +1/+1. A second one changes Pegasus to Hill Giant's type, Giant, and that
+# spell is copied as well, at 4/4.
+
+[Variant]
+Bot1: hand 17; maximum 40
+
+[Bot1 Deck]
+Gleemox x12
+Thurid, Mare of Destiny
+Artificial Evolution x2
+Grizzly Bears
+Hill Giant
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Thurid, Mare of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Thurid, Mare of Destiny)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Horse)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Thurid, Mare of Destiny)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pegasus)
+Bot1.Modes(Giant)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#1.Power = 3
+Bot1.Battlefield.Grizzly Bears#2.Power = 3
+Bot1.Battlefield.Hill Giant#1.Power = 4
+Bot1.Battlefield.Hill Giant#2.Power = 4

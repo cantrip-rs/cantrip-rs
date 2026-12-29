@@ -1,0 +1,39 @@
+# Thurid, Mare of Destiny: Pearled Unicorn, a Unicorn, is copied and gets +1/+1. Bot2's Armored Warhorse on turn 2 is another
+# player's spell and creature: no copy, no bonus (CR 109.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Thurid, Mare of Destiny
+Black Lotus
+Pearled Unicorn
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Armored Warhorse
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thurid, Mare of Destiny.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pearled Unicorn.Cast
+? Stack.Count = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Armored Warhorse.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Pearled Unicorn#1.Power = 3
+Bot1.Battlefield.Pearled Unicorn#2.Power = 3
+Bot2.Battlefield.Armored Warhorse.Power = 2
+Bot2.Battlefield.Armored Warhorse#2 = (absent)

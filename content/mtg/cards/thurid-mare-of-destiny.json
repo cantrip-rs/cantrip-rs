@@ -1,0 +1,12 @@
+{
+  "name": "Thurid, Mare of Destiny",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — Pegasus",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying, lifelink\nWhenever you cast a Pegasus, Unicorn, or Horse creature spell, copy it. (The copy becomes a token.)\nOther Pegasi, Unicorns, and Horses you control get +1/+1.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
