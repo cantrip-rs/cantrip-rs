@@ -1,0 +1,11 @@
+{
+  "name": "Shinen of Stars' Light",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "First strike\nChannel — {1}{W}, Discard this card: Target creature gains first strike until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

@@ -1,0 +1,32 @@
+# Channel {1}{W} from the hand: Mox Pearl (W) and Mox Jet pay exactly two with the pool empty after the activation. The
+# Ornithopter gains first strike until end of turn (gone on turn 2) and Shinen goes to the graveyard, not the battlefield (CR
+# 602.1, 702.7).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Ornithopter
+Shinen of Stars' Light
+Plains x20
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shinen of Stars' Light.Activate(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = FirstStrike; Flying
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Graveyard = Shinen of Stars' Light
+Bot1.Battlefield = Mox Pearl; Mox Jet; Ornithopter
+Stack.Count = 0
