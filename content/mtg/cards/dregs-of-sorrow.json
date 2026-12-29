@@ -1,0 +1,6 @@
+{
+  "name": "Dregs of Sorrow",
+  "manaCost": "{X}{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy X target nonblack creatures. Draw X cards."
+}
