@@ -1,0 +1,56 @@
+# Altar of the Pantheon: "Your devotion to each color and each combination of colors is increased by one" (CR 700.5a).
+# Erebos, God of the Dead is a creature at a devotion to black of five. Its own {B} and Black Knight's {B}{B} are three,
+# four with the Altar: still no creature. Muck Rats' {B} makes four symbols, five with the Altar: a creature. The Altar
+# tapped before Erebos is there gains no life; tapped with it, the mana ability adds {B} and Bot1 gains 1 at once.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Altar of the Pantheon
+Erebos, God of the Dead
+Black Knight
+Muck Rats
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Altar of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Altar of the Pantheon.Activate(Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Life = 20
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Erebos, God of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Erebos, God of the Dead.Types = Enchantment
+Bot1.Hand.Muck Rats.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Erebos, God of the Dead.Types = Enchantment; Creature
+[T3 Bot1.Main1]
+Bot1.Battlefield.Altar of the Pantheon.Activate(Color: Black)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Mana = {B}
+Bot1.Life = 21
+Bot2.Life = 20

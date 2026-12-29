@@ -1,0 +1,57 @@
+# Two Altars of the Pantheon add two to devotion: the second is a Sculpting Steel that entered as a copy, whose text is
+# the Altar's (CR 707.2). With no black symbol among Bot1's permanents, Marshmist Titan ({6}{B}, "{X} less to cast, where
+# X is your devotion to black") costs {4}{B}: it is refused while Bot1 has four permanents to tap for one mana each, two
+# Moxes and the two Altars, and cast on turn 3 with an Island besides. No God, Demigod or legendary enchantment is there, so neither gives life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Altar of the Pantheon
+Sculpting Steel
+Marshmist Titan
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Altar of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Altar of the Pantheon)
+! Bot1.Hand.Marshmist Titan.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Altar of the Pantheon#1.Activate(Color: Blue)
+Bot1.Battlefield.Altar of the Pantheon#2.Activate(Color: Blue)
+Bot1.Hand.Marshmist Titan.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Marshmist Titan.Power = 4
+Bot1.Life = 20

@@ -1,0 +1,49 @@
+# Altar of the Pantheon manifested by Reality Shift is a face-down 2/2 with no text (CR 708.2a): Renata's power is her own two green
+# symbols. With an Altar face up beside it, her power is 3.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Renata, Called to the Hunt
+Memnite
+Mox Sapphire
+Reality Shift
+Island
+Sol Ring
+Altar of the Pantheon
+Altar of the Pantheon
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Renata, Called to the Hunt.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reality Shift.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Altar of the Pantheon
+? Bot1.Battlefield.Renata, Called to the Hunt.Power = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Altar of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Renata, Called to the Hunt.Power = 3

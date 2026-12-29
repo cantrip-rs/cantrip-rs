@@ -1,0 +1,6 @@
+{
+  "name": "Altar of the Pantheon",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Your devotion to each color and each combination of colors is increased by one.\n{T}: Add one mana of any color. If you control a God, a Demigod, or a legendary enchantment, you gain 1 life."
+}

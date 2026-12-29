@@ -1,0 +1,44 @@
+# Altar of the Pantheon asks for "a God": The Scarab God, a legendary creature and no enchantment, is one. Tapped with it,
+# the Altar adds one mana and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Altar of the Pantheon
+The Scarab God
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Altar of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Scarab God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Altar of the Pantheon.Activate(Color: White)
+
+[Expect]
+Bot1.Mana = {W}
+Bot1.Life = 21
+Bot1.Battlefield.The Scarab God.Types = Creature
