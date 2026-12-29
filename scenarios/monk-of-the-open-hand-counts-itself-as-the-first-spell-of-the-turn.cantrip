@@ -1,0 +1,28 @@
+# Monk of the Open Hand: spells cast earlier in the turn count, the Monk itself among them. On turn 1 Bot1 casts the Monk as its first spell;
+# Mox Pearl is its second, and the Monk on the battlefield by then gets a counter (2/2).
+
+[Bot1 Deck]
+Plains
+Monk of the Open Hand
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Monk of the Open Hand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Monk of the Open Hand.Power = 2
+Bot1.Battlefield.Monk of the Open Hand.Toughness = 2
+Bot1.Battlefield.Monk of the Open Hand.Counters.PlusOnePlusOne = 1

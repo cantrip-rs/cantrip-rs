@@ -1,0 +1,46 @@
+# Monk of the Open Hand (1/1, {W}): "Flurry of Blows — Whenever you cast your second spell each turn, put a +1/+1 counter on this
+# creature." Turn 1: Bot1 casts Mox Pearl (spell one), then the Monk as spell two with the Pearl's white: the Monk is not yet on the
+# battlefield, so it does not trigger (1/1). Turn 3: Mox Sapphire is spell one; Ornithopter is spell two and the flurry trigger resolves
+# first (2/2, one counter). Mox Ruby as spell three adds nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Monk of the Open Hand
+Mox Sapphire
+Ornithopter
+Mox Ruby
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Monk of the Open Hand.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monk of the Open Hand.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monk of the Open Hand.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Monk of the Open Hand.Power = 2
+Bot1.Battlefield.Monk of the Open Hand.Toughness = 2
+Bot1.Battlefield.Monk of the Open Hand.Counters.PlusOnePlusOne = 1

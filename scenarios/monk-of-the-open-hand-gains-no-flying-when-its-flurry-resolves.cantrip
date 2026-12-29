@@ -1,0 +1,46 @@
+# Monk of the Open Hand's flurry gives it a +1/+1 counter and nothing else (its Oracle text has no flying). Turn 3: after the flurry
+# trigger, the 2/2 Monk attacks, and Bot2's Memnite (no flying) may block it. The block is legal and kills the Memnite, and the Monk
+# survives the 1 damage with its counter.
+
+[Bot1 Deck]
+Mox Pearl
+Monk of the Open Hand
+Mox Sapphire
+Ornithopter
+Mox Ruby
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Monk of the Open Hand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monk of the Open Hand.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Monk of the Open Hand > Bot2)
+Bot2.Block(Memnite > Monk of the Open Hand)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Monk of the Open Hand.Power = 2
+Bot1.Battlefield.Monk of the Open Hand.Toughness = 2
+Bot1.Battlefield.Monk of the Open Hand.Counters.PlusOnePlusOne = 1
+Bot2.Life = 20
