@@ -1,0 +1,13 @@
+{
+  "name": "Zephyr Singer",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Siren Pirate",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFlying, vigilance\nWhen this creature enters, put a flying counter on each creature that convoked it.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ],
+  "convoke": true
+}
