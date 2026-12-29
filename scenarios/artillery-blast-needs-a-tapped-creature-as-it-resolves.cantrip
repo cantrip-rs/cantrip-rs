@@ -1,0 +1,46 @@
+# Artillery Blast, "target tapped creature": Bot2's untapped Ornithopter is refused as the target. Its Memnite is tapped from attacking, but Bot2
+# untaps it with Twiddle in response, so the Blast does nothing (CR 608.2b).
+
+[Bot1 Deck]
+Artillery Blast
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Twiddle
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Artillery Blast.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Artillery Blast.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Twiddle.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Untap)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Artillery Blast
+Bot2.Battlefield.Memnite.Damage = 0

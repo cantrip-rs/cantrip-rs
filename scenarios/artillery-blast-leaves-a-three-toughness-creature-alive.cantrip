@@ -1,0 +1,43 @@
+# Artillery Blast: Bot1 has only Plains, one basic land type, so it deals 2 damage to the tapped Phyrexian Walker (0/3). Bot2 has a Forest and an
+# Island.
+
+[Bot1 Deck]
+Artillery Blast
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest
+Island
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest#1.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Attack(Phyrexian Walker > Bot1)
+[Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Artillery Blast.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
