@@ -1,0 +1,11 @@
+{
+  "name": "Blessed Spirits",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you cast an enchantment spell, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

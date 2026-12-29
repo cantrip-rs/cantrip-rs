@@ -1,0 +1,50 @@
+# Blessed Spirits (CR 603.2): whenever Bot1 casts an enchantment spell, Blessed Spirits gets a +1/+1 counter. Plains and Black Lotus pay for
+# the Spirits on turn 1 (Lotus makes WWW for {2}{W}); Ajani's Welcome, an enchantment, is cast on turn 3, so the Spirits go from 2/2 to 3/3.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Blessed Spirits
+Ajani's Welcome
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blessed Spirits.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blessed Spirits.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Blessed Spirits.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Blessed Spirits.Power = 3
+Bot1.Battlefield.Blessed Spirits.Toughness = 3
+Bot1.Battlefield.Blessed Spirits.Keywords = Flying
+Bot1.Life = 20
