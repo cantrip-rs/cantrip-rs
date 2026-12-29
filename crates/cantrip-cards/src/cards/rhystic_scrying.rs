@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{discard_chosen, players};
+use cantrip_mechanics::{discard_chosen, effects};
 use cantrip_oracle as oracle;
 
 static PAY_QUESTION: Question = Question::new("Pay", "pay {cost}?", "", "Pay {cost}", "Decline");
@@ -9,12 +9,7 @@ static PAY_QUESTION: Question = Question::new("Pay", "pay {cost}?", "", "Pay {co
 /// once, however many paid.
 fn draw_three_then_discard_three_if_anyone_pays(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.draw(item.controller, 3);
-    let mut paid = false;
-    let asked: Vec<PlayerId> = g.state().apnap().collect();
-    for player in asked {
-        paid |= players::reached(g, player) && g.may_pay(g.item_asker(item, player), item.object, cost("{2}"), &PAY_QUESTION)?;
-    }
-    if paid {
+    if effects::any_player_pays(g, item, cost("{2}"), &PAY_QUESTION)? {
         discard_chosen(g, item.controller, item.object, 3)?;
     }
     Ok(())

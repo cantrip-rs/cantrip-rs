@@ -6177,8 +6177,8 @@ pub fn any_player_may(
 
 /// "Any player may pay [a cost]", and "unless any player pays [a cost]", as the ability resolves (CR 101.4, 118.12a): each player, in
 /// turn order from the active player, may pay `payment`, told what the players before them did. Every one of them is asked though one has
-/// paid already, as the rulings of Rhystic Cave and Argothian Wurm say of the same words. Whether anyone paid. Icy Prison and Rhystic
-/// Circle print it.
+/// paid already, as the rulings of Rhystic Cave and Argothian Wurm say of the same words. Whether anyone paid. Icy Prison, Rhystic
+/// Circle and Rhystic Scrying print it.
 pub fn any_player_pays(g: &mut dyn Game, item: &StackItem, payment: Cost, question: &'static Question) -> Result<bool, Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     let mut paid = false;
