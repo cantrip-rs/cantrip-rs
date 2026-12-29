@@ -1,0 +1,41 @@
+# Scrib Nibblers: landfall is a land you control entering (CR 603.2). Turn 3 the Nibblers exiles Bot2's Black Lotus (a nonland).
+# On turn 4 Bot2 plays its Island, and no untap is asked of Bot1: the Nibblers stays tapped.
+
+[Bot1 Deck]
+Black Lotus
+Scrib Nibblers
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x8
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scrib Nibblers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scrib Nibblers.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Scrib Nibblers.Tapped = true
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Scrib Nibblers.Tapped = true
