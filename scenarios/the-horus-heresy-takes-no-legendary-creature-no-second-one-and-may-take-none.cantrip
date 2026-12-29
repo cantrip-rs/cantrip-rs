@@ -1,0 +1,61 @@
+# The Horus Heresy, chapter I: "up to one target nonlegendary creature that player controls". The legendary Hope of Ghirapur, a
+# noncreature Gleemox, Bot1's own Ornithopter and two creatures of the same opponent are refused; the Memnite alone would do,
+# and none at all is chosen. Nothing changes hands, and chapter II draws no card for the Ornithopter, which Bot1 owns.
+
+[Bot1 Deck]
+Gleemox x5
+Ornithopter
+The Horus Heresy
+Gleemox
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Hope of Ghirapur
+Memnite
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Hope of Ghirapur.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Horus Heresy.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Hope of Ghirapur)
+! Bot1.Target(Bot2.Battlefield.Gleemox)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite; Phyrexian Walker; Gleemox; Hope of Ghirapur
+[T5 Bot1.Main1]
+? Stack.Count = 1
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+
+[Expect]
+Bot1.Battlefield.The Horus Heresy.Counters.Lore = 2
+Bot1.Hand.Count = 1
+Bot2.Battlefield = Memnite; Phyrexian Walker; Gleemox; Hope of Ghirapur

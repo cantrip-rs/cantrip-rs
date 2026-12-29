@@ -1,0 +1,69 @@
+# The Horus Heresy, chapter I, lasts for as long as the Saga remains on the battlefield, whoever controls it. Bot2 takes the
+# Saga with Confiscate: Bot1 keeps Bot2's Memnite. Chapter II then triggers in Bot2's turn (CR 715.3c) and draws nothing for
+# Bot2, whose Ornithopter is its own.
+
+[Bot1 Deck]
+Gleemox x6
+The Horus Heresy
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Ornithopter
+Confiscate
+Gleemox x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Horus Heresy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.The Horus Heresy)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.The Horus Heresy.Counters.Lore = 1
+? Bot1.Battlefield.Memnite.Power = 1
+[T6 Bot2.Main1]
+? Stack.Count = 1
+? Bot2.Hand.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 1
+
+[Expect]
+Bot2.Battlefield.The Horus Heresy.Counters.Lore = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 2
