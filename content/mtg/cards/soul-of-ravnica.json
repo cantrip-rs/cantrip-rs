@@ -1,0 +1,11 @@
+{
+  "name": "Soul of Ravnica",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Avatar",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\n{5}{U}{U}: Draw a card for each color among permanents you control.\n{5}{U}{U}, Exile this card from your graveyard: Draw a card for each color among permanents you control.",
+  "keywords": [
+    "Flying"
+  ]
+}
