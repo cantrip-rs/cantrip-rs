@@ -1,0 +1,33 @@
+# Calmwater Mentor: the search is a "may". Declined, nothing is searched, revealed or shuffled.
+
+[Bot1 Deck]
+Gleemox x4
+Calmwater Mentor
+Island
+Island
+Grizzly Bears
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Calmwater Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot1.Battlefield.Calmwater Mentor.Power = 3
+Bot1.Searches = 0
+Bot1.Shuffles = 0

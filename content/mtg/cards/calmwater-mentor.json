@@ -1,0 +1,8 @@
+{
+  "name": "Calmwater Mentor",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Seal Monk",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may search your library for up to two creature cards with power 2 or less, reveal them, put them into your hand, then shuffle."
+}

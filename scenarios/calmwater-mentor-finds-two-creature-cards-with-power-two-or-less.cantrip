@@ -1,0 +1,47 @@
+# Calmwater Mentor: "you may search your library for up to two creature cards with power 2 or less, reveal them, put them into your
+# hand, then shuffle." Hill Giant (power 3) and Lightning Bolt (not a creature card) are refused, as are three cards at once.
+# Grizzly Bears (power exactly 2) and Ornithopter are found together, revealed, and the library is shuffled once.
+
+[Bot1 Deck]
+Gleemox x4
+Calmwater Mentor
+Island
+Island
+Hill Giant
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Memnite
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Calmwater Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Hill Giant)
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Grizzly Bears; Ornithopter; Memnite)
+Bot1.Search(Grizzly Bears; Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Calmwater Mentor.Power = 3
+Bot1.Battlefield.Calmwater Mentor.Toughness = 2
+Bot1.Hand = Grizzly Bears; Island; Island; Ornithopter
+Bot1.Revealed = Grizzly Bears; Ornithopter
+Bot1.Shuffles = 1
+Bot1.Searches = 1
+Bot2.Searches = 0
