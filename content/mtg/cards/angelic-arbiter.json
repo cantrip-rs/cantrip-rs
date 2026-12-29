@@ -1,0 +1,11 @@
+{
+  "name": "Angelic Arbiter",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying\nEach opponent who cast a spell this turn can't attack with creatures.\nEach opponent who attacked with a creature this turn can't cast spells.",
+  "keywords": [
+    "Flying"
+  ]
+}
