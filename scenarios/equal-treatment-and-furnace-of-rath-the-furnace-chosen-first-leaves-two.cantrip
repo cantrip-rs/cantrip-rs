@@ -1,0 +1,40 @@
+# As with Equal Treatment first, but Bot2 lets the Furnace apply first: 3 becomes 6 and Equal Treatment makes it 2.
+# Bot2 has 18 life.
+
+[Bot1 Deck]
+Black Lotus x3
+Furnace of Rath
+Equal Treatment
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Equal Treatment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Replace(Furnace of Rath)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
