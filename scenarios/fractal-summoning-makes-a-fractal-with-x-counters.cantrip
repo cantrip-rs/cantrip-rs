@@ -1,0 +1,30 @@
+# Fractal Summoning (CR 107.3): {X}{G/U}{G/U}, a Lesson that creates a 0/0 Fractal token and puts X +1/+1 counters on it. Black Lotus (UUU) pays X = 1
+# on turn 1; the Fractal token is a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Fractal Summoning
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fractal Summoning.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fractal Token.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Fractal Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fractal Token.Power = 1
+Bot1.Battlefield.Fractal Token.Toughness = 1
