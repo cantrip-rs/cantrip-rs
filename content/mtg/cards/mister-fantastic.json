@@ -1,0 +1,12 @@
+{
+  "name": "Mister Fantastic",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Human Scientist Hero",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Reach, vigilance\nAt the beginning of combat on your turn, if you've cast a noncreature spell this turn, draw a card.\n{R}{G}{W}{U}, {T}: Copy target triggered ability you control twice. You may choose new targets for the copies.",
+  "keywords": [
+    "Reach",
+    "Vigilance"
+  ]
+}

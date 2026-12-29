@@ -1,0 +1,88 @@
+# Mister Fantastic: Flametongue Kavu's ability, Bot1's, copied twice with a new target for each copy (CR 707.10c): Bot2's
+# Memnite and Ornithopter die, and then Hill Giant. On turn 4 Bot2's own Kavu's ability is no target, not being Bot1's.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Mister Fantastic
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Lotus
+Mox Ruby
+Flametongue Kavu
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Black Lotus
+Mox Ruby
+Hill Giant
+Black Lotus
+Flametongue Kavu
+Mox Ruby
+Island x20
+
+[Variant]
+Bot1: hand 14; maximum 14
+Bot2: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mister Fantastic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Flametongue Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Hill Giant)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mister Fantastic.Activate(Stack.Flametongue Kavu)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Flametongue Kavu.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Mister Fantastic)
+Bot2.Pass
+! Bot1.Battlefield.Mister Fantastic.Activate(Stack.Flametongue Kavu)
+
+[Expect]
+Bot1.Battlefield.Mister Fantastic = (absent)
+Bot1.Battlefield.Flametongue Kavu.Power = 4
