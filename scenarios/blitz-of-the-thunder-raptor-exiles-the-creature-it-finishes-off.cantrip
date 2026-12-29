@@ -1,0 +1,44 @@
+# Pillar of Flame's 2 damage leaves Bot2's Keen-Eyed Curator (3/3) alive. Pillar then sits in Bot1's graveyard as one instant or
+# sorcery card, so Blitz of the Thunder-Raptor deals 1 more: the Curator dies and is exiled, not put in the graveyard.
+
+[Bot1 Deck]
+Blitz of the Thunder-Raptor
+Pillar of Flame
+Mox Ruby
+Mountain x4
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Keen-Eyed Curator
+Forest x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Keen-Eyed Curator.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pillar of Flame.Cast(Bot2.Battlefield.Keen-Eyed Curator)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Keen-Eyed Curator.Damage = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blitz of the Thunder-Raptor.Cast(Bot2.Battlefield.Keen-Eyed Curator)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Keen-Eyed Curator
+Bot2.Graveyard.Count = 0

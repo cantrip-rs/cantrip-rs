@@ -1,0 +1,48 @@
+# Blitz of the Thunder-Raptor may target a planeswalker. Bot2's Liliana of the Veil is a legal target, so the spell resolves into
+# Bot1's graveyard. With no instant or sorcery in Bot1's graveyard it deals 0, so Liliana stays on the battlefield (Bot2 graveyard empty).
+
+[Bot1 Deck]
+Blitz of the Thunder-Raptor
+Mox Ruby
+Mountain x24
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Liliana of the Veil
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blitz of the Thunder-Raptor.Cast(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Blitz of the Thunder-Raptor
+Bot2.Graveyard.Count = 0
+Bot2.Life = 20
