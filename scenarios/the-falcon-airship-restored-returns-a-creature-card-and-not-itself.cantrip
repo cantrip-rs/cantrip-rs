@@ -1,0 +1,48 @@
+# The Falcon, Airship Restored, "return target creature card from your graveyard": once it is sacrificed, The Falcon is a Vehicle card
+# and no creature card, so it is refused as the target, and so is Black Lotus. Hill Giant, put there by Entomb, returns to the
+# battlefield.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+The Falcon, Airship Restored
+Entomb x2
+Memnite x2
+Hill Giant
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Falcon, Airship Restored.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Hill Giant)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Falcon, Airship Restored.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2)
+[Bot1.BeginCombat]
+Bot1.Attack(The Falcon, Airship Restored > Bot2)
+Bot1.Accept
+! Bot1.Target(The Falcon, Airship Restored)
+! Bot1.Target(Black Lotus)
+Bot1.Target(Hill Giant)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Memnite; Memnite; Hill Giant
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Graveyard = The Falcon, Airship Restored; Entomb; Grizzly Bears; Entomb; Black Lotus; Black Lotus

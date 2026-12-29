@@ -1,0 +1,72 @@
+# The Falcon, Airship Restored has flying (CR 702.9b): Bot2's Goblin Piker (no flying or reach, cast on turn 4) may not block it. The Falcon
+# (4 power) is crewed by Juggernaut on turn 5 and hits Bot2 unblocked: Bot2 goes from 20 to 16. Bot1 declines the optional sacrifice, so
+# The Falcon stays on the battlefield tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+The Falcon, Airship Restored
+Juggernaut
+Mox Emerald
+Island x14
+
+[Bot2 Deck]
+Mountain
+Goblin Piker
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Falcon, Airship Restored.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.The Falcon, Airship Restored.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(The Falcon, Airship Restored > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Goblin Piker > The Falcon, Airship Restored)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.The Falcon, Airship Restored.Tapped = true
