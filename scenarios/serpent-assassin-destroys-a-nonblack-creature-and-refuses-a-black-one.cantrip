@@ -1,0 +1,71 @@
+# Serpent Assassin: "When this creature enters, you may destroy target nonblack creature." On turn 5 Bot1 casts it for {3}{B}{B}; the trigger
+# is refused for Bot2's Vampire Nighthawk (black) and Bot1 accepts on Bot2's Llanowar Elves (green), which is destroyed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Serpent Assassin
+Swamp
+Island x30
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Vampire Nighthawk
+Llanowar Elves
+Memnite
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Serpent Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Vampire Nighthawk)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield.Vampire Nighthawk.Power = 2
+Bot2.Battlefield.Memnite.Power = 1
+Turn = 5
