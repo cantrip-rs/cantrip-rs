@@ -40,6 +40,14 @@ pub fn each_kind_of_counter_on_each_target(g: &mut dyn Game, item: &StackItem) -
     Ok(())
 }
 
+/// Double the number of each kind of counter `player` has (CR 701.10e): as many more of each kind as they have, every count read
+/// before any is doubled and all of them given at once, as one event (CR 122.1, 603.2c). Aetheric Amplifier prints it.
+pub fn each_kind_of_counter_of(g: &mut dyn Game, player: PlayerId) {
+    let has = g.state().player(player);
+    let more: Vec<(PlayerCounter, u32)> = PlayerCounter::ALL.into_iter().map(|kind| (kind, kind.on(has))).filter(|&(_, n)| n > 0).collect();
+    g.give_player_counters(player, &more);
+}
+
 /// "Double the number of +1/+1 counters on target [creature]" (CR 701.10e, 608.2b): as many more on the first target as it has as
 /// this resolves, none for one with none, and nothing if the target is no longer legal. Ornery Tumblewagg and Tanazir
 /// Quandrix print it.

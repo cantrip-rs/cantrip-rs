@@ -429,6 +429,34 @@ fn poison_counters_are_given_to_several_players_together() {
     assert_eq!((g.state.player(YOU).poison(), g.state.player(THEM).poison()), (4, 3), "two for you, none for them");
 }
 
+/// Doubling each kind of counter a player has (CR 701.10e) gives as many more of each as they have, all at once: one event for each
+/// kind, one batch for them all (CR 603.2c), a replacement effect changing each kind's own number (CR 614.1a), and none for a kind they
+/// have none of. A player with no counters gets none, and nothing is recorded.
+#[test]
+fn doubling_each_kind_a_player_has_gives_them_all_at_once() {
+    for (doubler, poison, energy) in [(false, 6, 2), (true, 9, 3)] {
+        let mut g = game();
+        cantrip_mechanics::double::each_kind_of_counter_of(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, YOU);
+        assert_eq!(announced(&g), vec![], "nothing to double");
+        give_poison(&mut g, YOU, 3, THEM);
+        ops::change_energy(&mut cx(&mut g), YOU, 1, YOU);
+        give_poison(&mut g, THEM, 1, YOU);
+        let watcher = put(&mut g, &PLAYERS_WATCHER, YOU);
+        if doubler {
+            put(&mut g, &DOUBLER, YOU);
+        }
+        let before = announced(&g).len();
+        cantrip_mechanics::double::each_kind_of_counter_of(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, YOU);
+        assert_eq!(
+            announced(&g)[before..],
+            [(YOU, PlayerCounter::Poison, poison - 3, poison, YOU), (YOU, PlayerCounter::Energy, energy - 1, energy, YOU)]
+        );
+        assert_eq!((g.state.player(YOU).poison(), g.state.player(YOU).energy()), (poison, energy));
+        assert_eq!(g.state.player(THEM).poison(), 1, "the other player's stay as they are");
+        assert_eq!(waiting(&g, watcher).len(), 1, "one batch");
+    }
+}
+
 /// Contract counters go the way the other kinds do (CR 122.1): given with who gave them, doubled by a replacement of counters
 /// put on a player (CR 614.1a), proliferated (CR 701.34a), stopped by "can't get counters" (CR 101.2) and removed, and no
 /// other kind of counter changes with them.

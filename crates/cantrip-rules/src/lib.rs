@@ -5129,6 +5129,22 @@ impl cantrip_api::Game for Cx<'_> {
         counters::put_on_players(self, gifts.iter().map(|&(player, rad)| (player, counters::PlayerCounts { rad, ..Default::default() })), by);
     }
 
+    fn give_player_counters(&mut self, player: PlayerId, counters: &[(PlayerCounter, u32)]) {
+        // As experience, all the kinds in one placement.
+        let by = self.doer();
+        let mut counts = counters::PlayerCounts::default();
+        for &(kind, n) in counters {
+            *match kind {
+                PlayerCounter::Poison => &mut counts.poison,
+                PlayerCounter::Energy => &mut counts.energy,
+                PlayerCounter::Experience => &mut counts.experience,
+                PlayerCounter::Rad => &mut counts.rad,
+                PlayerCounter::Contract => &mut counts.contract,
+            } += n;
+        }
+        counters::put_on_player(self, player, counts, by);
+    }
+
     fn remove_player_counters(&mut self, player: PlayerId, kind: PlayerCounter, amount: u32) -> u32 {
         counters::remove_from_player(self, player, kind, amount)
     }

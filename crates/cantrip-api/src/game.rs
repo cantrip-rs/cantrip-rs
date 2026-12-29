@@ -2291,6 +2291,10 @@ pub trait Game: Query {
     /// and how many, all put in one simultaneous placement, one batch of events (CR 603.2c), the replacement effects of
     /// each player's applied in APNAP order as for any counters put together (CR 616.1).
     fn give_rad_together(&mut self, gifts: &[(PlayerId, u32)]);
+    /// `player` gets counters of several kinds at once (CR 122.1): each kind of `counters` with how many, all one
+    /// placement - one event for the replacement effects of counters put on a player (CR 614.1a), which change each kind's own
+    /// number, and one batch of events (CR 603.2c). What "double the number of each kind of counter you have" puts (CR 701.10e).
+    fn give_player_counters(&mut self, player: PlayerId, counters: &[(PlayerCounter, u32)]);
     /// `player` removes `amount` counters of `kind` from themselves, or loses them (CR 122.1): as many as they have, if
     /// fewer ("target player loses all rad counters", Survivor's Med Kit; Leeches' poison). How many came off. Not paying
     /// energy, which is a cost's (`change_energy`).
