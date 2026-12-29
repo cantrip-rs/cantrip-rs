@@ -1,0 +1,41 @@
+# Glademuse, creature {2}{G}: "Whenever a player casts a spell, if it's not their turn, that player draws a card." Bot1 casts
+# Glademuse on turn 3 with Black Lotus (GGG) and then casts Headstone on Bot2's turn 6, with Swamp and Island, targeting the Black
+# Lotus in their graveyard. It is not Bot1's turn, so Bot1 draws from Glademuse. Library: 21 cards, 7 opening, natural draws on
+# turns 3 and 5, and Glademuse's draw on turn 6 leave 11.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Island
+Glademuse
+Headstone
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glademuse.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Headstone.Cast(Bot1.Graveyard.Black Lotus)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Headstone
+Bot1.Library.Count = 11
