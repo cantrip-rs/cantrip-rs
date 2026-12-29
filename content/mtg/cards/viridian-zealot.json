@@ -1,0 +1,8 @@
+{
+  "name": "Viridian Zealot",
+  "manaCost": "{G}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{1}{G}, Sacrifice this creature: Destroy target artifact or enchantment."
+}
