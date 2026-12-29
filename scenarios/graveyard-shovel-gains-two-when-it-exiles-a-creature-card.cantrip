@@ -1,0 +1,47 @@
+# Graveyard Shovel ({2}) cast on turn 5. On turn 7 Bot1 activates it targeting itself ({2}, {T}); its graveyard holds Memnite (killed
+# by Bot1's own Lightning Bolt on turn 3) and Lightning Bolt, and Bot1 chooses Memnite to exile. It is a creature card, so Bot1 gains 2 (20 -> 22).
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Graveyard Shovel
+Island x3
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Graveyard Shovel.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Graveyard Shovel.Activate(Bot1)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 22
+Bot1.Graveyard = Lightning Bolt
