@@ -1,0 +1,41 @@
+# Hard Cover on Ornithopter (cast on turn 1, so it can tap by turn 3): the Aura gives +0/+2 and the granted "{T}: Draw a card, then discard
+# a card" (CR 613.1f, 613.4c). On turn 3 the creature taps, Bot1 draws the Island from the top of the library and discards a Plains
+# (the discard happens on resolution, so it is chosen after the draw).
+
+[Bot1 Deck]
+Island
+Hard Cover
+Ornithopter
+Plains
+Island
+Plains
+Plains
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hard Cover.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ornithopter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Hard Cover.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Graveyard = Plains
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 9
