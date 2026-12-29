@@ -1,0 +1,6 @@
+{
+  "name": "You Are Already Dead",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature that was dealt damage this turn.\nDraw a card."
+}

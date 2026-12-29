@@ -1,0 +1,29 @@
+# You Are Already Dead needs a creature that was dealt damage this turn (CR 115.1, 120.2): Bot2's undamaged Ornithopter is refused as its target,
+# so the spell is not cast, and Bot2's Ornithopter survives.
+
+[Bot1 Deck]
+You Are Already Dead
+Swamp
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Forest x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.You Are Already Dead.Cast(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard.Count = 0
