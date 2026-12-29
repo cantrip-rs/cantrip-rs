@@ -1,0 +1,61 @@
+# Gandalf the Grey, "It doesn't matter who has chosen any particular mode." (2023-06-16). Bot1 has chosen the 3 damage. Bot2
+# takes Gandalf with Control Magic, which triggers nothing for Bot1's Gandalf, and casts Shock: the damage isn't offered to
+# Bot2, who chooses the library. Gandalf goes on top of the library of Bot1, its owner, and Bot1 draws it.
+
+[Bot1 Deck]
+Gleemox x5
+Gandalf the Grey
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Control Magic
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Gandalf the Grey.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Modes(3 damage to each opponent)
+[T4 Bot2.Main1]
+? Bot2.Life = 15
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Gandalf the Grey)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Gandalf the Grey.Power = 3
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+! Bot2.Modes(3 damage to each opponent)
+Bot2.Modes(top of its owner's library)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 4
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Gandalf the Grey.Power = 3
+Bot1.Life = 18
