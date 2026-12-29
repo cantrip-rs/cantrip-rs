@@ -1,0 +1,62 @@
+# Memnite attacks as a 4/4 on turn 3 and doesn't untap on turn 5. In that upkeep Bot1 pays, so Memnite untaps and gets a menace counter; on turn 7
+# it pays the last energy for a trample counter. On turn 9 it has none, one short, isn't asked, and Memnite stays tapped.
+
+[Bot1 Deck]
+Black Lotus
+T-45 Power Armor
+Sol Ring
+Mox Ruby
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.T-45 Power Armor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.T-45 Power Armor.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.T-45 Power Armor.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Accept
+Bot1.Modes(menace)
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Counters.Menace = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Modes(trample)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Energy = 0
+Bot2.Life = 8
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Memnite.Counters.Menace = 1
+Bot1.Battlefield.Memnite.Counters.Trample = 1
