@@ -1,0 +1,11 @@
+{
+  "name": "Lita, Mechanical Engineer",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Artifact Creature — Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\nAt the beginning of your end step, untap each other artifact creature you control.\n{3}{W}, {T}: Create a 5/5 colorless Vehicle artifact token named Zeppelin with flying and crew 3. (It has \"Tap any number of creatures you control with total power 3 or more: This token becomes an artifact creature until end of turn.\")",
+  "keywords": [
+    "Vigilance"
+  ]
+}
