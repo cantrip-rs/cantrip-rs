@@ -1,0 +1,64 @@
+# Temperamental Oozewagg {3}{G} is on the battlefield from turn 7 (cast with four Forests). Bot2 casts Skitter Eel {3}{U} on turn 8 with four
+# Islands, and on turn 10 pays its adapt {2}{U} with three of five Islands, so Bot2's Skitter Eel has two +1/+1 counters and is a modified
+# creature (CR 700.9).
+# The Oozewagg's "Modified creatures you control have trample" (CR 613.1f) applies only to Bot1's creatures: the Eel has no keywords.
+
+[Bot1 Deck]
+Temperamental Oozewagg
+Forest
+Forest
+Forest
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Skitter Eel
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Temperamental Oozewagg.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Skitter Eel.Cast
+Bot1.Pass
+? Stack.Count = 0
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Skitter Eel.Activate(Ability: Adapt)
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Skitter Eel.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Skitter Eel.Keywords = (absent)
