@@ -1,0 +1,72 @@
+# Thraben Charm: with two creatures of Bot1's (Bot2's two count for nothing) the first mode deals 4 damage to Mahamoti
+# Djinn; the second destroys Bot2's Glorious Anthem; the third exiles both players' graveyards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Black Lotus
+Grizzly Bears
+Memnite
+Thraben Charm
+Thraben Charm
+Thraben Charm
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mahamoti Djinn
+Glorious Anthem
+Memnite
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mahamoti Djinn.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Thraben Charm.Cast
+Bot1.Modes(1)
+Bot1.Target(Mahamoti Djinn)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mahamoti Djinn.Damage = 4
+Bot1.Hand.Thraben Charm.Cast
+Bot1.Modes(2)
+Bot1.Target(Glorious Anthem)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Thraben Charm.Cast
+Bot1.Modes(3)
+Bot1.Target(Bot1; Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Glorious Anthem = (absent)
+Bot1.Graveyard = Thraben Charm
+Bot2.Graveyard =

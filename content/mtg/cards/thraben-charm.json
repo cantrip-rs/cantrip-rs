@@ -1,0 +1,6 @@
+{
+  "name": "Thraben Charm",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Thraben Charm deals damage equal to twice the number of creatures you control to target creature.\n• Destroy target enchantment.\n• Exile any number of target players' graveyards."
+}
