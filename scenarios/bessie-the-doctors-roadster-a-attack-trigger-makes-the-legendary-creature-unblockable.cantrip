@@ -1,0 +1,70 @@
+# Bessie, the Doctor's Roadster (cost 2, 3/4 haste, Crew 2; "Whenever Bessie attacks, another target legendary creature can't be
+# blocked this turn"): Basri, Tomorrow's Champion (legendary 2/2) and Juggernaut come down on turn 1. On turn 3 Bessie is cast and,
+# having haste, crews with Juggernaut and attacks with Basri. The attack trigger targets Basri, so Bot2's Hired Blade (power 3) is
+# refused as Basri's blocker but may block Bessie. Basri's 2 damage goes through: Bot2 goes from 20 to 18 (CR 509.1b, 603.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Basri, Tomorrow's Champion
+Juggernaut
+Bessie, the Doctor's Roadster
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Hired Blade
+Ornithopter x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Basri, Tomorrow's Champion.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hired Blade.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bessie, the Doctor's Roadster.Cast
+Bot1.Battlefield.Bessie, the Doctor's Roadster.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Bessie, the Doctor's Roadster; Basri, Tomorrow's Champion > Bot2)
+! Bot2.Block(Hired Blade > Basri, Tomorrow's Champion)
+Bot2.Block(Hired Blade > Bessie, the Doctor's Roadster)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
