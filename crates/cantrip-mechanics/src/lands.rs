@@ -133,6 +133,23 @@ pub fn you_control_no_land_type<const LAND: u16>(q: &dyn Query, asker: &Asker) -
     !controls_land_type(q, asker.controller, word(q, asker.source, LAND))
 }
 
+/// "If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't,
+/// put it into its owner's graveyard." (CR 614.1a, 614.12a): no "may". The two lands are what putting it onto the battlefield
+/// takes, a cost, which can't be paid in part (CR 118.3): a player with fewer than two untapped lands they can sacrifice sacrifices
+/// none, and it goes to the graveyard (the owner's ruling, 2026-12-29). Lotus Vale and Scorched Ruins print it.
+pub fn enters_if_you_sacrifice_two_untapped_lands(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let player = entering.controller;
+    let lands: Vec<ObjectId> = g
+        .permanents_of(player)
+        .into_iter()
+        .filter(|&id| g.chars(id).is(CardType::Land) && !g.obj(id).tapped && g.can_sacrifice(player, id))
+        .collect();
+    if lands.len() < 2 || crate::sacrifice_one_of(g, player, entering.object, 2, lands)?.permanents().len() < 2 {
+        entering.instead = Some(Zone::graveyard(g.obj(entering.object).owner));
+    }
+    Ok(())
+}
+
 /// "This land enters tapped. As it enters, choose a color." (CR 614.1c-d, 614.12a): both as it enters, the color kept on the
 /// permanent (CR 607.2d). Sunken Citadel and Valgavoth's Lair print it.
 pub fn enters_tapped_choosing_a_color(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
