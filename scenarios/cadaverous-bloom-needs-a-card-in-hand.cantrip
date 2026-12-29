@@ -1,0 +1,38 @@
+# Cadaverous Bloom's cost is a card exiled from hand (CR 118.3): on turn 1 Bot1 has cast its whole hand, and the Bloom can't be
+# activated. On turn 3 the card Bot1 draws for the turn, an Island, pays it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Cadaverous Bloom
+Memnite x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cadaverous Bloom.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Cadaverous Bloom.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cadaverous Bloom.Activate
+Bot1.Choose(Island)
+Bot1.Modes(Add {B}{B})
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Exile = Island
+Bot1.Hand.Count = 0
