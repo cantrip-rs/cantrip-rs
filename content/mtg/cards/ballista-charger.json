@@ -1,0 +1,8 @@
+{
+  "name": "Ballista Charger",
+  "manaCost": "{5}",
+  "type": "Artifact — Vehicle",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Whenever this Vehicle attacks, it deals 1 damage to any target.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)"
+}
