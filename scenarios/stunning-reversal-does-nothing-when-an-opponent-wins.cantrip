@@ -1,0 +1,46 @@
+# Bot2's library is empty and it has Laboratory Maniac. On turn 2 Bot1 casts Stunning Reversal, and then Bot2 draws
+# for Vision Skeins and wins the game: a player who wins doesn't make Bot1 "lose" as an event to replace (CR 104.2b).
+
+[Bot1 Deck]
+Black Lotus x2
+Stunning Reversal
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Laboratory Maniac
+Vision Skeins
+Island x4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Laboratory Maniac.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Vision Skeins.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Stunning Reversal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Result = Bot2 won
+Bot1.Life = 20

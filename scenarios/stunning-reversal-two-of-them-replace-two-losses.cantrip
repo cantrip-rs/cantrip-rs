@@ -1,0 +1,59 @@
+# Bot1 has 3 life and casts two Stunning Reversals. One applies to the loss after the first Lightning Bolt and the
+# other is kept for the next: after the second Bolt Bot1 has drawn fourteen cards and has 1 life.
+
+[Bot1 Deck]
+Black Lotus x3
+Stunning Reversal x2
+Lightning Bolt
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Stunning Reversal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Stunning Reversal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Stunning Reversal)
+? Bot1.Life = 1
+? Bot1.Hand.Count = 7
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 1
+Bot1.Hand.Count = 12

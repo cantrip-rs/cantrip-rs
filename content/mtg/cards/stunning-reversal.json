@@ -1,0 +1,6 @@
+{
+  "name": "Stunning Reversal",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.\nExile Stunning Reversal."
+}
