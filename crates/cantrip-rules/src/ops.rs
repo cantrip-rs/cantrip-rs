@@ -100,8 +100,8 @@ pub struct Moving {
     pub flashback: bool,
     pub exile_instead: ExileInsteads,
     /// A spell countered by an instruction that puts it elsewhere instead of its owner's graveyard (`ZoneChange::countered_to`):
-    /// set by `resolve::counter_to`, whose move is to the graveyard.
-    pub countered_to: Option<CounterTo>,
+    /// set by `resolve::counter_to` and `resolve::counter_onto_battlefield`, whose move is to the graveyard.
+    pub countered_to: Option<CounteredTo>,
     /// A spell resolving, the rules' own "instead of putting it into its owner's graveyard as it resolves" that it is subject
     /// to (`ZoneChange::adventure`, `omen`, `rebound`): set by `resolve::leave_stack`.
     pub adventure: bool,
@@ -3594,6 +3594,59 @@ fn players_in_turn(cx: &mut Cx, moving: Vec<ObjectId>, reason: ZoneReason, moves
                     Err(stop)
                 }
             }
+        }), |done| done.is_ok())
+    })
+}
+
+/// The countered spell of `moving` leaves the stack for its owner's graveyard, or for the battlefield under `player`'s control
+/// as the counterspell's "instead" says (`ZoneChange::countered_to`), which applies before any other replacement (CR 614.15, 616.1a).
+///
+/// The card then enters as one an effect puts there, not as the spell resolving: it is a new object with no memory of the
+/// spell (CR 400.7) - not cast, not kicked, X is 0, face up - so it is put onto the battlefield as a row of its own. The spell
+/// ceases to exist as it last was, and nothing links the two (`Obj::became`), as nothing in CR 400.7a-m does. What modifies how
+/// it enters is worked out for that object (CR 614.12); a card that can't enter goes to its owner's graveyard after all.
+pub(crate) fn countered_onto_battlefield(cx: &mut Cx, moving: Moving, player: PlayerId) -> R<()> {
+    cx.one_event(|cx| {
+        cx.instruction(|cx| replace::event(cx, |cx| {
+            let (moving, proposed) = moving_proposal(cx, moving, ZoneReason::Counter);
+            let change = cx.working_out(|cx| replace::zone_change(cx, proposed));
+            if !live(cx.s(), moving.id) {
+                return Ok(());
+            }
+            if !change.to.is(ZoneKind::Battlefield) {
+                let judged = vec![Judged { id: moving.id, entering: None, change: Some(change) }];
+                move_together_in_event(cx, &[moving], ZoneReason::Counter, Alongside { judged, ..Alongside::default() });
+                return Ok(());
+            }
+            let old = cx.s().obj(moving.id).clone();
+            if old.face_down {
+                // CR 708.9.
+                reveal_before_ceasing(cx, vec![(old.owner, moving.id)]);
+            }
+            cease_to_exist(cx, Zone::STACK, moving.id);
+            let mut card = Obj::new(old.card, old.owner, Zone::STACK);
+            card.commander = old.commander;
+            card.commander_id = old.commander_id;
+            let card = cx.st().push_obj(card);
+            cx.st().zone_push(Zone::STACK, card);
+            let mut moves = match cx.working_out(|cx| entries_into(cx, Vec::new(), &[(card, player, false)], &[], None, None, &[], &[])) {
+                Ok(moves) => moves,
+                Err(stop) => {
+                    // A question with no answer yet leaves the run to be redone with it.
+                    replace::event_stopped(cx);
+                    return Err(stop);
+                }
+            };
+            // The spell's own "exile it instead" is of the card leaving the stack, wherever it goes.
+            for entry in &mut moves {
+                (entry.flashback, entry.exile_instead) = (moving.flashback, moving.exile_instead);
+            }
+            move_together_in_event(cx, &moves, ZoneReason::Other, Alongside::default());
+            if live(cx.s(), card) && cx.s().obj(card).zone.is(ZoneKind::Stack) {
+                let graveyard = Moving { flashback: moving.flashback, exile_instead: moving.exile_instead, ..Moving::to(card, Zone::graveyard(old.owner)) };
+                move_together_in_event(cx, &[graveyard], ZoneReason::Counter, Alongside::default());
+            }
+            Ok(())
         }), |done| done.is_ok())
     })
 }

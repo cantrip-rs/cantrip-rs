@@ -3166,6 +3166,11 @@ pub trait Game: Query {
     /// owner's hand, the top or bottom of their library, or exile (CR 701.6a). The "instead" is a self-replacement
     /// effect of the move to the graveyard, applied before the spell's own replacements and any other (CR 614.15, 616.1a).
     fn counter_to(&mut self, spell: ObjectId, to: CounterTo);
+    /// Counters a spell with "if [it] is countered this way, put that card onto the battlefield under your control instead of into
+    /// its owner's graveyard" (CR 701.6a), "your" being `player`'s. The "instead" is a self-replacement effect of the move to the
+    /// graveyard, as `counter_to`'s is (CR 614.15, 616.1a). The card enters as one an effect puts onto the battlefield, never as a
+    /// spell that was cast (CR 400.7, 614.12); one that can't enter is put into the graveyard. Desertion prints it.
+    fn counter_onto_battlefield(&mut self, spell: ObjectId, player: PlayerId) -> Result<(), Suspend>;
     /// A spell on the stack changes controllers (CR 112.2): it resolves for `player`, and "you" in it means them. Its
     /// targets, modes and X stay as they were chosen.
     fn change_controller(&mut self, spell: ObjectId, player: PlayerId);

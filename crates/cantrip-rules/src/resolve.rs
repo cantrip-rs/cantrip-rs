@@ -1292,8 +1292,29 @@ pub fn counter_to(cx: &mut Cx, spell: ObjectId, to: CounterTo) {
         ops::copies_leave_the_stack(cx, &[item.object]);
         return;
     }
-    let moving = ops::Moving { countered_to: Some(to), ..ops::Moving::to(item.object, Zone::graveyard(obj.owner)) };
+    let moving = ops::Moving { countered_to: Some(CounteredTo::Zone(to)), ..ops::Moving::to(item.object, Zone::graveyard(obj.owner)) };
     ops::move_together(cx, &[its_own_exile(cx, &item, moving, ZoneReason::Counter)], ZoneReason::Counter);
+}
+
+/// Counters a spell (CR 701.6) with "if [it] is countered this way, put that card onto the battlefield under your control
+/// instead of into its owner's graveyard" (Desertion): a self-replacement effect of its move to the graveyard, as `counter_to`'s
+/// is (CR 614.15, 616.1a). A spell that can't be countered stays, and a copy of a spell ceases to exist (CR 707.10a).
+pub fn counter_onto_battlefield(cx: &mut Cx, spell: ObjectId, player: PlayerId) -> R<()> {
+    let Some(at) = cx.s().stack.iter().position(|i| i.kind == StackKind::Spell && i.object == spell) else {
+        return Ok(());
+    };
+    if !can_be_countered(cx, spell) {
+        return Ok(());
+    }
+    cx.emit(Event::Countered { spell });
+    let item = cx.st().stack_remove(at);
+    let obj = cx.s().obj(item.object).clone();
+    if obj.card_copy {
+        ops::copies_leave_the_stack(cx, &[item.object]);
+        return Ok(());
+    }
+    let moving = ops::Moving { countered_to: Some(CounteredTo::Battlefield(player)), ..ops::Moving::to(item.object, Zone::graveyard(obj.owner)) };
+    ops::countered_onto_battlefield(cx, its_own_exile(cx, &item, moving, ZoneReason::Counter), player)
 }
 
 /// A spell leaves the stack without being countered (CR 400.3): "return target spell to its owner's hand" (Sink

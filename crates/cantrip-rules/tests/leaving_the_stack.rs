@@ -28,6 +28,8 @@ static ARTIFACT: CardDef = CardDef { name: "Leave Artifact", types: TypeSet::of(
 
 static FLASHBACK_WAY: WayDef = cantrip_api::way(Cost::mana(ManaCost::ZERO), ZoneKind::Graveyard, "Flashback {0}").exile_after();
 
+static FLASHBACK_ARTIFACT: CardDef = CardDef { name: "Leave Flashback Artifact", ways: &[FLASHBACK_WAY], ..ARTIFACT };
+
 static FLASHBACK_INSTANT: CardDef = CardDef { name: "Leave Flashback Instant", ways: &[FLASHBACK_WAY], ..INSTANT };
 
 /// The first card of its controller's graveyard, cast for nothing on the terms `exile_instead` says, then sent off the stack
@@ -74,6 +76,23 @@ fn cast_and_plot(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), 
     cast_then(g, item, ExileInstead::Plot, None, false)
 }
 
+/// The first card of its controller's graveyard cast for nothing, then countered with "put that card onto the battlefield under
+/// your control instead of into its owner's graveyard".
+fn counter_onto_battlefield(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(&card) = g.state().zone(Zone::graveyard(item.controller)).first() else { return Ok(()) };
+    g.cast_during_resolution_as(card, CastTerms { instead: Some(ManaCost::ZERO), ..CastTerms::default() })?;
+    let Some(spell) = g.state().stack.last().map(|i| i.object).filter(|&s| s != item.object) else { return Ok(()) };
+    g.counter_onto_battlefield(spell, item.controller)
+}
+
+/// The spell it was cast in response to, countered the same way.
+fn counter_first_onto_battlefield(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    match g.state().stack.first().map(|i| i.object).filter(|&s| s != item.object) {
+        Some(spell) => g.counter_onto_battlefield(spell, item.controller),
+        None => Ok(()),
+    }
+}
+
 macro_rules! stager {
     ($name:literal, $effect:ident) => {
         CardDef { name: $name, cost: ManaCost::ZERO, spell: Some(SpellDef { targets: &[], effect: $effect }), ..INSTANT }
@@ -85,6 +104,8 @@ static CAST_AND_PLOT: CardDef = stager!("Leave Cast And Plot", cast_and_plot);
 static COUNTER_INSTANT_OR_SORCERY: CardDef = stager!("Leave Counter Instant Or Sorcery", counter_instant_or_sorcery);
 static BOUNCE_ANY: CardDef = stager!("Leave Bounce Any", bounce_any);
 static BOTTOM_ANY: CardDef = stager!("Leave Bottom Any", bottom_any);
+static COUNTER_ONTO_BATTLEFIELD: CardDef = stager!("Leave Counter Onto Battlefield", counter_onto_battlefield);
+static COUNTER_FIRST_ONTO_BATTLEFIELD: CardDef = stager!("Leave Counter First Onto Battlefield", counter_first_onto_battlefield);
 static COUNTER_FIRST: CardDef = stager!("Leave Counter First", counter_first);
 
 /// "If a card would be put into a graveyard from anywhere, put it on the bottom of its owner's library instead" (Wheel of
@@ -149,6 +170,9 @@ fn table() -> &'static CardTable {
             &INSTANT,
             &ARTIFACT,
             &FLASHBACK_INSTANT,
+            &FLASHBACK_ARTIFACT,
+            &COUNTER_ONTO_BATTLEFIELD,
+            &COUNTER_FIRST_ONTO_BATTLEFIELD,
             &COUNTER_ANY,
             &COUNTER_INSTANT_OR_SORCERY,
             &BOUNCE_ANY,
@@ -380,4 +404,56 @@ fn a_spell_exiled_and_plotted_as_it_resolves_is_a_plotted_event_for_its_owner() 
     let exiled = game.state.zone(Zone::exile(ME))[0];
     let plotted: Vec<_> = game.log.iter().filter_map(|r| if let Event::Plotted { card, player } = r.event { Some((card, player)) } else { None }).collect();
     assert_eq!(plotted, vec![(exiled, ME)]);
+}
+
+/// CR 701.6a, 614.1a, 400.7: a spell countered with "put that card onto the battlefield under your control instead of into its
+/// owner's graveyard" is never in the graveyard, and the permanent is a new object, not the one the spell becomes: nothing that
+/// asks of its cast finds one.
+#[test]
+fn a_spell_countered_onto_the_battlefield_is_a_new_object_that_was_not_cast() {
+    let (mut game, stager, _) = setup("Leave Counter Onto Battlefield", "Leave Artifact", false);
+    play(&mut game, stager, |_| 0);
+    assert_eq!(where_is(&game, "Leave Artifact"), ZoneKind::Battlefield);
+    let artifact = table().find("Leave Artifact").unwrap();
+    let countered = game.log.iter().find_map(|r| if let Event::Countered { spell } = r.event { Some(spell) } else { None }).expect("countered");
+    let spell = game.state.obj(countered);
+    assert!(spell.zone == Zone::GONE && spell.became.is_none() && spell.last_known.is_some(), "it ceased to exist as it was");
+    let moves: Vec<_> = game
+        .log
+        .iter()
+        .filter_map(|r| match r.event {
+            Event::ZoneChange { from, to, reason, new, .. } if game.state.obj(new).card == artifact && !to.is(ZoneKind::Stack) => Some((from.kind(), to.kind(), reason)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(moves, vec![(ZoneKind::Stack, ZoneKind::Battlefield, ZoneReason::Other)]);
+}
+
+/// CR 304.4, 400.4a: an instant card can't enter the battlefield, whatever the counterspell says: it goes to the graveyard.
+#[test]
+fn an_instant_countered_onto_the_battlefield_goes_to_the_graveyard() {
+    let (mut game, stager, _) = setup("Leave Counter Onto Battlefield", "Leave Instant", false);
+    play(&mut game, stager, |_| 0);
+    assert_eq!(where_is(&game, "Leave Instant"), ZoneKind::Graveyard);
+    assert!(game.state.zone(Zone::STACK).is_empty(), "nothing is left on the stack");
+}
+
+/// CR 614.15, 616.1a: the counterspell's "instead" is a self-replacement effect, applied before the other replacements of the move
+/// to the graveyard, which then has none left to replace: nobody is asked for an order.
+#[test]
+fn onto_the_battlefield_applies_before_the_other_replacements() {
+    let (mut game, stager, _) = setup("Leave Counter Onto Battlefield", "Leave Artifact", true);
+    let asked = play(&mut game, stager, |_| 0);
+    assert!(asked.is_empty(), "no order is asked: {asked:?}");
+    assert_eq!(where_is(&game, "Leave Artifact"), ZoneKind::Battlefield);
+}
+
+/// CR 702.34a: flashback exiles the card instead of putting it anywhere else as it leaves the stack, the battlefield included.
+#[test]
+fn a_flashback_spell_countered_onto_the_battlefield_is_exiled() {
+    let (mut game, stager, _) = setup("Leave Counter First Onto Battlefield", "Leave Flashback Artifact", false);
+    flash_back(&mut game);
+    let asked = play(&mut game, stager, |_| 0);
+    assert!(asked.is_empty(), "no order is asked: {asked:?}");
+    assert_eq!(where_is(&game, "Leave Flashback Artifact"), ZoneKind::Exile);
 }
