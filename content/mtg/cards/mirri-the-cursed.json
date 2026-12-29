@@ -1,0 +1,13 @@
+{
+  "name": "Mirri the Cursed",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Vampire Cat",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying, first strike, haste\nWhenever Mirri deals combat damage to a creature, put a +1/+1 counter on Mirri.",
+  "keywords": [
+    "Flying",
+    "FirstStrike",
+    "Haste"
+  ]
+}

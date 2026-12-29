@@ -1,0 +1,41 @@
+# Mirri the Cursed (3/2 flying, first strike, haste) attacks the turn it is cast. Bot2's Ornithopter (0/2 flying) blocks it; its
+# first-strike damage kills the Ornithopter, and that combat damage to a creature puts a +1/+1 counter on Mirri (CR 510.2).
+
+[Bot1 Deck]
+Mirri the Cursed
+Black Lotus
+Mox Pearl
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mirri the Cursed.Cast
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mirri the Cursed > Bot2)
+? Turn = 3
+Bot2.Block(Ornithopter > Mirri the Cursed)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirri the Cursed.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Mirri the Cursed.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mirri the Cursed.Power = 4
+Bot1.Battlefield.Mirri the Cursed.Toughness = 3

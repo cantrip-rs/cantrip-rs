@@ -1,0 +1,47 @@
+# Mirri the Cursed (3/2): its first-strike damage and its trigger come before damage without first strike (CR 510.4, and an official
+# ruling). Bot2's Giant Spider (2/4, reach) blocks it on turn 3: Mirri deals 3, gets its counter and is a 4/3, and only then takes the
+# Spider's 2, which it survives. The Spider survives the 3 as well.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Mirri the Cursed
+Swamp x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Forest
+Giant Spider
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Giant Spider.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mirri the Cursed.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mirri the Cursed > Bot2)
+Bot2.Block(Giant Spider > Mirri the Cursed)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Giant Spider.Damage = 3
+Bot1.Battlefield.Mirri the Cursed.Damage = 2
+Bot1.Battlefield.Mirri the Cursed.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mirri the Cursed.Power = 4
+Bot1.Battlefield.Mirri the Cursed.Toughness = 3
