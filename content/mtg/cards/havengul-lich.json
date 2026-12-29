@@ -1,0 +1,8 @@
+{
+  "name": "Havengul Lich",
+  "manaCost": "{3}{U}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{1}: You may cast target creature card in a graveyard this turn. When you cast it this turn, this creature gains all activated abilities of that card until end of turn."
+}

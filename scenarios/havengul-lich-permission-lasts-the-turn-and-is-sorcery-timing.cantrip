@@ -1,0 +1,47 @@
+# Havengul Lich changes the zone a creature card may be cast from, not the timing (the ruling): activated in the upkeep, the
+# Memnite is not castable there. It is not cast this turn, so on the next turn it isn't castable either.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Havengul Lich
+Memnite
+Murder
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Havengul Lich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Havengul Lich.Activate(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Memnite.Cast
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Memnite.Cast
+
+[Expect]
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Havengul Lich.Power = 4
