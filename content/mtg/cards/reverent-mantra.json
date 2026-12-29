@@ -1,0 +1,6 @@
+{
+  "name": "Reverent Mantra",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "You may exile a white card from your hand rather than pay this spell's mana cost.\nChoose a color. All creatures gain protection from the chosen color until end of turn."
+}

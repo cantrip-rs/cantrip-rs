@@ -1,0 +1,56 @@
+# Reverent Mantra cast by exiling a white card: with no other white card in hand the alternative cost is not offered (the Mantra
+# can't pay for itself). Black chosen on resolution: every creature, both players', gains protection from black until end of
+# turn, and the black Aura on Bot1's Grizzly Bears falls off (CR 702.16c). A creature cast later gains nothing (CR 611.2c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Reverent Mantra
+Unholy Strength
+Mox Emerald
+Memnite
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Reverent Mantra.Cast(Ability: Exile; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Reverent Mantra.Cast(Ability: Exile)
+Bot1.Choose(Savannah Lions)
+? Exile = Savannah Lions
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Bot1.Battlefield.Grizzly Bears.ProtectionFrom = Black
+? Bot2.Battlefield.Memnite.ProtectionFrom = Black
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Unholy Strength = (absent)
+Bot2.Battlefield.Memnite.ProtectionFrom = (absent)
