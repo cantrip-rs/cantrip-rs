@@ -1,0 +1,34 @@
+# Arcanum Wings: "You may exchange" (CR 702.65a). Bot1 activates aura swap with a Holy Strength in hand and declines.
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Arcanum Wings
+Holy Strength
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Arcanum Wings.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arcanum Wings.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Arcanum Wings.AttachedTo = Memnite
+Bot1.Hand = Holy Strength

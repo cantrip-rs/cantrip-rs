@@ -1,0 +1,40 @@
+# Arcanum Wings on Bot2's Memnite: the Aura card that enters is attached to the creature the Wings enchanted, under Bot1's
+# control. Bot1 swaps in Control Magic and gains control of the Memnite.
+
+[Bot1 Deck]
+Gleemox x5
+Arcanum Wings
+Control Magic
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Arcanum Wings.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Flying
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arcanum Wings.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Control Magic)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Control Magic.AttachedTo = Memnite
+Bot1.Hand = Island; Arcanum Wings
