@@ -1,0 +1,47 @@
+# Five Lightning Bolts are on the stack: Katara's Reversal may target four and not five. The four are countered and the fifth
+# deals its 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Katara's Reversal
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Lightning Bolt x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Katara's Reversal.Cast
+! Bot1.Target(Stack.Lightning Bolt#1; Stack.Lightning Bolt#2; Stack.Lightning Bolt#3; Stack.Lightning Bolt#4; Stack.Lightning Bolt#5)
+Bot1.Target(Stack.Lightning Bolt#1; Stack.Lightning Bolt#2; Stack.Lightning Bolt#3; Stack.Lightning Bolt#4)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard.Count = 7
