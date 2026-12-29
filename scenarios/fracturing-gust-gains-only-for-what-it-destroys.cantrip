@@ -1,0 +1,41 @@
+# Fracturing Gust cast by Bot1 on turn 3. It destroys Bot1's Ajani's Welcome (an enchantment) and Mox Pearl and Bot2's Memnite, three
+# permanents, so Bot1 gains 6 (20 -> 26). Bot2's Darksteel Citadel is an artifact too, but it is indestructible: it stays and gives no life.
+
+[Bot1 Deck]
+Plains x2
+Mox Pearl
+Black Lotus
+Ajani's Welcome
+Fracturing Gust
+Island x20
+
+[Bot2 Deck]
+Darksteel Citadel
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Fracturing Gust.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 26
+Bot2.Life = 20
+Bot1.Battlefield = Plains; Plains
+Bot2.Battlefield = Darksteel Citadel
+Bot2.Graveyard = Memnite

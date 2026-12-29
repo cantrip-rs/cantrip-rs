@@ -1,0 +1,40 @@
+# Fracturing Gust (CR 701.8a, 119.3) cast by Bot1 on turn 9 with no artifact or enchantment on any battlefield: nothing is destroyed,
+# so no life is gained; both players stay at 20 and Fracturing Gust goes to Bot1's graveyard. Five lands: three Plains (hybrid {G/W}) and two Islands.
+
+[Bot1 Deck]
+Plains x3
+Island x3
+Fracturing Gust
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Fracturing Gust.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Fracturing Gust
