@@ -1,0 +1,62 @@
+# Elvish Lyrist: "{G}, {T}, Sacrifice this creature: Destroy target enchantment." Bot2's Mox Pearl is an artifact, not an enchantment, so the
+# ability is refused as a target. The same turn, the ability aimed at Arcane Laboratory resolves: the Forest pays {G}, the enchantment is
+# destroyed, and Elvish Lyrist is sacrificed. Bot2's Mox Pearl is still on the battlefield. CR 115.1, 602.2.
+
+[Bot1 Deck]
+Elvish Lyrist
+Forest x20
+
+[Bot2 Deck]
+Arcane Laboratory
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Lyrist.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Arcane Laboratory.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Elvish Lyrist.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Elvish Lyrist.Activate(Bot2.Battlefield.Arcane Laboratory)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Arcane Laboratory
+Bot2.Battlefield.Count = 3
+Bot1.Graveyard.Count = 1
