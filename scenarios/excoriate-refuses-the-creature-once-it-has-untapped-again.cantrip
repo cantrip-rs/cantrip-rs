@@ -1,0 +1,47 @@
+# Excoriate needs the creature tapped now: Bot2's Darksteel Myr attacks on turn 4 only, so on turn 7 (after Bot2's untap step
+# on turn 6) it is untapped and Excoriate refuses it, with four Plains to pay {3}{W}. The Myr is not exiled.
+
+[Bot1 Deck]
+Plains
+Excoriate
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Darksteel Myr
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Darksteel Myr)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot2.Battlefield.Darksteel Myr.Tapped = false
+! Bot1.Hand.Excoriate.Cast(Bot2.Battlefield.Darksteel Myr)
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot2.Battlefield.Darksteel Myr.Tapped = false
