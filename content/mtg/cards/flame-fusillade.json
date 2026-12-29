@@ -1,0 +1,6 @@
+{
+  "name": "Flame Fusillade",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Until end of turn, permanents you control gain \"{T}: This permanent deals 1 damage to any target.\""
+}
