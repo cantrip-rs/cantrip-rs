@@ -1,0 +1,42 @@
+# Halberdier and the Electromancer block Darksteel Myr. Halberdier's first strike deals it 2 excess damage, then the Electromancer deals it 2
+# more: two events, four energy (CR 120.10, 510.4).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Overclocked Electromancer
+Halberdier
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Overclocked Electromancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Halberdier.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Darksteel Myr > Bot1)
+Bot1.Block(Halberdier > Darksteel Myr; Overclocked Electromancer > Darksteel Myr)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Energy = 4

@@ -1,0 +1,56 @@
+# After Shock's 1 excess damage Grapeshot and its two storm copies, resolving in a row, deal Darksteel Myr 1 excess damage each: three events
+# of three sources (CR 702.40a, 707.10). With the Electromancer's own 4 it makes eight energy (CR 120.10).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Overclocked Electromancer
+Black Lotus
+Shock
+Grapeshot
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Overclocked Electromancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grapeshot.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Target(Bot2.Battlefield.Darksteel Myr)
+Bot1.Target(Bot2.Battlefield.Darksteel Myr)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Overclocked Electromancer > Bot2)
+Bot2.Block(Darksteel Myr > Overclocked Electromancer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 8

@@ -1,0 +1,8 @@
+{
+  "name": "Overclocked Electromancer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Lizard Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of combat on your turn, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on this creature.\nWhenever this creature attacks, double its power until end of turn.\nWhenever this creature deals combat damage to a creature, if that creature was dealt excess damage this turn, you get X {E}, where X is that excess damage."
+}
