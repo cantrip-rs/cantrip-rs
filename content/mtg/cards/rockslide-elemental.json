@@ -1,0 +1,11 @@
+{
+  "name": "Rockslide Elemental",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "First strike\nWhenever another creature dies, you may put a +1/+1 counter on this creature.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

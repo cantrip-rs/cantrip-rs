@@ -1,0 +1,62 @@
+# Rockslide Elemental (1/1, first strike) is cast on turn 5 and attacks on turn 7. Bot2's Memnite (1/1) blocks. First strike damage kills the
+# Memnite before it can strike back, so the Elemental survives. Its "another creature dies" trigger asks Bot1, and Bot1 declines: no counter.
+
+[Bot1 Deck]
+Mountain x3
+Rockslide Elemental
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Rockslide Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Attackers]
+Bot1.Attack(Rockslide Elemental > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Rockslide Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rockslide Elemental.Power = 1
+Bot1.Battlefield.Rockslide Elemental.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Stack.Count = 0
