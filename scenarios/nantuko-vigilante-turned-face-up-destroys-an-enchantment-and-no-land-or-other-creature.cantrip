@@ -1,0 +1,43 @@
+# CR 603.3d, 708.8. Nantuko Vigilante's trigger targets an artifact or an enchantment: Bot2's Plains and the Vigilante
+# itself are refused. Bot1 leaves its own Mox and destroys Bot2's Glorious Anthem.
+
+[Bot1 Deck]
+Nantuko Vigilante
+Black Lotus
+Mox Emerald
+Forest
+Island x16
+
+[Bot2 Deck]
+Glorious Anthem
+Black Lotus
+Plains
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Nantuko Vigilante.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+! Bot1.Target(Bot2.Battlefield.Plains)
+! Bot1.Target(Bot1.Battlefield.Nantuko Vigilante)
+Bot1.Target(Bot2.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Glorious Anthem; Black Lotus
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot2.Battlefield.Plains.Tapped = false
