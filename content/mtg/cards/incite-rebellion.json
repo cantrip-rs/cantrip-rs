@@ -1,0 +1,6 @@
+{
+  "name": "Incite Rebellion",
+  "manaCost": "{4}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "For each player, Incite Rebellion deals damage to that player and each creature that player controls equal to the number of creatures they control."
+}
