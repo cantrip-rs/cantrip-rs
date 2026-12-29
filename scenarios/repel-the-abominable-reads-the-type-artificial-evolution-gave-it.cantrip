@@ -1,0 +1,51 @@
+# Repel the Abominable with "Human" changed to "Elf" by Artificial Evolution while it is on the stack (CR 612.1): the Human
+# Boros Swiftblade deals nothing and Llanowar Elves deal their 1.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 3; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Boros Swiftblade
+Llanowar Elves
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Repel the Abominable
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Boros Swiftblade.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Boros Swiftblade > Bot2; Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Repel the Abominable.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Repel the Abominable)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
