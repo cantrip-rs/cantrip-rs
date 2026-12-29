@@ -1,0 +1,37 @@
+# Trusty Retriever with no artifact or enchantment card in Bot1's graveyard, only a Black Lotus in Bot2's: the second mode has no
+# legal target (CR 700.2a, 603.3c), so Bot1 is not asked for a mode and the trigger puts the counter on the Retriever.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Trusty Retriever
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trusty Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Trusty Retriever.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Black Lotus

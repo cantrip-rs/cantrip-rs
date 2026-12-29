@@ -1,0 +1,35 @@
+# Trusty Retriever: "choose one — ... Return target artifact or enchantment card from your graveyard to your hand." (CR 700.2,
+# 603.3c). Bot1's Black Lotus is in Bot1's graveyard from paying for the Retriever and comes back to Bot1's hand; Bot2's Lotus in
+# Bot2's graveyard is no choice.
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Trusty Retriever
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Trusty Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Return target artifact)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Black Lotus; Plains; Plains; Plains; Plains; Plains
+Bot1.Graveyard =
+Bot2.Graveyard = Black Lotus
+Bot1.Battlefield.Trusty Retriever.Counters.PlusOnePlusOne = (absent)

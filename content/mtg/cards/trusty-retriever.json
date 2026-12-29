@@ -1,0 +1,8 @@
+{
+  "name": "Trusty Retriever",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Dog",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, choose one —\n• Put a +1/+1 counter on this creature.\n• Return target artifact or enchantment card from your graveyard to your hand."
+}
