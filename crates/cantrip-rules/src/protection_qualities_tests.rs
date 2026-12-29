@@ -386,6 +386,8 @@ fn protection_from_spells_of_a_card_type_covers_no_ability_of_such_a_card() {
     let q: &dyn Query = &cx;
     let judged = |source: ObjectId| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1));
     assert!(judged(spell), "an instant spell");
+    let qualities = q.chars(bear).protections_from(&q.chars(spell), q.mana_value(spell), PlayerId(1));
+    assert_eq!(qualities, [ProtectionQuality::SpellType(CardType::Instant as u8)], "CR 702.16h: from instant spells, one ability");
     assert!(!judged(card), "an instant card, as the source of its cycling ability");
     assert!(!judged(creature_spell), "a creature spell");
     assert!(q.chars(bear).has_protection() && !q.chars(lost).has_protection(), "CR 613.1f: it goes with every ability");

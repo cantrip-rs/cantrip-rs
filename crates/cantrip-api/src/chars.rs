@@ -4,7 +4,7 @@ use cantrip_state::*;
 use crate::{CardDef, CardTable, LayerQuery};
 
 /// A quality an object or a player has protection from (CR 702.16a): instances from one quality are redundant (CR 702.16m),
-/// from two qualities two abilities (CR 702.16h). `Type` is a `CardType`'s number.
+/// from two qualities two abilities (CR 702.16h). `Type` and `SpellType` ("from instant spells") are a `CardType`'s number.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ProtectionQuality {
     Everything,
@@ -17,6 +17,7 @@ pub enum ProtectionQuality {
     CreaturesWithout(Subtype),
     ManaValue,
     ColoredSpells,
+    SpellType(u8),
     Multicolored,
     Snow,
     Corrupted,
@@ -620,6 +621,9 @@ impl Chars {
         }
         covers(!self.protection_mana_values.is_empty() && self.protection_mana_values.has(mana_value), Q::ManaValue);
         covers(self.protection_colored_spells && source.spell && !source.colors.is_empty(), Q::ColoredSpells);
+        for t in CardType::ALL {
+            covers(source.spell && self.protection_spell_types.has(t) && source.types.has(t), Q::SpellType(t as u8));
+        }
         covers(self.protection_multicolored && source.colors.iter().count() >= 2, Q::Multicolored);
         covers(self.protection_snow && source.supertypes.snow, Q::Snow);
         covers(self.protection_corrupted && source.corrupted, Q::Corrupted);
