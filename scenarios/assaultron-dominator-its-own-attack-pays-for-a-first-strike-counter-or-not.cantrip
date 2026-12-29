@@ -1,0 +1,31 @@
+# Assaultron Dominator is an artifact creature too. On turn 3 Bot1 declines; on turn 5 it pays for a first strike counter, which stays after the
+# turn.
+
+[Bot1 Deck]
+Black Lotus
+Assaultron Dominator
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Assaultron Dominator.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Assaultron Dominator > Bot2)
+Bot1.Decline
+? Bot1.Energy = 2
+? Bot1.Battlefield.Assaultron Dominator.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Assaultron Dominator > Bot2)
+Bot1.Accept
+Bot1.Modes(first strike)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Life = 16
+Bot1.Battlefield.Assaultron Dominator.Counters.FirstStrike = 1
+Bot1.Battlefield.Assaultron Dominator.Keywords = FirstStrike
