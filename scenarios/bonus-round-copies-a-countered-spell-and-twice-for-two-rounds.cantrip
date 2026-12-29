@@ -1,0 +1,84 @@
+# Bonus Round: a second one is itself copied by the first, so three abilities wait for the rest of the turn (CR 603.7b), each
+# copying Shock. Bot2 counters the Shock with them on the stack, the first of three copies of Counterspell, Bot2's own, doing
+# it; the Shock is copied as it last was there (CR 608.2h), three times: 6 damage.
+
+[Bot1 Deck]
+Black Lotus
+Bonus Round
+Black Lotus
+Bonus Round
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bonus Round.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bonus Round.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Triggers(Bonus Round; Bonus Round; Bonus Round)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Shock)
+Bot1.Triggers(Bonus Round; Bonus Round; Bonus Round)
+? Stack.Count = 8
+Bot2.Pass
+Bot1.Pass
+Bot2.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot2.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard.Count = 5
