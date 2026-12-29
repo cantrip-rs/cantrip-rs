@@ -1,0 +1,8 @@
+{
+  "name": "Lullmage's Familiar",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "{T}: Add {G} or {U}.\nWhenever you cast a kicked spell, you gain 2 life."
+}

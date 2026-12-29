@@ -1,0 +1,45 @@
+# Lullmage's Familiar: "Whenever you cast a kicked spell, you gain 2 life." (CR 603.2, 702.33d). The Familiar costs {1}{G}{U}, paid by
+# Black Lotus ({U}{U}{U}) on turn 3 with the Forest's {G}. On turn 5 Everflowing Chalice is cast with its multikicker paid once: {2}{2}
+# is four mana, paid by Forest, two Islands and the Familiar's own tap. The kicked cast triggers the Familiar: 20 to 22.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Lullmage's Familiar
+Everflowing Chalice
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lullmage's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Lullmage's Familiar.Activate(Color: Blue)
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
