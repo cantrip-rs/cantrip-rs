@@ -1,0 +1,40 @@
+# "Then discard one of them": one of the three cards drawn (CR 608.2c). Bot1's Bolt kills the enchanted Ornithopter and the trigger
+# draws Plains, Forest and Island. Memnite was in the hand before and cannot be the card discarded; Bot1 discards the Forest.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Casting of Bones
+Ornithopter
+Lightning Bolt
+Memnite
+Swamp
+Plains
+Forest
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Casting of Bones.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Hand = Memnite; Swamp; Plains; Island
+Bot1.Graveyard = Forest; Casting of Bones; Ornithopter; Lightning Bolt; Black Lotus
+Bot1.Library.Count = 10
