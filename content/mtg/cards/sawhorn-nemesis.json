@@ -1,0 +1,8 @@
+{
+  "name": "Sawhorn Nemesis",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Dinosaur",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "As this creature enters, choose a player.\nIf a source would deal damage to the chosen player or a permanent they control, it deals double that damage instead."
+}

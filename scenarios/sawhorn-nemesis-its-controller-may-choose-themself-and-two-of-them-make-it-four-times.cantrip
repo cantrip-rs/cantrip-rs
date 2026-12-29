@@ -1,0 +1,55 @@
+# Bot1 chooses itself for two Sawhorn Nemesis. On turn 2 Bot2's Gut Shot deals 4 damage to Bot1, 1 doubled twice, and
+# Bot1's Gut Shot deals 1 to Bot2.
+
+[Bot1 Deck]
+Black Lotus x3
+Sawhorn Nemesis x2
+Mox Ruby
+Gut Shot
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Gut Shot
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sawhorn Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot1)
+Bot1.Hand.Sawhorn Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gut Shot.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gut Shot.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 19

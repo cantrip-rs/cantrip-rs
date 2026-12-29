@@ -1,0 +1,45 @@
+# Forked Bolt's 2 damage is divided 1 and 1 between Bot2, the chosen player, and Bot3. Bot2 is dealt 2, and Bot3 is
+# dealt 1.
+
+[Bot1 Deck]
+Black Lotus x3
+Sawhorn Nemesis
+Forked Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sawhorn Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Forked Bolt.Cast
+Bot1.Divide(Bot2: 1; Bot3: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 19
