@@ -1,0 +1,76 @@
+# Suffocating Blast {1}{U}{U}{R}: "Counter target spell and Suffocating Blast deals 3 damage to target creature." Bot2 casts Spellskite
+# (a 0/4 for {2}) on turn 4 and it resolves. On turn 6 Bot2 casts Grizzly Bears; Bot1 counters the Bears and deals 3 to Spellskite,
+# which has toughness 4 and survives, so Bot2's graveyard holds only the Bears. A mutant dealing 4 would kill Spellskite.
+# Bot1 pays with Island, Island, Mox Sapphire, Mox Ruby and Mox Jet (exactly {1}{U}{U}{R}).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Suffocating Blast
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Spellskite
+Grizzly Bears
+Island
+Forest
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Spellskite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Suffocating Blast.Cast
+Bot1.Target(Stack.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Spellskite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Suffocating Blast
