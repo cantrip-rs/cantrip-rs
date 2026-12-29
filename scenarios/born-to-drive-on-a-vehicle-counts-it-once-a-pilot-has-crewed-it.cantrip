@@ -1,0 +1,45 @@
+# Born to Drive on Smuggler's Copter (3/3), crewed by a Pilot made with another copy's channel: once it is a creature it gets
+# +1/+1 for itself and for each of the two Pilots.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Smuggler's Copter
+Born to Drive
+Born to Drive
+Plains x20
+
+[Bot2 Deck]
+Plains x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Born to Drive.Cast(Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Born to Drive.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Power = (absent)
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Pilot Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Smuggler's Copter.Power = 6
+Bot1.Battlefield.Smuggler's Copter.Toughness = 6

@@ -1,0 +1,26 @@
+# Channel: {2}{W} and discarding the card make two Pilot creature tokens, at instant speed in Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Born to Drive
+Plains x20
+
+[Bot2 Deck]
+Plains x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Born to Drive.Activate
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Pilot Token; Pilot Token
+Bot1.Battlefield.Pilot Token#1.Keywords = CrewsAsThoughPowerTwoGreater
+Bot1.Graveyard = Born to Drive; Black Lotus
