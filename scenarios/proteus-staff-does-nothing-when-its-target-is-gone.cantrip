@@ -1,0 +1,42 @@
+# Lightning Bolt kills Proteus Staff's target in response: the ability doesn't resolve (CR 608.2b), so nothing is revealed
+# though the Memnite's controller has a Hill Giant in the library.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Proteus Staff
+Memnite
+Lightning Bolt
+Island
+Island
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Proteus Staff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Proteus Staff.Activate(Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite; Lightning Bolt; Black Lotus; Black Lotus; Black Lotus
+Bot1.Revealed = (absent)
+Bot1.Battlefield = Proteus Staff

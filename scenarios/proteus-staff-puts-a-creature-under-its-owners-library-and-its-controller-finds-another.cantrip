@@ -1,0 +1,57 @@
+# Proteus Staff: "{2}{U}, {T}: Put target creature on the bottom of its owner's library. That creature's controller reveals cards from
+# the top of their library until they reveal a creature card. The player puts that card onto the battlefield and the rest on the
+# bottom ..." Act of Treason gives Bot1 control of Bot2's Ornithopter: it goes under Bot2's library and Bot1 reveals Bot1's own, finding
+# Hill Giant below a Forest. Sorcery speed: refused on Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Proteus Staff
+Mox Pearl
+Mox Jet
+Act of Treason
+Mox Ruby
+Black Lotus
+Forest
+Forest
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Proteus Staff.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T2 Bot2.Main2]
+! Bot1.Battlefield.Proteus Staff.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Proteus Staff.Activate(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Subtypes = Giant
+Bot1.Revealed = Forest; Forest; Hill Giant
+Bot2.Revealed = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Ornithopter
+Bot1.Library.Count = 22
