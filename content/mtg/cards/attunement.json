@@ -1,0 +1,6 @@
+{
+  "name": "Attunement",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Return this enchantment to its owner's hand: Draw three cards, then discard four cards."
+}

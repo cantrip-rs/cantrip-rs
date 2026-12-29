@@ -1,0 +1,43 @@
+# Attunement returns to its owner's hand as a cost (CR 602.2b, 118.12), so on turn 3 it has left the battlefield while its ability is on the
+# stack, and nothing has been drawn. The ability draws three cards and then Bot1 discards four, Attunement among them (CR 608.2c): of
+# the four Islands and Attunement in hand and the three Islands drawn, four Islands stay.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Attunement
+Island x4
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Attunement.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Attunement.Activate
+? Stack.Count = 1
+? Bot1.Battlefield.Attunement = (absent)
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Attunement; Island; Island; Island)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Graveyard = Island; Island; Island; Attunement
