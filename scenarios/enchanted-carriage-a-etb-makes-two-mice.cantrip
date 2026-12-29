@@ -1,0 +1,36 @@
+# Enchanted Carriage (cost 5, 4/4, Crew 2; "When this Vehicle enters, create two 1/1 white Mouse creature tokens"): cast on
+# turn 1 with four Moxes and the Island. The enters trigger creates two Mice (CR 603.6a, 111.1), so the battlefield holds four Moxes,
+# the Island, the Vehicle and two tokens: 8 permanents. Each Mouse is a 1/1 white creature (CR 111.4, 205.2), checked directly.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Enchanted Carriage
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Enchanted Carriage.Cast
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Enchanted Carriage.Tapped = false
+Bot1.Battlefield.Mouse Token#1.Power = 1
+Bot1.Battlefield.Mouse Token#1.Colors = White
+Bot1.Battlefield.Mouse Token#1.Types = Creature
