@@ -1,0 +1,6 @@
+{
+  "name": "Arms of Hadar",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Creatures target player controls get -2/-2 until end of turn."
+}
