@@ -1,0 +1,6 @@
+{
+  "name": "Poison the Blade",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gains deathtouch until end of turn.\nDraw a card."
+}
