@@ -1,0 +1,61 @@
+# Bot2, four Memnite, two Ornithopter and Phyrexian Walker are eight targets and get 1 damage each. The Hulk deals 8 to Bot2 beside.
+
+[Bot1 Deck]
+Black Lotus
+Tune the Narrative
+Tune the Narrative
+Tune the Narrative
+Black Lotus
+Black Lotus
+Mox Ruby
+Blaster Hulk
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite x4
+Ornithopter
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blaster Hulk.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blaster Hulk > Bot2)
+Bot1.Accept
+Bot1.Divide(Bot2: 1; Bot2.Battlefield.Memnite#1: 1; Bot2.Battlefield.Memnite#2: 1; Bot2.Battlefield.Memnite#3: 1; Bot2.Battlefield.Memnite#4: 1; Bot2.Battlefield.Ornithopter#1: 1; Bot2.Battlefield.Ornithopter#2: 1; Bot2.Battlefield.Phyrexian Walker: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot2.Life = 19
+? Bot2.Graveyard = Memnite; Memnite; Memnite; Memnite
+? Bot2.Battlefield.Ornithopter#1.Damage = 1
+? Bot2.Battlefield.Ornithopter#2.Damage = 1
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11

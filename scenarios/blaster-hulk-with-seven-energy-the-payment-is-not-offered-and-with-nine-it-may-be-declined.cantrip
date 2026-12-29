@@ -1,0 +1,46 @@
+# Five energy and the attack's two are seven: one short, nothing is asked. On turn 5 two more make nine; Bot1 declines and keeps them.
+
+[Bot1 Deck]
+Black Lotus
+Tune the Narrative
+Tune the Narrative
+Black Lotus
+Black Lotus
+Mox Ruby
+Aether Hub
+Blaster Hulk
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Aether Hub.Play
+[T3 Bot1.Main1]
+? Bot1.Energy = 5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Aether Hub.Activate(Ability: Add {C})
+Bot1.Hand.Blaster Hulk.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blaster Hulk > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Energy = 7
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Blaster Hulk > Bot2)
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 9
+Bot2.Life = 4

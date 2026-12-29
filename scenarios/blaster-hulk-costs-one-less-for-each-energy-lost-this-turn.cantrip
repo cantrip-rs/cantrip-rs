@@ -1,0 +1,66 @@
+# With Vedalken Orrery Bot2 casts Final Act in Bot1's turn, and Bot1 loses its four energy: Blaster Hulk costs {2}{R}{R}: four mana
+# cast it and leave none over (CR 601.2f).
+
+[Bot1 Deck]
+Gleemox x4
+Tune the Narrative
+Tune the Narrative
+Blaster Hulk
+Island x20
+
+[Bot2 Deck]
+Gleemox x5
+Vedalken Orrery
+Final Act
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Tune the Narrative.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Vedalken Orrery.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+? Bot1.Energy = 4
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Final Act.Cast
+Bot2.Modes(5)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Energy = 0
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Blaster Hulk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blaster Hulk.Power = 8
