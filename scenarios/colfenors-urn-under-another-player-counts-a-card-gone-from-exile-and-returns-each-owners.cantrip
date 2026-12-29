@@ -1,0 +1,90 @@
+# Colfenor's Urn (the rulings; CR 607.2a). Bot1's Urn exiles its Craw Wurm and Serra Angel, and Pull from Eternity takes the Wurm out of exile. Bot2 takes the Urn with
+# Steal Artifact and exiles its own Hill Giant, grown to toughness 6: three cards have been exiled with the Urn over the game, though two are left. At that end step Bot2
+# sacrifices it, and the two return, each under its owner's control; the Wurm stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Colfenor's Urn
+Craw Wurm
+Serra Angel
+Murder
+Murder
+Pull from Eternity
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Steal Artifact
+Hill Giant
+Giant Growth
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Colfenor's Urn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Serra Angel.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Craw Wurm; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Serra Angel; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Craw Wurm; Serra Angel
+Bot1.Hand.Pull from Eternity.Cast(Exile.Craw Wurm; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Exile = Serra Angel
+[T2 Bot2.Main1]
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Colfenor's Urn; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Murder.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+? Exile = Hill Giant; Serra Angel
+[T3 Bot1.Upkeep]
+
+[Expect]
+Exile =
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Graveyard.Craw Wurm.Power = 6
+Bot1.Graveyard.Colfenor's Urn.Colors =
+Bot2.Battlefield.Colfenor's Urn = (absent)

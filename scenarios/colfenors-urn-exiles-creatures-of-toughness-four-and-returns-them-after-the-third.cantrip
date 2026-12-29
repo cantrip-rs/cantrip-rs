@@ -1,0 +1,102 @@
+# Colfenor's Urn (CR 603.10a, 608.2d, 607.2a). Wrath of God kills Craw Wurm (toughness 4), Serra Angel (toughness 4), Hill Giant (3, one short) and Bot2's own
+# Craw Wurm: only the two of Bot1's at toughness 4 or more are offered, and both are accepted. With two cards exiled the end step's ability does not trigger. On
+# turn 5 Wall of Stone is murdered and left in the graveyard (the "may"), then Serra Angel: it is the third card exiled with the Urn, so at that end step the Urn
+# is sacrificed and the three exiled cards return to the battlefield; the Wall does not.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Colfenor's Urn
+Craw Wurm
+Serra Angel
+Hill Giant
+Wrath of God
+Wall of Stone
+Ancestral Recall
+Murder
+Murder
+Serra Angel
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Colfenor's Urn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Serra Angel.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wrath of God.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Upkeep]
+? Exile = Craw Wurm; Serra Angel
+? Bot1.Battlefield.Colfenor's Urn.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wall of Stone.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder#1.Cast(Bot1.Battlefield.Wall of Stone; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Serra Angel.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Serra Angel; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Colfenor's Urn = (absent)
+Bot1.Battlefield.Craw Wurm.Power = 6
+Bot1.Battlefield.Serra Angel#1.Power = 4
+Bot1.Battlefield.Serra Angel#2.Power = 4
+Exile =
+Bot1.Graveyard.Hill Giant.Power = 3
+Bot1.Graveyard.Wall of Stone.Power = 0
+Bot2.Graveyard.Craw Wurm.Power = 6
