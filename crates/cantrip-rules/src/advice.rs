@@ -209,7 +209,7 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
             return false;
         }
         // One of the ways of paying what the permission adds, where it names several (forage, CR 701.61a).
-        let Some((terms, by)) = Way::named(cx, cx.cards(), player, card, option.index, option.granted_by, option.paid_by).map(|way| way.made_by(cx, cx.cards())) else { return false };
+        let Some((terms, by)) = Way::named(cx, cx.cards(), player, card, option.index, option.granted_by, option.paid_by).map(|way| way.made_by(cx, cx.cards(), player)) else { return false };
         if !by.additional_choice.is_empty() && !by.additional_choice.iter().any(|c| other(&c.cost)) {
             return false;
         }

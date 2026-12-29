@@ -2083,10 +2083,13 @@ permission as much as a cast - and so are its other terms (`permissions::permiss
 A permission may also be for the card's Adventure alone (`PlayGrant::adventure_only`, CR 716.3: Mosswood Dreadknight's "cast it
 from your graveyard as an Adventure"): neither the card itself nor another face of it is cast by it.
 It may be for some spells (`PlayGrant::spells`, CR 601.3e: Chandra, Dressed to Kill's "red spells", Chandra, Hope's Beacon's "an instant
-or sorcery spell", Arvinox, the Mind Flail's "permanent spells", Vivien, Champion of the Wilds' "if it's a creature spell", and none at all for The Omenkeel's "you may play lands from
+or sorcery spell", Arvinox, the Mind Flail's "permanent spells", Vivien, Champion of the Wilds' "if it's a creature spell", Chiss-Goria, Forge Tyrant's "an artifact spell", Nahiri, Forged in Fury's "Equipment spells", and none at all for The Omenkeel's "you may play lands from
 among those cards"), judged of the spell the card would be cast as - the face, a bestowed creature, one cast face down - and not of the card.
 The spells it casts may cost less generic mana (`PlayGrant::less`, CR 601.2f, 118.7a: Urianger Augurelt's "spells you cast this way cost
-{2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone.
+{2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone. So is the
+affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant).
+One ability may give two permissions for one card on terms that differ, told apart by `Grant::nth`: Nahiri, Forged in Fury's "you may play
+that card" and "you may cast Equipment spells this way without paying their mana costs" are two ways to cast an Equipment card.
 A spell cast by a permission may be paid for with life equal to its mana value rather than its mana cost
 (`PlayGrant::life_for_mana_value`, CR 118.9, 119.4: Inside Information), as Bolas's Citadel's rule pays for the top of a library
 (`cast::cost::life_for_mana_value`, the face cast, X as 0); no other alternative cost goes with it (CR 118.9a). The {X} of

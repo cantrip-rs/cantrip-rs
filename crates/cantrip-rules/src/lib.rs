@@ -4029,6 +4029,14 @@ impl Cx<'_> {
                 Foretell::ManaCostLess(_) => Grant { ability: AbilityRef::foretold_for_less(by.ability.card), ..by },
             },
         };
+        // And so are two the same ability gives for one card on other terms (Nahiri, Forged in Fury's), each by its place (`Grant::nth`).
+        let named = |p: &&PlayPermission| p.what == what && p.player == player && Grant { nth: 0, ..p.by } == by;
+        let beside = self.g.state.permissions.iter().filter(named);
+        let nth = match beside.clone().find(|p| p.grant == grant) {
+            Some(same) => same.by.nth,
+            None => beside.map(|p| p.by.nth + 1).max().unwrap_or(0),
+        };
+        let by = Grant { nth, ..by };
         let timestamp = if grant.is_an_ability() { self.g.state.timestamp() } else { 0 };
         let permission = PlayPermission { what, player, grant, by, turn, timestamp };
         // "Until you exile another card with [this]": this card is that other card, so the holder's last one from the same

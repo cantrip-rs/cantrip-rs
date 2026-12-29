@@ -1812,6 +1812,8 @@ impl<'a> Projector<'a> {
             SpellsAllowed::InstantOrSorcery => text.push_str(", as an instant or sorcery spell"),
             SpellsAllowed::Permanent => text.push_str(", as a permanent spell"),
             SpellsAllowed::Creature => text.push_str(", as a creature spell"),
+            SpellsAllowed::Artifact => text.push_str(", as an artifact spell"),
+            SpellsAllowed::Equipment => text.push_str(", as an Equipment spell"),
             SpellsAllowed::None => text.push_str(", as a land only"),
         }
         if grant.sorcery_speed {
@@ -1843,6 +1845,9 @@ impl<'a> Projector<'a> {
         }
         if grant.less > 0 && spell {
             text.push_str(&format!(", a spell costs {{{}}} less", grant.less));
+        }
+        if grant.affinity_for_artifacts && spell {
+            text.push_str(", a spell has affinity for artifacts");
         }
         if grant.life_for_mana_value && spell {
             text.push_str(", a spell for life equal to its mana value");
@@ -3610,12 +3615,13 @@ mod tests {
             let you = PlayerId(0);
             let card = game.state.push_obj(Obj::new(cards.find(name).expect("the card"), you, Zone::exile(you)));
             game.state.zone_push(Zone::exile(you), card);
-            let grant = PlayGrant { more: 1, less: 2, lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+            let grant = PlayGrant { more: 1, less: 2, affinity_for_artifacts: true, lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
             game.state.permission_push(PlayPermission { what: Playable::Card(card), player: you, grant, by: Grant::new(card, AbilityRef::default()), turn: 0, timestamp: 0 });
             let mut handles = HandleSpace::new();
             let view = player_view(&game, you, &mut handles, &["Alice".into(), "Bob".into()], &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
             let seen = view.objects.iter().find(|o| o.handle == handles.handle(card)).expect("the card");
             assert_eq!(seen.play_permissions[0].text.contains("a spell costs {1} more"), said, "{name}: {}", seen.play_permissions[0].text);
+            assert_eq!(seen.play_permissions[0].text.contains("a spell has affinity for artifacts"), said, "{name}: {}", seen.play_permissions[0].text);
             assert_eq!(seen.play_permissions[0].text.contains("a spell costs {2} less"), said, "{name}: {}", seen.play_permissions[0].text);
         }
     }

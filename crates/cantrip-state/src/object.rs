@@ -3294,6 +3294,9 @@ pub struct PlayGrant {
     /// Generic mana taken off what casting it costs (CR 601.2f, 118.7a): Urianger Augurelt's "spells you cast this way cost {2}
     /// less to cast". The spells cast by this permission alone: the same card cast by another costs what it does.
     pub less: u8,
+    /// "If you do, it has affinity for artifacts" (CR 702.41a): a spell cast by it costs {1} less for each artifact its caster controls,
+    /// counted as the cast begins, beside any affinity it has of its own (CR 702.41b). Chiss-Goria, Forge Tyrant.
+    pub affinity_for_artifacts: bool,
     /// It may be played only on a turn after the one it was granted on: warp's "cast this card from exile on a later
     /// turn" (CR 702.185a).
     pub later_turns: bool,
@@ -3359,6 +3362,10 @@ pub enum SpellsAllowed {
     Permanent,
     /// "You may cast it if it's a creature spell": Vivien, Champion of the Wilds.
     Creature,
+    /// "You may cast an artifact spell from among them": Chiss-Goria, Forge Tyrant.
+    Artifact,
+    /// "You may cast Equipment spells this way": Nahiri, Forged in Fury.
+    Equipment,
     /// "You may play lands from among those cards" (CR 305.1, `PlayGrant::lands`): no spell, whatever faces the card has. The Omenkeel.
     None,
 }
@@ -3504,7 +3511,7 @@ impl PlayGrant {
     /// "It becomes plotted" (CR 702.170a, 702.170d): its owner may cast it without paying its mana cost, as a sorcery, on a later turn.
     pub const PLOT: PlayGrant = PlayGrant { instead: Some(ManaCost::ZERO), later_turns: true, sorcery_speed: true, ..PlayGrant::CAST };
     /// "You may cast it": for as long as it stays where it is, for its mana cost.
-    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, colorless_as_any_color: false, more: 0, less: 0, later_turns: false, flashback: false, harmonize: false, gained: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, one_of: None, spells: SpellsAllowed::Any };
+    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, colorless_as_any_color: false, more: 0, less: 0, affinity_for_artifacts: false, later_turns: false, flashback: false, harmonize: false, gained: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, one_of: None, spells: SpellsAllowed::Any };
 
     /// Whether it is an ability its card was given: flashback or harmonize (CR 702.34a, 702.180a), or one its text says it gains.
     pub fn is_an_ability(&self) -> bool {

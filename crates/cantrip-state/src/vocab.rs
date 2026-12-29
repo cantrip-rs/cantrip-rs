@@ -99,7 +99,9 @@ pub struct Grant {
     /// Which of the effects that `ability` of `object` made, where a resolved spell or ability gave the way more than once in words
     /// that make it do other things (`EffectKind::LastingWay`, CR 611.2a, 612.1): their place among those standing now, oldest
     /// first, those that do the same counted as one. Read off the state the action is offered and taken in: a record of the cast or
-    /// play (`Cast::by`) says it too, but names no effect by it once one of them has ended. 0 for everything else.
+    /// play (`Cast::by`) says it too, but names no effect by it once one of them has ended. Of the play
+    /// permissions one ability gave a player for one card on terms that differ (`PlayPermission::by`), which of them, kept while it
+    /// stands: Nahiri, Forged in Fury's to play the card, and to cast it for nothing as an Equipment spell. 0 for everything else.
     pub nth: u32,
 }
 

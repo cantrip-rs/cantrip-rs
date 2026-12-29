@@ -260,7 +260,7 @@ pub(super) fn cast_parts_by(
     card: ObjectId,
     granted: impl FnOnce(&Given<GrantedWay>, CardId) -> Option<Cost>,
 ) -> Option<CastParts> {
-    let (terms, by) = Way::named(q, cards, player, card, option.index, option.granted_by, option.paid_by)?.made_by(q, cards);
+    let (terms, by) = Way::named(q, cards, player, card, option.index, option.granted_by, option.paid_by)?.made_by(q, cards, player);
     let printed = q.state().obj(card).card;
     let whole = cards.get(printed);
     let def = cast_face(whole, option.index);
