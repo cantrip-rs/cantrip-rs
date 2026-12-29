@@ -1,0 +1,43 @@
+# Decoy Gambit chooses "up to one" for each opponent: Bot1 chooses only Bot2's Memnite. "For each opponent, if you didn't choose a target
+# creature they control [...] that player can't choose for you to draw a card": only Bot2 is asked.
+
+[Bot1 Deck]
+Gleemox x3
+Decoy Gambit
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Decoy Gambit.Cast
+! Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Decline
+! Bot3.Accept
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield = Memnite

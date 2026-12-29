@@ -1,0 +1,56 @@
+# Decoy Gambit: "If a creature targeted by Decoy Gambit changes controller, it's no longer a legal target." Bot2 takes Bot3's Memnite with
+# Ray of Command in response: Bot3 is not asked and the Memnite stays with Bot2, which is asked only about its own Ornithopter.
+
+[Bot1 Deck]
+Gleemox x3
+Decoy Gambit
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Ornithopter
+Ray of Command
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Decoy Gambit.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Ray of Command.Cast(Bot3.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Decline
+! Bot3.Accept
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite

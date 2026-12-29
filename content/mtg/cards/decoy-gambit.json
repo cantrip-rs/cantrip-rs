@@ -1,0 +1,6 @@
+{
+  "name": "Decoy Gambit",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "For each opponent, choose up to one target creature that player controls, then return that creature to its owner's hand unless its controller has you draw a card."
+}
