@@ -1,0 +1,33 @@
+# Wintermoon Mesa's ability costs {2}, {T}, and a sacrifice. On turn three the Island's single {U} is the only mana in the pool, so the
+# ability is refused: the Mesa stays on the battlefield and the {U} stays in the pool.
+
+[Bot1 Deck]
+Wintermoon Mesa
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Wintermoon Mesa.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Wintermoon Mesa.Activate(Ability: Sacrifice; Mana: short)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Mana = {U}
+Bot1.Battlefield.Wintermoon Mesa.Tapped = false
+Bot1.Graveyard =

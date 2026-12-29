@@ -1,0 +1,5 @@
+{
+  "name": "Wintermoon Mesa",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Tap two target lands."
+}
