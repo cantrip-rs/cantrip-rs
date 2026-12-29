@@ -1,0 +1,83 @@
+# Imperial Recovery Unit (cost 2W, 3/4, Crew 2; "Whenever this Vehicle attacks, return target creature or Vehicle card with mana value
+# 2 or less from your graveyard to your hand"): Bot1 casts the Unit on turn 1 with Black Lotus's three white, then Grizzly Bears paid by Emerald and Ruby. On turn 3 Juggernaut is
+# cast and the Bears attack alone; Bot2's Hired Blade (3/2) blocks, kills the Bears and dies. On turn 5 Juggernaut crews the Unit, which attacks and
+# returns the Bears (mana value 2) to Bot1's hand. Bot2 has no blocker left, so the Unit's 3 damage takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Grizzly Bears
+Imperial Recovery Unit
+Juggernaut
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Ballyrush Banneret
+Hired Blade
+Ornithopter x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Imperial Recovery Unit.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hired Blade.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+[Bot1.BeginCombat]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Hired Blade > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Imperial Recovery Unit.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Imperial Recovery Unit > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 2

@@ -1,0 +1,54 @@
+# Imperial Recovery Unit, "target creature or Vehicle card with mana value 2 or less from your graveyard": Black Lotus, an artifact that
+# is no Vehicle, and Memnite in Bot2's graveyard are refused. Smuggler's Copter, a Vehicle card with mana value 2, returns to Bot1's hand.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Imperial Recovery Unit
+Entomb x2
+Memnite x2
+Smuggler's Copter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Plains
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Imperial Recovery Unit.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Smuggler's Copter)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Imperial Recovery Unit.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2)
+[Bot1.BeginCombat]
+Bot1.Attack(Imperial Recovery Unit > Bot2)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Smuggler's Copter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Smuggler's Copter; Island
+Bot1.Graveyard = Entomb; Ornithopter; Entomb; Black Lotus; Black Lotus
