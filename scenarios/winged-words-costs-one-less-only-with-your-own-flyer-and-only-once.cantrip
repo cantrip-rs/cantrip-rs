@@ -1,0 +1,42 @@
+# Winged Words costs {1} less if you control a creature with flying (CR 601.2f, 118.7a). Bot2's Ornithopter flies but is not
+# yours, so two mana is not enough. Then Bot1 has two Ornithopters: the discount is still only {1}, so one mana is not enough, and
+# {1}{U} draws two cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Winged Words
+Ornithopter
+Ornithopter
+Island x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Winged Words.Cast(Mana: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main2]
+! Bot1.Hand.Winged Words.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Winged Words.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Winged Words
+Stack.Count = 0
+Bot1.Hand.Count = 6

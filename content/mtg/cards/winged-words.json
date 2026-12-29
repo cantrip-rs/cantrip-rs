@@ -1,0 +1,6 @@
+{
+  "name": "Winged Words",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {1} less to cast if you control a creature with flying.\nDraw two cards."
+}
