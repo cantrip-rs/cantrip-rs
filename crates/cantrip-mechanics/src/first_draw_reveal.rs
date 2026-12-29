@@ -14,8 +14,8 @@ use crate::history;
 
 /// "The first card you draw each turn" (CR 121.2), as it is drawn, is one `kind` accepts: what `PlayRule::RevealFirstDraw`
 /// has just revealed. The history holds the draws before the one being matched. The card is the trigger's subject, which
-/// keeps it revealed until the ability leaves the stack (CR 701.20a).
-fn you_reveal_the_first_draw(q: &dyn Query, me: &Asker, event: &Event, kind: fn(&dyn Query, ObjectId) -> bool) -> Option<Fired> {
+/// keeps it revealed until the ability leaves the stack (CR 701.20a). Keranos, God of Storms asks it on its controller's turns.
+pub fn you_reveal_the_first_draw(q: &dyn Query, me: &Asker, event: &Event, kind: fn(&dyn Query, ObjectId) -> bool) -> Option<Fired> {
     match event {
         Event::Drew { player, card } if *player == me.controller && history::drawn_this_turn(q, *player) == 0 && kind(q, *card) => {
             Fired::about(Target::Object(*card))

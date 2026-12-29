@@ -278,8 +278,17 @@ fn triggered_by_revealing(cards: &CardTable, ability: AbilityRef, source: Object
     }
     subject == Target::Object(card)
         && cards.any_play_rules
-        && cards.get(ability.card).play_rules.iter().any(|rule| matches!(rule, PlayRule::RevealFirstDraw | PlayRule::MayRevealFirstDraw))
+        && cards.get(ability.card).play_rules.iter().any(reveals_first_draw)
         && matches!(cards.ability(ability), AbilityDef::Triggered(t) if t.listens.intersects(EventMask::DREW))
+}
+
+/// Whether `rule` reveals the first card drawn, always, by choice or while a condition holds ("on each of your turns").
+fn reveals_first_draw(rule: &PlayRule) -> bool {
+    match rule {
+        PlayRule::RevealFirstDraw | PlayRule::MayRevealFirstDraw => true,
+        PlayRule::While(_, rules) => rules.iter().any(reveals_first_draw),
+        _ => false,
+    }
 }
 
 /// With `CANTRIP_VERIFY`: a card the resolving spell or ability revealed, put into a hand or a library by that resolution
