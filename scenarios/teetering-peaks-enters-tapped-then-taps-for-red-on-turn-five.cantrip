@@ -1,0 +1,41 @@
+# The Peaks enter tapped on turn 3 and their trigger targets Bot2's Grizzly Bears (Bot1's own Ornithopter is a legal creature too, so
+# the prompt appears); the refused tap comes after the trigger resolves, and on turn 5 the untapped Peaks tap for {R} with the pool
+# holding exactly {R}.
+
+[Bot1 Deck]
+Ornithopter
+Teetering Peaks
+Island x19
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Teetering Peaks.Play
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Teetering Peaks.Tapped = true
+! Bot1.Battlefield.Teetering Peaks.Activate
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Teetering Peaks.Activate
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Teetering Peaks.Tapped = true
