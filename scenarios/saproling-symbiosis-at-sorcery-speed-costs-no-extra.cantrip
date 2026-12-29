@@ -1,0 +1,36 @@
+# Saproling Symbiosis in Bot1's main phase is paid with just {3}{G} (nothing extra, CR 601.2b): Bot1's two Memnites give two
+# tokens (not four, counted before any token is made), and Bot2's Memnite is not counted.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Saproling Symbiosis
+Memnite
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Saproling Symbiosis.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Saproling Token#2.Power = 1
+Bot2.Battlefield.Count = 1
