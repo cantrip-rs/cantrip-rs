@@ -4000,15 +4000,25 @@ pub fn each_player_draws_then_discards_a_card(g: &mut dyn Game, item: &StackItem
 /// "Each player draws `DRAW` cards, then discards `DISCARD` cards at random" (CR 121.2c, 101.4, 701.9b): everyone draws in turn order
 /// from the active player, then cards of each hand are picked at random, a smaller hand going whole, and all of them are
 /// discarded together. Burning Inquiry (three and three) and Noggle Ransacker (two and one) print it.
-pub fn each_player_draws_then_discards_at_random<const DRAW: u32, const DISCARD: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    each_player_draws::<DRAW>(g, item)?;
+pub fn each_player_draws_then_discards_at_random<const DRAW: u32, const DISCARD: usize>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
+    each_of_draws_then_discards_at_random(g, &players, DRAW, DISCARD);
+    Ok(())
+}
+
+/// "[These players] each draw a card, then discard a card at random" (CR 121.2c, 101.4, 701.9b): `players`, given in turn order from
+/// the active player, draw, and once every draw is done cards of each hand are picked at random and all of them are discarded
+/// together. Zurzoth, Chaos Rider prints it of you and the players its Devils attacked, Burning Inquiry and Noggle Ransacker of every
+/// player (`each_player_draws_then_discards_at_random`).
+pub fn each_of_draws_then_discards_at_random(g: &mut dyn Game, players: &[PlayerId], draw: u32, discard: usize) {
+    for &player in players {
+        g.draw(player, draw);
+    }
     let mut discarded = Vec::new();
-    for player in players {
-        discarded.extend(crate::cards_at_random_from_hand(g, player, DISCARD));
+    for &player in players {
+        discarded.extend(crate::cards_at_random_from_hand(g, player, discard));
     }
     g.discard_at_random(&discarded, false);
-    Ok(())
 }
 
 /// "Draw N cards, then discard one of them" (CR 121.1, 701.9a): the controller draws `N` cards, the draw is done, then chooses one of
