@@ -1,0 +1,50 @@
+# Ghouls' Night Out with a creature card only in Bot1's graveyard: Bot2's graveyard holds just an instant, so no card is
+# chosen for Bot2, and Bot1's Memnite alone returns, a black Zombie with decayed. An artifact creature keeps its types.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Memnite
+Lightning Bolt
+Ghouls' Night Out
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghouls' Night Out.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Decayed
+Bot1.Battlefield.Memnite.Colors = Black
+Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Battlefield.Memnite.Subtypes = Construct; Zombie
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Lightning Bolt; Black Lotus

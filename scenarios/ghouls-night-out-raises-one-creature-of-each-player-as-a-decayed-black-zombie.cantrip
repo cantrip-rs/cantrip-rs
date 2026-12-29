@@ -1,0 +1,80 @@
+# Ghouls' Night Out: after Day of Judgment each graveyard has two creature cards; Bot1 chooses one of each player's as the
+# spell resolves (no targets), Grizzly Bears of its own and Bot2's Hill Giant. Both enter under Bot1's control as black Zombies
+# in addition to their colors and types, with decayed. On turn 7 the Hill Giant attacks and is sacrificed at end of combat, back
+# to its owner's graveyard (CR 702.147a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Memnite
+Day of Judgment
+Ghouls' Night Out
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Day of Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghouls' Night Out.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Hill Giant)
+? Bot1.Battlefield.Hill Giant.Keywords = Decayed
+? Bot1.Battlefield.Hill Giant.Colors = Black; Red
+? Bot1.Battlefield.Hill Giant.Subtypes = Giant; Zombie
+? Bot1.Battlefield.Grizzly Bears.Colors = Black; Green
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Zombie
+? Bot1.Battlefield.Grizzly Bears.Keywords = Decayed
+? Bot1.Graveyard.Count = 5
+[T7 Bot1.Main1]
+Bot1.Attack(Hill Giant > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Hill Giant = (absent)
+Bot2.Battlefield.Count = 2
+Bot2.Graveyard.Hill Giant.Colors = Red
