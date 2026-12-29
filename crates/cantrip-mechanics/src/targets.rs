@@ -912,11 +912,27 @@ fn spell_or_permanent_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 }
 
 /// "Target spell or nonland permanent" (CR 115.1): a spell on the stack, of any kind, or a permanent on the battlefield that is not a
-/// land. Sudden Setback prints it; Sink into Stupor narrows it to an opponent's (`spell_or_nonland_permanent_filter`).
+/// land. Sudden Setback prints it.
 pub const SPELL_OR_NONLAND_PERMANENT: TargetSpec = target(spell_or_nonland_permanent_filter);
 
-/// The filter of `SPELL_OR_NONLAND_PERMANENT`, for a card that narrows it further.
-pub fn spell_or_nonland_permanent_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+/// "Target spell or nonland permanent an opponent controls" (CR 115.1, 109.5): `SPELL_OR_NONLAND_PERMANENT` whose controller is
+/// not the ability's. A spell's controller is the one its stack item names, not what the layers say of the card (CR 112.2), so a
+/// spell under an opponent's control is theirs whoever owns it. Judged again as it resolves. Sink into Stupor and Press the Enemy
+/// print it.
+pub const SPELL_OR_NONLAND_PERMANENT_AN_OPPONENT_CONTROLS: TargetSpec = target(spell_or_nonland_permanent_an_opponent_controls);
+
+fn spell_or_nonland_permanent_an_opponent_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    let Target::Object(id) = t else { return false };
+    let spell = q.state().stack.iter().find(|i| i.kind == StackKind::Spell && i.object == id);
+    let controller = match spell {
+        Some(item) => item.controller,
+        None if permanent(q, id) => q.controller(id),
+        None => return false,
+    };
+    controller != asker.controller && spell_or_nonland_permanent_filter(q, asker, t)
+}
+
+fn spell_or_nonland_permanent_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     spell_filter(q, asker, t) || nonland_permanent_filter(q, asker, t)
 }
 
