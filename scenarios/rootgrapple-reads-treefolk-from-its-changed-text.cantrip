@@ -1,0 +1,45 @@
+# Rootgrapple: "If you control a Treefolk, draw a card" is read from the spell's own text (CR 612.2). In response to its own spell
+# Bot1 changes Treefolk to Construct with Artificial Evolution; it controls Memnite, a Construct, and draws a card.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Memnite
+Rootgrapple
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rootgrapple.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Rootgrapple)
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Treefolk)
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot1.Hand.Count = 2
+Turn = 3

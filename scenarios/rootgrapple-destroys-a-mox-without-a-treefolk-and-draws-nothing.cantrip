@@ -1,0 +1,37 @@
+# Rootgrapple: "Destroy target noncreature permanent. If you control a Treefolk, draw a card." Memnite, a creature, is refused; Mox
+# Pearl is destroyed. Bot1 controls no Treefolk (the spell itself, a Treefolk on the stack, does not count) and draws nothing.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Rootgrapple
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Rootgrapple.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Rootgrapple.Cast(Bot2.Battlefield.Mox Pearl)
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Mox Pearl
+Bot1.Hand.Count = 4
+Turn = 3
