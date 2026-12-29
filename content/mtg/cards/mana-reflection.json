@@ -1,0 +1,6 @@
+{
+  "name": "Mana Reflection",
+  "manaCost": "{4}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "If you tap a permanent for mana, it produces twice as much of that mana instead."
+}
