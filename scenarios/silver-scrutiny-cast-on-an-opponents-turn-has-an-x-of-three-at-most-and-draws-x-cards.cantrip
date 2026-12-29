@@ -1,0 +1,71 @@
+# Silver Scrutiny {X}{U}{U}: "You may cast this spell as though it had flash if X is 3 or less. Draw X cards." (CR 601.3b, 107.3a). On
+# Bot2's turn 2, with six mana, X can't be announced as 4 and is 3: three cards. On Bot1's own turn 3, at sorcery speed, X is 4: four
+# cards. On Bot2's turn 6 it is cast for {U}{U} with X = 0 and draws none.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island
+Silver Scrutiny
+Silver Scrutiny
+Island
+Island
+Silver Scrutiny
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+! Bot1.Hand.Silver Scrutiny.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Scrutiny.Cast(X: 3)
+! Bot1.Hand.Silver Scrutiny.Cast(X: 4)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Silver Scrutiny; Island; Island
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Scrutiny.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+? Bot1.Hand.Count = 6
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Scrutiny.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Silver Scrutiny; Silver Scrutiny; Silver Scrutiny
