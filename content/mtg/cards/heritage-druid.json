@@ -1,0 +1,8 @@
+{
+  "name": "Heritage Druid",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Tap three untapped Elves you control: Add {G}{G}{G}."
+}
