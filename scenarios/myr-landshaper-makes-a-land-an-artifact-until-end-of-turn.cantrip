@@ -1,0 +1,55 @@
+# Myr Landshaper: "{T}: Target land becomes an artifact in addition to its other types until end of turn." The Island stays
+# an Island and a land and is an artifact too; a creature is no target; at Bot2's turn the artifact type is gone (CR 611.2a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Myr Landshaper
+Forest
+Island x14
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myr Landshaper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myr Landshaper.Types = Artifact; Creature
+? Bot1.Battlefield.Myr Landshaper.Subtypes = Myr
+? Bot1.Battlefield.Myr Landshaper.Power = 1
+? Bot1.Battlefield.Myr Landshaper.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Myr Landshaper.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Myr Landshaper.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Types = Land; Artifact
+? Bot2.Battlefield.Island.Subtypes = Island
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Island.Types = Land

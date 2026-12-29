@@ -1,0 +1,8 @@
+{
+  "name": "Myr Landshaper",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Myr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target land becomes an artifact in addition to its other types until end of turn."
+}
