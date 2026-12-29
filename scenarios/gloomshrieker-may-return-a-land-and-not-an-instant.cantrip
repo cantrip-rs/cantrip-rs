@@ -1,0 +1,52 @@
+# Gloomshrieker's "permanent card": of the cards Tome Scour put in Bot1's graveyard the Island can be targeted and Lightning
+# Bolt can't.
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Bot1 Deck]
+Gloomshrieker
+Black Lotus
+Mox Jet
+Mox Sapphire
+Tome Scour
+Swamp
+Swamp
+Island
+Lightning Bolt
+Manalith
+Memnite
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gloomshrieker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Lightning Bolt)
+Bot1.Target(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp; Swamp; Island
+Bot1.Battlefield.Gloomshrieker.Keywords = Menace
