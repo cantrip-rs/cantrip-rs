@@ -4131,6 +4131,16 @@ pub fn each_opponent_discards_a_card_and_those_who_cant(g: &mut dyn Game, item: 
     Ok(cant)
 }
 
+/// "Each opponent discards a card. For each opponent who can't, you draw a card" (CR 101.4, 701.9): the discards are made together, and
+/// the draws follow, one for each opponent who couldn't. Aclazotz, Deepest Betrayal and Refurbished Familiar print it.
+pub fn each_opponent_discards_a_card_and_you_draw_for_each_who_cant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cant = each_opponent_discards_a_card_and_those_who_cant(g, item)?;
+    for _ in cant {
+        g.draw(item.controller, 1);
+    }
+    Ok(())
+}
+
 /// "[Source] deals N damage to target [thing]" (CR 120.3): the source of the resolving item deals N damage to its first
 /// target, if that is still a legal target as it resolves (CR 608.2b); a source that has left its zone (sacrificed as a cost,
 /// discarded, dead) deals it as it last existed (CR 113.7a, 608.2h). Which targets are allowed is the card's own spell or
