@@ -1,0 +1,44 @@
+# "If you created a token this turn" asks what happened, not what is left: Bot2's Lightning Bolt kills the Elf Knight token of Sprouting
+# Renewal in the same turn, and Bot1 draws one card at the end step.
+
+[Bot1 Deck]
+Mox Pearl
+Memnite x3
+Bennie Bracks, Zoologist
+Forest
+Sprouting Renewal
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bennie Bracks, Zoologist.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3)
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sprouting Renewal.Cast(Convoke: Memnite#1, Memnite#2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Elf Knight Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Knight Token = (absent)
+? Bot1.Hand = Island
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Hand = Island; Island
