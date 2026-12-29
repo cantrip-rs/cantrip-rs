@@ -1,0 +1,71 @@
+# Primo, the Unbounded (CR 613.4b, 603.2c): X = 2, so four counters. Primo (base 0/0, 4 damage), an equipped Ornithopter (base 0,
+# 2 damage) and an Ornithopter pumped by Giant Growth (base 0 though its power is 3) attack; Memnite (base 1) is not counted. One
+# trigger for 4 + 2 + 3 = 9, and Anointed Procession makes two Fractals, each with nine counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Ornithopter
+Memnite
+Primo, the Unbounded
+Bonesplitter
+Mox Emerald
+Black Lotus
+Anointed Procession
+Giant Growth
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Primo, the Unbounded.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Anointed Procession.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Primo, the Unbounded > Bot2; Ornithopter#1 > Bot2; Ornithopter#2 > Bot2; Memnite > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield.Primo, the Unbounded.Power = 4
+Bot1.Battlefield.Primo, the Unbounded.Keywords = Trample
+Bot1.Battlefield.Fractal Token#1.Power = 9
+Bot1.Battlefield.Fractal Token#2.Power = 9

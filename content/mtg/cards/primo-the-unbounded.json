@@ -1,0 +1,11 @@
+{
+  "name": "Primo, the Unbounded",
+  "manaCost": "{X}{G}{G}{U}",
+  "type": "Legendary Creature — Fractal Wolf",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Trample\nPrimo enters with twice X +1/+1 counters on it.\nWhenever one or more creatures you control with base power 0 deal combat damage to a player, create a 0/0 green and blue Fractal creature token. Put a number of +1/+1 counters on it equal to the damage dealt.",
+  "keywords": [
+    "Trample"
+  ]
+}
