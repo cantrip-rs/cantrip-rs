@@ -1,0 +1,53 @@
+# Blood Host (CR 701.21a): with Memnite and Ornithopter there to sacrifice, Blood Host itself and Mox Jet (no creature) are refused for the cost;
+# Ornithopter is taken, Blood Host is a 4/4 and Bot1 is at 22.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Blood Host
+Memnite
+Ornithopter
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood Host.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Blood Host.Activate
+! Bot1.Choose(Bot1.Battlefield.Blood Host)
+! Bot1.Choose(Bot1.Battlefield.Mox Jet)
+Bot1.Choose(Bot1.Battlefield.Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Blood Host.Power = 4
+Bot1.Battlefield.Blood Host.Toughness = 4
+Bot1.Battlefield.Blood Host.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Count = 3

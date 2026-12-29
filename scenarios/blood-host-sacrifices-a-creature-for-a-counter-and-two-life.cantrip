@@ -1,0 +1,47 @@
+# Blood Host ({3}{B}{B}, 3/3): "{1}{B}, Sacrifice another creature: Put a +1/+1 counter on this creature and you gain 2 life" (CR 118.3, 119.3, 122.1a). Bot1 casts
+# Blood Host on turn 3 with Black Lotus' three black and two Swamps; on turn 5 it sacrifices its Memnite with {1}{B} from the Swamps: a 4/4, and Bot1 is at 22. Black Lotus is sacrificed for its mana, so it is in the graveyard too.
+
+[Bot1 Deck]
+Swamp
+Memnite
+Black Lotus
+Blood Host
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Blood Host.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Blood Host.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot1.Battlefield.Blood Host.Power = 4
+Bot1.Battlefield.Blood Host.Toughness = 4
+Bot1.Graveyard = Memnite; Black Lotus
