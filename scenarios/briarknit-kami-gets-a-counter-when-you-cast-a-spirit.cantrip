@@ -1,0 +1,59 @@
+# Briarknit Kami (CR 603.2): whenever Bot1 casts a Spirit or Arcane spell, put a +1/+1 counter on target creature. Black Lotus (GGG) and two Forests
+# pay {3}{G}{G} for the 3/3 Kami on turn 3; a Memnite (1/1) is cast on turn 3 too. On turn 5 Generous Visitor, a Spirit, is cast and the trigger targets the Memnite, which becomes 2/2; the Kami stays 3/3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Briarknit Kami
+Generous Visitor
+Forest
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Briarknit Kami.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Briarknit Kami.Power = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Generous Visitor.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Briarknit Kami.Power = 3
+Bot1.Battlefield.Briarknit Kami.Toughness = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2

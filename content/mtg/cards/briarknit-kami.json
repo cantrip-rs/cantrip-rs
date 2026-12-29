@@ -1,0 +1,8 @@
+{
+  "name": "Briarknit Kami",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, put a +1/+1 counter on target creature."
+}
