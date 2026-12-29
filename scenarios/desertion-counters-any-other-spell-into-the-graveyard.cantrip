@@ -1,0 +1,59 @@
+# Desertion on a sorcery and on an enchantment spell: Divination and Nyxborn Rollicker cast for its bestow cost, an Aura spell
+# and no creature spell (CR 702.103b), are countered and go to Bot2's graveyard.
+
+[Bot1 Deck]
+Gleemox x5
+Desertion
+Desertion
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Divination
+Nyxborn Rollicker
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Desertion.Cast(Stack.Divination)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Divination
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Nyxborn Rollicker.Cast(Bot2.Battlefield.Memnite; Ability: Bestow)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Desertion.Cast(Stack.Nyxborn Rollicker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Nyxborn Rollicker; Divination
+Bot1.Battlefield.Count = 5

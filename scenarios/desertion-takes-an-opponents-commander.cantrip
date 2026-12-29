@@ -1,0 +1,49 @@
+# Desertion on Bot2's commander, Raging Goblin: it goes onto the battlefield under Bot1's control instead of into Bot2's graveyard
+# (CR 614.15), so it was never put into a graveyard and nobody is asked about the command zone (CR 903.9a). It is still Bot2's
+# commander.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Gleemox x5
+Desertion
+Island x40
+
+[Bot2 Deck]
+Gleemox
+Island x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Desertion.Cast(Stack.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot2.Command =
+Bot2.Graveyard =
+Bot2.Commanders = Raging Goblin
+Bot1.Graveyard = Desertion

@@ -1,0 +1,43 @@
+# Desertion, "any effects that check if the original card was "cast from your hand" will not trigger or otherwise consider the
+# card to have been cast from your hand." (2004-10-04). Bot2 casts Phage the Untouchable from its hand; it enters under Bot1's
+# control without having been cast by Bot1 from a hand, and Bot1 loses the game.
+
+[Bot1 Deck]
+Gleemox x5
+Desertion
+Island x30
+
+[Bot2 Deck]
+Black Lotus x2
+Gleemox
+Phage the Untouchable
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Phage the Untouchable.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Desertion.Cast(Stack.Phage the Untouchable)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Result = Bot2 won

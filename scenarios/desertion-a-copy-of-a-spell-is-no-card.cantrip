@@ -1,0 +1,54 @@
+# Desertion on a copy: Bot2 copies its Grizzly Bears spell with Choreographed Sparks and Bot1 counters the copy. A copy is not a
+# card and can't be put onto the battlefield (CR 707.10a, 704.5e), so Bot1 gets nothing. The Bears themselves resolve for Bot2.
+
+[Bot1 Deck]
+Gleemox x5
+Desertion
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Grizzly Bears
+Choreographed Sparks
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Choreographed Sparks.Cast
+Bot2.Modes(2)
+Bot2.Target(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Desertion.Cast(Stack.Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+? Stack = Grizzly Bears
+? Bot1.Battlefield.Count = 5
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Token = (absent)
+Bot1.Battlefield.Count = 5

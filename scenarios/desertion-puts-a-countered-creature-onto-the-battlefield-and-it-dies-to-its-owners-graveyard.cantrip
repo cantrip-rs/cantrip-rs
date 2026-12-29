@@ -1,0 +1,53 @@
+# Desertion counters Bot2's Elvish Visionary and puts the card onto the battlefield under Bot1's control instead of into the
+# graveyard (CR 614.6). Its enters ability triggers for Bot1, who draws. "If the target is an artifact or creature spell, it
+# never goes to the graveyard." (2024-04-12). When it dies it goes to the graveyard of Bot2, its owner.
+
+[Bot1 Deck]
+Gleemox x5
+Desertion
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Elvish Visionary
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Elvish Visionary.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Desertion.Cast(Stack.Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Visionary.Power = 1
+? Bot2.Graveyard.Count = 0
+? Bot1.Graveyard = Desertion
+? Stack.Count = 1
+? Bot1.Hand.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Elvish Visionary
+Bot1.Battlefield.Count = 5
