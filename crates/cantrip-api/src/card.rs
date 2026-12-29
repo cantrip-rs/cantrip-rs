@@ -3591,6 +3591,11 @@ pub enum LastingRuleKind {
     /// (CR 611.2a). Veil of Summer's "spells you control can't be countered this turn", Determined's "other spells you control
     /// can't be countered this turn", Domri, Anarch of Bolas's "creature spells you cast this turn can't be countered".
     CantBeCountered,
+    /// "[Spells] can't be countered by [color] spells [this turn]" (CR 101.2, 701.6a, 611.2c): `CantBeCountered`, but only where what
+    /// would counter the spell is itself a spell of one of these colors as it resolves. An ability still counters it, one of a
+    /// source of these colors too, and so does a spell of other colors (the rulings of Autumn's Veil). The color words are read
+    /// in the words of the spell or ability that made the rule (CR 612.1). Autumn's Veil.
+    CantBeCounteredBySpellsOf(ColorSet),
     /// "[The set] with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof" (CR
     /// 702.11b, 702.11e, 609.4, 611.2c): `TargetingRuleKind::IgnoreHexproofForYou` made by a resolved spell or ability, for the
     /// spells and abilities the rule's controller controls and nobody else's. With `players`, the words begin "your opponents and",
@@ -3604,13 +3609,18 @@ pub enum LastingRuleKind {
     /// abilities the permanent loses (CR 613.1f). A target that comes under it is illegal as what targets it resolves. Vines of
     /// Vastwood. `TargetingRuleKind::Forbid` is a static ability's.
     CantBeTargetedByOpponents,
+    /// "Can't be the targets of [color] spells [this turn]" (CR 601.2c, 608.2b, 611.2c): of a spell that is one of these colors, whoever
+    /// controls it, as its targets are chosen and as it resolves; never of an ability, whatever its source's colors. As
+    /// `CantBeTargetedByOpponents` it is no ability and no hexproof, and the color words are read in the words of the spell or
+    /// ability that made the rule (CR 612.1). Autumn's Veil.
+    CantBeTargetedBySpellsOf(ColorSet),
 }
 
 impl LastingRuleKind {
     /// Whether the rule is about spells (CR 611.2c): read only of a spell on the stack, and taking in no permanent or card
     /// elsewhere, whatever its set's words say of them (`CantBeCountered`).
     pub const fn about_spells(self) -> bool {
-        matches!(self, LastingRuleKind::CantBeCountered)
+        matches!(self, LastingRuleKind::CantBeCountered | LastingRuleKind::CantBeCounteredBySpellsOf(_))
     }
 
     /// Whether the rule is about what a player may do (CR 101.2), its set asked only of the spell or land a player would cast

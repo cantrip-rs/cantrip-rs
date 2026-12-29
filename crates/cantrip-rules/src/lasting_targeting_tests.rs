@@ -1,7 +1,8 @@
 //! The targeting rules a resolved spell or ability makes for a duration (CR 611.2a, 611.2c), over test cards:
 //! `LastingRuleKind::HexproofIgnoredForYou` ("... can be the targets of spells and abilities you control as though they didn't
 //! have hexproof", CR 702.11e: Detection Tower) and `CantBeTargetedByOpponents` ("can't be the target of spells or abilities your
-//! opponents control": Vines of Vastwood). "You" is the player who controlled what made the rule.
+//! opponents control": Vines of Vastwood) and `CantBeTargetedBySpellsOf` ("can't be the targets of blue or black spells": Autumn's
+//! Veil). "You" is the player who controlled what made the rule.
 
 use crate::{Cx, Game, Setup};
 use cantrip_api::*;
@@ -16,10 +17,15 @@ static HEXPROOF: CardDef = CardDef { name: "Lasting Hexproof Bear", types: TypeS
 static HEXPROOF_RELIC: CardDef = CardDef { name: "Lasting Hexproof Relic", types: TypeSet::of(&[CardType::Artifact]), ..HEXPROOF };
 static FROM_RED: CardDef = CardDef { name: "Lasting Red-Proof Bear", types: TypeSet::of(&[CardType::Creature]), hexproof_from: HexproofFrom::color(Color::Red), ..CardDef::BLANK };
 static SHROUDED: CardDef = CardDef { name: "Lasting Shrouded Bear", types: TypeSet::of(&[CardType::Creature]), keywords: Keywords::of(&[Keyword::Shroud]), ..CardDef::BLANK };
+static SHROUDLESS: CardDef = CardDef { name: "Lasting Plain Bear", types: TypeSet::of(&[CardType::Creature]), ..CardDef::BLANK };
 static RED: CardDef = CardDef { name: "Lasting Red Source", types: TypeSet::of(&[CardType::Artifact]), colors: Some(ColorSet::of(Color::Red)),..CardDef::BLANK };
 
 fn their_creatures(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature) && q.controller(id) != asker.controller
+}
+
+fn your_creatures(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature) && q.controller(id) == asker.controller
 }
 
 fn named(_: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
@@ -33,13 +39,14 @@ static RULES: CardDef = CardDef {
         LastingRule { text: "Players and creatures.", rule: LastingRuleKind::HexproofIgnoredForYou { players: true }, applies: their_creatures },
         LastingRule { text: "Creatures.", rule: LastingRuleKind::HexproofIgnoredForYou { players: false }, applies: their_creatures },
         LastingRule { text: "That creature.", rule: LastingRuleKind::CantBeTargetedByOpponents, applies: named },
+        LastingRule { text: "Your creatures.", rule: LastingRuleKind::CantBeTargetedBySpellsOf(ColorSet::of(Color::Red).with(Color::Black)), applies: your_creatures },
     ],
     ..CardDef::BLANK
 };
 
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&RELIC, &HEXPROOF, &HEXPROOF_RELIC, &FROM_RED, &SHROUDED, &RED, &RULES])));
+        Box::leak(Box::new(CardTable::new([&RELIC, &HEXPROOF, &HEXPROOF_RELIC, &FROM_RED, &SHROUDED, &SHROUDLESS, &RED, &RULES])));
     Game::new(table, &Setup { decks: vec![vec![table.id_of(&RELIC); 20]; 3], ..Default::default() })
 }
 
@@ -121,6 +128,32 @@ fn a_named_permanent_cant_be_targeted_by_opponents_of_who_made_the_rule() {
     g.state.zone_push(Zone::hand(THEM), card);
     assert!(!targets(&g, card, THEM, Target::Object(bear)));
     assert!(targets(&g, card, THEM, Target::Object(other)));
+}
+
+/// "Can't be the targets of red or black spells" (CR 601.2c, 608.2b): a spell of one of those colors, any player's, and no ability of a
+/// source of them; of the creatures the set takes in now, and the colors as the text that made the rule has them (CR 612.1).
+#[test]
+fn spells_of_the_colors_a_rule_names_cant_target_what_it_takes_in() {
+    let mut g = game();
+    let (source, red) = (put(&mut g, &RULES, YOU), put(&mut g, &RED, THEM));
+    let (yours, theirs, relic) = (put(&mut g, &SHROUDLESS, YOU), put(&mut g, &SHROUDLESS, THEM), put(&mut g, &RELIC, YOU));
+    let ability = Asker::ability(red, THEM, AbilityInstance::new(g.cards.rule(g.cards.id_of(&RULES), RuleList::LastingRules, 0), Acquired::OWN), None);
+    rule(&mut g, source, YOU, 3, Target::None, Duration::EndOfTurn);
+    let late = put(&mut g, &SHROUDLESS, YOU);
+    for id in [yours, late] {
+        assert!(!targets(&g, red, THEM, Target::Object(id)) && !targets(&g, red, YOU, Target::Object(id)), "whoever controls the spell");
+        assert!(targets(&g, source, THEM, Target::Object(id)), "a colorless spell");
+        assert!(crate::layers::can_target(g.cards, &g.state, &g.log, &ability, Target::Object(id)), "an ability of a red source");
+    }
+    assert!(targets(&g, red, THEM, Target::Object(theirs)) && targets(&g, red, THEM, Target::Object(relic)), "outside the set");
+    // Which targets a spell not yet cast is judged for as the spell it would be.
+    let readers = crate::layers::targeting_readers(g.cards, &g.state, &g.log).expect("some read the spell");
+    assert!(readers.read_by(Target::Object(yours)) && !readers.read_by(Target::Object(theirs)) && !readers.read_by(Target::Object(relic)));
+
+    let at = g.state.effects.len() - 1;
+    let changed = ContinuousEffect { words: Words::NONE.changed(Word::Color(Color::Red), Word::Color(Color::Green)), ..g.state.effects[at] };
+    g.state.effect_set(at, changed);
+    assert!(targets(&g, red, THEM, Target::Object(yours)), "\"green or black spells\"");
 }
 
 #[test]

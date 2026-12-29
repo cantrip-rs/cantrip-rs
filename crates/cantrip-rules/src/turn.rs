@@ -1964,14 +1964,11 @@ fn blocks_as_though_reach(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_s
 /// Whether a resolved rule about a set that takes `attacker` in now lets only creatures of colors that a blocker of `colors` has
 /// none of block it (CR 509.1b, 611.2c; `LastingRuleKind::CantBeBlockedExceptByColors`).
 fn lasting_colors_barring(cx: &Cx, attacker: ObjectId, colors: ColorSet) -> bool {
-    cx.s().effects.iter().any(|effect| {
-        let EffectKind::LastingRule { card, index, about, .. } = effect.kind else { return false };
-        let Some(rule) = cx.card(card).lasting_rules.get(usize::from(index)) else { return false };
-        let LastingRuleKind::CantBeBlockedExceptByColors(printed) = rule.rule else { return false };
-        let reads = cast::as_cast::WithWords::effect(cx, effect);
-        let asker = crate::static_rules::lasting_asker(cx, effect, RuleList::LastingRules, card, usize::from(index));
-        !colors.intersects(reads.words(effect.source).colors(printed)) && (rule.applies)(&reads, &asker, about, attacker)
-    })
+    let named = |rule| match rule {
+        LastingRuleKind::CantBeBlockedExceptByColors(colors) => Some(colors),
+        _ => None,
+    };
+    crate::static_rules::lasting_rule_of_colors(cx, attacker, named, |named| !colors.intersects(named))
 }
 
 /// The most creatures that may block `attacker` (CR 509.1b): its own "can't be blocked by more than one creature"

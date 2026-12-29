@@ -2142,6 +2142,27 @@ pub(crate) fn targeting_barred(q: &dyn Query, cards: &'static CardTable, player:
     lasting_rules_on(q, cards, id, LastingRuleKind::CantBeTargetedByOpponents).any(|e| e.controller != player)
 }
 
+/// Whether a resolved rule about `id` names colors for which `judged` holds: one of the kind `named` gives the printed colors of,
+/// taking `id` in now. The colors are read in the words of the spell or ability that made the rule (CR 612.1). One look at the
+/// effects, which is all it costs where none is such a rule.
+pub(crate) fn lasting_rule_of_colors(q: &dyn Query, id: ObjectId, named: impl Fn(LastingRuleKind) -> Option<ColorSet>, judged: impl Fn(ColorSet) -> bool) -> bool {
+    q.state().effects.iter().any(|e| {
+        let EffectKind::LastingRule { card, index, .. } = e.kind else { return false };
+        let Some(printed) = q.card(card).lasting_rules.get(usize::from(index)).and_then(|r| named(r.rule)) else { return false };
+        !waits(q, e) && judged(WithWords::effect(q, e).words(e.source).colors(printed)) && lasting_rule_takes_in(q, q.card_table(), e, id)
+    })
+}
+
+/// Whether a resolved rule says the permanent `id` can't be the target of a spell whose colors `judged` holds for (CR 101.2,
+/// 601.2c, 608.2b; `LastingRuleKind::CantBeTargetedBySpellsOf`): given the colors that rule names.
+pub(crate) fn spell_targeting_barred(q: &dyn Query, id: ObjectId, judged: impl Fn(ColorSet) -> bool) -> bool {
+    let named = |rule| match rule {
+        LastingRuleKind::CantBeTargetedBySpellsOf(colors) => Some(colors),
+        _ => None,
+    };
+    lasting_rule_of_colors(q, id, named, judged)
+}
+
 /// The resolved rules that say `rule` of what `player` may do now (CR 101.2, 611.2a; `LastingRuleKind::about_plays`): those
 /// whose words named that player, or no player and so every one. What each takes in is `lasting_rule_takes_in`'s.
 fn lasting_rules_binding<'a>(

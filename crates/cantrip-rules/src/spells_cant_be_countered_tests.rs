@@ -52,6 +52,16 @@ static DETERMINED: CardDef = CardDef {
 };
 static GAIN: CardDef = instant("Uncounterable Test Gain", &[], gain_one);
 static COUNTER: CardDef = instant("Uncounterable Test Counter", &[targets::SPELL], counter_then_draw);
+static RED_COUNTER: CardDef = CardDef { colors: Some(ColorSet::of(Color::Red)), ..instant("Uncounterable Test Red Counter", &[targets::SPELL], counter_then_draw) };
+/// "Spells you control can't be countered by red or black spells this turn" (Autumn's Veil's shape).
+static COLORED_VEIL: CardDef = CardDef {
+    lasting_rules: &[LastingRule {
+        text: "Spells you control can't be countered by red or black spells this turn.",
+        rule: LastingRuleKind::CantBeCounteredBySpellsOf(ColorSet::of(Color::Red).with(Color::Black)),
+        applies: spells_you_control,
+    }],
+    ..instant("Uncounterable Test Colored Veil", &[], veil)
+};
 static FILLER: CardDef = CardDef { name: "Uncounterable Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 /// "This spell can't be countered" (Abrupt Decay's shape).
 static PRINTED: CardDef = CardDef { keywords: Keywords::of(&[Keyword::CantBeCountered]), ..instant("Uncounterable Test Printed", &[], gain_one) };
@@ -70,7 +80,7 @@ static SHIELD: CardDef = CardDef {
 };
 
 fn table() -> &'static CardTable {
-    Box::leak(Box::new(CardTable::new([&VEIL, &DETERMINED, &GAIN, &COUNTER, &FILLER, &PRINTED, &HELLBENT, &SHIELD])))
+    Box::leak(Box::new(CardTable::new([&VEIL, &DETERMINED, &GAIN, &COUNTER, &FILLER, &PRINTED, &HELLBENT, &SHIELD, &RED_COUNTER, &COLORED_VEIL])))
 }
 
 /// A game of two, each deck starting with `spells` (P0's, then P1's), which are in the opening hands.
@@ -248,6 +258,50 @@ fn other_spells_leaves_out_the_source() {
     let items = [(determined, at(&cx, determined)), (gain, at(&cx, gain)), (theirs, at(&cx, theirs))];
     assert_eq!(crate::resolve::counter_items(&mut cx, &items), 2, "its source and the opponent's spell are countered");
     assert_eq!(cx.s().stack.iter().map(|i| i.object).collect::<Vec<_>>(), vec![gain], "the other spell P0 controls stays");
+}
+
+/// "Can't be countered by red or black spells" (`LastingRuleKind::CantBeCounteredBySpellsOf`): what is resolving decides - a spell of
+/// one of those colors as it is now, though it has left the stack as it resolves (CR 608.2h), and no ability of a red source, no
+/// spell of another color, and nothing where no spell or ability is carrying out its instructions. What the counter then does,
+/// and what a question says it would do, are the same answer.
+#[test]
+fn a_rule_about_the_colors_of_the_counterspell_stops_only_such_a_spell() {
+    use cantrip_api::Game as _;
+    use cantrip_state::{Frame, FrameKind};
+    let mut g = game([&[], &[]]);
+    let gain = on_stack(&mut g, &GAIN, P0);
+    let theirs = on_stack(&mut g, &GAIN, P1);
+    let timestamp = g.state.timestamp();
+    let kind = EffectKind::LastingRule { card: g.cards.id_of(&COLORED_VEIL), index: 0, about: Target::None, value: 0 };
+    g.state.effect_push(ContinuousEffect { source: gain, controller: P0, timestamp, affected: gain, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+    // Whether P0's spell and P1's would be countered by what resolves now, the item on the top of the stack.
+    let would = |g: &mut Game| {
+        let serial = g.state.stack.last().expect("something to resolve").serial;
+        g.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
+        let frame = g.state.agenda.len() - 1;
+        let cx = Cx { frame, ..cx(g) };
+        [gain, theirs].map(|id| cx.can_be_countered(Target::Object(id)))
+    };
+    let red = on_stack(&mut g, &RED_COUNTER, P1);
+    assert_eq!(would(&mut g), [false, true], "a red spell, and only P0's spells");
+    cx(&mut g).add_effect(red, red, EffectKind::SetColors(ColorSet::of(Color::Green)), Duration::Indefinite);
+    assert_eq!(would(&mut g), [true, true], "it is green as it resolves");
+    cx(&mut g).add_effect(red, red, EffectKind::SetColors(ColorSet::of(Color::Black)), Duration::Indefinite);
+    assert_eq!(would(&mut g), [false, true], "black");
+    let serial = g.state.stack.last().unwrap().serial;
+    cantrip_api::Game::exile(&mut cx(&mut g), red);
+    assert!(g.state.stack.iter().all(|i| i.serial != serial), "it left the stack as it resolved");
+    let frame = g.state.agenda.len() - 1;
+    assert!(!Cx { frame, ..cx(&mut g) }.can_be_countered(Target::Object(gain)), "it was black as it last was");
+    assert!(cx(&mut g).can_be_countered(Target::Object(gain)), "nothing resolving");
+
+    on_stack(&mut g, &COUNTER, P1);
+    assert_eq!(would(&mut g), [true, true], "a colorless spell");
+    let card = g.cards.id_of(&RED_COUNTER);
+    let source = g.state.push_obj(Obj::new(card, P1, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, source);
+    g.state.stack_push(crate::actions::stack_item(StackKind::Activated, source, AbilityRef { card, index: 0 }, P1, &[]));
+    assert_eq!(would(&mut g), [true, true], "an ability of a red source is no spell");
 }
 
 /// What a "counter it unless [they pay]" question says declining does (`intrinsic::counter_unless_question`) is the engine's

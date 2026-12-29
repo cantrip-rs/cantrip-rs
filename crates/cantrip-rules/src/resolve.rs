@@ -1330,12 +1330,28 @@ pub fn counter_items(cx: &mut Cx, items: &[(ObjectId, usize)]) -> u32 {
 /// nor one whose own text says so under a condition that is true now (`static_rules::spell_says_it_cant_be_countered`: Demonfire),
 /// nor the one a "the next spell you cast this turn can't be countered" effect marked as it was cast (Mistrise Village), nor
 /// one a resolved rule about spells takes in now (`LastingRuleKind::CantBeCountered`, CR 611.2c: Veil of Summer's "spells you
-/// control can't be countered this turn").
+/// control can't be countered this turn") - or, by what is countering it, `spell_cant_counter`.
 fn can_be_countered(cx: &Cx, spell: ObjectId) -> bool {
     !cx.chars(spell).keywords.has(Keyword::CantBeCountered)
         && !cx.s().obj(spell).marks.cant_be_countered
         && !crate::static_rules::spell_says_it_cant_be_countered(cx, spell)
         && crate::static_rules::lasting_rules_on(cx, cx.cards(), spell, LastingRuleKind::CantBeCountered).next().is_none()
+        && !spell_cant_counter(cx, spell)
+}
+
+/// Whether what would counter `spell` now is a spell of a color that can't (`LastingRuleKind::CantBeCounteredBySpellsOf`: Autumn's
+/// Veil's "can't be countered by blue or black spells", CR 101.2, 701.6a): the spell whose own instructions are being carried
+/// out (`Cx::instructing`), of the colors it has now, or had as it last was if it has left the stack as it resolves (CR
+/// 608.2h). An ability is no spell, nor is a mana ability or a replacement effect that does something in the middle of a
+/// spell's resolution. The colors are worked out only where a rule names some.
+fn spell_cant_counter(cx: &Cx, spell: ObjectId) -> bool {
+    let Some(by) = cx.instructing().filter(|item| item.kind == StackKind::Spell).map(|item| item.object) else { return false };
+    let named = |rule| match rule {
+        LastingRuleKind::CantBeCounteredBySpellsOf(colors) => Some(colors),
+        _ => None,
+    };
+    let of = |colors| crate::layers::source_chars(cx.cards(), cx.s(), &cx.g.log, by).colors.intersects(colors);
+    crate::static_rules::lasting_rule_of_colors(cx, spell, named, of)
 }
 
 /// Whether countering what `countered` names would counter it now (`Game::can_be_countered`): a spell on the stack that

@@ -4681,6 +4681,13 @@ pub fn can_target_with_x(cards: &'static CardTable, state: &GameState, log: &[Re
                 if target_chars.protected_from_by(&source_chars, || source_mana_value(cards, state, asker.source, &source_chars, x), asker.controller) {
                     return false;
                 }
+                // A resolved rule that no spell of some colors may (Autumn's Veil's "can't be the targets of blue or black spells"):
+                // any player's, but no ability.
+                if asker.is_spell()
+                    && crate::static_rules::spell_targeting_barred(&crate::resolve::Reader { cards, state, events: log }, id, |colors| source_chars.colors.intersects(colors))
+                {
+                    return false;
+                }
             }
             !targeting_forbidden(cards, state, log, &forbidders, id, asker, &source_chars)
         }
@@ -4688,16 +4695,18 @@ pub fn can_target_with_x(cards: &'static CardTable, state: &GameState, log: &[Re
 }
 
 /// What now could refuse a target for what the spell or ability targeting it is (`can_target`): `None` where nothing could;
-/// otherwise the permanents with a hexproof from a quality (CR 702.11d) or a protection (CR 702.16) and the players with a
+/// otherwise the permanents with a hexproof from a quality (CR 702.11d) or a protection (CR 702.16) or that a resolved rule keeps from
+/// spells of some colors (`LastingRuleKind::CantBeTargetedBySpellsOf`), and the players with a
 /// hexproof from a quality (`EffectKind::PlayerHexproofFrom`) or a protection from one (`CardDef::player_protection`,
 /// `EffectKind::PlayerProtection`), which only they could be refused for, or every object
 /// (`Readers::Any`) where a permanent's static ability says what can't target what (`TargetingRuleKind::Forbid`). Where
 /// nothing could, a spell not yet cast is judged on all there is by `can_target` where its card is, and need not be judged on
 /// the stack (`actions::priority_options`).
-pub fn targeting_readers(cards: &CardTable, state: &GameState, log: &[Record]) -> Option<Readers> {
+pub fn targeting_readers(cards: &'static CardTable, state: &GameState, log: &[Record]) -> Option<Readers> {
     if !static_sources(cards, state).targeting.is_empty() {
         return Some(Readers::Any);
     }
+    let reader = crate::resolve::Reader { cards, state, events: log };
     // One look for a permanent that gives players anything, before asking of each player what they have.
     let gives_players = state.battlefield().iter().any(|&id| gives_players_abilities(cards, state, id));
     let some: Vec<Target> = state
@@ -4706,7 +4715,7 @@ pub fn targeting_readers(cards: &CardTable, state: &GameState, log: &[Record]) -
         .copied()
         .filter(|&id| {
             let c = chars(cards, state, log, id);
-            c.hexproof_from != HexproofFrom::NONE || c.has_protection()
+            c.hexproof_from != HexproofFrom::NONE || c.has_protection() || crate::static_rules::spell_targeting_barred(&reader, id, |_| true)
         })
         .map(Target::Object)
         .chain(state.effects.iter().filter(|e| matches!(e.kind, EffectKind::PlayerHexproofFrom(_) | EffectKind::PlayerProtection(_))).map(|e| Target::Player(e.controller)))

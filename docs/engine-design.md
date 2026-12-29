@@ -3464,12 +3464,15 @@ ability, or two, stops the build. Wall of Shadows' "spells that can target only 
 Walls" is its list of them (RX-10).
 
 A resolved spell or ability makes a targeting rule as it makes any rule about an open set (CR 611.2c, `EffectKind::LastingRule`),
-with two `LastingRuleKind`s `can_target` reads: `CantBeTargetedByOpponents`, "can't be the target of spells or abilities your
+with three `LastingRuleKind`s `can_target` reads: `CantBeTargetedByOpponents`, "can't be the target of spells or abilities your
 opponents control" (Vines of Vastwood), and `HexproofIgnoredForYou`, "... can be the targets of spells and abilities you control as
 though they didn't have hexproof" (Detection Tower), the resolved counterpart of `TargetingRuleKind::IgnoreHexproofForYou`. "You" is
 the effect's controller, whoever controls its source or the permanent. The first reads only who controls the spell or ability that would
 target, so it is asked of a spell not yet cast where its card is, and `targeting_readers` need not know it; the second is asked only of a
-target whose hexproof would stop it. Both cost a look at the effects there are.
+target whose hexproof would stop it. The third, `CantBeTargetedBySpellsOf(colors)`, "can't be the targets of blue or black spells"
+(Autumn's Veil), stops any player's spell of those colors and no ability; it reads the spell's colors, so `targeting_readers` names the
+permanents it takes in and a spell not yet cast is judged for them as it would be on the stack. Each costs a look at the effects there
+are.
 
 "Enchanted land can't be enchanted by other Auras" (Consecrate Land, Anti-Magic Aura; CR 303.4: "Other effects can limit
 what a permanent can be enchanted by") is kept with the targeting rules, `TargetingRuleKind::NoOtherAuras`
@@ -3638,7 +3641,10 @@ countered this turn", Determined's "other spells you control") is a lasting rule
 CR 611.2c, 101.2): `resolve::can_be_countered` asks its set of each spell as a counter would happen, so it takes in a spell on
 the stack as the effect began and one cast later alike, judged on who controls the spell then; the counterspell still resolves
 and does the rest. A rule about spells (`LastingRuleKind::about_spells`) takes in nothing off the stack, and the client shows
-it on the spells it takes in. "The next spell you cast this turn can't be countered" (Mistrise Village) is different - one
+it on the spells it takes in. "Can't be countered by blue or black spells" (Autumn's Veil, `CantBeCounteredBySpellsOf(colors)`) depends
+on what is countering: `resolve::spell_cant_counter` reads the item whose instructions are being carried out (`Cx::instructing`), and
+only a spell of one of those colors as it resolves is stopped, never an ability. The color words of these kinds are read in the words
+the effect was made with (`static_rules::lasting_rule_of_colors`). "The next spell you cast this turn can't be countered" (Mistrise Village) is different - one
 spell, marked as it is cast and used up (`EffectKind::NextSpellCantBeCountered`). So is "the next spell of the chosen type
 you cast this turn can be cast as though it had flash" (Progenitor's Icon): `EffectKind::NextSpellAsThoughFlash(subtype)` is a
 permission like `CastAsThoughFlash` (`static_rules::flash_effects`) until a spell of the type is cast, which uses up every one of

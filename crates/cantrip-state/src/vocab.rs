@@ -197,7 +197,7 @@ impl ColorSet {
         self.0 & (1 << color as u8) != 0
     }
 
-    pub fn with(self, color: Color) -> ColorSet {
+    pub const fn with(self, color: Color) -> ColorSet {
         ColorSet(self.0 | (1 << color as u8))
     }
 
