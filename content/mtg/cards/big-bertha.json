@@ -1,0 +1,11 @@
+{
+  "name": "Big Bertha",
+  "manaCost": "{X}{G}",
+  "type": "Legendary Creature — Mutant Hero",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Vigilance\nBig Bertha enters with X +1/+1 counters on her.\n{1}{G}, {T}: Put a +1/+1 counter on Big Bertha.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

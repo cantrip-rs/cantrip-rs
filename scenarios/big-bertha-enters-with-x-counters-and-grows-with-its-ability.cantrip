@@ -1,0 +1,49 @@
+# Big Bertha ({X}{G}) is cast on turn 5 with X = 2 (three mana): it enters with two counters and is a 3/3. On turn 7 its ability ({1}{G}, {T})
+# puts a counter on her: 4/4 with three counters.
+
+[Bot1 Deck]
+Forest x3
+Big Bertha
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Big Bertha.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Big Bertha.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Big Bertha.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Big Bertha.Power = 4
+Bot1.Battlefield.Big Bertha.Tapped = true
+Stack.Count = 0
