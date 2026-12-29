@@ -1,0 +1,8 @@
+{
+  "name": "Wandering Goblins",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Domain — {3}: This creature gets +1/+0 until end of turn for each basic land type among lands you control."
+}
