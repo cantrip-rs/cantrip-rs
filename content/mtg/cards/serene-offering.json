@@ -1,0 +1,6 @@
+{
+  "name": "Serene Offering",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchantment. You gain life equal to its mana value."
+}
