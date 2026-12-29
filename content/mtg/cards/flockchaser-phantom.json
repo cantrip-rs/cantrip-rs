@@ -1,0 +1,13 @@
+{
+  "name": "Flockchaser Phantom",
+  "manaCost": "{4}{W}{U}",
+  "type": "Creature — Spirit",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFlying, vigilance\nWhenever this creature attacks, the next spell you cast this turn has convoke.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ],
+  "convoke": true
+}
