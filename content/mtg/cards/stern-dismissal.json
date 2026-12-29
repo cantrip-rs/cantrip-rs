@@ -1,0 +1,6 @@
+{
+  "name": "Stern Dismissal",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature or enchantment an opponent controls to its owner's hand."
+}
