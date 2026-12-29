@@ -1,0 +1,65 @@
+# Explosion of Riches triggers "for each card drawn while it was resolving". Bot1 controls Thought Reflection ("draw two cards instead") and
+# Notion Thief: its own draw is two cards, and Bot2's is skipped and Bot1 draws two for it. Four cards, four abilities, though neither
+# draw was made as the spell says it.
+
+[Bot1 Deck]
+Gleemox x6
+Thought Reflection
+Gleemox
+Notion Thief
+Explosion of Riches
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Thought Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Notion Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Explosion of Riches.Cast
+? Bot1.Hand.Count = 2
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+? Bot2.Life = 15
+
+[Expect]
+Turn = 7
+Bot2.Life = 0

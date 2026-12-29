@@ -1,0 +1,65 @@
+# Explosion of Riches with Spirit of the Labyrinth ("Each player can't draw more than one card each turn"): Bot3 draws its card for the turn with
+# Reach Through Mists in response, so it can't choose to draw another (CR 121.3). Only Bot2 draws, and the die gives Bot3 the 5 damage.
+
+[Dice]
+2
+
+[Bot1 Deck]
+Gleemox x5
+Spirit of the Labyrinth
+Explosion of Riches
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Gleemox
+Reach Through Mists
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Spirit of the Labyrinth.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Explosion of Riches.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Hand.Reach Through Mists.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+! Bot3.Accept
+? Bot2.Hand.Count = 8
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Hand.Count = 1
+Bot2.Life = 20
+Bot3.Life = 15
