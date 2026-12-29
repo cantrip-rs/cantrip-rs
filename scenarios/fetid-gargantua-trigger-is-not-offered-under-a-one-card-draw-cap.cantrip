@@ -1,0 +1,61 @@
+# Fetid Gargantua: Bot2's Spirit of the Labyrinth says each player can't draw more than one card each turn (CR 121.2b). Fetid's
+# "you may draw two cards" is therefore not offered (CR 121.3): nothing is asked, nothing is drawn, and no life is lost. The adapt
+# on turn 11 still puts two counters on it, so the counter trigger goes on the stack and resolves without a question.
+
+[Bot1 Deck]
+Fetid Gargantua
+Swamp x6
+Island x20
+
+[Bot2 Deck]
+Spirit of the Labyrinth x7
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Spirit of the Labyrinth.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fetid Gargantua.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Fetid Gargantua.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Fetid Gargantua.Counters.PlusOnePlusOne = 2
+Bot1.Life = 20
