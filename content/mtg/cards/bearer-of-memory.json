@@ -1,0 +1,8 @@
+{
+  "name": "Bearer of Memory",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment Creature — Human Monk",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{5}{G}: Put a +1/+1 counter on target enchantment creature. It gains trample until end of turn."
+}
