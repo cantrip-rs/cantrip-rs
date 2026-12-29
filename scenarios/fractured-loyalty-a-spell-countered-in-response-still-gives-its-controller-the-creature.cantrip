@@ -1,0 +1,42 @@
+# Fractured Loyalty: Bot1 counters Bot2's Giant Growth with the ability on the stack. Bot2 was the spell's controller when it
+# left the stack (CR 608.2h), so Bot2 gains control of the Memnite all the same.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Fractured Loyalty
+Counterspell
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Giant Growth
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Fractured Loyalty.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Stack.Giant Growth)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Giant Growth
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1

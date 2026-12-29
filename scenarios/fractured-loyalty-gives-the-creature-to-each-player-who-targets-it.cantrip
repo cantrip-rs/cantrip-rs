@@ -1,0 +1,63 @@
+# Fractured Loyalty in a three-player game, on Bot1's Memnite. Bot2 targets it with Giant Growth and gains control of it before
+# the Growth resolves; the change has no end. On turn 3 Bot3 targets it with Flight, an Aura spell, and gains control of it in
+# turn. The Aura spell of Fractured Loyalty itself triggered nothing.
+
+[Bot1 Deck]
+Gleemox x2
+Memnite
+Fractured Loyalty
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Giant Growth
+Island x30
+
+[Bot3 Deck]
+Gleemox
+Flight
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Fractured Loyalty.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Fractured Loyalty.AttachedTo = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Fractured Loyalty.AttachedTo = Memnite
+[T3 Bot3.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Hand.Flight.Cast(Bot2.Battlefield.Memnite)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+
+[Expect]
+Bot3.Battlefield.Memnite.Keywords = Flying
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Fractured Loyalty.AttachedTo = Memnite
