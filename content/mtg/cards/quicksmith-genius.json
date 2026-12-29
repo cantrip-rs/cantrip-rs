@@ -1,0 +1,8 @@
+{
+  "name": "Quicksmith Genius",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever an artifact you control enters, you may discard a card. If you do, draw a card."
+}

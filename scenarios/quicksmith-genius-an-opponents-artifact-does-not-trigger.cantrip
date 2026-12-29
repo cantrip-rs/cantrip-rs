@@ -1,0 +1,32 @@
+# Quicksmith Genius: "Whenever an artifact YOU control enters". Bot2's Memnite entering on turn 2 does not trigger it.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Quicksmith Genius
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Quicksmith Genius.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Quicksmith Genius.Tapped = false
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 17

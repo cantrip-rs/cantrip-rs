@@ -1,0 +1,43 @@
+# Quicksmith Genius: the same turn 1 as the accepting scenario, but Bot1 declines to discard. Nothing is discarded and nothing is drawn:
+# hand Grizzly Bears and Plains, graveyard empty.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Quicksmith Genius
+Ornithopter
+Grizzly Bears
+Plains
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Quicksmith Genius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Hand = Grizzly Bears; Plains
+Bot1.Graveyard.Count = 0
