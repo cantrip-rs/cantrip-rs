@@ -1,0 +1,6 @@
+{
+  "name": "Toil to Renown",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "You gain 1 life for each tapped artifact, creature, and land you control."
+}
