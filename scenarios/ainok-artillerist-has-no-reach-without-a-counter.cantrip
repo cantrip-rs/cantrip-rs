@@ -1,0 +1,39 @@
+# Ainok Artillerist ({2}{G}, 4/1) is cast on turn 5 with no counter: it is a 4/1 and has no reach.
+
+[Bot1 Deck]
+Forest x3
+Ainok Artillerist
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Ainok Artillerist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ainok Artillerist.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ainok Artillerist.Power = 4
+Bot1.Battlefield.Ainok Artillerist.Keywords = (absent)
+Stack.Count = 0

@@ -1,0 +1,55 @@
+# Ainok Artillerist ({2}{G}, 4/1) is cast on turn 5. Forced Adaptation ({G}) is attached to it on turn 7; at the start of turn 9 it puts a counter
+# on Ainok: Ainok is a 5/2 with a counter, so it has reach.
+
+[Bot1 Deck]
+Forest x3
+Ainok Artillerist
+Forced Adaptation
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Ainok Artillerist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Forced Adaptation.Cast(Bot1.Battlefield.Ainok Artillerist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ainok Artillerist.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ainok Artillerist.Power = 5
+Bot1.Battlefield.Ainok Artillerist.Keywords = Reach
+Stack.Count = 0

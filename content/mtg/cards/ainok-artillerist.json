@@ -1,0 +1,8 @@
+{
+  "name": "Ainok Artillerist",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Dog Archer",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "This creature has reach as long as it has a +1/+1 counter on it. (It can block creatures with flying.)"
+}
