@@ -1,0 +1,62 @@
+# Scalelord Reckoner reads "Dragon" through its text: Artificial Evolution (Dragon to Goblin) on it makes a targeted Goblin Piker
+# trigger it, and a Lightning Bolt on Scalelord Reckoner itself, a Dragon still, does not.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Scalelord Reckoner
+Artificial Evolution
+Goblin Piker
+Black Lotus
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Scalelord Reckoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Scalelord Reckoner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt#1.Cast(Scalelord Reckoner)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Goblin Piker)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt; Mox Emerald; Lightning Bolt; Black Lotus
+Bot1.Graveyard.Count = 5
