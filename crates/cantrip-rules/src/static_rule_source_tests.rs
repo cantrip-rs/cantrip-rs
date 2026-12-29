@@ -85,6 +85,79 @@ fn effect(g: &mut Game, affected: ObjectId, kind: EffectKind) {
     g.state.effect_push(ContinuousEffect { source: affected, controller: YOU, timestamp, affected, kind, duration: Duration::Indefinite, words: Words::NONE });
 }
 
+/// A resolved spell or ability can say the same of a player (CR 611.2a): nothing has them lose for any reason, no effect has them
+/// or an opponent of theirs win, and what they concede they lose (CR 104.3a). It is about the player it names alone, and ends with
+/// its duration, not with its source.
+#[test]
+fn a_resolved_effect_keeps_the_player_it_names_from_losing_or_winning() {
+    let mut g = game();
+    let source = put(&mut g, &ANGEL, YOU, Zone::hand(YOU));
+    cx(&mut g).add_player_effect(OPPONENT, source, EffectKind::CantLoseGame(YOU), Duration::EndOfTurn);
+    for reason in [LossReason::Life, LossReason::EmptyLibrary, LossReason::Poison, LossReason::CommanderDamage, LossReason::Effect] {
+        assert!(g.doesnt_lose(YOU, reason) && !g.doesnt_lose(OPPONENT, reason), "{reason:?}");
+    }
+    crate::ops::lose_game(&mut cx(&mut g), YOU);
+    assert!(!g.cant_win(OPPONENT), "another rule");
+    crate::ops::win_game(&mut cx(&mut g), OPPONENT);
+    assert!(!g.state.player(YOU).lost && !g.state.is_over(), "its opponent can't lose (CR 104.2b)");
+
+    cx(&mut g).add_player_effect(OPPONENT, source, EffectKind::CantWinGame(YOU), Duration::EndOfTurn);
+    assert!(g.cant_win(YOU) && !g.cant_win(OPPONENT));
+    crate::ops::win_game(&mut cx(&mut g), YOU);
+    assert!(!g.state.is_over());
+
+    cx(&mut g).discard(source);
+    assert!(g.cant_win(YOU) && g.doesnt_lose(YOU, LossReason::Effect), "the source gone, the effect goes on");
+    crate::ops::concede(&mut cx(&mut g), YOU);
+    assert!(g.state.player(YOU).lost, "a concession is never stopped (CR 104.3a)");
+}
+
+/// The state-based actions leave a player who can't lose alone, and take them for what still holds once the effect has ended: 0 or
+/// less life (CR 704.5a), ten poison counters (CR 704.5c), a draw from an empty library that no check has seen yet (CR 704.5b).
+#[test]
+fn what_still_holds_when_the_effect_ends_loses_the_game() {
+    let losing = |g: &mut Game| crate::ops::loses_to_state_based_actions(&cx(g), YOU);
+    for (set, reason) in [
+        ((|g: &mut Game| g.state.update_player(YOU, |p| p.life = 0)) as fn(&mut Game), LossReason::Life),
+        (|g: &mut Game| Cx { doer: Some(OPPONENT), ..cx(g) }.give_poison(YOU, 10), LossReason::Poison),
+        (|g: &mut Game| g.state.update_player(YOU, |p| p.drew_from_empty = true), LossReason::EmptyLibrary),
+    ] {
+        let mut g = game();
+        // The opening hand was drawn from an empty library.
+        g.state.update_player(YOU, |p| p.drew_from_empty = false);
+        set(&mut g);
+        assert_eq!(losing(&mut g), Some(reason));
+        let source = put(&mut g, &ANGEL, YOU, Zone::hand(YOU));
+        cx(&mut g).add_player_effect(YOU, source, EffectKind::CantLoseGame(YOU), Duration::EndOfTurn);
+        assert_eq!(losing(&mut g), None, "{reason:?}");
+        g.state.effects_retain(|_| false);
+        assert_eq!(losing(&mut g), Some(reason), "it holds still");
+    }
+}
+
+/// "Players can't lose life this turn" of a player (CR 119.8): neither a loss nor a lower total set (CR 119.5) takes any, nothing can
+/// be paid (CR 119.4), and they still gain; it is about that player alone.
+#[test]
+fn a_resolved_effect_keeps_the_player_it_names_from_losing_life() {
+    let mut g = game();
+    let source = put(&mut g, &ANGEL, YOU, Zone::hand(YOU));
+    let start = g.state.player(YOU).life;
+    cx(&mut g).add_player_effect(OPPONENT, source, EffectKind::CantLoseLife(YOU), Duration::EndOfTurn);
+    let mut cx = cx(&mut g);
+    cx.lose_life(YOU, 3);
+    cx.set_life_total(YOU, 1);
+    assert_eq!(cx.s().player(YOU).life, start);
+    assert!(!cx.can_lose_life(YOU) && cx.can_gain_life(YOU));
+    assert_eq!(crate::pay::bans::payable_life(&cx, YOU), 0);
+    cx.gain_life(YOU, 2);
+    assert_eq!(cx.s().player(YOU).life, start + 2);
+    cx.set_life_total(YOU, start + 5);
+    assert_eq!(cx.s().player(YOU).life, start + 5, "a higher total is a gain");
+    cx.lose_life(OPPONENT, 3);
+    assert_eq!(cx.s().player(OPPONENT).life, start - 3);
+    assert_eq!(crate::pay::bans::payable_life(&cx, OPPONENT), start - 3);
+}
+
 /// A given rule about losing and winning is its holder's (CR 113.6, 613.1f): its controller now is "you", whoever gave it; a later loss
 /// of all abilities takes it, one given after that stays (CR 613.7), and it is gone from the game with its holder.
 #[test]

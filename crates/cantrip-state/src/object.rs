@@ -2586,6 +2586,19 @@ pub enum EffectKind {
     /// (the rulings). Damage is still dealt to them; only the loss of life it would cause doesn't happen. About the player,
     /// so it outlives its `affected` object, which is only the source.
     LifeTotalCantChange(PlayerId),
+    /// The player can't lose life (CR 119.8): Everybody Lives!'s "players can't lose life this turn", one for each player. The
+    /// loss does not happen, whatever would cause it - damage is still dealt - and a cost of more than 0 life can't be paid; a
+    /// gain still happens. About the player, so it outlives its `affected` object, which is only the source.
+    CantLoseLife(PlayerId),
+    /// The player can't lose the game, whatever the reason (CR 101.2, 104.3): Everybody Lives!'s "players can't lose the game
+    /// this turn", one for each player. A concession still loses (CR 104.3a), and a state-based action's reason that still holds
+    /// once the effect has ended loses then (CR 704.5a, 704.5c). About the player, so it outlives its `affected` object, which
+    /// is only the source.
+    CantLoseGame(PlayerId),
+    /// The player can't win the game (CR 101.2, 104.2b): Everybody Lives!'s "players can't win the game this turn", one for each
+    /// player. The last player left still wins (CR 104.2a). About the player, so it outlives its `affected` object, which is
+    /// only the source.
+    CantWinGame(PlayerId),
     /// The player can't become the monarch (CR 101.2, 726.1): Jared Carthalion, True Heir's "you can't become the monarch this
     /// turn". An effect that would make them the monarch does nothing, so whoever is the monarch stays it, and they are passed
     /// over as a monarch leaves the game (CR 726.4). It takes nothing from a player who is the monarch already. About the
@@ -2904,6 +2917,9 @@ impl EffectKind {
                 | EffectKind::ExtraLandPlays(_)
                 | EffectKind::CantGainLife(_)
                 | EffectKind::LifeTotalCantChange(_)
+                | EffectKind::CantLoseLife(_)
+                | EffectKind::CantLoseGame(_)
+                | EffectKind::CantWinGame(_)
                 | EffectKind::CantBecomeMonarch(_)
                 | EffectKind::CantCastSpellsFrom(..)
                 | EffectKind::PlayerCantActivate(_)

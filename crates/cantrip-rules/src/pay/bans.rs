@@ -199,13 +199,17 @@ pub(crate) fn life_restricted(cx: &Cx, player: PlayerId, paid: Option<CostFor>) 
     !may_pay_life(cx, player, paid) || !cantrip_api::Game::can_lose_life(cx, player)
 }
 
-/// Whether `player`'s life total can't change for the whole of a payment, whatever is activated or paid first (CR 119.8): a
-/// resolved effect says so for a time (Teferi's Protection's "until your next turn", CR 611.2a-b), which no permanent leaving
-/// the battlefield and no life gained ends. Not one that lasts only while its source stays (`Duration::WhileSourceOnBattlefield`),
-/// nor a static ability's (Platinum Emperion's), which end as the permanent leaves (CR 611.2b, 611.3a).
+/// Whether `player`'s life total can't go down for the whole of a payment, whatever is activated or paid first (CR 119.8): a
+/// resolved effect says so for a time (Teferi's Protection's "until your next turn", Everybody Lives!'s "players can't lose
+/// life this turn", CR 611.2a-b), which no permanent leaving the battlefield and no life gained ends. Not one that lasts only
+/// while its source stays (`Duration::WhileSourceOnBattlefield`), nor a static ability's (Platinum Emperion's), which end as
+/// the permanent leaves (CR 611.2b, 611.3a).
 pub(crate) fn life_fixed(cx: &Cx, player: PlayerId) -> bool {
     let s = cx.s();
-    !s.effects.is_empty() && s.effects.iter().any(|e| e.kind == EffectKind::LifeTotalCantChange(player) && e.duration != Duration::WhileSourceOnBattlefield)
+    !s.effects.is_empty()
+        && s.effects.iter().any(|e| {
+            (e.kind == EffectKind::LifeTotalCantChange(player) || e.kind == EffectKind::CantLoseLife(player)) && e.duration != Duration::WhileSourceOnBattlefield
+        })
 }
 
 /// The most life `player` may pay (CR 119.4): their life total, or none at all while they can't lose life (CR 119.8: "a cost

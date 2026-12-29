@@ -1641,7 +1641,8 @@ not happen, so "whenever you gain life" does not trigger (CR 119.9); paying life
 "You can't gain life." / "They can't gain life." beside a player's total while it applies (`Game::cant_gain_life`).
 
 A loss does not happen while the player can't lose life (CR 119.8, `static_rules::cant_lose_life`: a static ability's
-`CardDef::cant_lose_life`, a `LifeLossRule`; Platinum Emperion's "your life total can't change" is both rules). Damage is still
+`CardDef::cant_lose_life`, a `LifeLossRule`, or a resolved effect about the player, `EffectKind::CantLoseLife`, Everybody Lives!'s
+"players can't lose life this turn"; Platinum Emperion's "your life total can't change" is both rules). Damage is still
 dealt - lifelink still gains, "whenever damage is dealt to you" still triggers - and only the life it would take is not lost (the
 Emperion rulings). `change_life` asks both rules before the replacement effects and again of what they leave, so an effect that
 would turn the event into a gain or a loss the player can't have leaves nothing. Such a player can't pay life (CR 119.8, 119.4b:
@@ -2399,10 +2400,11 @@ A player loses to the state-based actions of CR 704.5a-c through `ops::loses_to_
 way a static ability says the player doesn't lose (`CardDef::loss_rules`: Platinum Angel's "you can't lose the game",
 Phyrexian Unlife's "you don't lose the game for having 0 or less life"; or one an effect gave an object, `AbilityDef::GameEnd` of
 the giver's `delayed` list, read off the object's abilities so that losing them ends it: the Angel's of The Book of Exalted
-Deeds, looked for only where some effect gives one, `static_rules::any_given_game_end`); a draw from an empty library is forgotten with the
+Deeds, looked for only where some effect gives one, `static_rules::any_given_game_end`), or a resolved effect about the player does
+(`EffectKind::CantLoseGame`, and `CantWinGame` for winning: Everybody Lives!, one of each for each player); a draw from an empty library is forgotten with the
 check that saw it (704.5b: "since the last time state-based actions were checked"). An effect that says a player loses
 (`lose_game`, 104.3e) is stopped the same way, and one that says a player wins (`win_game`, 104.2b) does nothing for a player
-who can't win (`CardDef::win_rules`, `AbilityDef::GameEnd`) or who has an opponent who can't lose. A concession is the host's and is never stopped
+who can't win (`CardDef::win_rules`, `AbilityDef::GameEnd`, `EffectKind::CantWinGame`) or who has an opponent who can't lose. A concession is the host's and is never stopped
 (104.3a). Every loss records `Event::GameLost` with its `LossReason`, and a draw `Event::GameDrawn` with its `DrawReason`,
 which the host tells each seat (`PlayerLostEvent`, `GameEndedEvent.DrawReason`).
 

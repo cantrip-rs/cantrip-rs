@@ -727,11 +727,16 @@ pub fn cant_gain_control(q: &dyn Query, cards: &'static CardTable, permanent: Ob
     any_static(q, cards, RuleList::ControlBans, |d| d.control_bans, |rule, asker| q.state().in_game(asker.controller) && rule(q, asker, permanent, player))
 }
 
-/// Whether `player` can't lose life (CR 119.8): a static ability of a permanent with its abilities, or of an emblem, says so
-/// (`CardDef::cant_lose_life`: Platinum Emperion's "your life total can't change"). Asked only when a player would lose or
-/// pay life.
+/// Whether an effect of exactly this kind, which names the player it is about, is in force (CR 611.2a).
+fn resolved_effect(q: &dyn Query, kind: EffectKind) -> bool {
+    q.state().effects.iter().any(|e| e.kind == kind)
+}
+
+/// Whether `player` can't lose life (CR 119.8): a resolved effect about them says so (`EffectKind::CantLoseLife`: Everybody
+/// Lives!), or a static ability of a permanent with its abilities, or of an emblem, does (`CardDef::cant_lose_life`: Platinum
+/// Emperion's "your life total can't change"). Asked only when a player would lose or pay life.
 pub fn cant_lose_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
-    any_static(q, cards, RuleList::CantLoseLife, |d| d.cant_lose_life, |rule, asker| rule(q, asker, player))
+    resolved_effect(q, EffectKind::CantLoseLife(player)) || any_static(q, cards, RuleList::CantLoseLife, |d| d.cant_lose_life, |rule, asker| rule(q, asker, player))
 }
 
 /// Whether `creature` may attack `defender` - a player, planeswalker or battle (CR 508.1b) - as though it didn't have
@@ -1780,10 +1785,12 @@ fn any_static<R: Copy + 'static>(q: &dyn Query, cards: &CardTable, kind: RuleLis
     })
 }
 
-/// Whether `player` doesn't lose the game for `reason` (CR 104.3, 704.5a-c): a static ability says so (`CardDef::loss_rules`:
+/// Whether `player` doesn't lose the game for `reason` (CR 104.3, 704.5a-c): a resolved effect says they can't lose it at all
+/// (`EffectKind::CantLoseGame`: Everybody Lives!), or a static ability says so (`CardDef::loss_rules`:
 /// Platinum Angel's "you can't lose the game", Phyrexian Unlife's "you don't lose the game for having 0 or less life"), one a permanent was given among them (`AbilityDef::GameEnd`).
 pub fn doesnt_lose(q: &dyn Query, cards: &'static CardTable, player: PlayerId, reason: LossReason) -> bool {
-    any_static(q, cards, RuleList::LossRules, |d| d.loss_rules, |rule, asker| rule(q, asker, player, reason))
+    resolved_effect(q, EffectKind::CantLoseGame(player))
+        || any_static(q, cards, RuleList::LossRules, |d| d.loss_rules, |rule, asker| rule(q, asker, player, reason))
         || any_given_game_end(q, cards, |end, q, asker| (end.loses)(q, asker, player, reason))
 }
 
@@ -1859,10 +1866,12 @@ pub fn rerolls(g: &dyn cantrip_api::Game, cards: &'static CardTable, player: Pla
     found.into_inner()
 }
 
-/// Whether `player` can't win the game (CR 104.2b): Platinum Angel's "your opponents can't win the game" (`CardDef::win_rules`),
-/// or one a permanent was given (`AbilityDef::GameEnd`).
+/// Whether `player` can't win the game (CR 104.2b): a resolved effect about them says so (`EffectKind::CantWinGame`: Everybody
+/// Lives!), Platinum Angel's "your opponents can't win the game" does (`CardDef::win_rules`), or one a permanent was given
+/// (`AbilityDef::GameEnd`).
 pub fn cant_win(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
-    any_static(q, cards, RuleList::WinRules, |d| d.win_rules, |rule, asker| rule(q, asker, player))
+    resolved_effect(q, EffectKind::CantWinGame(player))
+        || any_static(q, cards, RuleList::WinRules, |d| d.win_rules, |rule, asker| rule(q, asker, player))
         || any_given_game_end(q, cards, |end, q, asker| (end.wins)(q, asker, player))
 }
 

@@ -219,17 +219,23 @@ fn a_cost_payable_only_with_life_too_little_for_it_is_not_offered() {
     }
 }
 
-/// A life total that can't change for a time (Teferi's Protection's "until your next turn", CR 119.8, 611.2a) stays so through
-/// the window, whatever is activated in it: the life is not asked, and the pool pays. One that lasts only while its source
-/// stays on the battlefield (CR 611.2b) may end as that source leaves in the window, so the life may still be announced.
+/// A life total that can't change for a time (Teferi's Protection's "until your next turn", CR 119.8, 611.2a), or life that can't
+/// be lost this turn (Everybody Lives!), stays so through the window, whatever is activated in it: the life is not asked, and
+/// the pool pays. One that lasts only while its source stays on the battlefield (CR 611.2b) may end as that source leaves in
+/// the window, so the life may still be announced.
 #[test]
 fn life_that_cant_change_all_the_while_is_not_announced() {
-    for (duration, asked) in [(Duration::UntilNextTurnOf(YOU), false), (Duration::WhileSourceOnBattlefield, true)] {
+    for (kind, duration, asked) in [
+        (EffectKind::LifeTotalCantChange(YOU), Duration::UntilNextTurnOf(YOU), false),
+        (EffectKind::LifeTotalCantChange(YOU), Duration::WhileSourceOnBattlefield, true),
+        (EffectKind::CantLoseLife(YOU), Duration::EndOfTurn, false),
+        (EffectKind::CantLoseLife(YOU), Duration::WhileSourceOnBattlefield, true),
+    ] {
         let mut g = game(3);
         let source = g.state.zone(Zone::library(YOU))[1];
         g.state.effect_push(ContinuousEffect {
             source, affected: source, controller: YOU, timestamp: 1, words: Words::NONE,
-            kind: EffectKind::LifeTotalCantChange(YOU), duration,
+            kind, duration,
         });
         let card = put(&mut g, &WALKER, Zone::hand(YOU));
         let r = next(&mut g);

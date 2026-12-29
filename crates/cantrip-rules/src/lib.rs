@@ -1875,17 +1875,18 @@ impl Game {
         layers::player_protection_names(self.cards, &self.state, &self.log, player)
     }
 
-    /// Whether `player` can't lose life right now (CR 119.8): a static ability on the battlefield says so.
+    /// Whether `player` can't lose life right now (CR 119.8): a static ability on the battlefield or a resolved effect says so.
     pub fn cant_lose_life(&self, player: PlayerId) -> bool {
         static_rules::cant_lose_life(self, self.cards, player)
     }
 
-    /// Whether `player` doesn't lose the game for `reason` right now (CR 104.3): a static ability on the battlefield says so.
+    /// Whether `player` doesn't lose the game for `reason` right now (CR 104.3): a static ability on the battlefield or a resolved
+    /// effect says so.
     pub fn doesnt_lose(&self, player: PlayerId, reason: LossReason) -> bool {
         static_rules::doesnt_lose(self, self.cards, player, reason)
     }
 
-    /// Whether `player` can't win the game right now (CR 104.2b): a static ability on the battlefield says so.
+    /// Whether `player` can't win the game right now (CR 104.2b): a static ability on the battlefield or a resolved effect says so.
     pub fn cant_win(&self, player: PlayerId) -> bool {
         static_rules::cant_win(self, self.cards, player)
     }
