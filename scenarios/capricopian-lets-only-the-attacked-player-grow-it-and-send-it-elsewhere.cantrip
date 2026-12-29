@@ -1,0 +1,61 @@
+# Capricopian: cast for X = 2 it enters with two counters. Attacking Bot2, only Bot2 may activate its {2} ability (not
+# its controller, nor Bot3): it gets a counter and Bot2 reselects it onto Bot3, not onto its controller. Bot3, now attacked,
+# may send it back toward Bot2 and declines; in the combat damage step it is too late to activate it.
+
+[Bot1 Deck]
+Black Lotus
+Capricopian
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Island x25
+
+[Bot3 Deck]
+Black Lotus
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Capricopian.Cast(X: 2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Capricopian.Activate
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Capricopian > Bot2)
+! Bot1.Battlefield.Capricopian.Activate
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Capricopian.Activate
+Bot2.Pass
+! Bot3.Battlefield.Capricopian.Activate
+Bot3.Pass
+Bot1.Pass
+! Bot2.Target(Bot1)
+Bot2.Target(Bot3)
+? Combat.Attackers = Capricopian > Bot3
+! Bot2.Battlefield.Capricopian.Activate
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Battlefield.Capricopian.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Target()
+[T4 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Capricopian > Bot3
+! Bot3.Battlefield.Capricopian.Activate
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Capricopian.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Capricopian.Power = 4
+Bot3.Life = 16
+Bot2.Life = 20

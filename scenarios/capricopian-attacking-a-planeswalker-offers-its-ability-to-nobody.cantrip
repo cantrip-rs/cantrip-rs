@@ -1,0 +1,33 @@
+# Capricopian attacking Liliana of the Veil: no player may activate its ability, not even her controller (the ruling), so it hits
+# her with its two counters.
+
+[Bot1 Deck]
+Black Lotus
+Capricopian
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Capricopian.Cast(X: 2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Capricopian > Bot2.Battlefield.Liliana of the Veil)
+! Bot1.Battlefield.Capricopian.Activate
+Bot1.Pass
+? Step = Attackers
+! Bot2.Battlefield.Capricopian.Activate
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Capricopian",
+  "manaCost": "{X}{G}",
+  "type": "Creature — Goat Hydra",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with X +1/+1 counters on it.\n{2}: Put a +1/+1 counter on this creature, then you may reselect which player this creature is attacking. Only the player this creature is attacking may activate this ability and only during the declare attackers step. (It can't attack its controller.)"
+}
