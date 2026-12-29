@@ -1,0 +1,6 @@
+{
+  "name": "Venser's Diffusion",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Return target nonland permanent or suspended card to its owner's hand."
+}
