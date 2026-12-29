@@ -1,0 +1,54 @@
+# Sick and Tired ({2}{B}): "Two target creatures each get -1/-1 until end of turn." On turn 5 Bot1 has three lands that can pay {2}{B} and three creatures are on the battlefield, but the spell is given three targets. The three-creature answer is refused, and so is one of a single creature; the spell then resolves with two targets: Bot1's Llanowar Elves dies to -1/-1 and Bot2's Grizzly Bears becomes 1/1.
+[Bot1 Deck]
+Forest x2
+Swamp
+Llanowar Elves
+Grizzly Bears
+Sick and Tired
+Island x20
+
+[Bot2 Deck]
+Forest x2
+Llanowar Elves
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Sick and Tired.Cast
+! Bot1.Target(Bot1.Battlefield.Llanowar Elves; Bot2.Battlefield.Llanowar Elves; Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Stack.Count = 0

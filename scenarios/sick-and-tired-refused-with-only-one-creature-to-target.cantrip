@@ -1,0 +1,32 @@
+# Sick and Tired needs two target creatures. On turn 5, with three lands that can pay {2}{B} (Forest, Forest, Swamp) and only Llanowar Elves on the battlefield, it cannot be cast, and Bot1 keeps Sick and Tired in hand.
+[Bot1 Deck]
+Forest x2
+Swamp
+Llanowar Elves
+Grizzly Bears
+Sick and Tired
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Hand.Sick and Tired.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
