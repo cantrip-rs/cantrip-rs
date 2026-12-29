@@ -1,0 +1,64 @@
+# Talonrend's {U/R} is paid with blue or red only: with {B}{G} in the pool it is refused, then one {R} and one {U} each pay for
+# one activation. The 2/3 Talonrend attacks: Bot2's Memnite can't block a creature with flying (CR 702.9b), so it deals 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Talonrend
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Talonrend.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Talonrend.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Talonrend.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{G}
+? Bot1.Battlefield.Talonrend.Power = 1
+? Bot1.Battlefield.Talonrend.Toughness = 4
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Talonrend.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{G}
+? Bot1.Battlefield.Talonrend.Power = 2
+? Bot1.Battlefield.Talonrend.Toughness = 3
+Bot1.Attack(Talonrend > Bot2)
+! Bot2.Block(Memnite > Talonrend)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Talonrend.Power = 0
+? Bot1.Battlefield.Talonrend.Toughness = 5
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
