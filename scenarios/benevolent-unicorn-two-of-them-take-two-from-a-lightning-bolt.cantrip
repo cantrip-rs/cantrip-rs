@@ -1,0 +1,37 @@
+# Two Benevolent Unicorns each take 1 from the Bolt's 3 damage: Bot2 is dealt 1.
+
+[Bot1 Deck]
+Black Lotus x2
+Benevolent Unicorn x2
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benevolent Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Benevolent Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

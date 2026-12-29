@@ -1,0 +1,8 @@
+{
+  "name": "Benevolent Unicorn",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Unicorn",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "If a spell would deal damage to a permanent or player, it deals that much damage minus 1 to that permanent or player instead."
+}
