@@ -1,0 +1,70 @@
+# X is 3 with three Bobbleheads: Gray Ogre (mana value 3) can be cast free, Hill Giant (mana value 4) and Island can't, and the
+# other two go to the bottom. On the next turn the three looked at hold nothing wanted and none is cast (the "may").
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Perception Bobblehead
+Strength Bobblehead
+Luck Bobblehead
+Mox Ruby
+Mox Pearl
+Gray Ogre
+Hill Giant
+Island
+Island
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Perception Bobblehead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Strength Bobblehead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Luck Bobblehead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Strength Bobblehead.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Perception Bobblehead.Activate(Ability: {3})
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hill Giant)
+! Bot1.Choose(Island)
+Bot1.Choose(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gray Ogre.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Strength Bobblehead.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Perception Bobblehead.Activate(Ability: {3})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Library.Count = 24
+Bot1.Battlefield.Perception Bobblehead.Types = Artifact
+Bot1.Battlefield.Perception Bobblehead.Subtypes = Bobblehead
