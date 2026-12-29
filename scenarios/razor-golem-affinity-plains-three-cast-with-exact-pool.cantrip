@@ -1,0 +1,50 @@
+# Razor Golem: affinity for Plains (CR 702.41a) costs {1} less for each Plains you control: {6} less three = {3}.
+# Bot1 has two Plains and Mox Pearl when it is cast, so three sources against four needed: refused one mana short.
+# A third Plains is played and three lands pay the cost exactly, so the pool is empty. Bot2's two Plains do not count.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Mox Pearl
+Razor Golem
+Island
+Island
+Island x17
+
+[Bot2 Deck]
+Plains
+Plains
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Razor Golem.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Razor Golem.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Razor Golem.Types = Artifact; Creature
+Bot1.Battlefield.Razor Golem.Power = 3
+Bot1.Battlefield.Razor Golem.Toughness = 4
+Bot1.Battlefield.Razor Golem.Keywords = Vigilance
