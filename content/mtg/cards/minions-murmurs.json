@@ -1,0 +1,6 @@
+{
+  "name": "Minions' Murmurs",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "You draw X cards and you lose X life, where X is the number of creatures you control."
+}
