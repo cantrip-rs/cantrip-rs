@@ -1,0 +1,39 @@
+# "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+1 until end of turn." (CR 506.5): the lone Dromoka Warrior
+# is "it", not the Exemplar, and the bonus is gone on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Eiganjo Exemplar
+Dromoka Warrior
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eiganjo Exemplar.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dromoka Warrior.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dromoka Warrior > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dromoka Warrior.Power = 4
+? Bot1.Battlefield.Dromoka Warrior.Toughness = 2
+? Bot1.Battlefield.Eiganjo Exemplar.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Dromoka Warrior.Power = 3
+Bot1.Battlefield.Eiganjo Exemplar.Types = Enchantment; Creature
+Bot2.Life = 16
