@@ -1,0 +1,51 @@
+# Silent-Chant Zubera ({1}{W}, Zubera Spirit): "When this creature dies, you gain 2 life for each Zubera that died this turn." Artificial Evolution
+# changes the Zubera type word on the permanent's type line (Construct; Spirit) and in the trigger's text (CR 612.2). Noxious Grasp kills it this turn.
+# The dying creature is a Construct in the history, so the trigger counts it (CR 603.10a look-back): 2 life, plus the Grasp's 1: 20 -> 23.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Silent-Chant Zubera
+Artificial Evolution
+Noxious Grasp
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Silent-Chant Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Silent-Chant Zubera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zubera)
+Bot1.Modes(Construct)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Noxious Grasp.Cast(Bot1.Battlefield.Silent-Chant Zubera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Silent-Chant Zubera",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Zubera Spirit",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature dies, you gain 2 life for each Zubera that died this turn."
+}

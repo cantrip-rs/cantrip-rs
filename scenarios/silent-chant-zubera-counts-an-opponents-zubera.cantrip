@@ -1,0 +1,48 @@
+# Silent-Chant Zubera: "each Zubera that died this turn" names no controller. Innocent Blood makes each player sacrifice a Silent-Chant
+# Zubera: two died, so each trigger gains its controller 4 (20 -> 24).
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Jet
+Silent-Chant Zubera
+Innocent Blood
+Island x20
+
+[Bot2 Deck]
+Mox Pearl x2
+Silent-Chant Zubera
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silent-Chant Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Silent-Chant Zubera.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 24
+Bot1.Graveyard = Innocent Blood; Silent-Chant Zubera
+Bot2.Graveyard = Silent-Chant Zubera
