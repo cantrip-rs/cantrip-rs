@@ -1,0 +1,46 @@
+# Bottomless Pit (Bot1, cast on turn 1 with Black Lotus for BBB) makes each player discard a card at random in their upkeep (CR 503.1a,
+# 701.9b). Bot2 has a mixed hand (Island, then Plains): its upkeep discard on turn 2 is random, not chosen. [Dice] 2 takes the second
+# card, a Plains, so Bot2 keeps the Island and draws back to seven; a chosen discard would take the Island and fail. Bot1 (Island)
+# loses one card on turn 3. The dice are used in order: Bot2 on turn 2, then Bot1 on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Bottomless Pit
+Island x5
+Island x30
+
+[Bot2 Deck]
+Island
+Plains x6
+Plains x30
+
+[Dice]
+2
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bottomless Pit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Plains
+Bot2.Graveyard.Count = 1

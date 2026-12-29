@@ -1,0 +1,20 @@
+# Bottomless Pit costs {1}{B}{B}: with no mana on turn 1 the cast is refused and no upkeep trigger ever happens, so no card is discarded.
+
+[Bot1 Deck]
+Bottomless Pit
+Island x6
+Island x30
+
+[Bot2 Deck]
+Plains x7
+Plains x30
+
+[Actions]
+! Bot1.Hand.Bottomless Pit.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
