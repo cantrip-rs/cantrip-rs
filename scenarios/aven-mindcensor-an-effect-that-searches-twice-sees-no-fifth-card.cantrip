@@ -1,0 +1,51 @@
+# Claim Jumper has Bot2 search twice before it shuffles, which is one search of the library (CR 701.23h). With Aven Mindcensor
+# it is of the same four cards both times: once the only Plains among them has moved, the Plains fifth from the top is not found.
+
+[Bot1 Deck]
+Black Lotus
+Aven Mindcensor
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Claim Jumper
+Gut Shot x7
+Plains
+Gut Shot x3
+Plains x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Mindcensor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Claim Jumper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Search(Plains)
+? Bot2.Battlefield = Claim Jumper; Plains
+Bot2.Accept
+! Bot2.Search(Plains)
+Bot2.Search()
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Claim Jumper; Plains
+Bot2.Library.Count = 10
+Bot2.Shuffles = 1
+Bot2.Searches = 1

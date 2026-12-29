@@ -1,0 +1,35 @@
+# Bot1 has Aven Mindcensor and casts Demonic Tutor itself: it isn't an opponent, and finds the seventh card of its
+# library, Gut Shot.
+
+[Bot1 Deck]
+Black Lotus x2
+Aven Mindcensor
+Demonic Tutor
+Island x9
+Gut Shot
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Aven Mindcensor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Demonic Tutor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gut Shot)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Gut Shot
+Bot1.Battlefield.Aven Mindcensor.Keywords = Flash; Flying

@@ -1,0 +1,46 @@
+# Bot1's Aven Mindcensor: Bot2's Doomsday searches the top four cards of its library, and its graveyard (CR 701.23f). The
+# Mana Leak is the fifth card and can't be chosen; the Counterspell is the fourth. Bot2 finds five of the four and the
+# Black Lotus, all there are. "Exile the rest" is still about the whole library: the cards below the four are exiled, and
+# Bot2 loses half its life.
+
+[Bot1 Deck]
+Black Lotus
+Aven Mindcensor
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Doomsday
+Island x6
+Sol Ring
+Time Walk
+Counterspell
+Mana Leak
+Memnite
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Mindcensor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Library = Sol Ring; Time Walk; Counterspell; Mana Leak; Memnite
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Doomsday.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Memnite)
+Bot2.Choose(Black Lotus; Mana Leak; Counterspell; Time Walk; Sol Ring)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Library = Sol Ring; Time Walk; Counterspell; Mana Leak; Black Lotus
+Exile = Memnite
+Bot2.Graveyard = Doomsday
+Bot2.Life = 10
