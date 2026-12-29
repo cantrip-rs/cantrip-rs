@@ -1,0 +1,48 @@
+# Three Dreams: "up to three" - with three Auras of different names in the library Bot1 takes one, then with a second copy
+# takes none (CR 701.23b); the library is shuffled each time.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Three Dreams
+Three Dreams
+Island
+Pacifism
+Holy Strength
+Rancor
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Three Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Rancor)
+? Bot1.Hand = Island; Rancor; Three Dreams
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Three Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Searches = 2
+Bot1.Shuffles = 2
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Three Dreams; Black Lotus; Three Dreams; Black Lotus

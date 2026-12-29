@@ -1,0 +1,47 @@
+# Three Dreams: Bot1's library holds two Pacifisms, Holy Strength, Unholy Strength, Rancor and a Glorious Anthem, Bot2's a
+# Flight. Two cards of one name, four cards and an enchantment that is no Aura are refused; three Auras with different names
+# come to hand, shown, and the library is shuffled (CR 701.23, 201.2b). Bot2's library is not searched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Three Dreams
+Island x3
+Pacifism
+Pacifism
+Holy Strength
+Unholy Strength
+Rancor
+Glorious Anthem
+Island x10
+
+[Bot2 Deck]
+Island x7
+Flight
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Three Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Pacifism; Pacifism)
+! Bot1.Search(Pacifism; Holy Strength; Unholy Strength; Rancor)
+! Bot1.Search(Glorious Anthem)
+Bot1.Search(Pacifism; Holy Strength; Rancor)
+
+[Expect]
+Bot1.Hand = Holy Strength; Island; Island; Island; Pacifism; Rancor
+Bot1.Revealed = Holy Strength; Pacifism; Rancor
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Searches = 0
+Bot1.Mana =
