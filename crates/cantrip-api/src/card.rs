@@ -3591,6 +3591,19 @@ pub enum LastingRuleKind {
     /// (CR 611.2a). Veil of Summer's "spells you control can't be countered this turn", Determined's "other spells you control
     /// can't be countered this turn", Domri, Anarch of Bolas's "creature spells you cast this turn can't be countered".
     CantBeCountered,
+    /// "[The set] with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof" (CR
+    /// 702.11b, 702.11e, 609.4, 611.2c): `TargetingRuleKind::IgnoreHexproofForYou` made by a resolved spell or ability, for the
+    /// spells and abilities the rule's controller controls and nobody else's. With `players`, the words begin "your opponents and",
+    /// and those players' own hexproof (CR 702.11c) is ignored too, whatever the set says of permanents. Hexproof from a quality is
+    /// hexproof (CR 702.11e). Shroud, protection and "can't be the target" still stop them. Read as targets are chosen and judged
+    /// again (CR 601.2c, 608.2b), so it reaches a creature that arrives later. Detection Tower.
+    HexproofIgnoredForYou { players: bool },
+    /// "Can't be the target of spells or abilities your opponents control" (CR 601.2c, 602.2b, 603.3d, 608.2b, 611.2a): "your" is
+    /// the controller of the spell or ability that made the rule, whoever controls the permanent it takes in, now or later. No
+    /// hexproof ability, so what ignores hexproof does not lift it (CR 702.11e), and no ability at all, so it holds whatever
+    /// abilities the permanent loses (CR 613.1f). A target that comes under it is illegal as what targets it resolves. Vines of
+    /// Vastwood. `TargetingRuleKind::Forbid` is a static ability's.
+    CantBeTargetedByOpponents,
 }
 
 impl LastingRuleKind {

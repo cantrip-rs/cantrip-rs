@@ -1397,7 +1397,7 @@ mod view_text_tests {
                 ("the game", cx),
                 ("as a spell", &AsSpell { q: cx, spell, chars: cx.chars(spell) }),
                 ("with another's words", &WithWords { q: cx, source: spell, words: Words::NONE, into: Target::None, value: 0, player: None }),
-                ("announcing", &Announcing { q: cx, spell, obj: cx.s().obj(spell).clone() }),
+                ("announcing", &Announcing { q: cx, cards: cx.cards(), spell, obj: cx.s().obj(spell).clone() }),
                 ("watched", &Watch { q: cx, w: &watching, spell: None }),
                 ("as a face", &AsFace { cx, spell, face }),
                 ("as a face, of a view", &QueryAsFace { q: cx, cards: cx.cards(), spell, face }),
@@ -1473,7 +1473,7 @@ mod view_text_tests {
             for x in 0..6 {
                 let mut obj = cx.s().obj(card).clone();
                 obj.x = x;
-                let view = Announcing { q: cx, spell: card, obj };
+                let view = Announcing { q: cx, cards: cx.cards(), spell: card, obj };
                 assert_eq!(view.can_target(&asker, Target::Object(shielded)), x >= 3, "X = {x}");
             }
         });

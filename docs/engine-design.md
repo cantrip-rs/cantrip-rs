@@ -3459,8 +3459,15 @@ of it. Every asker the engine judges targets with names it: the priority menu's 
 or ability of another card with `Targeter` (`Targeter::spell(&super::tunnel::CARD)`, `Targeter::ability(&super::ali_baba::CARD,
 "{R}: Tap target Wall.")`): the ability is found by its text as the naming static is compiled, so a text that names no
 ability, or two, stops the build. Wall of Shadows' "spells that can target only Walls or abilities that can target only
-Walls" is its list of them (RX-10). Not built, as no card in content needs it: a resolved effect that says it (Vines of
-Vastwood, Autumn's Veil, Veilstone Amulet).
+Walls" is its list of them (RX-10).
+
+A resolved spell or ability makes a targeting rule as it makes any rule about an open set (CR 611.2c, `EffectKind::LastingRule`),
+with two `LastingRuleKind`s `can_target` reads: `CantBeTargetedByOpponents`, "can't be the target of spells or abilities your
+opponents control" (Vines of Vastwood), and `HexproofIgnoredForYou`, "... can be the targets of spells and abilities you control as
+though they didn't have hexproof" (Detection Tower), the resolved counterpart of `TargetingRuleKind::IgnoreHexproofForYou`. "You" is
+the effect's controller, whoever controls its source or the permanent. The first reads only who controls the spell or ability that would
+target, so it is asked of a spell not yet cast where its card is, and `targeting_readers` need not know it; the second is asked only of a
+target whose hexproof would stop it. Both cost a look at the effects there are.
 
 "Enchanted land can't be enchanted by other Auras" (Consecrate Land, Anti-Magic Aura; CR 303.4: "Other effects can limit
 what a permanent can be enchanted by") is kept with the targeting rules, `TargetingRuleKind::NoOtherAuras`

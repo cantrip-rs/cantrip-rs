@@ -4574,13 +4574,13 @@ pub fn live(state: &GameState, id: ObjectId) -> bool {
 
 /// The rules' half of target legality (CR 115.4, 702.11, 702.16): the target still exists where it was, and nothing
 /// about it forbids `asker` - the spell, or the ability of its source (`Asker::spell`) - from targeting it.
-pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &Asker, target: Target) -> bool {
+pub fn can_target(cards: &'static CardTable, state: &GameState, log: &[Record], asker: &Asker, target: Target) -> bool {
     can_target_with_x(cards, state, log, asker, target, None)
 }
 
 /// `can_target` for a spell on the stack judged with `x` announced for its {X} (CR 601.2b-c, 202.3e) rather than the X the
 /// state has for it, where one is given: what an X not yet announced would let it target.
-pub fn can_target_with_x(cards: &CardTable, state: &GameState, log: &[Record], asker: &Asker, target: Target, x: Option<u32>) -> bool {
+pub fn can_target_with_x(cards: &'static CardTable, state: &GameState, log: &[Record], asker: &Asker, target: Target, x: Option<u32>) -> bool {
     match target {
         Target::None => false,
         // An ability on the stack can be targeted while it is there (CR 115.1, 115.5).
@@ -4651,6 +4651,11 @@ pub fn can_target_with_x(cards: &CardTable, state: &GameState, log: &[Record], a
                     return false;
                 }
                 if target_chars.has(Keyword::Hexproof) && opponent && !hexproof_ignored(cards, state, log, asker, target) {
+                    return false;
+                }
+                // A resolved rule that says so (Vines of Vastwood's) reads who controls the spell or ability and nothing else of it,
+                // so it is asked of a spell not yet cast too.
+                if crate::static_rules::targeting_barred(&crate::resolve::Reader { cards, state, events: log }, cards, asker.controller, id) {
                     return false;
                 }
             }
@@ -4913,9 +4918,13 @@ pub fn targeting_rule(cards: &CardTable, state: &GameState, log: &[Record], kind
 
 /// Whether hexproof, and hexproof from a quality with it (CR 702.11e), does not stop `asker` from targeting `subject`: a
 /// targeting rule says so of the object to everyone (`TargetingRuleKind::IgnoreHexproof`), or of the object or player to the
-/// spells and abilities of the player who controls the rule's source (`TargetingRuleKind::IgnoreHexproofForYou`). Asked only of
-/// a target whose hexproof would stop `asker`.
-fn hexproof_ignored(cards: &CardTable, state: &GameState, log: &[Record], asker: &Asker, subject: Target) -> bool {
+/// spells and abilities of the player who controls the rule's source (`TargetingRuleKind::IgnoreHexproofForYou`), or a resolved
+/// spell or ability's rule does for its controller's (`LastingRuleKind::HexproofIgnoredForYou`). Asked only of a target whose
+/// hexproof would stop `asker`.
+fn hexproof_ignored(cards: &'static CardTable, state: &GameState, log: &[Record], asker: &Asker, subject: Target) -> bool {
+    if crate::static_rules::hexproof_ignored_for(&crate::resolve::Reader { cards, state, events: log }, cards, asker.controller, subject) {
+        return true;
+    }
     if matches!(subject, Target::Object(id) if targeting_rule(cards, state, log, TargetingRuleKind::IgnoreHexproof, id)) {
         return true;
     }
@@ -4949,7 +4958,7 @@ pub fn player_has(cards: &CardTable, state: &GameState, log: &[Record], player: 
 /// one look at the battlefield: shroud (CR 702.18a), hexproof against an opponent (CR 702.11c), or protection from the spell
 /// or the ability's source (CR 702.16b, `gives_player_protection_from`). `cast` is false for a spell not yet cast, whose
 /// characteristics are not those of the card where it is: a protection that reads them says nothing of it here.
-fn player_statics_forbid_targeting(cards: &CardTable, state: &GameState, log: &[Record], player: PlayerId, asker: &Asker, cast: bool, x: Option<u32>) -> bool {
+fn player_statics_forbid_targeting(cards: &'static CardTable, state: &GameState, log: &[Record], player: PlayerId, asker: &Asker, cast: bool, x: Option<u32>) -> bool {
     let view = View::new(cards, state, log, Layer::Ability);
     let opponent = player != asker.controller;
     let read = std::cell::OnceCell::new();
@@ -6343,7 +6352,7 @@ mod player_keyword_tests {
     /// ability gives them is on the battlefield (CR 611.3a), and the other player is untouched.
     #[test]
     fn a_static_ability_gives_its_controller_shroud_or_hexproof_while_it_is_on_the_battlefield() {
-        let cards = CardTable::new([&VEIL, &WARD, &SPARK]);
+        let cards: &'static CardTable = Box::leak(Box::new(CardTable::new([&VEIL, &WARD, &SPARK])));
         let mut state = GameState::new(2, 0);
         let veil = put(&cards, &mut state, "Player Shroud Test Veil", 0, Zone::BATTLEFIELD);
         let ward = put(&cards, &mut state, "Player Hexproof Test Ward", 1, Zone::BATTLEFIELD);

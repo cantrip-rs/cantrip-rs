@@ -61,6 +61,7 @@ impl Earlier {
 /// them: "if this spell was kicked, instead target any creature").
 pub(super) struct Announcing<'a> {
     pub(super) q: &'a dyn Query,
+    pub(super) cards: &'static CardTable,
     pub(super) spell: ObjectId,
     pub(super) obj: Obj,
 }
@@ -215,7 +216,7 @@ impl Query for Announcing<'_> {
     /// The spell's targets are judged with the X announced (CR 601.2c, 202.3e: protection from a mana value).
     fn can_target(&self, asker: &Asker, target: Target) -> bool {
         if asker.is_spell() && asker.source == self.spell {
-            return crate::layers::can_target_with_x(self.card_table(), self.state(), self.events(), asker, target, Some(self.obj.x));
+            return crate::layers::can_target_with_x(self.cards, self.state(), self.events(), asker, target, Some(self.obj.x));
         }
         self.q.can_target(asker, target)
     }
@@ -768,7 +769,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         }
     }
     let earlier = spell.then_some(&announced);
-    let view = Announcing { q: cx, spell: source, obj: announced.clone() };
+    let view = Announcing { q: cx, cards: cx.cards(), spell: source, obj: announced.clone() };
     let pays_for = match costed {
         Costed::Spell(_) => Some(CostFor::Spell),
         _ => ability.and_then(activating),

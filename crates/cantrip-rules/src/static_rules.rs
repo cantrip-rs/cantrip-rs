@@ -2107,6 +2107,32 @@ pub fn lasting_rules_on<'a>(
     })
 }
 
+/// Whether a resolved rule lets the spells and abilities `player` controls target `subject` as though it didn't have hexproof (CR
+/// 702.11e, 609.4; `LastingRuleKind::HexproofIgnoredForYou`): a permanent its set takes in now, or with `players` an opponent of
+/// the rule's controller. Asked only of a target whose hexproof would stop them; the player of the rule is the one who controlled
+/// the spell or ability that made it, whoever controls its source now (CR 611.2a).
+pub(crate) fn hexproof_ignored_for(q: &dyn Query, cards: &'static CardTable, player: PlayerId, subject: Target) -> bool {
+    q.state().effects.iter().any(|e| match e.kind {
+        EffectKind::LastingRule { card, index, .. } if e.controller == player => {
+            let Some(LastingRuleKind::HexproofIgnoredForYou { players }) = cards.get(card).lasting_rules.get(index as usize).map(|r| r.rule) else { return false };
+            !waits(q, e)
+                && match subject {
+                    Target::Object(id) => lasting_rule_takes_in(q, cards, e, id),
+                    Target::Player(p) => players && p != player,
+                    _ => false,
+                }
+        }
+        _ => false,
+    })
+}
+
+/// Whether a resolved rule says the permanent `id` can't be the target of a spell or ability `player` controls (CR 101.2, 601.2c,
+/// 608.2b; `LastingRuleKind::CantBeTargetedByOpponents`): one made by an opponent of theirs that takes it in now. One look at the
+/// effects, which is all it costs where none is such a rule.
+pub(crate) fn targeting_barred(q: &dyn Query, cards: &'static CardTable, player: PlayerId, id: ObjectId) -> bool {
+    lasting_rules_on(q, cards, id, LastingRuleKind::CantBeTargetedByOpponents).any(|e| e.controller != player)
+}
+
 /// The resolved rules that say `rule` of what `player` may do now (CR 101.2, 611.2a; `LastingRuleKind::about_plays`): those
 /// whose words named that player, or no player and so every one. What each takes in is `lasting_rule_takes_in`'s.
 fn lasting_rules_binding<'a>(
