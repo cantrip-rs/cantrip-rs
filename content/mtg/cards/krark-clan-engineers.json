@@ -1,0 +1,8 @@
+{
+  "name": "Krark-Clan Engineers",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}, Sacrifice two artifacts: Destroy target artifact."
+}
