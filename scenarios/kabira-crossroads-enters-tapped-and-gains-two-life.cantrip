@@ -1,0 +1,21 @@
+# Kabira Crossroads: "This land enters tapped." "When this land enters, you gain 2 life." (CR 614.1d, 603.6a). Played on turn 1 it
+# enters tapped and the trigger resolves for 2 life: Bot1 goes from 20 to 22 and the land stays tapped.
+
+[Bot1 Deck]
+Kabira Crossroads
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Kabira Crossroads.Play
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot1.Battlefield.Kabira Crossroads.Tapped = true
