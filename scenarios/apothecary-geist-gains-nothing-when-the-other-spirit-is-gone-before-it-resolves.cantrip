@@ -1,0 +1,47 @@
+# Apothecary Geist: "if you control another Spirit" is checked again as the trigger resolves (CR 603.4). The trigger goes on the stack
+# with Eidolon of Philosophy (a Spirit) in play; Bot2 answers with Lightning Bolt on the Eidolon, so the Geist is Bot1's only Spirit and
+# Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Eidolon of Philosophy
+Apothecary Geist
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eidolon of Philosophy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Apothecary Geist.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Eidolon of Philosophy)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Eidolon of Philosophy; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
