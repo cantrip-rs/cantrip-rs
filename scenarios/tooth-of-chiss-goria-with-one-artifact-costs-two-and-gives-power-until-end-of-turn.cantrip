@@ -1,0 +1,50 @@
+# Tooth of Chiss-Goria: "Flash" and "Affinity for artifacts" (CR 702.41a, 702.8a), and "{T}: Target creature gets +1/+0 until end of turn" (CR 602.2,
+# 611.2a). Bot1 casts Mox Pearl on turn 1, so the cost {3} less one is {2}: one source is one short, refused, before any Plains is
+# played. Then Mox Pearl and a Plains pay two and it is cast (pool empty). On turn 3 Savannah Lions (2/1) is cast and the tap ability
+# pumps it until end of turn; on turn 5 it is back to base.
+
+[Bot1 Deck]
+Mox Pearl
+Tooth of Chiss-Goria
+Savannah Lions
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Tooth of Chiss-Goria.Cast(Mana: short)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tooth of Chiss-Goria.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tooth of Chiss-Goria.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Tooth of Chiss-Goria.Types = Artifact
