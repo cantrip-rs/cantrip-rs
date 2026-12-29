@@ -1,0 +1,29 @@
+# Scorched Earth: "As an additional cost to cast this spell, discard X land cards. Destroy X target lands." (CR 601.2b, 601.2h, 701.8).
+# With X 1, Bot1 discards its second Mountain as the cost and destroys its own Mountain on the battlefield, paying {1}{R} with Black Lotus.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Scorched Earth
+Mountain
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scorched Earth.Cast(X: 1)
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 4

@@ -1,0 +1,41 @@
+# Bot2 sacrifices its targeted Island to Zuran Orb in response. The spell still has a legal target, Bot1's Mountain, and destroys it
+# (CR 608.2b).
+
+[Bot1 Deck]
+Mountain
+Swamp
+Black Lotus
+Scorched Earth
+Forest
+Plains
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Zuran Orb
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Zuran Orb.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scorched Earth.Cast(X: 2)
+Bot1.Target(Bot1.Battlefield.Mountain; Bot2.Battlefield.Island)
+Bot1.Choose(Forest; Plains)
+Bot1.Pass
+Bot2.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mountain; Swamp
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp
+Bot2.Battlefield = Zuran Orb
+Bot2.Life = 22

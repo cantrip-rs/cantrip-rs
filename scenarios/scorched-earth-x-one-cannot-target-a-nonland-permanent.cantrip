@@ -1,0 +1,37 @@
+# Scorched Earth: "Destroy X target lands" (CR 115.1, 601.2c): with X 1 Bot1 may not target its own Memnite, a nonland permanent, and
+# the target is refused. Bot1 then targets its Mountain, discards the second Mountain as the cost, and the Mountain is destroyed.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Scorched Earth
+Mountain
+Memnite
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scorched Earth.Cast(X: 1)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Memnite.Power = 1
