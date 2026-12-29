@@ -1,0 +1,43 @@
+# The Ringhart Crest, Kolvori's back face: "As The Ringhart Crest enters, choose a creature type. {T}: Add {G}. Spend this mana only to cast
+# a creature spell of the chosen type or a legendary creature spell." Bot1 chooses Elf. Its {G} casts neither Ana
+# Disciple (a Human, not legendary) nor Oath of Nissa (legendary, but no creature); it casts Llanowar Elves, and next turn Rick Jones, legendary and no Elf.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Kolvori, God of Kinship
+Ana Disciple
+Oath of Nissa
+Llanowar Elves
+Rick Jones, Destined Sidekick
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Kolvori, God of Kinship.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Ringhart Crest.Activate
+? Bot1.Mana = {G} (ElfCreatureSpellsOrLegendaryCreatureSpells)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Ana Disciple.Cast(Mana: short)
+! Bot1.Hand.Oath of Nissa.Cast(Mana: short)
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana = {R}{R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.The Ringhart Crest.Activate
+Bot1.Hand.Rick Jones, Destined Sidekick.Cast
+? Bot1.Mana =
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; The Ringhart Crest; Llanowar Elves; Rick Jones, Destined Sidekick

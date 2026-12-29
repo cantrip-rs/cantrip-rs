@@ -1,0 +1,14 @@
+{
+  "name": "Kolvori, God of Kinship",
+  "manaCost": "{2}{G}{G}",
+  "type": "Legendary Creature — God",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "As long as you control three or more legendary creatures, Kolvori gets +4/+2 and has vigilance.\n{1}{G}, {T}: Look at the top six cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "backFace": {
+    "name": "The Ringhart Crest",
+    "manaCost": "{1}{G}",
+    "type": "Legendary Artifact",
+    "oracleText": "As The Ringhart Crest enters, choose a creature type.\n{T}: Add {G}. Spend this mana only to cast a creature spell of the chosen type or a legendary creature spell."
+  }
+}

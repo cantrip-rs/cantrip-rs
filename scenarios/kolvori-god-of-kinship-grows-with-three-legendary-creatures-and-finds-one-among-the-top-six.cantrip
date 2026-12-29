@@ -1,0 +1,99 @@
+# Kolvori, God of Kinship: "As long as you control three or more legendary creatures, Kolvori gets +4/+2 and has vigilance. {1}{G}, {T}:
+# Look at the top six cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the
+# rest on the bottom of your library in a random order." Turn 3: Kolvori and Isamaru, with Bot1's Memnite (not legendary) and Mox Amber
+# (no creature) and Bot2's Isamaru, leave it a 2/4. The six cards hold a Memnite, a Mox Amber and Goro-Goro: only Goro-Goro may be
+# taken, and not Jasmine Boreal, the seventh. Turn 5: Goro-Goro is the third: Kolvori, a 6/6, attacks without tapping (CR 702.20b) and is
+# activated again after combat, Bot1 taking no card. Isamaru exiled, it is a 2/4 again (CR 611.3a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Kolvori, God of Kinship
+Mox Amber
+Memnite
+Isamaru, Hound of Konda
+Memnite
+Mox Amber
+Goro-Goro, Disciple of Ryusei
+Plains
+Plains
+Plains
+Jasmine Boreal
+Ayara, First of Locthwain
+Plains x10
+
+[Bot2 Deck]
+Gleemox
+Isamaru, Hound of Konda
+Swords to Plowshares
+Island x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Amber.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Kolvori, God of Kinship.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kolvori, God of Kinship.Power = 2
+? Bot1.Battlefield.Kolvori, God of Kinship.Toughness = 4
+? Bot1.Battlefield.Kolvori, God of Kinship.Keywords = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Kolvori, God of Kinship.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Mox Amber)
+! Bot1.Choose(Jasmine Boreal)
+Bot1.Choose(Goro-Goro, Disciple of Ryusei)
+? Bot1.Hand = Goro-Goro, Disciple of Ryusei
+? Bot1.Library.Top = Jasmine Boreal
+[T5 Bot1.Main1]
+? Bot1.Hand = Goro-Goro, Disciple of Ryusei; Jasmine Boreal
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Goro-Goro, Disciple of Ryusei.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kolvori, God of Kinship.Power = 6
+? Bot1.Battlefield.Kolvori, God of Kinship.Toughness = 6
+? Bot1.Battlefield.Kolvori, God of Kinship.Keywords = Vigilance
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Attack(Kolvori, God of Kinship)
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield.Kolvori, God of Kinship.Tapped = false
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Kolvori, God of Kinship.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand = Jasmine Boreal
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Kolvori, God of Kinship.Power = 2
+Bot1.Battlefield.Kolvori, God of Kinship.Toughness = 4
+Bot1.Battlefield.Kolvori, God of Kinship.Keywords = (absent)

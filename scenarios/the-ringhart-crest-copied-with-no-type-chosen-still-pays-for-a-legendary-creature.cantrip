@@ -1,0 +1,54 @@
+# A permanent that becomes a copy of The Ringhart Crest never entered as one, so no creature type was chosen for it: its mana can still be
+# spent on a legendary creature spell (the ruling of 2021-02-05), and on no other creature spell. Bot1's Mirage Mirror copies Bot2's
+# Crest, for which Bot2 chose Elf: Bot1's {G} doesn't cast Llanowar Elves and casts Rick Jones.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Mirage Mirror
+Llanowar Elves
+Rick Jones, Destined Sidekick
+Forest x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Kolvori, God of Kinship
+Island x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Mirage Mirror.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Kolvori, God of Kinship.Cast(Ability: back face)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Mirage Mirror.Activate(The Ringhart Crest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.The Ringhart Crest.Activate
+? Bot1.Mana = {G} (NoTypeCreatureSpellsOrLegendaryCreatureSpells)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Llanowar Elves.Cast(Mana: short)
+Bot1.Hand.Rick Jones, Destined Sidekick.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; The Ringhart Crest; Rick Jones, Destined Sidekick
