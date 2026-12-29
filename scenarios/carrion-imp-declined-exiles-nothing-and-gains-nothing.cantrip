@@ -1,0 +1,67 @@
+# Same board as the exile scenario, but on turn 7 Bot1 declines Carrion Imp's "may": the Memnite stays in Bot2's graveyard and Bot1
+# stays at 20. The Imp itself still enters as a 2/3.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Swamp
+Carrion Imp
+Island x3
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Carrion Imp.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carrion Imp.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Life = 20
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Carrion Imp.Power = 2
+Bot1.Battlefield.Carrion Imp.Toughness = 3
