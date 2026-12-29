@@ -1,0 +1,59 @@
+# On turn 3 Memnite attacks and Sword Dancer is refused with {W}{R}. On turn 5, with {W}{W}, it is refused on Ornithopter,
+# which stayed home, and makes the attacking Memnite 0/1 until end of turn, so only the attack of turn 3 deals damage.
+
+[Bot1 Deck]
+Black Lotus
+Sword Dancer
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sword Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Sword Dancer.Activate(Bot1.Battlefield.Memnite; Mana: short)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Sword Dancer.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Sword Dancer.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Memnite.Power = 0
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 6
+Bot2.Life = 19
