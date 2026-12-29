@@ -1,0 +1,6 @@
+{
+  "name": "Practical Research",
+  "manaCost": "{3}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Draw four cards. Then discard two cards unless you discard an instant or sorcery card."
+}
