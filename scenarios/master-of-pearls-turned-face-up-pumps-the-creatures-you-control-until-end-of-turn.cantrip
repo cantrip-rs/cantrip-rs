@@ -1,0 +1,52 @@
+# CR 611.2c, 708.8. Master of Pearls is turned face up on turn 3: itself and Bot1's Memnite get +2/+2. Bot2's Memnite
+# doesn't, nor does the Ornithopter Bot1 casts after the ability resolved. On turn 4 the bonus is gone.
+
+[Bot1 Deck]
+Master of Pearls
+Black Lotus x2
+Mox Pearl
+Memnite
+Ornithopter
+Plains
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Master of Pearls.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Master of Pearls.Power = 4
+? Bot1.Battlefield.Master of Pearls.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Master of Pearls.Power = 2
+Bot1.Battlefield.Master of Pearls.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
