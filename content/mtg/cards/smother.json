@@ -1,0 +1,6 @@
+{
+  "name": "Smother",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with mana value 3 or less. It can't be regenerated."
+}
