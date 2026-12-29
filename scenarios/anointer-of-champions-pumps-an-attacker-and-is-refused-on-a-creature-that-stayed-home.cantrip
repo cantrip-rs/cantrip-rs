@@ -1,0 +1,53 @@
+# Anointer of Champions is cast on turn 1 with the {W} of a Plains tapped in the same main phase. On turn 3 Memnite attacks and
+# Ornithopter stays home: the Anointer is refused on Ornithopter, on itself and on Bot2's Memnite, and gives the attacker
+# +1/+1. It deals 2, and is 1/1 again next turn.
+
+[Bot1 Deck]
+Plains
+Anointer of Champions
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Anointer of Champions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Anointer of Champions.Activate(Bot1.Battlefield.Ornithopter)
+! Bot1.Battlefield.Anointer of Champions.Activate(Bot1.Battlefield.Anointer of Champions)
+! Bot1.Battlefield.Anointer of Champions.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Anointer of Champions.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Anointer of Champions.Tapped = true
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
