@@ -16,7 +16,7 @@ static BELIEVE_QUESTION: Question =
 /// into your hand." (CR 701.20a, 118.12): the question is asked whatever the card is, so the other seats cannot tell from it
 /// whether the card is a creature.
 fn believe(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::look_at_top_onto_battlefield_else_hand(g, item, CardType::Creature, Purpose::Ask(&BELIEVE_QUESTION), false)
+    library::look_at_top_onto_battlefield_else_hand(g, item, |c| c.is(CardType::Creature), Purpose::Ask(&BELIEVE_QUESTION), false)
 }
 
 pub static BELIEVE: CardDef = CardDef { spell: spell(&[], believe), ..oracle::BELIEVE };
