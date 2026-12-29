@@ -1,0 +1,66 @@
+# "This turn" (CR 603.7b): Bot2's Hill Giant is chosen on turn 3 and dies on turn 5, so nothing is searched. Then Bot2's
+# Memnite (mana value 0) is chosen and dies the same turn: Bot1 searches, though nothing can have a lesser mana value
+# (CR 701.23b), and shuffles.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Rushed Rebirth
+Rushed Rebirth
+Lightning Bolt
+Lightning Bolt
+Island x5
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rushed Rebirth.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rushed Rebirth.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Battlefield.Count = 3

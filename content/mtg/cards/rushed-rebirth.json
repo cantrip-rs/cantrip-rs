@@ -1,0 +1,6 @@
+{
+  "name": "Rushed Rebirth",
+  "manaCost": "{B}{G}",
+  "type": "Instant",
+  "oracleText": "Choose target creature. When that creature dies this turn, search your library for a creature card with lesser mana value, put it onto the battlefield tapped, then shuffle."
+}
