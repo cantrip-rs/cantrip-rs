@@ -1,0 +1,39 @@
+# Ensnared by the Mara in a game of three: Bot2's library is empty, and it still may choose to exile cards from it (CR 701.55b): nothing
+# happens and Bot1 casts nothing. Bot3 has two cards in its library, exiles both and is dealt 2 + 4 = 6 damage.
+
+[Bot1 Deck]
+Gleemox x4
+Ensnared by the Mara
+Island x20
+
+[Bot2 Deck]
+Island x7
+
+[Bot3 Deck]
+Island x7
+Grizzly Bears
+Hill Giant
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Ensnared by the Mara.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(1)
+Bot3.Modes(2)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot2.Life = 20
+Bot3.Life = 14
+Exile = Grizzly Bears; Hill Giant
