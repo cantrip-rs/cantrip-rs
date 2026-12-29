@@ -1,0 +1,48 @@
+# Glittering Stockpile: "{T}: Add {R}. Put a stash counter on this artifact." and "{T}, Sacrifice this artifact: Add X mana of any
+# one color, where X is the number of stash counters on this artifact." Both are mana abilities. Two taps, two counters, two
+# black mana from the sacrificed Stockpile; a second one with no counter adds nothing. It is a Treasure.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Glittering Stockpile
+Glittering Stockpile
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glittering Stockpile#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Glittering Stockpile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Glittering Stockpile#2.Activate(Ability: Add X mana; Color: Black)
+? Bot1.Mana =
+Bot1.Battlefield.Glittering Stockpile.Activate(Ability: Put a stash counter)
+? Stack.Count = 0
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Glittering Stockpile.Counters.Stash = 1
+? Bot1.Battlefield.Glittering Stockpile.Subtypes = Treasure
+[T3 Bot1.Main1]
+Bot1.Battlefield.Glittering Stockpile.Activate(Ability: Put a stash counter)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Glittering Stockpile.Counters.Stash = 2
+Bot1.Battlefield.Glittering Stockpile.Activate(Ability: Add X mana; Color: Black)
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Bot1.Graveyard.Count = 3
