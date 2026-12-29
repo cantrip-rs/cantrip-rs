@@ -1,0 +1,43 @@
+# Rakshasa's Disdain {2}{U}: "Counter target spell unless its controller pays {1} for each card in your graveyard." Bot1 has
+# Black Lotus and a Lightning Bolt in its graveyard, Bot2 a Black Lotus in its own. {2} is asked, not {3}: Bot2 pays with the
+# last two red mana of its Lotus and the Bolt resolves, 17.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Lightning Bolt
+Rakshasa's Disdain
+Island x21
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rakshasa's Disdain.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt; Black Lotus
