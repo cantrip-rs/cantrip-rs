@@ -1,0 +1,48 @@
+# Klothys's Design's X is counted once and its effect takes the creatures Bot1 controls as it resolves (CR 611.2c):
+# Llanowar Elves gets +1/+1 for its own {G}. A second Llanowar Elves, cast afterwards, is 1/1, and its {G} does not make
+# the first one larger.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Llanowar Elves
+Klothys's Design
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Klothys's Design.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves#1.Power = 2
+Bot1.Battlefield.Llanowar Elves#1.Toughness = 2
+Bot1.Battlefield.Llanowar Elves#2.Power = 1
+Bot1.Battlefield.Llanowar Elves#2.Toughness = 1
