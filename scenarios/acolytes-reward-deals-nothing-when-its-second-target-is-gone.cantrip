@@ -1,0 +1,70 @@
+# Acolyte's Reward (CR 615.5, 608.2b): the shield is on Bot1's White Knight (first target) with X = 2 from its WW. The second target is a
+# Memnite (0 mana, 1/1). On turn 7, Lightning Bolt kills the Memnite first, so it is gone when the prevention is dealt back. Then a second
+# Lightning Bolt at the Knight (3) is cut to 1 and the Knight survives with 1 damage; the Reward deals nothing, and Bot2 stays at 20.
+# Four lands make it exact: Reward {1}{W} on two Plains, one Mountain for each Bolt.
+
+[Bot1 Deck]
+Plains
+Plains
+Mountain
+White Knight
+Memnite
+Acolyte's Reward
+Lightning Bolt
+Mountain
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Acolyte's Reward.Cast
+Bot1.Target(White Knight)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.White Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.White Knight.Damage = 1
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.White Knight.Damage = 1
+Bot1.Graveyard.Count = 4

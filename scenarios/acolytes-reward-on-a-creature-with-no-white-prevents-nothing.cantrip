@@ -1,0 +1,57 @@
+# Acolyte's Reward at Spectral Sailor, a blue creature: Bot1 has no white permanent, so X is 0. Nothing is prevented and the
+# Reward deals nothing to Bot2 (Bot2 stays at 20). Lightning Bolt then deals its full 3 to the Sailor (1/1), which dies.
+
+[Bot1 Deck]
+Plains
+Plains
+Island
+Mountain
+Spectral Sailor
+Acolyte's Reward
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Acolyte's Reward.Cast
+Bot1.Target(Spectral Sailor)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.Spectral Sailor.Power = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spectral Sailor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 3
+Prevented = (absent)

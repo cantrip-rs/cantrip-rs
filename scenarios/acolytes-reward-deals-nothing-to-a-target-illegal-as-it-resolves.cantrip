@@ -1,0 +1,55 @@
+# Acolyte's Reward (the ruling of 2014-02-01): Ranger's Guile gives the second target, Bot2's Grizzly Bears, hexproof before the Reward
+# resolves. The 2 damage to White Knight is still prevented, and nothing is dealt to the Bears.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+White Knight
+Acolyte's Reward
+Mox Ruby
+Shock
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Ranger's Guile
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Acolyte's Reward.Cast
+Bot1.Target(White Knight)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ranger's Guile.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.White Knight)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.White Knight.Damage = 0
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Grizzly Bears.Keywords = Hexproof
