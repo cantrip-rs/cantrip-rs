@@ -1,0 +1,76 @@
+# "Whenever a non-Human creature you control attacks, look at the top six cards ... You may put a Human creature card from among
+# them onto the battlefield tapped and attacking. It gains indestructible until end of turn." Winota herself is Human and
+# triggers nothing. Memnite's attack finds Dromoka Warrior (never a Memnite), which survives a Bolt. Turn 5 declines.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Winota, Joiner of Forces
+Memnite
+Plains
+Plains
+Plains
+Memnite
+Plains
+Plains
+Dromoka Warrior
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Winota, Joiner of Forces.Cast
+Bot1.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Winota, Joiner of Forces > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Dromoka Warrior)
+? Bot1.Battlefield.Dromoka Warrior.Tapped = true
+? Bot1.Battlefield.Dromoka Warrior.Keywords = Indestructible
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dromoka Warrior)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dromoka Warrior.Damage = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Library.Count = 11
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dromoka Warrior.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Dromoka Warrior.Damage = 0

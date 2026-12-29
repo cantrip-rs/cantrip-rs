@@ -1,0 +1,8 @@
+{
+  "name": "Winota, Joiner of Forces",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+}

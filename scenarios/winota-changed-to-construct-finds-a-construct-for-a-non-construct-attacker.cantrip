@@ -1,0 +1,52 @@
+# Artificial Evolution (CR 612.2) turns "Human" into "Construct" in Winota's text: the attacking Dromoka Warrior is a non-Construct
+# creature and finds a Construct creature card, Memnite, not the Human Selfless Samurai.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Winota, Joiner of Forces
+Dromoka Warrior
+Artificial Evolution
+Plains
+Plains
+Memnite
+Selfless Samurai
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Winota, Joiner of Forces.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dromoka Warrior.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Winota, Joiner of Forces)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Construct)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dromoka Warrior > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Selfless Samurai)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
