@@ -37,6 +37,12 @@ static ETCHINGS: CardDef = CardDef {
     abilities: &[triggered(when_asked(EventMask::DREW, first_creature), nothing, "Whenever you reveal a creature card this way, nothing.")],
     ..CardDef::BLANK
 };
+/// "Reveal the first card you draw on each of your turns" (Keranos, God of Storms).
+static ON_YOUR_TURNS: CardDef = CardDef {
+    name: "Reveals the first draw on your turns",
+    play_rules: &[PlayRule::While(|q, me| q.state().turn.active == me.controller, &[PlayRule::RevealFirstDraw])],
+    ..ETCHINGS
+};
 /// An ability about a card drawn, of a card that reveals nothing.
 static WATCHER: CardDef = CardDef {
     name: "Watches draws",
@@ -73,7 +79,7 @@ fn put(game: &mut Game, def: &'static CardDef, zone: Zone, owner: PlayerId) -> O
 
 /// Turn 1, with `library` as both players' libraries, the first card on top.
 fn game(battlefield: &[&'static CardDef], library: &[&'static CardDef]) -> Game {
-    let cards = Box::leak(Box::new(CardTable::new([&ETCHINGS, &WATCHER, &MAY_REVEAL, &BEAR, &ROCK])));
+    let cards = Box::leak(Box::new(CardTable::new([&ETCHINGS, &ON_YOUR_TURNS, &WATCHER, &MAY_REVEAL, &BEAR, &ROCK])));
     let mut game = Game::new(cards, &Setup { decks: vec![vec![]; 2], ..Setup::default() });
     game.state.update_turn(|t| t.number = 1);
     for def in battlefield {
@@ -162,6 +168,26 @@ fn the_card_stays_revealed_until_the_ability_leaves_the_stack() {
         assert_eq!(game.revealed_in_hidden_zones().contains(&card), !copied);
         game.state.stack_remove(0);
     }
+}
+
+/// "Reveal the first card you draw on each of your turns": the first draw of another player's turn is not revealed, that of its
+/// controller's is, and stays so while the ability it triggered waits (CR 701.20a).
+#[test]
+fn the_first_draw_on_each_of_your_turns_is_revealed_on_those_alone() {
+    let mut game = game(&[&ON_YOUR_TURNS], &[&BEAR, &BEAR]);
+    game.state.update_turn(|t| t.active = THEM);
+    ops::draw(&mut cx(&mut game), YOU);
+    assert!(revealed(&game).is_empty());
+    game.state.update_turn(|t| {
+        t.number = 2;
+        t.active = YOU;
+    });
+    let trigger = game.state.triggers.len();
+    ops::draw(&mut cx(&mut game), YOU);
+    assert_eq!(revealed(&game), [BEAR.name]);
+    assert_eq!(game.state.triggers.len(), trigger + 1);
+    let card = *game.state.zone(Zone::hand(YOU)).iter().find(|&&id| Target::Object(id) == game.state.triggers[trigger].subject).expect("the card drawn");
+    assert!(game.revealed_in_hidden_zones().contains(&card));
 }
 
 /// An ability that triggers on a draw and is about the card, of a card that reveals nothing, shows nobody the card.
