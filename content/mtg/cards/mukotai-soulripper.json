@@ -1,0 +1,8 @@
+{
+  "name": "Mukotai Soulripper",
+  "manaCost": "{1}{B}",
+  "type": "Artifact — Vehicle",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Whenever this Vehicle attacks, you may sacrifice another artifact or creature. If you do, put a +1/+1 counter on this Vehicle and it gains menace until end of turn.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)"
+}

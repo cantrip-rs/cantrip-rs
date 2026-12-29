@@ -1,0 +1,44 @@
+# Mukotai Soulripper (cost {1}{B}, 4/3, Crew 2; "Whenever this Vehicle attacks, you may sacrifice another artifact or creature. If you
+# do, put a +1/+1 counter on this Vehicle and it gains menace until end of turn"): cast on turn 1 with Mox Jet and Mox Ruby. On turn 3
+# Juggernaut crews it, and the attack trigger's sacrifice is declined (CR 603.5, 701.21a). It hits Bot2 for 4, so Bot2 goes to 16.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mukotai Soulripper
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mukotai Soulripper.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Mukotai Soulripper.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Mukotai Soulripper > Bot2)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Mukotai Soulripper.Tapped = true
+Bot1.Hand.Count = 1
