@@ -1,0 +1,58 @@
+# Skirsdag Flayer: "Sacrifice a Human" reads the word as it now stands. Bot1 changes Human to Cat in the Flayer's
+# text with Artificial Evolution (CR 612.1): Doomed Traveler, a Human, is refused as the sacrifice, and Savannah
+# Lions, a Cat, is sacrificed to destroy Bot2's Memnite.
+
+[Bot1 Deck]
+Skirsdag Flayer
+Mox Pearl
+Mox Jet
+Savannah Lions
+Doomed Traveler
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skirsdag Flayer.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doomed Traveler.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Skirsdag Flayer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Cat)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Skirsdag Flayer.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Choose(Bot1.Battlefield.Doomed Traveler)
+Bot1.Choose(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Doomed Traveler.Power = 1
+Bot1.Battlefield.Skirsdag Flayer.Tapped = true
+Bot1.Graveyard = Savannah Lions; Artificial Evolution
+Bot2.Battlefield.Count = 0
