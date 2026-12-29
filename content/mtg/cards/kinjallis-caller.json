@@ -1,0 +1,8 @@
+{
+  "name": "Kinjalli's Caller",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Dinosaur spells you cast cost {1} less to cast."
+}

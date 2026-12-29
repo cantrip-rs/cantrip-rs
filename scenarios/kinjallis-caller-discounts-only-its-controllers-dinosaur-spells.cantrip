@@ -1,0 +1,37 @@
+# Bot2's Raptor Companion costs {1}{W} under Bot1's Kinjalli's Caller: "you cast". Bot1's costs {W} alone, its Grizzly
+# Bears still {1}{G}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Kinjalli's Caller
+Raptor Companion
+Grizzly Bears
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Raptor Companion
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kinjalli's Caller.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Raptor Companion.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Raptor Companion.Power = 3
+Bot1.Battlefield.Mox Emerald.Tapped = false

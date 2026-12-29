@@ -1,0 +1,45 @@
+# Artificial Evolution changes Dinosaur to Bear in Kinjalli's Caller's text (CR 612.1): Grizzly Bears costs {G} alone and
+# Raptor Companion its full {1}{W}.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Mox Emerald
+Kinjalli's Caller
+Artificial Evolution
+Grizzly Bears
+Raptor Companion
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kinjalli's Caller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Kinjalli's Caller)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Raptor Companion.Cast(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Kinjalli's Caller.Types = Creature
+Bot1.Battlefield.Kinjalli's Caller.Subtypes = Cleric; Human
+Bot1.Battlefield.Kinjalli's Caller.Power = 0
+Bot1.Battlefield.Kinjalli's Caller.Toughness = 3
