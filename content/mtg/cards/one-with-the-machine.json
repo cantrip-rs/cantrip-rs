@@ -1,0 +1,6 @@
+{
+  "name": "One with the Machine",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw cards equal to the greatest mana value among artifacts you control."
+}
