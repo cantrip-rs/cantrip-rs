@@ -1,0 +1,44 @@
+# Show of Confidence: Shock cast on turn 1 is not of this turn. With the ability on the stack on turn 3 Bot1 casts another
+# Shock, which counts by the time it resolves (CR 608.2h), so there is one copy: two counters. The vigilance ends with the
+# turn (CR 514.2).
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Shock
+Shock
+Black Lotus
+Show of Confidence
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Show of Confidence.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot2.Life = 16
