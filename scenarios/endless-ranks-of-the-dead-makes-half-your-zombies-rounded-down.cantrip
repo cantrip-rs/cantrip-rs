@@ -1,0 +1,73 @@
+# Endless Ranks of the Dead counts your Zombies as it resolves and halves them, rounded down. Turn 3's upkeep sees one
+# (Universal Automaton, a changeling): none. Turn 5's sees three: one 2/2 black Zombie. Bot2's Automaton counts for nothing.
+# With a second Ranks, turn 7's upkeep has the first to resolve make two of four, and the other count those: three of six.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Endless Ranks of the Dead
+Universal Automaton
+Universal Automaton
+Universal Automaton
+Swamp
+Endless Ranks of the Dead
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Universal Automaton
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Endless Ranks of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Universal Automaton.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Zombie Token.Power = 2
+? Bot1.Battlefield.Zombie Token.Toughness = 2
+? Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Endless Ranks of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T7 Bot1.Upkeep]
+Bot1.Triggers(Endless Ranks of the Dead; Endless Ranks of the Dead)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 13
