@@ -2794,7 +2794,7 @@ pub fn that_player_discards_hand_then_draws_that_many(g: &mut dyn Game, item: &S
 ///
 /// Says how many cards were discarded, for a "draw a card for each card discarded this way" (CR 121.1) - which is settled
 /// before any card is drawn - or `None` when the player declined. Narset, Jeskai Waymaster, Vaultguard Trooper, Phyrexian
-/// Dragon Engine and U.S.S. Enterprise-C, Time-Tossed print it.
+/// Dragon Engine, Jackdaw and U.S.S. Enterprise-C, Time-Tossed print it.
 pub fn may_discard_hand(g: &mut dyn Game, item: &StackItem, question: &'static Question) -> Result<Option<u32>, Suspend> {
     let player = item.controller;
     if !ask_may(g, player, item.object, Purpose::Ask(question))? {
