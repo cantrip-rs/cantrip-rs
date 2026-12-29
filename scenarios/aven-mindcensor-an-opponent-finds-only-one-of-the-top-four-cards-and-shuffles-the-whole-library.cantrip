@@ -1,0 +1,49 @@
+# On turn 2 Bot2 casts Demonic Tutor and Bot1 answers with Aven Mindcensor, which has flash. Bot2 may take any of the
+# top four cards, here the fourth, and not the fifth, a Black Lotus (CR 701.23f). The shuffle is of the whole library:
+# here it reverses it, and the bottom card, Savannah Lions, is on top.
+
+[Bot1 Deck]
+Black Lotus
+Aven Mindcensor
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Demonic Tutor
+Island x6
+Forest
+Swamp
+Mountain
+Gut Shot
+Black Lotus
+Island x5
+Savannah Lions
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Mindcensor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Search(Black Lotus)
+Bot2.Search(Gut Shot)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 10
+Bot2.Library.Top = Savannah Lions
