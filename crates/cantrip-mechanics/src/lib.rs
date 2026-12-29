@@ -438,6 +438,13 @@ pub fn first_target_exiles_from_hand<const N: u32>(g: &mut dyn Game, item: &Stac
 /// is exiled together. The cards as they are now, one a replacement sent elsewhere among them (CR 614.1a). Lightstall
 /// Inquisitor and Mindleech Ghoul print it.
 pub fn each_opponent_exiles_a_card_from_hand(g: &mut dyn Game, controller: PlayerId, source: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
+    let chosen = each_opponent_chooses_a_card_in_hand_to_exile(g, controller, source)?;
+    Ok(g.exile_all(&chosen))
+}
+
+/// The choice of `each_opponent_exiles_a_card_from_hand` without the exile, for an exile with a duration or a link: the cards
+/// chosen (CR 101.4). Intellect Devourer exiles them until it leaves the battlefield.
+pub fn each_opponent_chooses_a_card_in_hand_to_exile(g: &mut dyn Game, controller: PlayerId, source: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != controller).collect();
     let mut chosen = Vec::new();
     players::each_in_turn(g, &opponents, |g, opponent| {
@@ -445,7 +452,7 @@ pub fn each_opponent_exiles_a_card_from_hand(g: &mut dyn Game, controller: Playe
         chosen.extend(choose::card(g, opponent, source, Purpose::Exile, hand)?);
         Ok(())
     })?;
-    Ok(g.exile_all(&chosen))
+    Ok(chosen)
 }
 
 /// The cards a player chooses from their own hand for a discard, without discarding them yet.
@@ -1552,6 +1559,19 @@ pub fn attacking_creatures(q: &dyn Query) -> usize {
 /// and Desert's Due's Deserts are such counts.
 pub fn permanents_with_subtype_you_control(q: &dyn Query, player: PlayerId, subtype: Subtype) -> usize {
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).has_subtype(subtype)).count()
+}
+
+/// "[Subtype]s with different names [player] controls" (CR 201.2a-b): the largest set of the permanents of the subtype they
+/// control no two of which share a name, each judged on what it is now; one with no name (face down, CR 708.2a) is in no such
+/// set. Maze's End (Gates) and Liliana's Contract (Demons) print it.
+pub fn subtype_permanents_with_different_names(q: &dyn Query, player: PlayerId, subtype: Subtype) -> usize {
+    let names: Vec<Vec<&'static str>> = q
+        .permanents_of(player)
+        .into_iter()
+        .filter(|&id| q.chars(id).has_subtype(subtype))
+        .map(|id| library::object_names(q, id))
+        .collect();
+    select::largest_name_set(&names).len()
 }
 
 /// "The number of creatures with defender [player] controls" (CR 109.4, 702.3): every permanent they control that is a creature
