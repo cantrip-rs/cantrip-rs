@@ -1,0 +1,39 @@
+# Miraculous Recovery with Grafdigger's Cage on the battlefield: the Grizzly Bears card can't enter from the graveyard, so it stays there and
+# no counter is put.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Grizzly Bears
+Shock
+Grafdigger's Cage
+Miraculous Recovery
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grafdigger's Cage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Miraculous Recovery.Cast(Bot1.Graveyard.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard = Miraculous Recovery; Grizzly Bears; Shock; Show and Tell; Black Lotus
+Bot1.Battlefield.Grizzly Bears = (absent)
+Stack.Count = 0
