@@ -1,0 +1,42 @@
+# Sick and Tired ({2}{B}) gives two target creatures -1/-1: Llanowar Elves (1/1) dies, and Grizzly Bears (2/2) becomes 1/1.
+[Bot1 Deck]
+Forest x2
+Swamp x2
+Llanowar Elves
+Grizzly Bears
+Sick and Tired
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Sick and Tired.Cast
+Bot1.Target(Bot1.Battlefield.Llanowar Elves; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 1
+
+[Expect]
+Bot1.Graveyard = Llanowar Elves; Sick and Tired
+Bot1.Battlefield.Grizzly Bears.Power = 1
+Bot1.Battlefield.Grizzly Bears.Toughness = 1
