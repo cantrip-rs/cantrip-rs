@@ -1,0 +1,56 @@
+# "When this artifact is put into a graveyard from the battlefield, draw a card": Shatter's destruction draws (the ruling: no
+# matter how), Forsake the Worldly's exile does not.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Terrarion
+Terrarion
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Shatter
+Forsake the Worldly
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Terrarion#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terrarion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Terrarion#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Forsake the Worldly.Cast(Bot1.Battlefield.Terrarion)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Exile = Terrarion
+Bot1.Graveyard = Terrarion
