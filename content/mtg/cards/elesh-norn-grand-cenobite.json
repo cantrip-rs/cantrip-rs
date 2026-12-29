@@ -1,0 +1,11 @@
+{
+  "name": "Elesh Norn, Grand Cenobite",
+  "manaCost": "{5}{W}{W}",
+  "type": "Legendary Creature — Phyrexian Praetor",
+  "power": 4,
+  "toughness": 7,
+  "oracleText": "Vigilance\nOther creatures you control get +2/+2.\nCreatures your opponents control get -2/-2.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

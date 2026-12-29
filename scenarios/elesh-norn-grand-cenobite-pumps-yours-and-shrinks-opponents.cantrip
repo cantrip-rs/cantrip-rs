@@ -1,0 +1,72 @@
+# Elesh Norn, Grand Cenobite: other creatures you control get +2/+2, your opponents' get -2/-2, Elesh Norn herself neither. Bot2's
+# Grizzly Bears has toughness 0 and dies; its Hill Giant is 1/1. Bot1's Act of Treason takes the Giant, which is then one of
+# Bot1's creatures and 5/5. Vigilance: Elesh Norn attacks and stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Grizzly Bears
+Elesh Norn, Grand Cenobite
+Act of Treason
+Mox Ruby
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Hill Giant
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elesh Norn, Grand Cenobite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Battlefield.Hill Giant.Power = 1
+? Bot2.Graveyard = Grizzly Bears; Black Lotus; Black Lotus; Black Lotus
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 5
+? Bot1.Battlefield.Hill Giant.Toughness = 5
+Bot1.Attack(Elesh Norn, Grand Cenobite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elesh Norn, Grand Cenobite.Power = 4
+Bot1.Battlefield.Elesh Norn, Grand Cenobite.Toughness = 7
+Bot1.Battlefield.Elesh Norn, Grand Cenobite.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot2.Life = 16
