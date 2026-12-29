@@ -1,0 +1,6 @@
+{
+  "name": "Prophetic Ravings",
+  "manaCost": "{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has haste and \"{T}, Discard a card: Draw a card.\""
+}

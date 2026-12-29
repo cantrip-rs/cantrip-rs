@@ -1,0 +1,32 @@
+# Prophetic Ravings on Bot2's Ornithopter: the creature has the ability, so Bot2, its controller, activates it on turn 4 and discards a card and draws one
+# (CR 109.5). Bot1, who controls the Aura, neither draws nor discards.
+
+[Bot1 Deck]
+Mountain
+Prophetic Ravings
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Prophetic Ravings.Cast(Bot2.Battlefield.Ornithopter)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Ornithopter.Activate
+Bot2.Choose(Forest)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Forest
+Bot2.Hand.Count = 8
+Bot2.Library.Count = 11
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0

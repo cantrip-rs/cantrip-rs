@@ -1,0 +1,45 @@
+# Prophetic Ravings on a Clone that is a copy of Bot2's Ornithopter: the ability is given on top of the copied values (CR 613.1a, 613.1f), so Bot1 can
+# activate it on the copy.
+
+[Bot1 Deck]
+Mountain
+Prophetic Ravings
+Black Lotus
+Mox Sapphire
+Clone
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Prophetic Ravings.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Battlefield.Ornithopter.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Graveyard = Plains; Black Lotus
+Bot1.Hand.Count = 3
