@@ -1,0 +1,5 @@
+{
+  "name": "Tower of the Magistrate",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Target creature gains protection from artifacts until end of turn."
+}

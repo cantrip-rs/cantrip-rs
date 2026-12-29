@@ -1,0 +1,76 @@
+# Tower of the Magistrate (CR 702.16): Bot1's Savannah Lions, equipped with Bone Saw, attacks and Bot2's Memnite, an
+# artifact creature, blocks. The Tower gives the Lions protection from artifacts: the Saw falls off (CR 702.16d, 704.5n) and
+# Memnite's damage is prevented (CR 702.16e), so the Lions lives and Memnite dies. Next turn the protection is gone and the
+# Saw is equipped again. On turn 5 the Tower also targets Bot2's creature; a Mox is no creature. Its {C} ability is used on
+# turn 7.
+
+[Bot1 Deck]
+Tower of the Magistrate
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Bone Saw
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Tower of the Magistrate.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bone Saw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bone Saw.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bone Saw.AttachedTo = Savannah Lions
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Memnite > Savannah Lions)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Tower of the Magistrate.Activate(Ability: protection; Bot1.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Tower of the Magistrate.Activate(Ability: protection; Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bone Saw.AttachedTo = (absent)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Savannah Lions.Damage = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bone Saw.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bone Saw.AttachedTo = Savannah Lions
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tower of the Magistrate.Activate(Ability: protection; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Tower of the Magistrate.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Savannah Lions.Power = 3
