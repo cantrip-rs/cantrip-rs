@@ -1,0 +1,33 @@
+# Ephara's Radiance on Bot1's Memnite. On turn 3 the granted "{1}{W}, {T}: You gain 3 life" is activated with two Plains: 20 -> 23.
+
+[Bot1 Deck]
+Plains
+Plains
+Memnite
+Ephara's Radiance
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ephara's Radiance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20

@@ -1,0 +1,35 @@
+# Ephara's Radiance: Memnite has the ability only while it is enchanted. Paraselene destroys the Aura (Bot1 gains 1: 20 -> 21); with two
+# white mana ready Memnite then has nothing to activate.
+
+[Bot1 Deck]
+Mox Pearl x2
+Ephara's Radiance
+Memnite
+Black Lotus
+Paraselene
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephara's Radiance.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Paraselene.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{W}
+! Bot1.Battlefield.Memnite.Activate
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield = Mox Pearl; Mox Pearl; Memnite
