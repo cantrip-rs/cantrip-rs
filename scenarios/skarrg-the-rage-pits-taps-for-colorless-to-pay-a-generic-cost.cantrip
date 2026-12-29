@@ -1,0 +1,24 @@
+# Skarrg taps for {C} by its own mana ability (CR 605.1a), and that mana pays Sol Ring's {1}: the pool is empty afterwards.
+
+[Bot1 Deck]
+Skarrg, the Rage Pits
+Sol Ring
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Skarrg, the Rage Pits.Play
+Bot1.Battlefield.Skarrg, the Rage Pits.Activate(Ability: {C})
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Sol Ring; Skarrg, the Rage Pits
+Bot1.Battlefield.Skarrg, the Rage Pits.Tapped = true
+Bot1.Battlefield.Skarrg, the Rage Pits.Colors = (absent)
