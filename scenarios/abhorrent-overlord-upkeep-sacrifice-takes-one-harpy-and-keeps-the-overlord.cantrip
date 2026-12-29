@@ -1,0 +1,54 @@
+# Abhorrent Overlord's upkeep trigger: "sacrifice a creature". On Bot1's turn-3 upkeep it has two Harpies and itself, and Bot1 chooses
+# Harpy#1. One Harpy goes; the Overlord stays, and its 6/6 body and the other Harpy are still there. Mox permanents are not creatures.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Abhorrent Overlord
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abhorrent Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Choose(Harpy Token#1)
+[T3 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Abhorrent Overlord.Power = 6
+Bot1.Battlefield.Abhorrent Overlord.Toughness = 6
+Bot1.Battlefield.Harpy Token.Power = 1
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Black Lotus
