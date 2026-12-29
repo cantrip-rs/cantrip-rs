@@ -99,6 +99,16 @@ pub const MANA: AbilityDef = mana_ability(
 )
 .colors_from(colors);
 
+/// "When you cast this spell, copy it for each time you've cast your commander from the command zone this game", with `NEW_TARGETS` "You
+/// may choose new targets for the copies" (CR 707.10, 707.10c, 903.8): counted as the ability resolves, so a commander cast in response
+/// counts, and one instruction to copy however many times. Fury Storm prints it with new targets; Empyrial Storm, Skull Storm and
+/// Hatut Zeraze Strike Force without.
+pub fn copy_this_spell_for_each_time_cast<const NEW_TARGETS: bool>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let times = times_cast_from_the_command_zone(&*g, item.controller);
+    g.copy_spell_times(item.object, item.controller, NEW_TARGETS, times)?;
+    Ok(())
+}
+
 /// "For each time you've cast your commander from the command zone this game" (CR 903.8): every cast by `player`, from the command
 /// zone, of a commander they own, all of a player's commanders together, a cast later countered included (the rulings); a copy
 /// is not cast (CR 707.10). Fury Storm prints it, as do the other Commander storms and Henzie "Toolbox" Torre.
