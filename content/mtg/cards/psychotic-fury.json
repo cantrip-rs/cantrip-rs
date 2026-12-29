@@ -1,0 +1,6 @@
+{
+  "name": "Psychotic Fury",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Target multicolored creature gains double strike until end of turn.\nDraw a card."
+}
