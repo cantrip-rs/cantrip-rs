@@ -1,0 +1,48 @@
+# Atraxa's Fall destroys Bot2's Ghostly Prison, an enchantment that is not an artifact.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Atraxa's Fall
+Island x30
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Ghostly Prison
+Island x3
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Ghostly Prison.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Atraxa's Fall.Cast(Bot2.Battlefield.Ghostly Prison)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ghostly Prison = (absent)
+Bot2.Graveyard = Ghostly Prison
+Turn = 3

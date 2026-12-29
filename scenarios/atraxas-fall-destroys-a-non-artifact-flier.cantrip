@@ -1,0 +1,40 @@
+# Atraxa's Fall destroys Bot2's Aven Courier, a creature with flying that is not an artifact.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Atraxa's Fall
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Aven Courier
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aven Courier.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Atraxa's Fall.Cast(Bot2.Battlefield.Aven Courier)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Aven Courier = (absent)
+Bot2.Graveyard = Aven Courier
+Turn = 3
