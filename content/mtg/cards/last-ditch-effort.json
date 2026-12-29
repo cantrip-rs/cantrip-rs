@@ -1,0 +1,6 @@
+{
+  "name": "Last-Ditch Effort",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Sacrifice any number of creatures. Last-Ditch Effort deals that much damage to any target."
+}

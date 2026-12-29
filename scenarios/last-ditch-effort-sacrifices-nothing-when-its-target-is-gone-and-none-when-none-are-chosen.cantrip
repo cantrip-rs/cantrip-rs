@@ -1,0 +1,53 @@
+# Last-Ditch Effort (CR 608.2b, 608.2d). The first one targets Bot2's Memnite, which Bot2 kills with Lightning Bolt in response:
+# the spell's only target is illegal, so it doesn't resolve and Bot1 is asked nothing and keeps its Ornithopter. The second is aimed
+# at Bot2 and Bot1 chooses no creature: 0 damage, and the Ornithopter stays.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Ornithopter
+Last-Ditch Effort
+Last-Ditch Effort
+Black Lotus
+Island
+Island x19
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Last-Ditch Effort.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Last-Ditch Effort.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Mox Ruby; Ornithopter
