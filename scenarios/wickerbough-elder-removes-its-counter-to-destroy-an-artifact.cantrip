@@ -1,0 +1,48 @@
+# Wickerbough Elder enters with a -1/-1 counter, a 3/3. Removing it destroys Bot2's Sol Ring and leaves a 4/4; with no
+# counter left it can't be activated again, though {G} and an artifact are there.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Wickerbough Elder
+Forest
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Sol Ring
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wickerbough Elder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wickerbough Elder.Power = 3
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wickerbough Elder.Activate(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Wickerbough Elder.Activate(Bot2.Battlefield.Mox Jet; Cost: short)
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Sol Ring
+Bot1.Battlefield.Wickerbough Elder.Power = 4
+Bot1.Battlefield.Wickerbough Elder.Toughness = 4
+Bot1.Battlefield.Wickerbough Elder.Types = Creature
+Bot1.Battlefield.Wickerbough Elder.Subtypes = Shaman; Treefolk
