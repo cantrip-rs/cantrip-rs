@@ -1,0 +1,8 @@
+{
+  "name": "Saiba Trespassers",
+  "manaCost": "{4}{U}",
+  "type": "Artifact Creature — Moonfolk Rogue",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Channel — {3}{U}, Discard this card: Tap up to two target creatures you don't control. Those creatures don't untap during their controller's next untap step."
+}
