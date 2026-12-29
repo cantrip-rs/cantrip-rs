@@ -1,0 +1,47 @@
+# Acid Web Spider: "When this creature enters, you may destroy target Equipment." Bot2 has two Equipment, Bonesplitter and Leonin
+# Scimitar, and a Mox Pearl. The Mox, an artifact that is no Equipment, is refused; Bot1 chooses Bonesplitter and accepts, and only
+# Bonesplitter is destroyed.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Acid Web Spider
+Island x30
+
+[Bot2 Deck]
+Bonesplitter
+Leonin Scimitar
+Mox Pearl
+Sol Ring
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Hand.Leonin Scimitar.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Acid Web Spider.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Graveyard = Bonesplitter
+Bot2.Battlefield.Leonin Scimitar.ManaValue = 1
+Bot1.Battlefield.Acid Web Spider.Power = 3
+Turn = 3
