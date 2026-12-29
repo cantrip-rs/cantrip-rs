@@ -1,0 +1,56 @@
+# Transcendent Message ({X}{U}{U}{U}{U}, convoke, instant): on turn 3 Bot1 casts it for X = 2, so the cost is {2}{U}{U}{U}{U} (six mana).
+# Two Merfolks of the Pearl Trident pay two {U} by convoke (CR 702.51a); the pool holds {U}{U} from the two Mox Sapphires and
+# {R}{B} from Mox Ruby and Mox Jet, which pay the rest. The pool is empty afterwards, and exactly the top two cards (Forest, Plains)
+# join the Island drawn on turn 3 (CR 121.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Merfolk of the Pearl Trident
+Merfolk of the Pearl Trident
+Transcendent Message
+Island
+Forest
+Plains
+Mountain
+Swamp
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Transcendent Message.Cast(X: 2; Convoke: Merfolk of the Pearl Trident#1, Merfolk of the Pearl Trident#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Forest; Plains
+Bot1.Library.Count = 11
+Bot1.Graveyard = Transcendent Message
+Bot1.Battlefield.Merfolk of the Pearl Trident#1.Tapped = true
+Bot1.Battlefield.Merfolk of the Pearl Trident#2.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Stack.Count = 0
