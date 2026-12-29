@@ -1,0 +1,83 @@
+# Reverse the Sands while Bot2 controls Platinum Emperion ("Your life total can't change") and Bot1 Tibalt, Rakish Instigator ("Your opponents
+# can't gain life"): Bot1 may give its 5 to Bot3 or keep it. It keeps it; Bot2 must get its 20 and Bot3, which can't gain life, its 12.
+
+[Life]
+Bot1: 5
+Bot2: 20
+Bot3: 12
+
+[Bot1 Deck]
+Gleemox x6
+Tibalt, Rakish Instigator
+Gleemox
+Gleemox
+Reverse the Sands
+Island x20
+
+[Bot2 Deck]
+Gleemox x6
+Platinum Emperion
+Gleemox
+Gleemox
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Tibalt, Rakish Instigator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot2.Hand.Platinum Emperion.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Hand.Reverse the Sands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot2)
+Bot1.ChoosePlayer(Bot1)
+! Bot1.ChoosePlayer
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Life = 5
+Bot2.Life = 20
+Bot3.Life = 12
+Bot1.Graveyard = Reverse the Sands

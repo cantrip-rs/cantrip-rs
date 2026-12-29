@@ -1,0 +1,77 @@
+# Reverse the Sands in a game of three with life totals 5, 20 and 12: Bot1 gives its own 5 to Bot3 and Bot2's 20 to itself, and Bot3's 12
+# is left for Bot2. Bot1's gain is a gain of life (CR 119.5): Ajani's Pridemate gets its counter. {6}{W}{W} is not paid with one white.
+
+[Life]
+Bot1: 5
+Bot2: 20
+Bot3: 12
+
+[Bot1 Deck]
+Gleemox x5
+Ajani's Pridemate
+Reverse the Sands
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Ajani's Pridemate.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+! Bot1.Hand.Reverse the Sands.Cast(Mana: short)
+[T10 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Hand.Reverse the Sands.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+! Bot1.ChoosePlayer(Bot3)
+Bot1.ChoosePlayer(Bot1)
+? Bot1.Life = 20
+? Bot2.Life = 12
+? Bot3.Life = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 10
+Bot1.Life = 20
+Bot2.Life = 12
+Bot3.Life = 5
+Bot1.Battlefield.Ajani's Pridemate.Counters.PlusOnePlusOne = 1
