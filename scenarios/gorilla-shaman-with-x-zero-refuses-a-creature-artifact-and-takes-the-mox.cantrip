@@ -1,0 +1,58 @@
+# Gorilla Shaman: "{X}{X}{1}: Destroy target noncreature artifact with mana value X." With X = 0 the cost is {1}. Bot2's Ornithopter
+# (a creature artifact, mana value 0) is refused as a target, and Mox Jet (a noncreature artifact, mana value 0) is destroyed.
+# CR 107.3, 115.1, 205.2b.
+
+[Bot1 Deck]
+Gorilla Shaman
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorilla Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gorilla Shaman.Activate(X: 0)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard = Mox Jet
+Bot2.Battlefield = Ornithopter
+Bot2.Battlefield.Count = 1

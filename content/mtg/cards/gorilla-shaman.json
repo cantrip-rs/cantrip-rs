@@ -1,0 +1,8 @@
+{
+  "name": "Gorilla Shaman",
+  "manaCost": "{R}",
+  "type": "Creature — Ape Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{X}{X}{1}: Destroy target noncreature artifact with mana value X."
+}
