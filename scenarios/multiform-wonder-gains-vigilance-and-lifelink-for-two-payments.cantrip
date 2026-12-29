@@ -1,0 +1,35 @@
+# Each activation gives one keyword. Multiform Wonder attacks without tapping, and its 3 damage gains Bot1 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Ruby
+Multiform Wonder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Multiform Wonder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Multiform Wonder.Activate(Ability: gains)
+Bot1.Modes(Vigilance)
+Bot1.Battlefield.Multiform Wonder.Activate(Ability: gains)
+Bot1.Modes(Lifelink)
+? Bot1.Battlefield.Multiform Wonder.Keywords = Lifelink; Vigilance
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Multiform Wonder > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Energy = 1
+Bot1.Battlefield.Multiform Wonder.Tapped = false

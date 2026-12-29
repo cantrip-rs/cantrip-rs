@@ -1,0 +1,43 @@
+# It becomes 1/5, 3/3 again and 5/1; with no energy left a fourth activation is refused, and next turn it is 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Ruby
+Multiform Wonder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Multiform Wonder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+Bot1.Battlefield.Multiform Wonder.Activate(Ability: gets)
+Bot1.Modes(-2/+2)
+? Bot1.Battlefield.Multiform Wonder.Power = 1
+? Bot1.Battlefield.Multiform Wonder.Toughness = 5
+Bot1.Battlefield.Multiform Wonder.Activate(Ability: gets)
+Bot1.Modes(+2/-2)
+? Bot1.Battlefield.Multiform Wonder.Power = 3
+Bot1.Battlefield.Multiform Wonder.Activate(Ability: gets)
+Bot1.Modes(+2/-2)
+? Bot1.Battlefield.Multiform Wonder.Power = 5
+? Bot1.Battlefield.Multiform Wonder.Toughness = 1
+! Bot1.Battlefield.Multiform Wonder.Activate(Ability: gets; Cost: short)
+! Bot1.Battlefield.Multiform Wonder.Activate(Ability: gains; Cost: short)
+[T2 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Multiform Wonder.Power = 3
+Bot1.Battlefield.Multiform Wonder.Toughness = 3

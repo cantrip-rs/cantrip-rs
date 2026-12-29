@@ -1,0 +1,40 @@
+# Bot1 pays one of its three energy and chooses flying, so Memnite can't block. The flying is gone in Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Ruby
+Multiform Wonder
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Multiform Wonder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Energy = 3
+Bot1.Battlefield.Multiform Wonder.Activate(Ability: gains)
+Bot1.Modes(Flying)
+? Bot1.Energy = 2
+? Bot1.Battlefield.Multiform Wonder.Keywords = Flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Multiform Wonder > Bot2)
+! Bot2.Block(Memnite > Multiform Wonder)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Multiform Wonder.Keywords = (absent)
