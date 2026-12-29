@@ -1,0 +1,6 @@
+{
+  "name": "Terashi's Verdict",
+  "manaCost": "{1}{W}",
+  "type": "Instant — Arcane",
+  "oracleText": "Destroy target attacking creature with power 3 or less."
+}
