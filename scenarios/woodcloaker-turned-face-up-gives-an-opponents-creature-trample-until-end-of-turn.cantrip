@@ -1,0 +1,38 @@
+# CR 708.8. Woodcloaker, turned face up on turn 3, may give any target creature trample: Bot1 chooses Bot2's Memnite
+# over the Woodcloaker itself. On turn 4 the trample is gone.
+
+[Bot1 Deck]
+Woodcloaker
+Black Lotus x2
+Mox Emerald
+Forest
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Woodcloaker.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Trample
+? Bot1.Battlefield.Woodcloaker.Keywords = Morph
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Keywords = (absent)
