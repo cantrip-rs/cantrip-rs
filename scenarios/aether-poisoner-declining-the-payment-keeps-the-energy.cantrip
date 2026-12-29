@@ -1,0 +1,29 @@
+# Bot1 may pay {E}{E} as the attack trigger resolves and declines: no Servo, both energy counters kept (CR 118.12). Phyrexian Walker, a 0/3, blocks
+# and dies to the 1 damage with deathtouch.
+
+[Bot1 Deck]
+Black Lotus
+Aether Poisoner
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Aether Poisoner.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aether Poisoner > Bot2)
+Bot1.Decline
+Bot2.Block(Phyrexian Walker > Aether Poisoner)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 2
+Bot2.Life = 20
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield = Aether Poisoner

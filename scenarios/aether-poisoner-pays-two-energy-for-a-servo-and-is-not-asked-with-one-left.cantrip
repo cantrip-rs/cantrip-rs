@@ -1,0 +1,45 @@
+# Aether Poisoner enters and gives two energy; with the one of Aether Hub Bot1 has three. On turn 3 it attacks and the {E}{E} is paid: a 1/1
+# colorless Servo is created and one energy is left. On turn 5, one energy short, the attack trigger resolves without a question (CR 118.12,
+# 107.14).
+
+[Bot1 Deck]
+Black Lotus
+Aether Poisoner
+Aether Hub
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Aether Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Hand.Aether Hub.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aether Poisoner > Bot2)
+? Stack.Count = 1
+Bot1.Accept
+? Bot1.Energy = 1
+? Bot1.Battlefield.Servo Token.Power = 1
+? Bot1.Battlefield.Servo Token.Toughness = 1
+? Bot1.Battlefield.Servo Token.Colors = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aether Poisoner > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Life = 18
+Bot1.Battlefield = Aether Hub; Aether Poisoner; Servo Token
