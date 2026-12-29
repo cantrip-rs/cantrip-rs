@@ -1,0 +1,42 @@
+# Bot1 gains 3 from Healing Salve and loses 3 to its own Lightning Bolt, then casts Fortifying Draught on the same turn: it gains 2 more
+# (22), and X is the 5 life gained this turn, whatever was lost, so Bot1's Memnite (1/1) becomes 6/6.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Ruby
+Memnite
+Healing Salve
+Lightning Bolt
+Fortifying Draught
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life.)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fortifying Draught.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 22
+Bot1.Battlefield.Memnite.Power = 6
+Bot1.Battlefield.Memnite.Toughness = 6
