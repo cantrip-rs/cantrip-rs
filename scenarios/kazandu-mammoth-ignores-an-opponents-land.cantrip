@@ -1,0 +1,35 @@
+# Kazandu Mammoth: landfall is a land you control entering (CR 603.2). Turn 1 Black Lotus (green) pays for the Mammoth; on turn
+# 2 Bot2's Island enters and the Mammoth stays 3/3 (no +2/+2 until end of turn, CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Kazandu Mammoth
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kazandu Mammoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Kazandu Mammoth.Power = 3
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Kazandu Mammoth.Power = 3
+Bot1.Battlefield.Kazandu Mammoth.Toughness = 3

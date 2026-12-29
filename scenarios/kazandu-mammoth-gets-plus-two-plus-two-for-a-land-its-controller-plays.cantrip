@@ -1,0 +1,40 @@
+# Kazandu Mammoth (3/3): "Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn" (CR 603.2,
+# 611.2a). Turn 1 Black Lotus (green) pays for the Mammoth. Turn 3 Bot1 plays a Forest: 5/5 once the trigger resolves, 3/3 again
+# on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Kazandu Mammoth
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kazandu Mammoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Kazandu Mammoth.Power = 3
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kazandu Mammoth.Power = 5
+? Bot1.Battlefield.Kazandu Mammoth.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Kazandu Mammoth.Power = 3
+Bot1.Battlefield.Kazandu Mammoth.Toughness = 3

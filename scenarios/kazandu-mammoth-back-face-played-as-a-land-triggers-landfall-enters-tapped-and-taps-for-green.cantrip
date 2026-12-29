@@ -1,0 +1,52 @@
+# Kazandu Mammoth played as its back face, Kazandu Valley: "This land enters tapped. {T}: Add {G}." (CR 712.9, 614.1c). Turn 1
+# Black Lotus (green) pays for the first Mammoth. Turn 3 the second Mammoth is played as the Valley: it is a land entering under
+# Bot1's control, so the first Mammoth is 5/5 once the trigger resolves (CR 603.2). The Valley enters tapped, and on turn 5 it
+# taps for exactly {G} (CR 605.1a).
+
+[Bot1 Deck]
+Black Lotus
+Kazandu Mammoth
+Kazandu Mammoth
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kazandu Mammoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Kazandu Mammoth.Power = 3
+Bot1.Hand.Kazandu Mammoth.Play(Ability: back face)
+? Bot1.Battlefield.Kazandu Valley.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kazandu Mammoth.Power = 5
+? Bot1.Battlefield.Kazandu Mammoth.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kazandu Valley.Activate
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Kazandu Mammoth.Power = 3
+Bot1.Battlefield.Kazandu Valley.Types = Land
+Bot1.Battlefield.Kazandu Valley.ManaValue = 0
+Bot1.Battlefield.Kazandu Valley.Tapped = true
