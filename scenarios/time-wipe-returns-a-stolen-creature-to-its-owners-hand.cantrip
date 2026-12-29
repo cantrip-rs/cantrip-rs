@@ -1,0 +1,52 @@
+# Time Wipe: "Return a creature you control to its owner's hand." Bot1 has taken Bot2's Phyrexian Walker with Act of Treason and
+# returns it: it goes to Bot2's hand. Bot1's Ornithopter is destroyed.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Ornithopter
+Act of Treason
+Time Wipe
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Time Wipe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Phyrexian Walker)
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Time Wipe; Ornithopter; Act of Treason
+Turn = 3

@@ -1,0 +1,41 @@
+# Time Wipe: "Return a creature you control to its owner's hand, then destroy all creatures." Bot1 returns Memnite; its Ornithopter
+# and Bot2's Phyrexian Walker are destroyed. Bot2's Walker cannot be the creature returned.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Sapphire
+Memnite
+Ornithopter
+Time Wipe
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Time Wipe.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Sapphire
+Bot1.Graveyard = Time Wipe; Ornithopter; Black Lotus
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Hand.Count = 3
+Turn = 3
