@@ -1,0 +1,38 @@
+# Ideas Unbound's discard is delayed (CR 603.7): on turn 1 the hand still holds all eight cards after the spell resolves in the main
+# phase. Bot1 chooses nothing until the end step; the choice is refused when fewer than three cards are named.
+
+[Bot1 Deck]
+Black Lotus
+Ideas Unbound
+Island
+Plains
+Mountain
+Forest
+Swamp
+Dark Ritual
+Giant Growth
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ideas Unbound.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+? Bot1.Graveyard.Count = 2
+[T1 Bot1.End]
+! Bot1.Choose(Island; Plains)
+Bot1.Choose(Island; Plains; Mountain)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 5
+Stack.Count = 0
