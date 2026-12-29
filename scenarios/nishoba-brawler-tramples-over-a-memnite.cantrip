@@ -1,0 +1,43 @@
+# Nishoba Brawler, {1}{G}: Bot1's Forest and Island are two basic land types, so Nishoba has 2 power. Bot2's Memnite (1/1) blocks it on turn 5:
+# 1 damage is lethal to the Memnite, 1 tramples over, and Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Nishoba Brawler
+Forest
+Island
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Nishoba Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Nishoba Brawler > Bot2)
+Bot2.Block(Memnite > Nishoba Brawler)
+[Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
