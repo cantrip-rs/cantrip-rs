@@ -1,0 +1,75 @@
+# Bruenor Battlehammer: +2/+0 for each Equipment on each creature of yours (two Bonesplitters on Grizzly Bears, one of them on
+# Bruenor later), and the first equip ability you activate each turn may be paid with {0} - one activated that turn before he
+# came uses it up, and only the first of a later turn is free (CR 613.4c, 118.9, 602.2b).
+
+[Bot1 Deck]
+Bonesplitter
+Bonesplitter
+Grizzly Bears
+Bruenor Battlehammer
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bonesplitter#1.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bonesplitter#2.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bruenor Battlehammer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 10
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Bruenor Battlehammer.Power = 5
+! Bot1.Battlefield.Bonesplitter#1.Activate(Ability: rather than its cost)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Bonesplitter#1.Activate(Bruenor Battlehammer; Ability: rather than its cost)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+! Bot1.Battlefield.Bonesplitter#2.Activate(Ability: rather than its cost)
+
+[Expect]
+Bot1.Battlefield.Bruenor Battlehammer.Power = 9
+Bot1.Battlefield.Grizzly Bears.Power = 6
