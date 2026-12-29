@@ -1,0 +1,55 @@
+# Skirk Marauder turned face up targets Bot2 the player (2 damage): Bot2 goes to 18 and the Elves survive.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Skirk Marauder
+Forest
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x22
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skirk Marauder.Cast(Ability: Morph)
+? Stack..FaceDown = true
+? Stack..FaceDownName = Skirk Marauder
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Skirk Marauder.Power = 2
+Bot1.Battlefield.Skirk Marauder.Toughness = 1
