@@ -1,0 +1,26 @@
+# "{T}: Add {W} or {B}." Black Lotus's three black pay the Cluestone's {3} and leave the pool empty; the Cluestone then taps for {W}.
+
+[Bot1 Deck]
+Black Lotus
+Orzhov Cluestone
+Plains
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Orzhov Cluestone.Cast
+? Bot1.Mana = 
+Bot1.Battlefield.Orzhov Cluestone.Activate(Ability: Add; Color: White)
+? Bot1.Mana = {W}
+? Bot1.Life = 20
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Orzhov Cluestone.Tapped = true
+Bot1.Battlefield.Count = 2

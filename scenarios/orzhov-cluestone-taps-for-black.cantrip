@@ -1,0 +1,24 @@
+# "{T}: Add {W} or {B}." The Cluestone's black is the other colour: Black Lotus pays its {3}, then the Cluestone taps for {B}.
+
+[Bot1 Deck]
+Black Lotus
+Orzhov Cluestone
+Plains
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Orzhov Cluestone.Cast
+Bot1.Battlefield.Orzhov Cluestone.Activate(Ability: Add; Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Orzhov Cluestone.Tapped = true
+Bot1.Life = 20

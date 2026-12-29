@@ -1,0 +1,27 @@
+# "{W}{B}" is not paid by white and blue: the Cluestone's sacrifice is refused with Cost: short though two lands (enough mana,
+# the wrong colours) are untapped. The Cluestone stays on the battlefield and Bot1 draws nothing from it.
+
+[Bot1 Deck]
+Black Lotus
+Orzhov Cluestone
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Orzhov Cluestone.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Orzhov Cluestone.Activate(Ability: Draw; Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Orzhov Cluestone.Tapped = false
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Count = 3

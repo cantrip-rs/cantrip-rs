@@ -1,0 +1,33 @@
+# "{W}{B}, {T}, Sacrifice this artifact: Draw a card." Turn 1 Black Lotus pays the Cluestone's {3}. On turn 3 a Plains (white) and
+# a Swamp (black) float {W}{B} into the pool and the untapped Cluestone is sacrificed: Bot1 draws one card and the Cluestone is in
+# the graveyard. The pool is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Orzhov Cluestone
+Plains
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Orzhov Cluestone.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Orzhov Cluestone.Activate(Ability: Draw)
+? Bot1.Mana = 
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Orzhov Cluestone; Black Lotus
+Bot1.Battlefield.Count = 2
+Bot1.Hand.Count = 5
