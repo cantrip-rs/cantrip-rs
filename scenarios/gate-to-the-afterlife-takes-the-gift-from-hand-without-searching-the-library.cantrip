@@ -1,0 +1,50 @@
+# Gate to the Afterlife: with the library search declined, God-Pharaoh's Gift is taken from the hand; the library is neither
+# searched nor shuffled.
+
+[Bot1 Deck]
+Gleemox x4
+Gate to the Afterlife
+Dream Twist
+God-Pharaoh's Gift
+Memnite
+Memnite
+Memnite
+Dream Twist
+Memnite
+Memnite
+Memnite
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Gate to the Afterlife.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Dream Twist.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Dream Twist.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gate to the Afterlife.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Choose(God-Pharaoh's Gift)
+
+[Expect]
+Bot1.Battlefield.God-Pharaoh's Gift.Tapped = false
+Bot1.Shuffles = 0
+Bot1.Searches = 0

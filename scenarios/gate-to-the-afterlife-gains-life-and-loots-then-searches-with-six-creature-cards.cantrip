@@ -1,0 +1,67 @@
+# Gate to the Afterlife: with five creature cards in its graveyard the ability is refused; a Memnite dying makes six, gains 1 life
+# and may loot; then it finds God-Pharaoh's Gift in the library, which puts it onto the battlefield and shuffles.
+
+[Bot1 Deck]
+Gleemox x4
+Gate to the Afterlife
+Dream Twist
+Lightning Bolt
+Memnite
+Memnite
+Grizzly Bears
+Thought Scour
+Memnite
+Memnite
+Memnite
+Island
+God-Pharaoh's Gift
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Gate to the Afterlife.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Dream Twist.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+! Bot1.Battlefield.Gate to the Afterlife.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+? Bot1.Life = 21
+Bot1.Battlefield.Gate to the Afterlife.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(God-Pharaoh's Gift)
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.God-Pharaoh's Gift.Tapped = false
+Bot1.Battlefield.Gate to the Afterlife = (absent)
+Bot1.Shuffles = 1
+Bot1.Searches = 1
