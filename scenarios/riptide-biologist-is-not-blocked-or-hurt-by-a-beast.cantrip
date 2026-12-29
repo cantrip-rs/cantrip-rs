@@ -1,0 +1,43 @@
+# CR 702.16e, 702.16f. On turn 3 Bot2's Axebane Beast may not block Riptide Biologist: Bot2 takes 1. On turn 6 the
+# Biologist blocks the Beast, whose damage to it is prevented, so the 1/2 lives.
+
+[Bot1 Deck]
+Riptide Biologist
+Black Lotus x2
+Island x17
+
+[Bot2 Deck]
+Axebane Beast
+Black Lotus
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Riptide Biologist.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Axebane Beast.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Riptide Biologist > Bot2)
+! Bot2.Block(Axebane Beast > Riptide Biologist)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Axebane Beast > Bot1)
+Bot1.Block(Riptide Biologist > Axebane Beast)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Riptide Biologist.Damage = 0
+Bot2.Battlefield.Axebane Beast.Damage = 1

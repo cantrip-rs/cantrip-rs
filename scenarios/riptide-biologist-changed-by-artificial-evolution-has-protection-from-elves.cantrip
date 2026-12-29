@@ -1,0 +1,34 @@
+# CR 612.2. Artificial Evolution changes the word Beast to Elf on Riptide Biologist: it has protection from Elves, not
+# from Beasts.
+
+[Bot1 Deck]
+Riptide Biologist
+Black Lotus x2
+Artificial Evolution
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Riptide Biologist.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Riptide Biologist)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Beast)
+Bot1.Modes(Elf)
+
+[Expect]
+Bot1.Battlefield.Riptide Biologist.ProtectionFromSubtypes = Elf
