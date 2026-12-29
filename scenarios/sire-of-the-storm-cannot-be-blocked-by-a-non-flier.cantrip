@@ -1,0 +1,41 @@
+# Sire of the Storm (3/3 flying) attacks Bot2 on turn 7. Bot2's Memnite has no flying, so it cannot block the Sire (refused); 3 damage goes to
+# Bot2 (20 to 17). Sire is cast on turn 5 with Black Lotus (UUU) and three Islands.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Black Lotus
+Sire of the Storm
+Lantern Bearer
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Sire of the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Sire of the Storm > Bot2)
+! Bot2.Block(Memnite > Sire of the Storm)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 17

@@ -1,0 +1,44 @@
+# Sire of the Storm: "Whenever you cast a Spirit or Arcane spell, you may draw a card." Turn 7 Bot1 casts Coralhelm Guide ({1}{U}, a
+# Merfolk Scout Ally: neither a Spirit nor an Arcane spell), so no trigger happens and nothing is drawn beyond the natural draws.
+# Library: 21 cards, 7 opening, natural draws on turns 3, 5 and 7 leave 11.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Black Lotus
+Sire of the Storm
+Coralhelm Guide
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Sire of the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coralhelm Guide.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Library.Count = 11
