@@ -1,0 +1,51 @@
+# Lash of the Balrog ({B}): as an additional cost Bot1 sacrifices a creature of its choice (the Memnite, not the Ornithopter),
+# then destroys Bot2's Hill Giant.
+# It is a sorcery: not offered in the upkeep with its mana ready (CR 307.1).
+
+[Bot1 Deck]
+Mox Jet
+Memnite
+Ornithopter
+Lash of the Balrog
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Hand.Lash of the Balrog.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lash of the Balrog.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Modes(Sacrifice a creature)
+Bot1.Choose(Memnite)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Graveyard = Lash of the Balrog; Memnite
+Bot1.Battlefield.Ornithopter.Power = 0

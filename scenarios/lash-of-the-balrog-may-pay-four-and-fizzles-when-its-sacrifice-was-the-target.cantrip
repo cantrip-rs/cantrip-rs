@@ -1,0 +1,47 @@
+# Lash of the Balrog: paid with {4} more, nothing is sacrificed and the Ornithopter is destroyed. A second Lash sacrifices the
+# very Memnite it targets: the target is gone, so the spell doesn't resolve.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Jet
+Memnite
+Lash of the Balrog
+Lash of the Balrog
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Lash of the Balrog#1.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Modes(Pay {4})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Lash of the Balrog.Cast(Bot1.Battlefield.Memnite)
+Bot1.Modes(Sacrifice a creature)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard.Count = 5
