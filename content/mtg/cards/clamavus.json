@@ -1,0 +1,8 @@
+{
+  "name": "Clamavus",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Human Tyranid Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Proclamator Hailer — Each creature you control gets +1/+1 for each +1/+1 counter on it."
+}
