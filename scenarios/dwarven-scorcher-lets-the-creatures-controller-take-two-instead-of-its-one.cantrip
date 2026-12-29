@@ -1,0 +1,63 @@
+# Dwarven Scorcher: the target creature's controller chooses. Bot2 takes 2 damage for its Bears, then lets another Scorcher
+# deal them 1. Act of Treason then gives Bot1 control of the Bears, and Bot1 is the one asked and takes the 2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Dwarven Scorcher
+Dwarven Scorcher
+Dwarven Scorcher
+Act of Treason
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dwarven Scorcher.Cast
+Bot1.Hand.Dwarven Scorcher.Cast
+Bot1.Hand.Dwarven Scorcher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dwarven Scorcher#1.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot2.Life = 18
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Dwarven Scorcher.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Life = 18
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dwarven Scorcher.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Battlefield.Dwarven Scorcher = (absent)
