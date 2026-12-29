@@ -1,0 +1,57 @@
+# Noxious Grasp: "Destroy target creature or planeswalker that's green or white". Bot2's white Ajani Resolute (a non-creature planeswalker)
+# is destroyed by Bot1's Grasp (Mox Jet for {B}, Mox Pearl for the generic). Bot1 gains 1 (20 -> 21). Bot2's green Llanowar Elves is a
+# second legal target that the Grasp does not name.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Noxious Grasp
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Ajani Resolute
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Noxious Grasp.Cast(Bot2.Battlefield.Ajani Resolute)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Graveyard = Ajani Resolute
+Bot2.Battlefield = Mox Emerald; Mox Pearl; Mox Sapphire; Llanowar Elves

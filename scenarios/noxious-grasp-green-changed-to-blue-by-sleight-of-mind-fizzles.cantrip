@@ -1,0 +1,51 @@
+# Noxious Grasp ({1}{B}): "Destroy target creature or planeswalker that's green or white. You gain 1 life." Bot1 aims it at Bot2's green Llanowar Elves.
+# Bot2 answers with Sleight of Mind on the Grasp while it is on the stack, changing its "green" to "blue" (CR 612.2). The Grasp's target
+# restriction is now blue or white, the green Elves is no longer a legal target, and the Grasp does nothing (CR 608.2b): Bot1 stays at 20 and
+# the Elves lives. The printed green word would destroy it and gain 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Noxious Grasp
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Sleight of Mind
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Noxious Grasp.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sleight of Mind.Cast(Stack.Noxious Grasp)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(Green)
+Bot2.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Noxious Grasp

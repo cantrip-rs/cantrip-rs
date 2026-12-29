@@ -1,0 +1,45 @@
+# Noxious Grasp: "target creature or planeswalker that's green or white". Bot2's Eidolon of Philosophy (blue) and Memnite (colourless)
+# are refused; its Soulmender (white) is destroyed and Bot1 gains 1 (20 -> 21).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Noxious Grasp
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Soulmender
+Eidolon of Philosophy
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Soulmender.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Eidolon of Philosophy.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Noxious Grasp.Cast(Bot2.Battlefield.Eidolon of Philosophy)
+! Bot1.Hand.Noxious Grasp.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Noxious Grasp.Cast(Bot2.Battlefield.Soulmender)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot2.Graveyard = Soulmender
