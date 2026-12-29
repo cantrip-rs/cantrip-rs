@@ -1,0 +1,55 @@
+# Reverent Hoplite: "create a number of 1/1 white Human Soldier creature tokens equal to your devotion to white" (CR 111.1, 700.5).
+# Its own {W} is the only white symbol on the battlefield while the trigger resolves, so devotion 1: one Human Soldier. Bot1's
+# battlefield is five Plains, Hoplite and the one token = 7. Not counting itself would make no token (6).
+
+[Bot1 Deck]
+Reverent Hoplite
+Plains x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Reverent Hoplite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Reverent Hoplite.Toughness = 2
