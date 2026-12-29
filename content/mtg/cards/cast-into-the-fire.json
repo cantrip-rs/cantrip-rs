@@ -1,0 +1,6 @@
+{
+  "name": "Cast into the Fire",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Cast into the Fire deals 1 damage to each of up to two target creatures.\n• Exile target artifact."
+}
