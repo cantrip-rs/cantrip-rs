@@ -1,0 +1,53 @@
+# Pardic Lancer, a 3/2: "Discard a card at random: This creature gets +1/+0 and gains first strike until end of turn." Bot1 casts
+# it on turn 1 with Black Lotus and two Moxes (five red mana). Bot1 draws a Plains on turn 3, so the hand holds three Islands and
+# a Plains when the random discard is paid. The discard is random, so the scenario checks only counts: a chosen discard would ask
+# Bot1 which card to discard, which the scenario never answers. It is then a 4/2 with first strike (CR 602.2, 611.2a).
+
+[Bot1 Deck]
+Mox Ruby x2
+Black Lotus
+Pardic Lancer
+Island x3
+Plains
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Pardic Lancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Pardic Lancer.Activate
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pardic Lancer.Power = 4
+? Bot1.Battlefield.Pardic Lancer.Keywords = FirstStrike
+
+[Expect]
+Bot1.Battlefield.Pardic Lancer.Power = 4
+Bot1.Battlefield.Pardic Lancer.Toughness = 2
+Bot1.Battlefield.Pardic Lancer.Keywords = FirstStrike
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 3

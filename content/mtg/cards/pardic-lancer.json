@@ -1,0 +1,8 @@
+{
+  "name": "Pardic Lancer",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Human Barbarian",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Discard a card at random: This creature gets +1/+0 and gains first strike until end of turn."
+}
