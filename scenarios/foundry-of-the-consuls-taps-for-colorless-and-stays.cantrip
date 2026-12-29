@@ -1,0 +1,20 @@
+# Foundry of the Consuls is a plain land: its first ability taps it for exactly {C} (CR 605.1a) and it stays on the battlefield.
+
+[Bot1 Deck]
+Foundry of the Consuls
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Foundry of the Consuls.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Foundry of the Consuls.Activate(Ability: #1)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Foundry of the Consuls.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Foundry of the Consuls
+Bot1.Battlefield.Foundry of the Consuls.Tapped = true
