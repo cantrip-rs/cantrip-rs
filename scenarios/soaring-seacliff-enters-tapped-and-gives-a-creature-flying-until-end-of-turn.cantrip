@@ -1,0 +1,39 @@
+# "When this land enters, target creature gains flying until end of turn" (CR 603.1, 611.2a, 702.9): Bot2's Grizzly Bears has no flying
+# (the Keywords check) until the turn-3 trigger gives it flying, and on turn 4 it has none again. A player is refused as the target, and
+# Bot1's own Ornithopter is a legal creature, so the prompt appears.
+
+[Bot1 Deck]
+Ornithopter
+Soaring Seacliff
+Island x19
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Soaring Seacliff.Play
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Soaring Seacliff.Tapped = true
