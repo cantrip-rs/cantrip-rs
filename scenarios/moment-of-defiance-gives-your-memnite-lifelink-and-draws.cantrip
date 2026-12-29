@@ -1,0 +1,34 @@
+# Moment of Defiance, instant {2}{B}: "Target creature gets +2/+1 and gains lifelink until end of turn. Draw a card." Bot1 pays with Black
+# Lotus (black) on turn 3 and pumps its Memnite (1/1) to 3/2 with lifelink (CR 611.2a, CR 702.15). The draw is the Island that was
+# the eighth card of Bot1's library (CR 121.1), leaving 12 cards in the library.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Moment of Defiance
+Swamp
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Moment of Defiance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 2
