@@ -1,0 +1,55 @@
+# "Counter target spell unless its controller pays {4}. You gain 4 life." (CR 701.6a, 118.12a, 119.1): on turn 4 Bot2 casts Mox Pearl
+# and has only two Mountains and Mox Ruby, three mana, so it cannot pay {4} and the Mox Pearl is countered. Bot1 gains 4 life: 24.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Pearl
+Offering to Asha
+Island
+Island
+Plains x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mountain
+Mox Pearl
+Mountain x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Offering to Asha.Cast(Stack.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.PayCost
+Bot2.Decline
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot1.Life = 24
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Offering to Asha
