@@ -1,0 +1,38 @@
+# Empyrial Storm: Bot1 has cast its commander from the command zone once, so the sorcery is copied once (CR 707.10) and two
+# 4/4 Angels with flying come.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Black Lotus
+Empyrial Storm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Empyrial Storm.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Isamaru, Hound of Konda; Angel Token; Angel Token
+Bot1.Battlefield.Angel Token#2.Power = 4
+Bot1.Battlefield.Angel Token#2.Colors = White
+Bot1.Battlefield.Angel Token#2.Keywords = Flying
