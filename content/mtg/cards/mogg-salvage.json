@@ -1,0 +1,6 @@
+{
+  "name": "Mogg Salvage",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "If an opponent controls an Island and you control a Mountain, you may cast this spell without paying its mana cost.\nDestroy target artifact."
+}

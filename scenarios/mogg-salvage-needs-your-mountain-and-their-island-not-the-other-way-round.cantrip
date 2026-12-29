@@ -1,0 +1,45 @@
+# With the lands swapped on turn 3 - Bot1's Island and Bot2's Mountain - Mogg Salvage can't be cast free. Nor can it on turn 5,
+# when Bot2 controls an Island as well but Bot1 still no Mountain; it is cast for {2}{R} instead.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Island
+Mogg Salvage
+Gleemox x3
+Island x30
+
+[Bot2 Deck]
+Mountain
+Sol Ring
+Island
+Forest x40
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Mogg Salvage.Cast(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Mogg Salvage.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Mogg Salvage.Cast(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Sol Ring
+Bot1.Mana =
