@@ -1,0 +1,65 @@
+# Arcbond on an indestructible Darksteel Myr: each time it is dealt damage this turn it deals that much to each other creature and
+# player (2 from a Shock, then 3 from a Lightning Bolt: both players lose 5). On a later turn another Shock does nothing
+# more (CR 603.7b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Darksteel Myr
+Arcbond
+Shock
+Black Lotus
+Lightning Bolt
+Shock
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Arcbond.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot2.Life = 18
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 15
+? Bot2.Life = 15
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 15
+Bot1.Battlefield.Darksteel Myr.Damage = 2
