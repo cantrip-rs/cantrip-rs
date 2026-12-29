@@ -1,0 +1,54 @@
+# Callaphe, Beloved of the Sea: the granted tax is on creatures and enchantments only, so Bot1's Black Lotus (an artifact left on the
+# battlefield, never activated) is not taxed. Bot2's Naturalize at it costs {1}{G} and is paid exactly by two Forests on turn 6.
+# Bot1 pays Callaphe's {1}{U}{U} with Island, Island and Plains on turn 5.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Callaphe, Beloved of the Sea
+Spectral Sailor
+Pacifism
+Plains
+Island x20
+
+[Bot2 Deck]
+Naturalize
+Forest x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Callaphe, Beloved of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Black Lotus)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 2

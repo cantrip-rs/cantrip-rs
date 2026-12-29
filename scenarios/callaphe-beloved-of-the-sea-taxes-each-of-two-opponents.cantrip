@@ -1,0 +1,53 @@
+# Callaphe, Beloved of the Sea in a game of three: "Spells your opponents cast" are Bot2's and Bot3's. Each is refused Shock at Callaphe
+# with one mana and pays it with two.
+
+[Bot1 Deck]
+Black Lotus
+Callaphe, Beloved of the Sea
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Island x20
+
+[Bot3 Deck]
+Mountain
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callaphe, Beloved of the Sea.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Callaphe, Beloved of the Sea)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Callaphe, Beloved of the Sea)
+? Bot2.Mana =
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Shock.Cast(Callaphe, Beloved of the Sea)
+! Bot3.PayCost(Mana: short)
+Bot3.Cancel
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Shock.Cast(Callaphe, Beloved of the Sea)
+? Bot3.Mana =
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Damage = 2
+Bot2.Graveyard = Shock
+Bot3.Graveyard = Shock

@@ -1,0 +1,8 @@
+{
+  "name": "Callaphe, Beloved of the Sea",
+  "manaCost": "{1}{U}{U}",
+  "type": "Legendary Enchantment Creature — Demigod",
+  "power": "*",
+  "toughness": 3,
+  "oracleText": "Callaphe's power is equal to your devotion to blue. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)\nCreatures and enchantments you control have \"Spells your opponents cast that target this permanent cost {1} more to cast.\""
+}

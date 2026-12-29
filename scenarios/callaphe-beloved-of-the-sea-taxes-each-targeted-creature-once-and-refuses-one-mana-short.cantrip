@@ -1,0 +1,77 @@
+# Callaphe, Beloved of the Sea: "Spells your opponents cast that target this permanent cost {1} more to cast," on each creature and
+# enchantment Bot1 controls. On turn 2 Bot2 has one Mountain: Shock at Callaphe costs {1}{R} and is refused; Shock at Bot1 (a player,
+# not a permanent) costs {R} and is paid. On turn 6 Forked Bolt divides its 2 damage between Callaphe and Spectral Sailor: two
+# permanents, so {R} plus {1} each, three mana, all three Mountains. The Sailor dies; Callaphe survives with 1 damage and is 2/3 once
+# only its own blue remains. Lightning Bolt at Bot1 is then refused with no mana left.
+
+[Bot1 Deck]
+Black Lotus
+Callaphe, Beloved of the Sea
+Spectral Sailor
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Shock
+Forked Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callaphe, Beloved of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Callaphe, Beloved of the Sea)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Forked Bolt.Cast
+Bot2.Divide(Callaphe, Beloved of the Sea: 1; Spectral Sailor: 1)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1; Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 2
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Toughness = 3
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2
+Bot1.Life = 18
+Bot2.Life = 20

@@ -1,0 +1,45 @@
+# Callaphe's power is its blue devotion and its toughness is printed 3 (CR 208.2a). Dress Down removes the characteristic-defining
+# ability (layer 6, CR 604.3), so Callaphe is a 0/3: the lost-characteristics toughness is 3, not 2. Black Lotus pays Callaphe on
+# turn one; Mox Pearl (white) and an Island pay Dress Down on turn three.
+
+[Bot1 Deck]
+Black Lotus
+Callaphe, Beloved of the Sea
+Mox Pearl
+Dress Down
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callaphe, Beloved of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 0
+
+[Expect]
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 0
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Toughness = 3

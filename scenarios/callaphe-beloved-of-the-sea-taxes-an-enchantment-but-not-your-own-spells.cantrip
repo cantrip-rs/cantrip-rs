@@ -1,0 +1,78 @@
+# Callaphe, Beloved of the Sea: Bot1's Pacifism (a non-creature enchantment) is a permanent of the kind the granted text names. Naturalize
+# at it from Bot2 costs {1}{G} plus {1}: two Forests are refused on turn 6, and three Forests pay it on turn 8. Bot1's own Pacifism at
+# Bot1's own Spectral Sailor on turn 5 is not taxed: Island and Plains pay its {1}{W} exactly, since an opponent's cost change does not
+# apply to Bot1's own spells.
+# Bot2 keeps its hand at seven after turn 6 (cleanup discard to hand size, CR 514.1): the card it discards is the one in its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Callaphe, Beloved of the Sea
+Spectral Sailor
+Pacifism
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Naturalize
+Forest x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callaphe, Beloved of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot2.Graveyard.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot2.Graveyard.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Spectral Sailor)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pacifism.Types = Enchantment
+[T6 Bot2.Main1]
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+! Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Pacifism; Mana: short)
+? Bot2.Graveyard.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+? Bot2.Graveyard.Count = 1
+? Bot2.Hand.Count = 8
+Bot2.Hand.Forest.Play
+? Bot2.Graveyard = Forest
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Pacifism)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 3
+? Bot1.Battlefield.Spectral Sailor.Power = 1
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 3
+Bot1.Battlefield.Spectral Sailor.Power = 1
