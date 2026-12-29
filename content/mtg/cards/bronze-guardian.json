@@ -1,0 +1,11 @@
+{
+  "name": "Bronze Guardian",
+  "manaCost": "{4}{W}",
+  "type": "Artifact Creature — Golem",
+  "power": "*",
+  "toughness": 5,
+  "oracleText": "Double strike\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nOther artifacts you control have ward {2}.\nBronze Guardian's power is equal to the number of artifacts you control.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
