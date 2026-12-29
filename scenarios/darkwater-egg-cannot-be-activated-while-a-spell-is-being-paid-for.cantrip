@@ -1,0 +1,34 @@
+# Darkwater Egg: "(Activate only as an instant.)" (CR 602.5e): on turn 3 Bot1 casts Chromatic Star ({1}) with an empty pool, and while it pays
+# the Egg can't be activated; Mox Jet pays. With priority again, two more Moxen pay the Egg's {2} and it adds {U}{B}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Darkwater Egg
+Chromatic Star
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darkwater Egg.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Chromatic Star.Cast
+! Bot1.Battlefield.Darkwater Egg.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Darkwater Egg.Activate
+? Bot1.Mana = {U}{B}
+
+[Expect]
+Bot1.Graveyard = Darkwater Egg
+Bot1.Battlefield = Chromatic Star; Mox Jet; Mox Ruby; Mox Sapphire
