@@ -1,0 +1,60 @@
+# Atarka's Command, "your opponents can't gain life this turn" and "3 damage to each opponent". On Bot2's turn, Bot2 gains 3
+# with a Healing Salve first, which stays (the ruling), and Bot1's Command then makes it 20; a second Salve gains nothing.
+# Bot1's own Salve still gains.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Atarka's Command
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Healing Salve
+Healing Salve
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Healing Salve#1.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Atarka's Command.Cast
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20

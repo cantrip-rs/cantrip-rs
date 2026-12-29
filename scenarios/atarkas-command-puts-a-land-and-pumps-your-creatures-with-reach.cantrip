@@ -1,0 +1,60 @@
+# Atarka's Command, "put a land" and "creatures you control get +1/+1 and gain reach". After its land drop Bot1 puts a second
+# Forest from hand; its Memnite is 2/2 with reach, Bot2's is not. A second Command declines the land (a Forest still in
+# hand) and deals 3. A Memnite cast after the first Command resolved is only 1/1 (CR 611.2c).
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Emerald
+Memnite
+Atarka's Command
+Atarka's Command
+Forest
+Memnite
+Forest
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atarka's Command#1.Cast
+Bot1.Modes(3; 4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest#2.Tapped = false
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Reach
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Atarka's Command.Cast
+Bot1.Modes(2; 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Forest.Colors.Count = 0
+Bot2.Life = 17
