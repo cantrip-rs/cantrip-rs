@@ -1,0 +1,81 @@
+# Gyome, Master Chef: at your end step, a Food for each nontoken creature that entered under your control this turn: Gyome
+# itself and Grizzly Bears, which has since died (rulings 2021-04-16), not the two Goblin tokens of Dragon Fodder. Bot2's Hill
+# Giant and the next own end step, with nothing new, make none. Then {1}, sacrifice a Food: Bot2's Hill Giant is tapped and
+# gains indestructible, so Bot2's Lightning Bolt does not destroy it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gyome, Master Chef
+Grizzly Bears
+Lightning Bolt
+Dragon Fodder
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Hill Giant
+Mox Ruby
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gyome, Master Chef.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Food Token; Goblin Token; Goblin Token; Gyome, Master Chef
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Gyome, Master Chef.Activate(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Tapped = true
+? Bot2.Battlefield.Hill Giant.Keywords = Indestructible
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Hill Giant)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Goblin Token; Goblin Token; Gyome, Master Chef; Mountain
+[T4 Bot2.Upkeep]
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield.Gyome, Master Chef.Keywords = Trample
