@@ -1,0 +1,6 @@
+{
+  "name": "Bouncer's Beatdown",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "This spell costs {2} less to cast if it targets a black permanent.\nBouncer's Beatdown deals X damage to target creature or planeswalker, where X is the greatest power among creatures you control. If that creature or planeswalker would die this turn, exile it instead."
+}
