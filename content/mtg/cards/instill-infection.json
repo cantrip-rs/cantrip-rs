@@ -1,0 +1,6 @@
+{
+  "name": "Instill Infection",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "Put a -1/-1 counter on target creature.\nDraw a card."
+}
