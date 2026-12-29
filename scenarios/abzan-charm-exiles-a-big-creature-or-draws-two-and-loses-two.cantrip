@@ -1,0 +1,62 @@
+# Abzan Charm's first two modes: it exiles a creature with power 3 or greater (Hill Giant; Savannah Lions, power 2, is no target) and
+# it draws you two cards and loses you 2 life.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Abzan Charm
+Black Lotus
+Abzan Charm
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Savannah Lions
+Mox Ruby
+Mox Pearl
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abzan Charm#1.Cast
+Bot1.Modes(Exile target creature)
+! Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Exile = Hill Giant
+Bot1.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abzan Charm.Cast
+Bot1.Modes(You draw two cards)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 5

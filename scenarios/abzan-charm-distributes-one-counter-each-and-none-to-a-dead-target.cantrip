@@ -1,0 +1,48 @@
+# Abzan Charm distributing two counters among two creatures gives one each, fixed as it is cast (CR 601.2d): Bot2 Shocks the
+# Ornithopter in response, and Memnite still gets one counter, not two.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Abzan Charm
+Memnite
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abzan Charm.Cast
+Bot1.Modes(Distribute two)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Abzan Charm; Ornithopter
