@@ -1,0 +1,69 @@
+# Twilight Drover: the opponent's Zombie token destroyed by a Bolt gives a counter, a nontoken Memnite dying gives none; its
+# ability, which cannot be paid without a counter, removes one for two flying Spirits, and the two Spirits, returned to hand
+# together by Echoing Truth, give a counter each (CR 603.10a, the rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Twilight Drover
+Island
+Memnite
+Lightning Bolt
+Lightning Bolt
+Black Lotus
+Echoing Truth
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Moan of the Unhallowed
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Twilight Drover.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Twilight Drover.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Moan of the Unhallowed.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Zombie Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Twilight Drover.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Twilight Drover.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token#2.Keywords = Flying
+? Bot1.Battlefield.Twilight Drover.Counters.PlusOnePlusOne = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Echoing Truth.Cast(Bot1.Battlefield.Spirit Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Twilight Drover.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Spirit Token = (absent)
