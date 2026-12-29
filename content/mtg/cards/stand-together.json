@@ -1,0 +1,6 @@
+{
+  "name": "Stand Together",
+  "manaCost": "{3}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Put two +1/+1 counters on target creature and two +1/+1 counters on another target creature."
+}
