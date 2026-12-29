@@ -1,0 +1,27 @@
+# Isolate's target is any permanent with mana value 1, Bot1's own included: Bot1's Llanowar Elves (cast on turn 1) is exiled by
+# Isolate on turn 3 with a single Plains. Bot2 has nothing on the battlefield, so the only candidate is Bot1's own Elves.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Plains
+Isolate
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isolate.Cast(Bot1.Battlefield.Llanowar Elves)
+
+[Expect]
+Stack.Count = 0
+Exile = Llanowar Elves
+Bot1.Graveyard = Isolate

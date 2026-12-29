@@ -1,0 +1,41 @@
+# Isolate {W} (instant): "Exile target permanent with mana value 1." Bot2's Llanowar Elves (mana value 1) is exiled on turn 5.
+# Memnite and a Forest (mana value 0) and Grizzly Bears (mana value 2) are refused. Bears are cast on turn 4 so they are there.
+
+[Bot1 Deck]
+Plains
+Isolate
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Isolate.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Hand.Isolate.Cast(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Hand.Isolate.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Isolate.Cast(Bot2.Battlefield.Llanowar Elves)
+
+[Expect]
+Stack.Count = 0
+Exile = Llanowar Elves
+Bot1.Graveyard = Isolate
+Bot2.Battlefield.Count = 4
