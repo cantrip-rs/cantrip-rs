@@ -1,0 +1,6 @@
+{
+  "name": "Power Word Kill",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target non-Angel, non-Demon, non-Devil, non-Dragon creature."
+}

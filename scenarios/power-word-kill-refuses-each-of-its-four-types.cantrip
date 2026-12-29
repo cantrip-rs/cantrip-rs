@@ -1,0 +1,73 @@
+# Power Word Kill: "Destroy target non-Angel, non-Demon, non-Devil, non-Dragon creature." Of Bot2's creatures Serra Angel, Abyssal
+# Harvester (a Demon Warlock: one of the four types is enough), Chained Brute (a Devil) and Acid-Spewer Dragon are each refused;
+# Memnite is destroyed.
+
+[Variant]
+Bot2: hand 13; maximum 30
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Power Word Kill
+Island x30
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Black Lotus x5
+Serra Angel
+Abyssal Harvester
+Chained Brute
+Acid-Spewer Dragon
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Abyssal Harvester.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Acid-Spewer Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Chained Brute.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Power Word Kill.Cast(Bot2.Battlefield.Serra Angel)
+! Bot1.Hand.Power Word Kill.Cast(Bot2.Battlefield.Abyssal Harvester)
+! Bot1.Hand.Power Word Kill.Cast(Bot2.Battlefield.Chained Brute)
+! Bot1.Hand.Power Word Kill.Cast(Bot2.Battlefield.Acid-Spewer Dragon)
+Bot1.Hand.Power Word Kill.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Serra Angel.Power = 4
+Bot2.Battlefield.Abyssal Harvester.Power = 3
+Bot2.Battlefield.Chained Brute.Power = 4
+Bot2.Battlefield.Acid-Spewer Dragon.Power = 3
+Turn = 3
