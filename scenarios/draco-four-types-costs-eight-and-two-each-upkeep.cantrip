@@ -1,0 +1,63 @@
+# Draco: Tundra and Bayou are four basic land types, so it costs {8}. Seven mana is refused on turn 3; eight casts it on turn 5. At Bot1's
+# upkeep on turn 7 the payment is {2}: refused with one mana, paid with two, and Draco stays.
+
+[Bot1 Deck]
+Draco
+Tundra
+Bayou
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Bayou.Activate(Ability: {G})
+! Bot1.Hand.Draco.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Bayou.Activate(Ability: {G})
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Draco.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Draco.Power = 9
+Bot1.Battlefield.Draco.Toughness = 9

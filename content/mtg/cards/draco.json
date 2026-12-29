@@ -1,0 +1,11 @@
+{
+  "name": "Draco",
+  "manaCost": "{16}",
+  "type": "Artifact Creature — Dragon",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "Domain — This spell costs {2} less to cast for each basic land type among lands you control.\nFlying\nDomain — At the beginning of your upkeep, sacrifice this creature unless you pay {10}. This cost is reduced by {2} for each basic land type among lands you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

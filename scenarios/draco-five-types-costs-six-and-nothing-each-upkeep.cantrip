@@ -1,0 +1,47 @@
+# Draco: Tundra, Bayou and Mountain are all five basic land types, so it costs {6}, and its upkeep payment is {0}: on turn 7 Bot1 pays it with no
+# mana and Draco stays.
+
+[Bot1 Deck]
+Draco
+Tundra
+Bayou
+Mountain
+Mox Pearl
+Mox Jet
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Bayou.Activate(Ability: {G})
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Draco.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Draco.Power = 9
