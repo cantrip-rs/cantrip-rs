@@ -1,0 +1,46 @@
+# Borborygmos, official ruling: the counters come too late for a creature dealt lethal damage in the same combat. On turn 5 Borborygmos and Memnite
+# attack, and Bot2's Memnite blocks Bot1's. Both Memnites die before the trigger resolves; Borborygmos and Ornithopter get their counters.
+
+[Bot1 Deck]
+Borborygmos
+Black Lotus
+Mox Ruby
+Mox Emerald
+Memnite
+Ornithopter
+Forest
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Borborygmos.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Borborygmos > Bot2; Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Borborygmos.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
