@@ -1,0 +1,58 @@
+# Drag to the Underworld: only black symbols count toward devotion to black. Bot1 has Vampire Nighthawk ({1}{B}{B}: two) and Bellows
+# Lizard ({R}: no black), so devotion 2 and the spell costs {B}{B}; with two Swamps the pool is empty after. Counting the Lizard's red
+# (devotion 3) would leave {B} to pay and one Swamp floating, which the pool check catches. It destroys Bot2's Savannah Lions.
+
+[Bot1 Deck]
+Drag to the Underworld
+Vampire Nighthawk
+Bellows Lizard
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Bellows Lizard.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Drag to the Underworld.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Graveyard = Drag to the Underworld
+Bot1.Battlefield.Bellows Lizard.Power = 1
