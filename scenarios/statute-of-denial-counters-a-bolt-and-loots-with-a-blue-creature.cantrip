@@ -1,0 +1,60 @@
+# Statute of Denial {2}{U}{U}: "Counter target spell. If you control a blue creature, draw a card, then discard a card." Bot1 has Ceta
+# Disciple (blue) on turn 1, so when it counters Bot2's Bolt on turn 4 it draws a Forest and discards it. Bot1 stays at 20 and keeps
+# one Island in hand.
+
+[Bot1 Deck]
+Island
+Ceta Disciple
+Statute of Denial
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island
+Forest
+Island
+Island x25
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Statute of Denial.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Statute of Denial; Forest
