@@ -1,0 +1,47 @@
+# Embodiment of Insight: Bot2 returns the targeted Mountain to hand with Boomerang before the landfall trigger resolves, so
+# nothing is asked and no land becomes a creature (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Embodiment of Insight
+Mox Emerald
+Forest
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Boomerang
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Embodiment of Insight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Mountain)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mountain = (absent)
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Forest.Power = (absent)

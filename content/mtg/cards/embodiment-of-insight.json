@@ -1,0 +1,11 @@
+{
+  "name": "Embodiment of Insight",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Vigilance\nLand creatures you control have vigilance.\nLandfall — Whenever a land you control enters, you may have target land you control become a 3/3 Elemental creature with haste until end of turn. It's still a land.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

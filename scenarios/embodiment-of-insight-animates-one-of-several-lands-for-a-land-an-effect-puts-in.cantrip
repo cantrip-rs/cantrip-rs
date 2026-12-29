@@ -1,0 +1,49 @@
+# Embodiment of Insight: the Forest that Rampant Growth finds is a landfall too, and Bot1 chooses which of its lands to
+# animate. Bot2's Island is refused. The Mountain is a 3/3 Elemental Mountain until end of turn; the Forest stays a land with
+# no power.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Embodiment of Insight
+Mox Emerald
+Rampant Growth
+Forest x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Embodiment of Insight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Mountain.Power = 3
+? Bot1.Battlefield.Mountain.Toughness = 3
+? Bot1.Battlefield.Mountain.Types = Land; Creature
+? Bot1.Battlefield.Mountain.Subtypes = Elemental; Mountain
+? Bot1.Battlefield.Forest.Power = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mountain.Types = Land
+Bot1.Battlefield.Mountain.Power = (absent)
