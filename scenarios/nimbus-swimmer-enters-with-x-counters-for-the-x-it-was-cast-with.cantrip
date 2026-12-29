@@ -1,0 +1,31 @@
+# Nimbus Swimmer ({X}{G}{U}): "Flying. This creature enters with X +1/+1 counters on it." (CR 614.1c, 122.1, 107.3). Cast with X = 1 for three
+# mana (Emerald pays {G}, Sapphire pays {U}, Ruby pays the X); it enters as a 1/1 with one counter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Nimbus Swimmer
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nimbus Swimmer.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Nimbus Swimmer.Power = 1
+Bot1.Battlefield.Nimbus Swimmer.Toughness = 1
+Bot1.Battlefield.Nimbus Swimmer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Nimbus Swimmer.Keywords = Flying
