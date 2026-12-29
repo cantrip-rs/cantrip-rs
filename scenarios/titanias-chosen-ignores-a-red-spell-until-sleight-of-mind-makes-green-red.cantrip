@@ -1,0 +1,59 @@
+# Titania's Chosen: a red spell triggers nothing. "Green" is a word of its text (CR 612.2): the blue Sleight of Mind that changes it to
+# red triggers nothing either, and from then on Lightning Bolt gives a counter, before the Bolt resolves, and Giant Growth gives none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Titania's Chosen
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Sleight of Mind
+Lightning Bolt
+Giant Growth
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Titania's Chosen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Titania's Chosen)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Titania's Chosen)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot1.Battlefield.Titania's Chosen.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Titania's Chosen.Power = 5

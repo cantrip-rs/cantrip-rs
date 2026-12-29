@@ -1,0 +1,8 @@
+{
+  "name": "Titania's Chosen",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Archer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a player casts a green spell, put a +1/+1 counter on this creature."
+}
