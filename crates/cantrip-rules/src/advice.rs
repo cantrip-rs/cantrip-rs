@@ -797,7 +797,9 @@ fn most_affordable_x_in(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XCos
         return None;
     }
     // Mana limited by the spell's mana value pays only from some X on, and a cost change may take more off from some X on
-    // (`raised_x`): the search starts from the largest of those that is payable, or from the least.
+    // (`raised_x`), and mana limited to kicked spells pays only from 1 on where the X announced is the kick (`XCost::kicker`, CR 702.33d):
+    // the search starts from the largest of those that is payable, or from the least.
+    let kicks = paid.kicker.map(|_| 1);
     let raised = match (&once, paid.costed) {
         (Some(a), XCosted::Spell) => {
             let obj = cx.s().obj(source);
@@ -807,7 +809,7 @@ fn most_affordable_x_in(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XCos
     };
     // Paying for more X rarely makes the total cheaper: the most is found by doubling past it, then halving back, and only an
     // X judged payable is ever kept.
-    let start = raised.into_iter().rev().filter(|&n| n > least && n <= most).chain([least]).find(|&n| pays(n))?;
+    let start = raised.into_iter().rev().chain(kicks).filter(|&n| n > least && n <= most).chain([least]).find(|&n| pays(n))?;
     let (mut good, mut step) = (start, 1u32);
     let mut bad = loop {
         let next = good.saturating_add(step).min(most);

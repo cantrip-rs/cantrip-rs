@@ -626,7 +626,10 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   spent to cast spells from your hand", `SPELLS_NOT_FROM_HAND` "spend this mana only to cast a spell from anywhere other
   than your hand" (your own: a card cast from an opponent's hand is not from yours), `SPELLS_FROM_YOUR_GRAVEYARD` "spend this mana
   only to cast spells from your graveyard", `FlashbackSpellsFromGraveyards` "spend this mana only to cast spells with flashback from
-  a graveyard" (anyone's, for whatever cost), `NotGeneric` "this mana can't be spent to pay generic mana costs" (Jegantha, the
+  a graveyard" (anyone's, for whatever cost), `KickedSpells` "spend this mana only to cast kicked spells" (with instants and sorceries
+  `INSTANT_OR_SORCERY_SPELLS_OR_KICKED_SPELLS`), `MulticoloredSpells` "... a multicolored spell", `PowerUpAbilities` "... to activate
+  power-up abilities", `NotSpells` "this mana can't be spent to cast spells", `COLORLESS_SPELLS_OR_ANY_ABILITY` "... a colorless spell or to
+  activate an ability", `NotGeneric` "this mana can't be spent to pay generic mana costs" (Jegantha, the
   Wellspring: on anything, but only the colored, hybrid and {C} symbols of its cost),
   `ManaRestriction::Subtypes(..)` "spend this mana only to cast [subtype] [creature] spells" (`SubtypeSpells::of(Dragon)`,
   `::either(Dragon, Omen)`, `SubtypeSpells::CHOSEN_TYPE_CREATURE` for "a creature spell of the chosen type",

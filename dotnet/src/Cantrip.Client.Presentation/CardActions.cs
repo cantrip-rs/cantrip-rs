@@ -290,6 +290,7 @@ public sealed class CardActions
                     {
                         ManaSpendFilterView.NotNonartifactSpells => "can't be spent on nonartifact spells",
                         ManaSpendFilterView.NotSpellsFromHand => "can't be spent on spells cast from your hand",
+                        ManaSpendFilterView.NotSpells => "can't be spent on spells",
                         ManaSpendFilterView.Nothing => "can't be spent on anything",
                         ManaSpendFilterView.NotGenericCosts => "can't pay generic costs",
                         _ => $"only for {Restricted(option.Filter, option.SpendSubtypes, option.SpendManaValue)}",
@@ -781,6 +782,12 @@ public sealed class CardActions
         ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells when subtypes is not { Count: > 0 } =>
             "legendary creature spells and creature spells of a chosen type, and no type was chosen",
         ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells => $"{Subtypes(subtypes)} creature spells and legendary creature spells",
+        ManaSpendFilterView.KickedSpells => "kicked spells",
+        ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells => "instant, sorcery and kicked spells",
+        ManaSpendFilterView.MulticoloredSpells => "multicolored spells",
+        ManaSpendFilterView.PowerUpAbilities => "power-up abilities",
+        ManaSpendFilterView.NotSpells => "anything but spells",
+        ManaSpendFilterView.ColorlessSpellsOrAnyAbility => "colorless spells and abilities",
         ManaSpendFilterView.Nothing => "nothing",
         ManaSpendFilterView.NotGenericCosts => "anything but generic costs",
         ManaSpendFilterView.SpellsNotGenericCosts => "the symbols of spells' costs, never generic costs",
@@ -871,6 +878,12 @@ public sealed class CardActions
             // Séance Board's, and The Ringhart Crest's, which pays for legendary creatures though no type was chosen.
             (ManaSpendFilterView.SubtypeSpellsOrInstantOrSorcerySpells, _) => $"instants, sorceries & {named} spells",
             (ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells, _) => subtypes.Count == 0 ? "legendary creatures" : $"{named} & legendary creatures",
+            (ManaSpendFilterView.KickedSpells, _) => "kicked spells",
+            (ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells, _) => "instants, sorceries & kicked spells",
+            (ManaSpendFilterView.MulticoloredSpells, _) => "multicolored spells",
+            (ManaSpendFilterView.PowerUpAbilities, _) => "power-up abilities",
+            (ManaSpendFilterView.NotSpells, _) => "not spells",
+            (ManaSpendFilterView.ColorlessSpellsOrAnyAbility, _) => "colorless spells & abilities",
             (ManaSpendFilterView.Nothing, _) => "nothing",
             (ManaSpendFilterView.NotGenericCosts, _) => "not generic costs",
             (ManaSpendFilterView.SpellsNotGenericCosts, _) => "spells, not generic costs",

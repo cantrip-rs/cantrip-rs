@@ -4035,6 +4035,10 @@ that hand is the payer's, CR 400.3; Interdimensional Web Watch's "spells from ex
 spells from your hand", Mm'menon's "only to cast a spell from anywhere other than your hand", Rootcoil Creeper's "spells from your graveyard"),
 `FlashbackSpellsFromGraveyards` only for casting a spell whose card had flashback in the graveyard it was cast from
 (`ManaPayment::Spell::flashback`, read as the cast begins: Altar of the Lost),
+`KickedSpells` only for casting a spell a printed kicker was paid for (`ManaPayment::Spell::kicked`, CR 702.33d: Elfhame Druid; `Obj::kicked`
+counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `MulticoloredSpells` only for one of two or more
+colors (CR 105.2b: Pillar of the Paruns), `PowerUpAbilities` only for a power-up ability (`ActivatedDef::power_up`: Quinjet Technician),
+`NotSpells` for anything but casting a spell (Thran Turbine),
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
 uncounterable where it says so, and where it says so also for activating an ability of a source with one of them
 (`SubtypeSpells::abilities`: Flamebraider's Elementals, Eclipsed Realms' chosen type; `ManaPayment::Ability` carries the
