@@ -1,0 +1,40 @@
+# The Dross Pits's "{1}{B}, {T}, Sacrifice this land: Draw a card." (CR 602.2, 701.21a): on turn 3 the {W} of Mox Pearl and
+# the {B} of a Swamp pay the mana, the land is in the graveyard while the ability is on the stack, and Bot1 draws the next
+# card of the library, a Mountain.
+
+[Bot1 Deck]
+The Dross Pits
+Mox Pearl
+Swamp
+Island
+Island
+Island
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.The Dross Pits.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.The Dross Pits.Activate(Ability: Draw a card)
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Graveyard = The Dross Pits
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Island; Island; Island; Island; Mountain
+Bot1.Hand.Count = 6

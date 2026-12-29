@@ -1,0 +1,28 @@
+# The Dross Pits's draw costs {1}{B} (CR 118.3): on turn 3 the {W}{U} of two Moxes is enough mana but has no black, and the
+# Pits cannot be tapped for their own {B} as well as for the {T} of the cost. It is refused.
+
+[Bot1 Deck]
+The Dross Pits
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.The Dross Pits.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.The Dross Pits.Activate(Ability: Draw a card; Cost: short)
+? Bot1.Mana = {W}{U}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.The Dross Pits.Tapped = false
+Bot1.Graveyard.Count = 0
