@@ -1,0 +1,8 @@
+{
+  "name": "Expanding Ooze",
+  "manaCost": "{1}{B}{G}",
+  "type": "Creature — Ooze",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{B}{G}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)\nWhenever this creature attacks, put a +1/+1 counter on target modified creature you control. (Equipment, Auras you control, and counters are modifications.)"
+}
