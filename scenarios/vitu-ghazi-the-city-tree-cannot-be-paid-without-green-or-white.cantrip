@@ -1,0 +1,46 @@
+# Vitu-Ghazi, the City-Tree's token costs {2}{G}{W} (CR 118.3): on turn 3 the {W}{U}{B}{R} of four Moxes has no green, on turn
+# 5 {U}{B}{R}{G} has no white. Both times it is refused.
+
+[Bot1 Deck]
+Vitu-Ghazi, the City-Tree
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Vitu-Ghazi, the City-Tree.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Vitu-Ghazi, the City-Tree.Activate(Ability: Create; Cost: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Vitu-Ghazi, the City-Tree.Activate(Ability: Create; Cost: short)
+? Bot1.Mana = {U}{B}{R}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Vitu-Ghazi, the City-Tree.Tapped = false
+Bot1.Battlefield.Count = 6

@@ -1,0 +1,41 @@
+# Vitu-Ghazi, the City-Tree's "{2}{G}{W}, {T}: Create a 1/1 green Saproling creature token." (CR 111.1): the {G}, {W}, {B} and
+# {U} of four Moxes pay it on turn 3 and one token is created.
+
+[Bot1 Deck]
+Vitu-Ghazi, the City-Tree
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Vitu-Ghazi, the City-Tree.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Vitu-Ghazi, the City-Tree.Activate(Ability: Create)
+? Bot1.Mana =
+? Bot1.Battlefield.Vitu-Ghazi, the City-Tree.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Saproling Token.Types = Creature
+Bot1.Battlefield.Saproling Token.Subtypes = Saproling
+Bot1.Battlefield.Saproling Token.Colors = Green
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Toughness = 1

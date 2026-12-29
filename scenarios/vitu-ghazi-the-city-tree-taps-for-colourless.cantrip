@@ -1,0 +1,17 @@
+# Vitu-Ghazi, the City-Tree: "{T}: Add {C}." (CR 605.1a). Played on turn 1 it taps for {C}.
+
+[Bot1 Deck]
+Vitu-Ghazi, the City-Tree
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Vitu-Ghazi, the City-Tree.Play
+Bot1.Battlefield.Vitu-Ghazi, the City-Tree.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Vitu-Ghazi, the City-Tree.Tapped = true
+Bot1.Life = 20
