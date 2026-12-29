@@ -1,0 +1,11 @@
+{
+  "name": "Faerie Macabre",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Faerie Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nDiscard this card: Exile up to two target cards from graveyards.",
+  "keywords": [
+    "Flying"
+  ]
+}

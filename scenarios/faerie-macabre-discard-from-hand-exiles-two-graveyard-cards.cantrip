@@ -1,0 +1,38 @@
+# Faerie Macabre, "Discard this card: Exile up to two target cards from graveyards." Bot2 casts Black Lotus and sacrifices it for
+# mana, then Lotus Petal; both land in Bot2's graveyard. On turn 3 Bot1 discards Faerie Macabre from hand (CR 602.2) and exiles both
+# cards (CR 115.1, 608.2b): Exile holds two, Bot2's graveyard is empty, and the discarded Faerie is in Bot1's graveyard.
+
+[Bot1 Deck]
+Faerie Macabre
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Lotus Petal
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Faerie Macabre.Activate
+Bot1.Target(Bot2.Graveyard.Black Lotus; Bot2.Graveyard.Lotus Petal)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 2
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Faerie Macabre
