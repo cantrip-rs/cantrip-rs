@@ -1,0 +1,8 @@
+{
+  "name": "Rising Populace",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another creature or planeswalker you control dies, put a +1/+1 counter on this creature."
+}

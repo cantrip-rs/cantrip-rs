@@ -1,0 +1,54 @@
+# Rising Populace: Bot1's Jace Beleren, a planeswalker, dies to Lightning Bolt and puts a counter on it. On turn 3 Memnite is exiled, which
+# is not dying, and puts none. On turn 5 the Populace itself dies and nothing triggers.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Rising Populace
+Jace Beleren
+Lightning Bolt
+Memnite
+Swords to Plowshares
+Lightning Bolt
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Rising Populace.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Jace Beleren.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jace Beleren; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace Beleren = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rising Populace.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rising Populace.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rising Populace; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Rising Populace = (absent)
+Stack.Count = 0

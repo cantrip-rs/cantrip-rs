@@ -1,0 +1,55 @@
+# Rising Populace (2W, 2/2): "Whenever another creature or planeswalker you control dies, put a +1/+1 counter on this creature."
+# Turn 1 Plains and Thraben Inspector. Turn 5 Populace (Plains, Mountain, Plains). Turn 6 Bot2's Lightning Bolt kills Bot1's
+# Thraben Inspector: one counter, Populace is 3/3. Thraben is another creature Bot1 controls; Populace itself is not counted.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Rising Populace
+Lightning Bolt
+Mountain
+Plains x12
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rising Populace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rising Populace.Counters.PlusOnePlusOne = (absent)
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Thraben Inspector)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Rising Populace.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Rising Populace.Power = 3
+Bot1.Battlefield.Thraben Inspector = (absent)
+Stack.Count = 0
