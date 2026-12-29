@@ -1,0 +1,48 @@
+# Viridian Zealot's ability costs {1}{G}. At T3 the Forests and Mox Emerald are all tapped to cast the Zealot, leaving one {G} in the pool
+# and no untapped source, so the activation is refused one mana short; at T5 the Forests pay {1}{G} and it destroys Bot2's Mox Pearl.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest x2
+Mox Emerald
+Viridian Zealot
+Mox Jet
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Viridian Zealot.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Viridian Zealot.Activate(Bot2.Battlefield.Mox Pearl; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Viridian Zealot.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Mox Pearl = (absent)
+Bot2.Graveyard = Mox Pearl
+Turn = 5

@@ -1,0 +1,41 @@
+# Viridian Zealot: "{1}{G}, Sacrifice this creature: Destroy target artifact or enchantment." Bot1's own Forest is a land, so the
+# ability targeting it is refused; the ability targeting Bot2's Mox Pearl is then activated.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Viridian Zealot
+Mox Jet
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Viridian Zealot.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Viridian Zealot.Activate(Bot1.Battlefield.Forest)
+Bot1.Battlefield.Viridian Zealot.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Mox Pearl = (absent)
+Bot2.Graveyard = Mox Pearl
+Turn = 3
