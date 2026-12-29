@@ -1,0 +1,6 @@
+{
+  "name": "Sapphire Medallion",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Blue spells you cast cost {1} less to cast."
+}

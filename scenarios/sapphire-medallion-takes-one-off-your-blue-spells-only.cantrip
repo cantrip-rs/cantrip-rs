@@ -1,0 +1,73 @@
+# Sapphire Medallion (CR 601.2f, 118.7a): "Blue spells you cast cost {1} less to cast". Turn 1: two Moxen pay for the Medallion
+# and two more pay the {1}{U} left of Wind Drake ({2}{U}). Turn 2: Bot2's own blue Wind Drake is not reduced, so three of its
+# Moxen leave nothing. Turn 3: the red Immolation Shaman ({1}{R}) is paid in full - nothing is left of two Moxen.
+
+[Bot1 Deck]
+Sapphire Medallion
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Wind Drake
+Immolation Shaman
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sapphire Medallion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wind Drake.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wind Drake.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Immolation Shaman.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sapphire Medallion.Types = Artifact
+Bot1.Battlefield.Wind Drake.Power = 2
+Bot2.Battlefield.Wind Drake.Power = 2
+Bot1.Battlefield.Immolation Shaman.Power = 1
