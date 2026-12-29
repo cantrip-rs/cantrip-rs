@@ -1,0 +1,59 @@
+# Psychic Trance: "Until end of turn, Wizards you control gain "{T}: Counter target spell."" The set of Wizards is fixed when
+# it resolves (CR 611.2c). On turn 3 Bot1 casts it with one Wizard, Azure Mage, on the battlefield and then casts Ceta
+# Disciple, which has haste from Concordant Crossroads. Against Bot2's Bolt the Disciple has no ability to counter spells,
+# while the Mage counters it.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Concordant Crossroads
+Azure Mage
+Psychic Trance
+Ceta Disciple
+Black Lotus
+Island x19
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Azure Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Psychic Trance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Ceta Disciple.Activate(Stack.Lightning Bolt)
+Bot1.Battlefield.Azure Mage.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Azure Mage.Tapped = true
