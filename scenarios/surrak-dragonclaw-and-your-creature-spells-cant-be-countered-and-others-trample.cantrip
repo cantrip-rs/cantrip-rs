@@ -1,0 +1,108 @@
+# Surrak Dragonclaw (CR 101.2): he can't be countered, and creature spells you control can't be; other creatures you control
+# have trample (CR 702.19). Surrak is flashed in on Bot2's turn and Bot2's Counterspell on him does nothing. Later Bot2's
+# Counterspell fails against Bot1's Grizzly Bears, counters Bot1's Mind Stone (no creature), and Bot1's own Counterspell still
+# counters Bot2's Grizzly Bears (creature spells you control only).
+
+[Bot1 Deck]
+Surrak Dragonclaw
+Black Lotus
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Forest
+Island
+Mind Stone
+Mox Sapphire
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Counterspell
+Counterspell
+Counterspell
+Black Lotus
+Black Lotus
+Black Lotus
+Grizzly Bears
+Forest x3
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Surrak Dragonclaw.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Surrak Dragonclaw)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Surrak Dragonclaw.Power = 6
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Mind Stone)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mind Stone = (absent)
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Surrak Dragonclaw.Keywords = CantBeCountered; Flash
+Bot1.Battlefield.Grizzly Bears.Keywords = Trample

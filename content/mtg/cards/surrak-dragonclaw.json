@@ -1,0 +1,12 @@
+{
+  "name": "Surrak Dragonclaw",
+  "manaCost": "{2}{G}{U}{R}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flash\nThis spell can't be countered.\nCreature spells you control can't be countered.\nOther creatures you control have trample.",
+  "keywords": [
+    "Flash",
+    "CantBeCountered"
+  ]
+}
