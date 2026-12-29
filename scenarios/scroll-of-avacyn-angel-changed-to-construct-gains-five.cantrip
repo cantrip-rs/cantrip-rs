@@ -1,0 +1,46 @@
+# Scroll of Avacyn ({1} artifact): "{1}, Sacrifice this artifact: Draw a card. If you control an Angel, you gain 5 life." Artificial Evolution changes the
+# Scroll's "Angel" to "Construct" (CR 612.2). Bot1 controls no Angel, but Memnite is a Construct, so the sacrifice gains 5: 20 -> 25.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Scroll of Avacyn
+Artificial Evolution
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scroll of Avacyn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Scroll of Avacyn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+Bot1.Modes(Construct)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Scroll of Avacyn.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire; Memnite

@@ -1,0 +1,41 @@
+# Scroll of Avacyn: "If you control an Angel". The only Angel is Bot2's Angelic Curator, so Bot1 draws a card (hand 4 -> 5) and stays at
+# 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Scroll of Avacyn
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Pearl x2
+Angelic Curator
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scroll of Avacyn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Angelic Curator.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Scroll of Avacyn.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Scroll of Avacyn
