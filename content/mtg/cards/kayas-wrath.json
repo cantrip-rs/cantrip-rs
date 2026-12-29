@@ -1,0 +1,6 @@
+{
+  "name": "Kaya's Wrath",
+  "manaCost": "{W}{W}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures. You gain life equal to the number of creatures you controlled that were destroyed this way."
+}

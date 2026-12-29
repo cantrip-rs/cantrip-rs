@@ -1,0 +1,74 @@
+# Kaya's Wrath: "Destroy all creatures. You gain life equal to the number of creatures you controlled that were destroyed this
+# way." (CR 701.8a, 119.3.) Bot1 has a Memnite, a Darksteel Myr (indestructible) and Bot2's Grizzly Bears, taken with Act of
+# Treason: the Memnite and the stolen Bears were destroyed and yours, so Bot1 gains 2 (22). Bot2's Ornithopter dies and counts for
+# nobody; the Myr was not destroyed. The Bears go to their owner's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Memnite
+Darksteel Myr
+Kaya's Wrath
+Black Lotus
+Act of Treason
+Black Lotus
+Island
+Island x19
+
+[Bot2 Deck]
+Mox Emerald
+Ornithopter
+Grizzly Bears
+Black Lotus
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Act of Treason.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya's Wrath.Cast(Spend: W, W, B, B)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield = Darksteel Myr; Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Graveyard = Grizzly Bears; Ornithopter; Black Lotus
