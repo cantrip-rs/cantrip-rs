@@ -1,0 +1,88 @@
+# Final Act with all five modes (CR 700.2, 122.1): creatures, planeswalkers and battles are destroyed, every graveyard is exiled,
+# and Bot2 loses its poison and energy counters. Bot1's own poison and energy stay.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Prologue to Phyresis
+Attune with Aether
+Final Act
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Prologue to Phyresis
+Jace Beleren
+Grizzly Bears
+Invasion of Dominaria
+Attune with Aether
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prologue to Phyresis.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Invasion of Dominaria.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Attune with Aether.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Attune with Aether.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search()
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot2.Battlefield = Grizzly Bears; Invasion of Dominaria; Jace Beleren
+? Bot2.Poison = 1
+? Bot2.Energy = 2
+Bot1.Hand.Final Act.Cast
+Bot1.Modes(1; 2; 3; 4; 5)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Poison = 0
+Bot2.Energy = 0
+Bot1.Poison = 1
+Bot1.Energy = 2
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Final Act
