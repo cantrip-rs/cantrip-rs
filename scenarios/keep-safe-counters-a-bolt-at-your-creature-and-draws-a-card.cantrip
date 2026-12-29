@@ -1,0 +1,50 @@
+# "Counter target spell that targets a permanent you control. Draw a card." (CR 701.6a, 115.1, 121.1): on turn 3 Bot1 casts Savannah
+# Lions with one Plains and keeps a second Plains and Mox Sapphire untapped. On turn 4 Bot2 Bolts the Lions; Bot1 pays {1}{U} for
+# Keep Safe, which counters the Bolt and draws a card. The Lions survives and Bot1 keeps its life total: 20.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Savannah Lions
+Keep Safe
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Keep Safe.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Savannah Lions.Power = 2
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Keep Safe
+Bot2.Graveyard = Lightning Bolt

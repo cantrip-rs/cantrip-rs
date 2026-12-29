@@ -1,0 +1,49 @@
+# Keep Safe: "Counter target spell that targets a permanent you control. Draw a card." Bot2 Bolts Bot1's Memnite, Bot1
+# answers with Keep Safe, and Bot2 kills the Memnite with a second Bolt first. The first Bolt no longer targets a permanent
+# Bot1 controls, so Keep Safe's only target is illegal: it doesn't resolve and Bot1 draws nothing (CR 608.2b).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Keep Safe
+Island x23
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Keep Safe.Cast(Stack.Lightning Bolt)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+? Bot1.Graveyard = Memnite
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Keep Safe; Memnite
