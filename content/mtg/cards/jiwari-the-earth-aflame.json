@@ -1,0 +1,8 @@
+{
+  "name": "Jiwari, the Earth Aflame",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{X}{R}, {T}: Jiwari deals X damage to target creature without flying.\nChannel — {X}{R}{R}{R}, Discard this card: It deals X damage to each creature without flying."
+}

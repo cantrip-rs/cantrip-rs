@@ -1,0 +1,64 @@
+# Jiwari, the Earth Aflame, battlefield: "{X}{R}, {T}: Jiwari deals X damage to target creature without flying." Turn 1 Bot1
+# casts Mox Ruby, Mox Emerald, Mox Pearl, Mox Jet and plays a Mountain, then pays {3}{R}{R} exactly with those five sources
+# (pool empty) to cast Jiwari. Turn 3 Bot1 announces X = 2 against Bot2's Ornithopter (flying, refused) and then Bot2's Memnite
+# (no flying, 1/1), paying {2}{R} from a Mountain and two Moxen (pool empty). Memnite dies; the Ornithopter survives (CR 107.3,
+# 601.2b-c, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mountain
+Jiwari, the Earth Aflame
+Mountain x20
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jiwari, the Earth Aflame.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Jiwari, the Earth Aflame.Activate(X: 2; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Jiwari, the Earth Aflame.Activate(X: 2; Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Jiwari, the Earth Aflame.Power = 3
+Bot1.Battlefield.Jiwari, the Earth Aflame.Tapped = true
+Stack.Count = 0
