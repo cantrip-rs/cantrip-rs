@@ -67,6 +67,18 @@ pub fn with_second(item: &StackItem) -> bool {
     item.paid > 0
 }
 
+/// `with_first` of `spell`, a spell on the stack, for "when you cast this spell, if it was kicked with its [cost 1] kicker"
+/// (CR 603.4, 702.33f), asked before there is a `StackItem` of the ability. Wastescape Battlemage prints it.
+pub fn spell_kicked_with_first(q: &dyn Query, spell: ObjectId) -> bool {
+    let obj = q.obj(spell);
+    obj.kicked > obj.paid
+}
+
+/// `spell_kicked_with_first` for the second kicker.
+pub fn spell_kicked_with_second(q: &dyn Query, spell: ObjectId) -> bool {
+    q.obj(spell).paid > 0
+}
+
 /// An intervening "if it was kicked" / "if this creature was kicked" (CR 603.4, 702.33a), checked as the ability triggers and again
 /// as it resolves; a permanent that has left the battlefield is judged by how it last existed there (CR 608.2h), kicked or not. Thieving
 /// Skydiver, Blood-Sport Champion and Sun-Blessed Healer print it.
