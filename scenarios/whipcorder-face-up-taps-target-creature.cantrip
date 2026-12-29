@@ -1,0 +1,47 @@
+# CR 602.2b. Whipcorder's {W}, {T} ability is not paid for with red mana, but with that of a Plains. It targets a
+# creature: Bot2's Forest is refused, and Bot2's Memnite is tapped. Bot1's own Ornithopter, a legal target too, stays
+# untapped.
+
+[Bot1 Deck]
+Whipcorder
+Black Lotus
+Mox Pearl
+Mox Ruby
+Ornithopter
+Plains
+Island x14
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x18
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Whipcorder.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Whipcorder.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Whipcorder.Activate(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Whipcorder.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Whipcorder.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = false
