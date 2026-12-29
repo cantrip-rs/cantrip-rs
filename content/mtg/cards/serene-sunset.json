@@ -1,0 +1,6 @@
+{
+  "name": "Serene Sunset",
+  "manaCost": "{X}{G}",
+  "type": "Instant",
+  "oracleText": "Prevent all combat damage X target creatures would deal this turn."
+}

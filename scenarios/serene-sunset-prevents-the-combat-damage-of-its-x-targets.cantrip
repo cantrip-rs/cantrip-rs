@@ -1,0 +1,62 @@
+# Serene Sunset: "Prevent all combat damage X target creatures would deal this turn." With X = 2 neither one target
+# nor three can be chosen. Bot2 targets Bot1's attacking Boros
+# Swiftblade and its Prodigal Sorcerer, which stays home. The Swiftblade's damage is prevented in both combat damage steps and
+# the attacking Memnite, no target, deals 1. After combat the Sorcerer's 1 is dealt: it is not combat damage. On turn 5 the
+# effect is over and the Swiftblade deals its 2.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Boros Swiftblade
+Memnite
+Prodigal Sorcerer
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Serene Sunset
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Boros Swiftblade.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Boros Swiftblade > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Serene Sunset.Cast(X: 2)
+! Bot2.Target(Count: 1)
+! Bot2.Target(Count: 3)
+Bot2.Target(Bot1.Battlefield.Boros Swiftblade; Bot1.Battlefield.Prodigal Sorcerer)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+[T3 Bot1.End]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+Bot1.Attack(Boros Swiftblade > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
