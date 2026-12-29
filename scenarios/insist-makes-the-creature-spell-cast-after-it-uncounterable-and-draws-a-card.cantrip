@@ -1,0 +1,59 @@
+# Insist (CR 611.2c): Bot1 casts Insist on turn 5 and it resolves, drawing a card and giving a rule for the rest of the turn. Bot1 then
+# casts Llanowar Elves, a creature spell, and Bot2 answers with Counterspell paid by two Islands. The Elves can't be countered, so it stays
+# on the battlefield; Counterspell resolves with nothing to counter and goes to Bot2's graveyard. Insist goes to the graveyard.
+
+[Bot1 Deck]
+Forest
+Forest
+Insist
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Insist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield = Forest; Forest; Forest; Llanowar Elves
+Bot1.Graveyard = Insist
+Bot1.Hand.Count = 5
+Bot2.Graveyard = Counterspell
+Bot2.Battlefield = Island; Island
