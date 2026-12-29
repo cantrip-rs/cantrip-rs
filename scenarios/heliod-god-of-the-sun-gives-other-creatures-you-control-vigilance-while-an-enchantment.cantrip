@@ -1,0 +1,75 @@
+# Heliod, God of the Sun: "Other creatures you control have vigilance." The ability works while Heliod is not a creature
+# (CR 113.6: a permanent's abilities function on the battlefield). On turn seven Heliod has devotion 4 (Savannah Lions W,
+# White Knight WW, Heliod W) and is an Enchantment, yet Bot1's Savannah Lions has vigilance. Bot2's Savannah Lions, cast on turn two,
+# has no keywords: Heliod's ability is for its controller's creatures only. Heliod itself keeps only Indestructible.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Savannah Lions
+White Knight
+Heliod, God of the Sun
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Heliod, God of the Sun.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heliod, God of the Sun.Types = Enchantment
+? Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+? Bot1.Battlefield.Heliod, God of the Sun.Keywords = Indestructible
+
+[Expect]
+Bot1.Battlefield.Heliod, God of the Sun.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Battlefield.Heliod, God of the Sun.Keywords = Indestructible
+Stack.Count = 0

@@ -1,0 +1,74 @@
+# Heliod, God of the Sun: "{2}{W}{W}: Create a 2/1 white Cleric enchantment creature token." On turn nine Bot1 has four lands
+# (one Plains and three Islands): the ability is refused, since it needs two white. After a second Plains it is paid with
+# two Plains and two Islands, and one 2/1 Cleric token is made. The Island left over stays untapped, and the battlefield holds
+# seven permanents: two Plains, three Islands, Heliod and the token.
+
+[Bot1 Deck]
+Plains
+Island
+Island
+Island
+Heliod, God of the Sun
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Heliod, God of the Sun.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heliod, God of the Sun.Types = Enchantment
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Heliod, God of the Sun.Activate(Cost: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Heliod, God of the Sun.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cleric Token.Power = 2
+? Bot1.Battlefield.Cleric Token.Toughness = 1
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Cleric Token.Power = 2
+Bot1.Battlefield.Cleric Token.Toughness = 1
+Bot1.Battlefield.Cleric Token.Types = Enchantment; Creature
+Bot1.Battlefield.Cleric Token.Colors = White
+Bot1.Battlefield.Count = 7
+Stack.Count = 0

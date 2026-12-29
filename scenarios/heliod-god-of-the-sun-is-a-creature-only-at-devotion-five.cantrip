@@ -1,0 +1,71 @@
+# Heliod, God of the Sun is not a creature while Bot1's devotion to white is below five (CR 700.5, 613.1d). Savannah Lions (W),
+# White Knight (WW) and Heliod (W) make 4 on turn seven: still an Enchantment. A second Savannah Lions on turn nine makes 5, and
+# Heliod is a 5/6 creature. Plains have no mana symbols in a cost, and Bot2 has no white permanents.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Savannah Lions
+White Knight
+Heliod, God of the Sun
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Heliod, God of the Sun.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heliod, God of the Sun.Types = Enchantment
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heliod, God of the Sun.Types = Enchantment; Creature
+
+[Expect]
+Bot1.Battlefield.Heliod, God of the Sun.Types = Enchantment; Creature
+Bot1.Battlefield.Heliod, God of the Sun.Power = 5
+Bot1.Battlefield.Heliod, God of the Sun.Toughness = 6
+Stack.Count = 0
