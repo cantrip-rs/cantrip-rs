@@ -1,0 +1,36 @@
+# "{R/W}{R/W}{R/W}{R/W}, {T}, Sacrifice this artifact": the two moxes and the land of Red float Red, White and Red, plus a Blue mox:
+# four mana, but the Blue cannot pay a hybrid symbol. The sacrifice is refused and the artifact stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Boros Locket
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Boros Locket.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Boros Locket.Activate(Ability: Draw; Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Boros Locket.Tapped = false
+Bot1.Battlefield.Count = 5
