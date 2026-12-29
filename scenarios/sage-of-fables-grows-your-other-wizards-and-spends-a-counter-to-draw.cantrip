@@ -1,0 +1,58 @@
+# Sage of Fables: Fugitive Wizards you cast enter with a +1/+1 counter, a Memnite and the opponent's Fugitive Wizard
+# don't, the Sage none. With no counter on anything the draw ability cannot be paid; with two it removes the one named.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sage of Fables
+Fugitive Wizard
+Fugitive Wizard
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Fugitive Wizard
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sage of Fables.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sage of Fables.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Fugitive Wizard.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fugitive Wizard#1.Power = 2
+? Bot1.Battlefield.Fugitive Wizard#2.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sage of Fables.Activate
+Bot1.RemoveCounters(Fugitive Wizard#2: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fugitive Wizard#1.Power = 2
+Bot1.Battlefield.Fugitive Wizard#2.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Sage of Fables.Power = 2
+Bot2.Battlefield.Fugitive Wizard.Power = 1
+Bot1.Hand.Count = 2
