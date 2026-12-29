@@ -1,0 +1,6 @@
+{
+  "name": "Natural Spring",
+  "manaCost": "{3}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target player gains 8 life."
+}
