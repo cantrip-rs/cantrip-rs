@@ -1,0 +1,46 @@
+# Woodland Champion (1G, 2/2): "Whenever one or more tokens you control enter, put that many +1/+1 counters on this creature."
+# Turn 1 Forest, Mox Pearl and Woodland Champion. Turn 3 Plains and Lingering Souls: two Spirit tokens enter together, one trigger
+# (CR 603.2c), two counters, so the Champion is 4/4 and not 3/3.
+
+[Bot1 Deck]
+Forest
+Woodland Champion
+Mox Pearl
+Lingering Souls
+Plains
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Woodland Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodland Champion.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Bot1.Battlefield.Woodland Champion.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Woodland Champion.Power = 4
+Bot1.Battlefield.Woodland Champion.Toughness = 4
+Bot1.Battlefield.Count = 6
+Stack.Count = 0

@@ -1,0 +1,42 @@
+# Woodland Champion (1G, 2/2): "Whenever one or more tokens you control enter, put that many +1/+1 counters on this creature."
+# Turn 1 Forest, Mox Pearl and Woodland Champion. Turn 3 Plains and Thraben Inspector: its ETB makes one Clue token, so the
+# trigger puts one counter on the Champion (3/3). The counter count is the number of tokens that entered, not a fixed two.
+
+[Bot1 Deck]
+Forest
+Woodland Champion
+Mox Pearl
+Thraben Inspector
+Plains
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Woodland Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodland Champion.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Woodland Champion.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Woodland Champion.Power = 3
+Bot1.Battlefield.Woodland Champion.Toughness = 3
+Stack.Count = 0
