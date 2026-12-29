@@ -1,0 +1,62 @@
+# The first Bag's loot discards Grizzly Bears, which it exiles. A second Bag put out afterwards has nothing exiled with it:
+# sacrificed, it returns nothing. The first returns the Bears to its owner's hand.
+
+[Bot1 Deck]
+Bag of Holding
+Mox Emerald
+Mox Jet
+Mox Ruby
+Sol Ring
+Bag of Holding
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Plains x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bag of Holding.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Bag of Holding.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bag of Holding.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bag of Holding#2.Activate(Ability: Return)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Bag of Holding.Activate(Ability: Return)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Bag of Holding; Bag of Holding
