@@ -1,0 +1,64 @@
+# Tablet of the Guilds: "As this artifact enters, choose two colors", two different ones (the 2012-10-01 ruling): red a second time is
+# refused. "Whenever you cast a spell, if it's at least one of the chosen colors, you gain 1 life for each of the chosen colors it is":
+# Dark Ritual gains nothing and triggers nothing, Lightning Bolt gains 1, Lightning Helix, red and white, 2 before its own 3. Bot2's
+# Lightning Bolt gains nobody anything.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Tablet of the Guilds
+Dark Ritual
+Lightning Bolt
+Lightning Helix
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tablet of the Guilds.Cast
+Bot1.Colors(Red)
+! Bot1.Colors(Red)
+Bot1.Colors(White)
+? Bot1.Battlefield.Tablet of the Guilds.ChosenColors = White; Red
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot2.Life = 14

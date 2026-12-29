@@ -1,0 +1,46 @@
+# Tablet of the Guilds chose white and red. Mirage Mirror becomes a copy of it without entering, so no colors were chosen for it, and it
+# has none of the Tablet's (CR 607.2d, 707.2): Bot1's Lightning Bolt triggers the Tablet alone, and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Tablet of the Guilds
+Mirage Mirror
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tablet of the Guilds.Cast
+Bot1.Colors(White)
+Bot1.Colors(Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirage Mirror.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Tablet of the Guilds)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tablet of the Guilds#1.ChosenColors = White; Red
+? Bot1.Battlefield.Tablet of the Guilds#2.ChosenColors = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 17
