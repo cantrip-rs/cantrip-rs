@@ -1,0 +1,78 @@
+# Frozen in Ice takes all abilities from Broodstar, the one that defines its power and toughness included: what is left is 0/0 (CR 208.2a,
+# 604.3), and the Kite Shield attached to it makes it 0/3.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Kite Shield
+Broodstar
+Island
+Island
+Island x18
+
+[Bot2 Deck]
+Frozen in Ice
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Kite Shield.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Broodstar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Broodstar.Power = 5
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Kite Shield.Activate(Broodstar)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Broodstar.Toughness = 8
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Frozen in Ice.Cast(Bot1.Battlefield.Broodstar)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Broodstar.Power = 0
+Bot1.Battlefield.Broodstar.Toughness = 3
+Bot1.Battlefield.Broodstar.Keywords = (absent)
