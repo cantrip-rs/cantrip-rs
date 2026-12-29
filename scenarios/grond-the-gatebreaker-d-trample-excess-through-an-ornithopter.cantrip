@@ -1,0 +1,60 @@
+# Grond, the Gatebreaker has trample (CR 702.19). On turn 5 Grond is an artifact creature (Bot1 controls the Zombie Army from Lazotep
+# Reaver) and attacks as a 5/5. Bot2's Ornithopter (0/2) chump-blocks: trample assigns lethal damage (2) to it and the other 3 to Bot2
+# (CR 702.19b), so Bot2 goes from 20 to 17. Without trample the whole attack is absorbed and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Lazotep Reaver
+Grond, the Gatebreaker
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lazotep Reaver.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grond, the Gatebreaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+[Bot1.BeginCombat]
+Bot1.Attack(Grond, the Gatebreaker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter > Grond, the Gatebreaker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter = (absent)

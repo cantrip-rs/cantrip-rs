@@ -1,0 +1,55 @@
+# Grond, the Gatebreaker: "As long as it's your turn and you control an Army, Grond is an artifact creature" (CR 604.2, 613.1d). Bot1
+# controls the Zombie Army from Lazotep Reaver, so on Bot2's turn 4 Grond is an artifact only, not a creature: the opponent's turn does
+# not count. On turn 5, Bot1's turn, Grond attacks as a creature for 5 (Bot2 goes to 15).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Lazotep Reaver
+Grond, the Gatebreaker
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lazotep Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grond, the Gatebreaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grond, the Gatebreaker.Types = Artifact
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+[Bot1.BeginCombat]
+Bot1.Attack(Grond, the Gatebreaker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
