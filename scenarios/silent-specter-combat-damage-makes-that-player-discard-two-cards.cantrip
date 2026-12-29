@@ -1,0 +1,45 @@
+# CR 510.2, 701.9b. Silent Specter, turned face up on turn 3, deals 4 combat damage to Bot2, who discards two cards of
+# its own choice: Memnite and Ornithopter. Bot1 discards nothing; its graveyard is the two Black Lotuses.
+
+[Bot1 Deck]
+Silent Specter
+Black Lotus x2
+Mox Jet
+Swamp
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Silent Specter.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Silent Specter > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite; Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard.Count = 2
+Bot2.Graveyard.Memnite.Power = 1
+Bot2.Graveyard.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 2
