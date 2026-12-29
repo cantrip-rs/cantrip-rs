@@ -1,0 +1,8 @@
+{
+  "name": "Brotherhood Patriarch",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "When this creature dies, each opponent loses 2 life and you gain 2 life."
+}
