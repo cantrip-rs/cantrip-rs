@@ -1,0 +1,42 @@
+# Cabal Archon: "{B}, Sacrifice a Cleric: Target player loses 2 life and you gain 2 life." Bot1 casts the Archon (Mox Jet, Pearl, Sapphire) and
+# sacrifices it to its own ability ({B} from Black Lotus) targeting Bot2: Bot2 20 -> 18, Bot1 20 -> 22.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Cabal Archon
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cabal Archon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Cabal Archon.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire

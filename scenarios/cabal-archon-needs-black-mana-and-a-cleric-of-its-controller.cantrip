@@ -1,0 +1,53 @@
+# Cabal Archon: "{B}, Sacrifice a Cleric". One white mana does not pay {B} (Mana: short); with one black mana beside it the ability is
+# paid and only the white is left. Of the creatures in play Bot1 may sacrifice its own Soulmender (a Cleric), but neither its Memnite
+# (no Cleric) nor Bot2's Death Speakers (a Cleric Bot1 does not control). Bot2 20 -> 18, Bot1 20 -> 22.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Cabal Archon
+Soulmender
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Death Speakers
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Archon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soulmender.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Death Speakers.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Cabal Archon.Activate(Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Cabal Archon.Activate(Bot2)
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Bot2.Battlefield.Death Speakers)
+Bot1.Choose(Soulmender)
+? Bot1.Mana = {W}
+? Bot1.Graveyard = Soulmender; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield = Mox Jet; Mox Pearl; Cabal Archon; Memnite
+Bot2.Battlefield = Mox Pearl; Death Speakers
