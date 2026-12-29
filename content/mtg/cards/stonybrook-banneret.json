@@ -1,0 +1,11 @@
+{
+  "name": "Stonybrook Banneret",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nMerfolk spells and Wizard spells you cast cost {1} less to cast.",
+  "keywords": [
+    "Islandwalk"
+  ]
+}

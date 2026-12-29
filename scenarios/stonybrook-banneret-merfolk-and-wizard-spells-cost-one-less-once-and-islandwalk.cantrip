@@ -1,0 +1,87 @@
+# Stonybrook Banneret: "Merfolk spells and Wizard spells you cast cost {1} less to cast." (CR 601.2f; ruling 2008-04-01: a spell
+# that is both costs {1} less, not {2}.) Each cast taps the reduced cost and the pool is checked right after. T1 the Banneret
+# pays in full ({1}{U}). Bot2's Coral Commando (a Merfolk) costs Bot2 the whole {2}{U}. T3 Merfolk Falconer (Merfolk Wizard,
+# {3}{U}{U}) costs {2}{U}{U}, and the Banneret attacks: Bot2 controls an Island, so it can't be blocked (CR 702.14). T5 Coral
+# Commando (Merfolk only) and Tolarian Scholar (Wizard only) cost {1}{U} each; T7 Grizzly Bears (neither) pays in full.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Stonybrook Banneret
+Merfolk Falconer
+Coral Commando
+Tolarian Scholar
+Mox Emerald
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Jet
+Coral Commando
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stonybrook Banneret.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Coral Commando.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Merfolk Falconer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stonybrook Banneret > Bot2)
+Bot1.Pass
+! Bot2.Block(Coral Commando > Stonybrook Banneret)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coral Commando.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tolarian Scholar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Merfolk Falconer.Types = Creature
+Bot1.Battlefield.Stonybrook Banneret.Subtypes = Merfolk; Wizard
+Bot1.Battlefield.Stonybrook Banneret.Power = 1
+Bot1.Battlefield.Stonybrook Banneret.Toughness = 1
