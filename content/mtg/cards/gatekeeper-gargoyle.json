@@ -1,0 +1,11 @@
+{
+  "name": "Gatekeeper Gargoyle",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Gargoyle",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nThis creature enters with a +1/+1 counter on it for each Gate you control.",
+  "keywords": [
+    "Flying"
+  ]
+}
