@@ -1,0 +1,8 @@
+{
+  "name": "April O'Neil, Human Element",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Human Detective",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Whenever a player casts an artifact, instant, or sorcery spell, you create a Mutagen token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.\")"
+}

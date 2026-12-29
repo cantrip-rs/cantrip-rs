@@ -1,0 +1,55 @@
+# April O'Neil, Human Element (CR 603.2, 111.10): Bot2's Mox Ruby and Lightning Bolt, Bot1's Ornithopter (an artifact creature, one
+# token) and second Black Lotus each give Bot1 a Mutagen; a creature spell of none of the three types gives none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+April O'Neil, Human Element
+Ornithopter
+Grizzly Bears
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.April O'Neil, Human Element.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield = April O'Neil, Human Element; Grizzly Bears; Mox Emerald; Mutagen Token; Mutagen Token; Mutagen Token; Mutagen Token; Ornithopter
