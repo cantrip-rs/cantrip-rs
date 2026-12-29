@@ -1,0 +1,31 @@
+# Zndrsplt's Judgment: with no friend named every player is a foe, the caster included, and each returns a creature; no
+# tokens are made.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Black Lotus
+Zndrsplt's Judgment
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Zndrsplt's Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+
+[Expect]
+Bot1.Battlefield =
+Bot2.Battlefield =

@@ -1,0 +1,48 @@
+# Zndrsplt's Judgment, three players: Bot1 and Bot3 are friends and Bot2 a foe. Bot2's one creature is Bot1's Memnite,
+# stolen, and goes back to Bot1's hand (CR 108.3). Bot3 copies their own creature; Bot1, with no creature, copies nothing.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Black Lotus
+Zndrsplt's Judgment
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Control Magic
+Black Lotus
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Zndrsplt's Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot1; Bot3)
+? Bot1.Hand.Memnite = (absent)
+
+[Expect]
+Bot1.Battlefield =
+Bot3.Battlefield = Ornithopter; Ornithopter
+Bot2.Battlefield = Island
+Bot1.Hand.Count = 6
