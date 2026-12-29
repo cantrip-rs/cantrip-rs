@@ -1,0 +1,6 @@
+{
+  "name": "Summary Dismissal",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Exile all other spells and counter all abilities."
+}
