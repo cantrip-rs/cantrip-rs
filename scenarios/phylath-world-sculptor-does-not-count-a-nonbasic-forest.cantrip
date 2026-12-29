@@ -1,0 +1,35 @@
+# Phylath counts basic lands, not lands with a basic land type (CR 205.4a). Bot1 controls a Forest and a Bayou, a nonbasic
+# Swamp Forest, so one Plant is made, and it is green.
+
+[Bot1 Deck]
+Phylath, World Sculptor
+Black Lotus
+Mox Emerald
+Bayou
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+Bot1.Hand.Bayou.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Bayou.Activate(Ability: {G})
+Bot1.Hand.Phylath, World Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Plant Token.Colors = Green
+Bot1.Battlefield.Plant Token.Subtypes = Plant
+Bot1.Battlefield.Count = 5

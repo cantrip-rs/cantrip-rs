@@ -1,0 +1,47 @@
+# Phylath, World Sculptor: cast on turn 1 with no land on the battlefield, it makes no Plant. Bot1's Swamp on turn 3 then
+# finds no Plant to target, so the landfall trigger is removed from the stack (CR 603.3d).
+
+[Bot1 Deck]
+Phylath, World Sculptor
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Swamp
+Forest
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phylath, World Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Plant Token = (absent)
+Bot1.Battlefield.Phylath, World Sculptor.Power = 5
+Bot1.Battlefield.Phylath, World Sculptor.Toughness = 5
+Bot1.Battlefield.Phylath, World Sculptor.Counters.PlusOnePlusOne = (absent)
