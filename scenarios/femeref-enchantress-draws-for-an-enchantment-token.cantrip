@@ -1,0 +1,50 @@
+# A Role token is an enchantment. The second Monstrous Rage gives Femeref Enchantress a second Role of Bot1's, so the older one is put into
+# the graveyard (CR 303.7a) and the Enchantress draws a card for it, though the token then ceases to exist.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Femeref Enchantress
+Monstrous Rage x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Femeref Enchantress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Monstrous Rage.Cast(Bot1.Battlefield.Femeref Enchantress)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monster.Token = true
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Monstrous Rage.Cast(Bot1.Battlefield.Femeref Enchantress)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Library.Count = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Library.Count = 19
+Bot1.Graveyard = Monstrous Rage; Monstrous Rage
+Bot1.Battlefield = Femeref Enchantress; Gleemox; Gleemox; Gleemox; Gleemox; Monster

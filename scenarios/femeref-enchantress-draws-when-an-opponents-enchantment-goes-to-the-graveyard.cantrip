@@ -1,0 +1,49 @@
+# Femeref Enchantress, {G}{W} 1/2: "Whenever an enchantment is put into a graveyard from the battlefield, draw a card." Bot2's Aegis
+# of Honor (an enchantment Bot1 does not control) is destroyed by Bot1's Allay, so Bot1 draws one card from the Enchantress. Allay
+# is an instant and no permanent, so it draws nothing as it goes to the graveyard.
+
+[Bot1 Deck]
+Femeref Enchantress
+Allay
+Plains x3
+Forest x2
+Island x5
+
+[Bot2 Deck]
+Aegis of Honor
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Aegis of Honor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Femeref Enchantress.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Allay.Cast(Bot2.Battlefield.Aegis of Honor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Allay
+Bot1.Hand.Count = 5
+Bot2.Graveyard = Aegis of Honor
+Bot2.Hand.Count = 7

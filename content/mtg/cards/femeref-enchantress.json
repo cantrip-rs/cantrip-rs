@@ -1,0 +1,8 @@
+{
+  "name": "Femeref Enchantress",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever an enchantment is put into a graveyard from the battlefield, draw a card."
+}
