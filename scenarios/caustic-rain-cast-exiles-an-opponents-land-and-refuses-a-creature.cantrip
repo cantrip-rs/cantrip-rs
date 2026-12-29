@@ -1,0 +1,40 @@
+# Caustic Rain {2}{B}{B} (sorcery): "Exile target land." Bot1 pays BB from two Swamps and {2} from Mox Ruby and Mox Pearl on turn 3.
+# Memnite is refused (not a land); Bot2's Forest is exiled, not destroyed, so it is not in Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Swamp
+Caustic Rain
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Caustic Rain.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Caustic Rain.Cast(Bot2.Battlefield.Forest)
+
+[Expect]
+Stack.Count = 0
+Exile = Forest
+Bot1.Graveyard = Caustic Rain
+Bot2.Battlefield = Memnite

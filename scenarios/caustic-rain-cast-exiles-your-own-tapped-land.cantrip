@@ -1,0 +1,34 @@
+# Caustic Rain's "target land" includes one Bot1 controls. On turn 3 Bot1 taps both Swamps for {B}{B} and then targets one of them
+# with the spell: the tapped Swamp is still a legal land, and it is exiled. Bot2's Forest is not targeted.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Swamp
+Caustic Rain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Caustic Rain.Cast(Bot1.Battlefield.Swamp)
+
+[Expect]
+Stack.Count = 0
+Exile = Swamp
+Bot1.Graveyard = Caustic Rain
+Bot1.Battlefield.Count = 4

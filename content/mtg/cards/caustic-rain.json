@@ -1,0 +1,6 @@
+{
+  "name": "Caustic Rain",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Exile target land."
+}
