@@ -1,0 +1,87 @@
+# Anara: commanders you control - herself, and Bot2's Isamaru once stolen - are indestructible during your turn only, not your
+# other creatures; Day of Judgment on your turn leaves Anara and destroys Isamaru, by then back with Bot2, and Murder on the
+# opponent's turn destroys Anara (CR 903.3, 702.12b; rulings).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Anara, Wolvid Familiar
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Black Lotus
+Mox Ruby
+Memnite
+Act of Treason
+Day of Judgment
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Murder
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Anara, Wolvid Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Anara, Wolvid Familiar.Keywords = Indestructible
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Anara, Wolvid Familiar.Keywords = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Haste; Indestructible
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Day of Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Isamaru, Hound of Konda = (absent)
+? Bot1.Battlefield.Anara, Wolvid Familiar.Power = 4
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Anara, Wolvid Familiar)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Anara, Wolvid Familiar = (absent)
