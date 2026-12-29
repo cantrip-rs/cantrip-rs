@@ -1,0 +1,6 @@
+{
+  "name": "Selesnya Locket",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {G} or {W}.\n{G/W}{G/W}{G/W}{G/W}, {T}, Sacrifice this artifact: Draw two cards."
+}
