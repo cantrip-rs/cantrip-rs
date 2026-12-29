@@ -1,0 +1,65 @@
+# Mirko, Obsessive Theorist has a +1/+1 counter from Meticulous Archive's surveil, so its end-step trigger can target Memnite
+# (power 1). Swords to Plowshares exiles Mirko in response: its power as it last was on the battlefield is 2 (CR 608.2h), so the
+# target is still legal and Memnite returns.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mirko, Obsessive Theorist
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Tome Scour
+Swords to Plowshares
+Meticulous Archive
+Memnite
+Ornithopter
+Darksteel Myr
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mirko, Obsessive Theorist.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Meticulous Archive.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | )
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirko, Obsessive Theorist.Power = 2
+[T1 Bot1.End]
+Bot1.Target(Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Mirko, Obsessive Theorist)
+Bot1.Pass
+Bot2.Pass
+? Exile = Mirko, Obsessive Theorist
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.Finality = 1
