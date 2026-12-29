@@ -1,0 +1,19 @@
+# Skyclave Cleric played as its back face, Skyclave Basilica, on turn 1: the land enters tapped and no life is gained. On turn 3 it taps for {W}.
+
+[Bot1 Deck]
+Skyclave Cleric
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Skyclave Cleric.Play
+? Bot1.Battlefield.Skyclave Basilica.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Skyclave Basilica.Activate
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
