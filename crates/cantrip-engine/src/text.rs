@@ -443,6 +443,8 @@ mod tests {
             "Mistbind Clique | Champion a Faerie | rules text",
             "Nothic | Weird Insight | label",
             "Nova Chaser | Champion an Elemental | rules text",
+            "Palace Siege | Dragons | label",
+            "Palace Siege | \u{2022} Dragons | label",
             "Paladin's Arms | Lightbringer and Hero's Shield | label",
             "Plasmancer | Dynastic Advisor | label",
             "Quistis Trepe | Blue Magic | label",

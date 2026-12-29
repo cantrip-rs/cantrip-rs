@@ -1,0 +1,44 @@
+# Palace Siege choosing Khans (CR 614.12a): at Bot1's upkeep a target creature card returns to hand; no life changes, and Bot2's
+# upkeep does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Entomb
+Palace Siege
+Island x10
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Palace Siege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Khans)
+? Bot1.Battlefield.Palace Siege.ChosenOption = Khans
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Life = 20
+Bot2.Life = 20
