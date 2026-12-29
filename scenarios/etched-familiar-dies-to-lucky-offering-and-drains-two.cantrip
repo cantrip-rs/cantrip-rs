@@ -1,0 +1,36 @@
+# Etched Familiar: "When this creature dies, each opponent loses 2 life and you gain 2 life." (CR 603.2, 700.4) Lucky Offering (Bot1's
+# Mox Pearl pays {W}) destroys the Familiar (mana value 3, an artifact) and gains Bot1 3; the dies trigger drains Bot2 for 2 and gains 2.
+# Black Lotus pays the Familiar's {2}{B}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Etched Familiar
+Lucky Offering
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Etched Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lucky Offering.Cast(Bot1.Battlefield.Etched Familiar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 18
+Bot1.Graveyard = Lucky Offering; Etched Familiar; Black Lotus

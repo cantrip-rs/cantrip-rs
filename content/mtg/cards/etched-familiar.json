@@ -1,0 +1,8 @@
+{
+  "name": "Etched Familiar",
+  "manaCost": "{2}{B}",
+  "type": "Artifact Creature — Phyrexian Fox",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature dies, each opponent loses 2 life and you gain 2 life."
+}
