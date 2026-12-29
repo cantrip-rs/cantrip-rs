@@ -1,0 +1,6 @@
+{
+  "name": "Encroach",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player reveals their hand. You choose a nonbasic land card from it. That player discards that card."
+}

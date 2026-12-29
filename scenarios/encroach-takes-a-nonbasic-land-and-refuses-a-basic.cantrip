@@ -1,0 +1,25 @@
+# Encroach: target player reveals their hand and you choose a nonbasic land card from it; that player discards it (CR 701.9a).
+# Bot2 holds Forest (a basic land, refused) and Mutavault (a nonbasic land, taken).
+[Bot1 Deck]
+Swamp
+Encroach
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mutavault
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Encroach.Cast(Bot2)
+Bot1.Pass
+! Bot1.Choose(Forest)
+Bot1.Choose(Mutavault)
+
+[Expect]
+Bot1.Graveyard = Encroach
+Bot2.Graveyard = Mutavault
+Bot2.Hand.Count = 6
