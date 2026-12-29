@@ -1,0 +1,57 @@
+# Master Biomancer with power 0 (Weakness) has Memnite enter without a counter, and with power -5 (Shrink) Ornithopter too, never with fewer
+# than none (CR 107.1b); each enters as a Mutant all the same.
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Gleemox x6
+Master Biomancer
+Weakness
+Memnite
+Shrink
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Master Biomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Master Biomancer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Master Biomancer.Power = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Shrink.Cast(Bot1.Battlefield.Master Biomancer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Master Biomancer.Power = -5
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Subtypes = Construct; Mutant
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Subtypes = Mutant; Thopter

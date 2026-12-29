@@ -1,0 +1,49 @@
+# The second Master Biomancer enters with two counters from the first, as an Elf Mutant Wizard with power 4, and gives itself none. Memnite,
+# entering after both, gets the first one's two and the second one's four, and is a Mutant.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Gleemox x8
+Master Biomancer
+Master Biomancer
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Master Biomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Master Biomancer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Master Biomancer#1.Power = 2
+? Bot1.Battlefield.Master Biomancer#2.Power = 4
+? Bot1.Battlefield.Master Biomancer#2.Subtypes = Elf; Mutant; Wizard
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Memnite.Subtypes = Construct; Mutant

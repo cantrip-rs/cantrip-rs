@@ -1,0 +1,78 @@
+# Memnite entered as a Mutant under Master Biomancer and is one still with the Biomancer exiled. Phantasmal Image then enters as a copy of
+# Memnite: a Construct and, by its own exception, an Illusion, but no Mutant, which is no copiable value (CR 707.2). Memnite
+# made a copy of Runeclaw Bear by Mirrorweave is a Bear and still a Mutant.
+
+[Variant]
+Bot1: hand 18
+
+[Bot1 Deck]
+Gleemox x13
+Master Biomancer
+Memnite
+Swords to Plowshares
+Phantasmal Image
+Mirrorweave
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Runeclaw Bear
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Master Biomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Master Biomancer)
+Bot1.Pass
+Bot2.Pass
+? Exile = Master Biomancer
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Mutant
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Image.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Memnite#2.Subtypes = Construct; Illusion
+? Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Runeclaw Bear.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Hand.Mirrorweave.Cast(Bot2.Battlefield.Runeclaw Bear)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Runeclaw Bear#1.Subtypes = Bear; Mutant
+Bot1.Battlefield.Runeclaw Bear#1.Power = 4
+Bot1.Battlefield.Runeclaw Bear#2.Subtypes = Bear

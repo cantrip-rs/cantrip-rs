@@ -1,0 +1,50 @@
+# Bot1's second Metallic Mimic enters under Master Biomancer and a first Mimic that chose Mutant. Bot1 orders the second one's own "as this
+# creature enters" with the Biomancer's effect (CR 616.1); once the Biomancer's makes it a Mutant, the first Mimic's applies too (CR
+# 616.1f). It has three counters, and is a Shapeshifter, a Mutant and the Golem it chose.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Gleemox x8
+Metallic Mimic
+Master Biomancer
+Metallic Mimic
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mutant)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Master Biomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Metallic Mimic)
+Bot1.Modes(Golem)
+
+[Expect]
+Bot1.Battlefield.Metallic Mimic#2.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Metallic Mimic#2.Subtypes = Golem; Mutant; Shapeshifter
