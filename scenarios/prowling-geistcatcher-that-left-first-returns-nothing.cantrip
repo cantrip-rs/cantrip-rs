@@ -1,0 +1,59 @@
+# Prowling Geistcatcher killed with its sacrifice trigger on the stack: its leaves trigger resolves first and returns nothing, then the
+# Memnite is exiled and stays there (CR 603.6c, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Prowling Geistcatcher
+Black Lotus
+Goblin Bombardment
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Go for the Throat
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prowling Geistcatcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Prowling Geistcatcher; Sacrifice: Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Prowling Geistcatcher)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Memnite
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Life = 20

@@ -1,0 +1,99 @@
+# Prowling Geistcatcher (CR 701.21a, 406.6, 110.2a): Bot1 sacrifices Bot2's Grizzly Bears (taken by Control Magic), a Goblin
+# token (exiled, then ceases to exist, but still a counter) and Memnite. When Geistcatcher dies, the Bears and Memnite come back under
+# Bot1's control; the token doesn't.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Black Lotus
+Prowling Geistcatcher
+Goblin Bombardment
+Memnite
+Control Magic
+Mountain
+Mountain
+Dragon Fodder
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Go for the Throat
+Mox Jet
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prowling Geistcatcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Prowling Geistcatcher; Sacrifice: Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Goblin Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prowling Geistcatcher.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prowling Geistcatcher.Counters.PlusOnePlusOne = 1
+? Exile = Grizzly Bears; Memnite
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Prowling Geistcatcher)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Prowling Geistcatcher; Control Magic; Dragon Fodder; Black Lotus; Black Lotus
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 18
+Exile.Count = 0
