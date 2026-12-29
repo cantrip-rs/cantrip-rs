@@ -1,0 +1,49 @@
+# Jaded Response: "Counter target spell if it shares a color with a creature you control." The "if" is read when it resolves
+# (CR 608.2c). Bot1 has a blue Ceta Disciple when it aims Jaded Response at Bot2's blue Ceta Disciple; Bot2 answers with a
+# Lightning Bolt on Bot1's, so nothing matches and Bot2's creature resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Ceta Disciple
+Jaded Response
+Island x22
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Ceta Disciple
+Lightning Bolt
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ceta Disciple.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ceta Disciple.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jaded Response.Cast(Stack.Ceta Disciple)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ceta Disciple)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ceta Disciple
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Jaded Response; Ceta Disciple
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield.Count = 3

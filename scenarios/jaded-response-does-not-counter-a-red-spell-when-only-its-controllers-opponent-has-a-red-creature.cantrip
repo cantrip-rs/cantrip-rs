@@ -1,0 +1,48 @@
+# Jaded Response {1}{U}: "Counter target spell if it shares a color with a creature you control." Any spell is a legal
+# target; the colors are compared when Jaded Response resolves. Bot1's Savannah Lions is white, and the red Raging Goblin is
+# Bot2's, so the red Lightning Bolt isn't countered: Bot1 goes to 17.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Savannah Lions
+Jaded Response
+Island x22
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Raging Goblin
+Lightning Bolt
+Mountain x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jaded Response.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Jaded Response
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
