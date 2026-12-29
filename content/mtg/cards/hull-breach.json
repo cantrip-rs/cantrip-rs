@@ -1,0 +1,6 @@
+{
+  "name": "Hull Breach",
+  "manaCost": "{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Destroy target artifact and target enchantment."
+}

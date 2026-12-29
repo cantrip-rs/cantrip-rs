@@ -1,0 +1,74 @@
+# Hull Breach's three modes (CR 700.2, 701.8a). Turn 3: "Destroy target artifact" takes Bot2's Mox Jet and refuses the Seal
+# of Primordium. Turn 5: "Destroy target enchantment" takes a Seal. Turn 7: "Destroy target artifact and target enchantment"
+# targets Bot2's Black Lotus and the other Seal; Bot2 sacrifices the Lotus for mana in response, so only the Seal is destroyed
+# (CR 608.2b).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Hull Breach
+Hull Breach
+Hull Breach
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Seal of Primordium
+Seal of Primordium
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Seal of Primordium.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hull Breach.Cast
+Bot1.Modes(Destroy target artifact.)
+! Bot1.Target(Bot2.Battlefield.Seal of Primordium)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Seal of Primordium.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hull Breach.Cast
+Bot1.Modes(Destroy target enchantment.)
+! Bot1.Target(Bot2.Battlefield.Black Lotus)
+Bot1.Target(Bot2.Battlefield.Seal of Primordium#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 4
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hull Breach.Cast
+Bot1.Modes(Destroy target artifact and target enchantment.)
+Bot1.Target(Bot2.Battlefield.Black Lotus)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Emerald; Mox Pearl
+Bot2.Graveyard.Count = 4
+Bot1.Graveyard = Hull Breach; Hull Breach; Hull Breach
