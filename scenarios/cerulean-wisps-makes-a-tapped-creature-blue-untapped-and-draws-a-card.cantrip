@@ -1,0 +1,42 @@
+# Cerulean Wisps ({U}): Bot1's Ornithopter attacks on Bot1's turn 3 and is tapped. On Bot2's turn 4 Bot1 taps an Island and casts Cerulean Wisps
+# on the tapped Ornithopter: it becomes blue until end of turn (CR 611.2a, 105.3), untaps (CR 701.26), and Bot1 draws a card.
+
+[Bot1 Deck]
+Cerulean Wisps
+Ornithopter
+Island x2
+Forest x3
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter > Bot2)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Cerulean Wisps.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Ornithopter.Colors = Blue
+Bot1.Graveyard = Cerulean Wisps
+Bot1.Hand.Count = 5
