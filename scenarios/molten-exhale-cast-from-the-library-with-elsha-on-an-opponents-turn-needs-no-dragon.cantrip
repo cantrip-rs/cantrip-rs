@@ -1,0 +1,53 @@
+# Molten Exhale ("You may cast this spell as though it had flash if you behold a Dragon as an additional cost to cast it") cast from the
+# top of the library with Elsha of the Infinite, whose own flash permission lets it be cast on Bot2's turn (CR 601.3): Bot1 has no
+# Dragon to behold and owes none. It deals 4 to the Ornithopter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mountain
+Elsha of the Infinite
+Island
+Molten Exhale
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Swamp x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elsha of the Infinite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Library.Molten Exhale.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Molten Exhale
+Bot2.Graveyard = Ornithopter

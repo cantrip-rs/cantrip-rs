@@ -43,7 +43,7 @@ use crate::cast::cost::settled_generic;
 use crate::pay::offer::spell_measured_most;
 use crate::pay::window::{activate_mana, mana_activation_window, mana_options_while_paying};
 use crate::permissions::{
-    flash_cost_needed, give_spell_gains, give_way_spell_effects, Given, named_exile_cast, named_way,
+    flash_cost_needed, flash_most_x, give_spell_gains, give_way_spell_effects, Given, named_exile_cast, named_way,
     other_flash_permissions, play_rule_asker, play_rule_at, use_up_permission,
 };
 use crate::resolve::announced_x;
@@ -289,8 +289,7 @@ pub(crate) fn cast(
     // have been cast now (CR 307.1), read before the spell goes on the stack, and whether the card's own "you may cast this
     // spell as though it had flash" is what lets it be cast (Necromancy's 2022-12-08 ruling). A spell an effect casts as it
     // resolves is cast by that effect's permission, never by its own. Where another permission would let it be cast now as
-    // well, its caster chooses which one they cast it by (CR 601.3), asked once it is on the stack (below), where the other
-    // permissions are judged on the spell it is there (CR 601.2a, 601.3b).
+    // well, its caster chooses which one they cast it by (CR 601.3), asked once it is on the stack (below).
     let untimely = !resolving
         && whole.untimely_cleanup_rider
         && whole.cast_as_though_flash
@@ -302,13 +301,22 @@ pub(crate) fn cast(
     if def.face_down {
         cx.st().update_obj(card, |o| o.copy = Some(Copiable::of(face)));
     }
+    // Whether the card's own "you may cast this spell as though it had flash if you pay {2} more" is needed now (CR 601.2b), or
+    // its own "if X is 3 or less" (CR 601.3b), and that X: read before the spell goes on the stack. An effect that casts it as it
+    // resolves casts it by its own say-so (CR 608.2g), and a way a permanent gives for any time an instant could be cast (Ninja
+    // Teen's sneak, CR 702.190a) by that way's.
+    let by_own_flash = !resolving && !granted.is_some_and(|w| w.what.instant_speed);
+    let flash_needed = by_own_flash && way == 0 && flash_cost_needed(cx, whole, card, player);
+    let flash_x = if by_own_flash && std::ptr::eq(def, whole) { flash_most_x(cx, whole, card, player) } else { None };
+    // The other permissions that let it be cast now, judged on the spell it will be (CR 601.2a, 601.3b).
+    let other_flash = if flash_needed || untimely || flash_x.is_some() {
+        other_flash_permissions(cx, player, card, whole, way, by.by, by.flash_alternative)
+    } else {
+        Vec::new()
+    };
     if !cx.s().permissions.is_empty() {
         use_up_permission(cx, card, player, by.by);
     }
-    // Whether the card's own "you may cast this spell as though it had flash if you pay {2} more" is needed now (CR 601.2b):
-    // read before the spell goes on the stack. An effect that casts it as it resolves casts it by its own say-so (CR 608.2g),
-    // and a way a permanent gives for any time an instant could be cast (Ninja Teen's sneak, CR 702.190a) by that way's.
-    let flash_needed = !resolving && way == 0 && !granted.is_some_and(|w| w.what.instant_speed) && flash_cost_needed(cx, whole, card, player);
     let spell = ops::move_to_for(cx, card, Zone::STACK, ZoneReason::Cast);
     cx.st().update_obj(spell, |o| {
         o.controller = player;
@@ -322,12 +330,11 @@ pub(crate) fn cast(
         changes.push((spell, CostDelta::less(reduced)));
     }
     cx.g.flashback_cast.set(Some(crate::FlashbackCast { spell, for_its_cost: for_flashback, had: had_flashback }));
-    // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8): the other permissions are
-    // judged on the spell it is on the stack.
-    let flash_owed = flash_needed && other_flash_permissions(cx, player, spell, whole, way, by.flash_alternative).is_empty();
+    // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8), and its X bounded where that one is.
+    let flash_owed = flash_needed && other_flash.is_empty();
+    let flash_x = flash_x.filter(|_| other_flash.is_empty());
     if untimely {
-        let other_permissions = other_flash_permissions(cx, player, spell, whole, way, by.flash_alternative);
-        let by_own = other_permissions.is_empty() || choose_own_flash(cx, player, spell, &other_permissions)?;
+        let by_own = other_flash.is_empty() || choose_own_flash(cx, player, spell, &other_flash)?;
         cx.st().update_obj(spell, |o| o.marks.untimely_by_own_flash = by_own);
     }
     // "If you cast a spell this way, ...": the replacement effect the way's static ability makes about the spell
@@ -645,6 +652,8 @@ pub(crate) fn cast(
         // An X its text bounds (CR 107.3a: "X can't be greater than ...", Winter's Chill) is announced no higher.
         let x_asker = Asker::spell(spell, player);
         let cap = cap.min(crate::x_rules::upper(cx, &x_asker, x_rule, targets));
+        // Cast now only by its own permission for an X that is no more than this, a greater X is no legal choice (CR 601.3b, 601.2e).
+        let cap = if of_x { cap.min(flash_x.unwrap_or(u32::MAX)) } else { cap };
         // An X that can't be 0 starts at 1 (CR 107.3a). A kicker's announces 0 as not kicking it (`kicked_by_x`), so a kicked
         // one has X 1 or more as it is.
         let least = if kicker.is_none() && less_each == 0 { u32::from(least_x(def.x_cant_be_zero)) } else { 0 };

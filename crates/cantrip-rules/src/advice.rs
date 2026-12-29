@@ -12,8 +12,7 @@ use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
 use crate::cast::cost::{cast_change, cast_changes, looks_payable_by_options, cost_addition_sources, mana_more, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value, loyalty_change};
 use crate::cast::payable::{cast_looks_covered, LooksCast, raised_x, spell_may_tap, x_available, x_payable};
-use crate::cast::as_cast::as_though_flash;
-use crate::permissions::{flash_cost_needed, judging_cast};
+use crate::permissions::{flash_cost_needed, flash_permissions, judging_cast};
 use crate::cast::cost::judged_flashback;
 use crate::cast::cost::NO_SHARE;
 use crate::cast::ways::{By, Way};
@@ -243,8 +242,11 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
         let harmonize = Cost { parts: pay::PayParts::one(&pay::chosen::HARMONIZE, 1), ..Cost::NONE };
         let way = if terms.harmonize { Some(&harmonize) } else { own_way.then_some(&parts.way) };
         // The card's own "you may cast this spell as though it had flash if you pay {2} more" (CR 601.2b), owed where that
-        // permission is all that lets it be cast now.
-        let owed = option.index == 0 && by.flash_alternative.is_none() && flash_cost_needed(cx, parts.def, card, player) && !as_though_flash(cx, card, None);
+        // permission is all that lets it be cast now: the others are read of the card where it is, once the offer is made.
+        let owed = option.index == 0
+            && by.flash_alternative.is_none()
+            && flash_cost_needed(cx, parts.def, card, player)
+            && flash_permissions(cx, cx, &static_rules::flash_granters(cx), player, card).is_empty();
         let plain = advice.available(cx, player);
         // The permanents its costs tap are kept for them out of what pays its mana (Sephara's fliers, `Claim`); the artifacts
         // and creatures a waterbend cost paid instead of its mana cost may tap (CR 701.67a-b).

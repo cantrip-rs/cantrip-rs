@@ -2940,7 +2940,9 @@ and `cast` pays it without asking; at sorcery timing it is asked like any option
 not at instant speed; a given way for any time an instant could be cast (Ninja Teen's sneak, `GrantedWay::instant_speed`) is a
 permission of its own, so nothing is owed, nor where an effect casts it as it resolves (cascade, CR 608.2g), which only asks. "You may cast this spell as though it had flash if it targets [quality]"
 (`CardDef::flash_if_targets`: Timely Ward, Flash Photography) is offered by the target: at a time no sorcery could be cast, the ways that go at sorcery speed, which nothing else opens then,
-are offered with the targets the permission takes alone (`casts_by_target`, CR 601.3b), so what is announced is legal however it is answered. The optional cost is an additional cost, so it adds to the total
+are offered with the targets the permission takes alone (`casts_by_target`, CR 601.3b), so what is announced is legal however it is answered.
+"... if X is 3 or less" (`CardDef::flash_if_x_at_most`: Silver Scrutiny) lists the card with the instants, since X may always be 0, and where that
+permission is all that lets it be cast now (`flash_most_x`, and no `other_flash_permissions`) `cast` lets no greater X be announced; X is free otherwise. The optional cost is an additional cost, so it adds to the total
 with cost changes, other additional costs and alternative costs, and changes no mana value (CR 202.3). The cost need not be mana: a behold (Molten Exhale, "if you behold a Dragon as an additional cost", `OptionalCost { flash: true, ..behold::optional(..) }`) is owed the same way, and the cast is offered at instant speed only where it could be paid (`offer_costed` judges its parts that are not mana with `can_pay_other`). A kicker's cost may be more than mana (`Kicker::extra`, `multikicker_cost`: Squad--Exile four
 cards from your graveyard, CR 702.157a): the times it is paid are announced no higher than that whole cost can be paid (each
 count of it is 32-bit, `Cost::times`). The count is searched by halving - being payable is monotone in it - up to what the game

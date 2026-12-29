@@ -297,6 +297,7 @@ pub(crate) fn activated_options(cx: &Cx, player: PlayerId, options: &mut Vec<Act
                             || chars.has(Keyword::Flash)
                             || cx.card(cx.s().obj(id).card).cast_as_though_flash
                             || flash_if_met(cx, cx.card(cx.s().obj(id).card), id, player)
+                            || cx.card(cx.s().obj(id).card).flash_if_x_at_most.is_some()
                             || flash_for_some_target(cx, cx.card(cx.s().obj(id).card), id, player)
                             || sorcery_timing(cx, player)
                             || as_though_flash(cx, id, None)) =>

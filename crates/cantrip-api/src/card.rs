@@ -2018,6 +2018,7 @@ pub fn fused_half_unbuilt(half: &CardDef) -> Option<&'static str> {
         (half.cast_as_though_flash, "a cast as though it had flash"),
         (half.flash_if.is_some(), "a conditional cast as though it had flash"),
         (half.flash_if_targets.is_some(), "a cast as though it had flash for what it targets"),
+        (half.flash_if_x_at_most.is_some(), "a cast as though it had flash for its X"),
         (half.commander_tax_in_life, "its own commander tax"),
         (half.paradigm.is_some(), "paradigm"),
         (half.rebound, "rebound"),
@@ -5297,6 +5298,11 @@ pub struct CardDef {
     /// be cast anyway, every legal target is offered. Only for a spell whose one target is announced with the cast. Timely Ward
     /// ("a commander") and Flash Photography ("a permanent you control") print it.
     pub flash_if_targets: Option<TargetFilter>,
+    /// "You may cast this spell as though it had flash if X is 3 or less" (CR 107.3a, 307.5, 601.3b, 702.8): the same permission for
+    /// a cast whose announced X is at most this. As X may always be 0, the cast may begin whenever an instant could be cast (CR
+    /// 601.3b); where nothing else lets it be cast then, no greater X can be announced for it, and at any other time, or by
+    /// another permission, X is free. Silver Scrutiny prints it.
+    pub flash_if_x_at_most: Option<u32>,
     /// Ascend (CR 702.131): while a permanent of this card is on the battlefield and its controller controls ten or more
     /// permanents, they get the city's blessing.
     pub ascend: bool,
@@ -5786,6 +5792,7 @@ impl CardDef {
         cast_as_though_flash: false,
         flash_if: None,
         flash_if_targets: None,
+        flash_if_x_at_most: None,
         ascend: false,
         storied: false,
         start_your_engines: false,

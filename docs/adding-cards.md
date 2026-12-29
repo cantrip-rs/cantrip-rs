@@ -596,7 +596,8 @@ shapes have an example:
   read through the query as it would be on the stack under the caster), and a card's own condition ("You may cast this spell as
   though it had flash if you control a Human", Bard's Company) is `CardDef.flash_if` (`fn(&dyn Query, &Asker) -> bool`, the card as
   source and the player who would cast it as controller, judged as the casting begins), or `CardDef.flash_if_targets` (a target
-  filter) where the condition is what the spell targets ("... if it targets a commander", Timely Ward); a card's own permission bought with
+  filter) where the condition is what the spell targets ("... if it targets a commander", Timely Ward), or
+  `CardDef.flash_if_x_at_most` where it is the X announced ("... if X is 3 or less", Silver Scrutiny); a card's own permission bought with
 an additional cost ("You may cast this spell as though it had flash if you pay {2} more to cast it", Harbinger of the Tides) is
 the optional cost `cantrip_mechanics::flash_cost::OPTIONAL_COST` (`OptionalCost::flash`) with `flash_cost::LABELS`: the {2} is
 asked at sorcery speed (it may be paid anyway) and owed without asking when the spell could not be cast otherwise (CR 601.2b, 601.2f); the extra cost may be a behold as well (Molten Exhale: `OptionalCost { flash: true, ..behold::optional(behold::dragon, "Dragon") }`); "[quality] offering" (CR 702.48a, the Patrons

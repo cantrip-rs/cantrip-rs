@@ -304,6 +304,8 @@ mod x_paid_tests;
 #[cfg(test)]
 mod x_minimum_tests;
 #[cfg(test)]
+mod flash_x_tests;
+#[cfg(test)]
 mod exile_activation_tests;
 #[cfg(test)]
 mod cost_choice_tests;
