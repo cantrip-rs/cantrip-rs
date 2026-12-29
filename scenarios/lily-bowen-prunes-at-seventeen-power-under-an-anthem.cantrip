@@ -1,0 +1,36 @@
+# Lily Bowen, Raging Grandma (CR 613.4c): with Glorious Anthem its 16 counters make 17 power, so instead of doubling it keeps one
+# counter and you gain 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Lily Bowen, Raging Grandma
+Black Lotus
+Glorious Anthem
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lily Bowen, Raging Grandma.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Lily Bowen, Raging Grandma.Counters.PlusOnePlusOne = 16
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lily Bowen, Raging Grandma.Power = 17
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lily Bowen, Raging Grandma.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Lily Bowen, Raging Grandma.Power = 2
+Bot1.Life = 35

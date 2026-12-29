@@ -1,0 +1,11 @@
+{
+  "name": "Lily Bowen, Raging Grandma",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Creature — Mutant Warrior",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Vigilance\nLily Bowen enters with two +1/+1 counters on it.\nAt the beginning of your upkeep, double the number of +1/+1 counters on Lily Bowen if its power is 16 or less. Otherwise, remove all but one +1/+1 counter from it, then you gain 1 life for each +1/+1 counter removed this way.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

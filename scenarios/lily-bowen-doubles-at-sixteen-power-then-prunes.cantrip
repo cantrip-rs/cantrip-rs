@@ -1,0 +1,30 @@
+# Lily Bowen, Raging Grandma (CR 122.1, 701.10e): enters with two counters, doubled each upkeep while its power is 16 or less (at
+# exactly 16 too), then pruned to one with 1 life for each of the 31 removed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Lily Bowen, Raging Grandma
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lily Bowen, Raging Grandma.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lily Bowen, Raging Grandma.Power = 2
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Lily Bowen, Raging Grandma.Power = 32
+? Bot1.Life = 20
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lily Bowen, Raging Grandma.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Lily Bowen, Raging Grandma.Keywords = Vigilance
+Bot1.Life = 51

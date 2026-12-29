@@ -1,0 +1,32 @@
+# Lily Bowen, Raging Grandma (CR 701.10e, the 2024-03-08 ruling): doubling puts that many more counters, which Hardened Scales
+# adds one to: 2 becomes 3 as it enters, then 3 + (3 + 1) = 7.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Hardened Scales
+Lily Bowen, Raging Grandma
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lily Bowen, Raging Grandma.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lily Bowen, Raging Grandma.Power = 3
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lily Bowen, Raging Grandma.Power = 7
