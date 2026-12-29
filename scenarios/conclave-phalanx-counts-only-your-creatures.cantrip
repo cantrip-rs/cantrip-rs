@@ -1,0 +1,30 @@
+# Conclave Phalanx ({4}{W}, convoke): Bot2's two Memnites don't count. Bot1 has four Memnites and the Phalanx itself: 5 life.
+
+[Bot1 Deck]
+Plains
+Memnite x4
+Conclave Phalanx
+Island x18
+
+[Bot2 Deck]
+Memnite x2
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Conclave Phalanx.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 25
+Bot1.Battlefield.Conclave Phalanx.Toughness = 4

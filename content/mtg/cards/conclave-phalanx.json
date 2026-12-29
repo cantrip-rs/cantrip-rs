@@ -1,0 +1,9 @@
+{
+  "name": "Conclave Phalanx",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nWhen this creature enters, you gain 1 life for each creature you control.",
+  "convoke": true
+}
