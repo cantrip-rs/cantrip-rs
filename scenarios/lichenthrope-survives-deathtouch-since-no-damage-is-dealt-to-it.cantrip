@@ -1,0 +1,42 @@
+# Typhoid Rats, with deathtouch, block Lichenthrope. Their 1 damage becomes one -1/-1 counter, and no damage was dealt
+# to it (CR 614.6), so it isn't destroyed (CR 704.5h).
+
+[Bot1 Deck]
+Black Lotus x2
+Lichenthrope
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Typhoid Rats
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lichenthrope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lichenthrope > Bot2)
+Bot2.Block(Typhoid Rats > Lichenthrope)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Lichenthrope.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Lichenthrope.Damage = 0
+Bot2.Battlefield.Typhoid Rats = (absent)
