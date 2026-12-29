@@ -1,0 +1,6 @@
+{
+  "name": "Filter Out",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Return all noncreature, nonland permanents to their owners' hands."
+}
