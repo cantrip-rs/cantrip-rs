@@ -1,0 +1,62 @@
+# Turf War asks who controls the creature as the ability resolves: Bot2, dealt damage by Bot1's Memnite, takes the Memnite with
+# Ray of Command in response, so Bot2 gains control of its own Forest, which stays with Bot2 and is untapped by it.
+
+[Bot1 Deck]
+Gleemox x4
+Mountain
+Turf War
+Memnite
+Gleemox
+Island x30
+
+[Bot2 Deck]
+Forest
+Gleemox x3
+Ray of Command
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Turf War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Memnite)
+? Bot2.Battlefield.Forest.Tapped = true
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Forest.Counters.Contested = 1

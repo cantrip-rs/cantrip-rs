@@ -1,0 +1,44 @@
+# Turf War entering needs a target land for each player (CR 603.3d): Bot2 controls none, so the ability is removed from the
+# stack and Bot1's Mountain gets no counter. The Memnite's combat damage to Bot2 then triggers nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Mountain
+Turf War
+Memnite
+Gleemox
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Turf War.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Turf War.Types = Enchantment
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 19
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mountain.Counters.Contested = (absent)

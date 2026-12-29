@@ -1,0 +1,69 @@
+# Turf War: two creatures hit Bot2 at once, so two abilities trigger (CR 603.2c). The first takes Bot2's one contested land. As
+# the second resolves Bot2 controls no such land any more (CR 603.4), and it does nothing: the other Forest stays. Bot2 then
+# destroys Turf War with Disenchant, and Bot1 keeps the Forest: the change of control has no end.
+
+[Bot1 Deck]
+Gleemox x3
+Mountain
+Turf War
+Memnite
+Memnite
+Gleemox
+Gleemox
+Island x30
+
+[Bot2 Deck]
+Forest
+Gleemox x2
+Disenchant
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Turf War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Counters.Contested = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield = Forest; Gleemox; Gleemox
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Turf War)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Turf War
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Forest.Counters.Contested = 1
+Bot2.Battlefield = Forest; Gleemox; Gleemox
