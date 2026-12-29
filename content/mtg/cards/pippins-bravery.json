@@ -1,0 +1,6 @@
+{
+  "name": "Pippin's Bravery",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "You may sacrifice a Food. If you do, target creature gets +4/+4 until end of turn. Otherwise, that creature gets +2/+2 until end of turn."
+}

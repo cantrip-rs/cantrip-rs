@@ -1,0 +1,52 @@
+# Pippin's Bravery: the Food (Gingerbrute, a Food creature) is chosen as the spell resolves, not as it is cast. The first Bravery
+# sacrifices nothing (declined) and Grizzly Bears gets +2/+2; the second sacrifices the Gingerbrute and the Bears get +4/+4
+# more (CR 608.2c-d, 701.21a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Black Lotus
+Grizzly Bears
+Gingerbrute
+Pippin's Bravery
+Pippin's Bravery
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gingerbrute.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pippin's Bravery.Cast(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Battlefield = Gingerbrute; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pippin's Bravery.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gingerbrute)
+
+[Expect]
+Bot1.Battlefield.Gingerbrute = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 6
+Bot1.Battlefield.Grizzly Bears.Toughness = 6
