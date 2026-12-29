@@ -1,0 +1,11 @@
+{
+  "name": "Refurbished Familiar",
+  "manaCost": "{3}{B}",
+  "type": "Artifact Creature — Zombie Rat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nFlying\nWhen this creature enters, each opponent discards a card. For each opponent who can't, you draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
