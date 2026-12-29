@@ -1,0 +1,46 @@
+# Mighty Servant of Leuk-o, "Ward--Discard a card", while it is no creature: Bot2's first Shatter is countered as Bot2 doesn't discard. For
+# the second Bot2 discards a Plains, and the Servant is destroyed.
+
+[Variant]
+Bot1: hand 2; maximum 30
+Bot2: hand 6; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mighty Servant of Leuk-o
+Island x20
+
+[Bot2 Deck]
+Mox Ruby x2
+Mox Jet x2
+Shatter x2
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mighty Servant of Leuk-o.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Hand.Shatter.Cast(Mighty Servant of Leuk-o)
+Bot2.Decline
+[T2 Bot2.BeginCombat]
+? Bot1.Battlefield = Mighty Servant of Leuk-o
+? Bot2.Graveyard = Shatter
+? Bot2.Hand = Shatter; Plains
+[T2 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Shatter.Cast(Mighty Servant of Leuk-o)
+Bot2.Accept
+Bot2.Choose(Plains)
+[T2 Bot2.End]
+
+[Expect]
+Bot2.Graveyard = Shatter; Plains; Shatter
+Bot1.Graveyard = Mighty Servant of Leuk-o; Black Lotus
