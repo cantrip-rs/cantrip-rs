@@ -1,0 +1,7 @@
+{
+  "name": "Aerial Boost",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nTarget creature gets +2/+2 and gains flying until end of turn.",
+  "convoke": true
+}
