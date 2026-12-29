@@ -1,0 +1,53 @@
+# Knight Paladin has trample (CR 702.19). Its enters trigger deals 4 on turn 1 (Bot2 to 16). On turn 3 Juggernaut crews it and the
+# 6/6 attacks; Bot2's Ornithopter (0/2) chump-blocks. Trample assigns lethal damage (2) to the Ornithopter and the other 4 to Bot2
+# (CR 702.19b), so Bot2 ends at 12. Without trample the whole attack is absorbed and Bot2 stays at 16.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Knight Paladin
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Knight Paladin.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Knight Paladin.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Knight Paladin > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter > Knight Paladin)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Knight Paladin.Tapped = true
