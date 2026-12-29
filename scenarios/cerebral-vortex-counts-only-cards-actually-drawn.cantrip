@@ -1,0 +1,35 @@
+# Under Spirit of the Labyrinth each player draws only one card a turn: Bot2 has already drawn for the turn, so the Vortex's two
+# draws are not made (CR 101.2) and it deals 1 damage, for the one card Bot2 did draw.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Spirit of the Labyrinth
+Cerebral Vortex
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit of the Labyrinth.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cerebral Vortex.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot2.Life = 19
+Bot2.Hand.Count = 8

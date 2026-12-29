@@ -1,0 +1,6 @@
+{
+  "name": "Cerebral Vortex",
+  "manaCost": "{1}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Target player draws two cards, then Cerebral Vortex deals damage to that player equal to the number of cards they've drawn this turn."
+}
