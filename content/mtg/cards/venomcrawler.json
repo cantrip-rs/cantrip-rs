@@ -1,0 +1,11 @@
+{
+  "name": "Venomcrawler",
+  "manaCost": "{3}{B}",
+  "type": "Artifact Creature — Demon",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Lifelink\nDevourer of Souls — Whenever another creature dies, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
