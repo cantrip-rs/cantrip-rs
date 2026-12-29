@@ -1,0 +1,45 @@
+# "You may pay": Bot1 declines, keeps four energy, and Gray Ogre stays. Before that the 6/6 attacks and tramples over Memnite for 5.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Behemoth of Vault 0
+Black Lotus
+Murder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gray Ogre
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Behemoth of Vault 0.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Behemoth of Vault 0 > Bot2)
+Bot2.Block(Memnite > Behemoth of Vault 0)
+Bot1.AssignDamage(Behemoth of Vault 0 > Memnite: 1; Behemoth of Vault 0 > Bot2: 5)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Behemoth of Vault 0)
+Bot1.Target(Bot2.Battlefield.Gray Ogre)
+Bot1.Decline
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Battlefield = Gray Ogre; Ornithopter
+Bot2.Life = 15
+Bot1.Energy = 4
