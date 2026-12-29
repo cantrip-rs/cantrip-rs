@@ -1,0 +1,8 @@
+{
+  "name": "Deranged Outcast",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{1}{G}, Sacrifice a Human: Put two +1/+1 counters on target creature."
+}

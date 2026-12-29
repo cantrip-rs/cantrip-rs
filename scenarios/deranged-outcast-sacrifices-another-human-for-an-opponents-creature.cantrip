@@ -1,0 +1,62 @@
+# Deranged Outcast's ability needs {G}: with two blue mana it is refused, and a third, green mana pays it. The Human may be another one
+# (Elite Vanguard); Bot2's Elite Vanguard is not Bot1's to sacrifice (CR 701.21a). The target may be an opponent's creature: Bot2's
+# Memnite becomes a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Deranged Outcast
+Mox Pearl
+Elite Vanguard
+Mox Sapphire
+Mox Sapphire
+Mox Emerald
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Elite Vanguard
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deranged Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Battlefield.Deranged Outcast.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Deranged Outcast.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Choose(Bot2.Battlefield.Elite Vanguard)
+Bot1.Choose(Bot1.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Deranged Outcast.Power = 2
+Bot1.Battlefield.Elite Vanguard = (absent)
+Bot2.Battlefield.Elite Vanguard.Power = 2
