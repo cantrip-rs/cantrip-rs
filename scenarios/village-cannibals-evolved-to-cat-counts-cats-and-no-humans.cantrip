@@ -1,0 +1,66 @@
+# Village Cannibals: "Human" is a word of its text (CR 612.2). Artificial Evolution makes it Cat: on turn 3 Savannah Lions (Cat) dying
+# gives a counter, and Elite Vanguard (Human Soldier) dying triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Village Cannibals
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Elite Vanguard
+Savannah Lions
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Village Cannibals.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Village Cannibals)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Cat)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Elite Vanguard
+? Stack.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Village Cannibals.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Village Cannibals.Power = 3

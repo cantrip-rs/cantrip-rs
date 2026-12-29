@@ -1,0 +1,48 @@
+# Village Cannibals ({2}{B}, 2/2): "Whenever another Human creature dies, put a +1/+1 counter on this creature." On turn 1 Bot1 pays
+# {2}{B} with Black Lotus and casts Venerable Knight (Human Knight, 2/1) with Mox Pearl. On turn 3 the Knight attacks and Bot2's Memnite
+# blocks: the Knight dies, a Human, so Village Cannibals gets one counter (3/3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Village Cannibals
+Venerable Knight
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Village Cannibals.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Venerable Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Venerable Knight > Bot2)
+Bot2.Block(Memnite > Venerable Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Village Cannibals.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Village Cannibals.Power = 3
+Bot1.Battlefield.Village Cannibals.Toughness = 3
+Bot1.Graveyard.Count = 2
