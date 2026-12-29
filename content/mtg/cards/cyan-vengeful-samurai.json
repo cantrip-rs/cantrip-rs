@@ -1,0 +1,11 @@
+{
+  "name": "Cyan, Vengeful Samurai",
+  "manaCost": "{6}{W}",
+  "type": "Legendary Creature — Human Samurai",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This spell costs {1} less to cast for each creature card in your graveyard.\nDouble strike\nWhenever one or more creature cards leave your graveyard, put a +1/+1 counter on Cyan.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
