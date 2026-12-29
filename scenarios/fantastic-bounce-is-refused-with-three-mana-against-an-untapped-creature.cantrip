@@ -1,0 +1,36 @@
+# Fantastic Bounce costs {3}{U} against an untapped creature (CR 601.2f): with only three Islands in play on turn 7 the cast is refused.
+# A reduction for any creature, tapped or not, would make it cost {1}{U} and be payable.
+
+[Bot1 Deck]
+Island
+Fantastic Bounce
+Island x18
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+! Bot1.Hand.Fantastic Bounce.Cast(Bot2.Battlefield.Grizzly Bears; Cost: short)
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard.Count = 0
