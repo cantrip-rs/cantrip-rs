@@ -1,0 +1,6 @@
+{
+  "name": "Shatter the Sky",
+  "manaCost": "{2}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Each player who controls a creature with power 4 or greater draws a card. Then destroy all creatures."
+}

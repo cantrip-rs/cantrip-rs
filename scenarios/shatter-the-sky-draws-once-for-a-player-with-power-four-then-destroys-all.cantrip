@@ -1,0 +1,52 @@
+# Shatter the Sky: Bot2 controls two creatures with power 4 and draws one card. Bot1's Hill Giant has power 3 and draws none.
+# Then every creature is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Hill Giant
+Shatter the Sky
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Tyrox, Saurid Tyrant
+Alpine Grizzly
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tyrox, Saurid Tyrant.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Hand.Count = 3
+Bot1.Hand.Shatter the Sky.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 4
+Bot1.Battlefield = Mox Ruby; Mox Pearl
+Bot2.Battlefield = Mox Ruby; Mox Emerald
