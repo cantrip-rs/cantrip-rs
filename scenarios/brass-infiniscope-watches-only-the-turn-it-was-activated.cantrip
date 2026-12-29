@@ -1,0 +1,50 @@
+# "... this turn": activated on turn 1 (mana left to empty), a Blaze on turn 3 draws nothing. Activated again on turn 5, a
+# Blaze with X = 0 draws one card and gains no life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Brass Infiniscope
+Blaze
+Blaze
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brass Infiniscope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Brass Infiniscope.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Blaze#1.Cast(Bot2; X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Brass Infiniscope.Activate
+Bot1.Hand.Blaze.Cast(Bot2; X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Hand.Count = 4

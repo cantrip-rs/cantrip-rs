@@ -1,0 +1,59 @@
+# Brass Infiniscope: "{T}: Add {C}{C}. When you next cast a spell with {X} in its mana cost this turn, you draw a card and gain
+# half X life, rounded down." The Infiniscope is activated while paying for Blaze (X = 5), the very spell its mana pays for.
+# The delayed trigger resolves before Blaze, even though Bot2 counters Blaze in response, and reads X = 5: a card and two life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Brass Infiniscope
+Blaze
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Counterspell
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brass Infiniscope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Blaze.Cast(Bot2; X: 5)
+Bot1.Choose(Confirm X)
+Bot1.Battlefield.Brass Infiniscope.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Blaze)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Blaze; Black Lotus

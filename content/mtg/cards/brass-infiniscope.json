@@ -1,0 +1,6 @@
+{
+  "name": "Brass Infiniscope",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C}{C}. When you next cast a spell with {X} in its mana cost this turn, you draw a card and gain half X life, rounded down."
+}

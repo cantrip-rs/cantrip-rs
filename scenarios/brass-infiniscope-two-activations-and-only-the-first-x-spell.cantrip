@@ -1,0 +1,57 @@
+# Two Infiniscopes make two delayed triggers: Walking Ballista with X = 3 ({X}{X}) draws two cards and gains one life each, half
+# of X rounded down, however many {X} are in the cost (the ruling). A second {X} spell that turn (X = 0) triggers neither.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Brass Infiniscope
+Brass Infiniscope
+Walking Ballista
+Walking Ballista
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brass Infiniscope#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brass Infiniscope.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Walking Ballista#1.Cast(X: 3)
+Bot1.Choose(Confirm X)
+Bot1.Battlefield.Brass Infiniscope#1.Activate
+Bot1.Battlefield.Brass Infiniscope#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Triggers(Brass Infiniscope; Brass Infiniscope)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Choose(Confirm X)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 2
