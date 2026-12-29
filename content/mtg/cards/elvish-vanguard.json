@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Vanguard",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another Elf enters, put a +1/+1 counter on this creature."
+}
