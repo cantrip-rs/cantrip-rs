@@ -1,0 +1,13 @@
+{
+  "name": "Frogmyr Enforcer",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Frog Myr",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Prototype {3}{R} — 2/2 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nAffinity for artifacts (This spell costs {1} less to cast for each artifact you control.)",
+  "prototype": {
+    "manaCost": "{3}{R}",
+    "power": 2,
+    "toughness": 2
+  }
+}
