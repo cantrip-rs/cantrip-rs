@@ -1,0 +1,41 @@
+# Tale's End {1}{U}: "Counter target activated ability, triggered ability, or legendary spell." Elvish Visionary isn't
+# legendary, so Bot1 can't counter the spell. When the Visionary has entered, its "draw a card" trigger is on the stack, and
+# Tale's End counters that: Bot2 has 5 cards, not 6, and keeps the Visionary.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Tale's End
+Island x24
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Elvish Visionary
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Elvish Visionary.Cast
+Bot2.Pass
+! Bot1.Hand.Tale's End.Cast(Stack.Elvish Visionary)
+Bot1.Pass
+? Bot2.Battlefield.Count = 3
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tale's End.Cast(Stack.Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 5
+Bot2.Battlefield.Count = 3
+Bot1.Graveyard = Tale's End

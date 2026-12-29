@@ -1,0 +1,6 @@
+{
+  "name": "Tale's End",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target activated ability, triggered ability, or legendary spell."
+}
