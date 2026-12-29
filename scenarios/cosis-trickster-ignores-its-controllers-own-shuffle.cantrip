@@ -1,0 +1,35 @@
+# Cosi's Trickster: "Whenever an opponent shuffles their library". Bot1 shuffles its own library with Ponder; nothing triggers, and the
+# Trickster stays a 1/1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Cosi's Trickster
+Ponder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cosi's Trickster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ponder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shuffle)
+? Bot1.Shuffles = 1
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cosi's Trickster.Power = 1
+Bot1.Battlefield.Cosi's Trickster.Toughness = 1
+Bot1.Battlefield.Cosi's Trickster.Counters.PlusOnePlusOne = (absent)
