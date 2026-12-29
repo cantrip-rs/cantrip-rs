@@ -1,0 +1,47 @@
+# Vivify targets a land only: Memnite is refused. The Forest played this turn becomes a 3/3 creature and is still a land, and its
+# mana ability has the {T} symbol, so it can't be activated: it came this turn (CR 302.6). In the next turn it is a land and no
+# creature.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Memnite
+Forest
+Vivify
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Vivify.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Vivify.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Types = Land; Creature
+? Bot1.Battlefield.Forest.Power = 3
+? Bot1.Battlefield.Forest.Toughness = 3
+! Bot1.Battlefield.Forest.Activate
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Library.Count = 19
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Forest.Power = (absent)
