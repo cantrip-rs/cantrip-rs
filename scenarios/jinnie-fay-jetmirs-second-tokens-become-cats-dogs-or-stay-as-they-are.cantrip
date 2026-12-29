@@ -1,0 +1,67 @@
+# Bot1 casts Dragon Fodder three times: first two 2/2 green Cats with haste instead, then two 3/1 green Dogs with
+# vigilance, then it declines and gets the Goblins.
+
+[Bot1 Deck]
+Black Lotus x3
+Jinnie Fay, Jetmir's Second
+Dragon Fodder x3
+Mox Ruby
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jinnie Fay, Jetmir's Second.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Modes(Cat)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Modes(Dog)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Cat Token#2.Power = 2
+Bot1.Battlefield.Cat Token#2.Toughness = 2
+Bot1.Battlefield.Cat Token#2.Keywords = Haste
+Bot1.Battlefield.Cat Token#2.Colors = Green
+Bot1.Battlefield.Dog Token#2.Power = 3
+Bot1.Battlefield.Dog Token#2.Toughness = 1
+Bot1.Battlefield.Dog Token#2.Keywords = Vigilance
+Bot1.Battlefield.Dog Token#2.Colors = Green
+Bot1.Battlefield.Goblin Token#2.Power = 1
