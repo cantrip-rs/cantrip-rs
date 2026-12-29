@@ -1,0 +1,40 @@
+# Colossal Plow, "Until end of turn, you don't lose this mana as steps and phases end": the {W}{W}{W} is there in the second main phase
+# and the end step, and gone on Bot2's turn.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Colossal Plow
+Memnite x6
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Colossal Plow.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Colossal Plow.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3; Memnite#4; Memnite#5; Memnite#6)
+[Bot1.BeginCombat]
+Bot1.Attack(Colossal Plow > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Mana = {W}{W}{W} lasting {W}{W}{W}
+[T3 Bot1.End]
+? Bot1.Mana = {W}{W}{W} lasting {W}{W}{W}
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Mana =
+Bot1.Life = 23

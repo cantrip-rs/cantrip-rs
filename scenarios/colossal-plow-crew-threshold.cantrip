@@ -1,0 +1,49 @@
+# Colossal Plow, Crew 6: Juggernaut (power 5) is refused on turn 3 (CR 702.122a); Craw Wurm (power 6) crews it on turn 5 and is tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Colossal Plow
+Forest
+Island
+Juggernaut
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Colossal Plow.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Juggernaut.Cast
+! Bot1.Battlefield.Colossal Plow.Activate(Ability: Crew; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Battlefield.Colossal Plow.Activate(Ability: Crew)
+Bot1.Choose(Craw Wurm)
+
+[Expect]
+Bot1.Battlefield.Craw Wurm.Tapped = true
+Bot1.Battlefield.Juggernaut.Tapped = false
