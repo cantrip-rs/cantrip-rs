@@ -1,0 +1,40 @@
+# Ruling on Tectonic Rift: if the land is legal but not destroyed, creatures without flying still can't block. Bot2's Darksteel
+# Citadel is indestructible and stays; Phyrexian Walker cannot block Memnite.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Memnite
+Tectonic Rift
+Island x30
+
+[Bot2 Deck]
+Darksteel Citadel
+Phyrexian Walker
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tectonic Rift.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Darksteel Citadel; Phyrexian Walker; Ornithopter
+Bot2.Life = 19
+Turn = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Tectonic Rift",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Creatures without flying can't block this turn."
+}
