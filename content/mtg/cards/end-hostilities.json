@@ -1,0 +1,6 @@
+{
+  "name": "End Hostilities",
+  "manaCost": "{3}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures and all permanents attached to creatures."
+}
