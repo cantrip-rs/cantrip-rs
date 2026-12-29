@@ -1,0 +1,8 @@
+{
+  "name": "Squirrel Mob",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Squirrel",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This creature gets +1/+1 for each other Squirrel on the battlefield."
+}
