@@ -1,0 +1,8 @@
+{
+  "name": "Wayward Servant",
+  "manaCost": "{W}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another Zombie you control enters, each opponent loses 1 life and you gain 1 life."
+}
