@@ -1,0 +1,31 @@
+# Myr Scrapling's sacrifice ability (CR 602.2, 701.21a) can target an opponent's creature (CR 115.1, 122.1a). Bot1 casts the Myr
+# for {1} on turn 1 and sacrifices it on turn 3 to put a counter on Bot2's Memnite, which goes from 1/1 to 2/2.
+
+[Bot1 Deck]
+Forest
+Myr Scrapling
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Myr Scrapling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Myr Scrapling.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Myr Scrapling
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Power = 2
