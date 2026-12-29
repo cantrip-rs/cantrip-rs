@@ -1,0 +1,57 @@
+# SOLDIER Military Program (CR 700.2b): with no commander one mode only: a Soldier token on the first combat, then counters on up
+# to two Soldiers: the Paragon and the token. With three Soldiers, three are refused, and so is Bot2's Elite Vanguard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+SOLDIER Military Program
+Black Lotus
+Nykthos Paragon
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Elite Vanguard
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.SOLDIER Military Program.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(1; 2)
+Bot1.Modes(Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Nykthos Paragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Nykthos Paragon; Soldier Token)
+[T5 Bot1.BeginCombat]
+Bot1.Modes(Create a 1/1)
+[T7 Bot1.BeginCombat]
+Bot1.Modes(Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Elite Vanguard)
+! Bot1.Choose(Nykthos Paragon; Soldier Token#1; Soldier Token#2)
+Bot1.Choose(Nykthos Paragon)
+
+[Expect]
+Bot1.Battlefield.Nykthos Paragon.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Soldier Token#1.Power = 2
+Bot1.Battlefield.Soldier Token#2.Power = 1
