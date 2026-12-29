@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Handservant",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a player casts a Giant spell, you may put a +1/+1 counter on this creature."
+}
