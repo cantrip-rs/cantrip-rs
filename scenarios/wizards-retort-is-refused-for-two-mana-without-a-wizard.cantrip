@@ -1,0 +1,42 @@
+# Wizard's Retort {1}{U}{U}: without a Wizard there is no reduction, so the spell costs three (CR 601.2f). Bot1 has only two Islands on
+# turn 4 when Bot2's Lightning Bolt is on the stack; Wizard's Retort is refused, and the Bolt resolves: Bot1 goes from 20 to 17.
+
+[Bot1 Deck]
+Island
+Wizard's Retort
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Wizard's Retort.Cast(Stack.Lightning Bolt; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt

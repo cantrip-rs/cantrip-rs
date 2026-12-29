@@ -1,0 +1,50 @@
+# Wizard's Retort {1}{U}{U}: "This spell costs {1} less to cast if you control a Wizard." Sphere of Resistance adds {1} and
+# Bot1's Ceta Disciple takes {1} away (CR 601.2f), so the Retort costs three mana again.
+# Bot1 pays three and counters Bot2's Mox Emerald, which cost Bot2 {1}.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Ceta Disciple
+Wizard's Retort
+Island x21
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Sphere of Resistance
+Island
+Mox Emerald
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ceta Disciple.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sphere of Resistance.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wizard's Retort.Cast(Stack.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Mox Emerald
+Bot1.Graveyard = Wizard's Retort; Black Lotus

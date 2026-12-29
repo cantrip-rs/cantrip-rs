@@ -1,0 +1,46 @@
+# Wizard's Retort {1}{U}{U}: "This spell costs {1} less to cast if you control a Wizard. Counter target spell." (CR 601.2f, 118.7a).
+# Bot1 has Ceta Disciple (a Merfolk Wizard) on turn 1, so on turn 4 Wizard's Retort costs {1}{U}. Bot1 pays it with its two Islands
+# and counters Bot2's Lightning Bolt, so Bot1 stays at 20.
+
+[Bot1 Deck]
+Island
+Ceta Disciple
+Wizard's Retort
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Wizard's Retort.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
