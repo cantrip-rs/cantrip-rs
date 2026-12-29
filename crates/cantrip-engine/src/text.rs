@@ -443,6 +443,8 @@ mod tests {
             "Mistbind Clique | Champion a Faerie | rules text",
             "Nothic | Weird Insight | label",
             "Nova Chaser | Champion an Elemental | rules text",
+            "Outpost Siege | Dragons | label",
+            "Outpost Siege | \u{2022} Dragons | label",
             "Palace Siege | Dragons | label",
             "Palace Siege | \u{2022} Dragons | label",
             "Paladin's Arms | Lightbringer and Hero's Shield | label",
