@@ -1,0 +1,54 @@
+# "Whenever a creature you control deals combat damage to a player, draw a card" (CR 510.2, 603.2) counts any creature Bot1 controls,
+# not only the Vehicle. Bot1 casts The Indomitable on turn 1 and Brineborn Cutthroat on turn 3. On turn 5 the Cutthroat attacks alone,
+# unblocked, for 2: Bot2 goes to 18 and the trigger draws a card. Library count: 24 at the start, one draw on turn 3, one on turn 5,
+# and one from the trigger, so 21.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+The Indomitable
+Island
+Island
+Island
+Island
+Brineborn Cutthroat
+Kitesail Corsair
+Brineborn Cutthroat
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Indomitable.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Brineborn Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[Bot1.BeginCombat]
+Bot1.Attack(Brineborn Cutthroat > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 21
