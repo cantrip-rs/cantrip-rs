@@ -1,0 +1,8 @@
+{
+  "name": "Volshe Tideturner",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Add {U}. Spend this mana only to cast an instant or sorcery spell or a kicked spell."
+}

@@ -1,0 +1,26 @@
+# Volshe Tideturner's {U} may not be spent on a creature spell that isn't kicked (CR 106.6): with Mox Emerald's {G} for the green of
+# Gnarlid Colony's {1}{G}, only the generic mana is left to pay, and the {U} can't pay it.
+
+[Bot1 Deck]
+Black Lotus
+Volshe Tideturner
+Gnarlid Colony
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Volshe Tideturner.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Volshe Tideturner.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Gnarlid Colony.Cast(Mana: short)
+? Bot1.Mana = {G} {U} (AnyOf(InstantOrSorcerySpells+KickedSpells))
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Volshe Tideturner
