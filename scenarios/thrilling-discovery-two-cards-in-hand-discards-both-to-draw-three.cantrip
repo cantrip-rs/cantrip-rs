@@ -1,0 +1,41 @@
+# Thrilling Discovery ({R}{W}) is cast on turn 1 with Black Lotus (red), Mox Pearl (white) and Mox Sapphire. Bot1 plays an Island
+# before the spell, so when it resolves Bot1 holds exactly two cards: two Islands. The spell asks (CR 608.2d) only with two or more
+# cards: Bot1 accepts and discards both (CR 608.2c), then draws three. Bot1 ends with three cards in hand and twenty-two life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Thrilling Discovery
+Mox Sapphire
+Island x3
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thrilling Discovery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 4
