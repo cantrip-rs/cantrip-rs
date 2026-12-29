@@ -1,0 +1,11 @@
+{
+  "name": "Mist-Cloaked Herald",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}

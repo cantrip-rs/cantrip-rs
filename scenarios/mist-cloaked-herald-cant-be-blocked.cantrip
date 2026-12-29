@@ -1,0 +1,29 @@
+# Mist-Cloaked Herald can't be blocked, by an untapped creature that could otherwise block.
+
+[Bot1 Deck]
+Mox Sapphire
+Mist-Cloaked Herald
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mist-Cloaked Herald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mist-Cloaked Herald)
+! Bot2.Block(Memnite > Mist-Cloaked Herald)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Mist-Cloaked Herald.Types = Creature
+Bot1.Battlefield.Mist-Cloaked Herald.Subtypes = Merfolk; Warrior
+Bot1.Battlefield.Mist-Cloaked Herald.Power = 1
+Bot1.Battlefield.Mist-Cloaked Herald.Toughness = 1
