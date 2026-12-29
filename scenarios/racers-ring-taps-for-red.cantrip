@@ -1,0 +1,23 @@
+# "{T}: Add {R} or {G}." (CR 605.1a): Racers' Ring enters tapped (CR 614.1d), so it is tapped on turn one. On turn three it untaps and
+# taps for {R} when Bot1 chooses red. The pool holds only {R} and the Ring is tapped afterwards.
+
+[Bot1 Deck]
+Racers' Ring
+Mountain x19
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Racers' Ring.Play
+? Bot1.Battlefield.Racers' Ring.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Racers' Ring.Activate(Ability: Add; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 3
+Bot1.Mana = {R}
+Bot1.Battlefield.Racers' Ring.Tapped = true
