@@ -1,0 +1,66 @@
+# Lithoform Engine copies a kicked Skyclave Relic spell: the copy is kicked too (CR 707.10), and becomes a token
+# that makes two tapped copies of its own. With the Relic and its two, there are six.
+
+[Variant]
+Bot1: hand 16; maximum 40
+
+[Bot1 Deck]
+Gleemox x14
+Lithoform Engine
+Skyclave Relic
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Lithoform Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Skyclave Relic.Cast(Kicked: 1)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Blue)
+Bot1.Battlefield.Lithoform Engine.Activate(Ability: Copy target permanent; Stack.Skyclave Relic)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyclave Relic#3.Token = true
+? Bot1.Battlefield.Skyclave Relic#4 = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skyclave Relic#6.Tapped = true
+Bot1.Battlefield.Skyclave Relic#7 = (absent)

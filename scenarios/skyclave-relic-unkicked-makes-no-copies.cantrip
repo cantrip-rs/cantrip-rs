@@ -1,0 +1,22 @@
+# Skyclave Relic cast for {3} alone: its enters ability never triggers, for it was not kicked (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Skyclave Relic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Skyclave Relic.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Skyclave Relic.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Skyclave Relic#2 = (absent)

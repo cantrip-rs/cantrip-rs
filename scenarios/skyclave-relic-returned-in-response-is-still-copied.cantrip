@@ -1,0 +1,44 @@
+# Skyclave Relic: Boomerang returns the kicked Relic with its ability on the stack; the "if" is still true of it as it was,
+# and the tokens copy it as it last was on the battlefield (CR 603.4, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Skyclave Relic
+Mox Sapphire
+Mox Sapphire
+Boomerang
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Skyclave Relic.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Skyclave Relic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyclave Relic = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skyclave Relic#1.Tapped = true
+Bot1.Battlefield.Skyclave Relic#2.Token = true
+Bot1.Battlefield.Skyclave Relic#3 = (absent)
+Bot1.Hand.Count = 3

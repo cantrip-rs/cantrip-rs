@@ -1,0 +1,9 @@
+{
+  "name": "Skyclave Relic",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Kicker {3}\nIndestructible\nWhen this artifact enters, if it was kicked, create two tapped tokens that are copies of this artifact.\n{T}: Add one mana of any color.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
