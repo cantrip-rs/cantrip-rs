@@ -1,0 +1,45 @@
+# Thunderous Might: devotion to red counts only the red symbols among Bot1's permanents. Llanowar Elves ({G}) is green and adds
+# nothing, so X is 1 (the Aura's own {R}): the 1/1 Elves attacks as a 2/1 and deals 2 (20 -> 18). Counting the green symbol as well
+# would make X 2 and deal 3 (17).
+
+[Bot1 Deck]
+Llanowar Elves
+Forest
+Thunderous Might
+Mountain x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Thunderous Might.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot1.Attack(Llanowar Elves > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Llanowar Elves.Power = 2
