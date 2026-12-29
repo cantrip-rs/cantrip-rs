@@ -1,0 +1,41 @@
+# "Tap an untapped creature you control" has no {T}: the Changeling that just arrived taps itself, then a Memnite that
+# just arrived pays again (CR 302.6). With nothing untapped it can't be activated, and the flying ends with the turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mothdust Changeling
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mothdust Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mothdust Changeling.Activate
+Bot1.Choose(Mothdust Changeling)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mothdust Changeling.Keywords = Changeling; Flying
+? Bot1.Battlefield.Mothdust Changeling.Tapped = true
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mothdust Changeling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+! Bot1.Battlefield.Mothdust Changeling.Activate(Cost: short)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Mothdust Changeling.Keywords = Changeling
+Bot1.Battlefield.Mothdust Changeling.Types = Creature
+Bot1.Battlefield.Mothdust Changeling.Subtypes = (every creature type)
+Bot1.Battlefield.Mothdust Changeling.Power = 1
+Bot1.Battlefield.Mothdust Changeling.Toughness = 1

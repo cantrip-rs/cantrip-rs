@@ -1,0 +1,11 @@
+{
+  "name": "Mothdust Changeling",
+  "manaCost": "{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Changeling (This card is every creature type.)\nTap an untapped creature you control: This creature gains flying until end of turn.",
+  "keywords": [
+    "Changeling"
+  ]
+}
