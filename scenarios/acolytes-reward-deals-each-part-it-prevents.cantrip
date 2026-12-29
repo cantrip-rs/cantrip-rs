@@ -1,0 +1,59 @@
+# Acolyte's Reward prevents the next X damage in parts as it comes (CR 615.7), X being two for White Knight's {W}{W}: Gut
+# Shot's 1 damage is prevented and 1 is dealt to Bot2, the second Gut Shot's as well. The third is
+# not prevented. The second and third are paid for with 2 life each.
+
+[Bot1 Deck]
+Black Lotus
+White Knight
+Acolyte's Reward
+Mox Pearl
+Mox Ruby
+Gut Shot
+Gut Shot
+Gut Shot
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Acolyte's Reward.Cast
+Bot1.Target(White Knight)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gut Shot.Cast(Bot1.Battlefield.White Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.White Knight.Damage = 0
+Bot1.Hand.Gut Shot.Cast(Bot1.Battlefield.White Knight)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.White Knight.Damage = 0
+Bot1.Hand.Gut Shot.Cast(Bot1.Battlefield.White Knight)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 16
+Bot1.Battlefield.White Knight.Damage = 1
