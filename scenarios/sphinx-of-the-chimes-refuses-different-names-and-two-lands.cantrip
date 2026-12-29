@@ -1,0 +1,48 @@
+# Sphinx of the Chimes discards "two nonland cards with the same name". On turn 3 Bot1 holds Memnite, Ornithopter and an Island, no two of
+# them with one name; on turn 5 two Islands, which are lands: the ability can't be activated (CR 118.3). On turn 7 a second Ornithopter
+# makes a pair, and the Islands can't be chosen in its place.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Sphinx of the Chimes
+Memnite
+Ornithopter
+Island
+Island
+Ornithopter
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sphinx of the Chimes.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Memnite; Ornithopter
+! Bot1.Battlefield.Sphinx of the Chimes.Activate(Cost: short)
+[T5 Bot1.Main1]
+? Bot1.Hand = Island; Island; Memnite; Ornithopter
+! Bot1.Battlefield.Sphinx of the Chimes.Activate(Cost: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sphinx of the Chimes.Activate
+! Bot1.Choose(Island; Island)
+Bot1.Choose(Ornithopter; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Memnite; Plains; Plains; Plains; Plains
+Bot1.Graveyard = Ornithopter; Ornithopter; Black Lotus
