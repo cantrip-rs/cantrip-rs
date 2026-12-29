@@ -1,0 +1,11 @@
+{
+  "name": "Pixie Guide",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Faerie",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nGrant an Advantage — If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.",
+  "keywords": [
+    "Flying"
+  ]
+}

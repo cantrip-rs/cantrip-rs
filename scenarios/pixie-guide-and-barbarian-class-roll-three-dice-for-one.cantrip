@@ -1,0 +1,46 @@
+# Pixie Guide and Barbarian Class each add a die to Bot1's roll and each ignores the lowest one left: 3, 9 and 20 make
+# 20, so Bot1 scries 3 and draws three cards.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Pixie Guide
+Barbarian Class
+Contact Other Plane
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3
+9
+20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Pixie Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barbarian Class.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Contact Other Plane.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Island; Island | )
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
