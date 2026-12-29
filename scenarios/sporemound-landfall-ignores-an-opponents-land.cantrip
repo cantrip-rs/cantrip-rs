@@ -1,0 +1,48 @@
+# Sporemound: "a land you control" (CR 603.2). Bot2's Island enters on turn 2, so Bot1's Sporemound makes no Saproling; Bot1
+# gets none until its own land enters on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Sporemound
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sporemound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Saproling Token = (absent)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Saproling Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 1
