@@ -1,0 +1,58 @@
+# Callous Giant (4/4): "If a source would deal 3 or less damage to this creature, prevent that damage." Lightning Bolt's 3 to
+# it is prevented, and a second Bolt takes 3 from Bot1, which it does not protect. Blocked by a Memnite that Giant Growth
+# makes 4/4, it is dealt all 4 and is destroyed.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 7; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Callous Giant
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Lightning Bolt
+Lightning Bolt
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Callous Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Callous Giant)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Callous Giant.Damage = 0
+? Bot1.Life = 17
+[T3 Bot1.Main1]
+Bot1.Attack(Callous Giant > Bot2)
+Bot2.Block(Memnite > Callous Giant)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Callous Giant
