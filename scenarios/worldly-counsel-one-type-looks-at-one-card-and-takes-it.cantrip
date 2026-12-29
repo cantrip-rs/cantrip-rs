@@ -1,0 +1,36 @@
+# Worldly Counsel ({1}{U}): two Islands, one basic land type, so X is 1, and the card looked at is the top card, Ponder, which goes into the hand.
+# Brainstorm stays on top of the library, not looked at.
+
+[Bot1 Deck]
+Worldly Counsel
+Island
+Island
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Ponder
+Brainstorm
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Worldly Counsel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ponder)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Plains; Lightning Bolt; Ponder
+Bot1.Graveyard = Worldly Counsel
