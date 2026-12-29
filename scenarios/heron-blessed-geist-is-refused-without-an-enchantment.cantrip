@@ -1,0 +1,59 @@
+# "Activate only if you control an enchantment" (CR 602.5b): Bot2's Lightning Bolt kills the Geist on turn 2, and Bot2 casts an
+# Absolute Law of its own. On Bot1's turn 3 all five Moxen are untapped, so {3}{W} is payable, but the only enchantment is an
+# opponent's: the graveyard ability is refused.
+
+[Bot1 Deck]
+Heron-Blessed Geist
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Pearl
+Mox Jet
+Absolute Law
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Heron-Blessed Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Heron-Blessed Geist)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Absolute Law.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Heron-Blessed Geist.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mountain; Mox Pearl; Mox Jet; Absolute Law
+Bot1.Graveyard = Heron-Blessed Geist
+Exile =
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Jet; Mox Sapphire; Mox Emerald
+Stack.Count = 0
