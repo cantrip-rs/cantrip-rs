@@ -1,0 +1,48 @@
+# CR 603.2, 702.37e, 708.8. Bot1's manifested card is Skirk Marauder, and Dress Down has every creature lose its abilities. Face
+# up it would have no morph ability, so with three red mana in the pool its morph cost {2}{R} may not be paid; it is turned face
+# up for its mana cost {1}{R} (CR 701.40b). It is then a 2/1 with no abilities, and nothing triggers.
+
+[Bot1 Deck]
+Soul Summons
+Dress Down
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Skirk Marauder
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Soul Summons.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Dress Down.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.#1.Activate
+? Stack.Count = 0
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Skirk Marauder.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Skirk Marauder.Power = 2
+Bot1.Battlefield.Skirk Marauder.Toughness = 1
+Bot2.Life = 20

@@ -1,0 +1,56 @@
+# Skirk Marauder (Morph {2}{R}), cast face down on turn 1 for {3} from Black Lotus. On Bot2's turn 2 Bot2 plays Forest and casts Llanowar
+# Elves, which resolves; Bot1 turns the Marauder face up for {2}{R} from Mox Ruby, Mox Pearl and Mox Sapphire. "When this creature is
+# turned face up, it deals 2 damage to any target" (CR 708.8, 120.3): Bot1 chooses the Elves, which dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Skirk Marauder
+Forest
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x22
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skirk Marauder.Cast(Ability: Morph)
+? Stack..FaceDown = true
+? Stack..FaceDownName = Skirk Marauder
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Skirk Marauder.Power = 2
+Bot1.Battlefield.Skirk Marauder.Toughness = 1

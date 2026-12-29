@@ -1,0 +1,43 @@
+# CR 702.37c, 702.37e, 708.2a. Skirk Marauder is cast face down for {3} from a Black Lotus: a nameless 2/2 with no
+# keywords and no creature types. With 3 green mana in the pool the morph cost {2}{R} can't be paid for want of one {R};
+# the Mountain then played gives it, and 1 green mana stays in the pool, so the cost took no more than it says. Face up
+# it is a 2/1 Goblin.
+
+[Bot1 Deck]
+Skirk Marauder
+Black Lotus x2
+Mountain
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Skirk Marauder.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Subtypes = (absent)
+? Bot1.Battlefield..ProtectionFromSubtypes = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = {G}
+Bot1.Target(Bot2)
+
+[Expect]
+Bot1.Battlefield.Skirk Marauder.Power = 2
+Bot1.Battlefield.Skirk Marauder.Toughness = 1
+Bot1.Battlefield.Skirk Marauder.Subtypes = Goblin
+Bot1.Battlefield.Skirk Marauder.Keywords = Morph
+Bot1.Battlefield.Skirk Marauder.FaceDown = (absent)
+Bot1.Battlefield.Skirk Marauder.FaceDownName = (absent)
