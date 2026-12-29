@@ -1,0 +1,30 @@
+# Tapped for mana with no card in any graveyard: the trigger has no target and is removed (CR 603.3d), so no oil counter.
+
+[Bot1 Deck]
+Armored Scrapgorger
+Mox Emerald
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Armored Scrapgorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Armored Scrapgorger.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Armored Scrapgorger.Counters.Oil = (absent)
+Bot1.Battlefield.Armored Scrapgorger.Tapped = true

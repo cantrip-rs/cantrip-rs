@@ -1,0 +1,56 @@
+# Each time it becomes tapped, for mana or by attacking (the ruling), it exiles a card from a graveyard and gets an oil counter:
+# at two counters it is 0/3, at three 3/3. Bot2's Lightning Bolts are the cards in graveyards.
+
+[Bot1 Deck]
+Black Lotus
+Armored Scrapgorger
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Armored Scrapgorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Armored Scrapgorger.Activate(Color: Red)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Armored Scrapgorger.Counters.Oil = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Armored Scrapgorger > Bot2)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Armored Scrapgorger.Counters.Oil = 2
+? Bot1.Battlefield.Armored Scrapgorger.Power = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Armored Scrapgorger.Activate(Color: Red)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Armored Scrapgorger.Counters.Oil = 3
+Bot1.Battlefield.Armored Scrapgorger.Power = 3
+Bot1.Battlefield.Armored Scrapgorger.Toughness = 3
+Bot1.Battlefield.Armored Scrapgorger.Types = Creature
+Bot1.Battlefield.Armored Scrapgorger.Subtypes = Beast; Phyrexian
