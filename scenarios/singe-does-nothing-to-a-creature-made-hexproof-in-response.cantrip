@@ -1,0 +1,42 @@
+# Bot2 answers Singe with Blossoming Defense: Hill Giant has hexproof as the spell would resolve, so its only target is illegal
+# (CR 608.2b). The Giant is dealt nothing and stays red.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox
+Singe
+Mountain x20
+[Bot2 Deck]
+Gleemox x5
+Hill Giant
+Blossoming Defense
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Singe.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Hand.Blossoming Defense.Cast(Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot2.Battlefield.Hill Giant.Colors = Red
+Turn = 3

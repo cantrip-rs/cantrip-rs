@@ -1,0 +1,28 @@
+# Singe deals 1 damage to Bot2's Steel Wall (0/4, survives) and it becomes black until end of turn. Black Lotus (red) pays {R}.
+[Bot1 Deck]
+Black Lotus
+Singe
+Mountain x20
+[Bot2 Deck]
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Singe.Cast(Bot2.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Steel Wall.Damage = 1
+Bot2.Battlefield.Steel Wall.Colors = Black
