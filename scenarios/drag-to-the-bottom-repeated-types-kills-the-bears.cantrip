@@ -1,0 +1,59 @@
+# Drag to the Bottom ({2}{B}{B}): Swamp, Swamp, Island and Forest are three basic land types (the repeated Swamp counts once), so X is 4 and
+# each creature gets -4/-4: Bot2's Grizzly Bears die and its Shield Sphere (0/6) is -4/2. Memnite, cast afterwards, is 1/1.
+
+[Bot1 Deck]
+Drag to the Bottom
+Swamp
+Swamp
+Island
+Forest
+Memnite
+Swamp x10
+
+[Bot2 Deck]
+Grizzly Bears
+Shield Sphere
+Forest x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Drag to the Bottom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Shield Sphere.Power = -4
+Bot2.Battlefield.Shield Sphere.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
