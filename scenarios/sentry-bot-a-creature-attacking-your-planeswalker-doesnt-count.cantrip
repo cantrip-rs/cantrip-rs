@@ -1,0 +1,44 @@
+# Two Memnite attack Bot1 and one Jace Beleren, not Bot1 (CR 508.1b): Sentry Bot costs {2}{W}, one more than Bot1 has. On turn 6 all three attack
+# Bot1, and the same two mana cast it.
+
+[Bot1 Deck]
+Black Lotus
+Jace Beleren
+Mox Pearl
+Island
+Sentry Bot
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1.Battlefield.Jace Beleren)
+Bot2.Pass
+! Bot1.Hand.Sentry Bot.Cast(Mana: short)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sentry Bot.Cast
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Jace Beleren; Mox Pearl; Sentry Bot
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2

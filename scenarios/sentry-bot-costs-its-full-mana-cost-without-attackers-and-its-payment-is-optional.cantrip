@@ -1,0 +1,45 @@
+# On Bot1's own turn nobody attacks it: four mana are one short, five cast Sentry Bot, and it gives no energy. With four energy from two Tune the
+# Narrative Bot1 declines to pay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sentry Bot
+Tune the Narrative
+Tune the Narrative
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Sentry Bot.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sentry Bot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+[T3 Bot1.BeginCombat]
+Bot1.Decline
+
+[Expect]
+Bot1.Energy = 4
+Bot1.Battlefield.Sentry Bot.Counters.PlusOnePlusOne = (absent)
