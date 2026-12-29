@@ -1,0 +1,8 @@
+{
+  "name": "Watercourser",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{U}: This creature gets +1/-1 until end of turn."
+}
