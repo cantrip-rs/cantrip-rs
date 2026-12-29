@@ -1,0 +1,12 @@
+{
+  "name": "Thraben Watcher",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, vigilance\nOther nontoken creatures you control get +1/+1 and have vigilance.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
