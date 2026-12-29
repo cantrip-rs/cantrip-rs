@@ -1,0 +1,50 @@
+# Spelltwine: Bot2's Scavenging Ooze exiles Lightning Bolt from Bot1's graveyard in response. The other target is still
+# exiled, copied and cast (CR 608.2b), and Spelltwine is exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Black Lotus
+Spelltwine
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Black Lotus
+Scavenging Ooze
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Scavenging Ooze.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spelltwine.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 18
+Exile.Count = 3

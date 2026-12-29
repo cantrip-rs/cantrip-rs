@@ -1,0 +1,47 @@
+# Spelltwine: Bot1 controls no creature to sacrifice for Village Rites, so its copy can't be cast (CR 601.2h) though Bot1
+# picks it first. The Bolt's copy still is, and the Rites is not cast after it either. Both cards stay exiled.
+
+[Bot1 Deck]
+Mox Jet
+Memnite
+Village Rites
+Black Lotus
+Black Lotus
+Spelltwine
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Village Rites.Cast
+Bot1.Choose(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spelltwine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Village Rites)
+Bot1.Target(Bot2)
+? Stack = Lightning Bolt
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 3
