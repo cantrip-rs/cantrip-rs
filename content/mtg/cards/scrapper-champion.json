@@ -1,0 +1,11 @@
+{
+  "name": "Scrapper Champion",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Double strike (This creature deals both first-strike and regular combat damage.)\nWhen this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
