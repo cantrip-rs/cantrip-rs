@@ -1,0 +1,33 @@
+# Hungry Megasloth's ability costs {2} and {T}: on turn 3, with one Island as Bot1's only source of mana, it is refused, and the Megasloth
+# stays a 3/3.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hungry Megasloth
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Hungry Megasloth.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Hungry Megasloth.Activate(Cost: short)
+[Expect]
+Bot1.Battlefield.Hungry Megasloth.Tapped = false
+Bot1.Battlefield.Hungry Megasloth.Power = 3
+Stack.Count = 0

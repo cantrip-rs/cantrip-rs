@@ -1,0 +1,11 @@
+{
+  "name": "Hungry Megasloth",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Sloth Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Reach (This creature can block creatures with flying.)\n{2}, {T}: Put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Reach"
+  ]
+}
