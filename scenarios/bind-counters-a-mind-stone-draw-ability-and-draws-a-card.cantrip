@@ -1,0 +1,55 @@
+# Bind: "Counter target activated ability. (Mana abilities can't be targeted.) Draw a card." (CR 701.6a, 115.1, 605.3b). Bot2 casts
+# Mind Stone on turn 2 with two Moxes. On turn 4 it activates Mind Stone's draw ability ({1}, {T}, sacrifice) and Bot1 counters it
+# with Bind, paid by Forest and Mox Emerald. Bot2 draws nothing and Mind Stone stays in its graveyard; Bot1 draws a card for Bind.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Bind
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mind Stone
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mind Stone.Activate(Ability: Draw)
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bind.Cast(Stack.Mind Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Mind Stone
+Bot1.Graveyard = Bind
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 5
