@@ -1,0 +1,66 @@
+# Elvish Vanguard: a Memnite (Construct) entering is no Elf and triggers nothing; Morcant's Eyes, a Kindred Enchantment - Elf, is an Elf
+# though no creature, and does (CR 109.2). "Elf" is a word of its text (CR 612.2): once Artificial Evolution makes it Construct, the next
+# Memnite gives a counter and Llanowar Elves gives none.
+
+[Bot1 Deck]
+Black Lotus
+Elvish Vanguard
+Memnite
+Memnite
+Morcant's Eyes
+Artificial Evolution
+Mox Emerald
+Mox Sapphire
+Forest
+Llanowar Elves
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Morcant's Eyes.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Vanguard.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Elvish Vanguard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Construct)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Vanguard.Counters.PlusOnePlusOne = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Elvish Vanguard.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Elvish Vanguard.Power = 3
