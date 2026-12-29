@@ -1,0 +1,61 @@
+# Talas Researcher can draw before attackers are declared. Memnite attacks on turn 3: from the declare attackers step on the ability
+# is refused, in the second main phase too, and after Relentless Assault gives the turn another combat phase it still is (ruling:
+# "only ... before the beginning of the declare attackers step of the first combat phase in that turn").
+
+[Variant]
+Bot1: hand 12; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Talas Researcher
+Memnite
+Relentless Assault
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Talas Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Talas Researcher.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Talas Researcher.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Relentless Assault.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Talas Researcher.Activate
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Library.Count = 19
+Bot1.Battlefield.Talas Researcher.Tapped = false
