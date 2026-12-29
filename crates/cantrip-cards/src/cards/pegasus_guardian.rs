@@ -2,19 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{exile_and_return_target_0, history, targets, triggers::YOUR_END_STEP, tokens};
 use cantrip_oracle as oracle;
 
-/// The 1/1 white Pegasus creature token with flying.
-pub static PEGASUS: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    keywords: Keywords::of(&[Keyword::Flying]),
-    text: "Flying",
-    ..token!(Pegasus)
-};
-
+/// "Create a 1/1 white Pegasus creature token with flying" (CR 111.1, 111.2): one under the ability's controller.
 fn create_a_pegasus(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &PEGASUS, 1)?;
+    tokens::create(g, item.controller, &tokens::PEGASUS, 1)?;
     Ok(())
 }
 
@@ -38,4 +28,4 @@ pub static RESCUE_THE_FOAL: CardDef = CardDef {
     ..oracle::RESCUE_THE_FOAL
 };
 
-pub static EXTRA: &[&CardDef] = &[&RESCUE_THE_FOAL, &PEGASUS];
+pub static EXTRA: &[&CardDef] = &[&RESCUE_THE_FOAL, &tokens::PEGASUS];

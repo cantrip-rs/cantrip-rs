@@ -6175,6 +6175,19 @@ pub fn any_player_may(
     Ok(())
 }
 
+/// "Any player may pay [a cost]", and "unless any player pays [a cost]", as the ability resolves (CR 101.4, 118.12a): each player, in
+/// turn order from the active player, may pay `payment`, told what the players before them did. Every one of them is asked though one has
+/// paid already, as the rulings of Rhystic Cave and Argothian Wurm say of the same words. Whether anyone paid. Icy Prison and Rhystic
+/// Circle print it.
+pub fn any_player_pays(g: &mut dyn Game, item: &StackItem, payment: Cost, question: &'static Question) -> Result<bool, Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    let mut paid = false;
+    for player in players {
+        paid |= crate::players::reached(g, player) && g.may_pay(g.item_asker(item, player), item.object, payment, question)?;
+    }
+    Ok(paid)
+}
+
 /// "Any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library" (CR 701.21a,
 /// 608.2d, 400.3): `any_player_may`, the ability's own source going to its owner's library if it is still the object the ability came
 /// from (CR 400.7). Argothian Wurm and Shivan Wumpus print it.

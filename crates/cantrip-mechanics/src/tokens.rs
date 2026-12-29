@@ -3470,6 +3470,18 @@ pub static BEAR: CardDef = CardDef {
     ..token!(Bear)
 };
 
+/// The 1/1 white Pegasus creature token with flying (CR 111.1, 702.9a). Pegasus Refuge, Pegasus Guardian and Pegasus Stampede
+/// make it.
+pub static PEGASUS: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Pegasus)
+};
+
 /// The 2/2 green and white Elf Knight creature token with vigilance (CR 111.1, 702.20a). Assure // Assemble and Conclave Cavalier
 /// make it.
 pub static ELF_KNIGHT: CardDef = CardDef {

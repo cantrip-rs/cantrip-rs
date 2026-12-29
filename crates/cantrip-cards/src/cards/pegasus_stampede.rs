@@ -3,19 +3,9 @@ use cantrip_mechanics::replacements::BUYBACK;
 use cantrip_mechanics::{kicker, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// The 1/1 white Pegasus creature token with flying that this spell makes.
-pub static PEGASUS: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    keywords: Keywords::of(&[Keyword::Flying]),
-    ..token!(Pegasus)
-};
-
-/// "Create a 1/1 white Pegasus creature token with flying." (CR 111.1, 701.7): one token under the spell's controller.
+/// "Create a 1/1 white Pegasus creature token with flying" (CR 111.1, 111.2): one under the spell's controller.
 fn create_a_pegasus(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &PEGASUS, 1)?;
+    tokens::create(g, item.controller, &tokens::PEGASUS, 1)?;
     Ok(())
 }
 
@@ -29,4 +19,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::PEGASUS_STAMPEDE
 };
 
-pub static EXTRA: &[&CardDef] = &[&PEGASUS];
+pub static EXTRA: &[&CardDef] = &[&tokens::PEGASUS];
