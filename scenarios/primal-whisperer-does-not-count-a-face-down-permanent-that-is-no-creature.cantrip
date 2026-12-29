@@ -1,0 +1,45 @@
+# CR 708.2a, 205.1b. "Each face-down creature": Primal Whisperer is 4/4 with Bot1's face-down Whipcorder. Imprisoned in the Moon
+# makes the Whipcorder a land and no creature, still face down, and the Whisperer is 2/2.
+
+[Bot1 Deck]
+Primal Whisperer
+Whipcorder
+Black Lotus x2
+Mox Emerald
+Forest
+Imprisoned in the Moon
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Primal Whisperer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Whipcorder.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Primal Whisperer.Power = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Imprisoned in the Moon.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Types = Land
+Bot1.Battlefield.Primal Whisperer.Power = 2
+Bot1.Battlefield.Primal Whisperer.Toughness = 2

@@ -512,6 +512,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the bushido of the creature it applies to, and no creature the check tries has any; its scenarios show +2/+2 for a Samurai with bushido 2 and +1/+1 for one with bushido 1",
     ),
     (
+        "Primal Whisperer",
+        "its effect counts the face-down creatures on the battlefield, and the synthetic boards hold none; its scenarios show +2/+2 for each, those of both players, and the bonus added to a base size another effect set",
+    ),
+    (
         "Samut, the Driving Force",
         "its effect adds its controller's speed to the power, and the synthetic players have none (speed starts when a player's engine starts); its scenarios show the +X/+0 at speed 1 and 2 for its controller and for the opponent when Samut is theirs",
     ),
