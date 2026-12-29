@@ -1,0 +1,53 @@
+# Snarling Undorak (Morph {1}{G}{G}, "{2}{G}: Target Beast creature gets +1/+1 until end of turn"). Turned face up on turn 3 for {1}{G}{G} (Forest, Mox Emerald,
+# Mox Ruby). Only the second Forest and Mox Sapphire are left: both are tapped ({G}{U}), and the pump {2}{G} is refused for want of one mana. It stays a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Snarling Undorak
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Snarling Undorak.Cast(Ability: Morph)
+? Stack..FaceDown = true
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Snarling Undorak.Activate(Bot1.Battlefield.Snarling Undorak; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Snarling Undorak.Power = 3
+Bot1.Battlefield.Snarling Undorak.Toughness = 3
+Bot1.Battlefield.Snarling Undorak.Keywords = Morph

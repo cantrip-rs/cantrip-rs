@@ -1,0 +1,53 @@
+# CR 602.2b. Snarling Undorak's {2}{G} ability can't be paid for with three red mana alone; a Forest gives the {G}. It
+# refuses Bot1's Memnite, which is no Beast, and gives Bot2's Axebane Beast +1/+1. On turn 4 the Axebane Beast is 3/4
+# again.
+
+[Bot1 Deck]
+Snarling Undorak
+Black Lotus x3
+Memnite
+Island x2
+Forest
+Island x12
+
+[Bot2 Deck]
+Axebane Beast
+Black Lotus
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Snarling Undorak.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Axebane Beast.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Snarling Undorak.Activate(Bot2.Battlefield.Axebane Beast; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Snarling Undorak.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Snarling Undorak.Activate(Bot2.Battlefield.Axebane Beast)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Axebane Beast.Power = 4
+? Bot2.Battlefield.Axebane Beast.Toughness = 5
+? Bot1.Battlefield.Snarling Undorak.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Axebane Beast.Power = 3
+Bot2.Battlefield.Axebane Beast.Toughness = 4
