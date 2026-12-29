@@ -1,0 +1,49 @@
+# A face-down creature has no name (CR 708.2a), so it shares one with nothing: Izzet Staticaster aimed at one of Bot2's two
+# face-down Willbenders damages only that one.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Izzet Staticaster
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Willbender
+Willbender
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Willbender.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Willbender.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Izzet Staticaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Izzet Staticaster.Activate(Bot2.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.#1.Damage = 1
+Bot2.Battlefield.#2.Damage = 0
