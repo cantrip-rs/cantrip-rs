@@ -1,0 +1,71 @@
+# Carnifex Demon enters a 4/4. Each activation removes a -1/-1 counter as a cost (CR 118.3) and puts one on every other
+# creature, its controller's too: Memnite dies at once, Isamaru and Bot2's Grizzly Bears at the second. With none left the
+# ability can't be activated though the mana is there.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Carnifex Demon
+Memnite
+Isamaru, Hound of Konda
+Mox Pearl
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Carnifex Demon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carnifex Demon.Power = 4
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Carnifex Demon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+? Bot1.Battlefield.Carnifex Demon.Power = 5
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Carnifex Demon.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Carnifex Demon.Activate(Cost: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Carnifex Demon.Power = 6
+Bot1.Battlefield.Carnifex Demon.Toughness = 6
+Bot1.Battlefield.Isamaru, Hound of Konda = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Carnifex Demon.Types = Creature
+Bot1.Battlefield.Carnifex Demon.Subtypes = Demon; Phyrexian
