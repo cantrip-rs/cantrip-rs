@@ -1,0 +1,42 @@
+# Evasive Action: "lands you control" are those of its caster, Bot2, who has only Islands, one basic land type. Bot1's Forest, Plains and Mountain
+# do not count: Bot1 pays {1}, all the mana it has left, and Grizzly Bears resolves.
+
+[Bot1 Deck]
+Grizzly Bears
+Forest
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Evasive Action
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Evasive Action.Cast(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.PayCost
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Plains; Mountain; Grizzly Bears
+Bot2.Graveyard = Evasive Action
