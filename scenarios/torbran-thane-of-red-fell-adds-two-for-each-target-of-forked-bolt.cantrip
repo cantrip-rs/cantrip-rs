@@ -1,0 +1,68 @@
+# Three players. Forked Bolt is divided one and one between Bot2's Darksteel Myr and Bot3 before Torbran applies: 3 to
+# each. Tarfire on Bot1's own Myr still deals 2.
+
+[Bot1 Deck]
+Black Lotus x3
+Torbran, Thane of Red Fell
+Darksteel Myr
+Forked Bolt
+Tarfire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Torbran, Thane of Red Fell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Forked Bolt.Cast
+Bot1.Divide(Bot2.Battlefield.Darksteel Myr: 1; Bot3: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Tarfire.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Damage = 3
+Bot3.Life = 17
+Bot1.Battlefield.Darksteel Myr.Damage = 2
