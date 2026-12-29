@@ -1,0 +1,71 @@
+# Evangel of Heliod: devotion to white counts only Bot1's white symbols. Bot1 has Vampire Nighthawk ({1}{B}{B}: two black, not white)
+# and Evangel ({4}{W}{W}), and Bot2's Savannah Lions ({W}) is not Bot1's: devotion 2, two Soldiers. Bot1's battlefield is six lands,
+# Nighthawk, Evangel and two Soldiers = 10. Counting the black would make four Soldiers (12); counting Bot2's Lions, three (11).
+
+[Bot1 Deck]
+Evangel of Heliod
+Vampire Nighthawk
+Swamp x3
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Evangel of Heliod.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot2.Battlefield.Savannah Lions.Power = 2
