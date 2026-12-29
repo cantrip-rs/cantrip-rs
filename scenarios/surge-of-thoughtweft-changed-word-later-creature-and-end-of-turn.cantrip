@@ -1,0 +1,51 @@
+# Artificial Evolution changes "Kithkin" to "Goblin" in Surge of Thoughtweft on the stack: Bot1 controls Raging Goblin and draws a card.
+# Raging Goblin is a 2/2 until end of turn. Bot2's Memnite and the one Bot1 casts afterwards (CR 611.2c) stay 1/1.
+
+[Bot1 Deck]
+Gleemox x4
+Raging Goblin
+Surge of Thoughtweft
+Artificial Evolution
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Surge of Thoughtweft.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Surge of Thoughtweft)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Kithkin)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Raging Goblin.Power = 2
+? Bot1.Battlefield.Raging Goblin.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Turn = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Raging Goblin.Power = 1
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 1
