@@ -1,0 +1,47 @@
+# Luminescent Rain: "each permanent you control of that type". Bot1 names Merfolk and controls Galina's Knight (a creature) and Merrow
+# Commerce (a kindred enchantment): both count. Bot2's own Galina's Knight does not. Bot1 gains 4 (20 -> 24).
+
+[Bot1 Deck]
+Mox Sapphire x2
+Mox Pearl
+Merrow Commerce
+Galina's Knight
+Black Lotus
+Luminescent Rain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Galina's Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merrow Commerce.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Galina's Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galina's Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Luminescent Rain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Merfolk)
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20

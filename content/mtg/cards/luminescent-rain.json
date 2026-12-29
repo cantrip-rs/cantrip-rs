@@ -1,0 +1,6 @@
+{
+  "name": "Luminescent Rain",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Choose a creature type. You gain 2 life for each permanent you control of that type."
+}

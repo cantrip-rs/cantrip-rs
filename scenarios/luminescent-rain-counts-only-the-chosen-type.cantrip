@@ -1,0 +1,43 @@
+# Memnite (Construct) and Ornithopter (Thopter). Luminescent Rain names Thopter: one permanent of that type, so Bot1 gains 2 (20 -> 22).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Memnite
+Ornithopter
+Luminescent Rain
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Luminescent Rain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Thopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
