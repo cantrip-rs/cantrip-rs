@@ -3905,6 +3905,17 @@ pub fn permanent_you_control_turned_face_up(q: &dyn Query, me: &Asker, event: &E
     }
 }
 
+/// "Whenever this creature or another creature you control is turned face up" (CR 116.2b, 708.8, 603.2, 700.7): one trigger for each
+/// creature turned face up while the source's controller controls it, whoever turned it up, about that creature
+/// (`StackItem::subject`); and this permanent whatever it is as it is turned up (enchanted by Swift Reconfiguration, a noncreature
+/// Vehicle). A face-down source has no abilities, so it triggers only from the turning up of itself. Pyrotechnic Performer and Pine
+/// Walker print it.
+pub fn this_or_another_creature_you_control_turned_face_up(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    permanent_you_control_turned_face_up(q, me, event).filter(|fired| {
+        matches!(fired.subject, Target::Object(id) if Which::ThisOrAnother.admits(me.source, id, || q.chars(id).is(CardType::Creature)))
+    })
+}
+
 /// "Whenever [this permanent] or another [subtype] you control enters" (CR 603.6a, 201.5): this permanent, whatever it is as it
 /// enters (the name is the object, not its types), or another permanent under your control as it entered that has that subtype,
 /// a token too, the type read through the words of the source's text (CR 612). `SUBTYPE` is a `Subtype` as `u16`
