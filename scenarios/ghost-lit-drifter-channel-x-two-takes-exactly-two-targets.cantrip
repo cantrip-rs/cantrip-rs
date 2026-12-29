@@ -1,0 +1,43 @@
+# Channel {X}{U} with X = 2 costs three and has exactly two targets (CR 107.3, 601.2b-c): one is refused, three are refused, and
+# Memnite and Phyrexian Walker both gain flying until end of turn. Mox Sapphire, Mox Ruby and Mox Pearl pay exactly.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Ghost-Lit Drifter
+Memnite
+Phyrexian Walker
+Plains x20
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ghost-Lit Drifter.Activate(X: 2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Phyrexian Walker; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Phyrexian Walker)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot1.Battlefield.Phyrexian Walker.Keywords = Flying
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard = Ghost-Lit Drifter
+Stack.Count = 0
