@@ -1,0 +1,47 @@
+# Fractured Powerstone's "{T}: Roll the planar die. Activate only as a sorcery." (CR 602.5d). It is refused while Mox Pearl is
+# on the stack and on Bot2's turn. In Bot1's main phase with the stack empty it is activated, uses the stack, and does nothing
+# as it resolves: the game has no planes (the ruling: "In non-Planechase games, Fractured Powerstone's second ability will
+# have no effect").
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Fractured Powerstone
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fractured Powerstone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Battlefield.Fractured Powerstone.Activate(Ability: Roll)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+! Bot1.Battlefield.Fractured Powerstone.Activate(Ability: Roll)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fractured Powerstone.Activate(Ability: Roll)
+? Stack.Count = 1
+? Bot1.Battlefield.Fractured Powerstone.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Fractured Powerstone.Tapped = true
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 4
+Bot1.Life = 20
+Bot2.Life = 20
