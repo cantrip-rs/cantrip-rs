@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// The subject is the spell, or the source of the ability (`ward_targeted_by`), as ward's is.
 fn sliver_creature_you_control_targeted_by_an_opponent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::BecameTarget { target: Target::Object(t), by, controller, ability, serial }
+        Event::BecameTarget { target: Target::Object(t), by, controller, ability, serial, .. }
             if q.state().opponents(me.controller).any(|p| p == *controller)
                 && q.is_on_battlefield(*t)
                 && q.controller(*t) == me.controller

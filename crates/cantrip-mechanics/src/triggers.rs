@@ -312,7 +312,7 @@ pub const YOUR_CREATURE_TARGETED_BY_AN_OPPONENT: Trigger = when_asked(EventMask:
 /// spell, or the ability (`Target::Ability`); `data` holds its controller and its object, as ward's trigger does, so the
 /// effect can ask that controller to pay. Leovold, Emissary of Trest and Unsettled Mariner print it.
 pub fn you_or_your_permanent_targeted_by_an_opponent(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    let Event::BecameTarget { target, by, controller, ability, serial } = event else { return None };
+    let Event::BecameTarget { target, by, controller, ability, serial, .. } = event else { return None };
     let you = q.controller(source);
     if *controller == you {
         return None;

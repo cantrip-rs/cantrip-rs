@@ -822,7 +822,7 @@ fn activate_worded(
 
     // CR 602.2b, 601.2i: its costs paid, the ability is activated; what happens after is no longer while it is being activated.
     cx.g.activation = None;
-    cx.emit_by(Event::AbilityActivated { source, ability, player, by: Grant::of(granted), types }, item.instance);
+    cx.emit_by(Event::AbilityActivated { source, ability, player, by: Grant::of(granted), types, serial: with.serial }, item.instance);
 
     ops::commit_crime(cx, player, source, &targets);
     Ok(())

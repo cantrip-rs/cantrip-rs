@@ -235,7 +235,10 @@ pub enum Event {
     /// `serial` is that spell's or ability's own stack item (`StackItem::serial`), what `Target::Ability` names an ability by:
     /// "that spell or ability" (ward, CR 702.21a) is that very item, whatever else of the same source is on the stack and
     /// wherever it is - one whose target was changed (CR 115.7) is often not the top one.
-    BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool, serial: u32 },
+    /// `types` are the card types of the permanent it targets as it became the target, and `whose` that permanent's controller:
+    /// "an ability that targets a creature you control" is asked of them of a targeting past, whatever the permanent is, and
+    /// wherever it is, since (Professor Hojo). A target that is no permanent has no types and is nobody's.
+    BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool, serial: u32, types: TypeSet, whose: Option<PlayerId> },
     /// An object moved between zones. A token's creation comes from no zone (`Zone::GONE`).
     ///
     /// `part`: `new` is one of the merged permanent `old`'s components other than its topmost, put into `to` as `old` left the
@@ -334,7 +337,9 @@ pub enum Event {
     /// `types` are the card types of the permanent it is an ability of, as its activation began and before its costs were paid (CR
     /// 602.2a, 113.7a), and none where the source is not on the battlefield: "an ability of an artifact" asks an activation past of
     /// them (Tezzeret, Betrayer of Flesh).
-    AbilityActivated { source: ObjectId, ability: AbilityRef, player: PlayerId, by: Grant, types: TypeSet },
+    /// `serial` is the ability's stack item, 0 for a mana ability, which has none (CR 605.3b): the `BecameTarget` records before
+    /// this one with the same serial are the targets it was activated with, those after it targets it was given since (CR 115.7).
+    AbilityActivated { source: ObjectId, ability: AbilityRef, player: PlayerId, by: Grant, types: TypeSet, serial: u32 },
     /// Which instance of an ability (CR 113.2c) the record just before this one names, where it is not the source's own text
     /// (`AbilityAcquisition::OWN`): the ability activated (`AbilityActivated`, captured before its costs were paid), the one
     /// that resolved (`Resolved`), whose modes were chosen (`ModesChosen`), that let its controller do something (`Done`),

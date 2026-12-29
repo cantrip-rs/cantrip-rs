@@ -602,7 +602,7 @@ impl Declined {
 /// spell or the ability's source, which the payment is asked about (`ward_targeted_by`).
 pub fn ward_matches(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::BecameTarget { target: Target::Object(t), by, controller, ability, serial } if *t == source && *controller != q.controller(source) => {
+        Event::BecameTarget { target: Target::Object(t), by, controller, ability, serial, .. } if *t == source && *controller != q.controller(source) => {
             Some(Fired {
                 subject: if *ability { Target::Ability(*serial) } else { Target::Object(*by) },
                 data: [controller.0 as u32, by.0],

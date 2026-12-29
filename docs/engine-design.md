@@ -1597,7 +1597,7 @@ turning up cannot suspend. Bubble Smuggler ("four +1/+1 counters") prints it; `c
 `cantrip-bench --games 128` measured 15.83 and 19.96 us per decision before and 16.27 and 16.70 after (a loaded shared machine,
 2026-11-17): a field read per turning up.
 
-Becoming a target is `Event::BecameTarget { target, by, controller }`, emitted by `ops::became_targets` as the targets
+Becoming a target is `Event::BecameTarget`, emitted by `ops::became_targets` as the targets
 of a spell being cast or an ability being activated are announced, before any cost is paid (CR 601.2c, 602.2b: what triggers on
 it triggers then, and waits; threshold reached by the cost comes too late, a creature the cost sacrifices was still targeted),
 as an ability is put on the stack, a copy put on the stack (CR 707.10) and targets changed or chosen anew (CR 115.7):
@@ -1607,6 +1607,10 @@ spell or ability once (CR 601.2c) - ward, Bonecrusher Giant and Pawpatch Recruit
 (`intrinsic::ward_matches`, CR 702.21a) names an ability as `Target::Ability(serial)` and a spell by its object, never an
 ability by its source - a source can have several abilities on the stack, and one whose target was changed (CR 115.7) need
 not be the top one. `intrinsic::ward_counter` counters that item wherever it is, and nothing once it has left the stack.
+`types` and `whose` are the card types and the controller of the permanent that became the target, as it did, so a question about
+a targeting past ("the first activated ability you activate during your turn that targets a creature you control", Professor
+Hojo) has its answer once the permanent has changed or left; `AbilityActivated::serial` ties an activation to the targets it was
+activated with, the `BecameTarget` records of that serial before it. Both fit in the 40 bytes an `Event` had.
 
 A card put onto the battlefield transformed (CR 712.11a) enters with its back face up as one entry, `ops::put_onto_battlefield_as`: the counters the instruction gives it ("with a finality counter on it", CR 122.6, 614.1c) are on its `Entering` record with those the face it enters with gives it (a Saga back face's lore counter, CR 715.3a; a planeswalker's loyalty), so the replacements of counters put on a permanent apply to all of them at once and they are announced as it enters - chapter I triggers, and two lore counters from Innkeeper's Talent trigger I and II. `Game::put_onto_battlefield_transformed_with_counters` is Esper Origins's (and would be Ojer Pakpatiq, Deepest Epoch's, tapped with three time counters). A finality counter is the rules' replacement (CR 122.1h) in `ops::move_together`. The benchmark measured 6.75 and 6.88 us per decision before and 6.91 and 7.64 us after on a busy machine (2026-10-16): the path is only reached by the cards that put a card onto the battlefield transformed.
 

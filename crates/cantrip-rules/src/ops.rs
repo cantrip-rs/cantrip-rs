@@ -42,7 +42,8 @@ pub(crate) fn commit_crime(cx: &mut Cx, player: PlayerId, by: ObjectId, targets:
 /// ward or "whenever this becomes the target" ability triggers once for it. Called as a spell is cast, an ability activated
 /// or put on the stack, a copy put on the stack (CR 707.10) and targets changed or chosen anew (CR 115.7), with that
 /// procedure's targets; an empty slot (`Target::None`) is no target. `item` is the spell or ability on the stack: each event
-/// names it by its stack serial as well as its object, so "that spell or ability" is that very item (CR 702.21a).
+/// names it by its stack serial as well as its object, so "that spell or ability" is that very item (CR 702.21a), and says what
+/// permanent the target was and whose.
 pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Target>, item: &StackItem) {
     let (by, controller, ability, serial) = (item.object, item.controller, item.kind != StackKind::Spell, item.serial);
     // The first few in place, any past them in a list made only when there are that many.
@@ -59,7 +60,11 @@ pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Targ
         } else {
             more.push(target);
         }
-        cx.emit(Event::BecameTarget { target, by, controller, ability, serial });
+        let (types, whose) = match target {
+            Target::Object(id) if cx.s().obj(id).zone.is(ZoneKind::Battlefield) => (cx.chars(id).types, Some(cx.controller(id))),
+            _ => (TypeSet::NONE, None),
+        };
+        cx.emit(Event::BecameTarget { target, by, controller, ability, serial, types, whose });
     }
 }
 
