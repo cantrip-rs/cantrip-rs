@@ -1,0 +1,17 @@
+# Turn 3: the untapped Plaza taps for {W}, the other of its two colours. The pool holds exactly {W} and nothing else.
+
+[Bot1 Deck]
+Botanical Plaza
+Island x19
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Botanical Plaza.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Botanical Plaza.Activate(Ability: Add; Color: White)
+
+[Expect]
+Bot1.Mana = {W}
+Bot1.Battlefield.Botanical Plaza.Tapped = true
