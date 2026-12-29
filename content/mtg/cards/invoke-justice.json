@@ -1,0 +1,6 @@
+{
+  "name": "Invoke Justice",
+  "manaCost": "{1}{W}{W}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Return target permanent card from your graveyard to the battlefield, then distribute four +1/+1 counters among any number of creatures and/or Vehicles target player controls."
+}

@@ -1,0 +1,66 @@
+# Invoke Justice (CR 601.2c, 608.2d, 301.7a): Memnite (destroyed by Bot2's Doom Blade) returns, then four counters are divided
+# as it resolves among Bot1's creatures and Vehicles: one on the returned Memnite, two on the uncrewed Smuggler's Copter, one on
+# Ornithopter. Bot2's Memnite and Bot1's Mox Pearl, neither creature nor Vehicle, are not offered.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Smuggler's Copter
+Memnite
+Ornithopter
+Black Lotus
+Invoke Justice
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Doom Blade
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp#1.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invoke Justice.Cast
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+! Bot1.Choose(Bot1.Battlefield.Mox Pearl)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Choose(Smuggler's Copter)
+Bot1.Choose(Smuggler's Copter)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Smuggler's Copter.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Power = 1

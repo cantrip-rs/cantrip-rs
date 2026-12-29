@@ -1,0 +1,50 @@
+# Invoke Justice whose target player concedes in response (CR 608.2b, 800.4a): that target is illegal, the card is still returned
+# and no counter is put, not even on the returned Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Memnite
+Invoke Justice
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Mox Jet
+Swamp
+Doom Blade
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Swamp.Play
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Swamp.Activate
+Bot3.Hand.Doom Blade.Cast(Bot1.Battlefield.Memnite)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invoke Justice.Cast
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Target(Bot3)
+Bot3.Concede
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
