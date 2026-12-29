@@ -1,0 +1,6 @@
+{
+  "name": "Captain's Call",
+  "manaCost": "{3}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create three 1/1 white Soldier creature tokens."
+}
