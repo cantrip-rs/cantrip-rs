@@ -1,0 +1,6 @@
+{
+  "name": "Investigator's Journal",
+  "manaCost": "{2}",
+  "type": "Artifact — Book Clue",
+  "oracleText": "This artifact enters with a number of suspect counters on it equal to the greatest number of creatures a player controls.\n{2}, {T}, Remove a suspect counter from this artifact: Draw a card.\n{2}, Sacrifice this artifact: Draw a card."
+}

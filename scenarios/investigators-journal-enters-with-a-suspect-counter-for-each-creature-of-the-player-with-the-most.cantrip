@@ -1,0 +1,88 @@
+# Investigator's Journal: "This artifact enters with a number of suspect counters on it equal to the greatest number of creatures a player
+# controls. {2}, {T}, Remove a suspect counter from this artifact: Draw a card. {2}, Sacrifice this artifact: Draw a card." The first enters
+# while nobody controls a creature, with none: its first ability can't be activated, the second draws. Turn 3: Bot2 controls two creatures
+# and Bot1 one: the second Journal enters with two, not three and not Bot1's one. Its counters each draw
+# a card, and with none left its first ability can't be activated any more. Turn 7: Bot1's own three creatures count for the third.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Investigator's Journal
+Memnite
+Ornithopter
+Investigator's Journal
+Plains
+Investigator's Journal
+Memnite
+Plains x9
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Investigator's Journal.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Investigator's Journal.Counters.Suspect = (absent)
+! Bot1.Battlefield.Investigator's Journal.Activate(Ability: Remove a suspect counter; Cost: short)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Investigator's Journal.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Memnite; Ornithopter; Investigator's Journal
+? Bot1.Graveyard = Investigator's Journal
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Investigator's Journal.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Investigator's Journal.Counters.Suspect = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Investigator's Journal.Activate(Ability: Remove a suspect counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Investigator's Journal.Counters.Suspect = 1
+? Bot1.Battlefield.Investigator's Journal.Tapped = true
+? Bot1.Hand = Ornithopter; Plains; Investigator's Journal
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Investigator's Journal.Activate(Ability: Remove a suspect counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Investigator's Journal.Counters.Suspect = (absent)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Investigator's Journal.Activate(Ability: Remove a suspect counter; Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Investigator's Journal.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Investigator's Journal#1.Counters.Suspect = (absent)
+Bot1.Battlefield.Investigator's Journal#2.Counters.Suspect = 3
