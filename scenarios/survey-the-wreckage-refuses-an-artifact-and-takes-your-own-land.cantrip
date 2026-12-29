@@ -1,0 +1,41 @@
+# Survey the Wreckage: "Destroy target land." With {4}{R} ready Bot2's Mox Jet is refused, an artifact, and Bot1's
+# own Mountain, a land like any other, is destroyed; Bot1 gets the Goblin (CR 115.1).
+
+[Bot1 Deck]
+Survey the Wreckage
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Survey the Wreckage.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Survey the Wreckage.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Survey the Wreckage; Mountain
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot2.Battlefield = Mox Jet

@@ -1,0 +1,50 @@
+# Survey the Wreckage, ruling: if the land is an illegal target as the spell tries to resolve, it does nothing and no
+# Goblin is created (CR 608.2b). Bot2 returns its own Island to its hand with Boomerang in response.
+
+[Bot1 Deck]
+Survey the Wreckage
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Boomerang
+Mox Sapphire
+Mox Sapphire
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Survey the Wreckage.Cast(Bot2.Battlefield.Island)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Boomerang.Cast(Bot2.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire; Mox Sapphire
+Bot2.Graveyard = Boomerang
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Survey the Wreckage
