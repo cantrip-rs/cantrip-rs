@@ -580,6 +580,7 @@ mod tests {
     #[test]
     fn a_cards_own_name_is_kept_only_where_its_text_uses_it_as_the_name() {
         const DECIDED: &[&str] = &[
+            "Assembly-Worker | Assembly-Worker | {T}: Target [Assembly-Worker] creature gets +1/+1 unt | type",
             "Atog | Atog | not in its text | -",
             "Aurochs | Aurochs | rn for each other attacking [Aurochs]. | type",
             "Bard, Heir of Girion | Bard | not in its text | -",
@@ -638,6 +639,7 @@ mod tests {
         // planeswalker types Garruk and Gideon (CR 612.2, 205.3j), nor the Feroz that begins the name of a Feroz's Ban token.
         let every = own_names(false);
         const TYPES: &[&str] = &[
+            "Assembly-Worker",
             "Aurochs",
             "Coward",
             "Feroz, Ulgrotha's Warden",
