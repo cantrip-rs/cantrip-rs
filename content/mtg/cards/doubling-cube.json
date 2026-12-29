@@ -1,0 +1,6 @@
+{
+  "name": "Doubling Cube",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{3}, {T}: Double the amount of each type of unspent mana you have."
+}

@@ -1,0 +1,49 @@
+# Doubling Cube: "{3}, {T}: Double the amount of each type of unspent mana you have." (CR 106.4, 605.1a). Five Mox Pearls and Mishra's
+# Workshop leave {W}{W}{W}{W}{W} and {C}{C}{C} that only casts artifact spells; {3} of the white pays the Cube, so {W}{W} and {C}{C}{C}
+# are doubled. On turn 5 the three white all pay the Cube and nothing is left to double. The new {C}{C}{C} has no restriction (the rulings): it pays the generic of Serra Angel, which the Workshop's cannot.
+
+[Bot1 Deck]
+Mishra's Workshop
+Doubling Cube
+Mox Pearl x5
+Serra Angel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mishra's Workshop.Play
+Bot1.Battlefield.Mishra's Workshop.Activate
+Bot1.Hand.Doubling Cube.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Mox Pearl#5.Activate
+Bot1.Battlefield.Mishra's Workshop.Activate
+Bot1.Battlefield.Doubling Cube.Activate
+? Stack.Count = 0
+? Bot1.Mana = {W}{W}{W}{W}{C}{C}{C} {C}{C}{C} (ArtifactSpells)
+Bot1.Hand.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Doubling Cube.Activate
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Tapped = false
+Bot1.Battlefield.Doubling Cube.Tapped = true
