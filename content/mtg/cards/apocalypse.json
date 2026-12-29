@@ -1,0 +1,6 @@
+{
+  "name": "Apocalypse",
+  "manaCost": "{2}{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile all permanents. You discard your hand."
+}

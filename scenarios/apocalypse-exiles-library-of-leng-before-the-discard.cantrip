@@ -1,0 +1,39 @@
+# "Exile all permanents. You discard your hand.", in that order (CR 608.2c): Library of Leng is exiled first, so Bot1 is not offered to
+# put the discarded Forest on top of its library, and the Forest goes to the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Library of Leng
+Black Lotus
+Apocalypse
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Library of Leng.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Apocalypse.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Apocalypse; Forest; Black Lotus
+Bot1.Library.Count = 20
