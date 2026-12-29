@@ -1,0 +1,8 @@
+{
+  "name": "Ageless Entity",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever you gain life, put that many +1/+1 counters on this creature."
+}
