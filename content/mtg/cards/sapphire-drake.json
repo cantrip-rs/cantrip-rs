@@ -1,0 +1,11 @@
+{
+  "name": "Sapphire Drake",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Drake",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nEach creature you control with a +1/+1 counter on it has flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

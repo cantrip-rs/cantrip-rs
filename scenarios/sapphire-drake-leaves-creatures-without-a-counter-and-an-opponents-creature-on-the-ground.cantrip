@@ -1,0 +1,53 @@
+# Sapphire Drake: "each creature you control with a +1/+1 counter on it has flying". Bot1's Memnite has no counter and no flying; Bot2's
+# Memnite, with a counter from Battlegrowth on turn 3, is not Bot1's and has none either. When Bot1's Memnite gets a counter too, it has
+# flying at once.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sapphire Drake
+Memnite
+Mox Emerald
+Forest
+Battlegrowth
+Battlegrowth
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sapphire Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot2.Battlefield.Memnite.Keywords = (absent)

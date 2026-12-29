@@ -1,0 +1,52 @@
+# Sapphire Drake: Bot1's Dirtcowl Wurm has a +1/+1 counter from Bot2's turn-2 Forest, so it has flying from the Drake's static
+# ability (CR 613.1f, 122.1). Bot1 casts Dirtcowl on turn 1 with Mox Emerald, Mox Pearl, Mox Jet, Mox Sapphire and an Island,
+# keeps Black Lotus, then pays {5}{U} for the Drake on turn 3 with the Lotus (blue) and the four moxes.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Dirtcowl Wurm
+Island
+Sapphire Drake
+Island x20
+[Bot2 Deck]
+Forest
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dirtcowl Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sapphire Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Dirtcowl Wurm.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dirtcowl Wurm.Keywords = Flying
+Bot1.Battlefield.Sapphire Drake.Keywords = Flying
+Bot1.Battlefield.Sapphire Drake.Power = 4
