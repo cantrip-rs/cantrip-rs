@@ -1,0 +1,24 @@
+# Chandra's Embercat: "{T}: Add {R}. Spend this mana only to cast an Elemental spell or a Chandra planeswalker spell." On turn 3 its
+# {R} casts Spark Elemental ({R}), an Elemental creature spell.
+
+[Bot1 Deck]
+Black Lotus
+Chandra's Embercat
+Spark Elemental
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra's Embercat.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra's Embercat.Activate
+? Bot1.Mana = {R} (ChandraOrElementalSpells)
+Bot1.Hand.Spark Elemental.Cast
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Chandra's Embercat; Spark Elemental
