@@ -1,0 +1,63 @@
+# Scute Mob (1/1, turn 1) gets two +1/+1 counters from Stealth Mission ({2}{U}) on turn 5 and can't be blocked this turn. It attacks Bot2 and
+# Bot2's Spectral Sailor (cast on turn 2) cannot block it: Bot2 takes 3 (to 17), Scute Mob is 3/3.
+
+[Bot1 Deck]
+Forest
+Scute Mob
+Island
+Island
+Stealth Mission
+Island
+Forest x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scute Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Stealth Mission.Cast(Bot1.Battlefield.Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Scute Mob > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scute Mob.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Scute Mob.Power = 3
+Bot2.Life = 17
+Stack.Count = 0

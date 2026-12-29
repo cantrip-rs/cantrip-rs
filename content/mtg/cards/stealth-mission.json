@@ -1,0 +1,6 @@
+{
+  "name": "Stealth Mission",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Put two +1/+1 counters on target creature you control. That creature can't be blocked this turn."
+}
