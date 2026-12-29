@@ -1,0 +1,6 @@
+{
+  "name": "Fully Grown",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +3/+3 until end of turn. Put a trample counter on it."
+}
