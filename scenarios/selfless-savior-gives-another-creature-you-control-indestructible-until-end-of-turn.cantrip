@@ -1,0 +1,70 @@
+# Selfless Savior: sacrifice it: another target creature you control gains indestructible until end of turn. Neither itself nor
+# Bot2's Hill Giant can be chosen. A Lightning Bolt then leaves Grizzly Bears; on the next turn another Bolt kills it.
+
+[Bot1 Deck]
+Black Lotus
+Selfless Savior
+Grizzly Bears
+Glory Seeker
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Hill Giant
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Selfless Savior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glory Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Battlefield.Selfless Savior.Activate(Selfless Savior)
+! Bot1.Battlefield.Selfless Savior.Activate(Hill Giant)
+Bot1.Battlefield.Selfless Savior.Activate(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt#1.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Damage = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Grizzly Bears; Selfless Savior; Black Lotus; Black Lotus; Black Lotus
+Bot1.Battlefield.Glory Seeker.Power = 2
