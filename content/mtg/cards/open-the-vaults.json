@@ -1,0 +1,6 @@
+{
+  "name": "Open the Vaults",
+  "manaCost": "{4}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Return all artifact and enchantment cards from all graveyards to the battlefield under their owners' control. (Auras with nothing to enchant remain in graveyards.)"
+}

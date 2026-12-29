@@ -1,0 +1,58 @@
+# Open the Vaults returns every artifact and enchantment card of both graveyards at once, each under its owner's control (CR
+# 110.2a): Bot2's Sol Ring returns to Bot2. Holy Strength, an Aura from Bot1's graveyard, returns enchanting the Ornithopter
+# that was already on the battlefield; Memnite (an artifact creature card) returns. A creature card that is neither does not.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: hand 8
+
+[Bot1 Deck]
+Gleemox x9
+Ornithopter
+Faithless Looting
+Holy Strength
+Memnite
+Open the Vaults
+Island x30
+
+[Bot2 Deck]
+Sol Ring
+Grizzly Bears
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength; Memnite)
+[T2 Bot2.Cleanup]
+Bot2.Discard(Sol Ring; Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Open the Vaults.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Holy Strength.AttachedTo = Ornithopter
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Sol Ring.ManaValue = 1
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Open the Vaults; Faithless Looting
