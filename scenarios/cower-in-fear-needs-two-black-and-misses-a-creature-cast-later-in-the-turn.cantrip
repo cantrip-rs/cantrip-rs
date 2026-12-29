@@ -1,0 +1,55 @@
+# Cower in Fear is refused with {B}{R}{R}{R}. On turn 2, paid with exactly {B}{B}{B}, it kills Bot2's Memnite and makes its
+# Phyrexian Walker -1/2 until end of turn. Bot1's Memnite and an Ornithopter Bot2 casts after it has resolved are not affected
+# (CR 611.2c).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Jet
+Black Lotus
+Cower in Fear
+Island x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Cower in Fear.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cower in Fear.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Phyrexian Walker.Power = -1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Turn = 2
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite

@@ -1,0 +1,6 @@
+{
+  "name": "Cower in Fear",
+  "manaCost": "{1}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Creatures your opponents control get -1/-1 until end of turn."
+}
