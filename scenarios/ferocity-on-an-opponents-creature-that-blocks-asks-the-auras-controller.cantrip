@@ -1,0 +1,45 @@
+# Ferocity on Bot2's Grizzly Bears: when the Bears block Hill Giant, Bot1, who controls the Aura, is asked and accepts. The Bears are 3/3
+# with the counter, and both creatures die.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Ferocity
+Island
+Island
+Island x20
+[Bot2 Deck]
+Grizzly Bears
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ferocity.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hill Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Grizzly Bears > Hill Giant)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Hill Giant = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Stack.Count = 0

@@ -1,0 +1,46 @@
+# Ferocity's ability is on the stack when Disenchant destroys the Aura. The counter goes on the creature that became blocked, so Bot1 is
+# still asked and Hill Giant gets it.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Ferocity
+Disenchant
+Island
+Island x20
+[Bot2 Deck]
+Memnite
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ferocity.Cast(Bot1.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hill Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Hill Giant)
+? Stack.Count = 1
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Ferocity; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ferocity = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Expect]
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+Stack.Count = 0

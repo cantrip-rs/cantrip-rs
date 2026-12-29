@@ -1,0 +1,66 @@
+# Scute Mob (1/1) is enchanted with Ferocity on turn 3. On turn 5 it attacks and Bot2's Memnite (1/1) blocks. Ferocity's "becomes blocked" trigger
+# is accepted, so Scute Mob has a +1/+1 counter (2/2) before damage: the Memnite dies and the Scute survives. Without the counter the Scute dies.
+
+[Bot1 Deck]
+Forest
+Scute Mob
+Forest
+Ferocity
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Forest x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scute Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ferocity.Cast(Bot1.Battlefield.Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Scute Mob > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scute Mob.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Scute Mob.Power = 2
+Bot2.Battlefield.Memnite = (absent)
+Stack.Count = 0
