@@ -1,0 +1,26 @@
+# Suffer the Past with X = 0: no card is targeted, nothing is exiled and no life changes.
+
+[Bot1 Deck]
+Mox Jet
+Suffer the Past
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Suffer the Past.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Exile =

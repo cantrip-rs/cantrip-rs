@@ -1,0 +1,58 @@
+# Suffer the Past, X = 3, at Bot2's graveyard of four cards: two targets are too few. Bot2 exiles one of the three targets in
+# response (Fade from Memory), so two cards are exiled: Bot2 loses 2 and Bot1 gains 2 (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Suffer the Past
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Fade from Memory
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Suffer the Past.Cast(X: 3)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Graveyard.Black Lotus#1; Bot2.Graveyard.Black Lotus#2)
+Bot1.Target(Bot2.Graveyard.Black Lotus#1; Bot2.Graveyard.Black Lotus#2; Bot2.Graveyard.Black Lotus#3)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fade from Memory.Cast(Bot2.Graveyard.Black Lotus#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot2.Graveyard = Fade from Memory; Black Lotus

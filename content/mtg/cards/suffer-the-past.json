@@ -1,0 +1,6 @@
+{
+  "name": "Suffer the Past",
+  "manaCost": "{X}{B}",
+  "type": "Instant",
+  "oracleText": "Exile X target cards from target player's graveyard. For each card exiled this way, that player loses 1 life and you gain 1 life."
+}
