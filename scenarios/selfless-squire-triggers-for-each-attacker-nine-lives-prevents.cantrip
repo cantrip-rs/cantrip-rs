@@ -1,0 +1,58 @@
+# Nine Lives prevents the damage of each source dealing Bot1 damage at once separately (its 2020-06-23 ruling, CR 615.10): as Memnite
+# and Grizzly Bears attack, Selfless Squire, whose own effect ended with the turn it entered, triggers twice (CR 615.13), for 1 and
+# for 2, and Nine Lives has two incarnation counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Selfless Squire
+Nine Lives
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Memnite
+Grizzly Bears
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nine Lives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Selfless Squire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Nine Lives.Counters.Incarnation = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Selfless Squire.Counters.PlusOnePlusOne = 3

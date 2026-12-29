@@ -1,0 +1,86 @@
+# Two Selfless Squires cast as Memnite and Grizzly Bears attack Bot1. The first is Shocked with its ability on the stack, which
+# still prevents all damage to Bot1 this turn (the 2016-11-08 ruling). Bot1 chooses which of the two effects prevents each
+# attacker's damage (CR 616.1), one each, so the second Squire triggers twice (CR 615.13), for 1 and for 2. Bot2's Squire does not
+# trigger on damage that would be dealt to Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Pearl
+Plains
+Selfless Squire
+Selfless Squire
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Selfless Squire
+Memnite
+Grizzly Bears
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Selfless Squire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Selfless Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Selfless Squire)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Selfless Squire; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Selfless Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(1)
+Bot1.Replace(2)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Selfless Squire.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield.Selfless Squire.Counters.PlusOnePlusOne = (absent)

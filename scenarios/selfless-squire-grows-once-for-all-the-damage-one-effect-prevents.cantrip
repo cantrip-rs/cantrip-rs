@@ -1,0 +1,84 @@
+# Selfless Squire cast with flash as three creatures attack Bot1: its one effect prevents all their combat damage, dealt at once,
+# so it triggers once with the sum of 5 (CR 615.13); a Lightning Bolt on Bot1 is another event and another trigger of 3. A Shock on
+# Bot1's Memnite is not damage to Bot1 and kills it. Next turn a Bolt deals its damage, and nothing triggers.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Black Lotus
+Selfless Squire
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Memnite
+Grizzly Bears
+Grizzly Bears
+Lightning Bolt
+Shock
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Selfless Squire.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Grizzly Bears#1; Grizzly Bears#2)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Selfless Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+? Prevented.Count = 3
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot1.Battlefield.Selfless Squire.Counters.PlusOnePlusOne = 5
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Selfless Squire.Counters.PlusOnePlusOne = 8
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Memnite; Black Lotus
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Selfless Squire.Counters.PlusOnePlusOne = 8
+Bot1.Battlefield.Selfless Squire.Power = 9
+Bot1.Battlefield.Selfless Squire.Toughness = 9
+Bot1.Battlefield.Selfless Squire.Subtypes = Human; Soldier
