@@ -178,7 +178,7 @@ def write(name, out, install, data, line):
 def fetch(name, out, install=False):
     paths = art_paths(name)
     pick = original(name)
-    reference = scryfall.get(scryfall.crop_of(pick, name)) if pick else None
+    reference = scryfall.picture(pick, name) if pick else None
     if reference:
         first = thumb(reference)
         seen = []

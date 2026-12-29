@@ -3,15 +3,16 @@
     python tools/maintenance/scryfall-art/fetch_art.py <out-dir> < names.txt        names one a line (missing-art.py's output)
     python tools/maintenance/scryfall-art/fetch_art.py <out-dir> --name "Torch the Tower"
 
-Writes <out-dir>/<slug>.jpg (the client's CardArt.Slug) from the printing's `art_crop` image - the art alone - and prints one
-line a card: `OK`, `OK PROMO-ONLY`, `NOART` or `ERR`. A file that already exists is never replaced.
+Writes <out-dir>/<slug>.jpg (the client's CardArt.Slug) from the printing's `art` image - the art alone, a WebP kept as a
+JPEG - and prints one line a card: `OK`, `OK PROMO-ONLY`, `NOART` or `ERR`. A file that already exists is never replaced.
 
 Choice, as in the mtgpics fetcher: the earliest regular printing wins (promo, Secret Lair, box topper, digital-only and
 other non-paper printings are skipped, token/"full art" or borderless variants lose to a normal frame of the same card).
 Scryfall asks for a User-Agent and 50-100 ms between requests, but answers a long run 429 at that pace; this sleeps
-500 ms, and longer after a 429.
+500 ms, and longer after a 429. Needs Pillow.
 """
-import json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+from PIL import Image
 
 API = "https://api.scryfall.com/"
 UA = {"User-Agent": "CantripArtFetcher/1.0", "Accept": "application/json;q=0.9,*/*;q=0.8"}
@@ -55,11 +56,18 @@ def prints(name):
 
 def crop_of(card, name):
     if "image_uris" in card:
-        return card["image_uris"].get("art_crop")
+        return card["image_uris"].get("art")
     for face in card.get("card_faces", []):
         if slug(face["name"]) == slug(name) and "image_uris" in face:
-            return face["image_uris"].get("art_crop")
+            return face["image_uris"].get("art")
     return None
+
+
+def picture(card, name):
+    """The face's art as a JPEG, the one format every art file is kept in: Scryfall serves it only as WebP."""
+    jpeg = io.BytesIO()
+    Image.open(io.BytesIO(get(crop_of(card, name)))).convert("RGB").save(jpeg, "JPEG", quality=95)
+    return jpeg.getvalue()
 
 
 def regular(card):
@@ -79,7 +87,7 @@ def fetch(name, out):
     plain = bool(pool)
     pool = pool or cards
     pick = min(pool, key=lambda c: (c["released_at"], c.get("collector_number", "")))
-    data = get(crop_of(pick, name))
+    data = picture(pick, name)
     with open(target, "wb") as f:
         f.write(data)
     return f"OK{'' if plain else ' PROMO-ONLY'} {name} {pick['set']}/{pick['collector_number']} {pick['released_at']} {len(data)} bytes"

@@ -27,7 +27,7 @@ Art is a file per face in `content/<dataset>/images/<slug>.jpg` (`CardArt.Slug`:
 ## Scryfall fallback (user-approved 2026-10-16)
 
 mtgpics has no art-only picture for most recent sets (Torch the Tower, the Marvel and Hobbit cards). `NOART` faces go to
-`python tools/maintenance/scryfall-art/fetch_art.py <stage> < noart.txt`: the earliest regular printing's `art_crop`, ~600x450 -
+`python tools/maintenance/scryfall-art/fetch_art.py <stage> < noart.txt`: the earliest regular printing's `art` image, ~600x450 -
 low resolution, but better than none. Run mtgpics first; Scryfall only for what it lacks. It never replaces a file.
 
 ## Why it chooses as it does (the user's rules)
