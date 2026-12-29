@@ -1,0 +1,41 @@
+# Megrim counts only an opponent's discards (CR 603.2): Bot1 casts Megrim on turn 1 off Black Lotus, then on turn 3 casts Trapfinder's
+# Trick targeting itself ({1}{U} from two Islands). Bot1 reveals its hand and discards its own Archive Trap, and Megrim deals nothing
+# to Bot1 (Bot1 stays at 20); the two Islands stay in hand.
+
+[Bot1 Deck]
+Black Lotus
+Megrim
+Trapfinder's Trick
+Archive Trap
+Island x3
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Megrim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Trapfinder's Trick.Cast(Target: Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Trapfinder's Trick; Archive Trap; Black Lotus

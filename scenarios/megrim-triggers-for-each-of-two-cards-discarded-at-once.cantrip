@@ -1,0 +1,38 @@
+# Megrim triggers for each card discarded, though two are discarded at once (CR 603.2c): Bot1's Hymn to Tourach makes Bot2 discard two
+# cards, and two triggers deal 2 damage each.
+
+[Bot1 Deck]
+Black Lotus
+Megrim
+Mox Jet
+Mox Jet
+Hymn to Tourach
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Megrim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Hymn to Tourach.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Island; Island
+Bot1.Life = 20
