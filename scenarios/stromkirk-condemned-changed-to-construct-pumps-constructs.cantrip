@@ -1,0 +1,42 @@
+# Artificial Evolution changes Vampire to Construct in Stromkirk Condemned's text (CR 612.2). Its ability then gives +1/+1 to Memnite, a
+# Construct, and not to Pulse Tracker, a Vampire.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Sapphire
+Stromkirk Condemned
+Pulse Tracker
+Memnite
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stromkirk Condemned.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pulse Tracker.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stromkirk Condemned)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Construct)
+Bot1.Battlefield.Stromkirk Condemned.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Pulse Tracker.Power = 1

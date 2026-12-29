@@ -1,0 +1,58 @@
+# "Vampires you control get +1/+1": Pulse Tracker, a Vampire, is a 2/2; Memnite, no Vampire, and Bot2's Pulse Tracker stay 1/1.
+# Changeling Outcast, every creature type (CR 702.73a), comes after the ability resolved and is not affected (CR 611.2c). On turn 5 the
+# ability can be activated again and now pumps it too.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Stromkirk Condemned
+Pulse Tracker
+Memnite
+Changeling Outcast
+Island x20
+
+[Bot2 Deck]
+Swamp
+Pulse Tracker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stromkirk Condemned.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pulse Tracker.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Pulse Tracker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Stromkirk Condemned.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pulse Tracker.Power = 2
+? Bot1.Battlefield.Pulse Tracker.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Pulse Tracker.Power = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Changeling Outcast.Power = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Pulse Tracker.Power = 1
+Bot1.Battlefield.Stromkirk Condemned.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Changeling Outcast.Power = 2
+Bot1.Battlefield.Pulse Tracker.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
