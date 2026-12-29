@@ -1,0 +1,72 @@
+# Nesting Dragon: when Bot2's Lightning Bolt kills the Dragon Egg, Bot1 gets a 2/2 red Dragon with flying (CR 603.10a, 111.4).
+# The Dragon has "{R}: This token gets +1/+0 until end of turn": with {R} from Mox Ruby it is 3/2, and 2/2 again on turn 5.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Emerald
+Nesting Dragon
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x26
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nesting Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Egg Token.Toughness = 2
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dragon Egg Token)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Egg Token = (absent)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dragon Token.Power = 2
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Dragon Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Token.Power = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Dragon Egg Token = (absent)
+Bot1.Battlefield.Dragon Token.Power = 2
+Bot1.Battlefield.Dragon Token.Toughness = 2
+Bot1.Battlefield.Dragon Token.Colors = Red
+Bot1.Battlefield.Dragon Token.Keywords = Flying
+Bot1.Battlefield.Dragon Token.Token = true
+Bot1.Battlefield.Nesting Dragon.Power = 5
+Bot1.Battlefield.Nesting Dragon.Keywords = Flying
+Bot2.Life = 20
