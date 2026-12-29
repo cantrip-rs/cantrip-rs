@@ -1,0 +1,42 @@
+# Adrestia, "if an Assassin crewed it this turn": Agate-Blade Assassin is an Assassin as it is tapped to crew. Artificial Evolution then
+# makes it a Bear, and Adrestia still draws as it attacks. Bot1's hand is the turn-3 Island and the card drawn.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Adrestia
+Agate-Blade Assassin
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Agate-Blade Assassin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Adrestia.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Adrestia.Activate(Ability: Crew)
+Bot1.Choose(Agate-Blade Assassin)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Agate-Blade Assassin)
+Bot1.Modes(Assassin)
+Bot1.Modes(Bear)
+[Bot1.BeginCombat]
+? Bot1.Battlefield.Agate-Blade Assassin.Subtypes = Bear; Lizard
+Bot1.Attack(Adrestia > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Adrestia.Subtypes = Assassin; Vehicle
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot2.Life = 16
