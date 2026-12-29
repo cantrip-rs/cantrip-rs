@@ -1,0 +1,8 @@
+{
+  "name": "Ghosts of the Innocent",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Spirit",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "If a source would deal damage to a permanent or player, it deals half that damage, rounded down, to that permanent or player instead."
+}

@@ -1,0 +1,50 @@
+# Bot1 has Ghosts of the Innocent and Furnace of Rath. Bot2 lets the Ghosts apply first to Lightning Bolt: 3 becomes
+# 1, and the Furnace makes that 2 (CR 616.1). Bot2 has 18 life.
+
+[Bot1 Deck]
+Black Lotus x4
+Ghosts of the Innocent
+Furnace of Rath
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ghosts of the Innocent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Replace(Ghosts of the Innocent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
