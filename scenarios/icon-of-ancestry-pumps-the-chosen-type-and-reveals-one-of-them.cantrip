@@ -1,0 +1,64 @@
+# Icon of Ancestry, Bear chosen: Bot1's Grizzly Bears is 3/3, not Bot1's Memnite, nor Bot2's Bears. Its ability looks at the
+# top three: a Memnite is no Bear, nor is the noncreature Nameless Inversion (a kindred changeling); Universal Automaton, a
+# changeling creature card, is. The other two go to the bottom, and the {3} is paid exactly.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Icon of Ancestry
+Grizzly Bears
+Memnite
+Plains
+Plains
+Universal Automaton
+Memnite
+Nameless Inversion
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Icon of Ancestry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Icon of Ancestry.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Nameless Inversion)
+Bot1.Choose(Universal Automaton)
+
+[Expect]
+Bot1.Revealed = Universal Automaton
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Icon of Ancestry.Tapped = true
+Bot1.Library.Count = 22

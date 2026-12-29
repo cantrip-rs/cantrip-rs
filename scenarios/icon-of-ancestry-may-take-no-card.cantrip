@@ -1,0 +1,41 @@
+# Icon of Ancestry: with a Bear on top the player may still take none; all three go to the bottom, so the next
+# turn draws a Plains.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Icon of Ancestry
+Plains
+Plains
+Plains
+Plains
+Plains
+Grizzly Bears
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Icon of Ancestry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Icon of Ancestry.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand.Count = 5
+? Bot1.Library.Count = 22
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Hand.Grizzly Bears = (absent)
+Bot1.Hand.Memnite = (absent)
