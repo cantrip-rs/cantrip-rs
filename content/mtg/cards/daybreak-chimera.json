@@ -1,0 +1,11 @@
+{
+  "name": "Daybreak Chimera",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Chimera",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This spell costs {X} less to cast, where X is your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\nFlying",
+  "keywords": [
+    "Flying"
+  ]
+}

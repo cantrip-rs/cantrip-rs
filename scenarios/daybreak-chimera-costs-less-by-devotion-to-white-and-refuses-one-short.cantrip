@@ -1,0 +1,44 @@
+# Daybreak Chimera: "This spell costs {X} less to cast, where X is your devotion to white" (CR 601.2f, 118.7a, 700.5). Bot1's two
+# Savannah Lions ({W} each) give devotion 2, so the Chimera costs {1}{W}{W} (three mana, not five). With two untapped Plains it is
+# refused for the mana (`Mana: short`); with three it is cast, and the pool is empty afterwards. The generic part alone is reduced:
+# the two {W} stay, so a cost of two (a reduction of all of it) would leave a white mana in the pool.
+
+[Bot1 Deck]
+Daybreak Chimera
+Savannah Lions
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+! Bot1.Hand.Daybreak Chimera.Cast(Mana: short)
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Daybreak Chimera.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Daybreak Chimera.Tapped = false
+Bot1.Battlefield.Savannah Lions#1.Tapped = false
+Bot1.Battlefield.Savannah Lions#2.Tapped = false
