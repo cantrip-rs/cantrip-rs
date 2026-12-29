@@ -1,0 +1,69 @@
+# Honden of Infinite Rage: at turn 3's upkeep Bot1 has two Shrines and Bot2 has one, so 2 damage kills Bot2's Grizzly
+# Bears. At turn 5's upkeep it targets Bot2 and Bot2 destroys Bot1's other Shrine in response: X is counted as the ability
+# resolves, so only 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Honden of Infinite Rage
+Sanctum of Tranquil Light
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Sanctum of Tranquil Light
+Grizzly Bears
+Disenchant
+Plains x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Honden of Infinite Rage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanctum of Tranquil Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sanctum of Tranquil Light.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Sanctum of Tranquil Light)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard = Disenchant; Black Lotus; Grizzly Bears; Black Lotus
+Bot2.Life = 19
