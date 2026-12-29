@@ -1,0 +1,34 @@
+# Shadow Prophecy, "up to two": with a Tundra, two basic land types, Bot1 looks at Ponder and Brainstorm, takes neither, and both go to the graveyard.
+# It still loses 2 life.
+
+[Bot1 Deck]
+Shadow Prophecy
+Mox Pearl
+Mox Jet
+Tundra
+Memnite
+Memnite
+Memnite
+Ponder
+Brainstorm
+Forest x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Hand.Shadow Prophecy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Ponder; Brainstorm)
+
+[Expect]
+Bot1.Hand = Memnite; Memnite; Memnite
+Bot1.Graveyard = Shadow Prophecy; Brainstorm; Ponder
+Bot1.Life = 18
