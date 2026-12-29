@@ -1,0 +1,40 @@
+# Topple the Statue: "Tap target permanent. If it's an artifact, destroy it. Draw a card." Bot2's Mox Pearl is destroyed and Bot1
+# draws a card.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Topple the Statue
+Island x30
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Topple the Statue.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot1.Hand.Count = 6
+Turn = 3
