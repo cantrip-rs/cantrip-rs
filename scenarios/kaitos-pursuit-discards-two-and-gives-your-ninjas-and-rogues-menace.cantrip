@@ -1,0 +1,66 @@
+# Kaito's Pursuit: Bot2 chooses and discards two of its cards. Bot1's Rogue (Faerie Miscreant) and Ninja (Mist-Syndicate Naga)
+# gain menace; its Memnite and Bot2's Rogue do not, and a Rogue cast after it resolves gets none (the ruling). On the next turn
+# the menace is gone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Faerie Miscreant
+Faerie Miscreant
+Memnite
+Kaito's Pursuit
+Mist-Syndicate Naga
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Faerie Miscreant
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faerie Miscreant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mist-Syndicate Naga.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Faerie Miscreant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaito's Pursuit.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter; Island#1)
+? Bot1.Battlefield.Faerie Miscreant.Keywords = Flying; Menace
+? Bot1.Battlefield.Mist-Syndicate Naga.Keywords = Menace
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Faerie Miscreant.Keywords = Flying
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faerie Miscreant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faerie Miscreant#2.Keywords = Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Faerie Miscreant#1.Keywords = Flying
