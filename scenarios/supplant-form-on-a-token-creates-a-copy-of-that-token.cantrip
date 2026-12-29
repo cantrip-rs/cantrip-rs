@@ -1,0 +1,50 @@
+# Supplant Form on one of Bot2's Spirit tokens: the token returned to hand ceases to exist (CR 111.7), and Bot1 still creates a copy of
+# it, a white 1/1 Spirit with flying (CR 707.2).
+
+[Bot1 Deck]
+Gleemox x6
+Supplant Form
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Lingering Souls
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Lingering Souls.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Spirit Token#2.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Supplant Form.Cast(Bot2.Battlefield.Spirit Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Colors = White
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot2.Battlefield.Spirit Token#2 = (absent)
+Bot2.Hand.Count = 4
