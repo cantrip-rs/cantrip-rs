@@ -1,0 +1,8 @@
+{
+  "name": "Hearth Kami",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{X}, Sacrifice this creature: Destroy target artifact with mana value X."
+}

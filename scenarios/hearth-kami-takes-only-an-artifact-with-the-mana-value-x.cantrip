@@ -1,0 +1,52 @@
+# Hearth Kami: "{X}, Sacrifice this creature: Destroy target artifact with mana value X." With X = 1 Memnite (mana value 0) is
+# refused, and so is Llanowar Elves (1), no artifact. Sol Ring could be taken; Bonesplitter is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Hearth Kami
+Island x30
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Llanowar Elves
+Memnite
+Bonesplitter
+Sol Ring
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hearth Kami.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hearth Kami.Activate(X: 1)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Bonesplitter)
+? Bot1.Battlefield.Hearth Kami = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Bonesplitter
+Bot2.Battlefield.Sol Ring.ManaValue = 1
+Turn = 3
