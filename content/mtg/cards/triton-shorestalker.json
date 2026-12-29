@@ -1,0 +1,11 @@
+{
+  "name": "Triton Shorestalker",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}

@@ -1,0 +1,39 @@
+# Triton Shorestalker can't be blocked: Bot2's Grizzly Bears may block Bot1's Glory Seeker, not the Shorestalker.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Triton Shorestalker
+Glory Seeker
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Triton Shorestalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glory Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Triton Shorestalker > Bot2; Glory Seeker > Bot2)
+! Bot2.Block(Grizzly Bears > Triton Shorestalker)
+Bot2.Block(Grizzly Bears > Glory Seeker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
