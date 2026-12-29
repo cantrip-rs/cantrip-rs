@@ -1,0 +1,42 @@
+# Nahiri's Stoneblades ({1}{R} instant): "Up to two target creatures each get +2/+0 until end of turn." On turn 5 Bot1 casts it with a Mountain and a Forest but chooses zero targets while Grizzly Bears and Bot2's Llanowar Elves are on the battlefield: it resolves and pumps nothing, so the Bears stays 2/2 and the Elves 1/1.
+[Bot1 Deck]
+Forest x4
+Mountain x2
+Grizzly Bears
+Nahiri's Stoneblades
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Nahiri's Stoneblades.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Stack.Count = 0
