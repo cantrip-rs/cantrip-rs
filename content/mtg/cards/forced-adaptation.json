@@ -1,0 +1,6 @@
+{
+  "name": "Forced Adaptation",
+  "manaCost": "{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nAt the beginning of your upkeep, put a +1/+1 counter on enchanted creature."
+}

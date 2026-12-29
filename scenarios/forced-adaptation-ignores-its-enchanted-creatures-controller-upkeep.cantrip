@@ -1,0 +1,59 @@
+# Forced Adaptation ({G} aura) is cast by Bot1 on turn 3 on Bot2's Spectral Sailor. Its trigger is at the beginning of YOUR upkeep (Bot1's),
+# so at Bot2's upkeep on turn 4 the Sailor has no counter; it gets one at Bot1's upkeep on turn 5.
+
+[Bot1 Deck]
+Forest
+Forced Adaptation
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Forced Adaptation.Cast(Bot2.Battlefield.Spectral Sailor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Spectral Sailor.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Spectral Sailor.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Spectral Sailor.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Spectral Sailor.Power = 2
+Stack.Count = 0
