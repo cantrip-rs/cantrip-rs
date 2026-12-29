@@ -1,0 +1,8 @@
+{
+  "name": "Jackdaw",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Artifact — Vehicle",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever Jackdaw deals combat damage to a player, you may discard your hand. If you do, draw a card for each artifact you control.\nCrew 3"
+}

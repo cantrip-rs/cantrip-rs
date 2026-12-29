@@ -1,0 +1,43 @@
+# Jackdaw's "you may discard your hand": the same board as the accepting scenario, but Bot1 declines. The Island stays in hand,
+# nothing is drawn, and the library keeps its thirteen cards minus the turn 3 draw (CR 603.2, "you may" is a choice).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Jackdaw
+Juggernaut
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jackdaw.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Jackdaw.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Jackdaw > Bot2)
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 1
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 12
