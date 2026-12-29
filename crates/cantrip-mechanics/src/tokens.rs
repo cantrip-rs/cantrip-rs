@@ -1746,6 +1746,17 @@ pub static WRAITH_3_3_BLACK_MENACE: CardDef = CardDef {
     ..token!(Wraith)
 };
 
+/// The 2/2 red Spirit creature token with menace. Chishiro, the Shattered Blade and Gift of Wrath make it.
+pub static RED_MENACE_SPIRIT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Menace]),
+    text: "Menace",
+    ..token!(Spirit)
+};
+
 /// The 1/3 white Wall creature token with defender. Rampart Architect makes it.
 pub static WALL_1_3_WHITE_DEFENDER: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
