@@ -1,0 +1,39 @@
+# Vampire Slayer: "Whenever this creature deals damage to a Vampire, destroy that creature." Artificial Evolution changes Vampire to
+# Construct in its text (CR 612.2): Phyrexian Walker (0/3), a Construct, blocks it and is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Artificial Evolution
+Vampire Slayer
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vampire Slayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Vampire Slayer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Construct)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire Slayer)
+Bot2.Block(Phyrexian Walker > Vampire Slayer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot2.Graveyard = Phyrexian Walker
+Turn = 3
