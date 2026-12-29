@@ -355,6 +355,19 @@ pub fn target_creature_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: 
     Ok(())
 }
 
+/// "Target creature gets -`P`/-`T` until end of turn. If that creature would die this turn, exile it instead" (CR 611.2a, 611.2c,
+/// 614.1a, 704.3): the -P/-T, then the replacement on that creature for the rest of the turn, made before any state-based action
+/// could put it into a graveyard, so the death the -P/-T itself causes is exiled too. Nothing if the target is no longer legal as the
+/// spell or ability resolves (CR 608.2b). Gnashing of Teeth (-5/-5), Bleed Dry (-13/-13) and Ob Nixilis's Cruelty (-5/-5) print it;
+/// the card lists `replacements::EXILE_INSTEAD_OF_DYING` first among its `granted_replacements`.
+pub fn target_creature_gets_and_exile_if_it_would_die<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    target_creature_gets::<P, T>(g, item)?;
+    g.end_sentence();
+    crate::replacements::exile_if_it_would_die(g, item, 0, creature);
+    Ok(())
+}
+
 /// "Target creature gets +`power`/+`toughness` and gains each of `keywords` until end of turn" (CR 611.2a, 613.1f): one instruction
 /// of the pump and every keyword, the creature being the ability's first target; nothing if it is no longer a legal target as the
 /// spell resolves (CR 608.2b). Scales of Shale (+2/+0, lifelink and indestructible) and Rush of Vitality (+1/+0, the same two) print it.
