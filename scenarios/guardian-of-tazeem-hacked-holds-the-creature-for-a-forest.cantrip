@@ -1,0 +1,48 @@
+# "Island" is a word of Guardian of Tazeem's text (CR 612.2). Magical Hack changes it to Forest, so the Forest that enters on
+# turn 3 keeps Bot2's Memnite tapped through Bot2's untap step on turn 4 (CR 502.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Guardian of Tazeem
+Magical Hack
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guardian of Tazeem.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Guardian of Tazeem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Forest)
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Memnite.Tapped = false

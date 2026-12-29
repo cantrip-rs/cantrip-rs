@@ -1,0 +1,48 @@
+# Guardian of Tazeem: the doesn't-untap clause needs "that land is an Island" (CR 608.2h). Turn 5 a Forest enters: Memnite is
+# tapped, then untaps in Bot2's untap step on turn 6 as it would anyway.
+
+[Bot1 Deck]
+Black Lotus
+Guardian of Tazeem
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Guardian of Tazeem.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false

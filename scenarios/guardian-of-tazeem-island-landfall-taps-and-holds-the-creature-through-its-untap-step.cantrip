@@ -1,0 +1,55 @@
+# Guardian of Tazeem: "tap target creature an opponent controls. If that land is an Island, that creature doesn't untap during
+# its controller's next untap step" (CR 701.26a, 502.3). Turn 3 Black Lotus (blue) and two Islands pay for the Guardian. Turn 5
+# an Island enters: Bot2's Memnite is tapped and stays tapped through Bot2's untap step on turn 6 (CR 502.3), and untaps on turn
+# 8.
+
+[Bot1 Deck]
+Black Lotus
+Guardian of Tazeem
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Guardian of Tazeem.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Guardian of Tazeem.Keywords = Flying
