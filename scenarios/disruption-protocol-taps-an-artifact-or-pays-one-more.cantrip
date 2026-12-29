@@ -1,0 +1,55 @@
+# Disruption Protocol: the first is cast with its additional cost paid by tapping an untapped artifact (Memnite), with just
+# {U}{U}; the second pays {1} more instead, and the artifact stays untapped (CR 601.2b). Each counters Bot2's spell.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Disruption Protocol
+Disruption Protocol
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Disruption Protocol.Cast(Stack.Grizzly Bears)
+Bot1.Modes(Tap an untapped artifact)
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Disruption Protocol.Cast(Stack.Grizzly Bears)
+Bot1.Modes(Pay {1})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Mana =
+Bot1.Battlefield.Memnite.Tapped = false

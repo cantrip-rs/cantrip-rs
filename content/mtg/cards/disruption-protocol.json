@@ -1,0 +1,6 @@
+{
+  "name": "Disruption Protocol",
+  "manaCost": "{U}{U}",
+  "type": "Instant",
+  "oracleText": "As an additional cost to cast this spell, tap an untapped artifact you control or pay {1}.\nCounter target spell."
+}
