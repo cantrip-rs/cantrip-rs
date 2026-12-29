@@ -1,0 +1,53 @@
+# Celestial Ancient: Bot1's creature spell does not trigger it, Bot1's Exploration puts a counter on the Ancient and on Hill Giant but not
+# on Bot2's Memnite, and Bot2's own Exploration does not trigger it.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Celestial Ancient
+Hill Giant
+Exploration
+Island
+Island x20
+[Bot2 Deck]
+Memnite
+Forest
+Exploration
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Celestial Ancient.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Exploration.Cast(Ability: Without paying)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Exploration.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Celestial Ancient.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0
