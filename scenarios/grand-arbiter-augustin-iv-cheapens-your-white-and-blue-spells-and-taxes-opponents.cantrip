@@ -1,0 +1,70 @@
+# Grand Arbiter Augustin IV: white spells you cast cost {1} less, blue spells cost {1} less, so a white and blue spell costs {2}
+# less; opponents' spells cost {1} more. Reductions take only generic mana: Geist of Saint Traft ({1}{W}{U}) costs {W}{U} and
+# Divination ({2}{U}) costs {1}{U}, each paid with exactly that many untapped Moxen. Bot2's Grizzly Bears ({1}{G}) is refused
+# with two lands and cast with three.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grand Arbiter Augustin IV
+Geist of Saint Traft
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Divination
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mountain
+Grizzly Bears
+Plains
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grand Arbiter Augustin IV.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest#1.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Geist of Saint Traft.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Grizzly Bears.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Geist of Saint Traft.Power = 2
+Bot1.Battlefield.Grand Arbiter Augustin IV.Toughness = 3
+Bot1.Battlefield.Mox Jet.Tapped = true
