@@ -1,0 +1,40 @@
+# Renata counts only Bot1's devotion (CR 700.5) and gives counters only to creatures Bot1 controls (CR 614.1c). Bot2's Llanowar Elves {G}
+# is not in Bot1's devotion, so Renata stays at 2, and it enters with no counter: a 1/1, as printed.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Renata, Called to the Hunt
+Plains
+Plains
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Renata, Called to the Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Renata, Called to the Hunt.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Renata, Called to the Hunt.Power = 2
+Bot1.Battlefield.Renata, Called to the Hunt.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
