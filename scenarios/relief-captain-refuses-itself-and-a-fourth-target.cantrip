@@ -1,0 +1,48 @@
+# Relief Captain: the targets are "other" creatures and "up to three" (CR 115.1, 601.2c). Bot1 may not target the Captain itself, and a
+# fourth target is refused. Three legal ones (Memnite, Isamaru, Bot2's first Memnite) are then accepted, and each gets one counter.
+# Bot2's second Memnite is left out and gets nothing.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Isamaru, Hound of Konda
+Mox Pearl
+Black Lotus
+Mox Sapphire
+Relief Captain
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Relief Captain.Cast
+! Bot1.Target(Relief Captain)
+! Bot1.Target(Bot1.Battlefield.Memnite; Isamaru, Hound of Konda; Ornithopter; Bot2.Battlefield.Memnite#1)
+Bot1.Target(Bot1.Battlefield.Memnite; Isamaru, Hound of Konda; Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Relief Captain.Counters.PlusOnePlusOne = (absent)
