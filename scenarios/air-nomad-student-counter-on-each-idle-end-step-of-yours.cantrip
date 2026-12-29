@@ -1,0 +1,31 @@
+# Air Nomad Student puts a +1/+1 counter on itself at the beginning of each of your end steps on which it didn't attack. Bot2's
+# end step on turn 2 adds nothing; the counter from turn 1 and the one from turn 3 are both there by turn 4.
+
+[Bot1 Deck]
+Air Nomad Student
+Black Lotus
+Mox Pearl
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Air Nomad Student.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Air Nomad Student.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Air Nomad Student.Counters.PlusOnePlusOne = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Air Nomad Student.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Bot1.Battlefield.Air Nomad Student.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Air Nomad Student.Power = 4
+Bot1.Battlefield.Air Nomad Student.Toughness = 4
+Bot1.Battlefield.Air Nomad Student.Keywords = Flying

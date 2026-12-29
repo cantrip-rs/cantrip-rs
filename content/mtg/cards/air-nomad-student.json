@@ -1,0 +1,11 @@
+{
+  "name": "Air Nomad Student",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Monk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nAt the beginning of your end step, if this creature didn't attack this turn, put a +1/+1 counter on it.",
+  "keywords": [
+    "Flying"
+  ]
+}
