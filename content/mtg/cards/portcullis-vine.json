@@ -1,0 +1,11 @@
+{
+  "name": "Portcullis Vine",
+  "manaCost": "{G}",
+  "type": "Creature — Plant Wall",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender (This creature can't attack.)\n{2}, {T}, Sacrifice a creature with defender: Draw a card.",
+  "keywords": [
+    "Defender"
+  ]
+}

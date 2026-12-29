@@ -1,0 +1,52 @@
+# Portcullis Vine: "{2}, {T}, Sacrifice a creature with defender: Draw a card." (CR 701.21a). On turn 3 the Wall of Wood is taken,
+# Grizzly Bears (no defender) refused; on turn 5 the Vine itself, the only defender left (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Portcullis Vine
+Wall of Wood
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Portcullis Vine.Cast
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Portcullis Vine.Activate
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Wall of Wood)
+? Bot1.Mana =
+? Bot1.Battlefield.Wall of Wood = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Portcullis Vine.Activate
+Bot1.Choose(Portcullis Vine)
+? Bot1.Battlefield.Portcullis Vine = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Portcullis Vine; Wall of Wood; Black Lotus
