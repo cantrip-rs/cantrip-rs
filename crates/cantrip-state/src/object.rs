@@ -3130,6 +3130,13 @@ pub enum Duration {
     /// `EffectKind::CantAttackPlayer`. Bumi, Unleashed's "only land creatures can attack during that combat phase", Last Night
     /// Together, Illusionist's Gambit.
     DuringCombatPhase(u32),
+    /// "During its controller's next combat phase" (CR 506.1, 611.2a): the rule applies to nothing until the first combat phase to
+    /// begin after it for the player who controls the object it is about then - whoever that is by then, as with
+    /// `DuringItsControllersNextUntapStep` - and then to that phase: it becomes `EndOfCombat` as the phase begins. The combat phase
+    /// it was made in has begun already and is not it; an additional one that follows is (CR 500.8), and a skipped one never
+    /// begins (CR 614.10a). About an object, and only a reader that passes over an effect still waiting (`static_rules::waits`)
+    /// makes it wait, so only a rule `static_rules::lasting_rules_on` reads, about a `Target::Object`, may last so. Trench Behemoth.
+    DuringItsControllersNextCombatPhase,
     /// "During its controller's next turn" (CR 611.2a): the effect does something only during the first turn the affected
     /// object's controller - whoever controls it then - begins after both the turn they gained it and the turn the effect
     /// began in, `began`, which the core

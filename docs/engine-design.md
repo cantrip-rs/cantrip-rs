@@ -4947,6 +4947,8 @@ the effect resolves ("each attacking creature doesn't untap during its controlle
 `Duration::DuringItsControllersNextUntapStep` - whoever controls it at that untap step, per the Tamiyo, the Moon Sage ruling -
 or `Duration::DuringNextUntapStepOf(player)`, which applies in that player's untap step alone; both end as that untap step
 does (`turn::untap_step`).
+A lasting rule about one object waits the same way for a combat phase: with `Duration::DuringItsControllersNextCombatPhase` it says
+nothing until one begins for whoever controls the object then, and becomes `EndOfCombat` (`turn::begin_next_combat_rules`; Trench Behemoth).
 
 ### Blocks an effect requires
 

@@ -2080,10 +2080,11 @@ pub fn phase_in_banned(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -
 
 /// Whether the effect `e` is about a turn or phase that has not begun (CR 611.2a), and so applies to nothing yet: "during
 /// [a player's] next turn" (`Duration::DuringNextTurnOf`), "during that combat phase", an added one
-/// (`Duration::DuringCombatPhase`), "during that turn", an extra one (`Duration::EndOfExtraTurn`).
+/// (`Duration::DuringCombatPhase`), "during its controller's next combat phase"
+/// (`Duration::DuringItsControllersNextCombatPhase`), "during that turn", an extra one (`Duration::EndOfExtraTurn`).
 pub fn waits(q: &dyn Query, e: &ContinuousEffect) -> bool {
     match e.duration {
-        Duration::DuringNextTurnOf(_) => true,
+        Duration::DuringNextTurnOf(_) | Duration::DuringItsControllersNextCombatPhase => true,
         Duration::DuringCombatPhase(phase) => phase != q.state().turn.phase_id,
         Duration::EndOfExtraTurn(turn) => turn != q.state().turn.extra,
         _ => false,

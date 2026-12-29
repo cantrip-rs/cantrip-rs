@@ -1446,6 +1446,7 @@ impl<'a> Projector<'a> {
             Duration::DuringNextTurnOf(q) => format!(" during {}'s next turn", self.names.get(q.index()).cloned().unwrap_or_default()),
             Duration::DuringControllersNextTurn(_) => " during its controller's next turn".to_string(),
             Duration::DuringItsControllersNextUntapStep => " during its controller's next untap step".to_string(),
+            Duration::DuringItsControllersNextCombatPhase => " during its controller's next combat phase".to_string(),
             Duration::UntilItsControllersNextUntapStep => " until its controller's next untap step".to_string(),
             Duration::DuringNextUntapStepOf(q) if q == self.viewer => " during your next untap step".to_string(),
             Duration::DuringNextUntapStepOf(q) => format!(" during {}'s next untap step", self.names.get(q.index()).cloned().unwrap_or_default()),

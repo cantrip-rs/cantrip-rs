@@ -2435,6 +2435,10 @@ pub trait Game: Query {
     fn add_lasting_rule_with_value(&mut self, item: &StackItem, index: u8, about: Target, value: u32, duration: Duration) {
         // A set has no one controller whose untap step it could wait for.
         debug_assert!(duration != Duration::DuringItsControllersNextUntapStep, "a rule about a set lasts until a named player's untap step");
+        debug_assert!(
+            duration != Duration::DuringItsControllersNextCombatPhase || matches!(about, Target::Object(_)),
+            "only a rule about an object waits for its controller's next combat phase"
+        );
         let kind = EffectKind::LastingRule { card: item.ability.card, index, about, value };
         self.add_player_effect(item.controller, item.object, kind, duration);
     }

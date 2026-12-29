@@ -455,3 +455,40 @@ fn a_requirement_about_an_added_combat_phase_waits_for_it() {
     }
 }
 
+/// The number of creatures the declaration of attackers of P0's turn 1 requires, with a rule that a creature of `controller`'s
+/// attacks during its controller's next combat phase, made before that turn's combat, and the number of rules left on
+/// turn 2.
+fn required_next_combat(controller: PlayerId) -> (usize, usize) {
+    let mut g = game();
+    let bear = permanent(&mut g, &BEAR, controller);
+    if controller != P0 {
+        permanent(&mut g, &BEAR, P0);
+    }
+    rule(&mut g, MUST_ATTACK, Target::Object(bear), Duration::DuringItsControllersNextCombatPhase);
+    let (attackers, _) = combat(&mut g, |r| {
+        let RequestKind::DeclareAttackers { requirements, .. } = &r.kind else { unreachable!() };
+        requirements.suggested.clone()
+    });
+    let RequestKind::DeclareAttackers { requirements, .. } = &attackers.kind else { unreachable!() };
+    while g.state.turn.number == 1 {
+        g.run();
+        let request = g.pending().cloned().expect("a question");
+        let answer = match &request.kind {
+            RequestKind::Priority { .. } => Answer::Pass,
+            RequestKind::DeclareBlockers { .. } => Answer::Block(Vec::new()),
+            other => panic!("unexpected question {other:?}"),
+        };
+        g.answer(request.id, request.player, answer).unwrap();
+    }
+    (requirements.required.len(), lasting(&g))
+}
+
+/// "Attacks during its controller's next combat phase if able" (CR 508.1d, 611.2a, Trench Behemoth): required in the combat phase
+/// of the creature's controller that begins next, and over with it; about a creature of the other player, it waits. One made
+/// within that player's combat phase is `trench-behemoth-landfall-in-the-targets-own-combat-is-about-the-next-one`.
+#[test]
+fn a_requirement_about_its_controllers_next_combat_phase_waits_for_one_to_begin() {
+    assert_eq!(required_next_combat(P0), (1, 0));
+    assert_eq!(required_next_combat(P1), (0, 1), "not its controller's");
+}
+
