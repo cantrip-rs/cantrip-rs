@@ -1,0 +1,61 @@
+# Uugguu, the Omniplasm: The Mimeoplasm, a legendary Ooze with nothing to exile, dies as a 0/0, and two tokens that copy it
+# are 2/2 and not legendary (CR 707.9b), so both stay. A token Ooze sacrificed to Viscera Seer sets nothing off, nor does
+# Memnite, which is no Ooze.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Uugguu, the Omniplasm
+Black Lotus
+The Mimeoplasm
+Viscera Seer
+Memnite
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Uugguu, the Omniplasm.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Viscera Seer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Mimeoplasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = The Mimeoplasm; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Mimeoplasm#1.Power = 2
+? Bot1.Battlefield.The Mimeoplasm#2.Toughness = 2
+? Bot1.Battlefield.The Mimeoplasm#1.Supertypes = (absent)
+? Bot1.Battlefield.The Mimeoplasm#1.Token = true
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: The Mimeoplasm)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Memnite)
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.The Mimeoplasm.Token = true
+Bot1.Battlefield.The Mimeoplasm#2 = (absent)

@@ -1,0 +1,77 @@
+# Uugguu, the Omniplasm: "another ... you control" (CR 603.2): Bot2's Scavenging Ooze dies and nothing comes, then Uugguu
+# itself, an Ooze, dies and nothing comes of that. Bot1's own Scavenging Ooze, dying first with a +1/+1 counter, was copied
+# as two 2/2s without the counter (CR 707.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Uugguu, the Omniplasm
+Mox Ruby
+Shock
+Black Lotus
+Scavenging Ooze
+Lightning Bolt
+Lightning Bolt
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Scavenging Ooze
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Uugguu, the Omniplasm.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scavenging Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scavenging Ooze.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Scavenging Ooze.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Scavenging Ooze)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Scavenging Ooze)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scavenging Ooze#1.Token = true
+? Bot1.Battlefield.Scavenging Ooze#2.Token = true
+? Bot1.Battlefield.Scavenging Ooze#2.Power = 2
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Uugguu, the Omniplasm)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Uugguu, the Omniplasm = (absent)
+Bot1.Battlefield.Scavenging Ooze#3 = (absent)

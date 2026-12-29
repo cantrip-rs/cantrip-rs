@@ -1,0 +1,8 @@
+{
+  "name": "Uugguu, the Omniplasm",
+  "manaCost": "{B}{G}{U}",
+  "type": "Legendary Creature — Ooze",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another nontoken Ooze creature you control dies, create two tokens that are copies of that creature, except they're 2/2 and they aren't legendary."
+}
