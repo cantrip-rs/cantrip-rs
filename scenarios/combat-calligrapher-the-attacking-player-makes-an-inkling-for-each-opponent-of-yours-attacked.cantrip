@@ -1,0 +1,50 @@
+# "Inklings can't attack you or planeswalkers you control. Whenever a player attacks one of your opponents, that attacking player
+# creates a tapped 2/1 white and black Inkling creature token with flying that's attacking that opponent." Turn 2 Bot2 attacks
+# Bot1: nothing. Turn 3 Bot1 attacks Bot2 with two creatures: one Inkling, Bot1's, attacking Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Combat Calligrapher
+Memnite
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Combat Calligrapher.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inkling Token.Tapped = true
+? Bot1.Battlefield.Inkling Token.Power = 2
+? Bot1.Battlefield.Inkling Token.Colors = Black; White
+? Bot1.Battlefield.Inkling Token.Keywords = Flying
+? Bot1.Battlefield.Inkling Token#2 = (absent)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Inkling Token = (absent)
