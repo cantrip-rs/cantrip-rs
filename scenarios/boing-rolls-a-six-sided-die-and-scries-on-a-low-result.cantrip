@@ -1,0 +1,40 @@
+# Boing! {1}{U} returns Bot2's Grizzly Bears, then rolls a six-sided die (CR 706.2). The die shows 2, so Bot1 scries two cards (CR 701.22).
+[Bot1 Deck]
+Island
+Boing!
+Island x18
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Boing!.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Island | )
+? Bot1.DiceRolled = d6: 2
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Boing!
+Bot2.Hand.Grizzly Bears.Colors = Green
