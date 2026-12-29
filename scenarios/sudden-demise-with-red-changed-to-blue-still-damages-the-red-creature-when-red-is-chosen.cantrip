@@ -1,0 +1,43 @@
+# Sleight of Mind changes the color words of Sudden Demise on the stack, red to blue (CR 612.2). The color chosen as it resolves is no
+# word of its text: Bot1 chooses red, and the red Raging Goblin dies while the blue Ceta Disciple is dealt nothing.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Sudden Demise
+Sleight of Mind
+Mountain x20
+[Bot2 Deck]
+Gleemox x2
+Raging Goblin
+Ceta Disciple
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Ceta Disciple.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Sudden Demise.Cast(X: 1)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Stack.Sudden Demise)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+[Expect]
+Bot2.Graveyard = Raging Goblin
+Bot2.Battlefield.Ceta Disciple.Damage = 0
+Turn = 3

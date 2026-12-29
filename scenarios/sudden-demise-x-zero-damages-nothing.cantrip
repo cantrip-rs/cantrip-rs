@@ -1,0 +1,28 @@
+# Sudden Demise with X = 0 costs {R}: a color is chosen still, and no creature of it is dealt damage (CR 120.8).
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox
+Sudden Demise
+Mountain x20
+[Bot2 Deck]
+Gleemox
+Raging Goblin
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Sudden Demise.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+[Expect]
+Bot2.Battlefield.Raging Goblin.Damage = 0
+Bot1.Graveyard = Sudden Demise
+Turn = 3
