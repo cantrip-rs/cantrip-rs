@@ -1,0 +1,24 @@
+# Elfhame Druid's {G}{G} is spent "only to cast kicked spells" (CR 106.6). Gnarlid Colony has kicker, but cast for its {1}{G} alone it
+# isn't kicked, so the {G}{G} that would cover that cost can't pay it. The mana stays in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Elfhame Druid
+Gnarlid Colony
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elfhame Druid.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Elfhame Druid.Activate(Ability: Spend)
+! Bot1.Hand.Gnarlid Colony.Cast(Mana: short)
+? Bot1.Mana = {G}{G} (KickedSpells)
+
+[Expect]
+Bot1.Battlefield = Elfhame Druid
+Bot1.Mana = {G}{G} (KickedSpells)
