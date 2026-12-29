@@ -260,6 +260,7 @@ pub mod modular;
 pub mod outlast;
 pub mod increment;
 pub mod ingest;
+pub mod its_mana_cost;
 pub mod champion;
 pub mod provoke;
 pub mod flanking;
