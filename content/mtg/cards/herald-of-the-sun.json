@@ -1,0 +1,11 @@
+{
+  "name": "Herald of the Sun",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\n{3}{W}: Put a +1/+1 counter on another target creature with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
