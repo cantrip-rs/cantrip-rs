@@ -1,0 +1,6 @@
+{
+  "name": "Khorvath's Fury",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand."
+}

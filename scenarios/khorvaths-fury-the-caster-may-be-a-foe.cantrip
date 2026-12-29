@@ -1,0 +1,36 @@
+# Bot1 names Bot2 the friend and itself the foe: Bot2's six cards go and seven are drawn, then Bot1 takes 3 for its three
+# cards (the 2018-06-08 ruling: friends act first).
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 6
+
+[Bot1 Deck]
+Gleemox x5
+Khorvath's Fury
+Memnite x3
+Island x30
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Khorvath's Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Life = 20
+Bot1.Life = 17
