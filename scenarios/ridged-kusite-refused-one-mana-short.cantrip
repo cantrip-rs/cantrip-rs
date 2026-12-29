@@ -1,0 +1,46 @@
+# Ridged Kusite's ability costs {1}{B}, {T}, and a discard. On turn 3 Bot1's only untapped mana is one Swamp, so the activation is
+# refused as one mana short (CR 601.2g, 602.2b); the Ornithopter keeps its printed 0/2. The second Swamp is then played and both
+# Swamps pay for the ability, which gives the Ornithopter +1/+0 and first strike.
+
+[Bot1 Deck]
+Swamp x2
+Black Lotus
+Ridged Kusite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ridged Kusite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ridged Kusite.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Ridged Kusite.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Keywords = FirstStrike; Flying
+Bot1.Battlefield.Ridged Kusite.Tapped = true
