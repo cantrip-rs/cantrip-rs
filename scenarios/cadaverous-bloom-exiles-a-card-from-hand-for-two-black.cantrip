@@ -1,0 +1,44 @@
+# Cadaverous Bloom's mana ability costs the exile of a card from its controller's hand and adds {B}{B} or {G}{G} (CR 605.1a, 118.3).
+# Bot1 casts it on turn one with five Moxen for {3}{B}{G}; on turn three Plains is exiled from the hand, and the colour pair
+# chosen is {B}{B}, the pool holding exactly those two.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Cadaverous Bloom
+Plains
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cadaverous Bloom.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cadaverous Bloom.Activate
+Bot1.Choose(Plains)
+Bot1.Modes(Add {B}{B})
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Bot1.Mana = {B}{B}
+Bot1.Battlefield = Cadaverous Bloom; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Exile = Plains
+Bot1.Hand = Island
+Bot1.Life = 20
