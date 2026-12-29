@@ -1,0 +1,45 @@
+# Crush Contraband, both modes, with Bot2 sacrificing the targeted Black Lotus for mana in response: that target is illegal and
+# the Glorious Anthem is exiled all the same (CR 608.2b, the 2018 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Crush Contraband
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Glorious Anthem
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crush Contraband.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2.Battlefield.Black Lotus)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Glorious Anthem
+Bot2.Graveyard.Count = 2

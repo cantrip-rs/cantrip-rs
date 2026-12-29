@@ -1,0 +1,6 @@
+{
+  "name": "Crush Contraband",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Choose one or both —\n• Exile target artifact.\n• Exile target enchantment."
+}
