@@ -1,0 +1,6 @@
+{
+  "name": "Predatory Hunger",
+  "manaCost": "{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhenever an opponent casts a creature spell, put a +1/+1 counter on enchanted creature."
+}
