@@ -1,0 +1,8 @@
+{
+  "name": "Seizan, Perverter of Truth",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Demon Spirit",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "At the beginning of each player's upkeep, that player loses 2 life and draws two cards."
+}
