@@ -1,0 +1,66 @@
+# Three players. Bot1's Lightning Bolt deals 6 to Bot2 (14) and its Gut Shot 2 to Bot1 itself (18). On turn 2 Bot2's
+# Bolt deals 3 to Bot1 (15). On turn 4 the Marauders attack Bot3 for 8 (12).
+
+[Bot1 Deck]
+Black Lotus x3
+Angrath's Marauders
+Lightning Bolt
+Gut Shot
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Angrath's Marauders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gut Shot.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 14
+? Bot1.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Angrath's Marauders > Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 14
+Bot3.Life = 12

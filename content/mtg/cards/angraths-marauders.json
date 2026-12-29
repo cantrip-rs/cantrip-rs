@@ -1,0 +1,8 @@
+{
+  "name": "Angrath's Marauders",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Human Pirate",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "If a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead."
+}
