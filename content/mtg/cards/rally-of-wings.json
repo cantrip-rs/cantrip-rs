@@ -1,0 +1,6 @@
+{
+  "name": "Rally of Wings",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Untap all creatures you control. Creatures you control with flying get +2/+2 until end of turn."
+}

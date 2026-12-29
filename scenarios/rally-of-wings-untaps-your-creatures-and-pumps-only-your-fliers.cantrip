@@ -1,0 +1,65 @@
+# Rally of Wings after Bot1's attack: both of Bot1's attackers untap, its Suntail Hawk (flying) gets +2/+2 and its Grizzly
+# Bears does not, and Bot2's Suntail Hawk gets nothing. An Ornithopter cast after it resolves gets nothing (the ruling), and on
+# the next turn the Hawk is 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Suntail Hawk
+Grizzly Bears
+Rally of Wings
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Suntail Hawk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Suntail Hawk > Bot2; Grizzly Bears > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rally of Wings.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Suntail Hawk.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Suntail Hawk.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Suntail Hawk.Power = 1
+[T3 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Suntail Hawk.Power = 1
