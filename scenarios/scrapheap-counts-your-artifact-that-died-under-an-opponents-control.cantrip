@@ -1,0 +1,46 @@
+# Scrapheap asks whose graveyard the permanent goes to, not who controlled it. Black Lotus, sacrificed by Bot1, gives 1 (21). Then Bot1 gives
+# its Memnite to Bot2 with Donate and kills it with Lightning Bolt: it goes to Bot1's graveyard, its owner's, and Bot1 gains 1 more (22).
+
+[Bot1 Deck]
+Mountain
+Black Lotus x2
+Scrapheap
+Memnite
+Donate
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Scrapheap.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Hand.Donate.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Graveyard = Memnite; Lightning Bolt; Donate; Black Lotus; Black Lotus
