@@ -1,0 +1,6 @@
+{
+  "name": "Crumbling Sanctuary",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "If damage would be dealt to a player, that player exiles that many cards from the top of their library instead."
+}
