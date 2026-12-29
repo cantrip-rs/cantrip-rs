@@ -1,0 +1,51 @@
+# Toggo: a land entering makes a colorless Equipment token named Rock. Equipped to Child of Night, "{1}, {T}, Sacrifice Rock: This
+# creature deals 2 damage to any target" has the creature as the source, so its lifelink gains Bot1 2.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Toggo, Goblin Weaponsmith
+Child of Night
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Toggo, Goblin Weaponsmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Child of Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rock.Colors = (absent)
+? Bot1.Battlefield.Rock.Subtypes = Equipment
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Rock.Activate(Bot1.Battlefield.Child of Night)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Child of Night.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Rock = (absent)
+Bot1.Battlefield.Child of Night.Tapped = true
