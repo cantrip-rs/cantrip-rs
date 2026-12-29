@@ -1,0 +1,35 @@
+# Each Aether Refinery's replacement effect applies once to the same event (CR 614.5): one {E} becomes two, then four. All four are paid for a 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Aether Refinery
+Aether Refinery
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aether Refinery.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aether Refinery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Aether Refinery.Activate
+Bot1.Number(4)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield.Aetherborn Token.Power = 4
+Bot1.Battlefield.Aetherborn Token.Toughness = 4

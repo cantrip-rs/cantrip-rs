@@ -1,0 +1,41 @@
+# "You may pay one or more {E}. If you do": Bot1 pays none, so there is no Aetherborn, for whose entering Soul Warden would give 1 life, and both
+# counters stay. Tune the Narrative's two energy are then four more (CR 614.1a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aether Refinery
+Mox Sapphire
+Tune the Narrative
+Mox Pearl
+Soul Warden
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aether Refinery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Aether Refinery.Activate
+Bot1.Number(0)
+? Bot1.Energy = 2
+? Bot1.Battlefield = Aether Refinery; Mox Pearl; Soul Warden
+? Bot1.Life = 20
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 6
+Bot1.Battlefield = Aether Refinery; Mox Pearl; Mox Sapphire; Soul Warden
+Bot1.Life = 20
