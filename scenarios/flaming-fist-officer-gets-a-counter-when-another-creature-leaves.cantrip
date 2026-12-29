@@ -1,0 +1,71 @@
+# Hada Freeblade ({W}) is cast on turn 1 (the may-counter declined) and Flaming Fist Officer ({2}{W}, 2/2) on turn 5. On turn 6 Bot2's Lightning Bolt
+# kills the Hada: the Officer's trigger puts a +1/+1 counter on it (3/3). Bot1's graveyard holds the Hada.
+
+[Bot1 Deck]
+Plains x3
+Hada Freeblade
+Flaming Fist Officer
+Plains x20
+
+[Bot2 Deck]
+Mountain x3
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hada Freeblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Flaming Fist Officer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hada Freeblade)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Flaming Fist Officer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Flaming Fist Officer.Power = 3
+Bot1.Graveyard = Hada Freeblade
+Stack.Count = 0
