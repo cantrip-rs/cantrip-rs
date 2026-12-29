@@ -1,0 +1,6 @@
+{
+  "name": "Throne of the God-Pharaoh",
+  "manaCost": "{2}",
+  "type": "Legendary Artifact",
+  "oracleText": "At the beginning of your end step, each opponent loses life equal to the number of tapped creatures you control."
+}
