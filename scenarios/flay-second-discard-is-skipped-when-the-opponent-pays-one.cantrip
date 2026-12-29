@@ -1,0 +1,38 @@
+# Flay: Bot2 pays {1} with its only land, an Island, so the second discard does not happen (CR 118.12a, 701.9a). Only the first,
+# random discard is made. Bot2 has seven cards, plays its Island on turn 2 (eight cards, then seven), and ends with six. With a
+# cost of {2} it could not pay, and the second discard would follow.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Flay
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Flay.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot2.Hand.Count = 6
