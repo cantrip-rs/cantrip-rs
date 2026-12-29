@@ -1,0 +1,46 @@
+# X is the greatest power among creatures Bot1 controls: with none, X is 0 and Bouncer's Beatdown deals no damage to the black
+# Carrion Feeder (1/1). "Would die this turn" does not ask for damage, so Disfigure, cast afterwards, exiles the Feeder.
+
+[Bot1 Deck]
+Bouncer's Beatdown
+Mox Emerald
+Swamp
+Disfigure
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Carrion Feeder
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Carrion Feeder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bouncer's Beatdown.Cast(Carrion Feeder)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Carrion Feeder.Damage = 0
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Disfigure.Cast(Carrion Feeder)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Carrion Feeder
+Bot2.Graveyard.Count = 0
