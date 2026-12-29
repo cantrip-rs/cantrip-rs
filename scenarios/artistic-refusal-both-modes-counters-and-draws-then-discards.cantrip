@@ -1,0 +1,63 @@
+# Artistic Refusal chosen with both modes ("Choose one or both"): on Bot2's turn 8 Bot1 counters Bot2's Llanowar Elves and then draws
+# two cards and discards one. Bot1 pays {4}{U}{U} with three Islands, the Mountain and two Memnites. The hand ends with four cards, and two cards
+# are in the graveyard.
+
+[Bot1 Deck]
+Artistic Refusal
+Island
+Mountain
+Memnite
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack = Llanowar Elves
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Artistic Refusal.Cast(Convoke: Memnite#1, Memnite#2)
+Bot1.Modes(1; 2)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Stack.Count = 0
+Bot2.Graveyard.Llanowar Elves.Power = 1
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 4
