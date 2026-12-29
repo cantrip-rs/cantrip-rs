@@ -1,0 +1,8 @@
+{
+  "name": "Deepwood Elder",
+  "manaCost": "{G}{G}",
+  "type": "Creature — Dryad Spellshaper",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{X}{G}{G}, {T}, Discard a card: X target lands become Forests until end of turn."
+}

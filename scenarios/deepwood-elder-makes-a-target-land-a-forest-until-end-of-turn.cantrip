@@ -1,0 +1,56 @@
+# Deepwood Elder (Black Lotus casts it on turn 1) pays {X}{G}{G} with X = 1 on turn 5 and discards an Island: X target lands become
+# Forests until end of turn (CR 107.3a, 608.2b, 611.2a). On turn 5 the X = 1 ability is paid by Forest, Forest and Island, and the Island
+# it targets is Forest-typed in the Expect. Bot1 draws on turns 3 and 5, so the hand is three
+# cards after the Island and the discard; the graveyard holds the Lotus and the discarded card.
+
+[Bot1 Deck]
+Black Lotus
+Deepwood Elder
+Forest
+Forest
+Island
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deepwood Elder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Deepwood Elder.Activate(X: 1)
+Bot1.Target(Bot1.Battlefield.Island)
+? Bot1.Battlefield.Deepwood Elder.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island.Subtypes = Forest
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 2
