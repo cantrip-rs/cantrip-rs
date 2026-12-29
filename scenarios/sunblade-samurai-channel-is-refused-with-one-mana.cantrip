@@ -1,0 +1,22 @@
+# Sunblade Samurai, channel: "{2}, Discard this card" (CR 602.2b, 118.3): with one untapped Mox the channel cannot be paid, so the
+# activation is refused and the card stays in hand with no life gained. Bot1 casts Mox Pearl (0) and keeps every other source in
+# hand; the only untapped source is the Mox, which makes one mana.
+
+[Bot1 Deck]
+Mox Pearl
+Sunblade Samurai
+Plains x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sunblade Samurai.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 6
