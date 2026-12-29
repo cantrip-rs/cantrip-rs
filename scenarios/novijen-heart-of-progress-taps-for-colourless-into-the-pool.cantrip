@@ -1,0 +1,41 @@
+# Novijen, Heart of Progress ({T}: Add {C}): on turn 7 Novijen is played and tapped for colourless mana alone. The pool holds exactly
+# {C}, and Novijen is tapped.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Novijen, Heart of Progress
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Novijen, Heart of Progress.Play
+Bot1.Battlefield.Novijen, Heart of Progress.Activate(Ability: {T}: Add {C}.)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Novijen, Heart of Progress.Tapped = true
+Stack.Count = 0

@@ -1,0 +1,58 @@
+# Novijen, Heart of Progress puts a counter on each creature that entered this turn, whoever controls it: Bot2's Memnite and Bot1's Grizzly
+# Bears on turn 1, when {G} alone does not pay its cost. On turn 3 only Hill Giant, new that turn, gets one.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Novijen, Heart of Progress
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Hill Giant
+Island x20
+[Bot2 Deck]
+Memnite
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Novijen, Heart of Progress.Play
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Novijen, Heart of Progress.Activate(Ability: Put a +1/+1; Cost: short)
+Bot1.Hand.Mox Sapphire.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Novijen, Heart of Progress.Activate(Ability: Put a +1/+1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Novijen, Heart of Progress.Activate(Ability: Put a +1/+1)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Novijen, Heart of Progress.Tapped = true
+Stack.Count = 0

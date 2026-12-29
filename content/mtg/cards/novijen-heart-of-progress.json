@@ -1,0 +1,5 @@
+{
+  "name": "Novijen, Heart of Progress",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{G}{U}, {T}: Put a +1/+1 counter on each creature that entered this turn."
+}
