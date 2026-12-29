@@ -1,0 +1,5 @@
+{
+  "name": "Blighted Steppe",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{3}{W}, {T}, Sacrifice this land: You gain 2 life for each creature you control."
+}
