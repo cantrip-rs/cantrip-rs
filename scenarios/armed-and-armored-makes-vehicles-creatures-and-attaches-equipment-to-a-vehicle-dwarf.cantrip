@@ -1,0 +1,74 @@
+# Armed and Armored: "Vehicles you control become artifact creatures until end of turn. Choose a Dwarf you control. Attach any
+# number of Equipment you control to it." (CR 611.2c, 701.3a.) Arcane Adaptation makes Bot1's creatures Dwarves, so the Sky Skiff,
+# once a creature, is a Dwarf beside the Dwarven Trader: Bot1 chooses it and attaches a Bone Saw and a Kite Shield (3/6). The
+# Dwarven Trader Bot2 controls can't be chosen. The Vehicle stops being a creature with the turn, and the Equipment fall off.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Arcane Adaptation
+Sky Skiff
+Dwarven Trader
+Bone Saw
+Kite Shield
+Armed and Armored
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Dwarven Trader
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dwarven Trader.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dwarven Trader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bone Saw.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Kite Shield.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Armed and Armored.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Bot2.Battlefield.Dwarven Trader)
+Bot1.Choose(Sky Skiff)
+Bot1.Choose(Bone Saw; Kite Shield)
+? Bot1.Battlefield.Sky Skiff.Power = 3
+? Bot1.Battlefield.Sky Skiff.Toughness = 6
+? Bot1.Battlefield.Sky Skiff.Types = Artifact; Creature
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sky Skiff.Types = Artifact
+Bot1.Battlefield = Arcane Adaptation; Bone Saw; Dwarven Trader; Kite Shield; Mox Pearl; Mox Ruby; Mox Sapphire; Sky Skiff

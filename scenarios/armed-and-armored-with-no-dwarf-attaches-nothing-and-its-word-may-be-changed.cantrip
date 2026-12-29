@@ -1,0 +1,67 @@
+# Armed and Armored with no Dwarf: the Sky Skiff still becomes a creature and the Bone Saw stays unattached (CR 609.3);
+# a second Skiff cast later that turn does not become one (CR 611.2c, the 2021-02-05 ruling). A second
+# one, its "Dwarf" changed to "Elf" by Artificial Evolution (CR 612.2), chooses Llanowar Elves and attaches the Saw (power 2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Llanowar Elves
+Sky Skiff
+Bone Saw
+Armed and Armored
+Sky Skiff
+Armed and Armored
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bone Saw.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Armed and Armored.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sky Skiff#1.Types = Artifact; Creature
+? Bot1.Battlefield.Sky Skiff#2.Types = Artifact
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Armed and Armored.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Armed and Armored)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Bone Saw)
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Armed and Armored",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Vehicles you control become artifact creatures until end of turn. Choose a Dwarf you control. Attach any number of Equipment you control to it."
+}
