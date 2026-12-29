@@ -1,0 +1,42 @@
+# Spirit of Malevolence: "each opponent loses 1 life and you gain 1 life" with three players. Bot1 sacrifices it to its own Innocent
+# Blood: Bot2 and Bot3 each lose 1 (20 -> 19), and Bot1 gains 1 once, not once for each opponent (20 -> 21).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Spirit of Malevolence
+Innocent Blood
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spirit of Malevolence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard = Innocent Blood; Spirit of Malevolence; Black Lotus
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 19
