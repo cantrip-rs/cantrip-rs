@@ -1,0 +1,60 @@
+# Daru Encampment's "{W}, {T}: Target Soldier creature gets +1/+1 until end of turn." (CR 602.2, 613.4c): on turn 3 Memnite, a
+# Construct, is refused, and Bot1's Icatian Lieutenant, a 1/2 Human Soldier, becomes 2/3 for the one {W} of Mox Pearl. It is
+# 1/2 again on turn 4 (CR 514.2). On turn 5 Bot2's Lieutenant is a legal target too.
+
+[Bot1 Deck]
+Daru Encampment
+Mox Pearl
+Black Lotus
+Icatian Lieutenant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Icatian Lieutenant
+Island x20
+
+[Actions]
+Bot1.Hand.Daru Encampment.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Icatian Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Icatian Lieutenant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Daru Encampment.Activate(Ability: {W}, {T}; Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Daru Encampment.Activate(Ability: {W}, {T}; Bot1.Battlefield.Icatian Lieutenant)
+? Bot1.Mana =
+? Bot1.Battlefield.Daru Encampment.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Icatian Lieutenant.Power = 2
+? Bot1.Battlefield.Icatian Lieutenant.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Icatian Lieutenant.Power = 1
+? Bot1.Battlefield.Icatian Lieutenant.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Daru Encampment.Activate(Ability: {W}, {T}; Bot2.Battlefield.Icatian Lieutenant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Icatian Lieutenant.Power = 2
+Bot2.Battlefield.Icatian Lieutenant.Toughness = 3
+Bot1.Battlefield.Icatian Lieutenant.Power = 1
+Bot1.Battlefield.Icatian Lieutenant.Toughness = 2

@@ -1,0 +1,30 @@
+# Daru Encampment's pump costs {W} (CR 118.3): with a Soldier to target and only Mox Ruby's {R} in the pool it is refused, and
+# the Encampment stays untapped.
+
+[Bot1 Deck]
+Daru Encampment
+Mox Ruby
+Black Lotus
+Icatian Lieutenant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Daru Encampment.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Icatian Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Daru Encampment.Activate(Ability: {W}, {T}; Bot1.Battlefield.Icatian Lieutenant; Cost: short)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Daru Encampment.Tapped = false
+Bot1.Battlefield.Icatian Lieutenant.Power = 1
