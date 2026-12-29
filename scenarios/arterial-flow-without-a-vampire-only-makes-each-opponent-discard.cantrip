@@ -1,0 +1,28 @@
+# Arterial Flow with no Vampire on the battlefield: "Each opponent discards two cards." The second sentence does nothing, so Bot2
+# discards two (7 down to 5) and keeps its life at 20; Bot1 stays at 20. Bot1 casts it on turn 1 with the mana from Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Arterial Flow
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Arterial Flow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+? Stack.Count = 0
+? Bot2.Hand.Count = 5
+? Bot2.Life = 20
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Hand.Count = 5
