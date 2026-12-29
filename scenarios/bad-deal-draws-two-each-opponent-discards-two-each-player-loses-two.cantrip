@@ -1,0 +1,50 @@
+# Bad Deal cast on turn 1 for six mana (Black Lotus, Mox Jet, Mox Pearl and Swamp): Bot1 draws two, Bot2 chooses two cards to discard
+# (Mountain and Forest), and each player loses 2 life. Bot1's hand is the two Islands it kept plus the two drawn cards.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Pearl
+Bad Deal
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Mountain
+Forest
+Plains
+Island
+Swamp
+Mountain
+Island
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bad Deal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mountain; Forest)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Stack.Count = 0

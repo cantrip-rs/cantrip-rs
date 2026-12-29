@@ -1,0 +1,6 @@
+{
+  "name": "Bad Deal",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "You draw two cards and each opponent discards two cards. Each player loses 2 life."
+}

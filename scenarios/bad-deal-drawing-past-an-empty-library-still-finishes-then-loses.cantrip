@@ -1,0 +1,44 @@
+# Bad Deal with one card in Bot1's library: Bot1 draws it and then can't draw. A player loses for that only the next time state-based
+# actions are checked, once the spell has resolved (CR 704.3, 704.5b): Bot2 still discards two cards, each player still loses 2 life, and
+# then Bot1 loses the game.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Bad Deal
+Swamp
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bad Deal.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+Bot2.Choose(Island; Island)
+
+[Expect]
+Stack.Count = 0
+Result = Bot2 won
+Bot2.Graveyard = Island; Island
+Bot1.Life = 18
+Bot2.Life = 18
