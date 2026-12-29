@@ -1,0 +1,34 @@
+# Tangled Florahedron, creature side: "{T}: Add {G}." (CR 605.1a, 712.8). Cast on turn 3 for {1}{G} paid by two Forests; it is no longer summoning
+# sick on turn 5 and taps for green.
+
+[Bot1 Deck]
+Forest
+Forest
+Tangled Florahedron
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Tangled Florahedron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tangled Florahedron.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Tangled Florahedron.Tapped = true
+Bot1.Life = 20

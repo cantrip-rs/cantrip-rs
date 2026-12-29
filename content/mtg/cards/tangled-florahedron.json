@@ -1,0 +1,14 @@
+{
+  "name": "Tangled Florahedron",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elemental",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G}.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Tangled Vale",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {G}."
+  }
+}
