@@ -1,0 +1,8 @@
+{
+  "name": "Arc Mage",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Spellshaper",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{R}, {T}, Discard a card: This creature deals 2 damage divided as you choose among one or two targets."
+}
