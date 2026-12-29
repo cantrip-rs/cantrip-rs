@@ -1,0 +1,36 @@
+# Foe-liage: Bot1 casts it on turn 1 with Black Lotus (green) and Mox Emerald, then plays an Island that same turn. The land enters
+# during Bot1's turn, so the trigger puts one +1/+1 counter on Foe-liage: a 4/4 (CR 603.2, 122.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Foe-liage
+Island
+Forest
+Island x20
+[Bot2 Deck]
+Forest
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Foe-liage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Foe-liage.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Foe-liage.Power = 4
+Bot1.Battlefield.Foe-liage.Toughness = 4

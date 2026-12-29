@@ -1,0 +1,62 @@
+# Foe-liage: "a land enters during your turn" is any player's land, however it enters. On turn 3 Bot1's Path to Exile exiles Bot2's
+# Memnite and Bot2 puts an Island onto the battlefield tapped: Foe-liage gets a counter. Bot2's own Path on turn 4 gives Bot1 an Island on
+# Bot2's turn: no counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Foe-liage
+Path to Exile
+Memnite
+Island x16
+
+[Bot2 Deck]
+Memnite
+Path to Exile
+Mox Pearl
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Foe-liage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Path to Exile.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot2.Search(Island)
+? Bot2.Battlefield.Island.Tapped = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Foe-liage.Counters.PlusOnePlusOne = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Path to Exile.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Island)
+? Bot1.Battlefield.Island.Tapped = true
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Foe-liage.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Foe-liage.Power = 4
