@@ -1,0 +1,58 @@
+# Filigree Racer, "target instant or sorcery card in your graveyard gains jump-start until end of turn": Bot1 gives it to Lightning Bolt
+# on turn 3 and to Shock on turn 5. On turn 5 the Bolt has it no more and can't be cast, though Bot1 has {R} and an Island to discard;
+# Shock is cast for them.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Lightning Bolt
+Shock
+Memnite
+Filigree Racer
+Island x21
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Filigree Racer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Filigree Racer.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+[Bot1.BeginCombat]
+Bot1.Attack(Filigree Racer > Bot2)
+Bot1.Accept
+Bot1.Target(Lightning Bolt)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Filigree Racer.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+[Bot1.BeginCombat]
+Bot1.Attack(Filigree Racer > Bot2)
+Bot1.Accept
+Bot1.Target(Shock)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Graveyard.Shock.Cast(Bot2)
+Bot1.Choose(Island)
+[T5 Bot1.End]
+
+[Expect]
+Bot2.Life = 3
+Exile = Shock
