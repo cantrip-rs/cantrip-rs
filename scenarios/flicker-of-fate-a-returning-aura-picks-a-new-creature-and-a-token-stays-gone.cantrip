@@ -1,0 +1,66 @@
+# Bot1 flickers its own Pacifism: it returns and Bot1 chooses what it enchants now (CR 303.4f) - the Ornithopter, not the
+# Memnite it left. A second Flicker of Fate exiles a Soldier token, which doesn't come back (CR 111.7). Neither a land nor a
+# noncreature artifact can be targeted.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: hand 9
+
+[Bot1 Deck]
+Gleemox x8
+Island
+Ornithopter
+Fountain of Youth
+Pacifism
+Flicker of Fate x2
+Raise the Alarm
+Island x30
+
+[Bot2 Deck]
+Memnite
+Forest x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Fountain of Youth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Flicker of Fate.Cast(Bot1.Battlefield.Island)
+! Bot1.Hand.Flicker of Fate.Cast(Bot1.Battlefield.Fountain of Youth)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Flicker of Fate.Cast(Bot1.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Bot1.Battlefield.Pacifism.AttachedTo = Ornithopter
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Flicker of Fate.Cast(Bot1.Battlefield.Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pacifism.AttachedTo = Ornithopter
+Bot1.Battlefield.Soldier Token.Power = 1
+Exile =

@@ -1,0 +1,6 @@
+{
+  "name": "Flicker of Fate",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature or enchantment, then return it to the battlefield under its owner's control."
+}
