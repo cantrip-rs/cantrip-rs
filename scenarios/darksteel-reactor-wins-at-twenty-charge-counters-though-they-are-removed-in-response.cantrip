@@ -1,0 +1,130 @@
+# Darksteel Reactor with two Doubling Seasons gets four charge counters an upkeep. Bot2's Disenchant cannot destroy it
+# (indestructible). Turn 7 Bot1 declines, then 16 counters after turn 15. Bot2 destroys a Doubling Season on turn 16 and the other
+# on turn 18: 19 counters on turn 19, no win. At turn 21's upkeep it reaches 20: the state trigger waits on the stack, only once,
+# and Bot2 removes every counter with Vampire Hexmage in response; the ability has no intervening "if", so Bot1 still wins.
+
+[Bot1 Deck]
+Doubling Season
+Doubling Season
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Forest
+Darksteel Reactor
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Vampire Hexmage
+Disenchant
+Plains x10
+Disenchant
+Disenchant
+Plains x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Hexmage.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Darksteel Reactor.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Darksteel Reactor)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Darksteel Reactor.Types = Artifact
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T10 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T11 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T13 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T15 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Darksteel Reactor.Counters.Charge = 16
+[T16 Bot2.Main1]
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Disenchant.Cast(Doubling Season#1)
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T18 Bot2.Main1]
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Disenchant.Cast(Doubling Season)
+Bot2.Pass
+Bot1.Pass
+[T19 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Darksteel Reactor.Counters.Charge = 19
+? Stack.Count = 0
+[T21 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Darksteel Reactor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won

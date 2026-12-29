@@ -1,0 +1,9 @@
+{
+  "name": "Darksteel Reactor",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\nAt the beginning of your upkeep, you may put a charge counter on this artifact.\nWhen this artifact has twenty or more charge counters on it, you win the game.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
