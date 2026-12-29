@@ -1,0 +1,8 @@
+{
+  "name": "Seton, Krosan Protector",
+  "manaCost": "{G}{G}{G}",
+  "type": "Legendary Creature — Centaur Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Tap an untapped Druid you control: Add {G}."
+}
