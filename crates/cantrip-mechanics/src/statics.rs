@@ -1970,6 +1970,19 @@ pub fn creature_spells_you_cast_have_convoke(q: &dyn Query, source: ObjectId, ca
     }
 }
 
+/// "As long as you control your commander" (CR 903.3d, 613.1) for a lieutenant's static ability: a permanent on the battlefield
+/// that is a commander (`Obj::commander`), owned by the source's controller and controlled by them as the layers have it so far.
+/// Another player's commander doesn't count, nor yours under another player's control; one of two is enough (the lieutenant
+/// rulings). `commander::you_control_your_commander` is the same question asked of a resolving ability. Skyhunter Strike Force
+/// and Angelic Field Marshal print it.
+pub fn you_control_your_commander_in_layers(q: &dyn LayerQuery, source: ObjectId) -> bool {
+    let you = q.controller(source);
+    q.state().battlefield().iter().any(|&id| {
+        let obj = q.state().obj(id);
+        obj.commander && obj.owner == you && q.controller(id) == you
+    })
+}
+
 /// "Commander creatures you own" (CR 903.3, 108.3, 613.1f) as `StaticDef::affects`: a commander that the earlier layers left a creature,
 /// whoever controls it. Popular Entertainer and Shameless Charlatan print it.
 pub fn commander_creatures_you_own(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
