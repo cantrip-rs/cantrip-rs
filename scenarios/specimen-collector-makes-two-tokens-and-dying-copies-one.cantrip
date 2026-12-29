@@ -1,0 +1,61 @@
+# Specimen Collector: a green 1/1 Squirrel and a blue 0/3 Crab as it enters. Sacrificed to Viscera Seer, it copies a token
+# Bot1 controls: not Bot2's Goblin Token, nor Memnite, which is no token (CR 115.1). The copy is a Crab like the first (CR
+# 707.2).
+
+[Bot1 Deck]
+Mox Jet
+Viscera Seer
+Memnite
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Specimen Collector
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Specimen Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Token.Power = 1
+? Bot1.Battlefield.Squirrel Token.Toughness = 1
+? Bot1.Battlefield.Squirrel Token.Colors = Green
+? Bot1.Battlefield.Crab Token.Power = 0
+? Bot1.Battlefield.Crab Token.Toughness = 3
+? Bot1.Battlefield.Crab Token.Colors = Blue
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Specimen Collector)
+! Bot1.Target(Goblin Token#1)
+! Bot1.Target(Memnite)
+Bot1.Target(Crab Token)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crab Token#2.Toughness = 3
+Bot1.Battlefield.Crab Token#2.Colors = Blue
+Bot1.Battlefield.Squirrel Token#2 = (absent)
