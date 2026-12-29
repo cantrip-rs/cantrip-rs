@@ -1,0 +1,11 @@
+{
+  "name": "Windrider Eel",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Fish",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nLandfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
