@@ -1,0 +1,59 @@
+# Erratic Portal on Bot2's Grizzly Bears after Harmless Offering gave them to Bot1: "its controller" is Bot1, who is asked for {1} and
+# declines, and the Bears go to the hand of their owner, Bot2 (CR 400.3, 118.12a).
+
+[Bot1 Deck]
+Gleemox x5
+Erratic Portal
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Grizzly Bears
+Harmless Offering
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Erratic Portal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Harmless Offering.Cast
+Bot2.Target(Bot1)
+Bot2.Target(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Erratic Portal.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Hand.Grizzly Bears.Colors = Green

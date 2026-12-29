@@ -1,0 +1,53 @@
+# Erratic Portal: Bot2 pays {1} from an untapped Forest, so its Grizzly Bears stay on the battlefield (CR 118.12a). On turn 7, with all
+# its lands tapped, Bot1 can't pay the {1} of the ability itself.
+
+[Bot1 Deck]
+Island
+Erratic Portal
+Island x18
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Erratic Portal.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Erratic Portal.Activate(Bot2.Battlefield.Grizzly Bears; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Erratic Portal.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.PayCost
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Erratic Portal.Tapped = true
