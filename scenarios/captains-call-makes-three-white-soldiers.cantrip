@@ -1,0 +1,39 @@
+# Pay exactly {3}{W}. All three Soldiers belong to the caster (CR 111.2, 701.7a).
+# With that mana floating, the sorcery must wait for Ornithopter to resolve (CR 307.1).
+[Bot1 Deck]
+Plains
+Black Lotus
+Captain's Call
+Ornithopter
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Hand.Captain's Call.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Captain's Call.Cast
+? Bot1.Mana =
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Ornithopter; Soldier Token; Soldier Token; Soldier Token
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#1.Toughness = 1
+Bot1.Battlefield.Soldier Token#1.Colors = White
+Bot1.Battlefield.Soldier Token#1.Subtypes = Soldier
+Bot1.Battlefield.Soldier Token#1.Token = true
+Bot1.Battlefield.Soldier Token#2.Token = true
+Bot1.Battlefield.Soldier Token#3.Token = true
+Bot1.Graveyard = Captain's Call; Black Lotus
+Bot2.Battlefield.Count = 0
