@@ -1,0 +1,43 @@
+# Certain Death: "Destroy target creature. Its controller loses 2 life and you gain 2 life." A Mox is no creature and is refused. Bot2's
+# Vashta Nerada is indestructible and stays, but the life change does not depend on the destruction: Bot2 20 -> 18, Bot1 20 -> 22.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Certain Death
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Vashta Nerada
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vashta Nerada.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Certain Death.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Certain Death.Cast(Bot2.Battlefield.Vashta Nerada)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot2.Battlefield = Vashta Nerada
