@@ -1,0 +1,60 @@
+# "Counter target spell. Return target permanent to its owner's hand." (CR 115.1a, 400.3): the permanent may be one you control.
+# On turn 6 Bot2 Bolts Bot1, and Bot1 answers with Lost in the Mist paid by three Plains and two Mox Sapphires, returning its own
+# Mox Sapphire to its hand. The Bolt is countered; Bot1 keeps its 20 life and now holds the Mox with its 4 other cards.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Sapphire
+Lost in the Mist
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Lost in the Mist.Cast
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Target(Mox Sapphire#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Lost in the Mist
+Bot2.Graveyard = Lightning Bolt
