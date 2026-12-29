@@ -1,0 +1,45 @@
+# Rats of Rath: "{B}: Destroy target artifact, creature, or land you control." On turn three Bot1 has Mox Jet's {B} ready, and the opponent's Mox Ruby
+# is refused as a target because Bot1 does not control it; the Swamp Bot1 controls is the legal target (CR 115.1, 602.2, 701.8a).
+
+[Bot1 Deck]
+Rats of Rath
+Mox Jet
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rats of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Rats of Rath.Activate(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Rats of Rath.Activate(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Rats of Rath
+Bot1.Graveyard = Swamp
+Bot2.Battlefield = Mox Ruby
