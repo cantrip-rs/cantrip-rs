@@ -1,0 +1,11 @@
+{
+  "name": "Aeronaut Cavalry",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, put a +1/+1 counter on another target Soldier you control.",
+  "keywords": [
+    "Flying"
+  ]
+}
