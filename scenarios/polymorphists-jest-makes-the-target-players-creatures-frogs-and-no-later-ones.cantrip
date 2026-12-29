@@ -1,0 +1,73 @@
+# Polymorphist's Jest (CR 611.2c, 613): Bot2's creatures lose flying and vigilance and become blue 1/1 Frogs, the artifact
+# Memnite staying an artifact; its Glorious Anthem still adds +1/+1. Bot1's Grizzly Bears is not affected, nor is the Memnite
+# that enters after the spell resolves. Everything ends at the cleanup step.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Polymorphist's Jest
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Black Lotus
+Black Lotus
+Serra Angel
+Glorious Anthem
+Memnite
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Polymorphist's Jest.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Serra Angel.Power = 2
+? Bot2.Battlefield.Serra Angel.Toughness = 2
+? Bot2.Battlefield.Serra Angel.Colors = Blue
+? Bot2.Battlefield.Serra Angel.Subtypes = Frog
+? Bot2.Battlefield.Serra Angel.Keywords = (absent)
+? Bot2.Battlefield.Memnite#1.Types = Artifact; Creature
+? Bot2.Battlefield.Memnite#1.Subtypes = Frog
+? Bot2.Battlefield.Memnite#2.Subtypes = Construct
+? Bot2.Battlefield.Memnite#2.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Colors = Green
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Serra Angel.Power = 5
+Bot2.Battlefield.Serra Angel.Colors = White
+Bot2.Battlefield.Serra Angel.Keywords = Flying; Vigilance
