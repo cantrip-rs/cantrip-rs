@@ -1,0 +1,8 @@
+{
+  "name": "Oran-Rief Survivalist",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Warrior Ally",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter on this creature."
+}
