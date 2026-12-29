@@ -1,0 +1,31 @@
+# With two opponents Bot1 gains 6. Its own gain of energy came from Tune the Narrative.
+
+[Bot1 Deck]
+Mox Jet
+Gonti's Machinations
+Mox Sapphire
+Tune the Narrative
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gonti's Machinations.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Battlefield.Gonti's Machinations.Activate
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Energy = 0
