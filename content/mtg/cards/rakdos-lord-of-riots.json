@@ -1,0 +1,12 @@
+{
+  "name": "Rakdos, Lord of Riots",
+  "manaCost": "{B}{B}{R}{R}",
+  "type": "Legendary Creature — Demon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "You can't cast Rakdos unless an opponent lost life this turn.\nFlying, trample\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
