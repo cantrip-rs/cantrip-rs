@@ -1,0 +1,40 @@
+# Essence Capture {U}{U}: "Counter target creature spell. Put a +1/+1 counter on up to one target creature you control."
+# Bot2's Allosaurus Shepherd can't be countered (CR 101.2), and Bot1's Memnite still gets the counter: 2/2. The Shepherd
+# resolves beside Bot2's Forest.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Essence Capture
+Island x23
+
+[Bot2 Deck]
+Forest
+Allosaurus Shepherd
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Allosaurus Shepherd.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Essence Capture.Cast
+Bot1.Target(Stack.Allosaurus Shepherd)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Battlefield.Count = 2

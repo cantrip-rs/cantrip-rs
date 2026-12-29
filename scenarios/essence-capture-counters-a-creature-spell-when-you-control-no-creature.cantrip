@@ -1,0 +1,36 @@
+# Essence Capture {U}{U} with no creature of its controller's own: "up to one" target creature you control is none, so only the
+# creature spell is countered. Bot2 casts Ceta Disciple on turn 2; Bot1 pays {U}{U} with Island and Mox Sapphire and counters it.
+
+[Bot1 Deck]
+Mox Sapphire
+Essence Capture
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Ceta Disciple
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ceta Disciple.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Essence Capture.Cast
+Bot1.Target(Stack.Ceta Disciple)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ceta Disciple
+Bot1.Graveyard = Essence Capture

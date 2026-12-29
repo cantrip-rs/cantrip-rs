@@ -1,0 +1,42 @@
+# Essence Capture: "Counter target creature spell. Put a +1/+1 counter on up to one target creature you control." Bot2
+# answers it with a Lightning Bolt on Bot1's Memnite. One target is still legal, so Essence Capture resolves and counters
+# Ornithopter (CR 608.2b).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Essence Capture
+Island x23
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Essence Capture.Cast
+Bot1.Target(Stack.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter; Lightning Bolt
+Bot2.Battlefield.Count = 1
+Bot1.Graveyard = Essence Capture; Memnite
