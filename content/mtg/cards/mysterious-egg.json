@@ -1,0 +1,8 @@
+{
+  "name": "Mysterious Egg",
+  "manaCost": "{1}",
+  "type": "Creature — Egg",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Whenever this creature mutates, put a +1/+1 counter on it."
+}

@@ -1,0 +1,21 @@
+# Mysterious Egg cast for {1} and never mutated: it is a 0/2 with no counter, since "Whenever this creature mutates" never fires (CR 702.140d).
+
+[Bot1 Deck]
+Mox Pearl
+Mysterious Egg
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mysterious Egg.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mysterious Egg.Power = 0
+Bot1.Battlefield.Mysterious Egg.Toughness = 2
+Bot1.Battlefield.Mysterious Egg.Counters.PlusOnePlusOne = (absent)
