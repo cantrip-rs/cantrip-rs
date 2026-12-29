@@ -1,0 +1,8 @@
+{
+  "name": "Queza, Augur of Agonies",
+  "manaCost": "{1}{W}{U}{B}",
+  "type": "Legendary Creature — Octopus Advisor",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Whenever you draw a card, target opponent loses 1 life and you gain 1 life."
+}
