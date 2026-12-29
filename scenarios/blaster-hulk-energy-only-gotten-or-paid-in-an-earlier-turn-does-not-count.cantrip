@@ -1,0 +1,86 @@
+# On turn 1 Bot1 pays three energy. On turn 3 that no longer counts, and the two energy of Tune the Narrative are gotten, not paid: on turn 5, seven
+# mana are one short. That turn Bot1 also lost two rad counters, which are no energy, and Bot2 paid three energy, which Bot1 did not.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Galvanic Discharge
+Mox Sapphire
+Tune the Narrative
+Mountain
+Blaster Hulk
+Black Lotus
+Black Lotus
+Island
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Feral Ghoul
+Mox Ruby
+Memnite
+Shock
+Galvanic Discharge
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Galvanic Discharge.Cast(Bot1.Battlefield.Memnite)
+Bot1.Number(3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Feral Ghoul.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Blaster Hulk.Cast(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Feral Ghoul)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Rad = 2
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Number(3)
+? Bot2.Energy = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Blaster Hulk.Cast(Mana: short)
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Life = 18
+Bot1.Hand = Blaster Hulk
