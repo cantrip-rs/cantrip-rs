@@ -1,0 +1,8 @@
+{
+  "name": "Infernal Pet",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Imp",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast your second spell each turn, put a +1/+1 counter on this creature and it gains flying until end of turn."
+}
