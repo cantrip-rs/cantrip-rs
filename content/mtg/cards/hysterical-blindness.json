@@ -1,0 +1,6 @@
+{
+  "name": "Hysterical Blindness",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Creatures your opponents control get -4/-0 until end of turn."
+}
