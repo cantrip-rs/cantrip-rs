@@ -1,0 +1,72 @@
+# Erebos, God of the Dead is not a creature while devotion to black is below five (CR 700.5, 613.1d). Black devotion here is four:
+# Erebos {3}{B} (1, paid with Black Lotus and a Swamp on turn 1), Blood Pet {B} (1, turn 3) and Vampire Nighthawk {1}{B}{B} (2, turn 5).
+# Llanowar Elves {G} (turn 7) adds one green pip, so black plus green is five, and Erebos must still be an Enchantment: only black counts.
+# Bot2 has only Islands and does nothing.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Erebos, God of the Dead
+Blood Pet
+Vampire Nighthawk
+Forest
+Swamp
+Swamp
+Llanowar Elves
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Erebos, God of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Erebos, God of the Dead.Types = Enchantment
+Bot1.Battlefield.Erebos, God of the Dead.Power = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Vampire Nighthawk.Power = 2
+Bot1.Hand.Count = 1
+Bot2.Life = 20
