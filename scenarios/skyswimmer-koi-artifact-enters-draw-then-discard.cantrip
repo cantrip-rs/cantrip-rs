@@ -1,0 +1,50 @@
+# Skyswimmer Koi ({3}{U}, 3/3 Flying): "Whenever an artifact you control enters, you may draw a card. If you do, discard a card." Turn 1
+# Bot1 casts Skyswimmer Koi with four mana (Mox Sapphire, Island, Mox Pearl, Mox Jet), then Ornithopter. Bot1 accepts, draws Plains and
+# discards it. Hand Grizzly Bears; the Plains is in the graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Skyswimmer Koi
+Ornithopter
+Grizzly Bears
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skyswimmer Koi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Plains)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Hand = Grizzly Bears
+Bot1.Graveyard = Plains
+Bot1.Battlefield.Skyswimmer Koi.Power = 3
