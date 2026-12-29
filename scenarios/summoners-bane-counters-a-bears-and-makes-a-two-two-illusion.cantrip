@@ -1,0 +1,49 @@
+# "Counter target creature spell. Create a 2/2 blue Illusion creature token." (CR 701.6a, 111.1): on turn 4 Bot2 casts Grizzly Bears, and
+# Bot1 counters it with Summoner's Bane paid by two Islands and two Moxen. The Bears go to Bot2's graveyard, and Bot1 gets a 2/2 Illusion.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Summoner's Bane
+Island
+Island x25
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest
+Forest x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Summoner's Bane.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Illusion Token.Power = 2
+? Bot1.Battlefield.Illusion Token.Toughness = 2
+? Bot1.Battlefield.Illusion Token.Colors = Blue
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Grizzly Bears

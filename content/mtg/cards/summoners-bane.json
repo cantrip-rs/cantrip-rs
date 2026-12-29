@@ -1,0 +1,6 @@
+{
+  "name": "Summoner's Bane",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature spell. Create a 2/2 blue Illusion creature token."
+}
