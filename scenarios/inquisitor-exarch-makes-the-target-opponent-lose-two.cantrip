@@ -1,0 +1,38 @@
+# Inquisitor Exarch's enters trigger chooses the second mode, "Target opponent loses 2 life", and targets Bot3 in a three-player game:
+# Bot3 goes 20 -> 18, while Bot1, who is refused as its own target, and Bot2 are not touched (20 each). Bot1 pays {W}{W} with two Plains on turn 3.
+
+[Bot1 Deck]
+Plains x2
+Inquisitor Exarch
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Inquisitor Exarch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Target opponent loses 2 life.)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 18

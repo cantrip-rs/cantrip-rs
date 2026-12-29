@@ -1,0 +1,8 @@
+{
+  "name": "Inquisitor Exarch",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Phyrexian Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, choose one —\n• You gain 2 life.\n• Target opponent loses 2 life."
+}
