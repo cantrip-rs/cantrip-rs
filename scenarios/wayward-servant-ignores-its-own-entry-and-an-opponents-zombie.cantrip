@@ -1,0 +1,37 @@
+# Wayward Servant: its own entry is not "another" Zombie, and a Zombie Bot2 casts is not one Bot1 controls. Bot1 casts Wayward Servant on
+# turn 1 (Black Lotus pays {W}, the Swamp pays {B}): no trigger, Bot1 stays on 20. Bot2 casts Carrion Feeder on turn 2: Bot2's Zombie
+# doesn't trigger Bot1's Servant, so both stay on 20.
+
+[Bot1 Deck]
+Black Lotus
+Wayward Servant
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Carrion Feeder
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Wayward Servant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Hand.Carrion Feeder.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
