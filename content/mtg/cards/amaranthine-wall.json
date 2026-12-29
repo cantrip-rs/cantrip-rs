@@ -1,0 +1,11 @@
+{
+  "name": "Amaranthine Wall",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Wall",
+  "power": 0,
+  "toughness": 6,
+  "oracleText": "Defender\n{2}: This creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "keywords": [
+    "Defender"
+  ]
+}
