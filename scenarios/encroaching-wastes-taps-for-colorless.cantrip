@@ -1,0 +1,16 @@
+# Encroaching Wastes: "{T}: Add {C}."
+
+[Bot1 Deck]
+Encroaching Wastes
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Encroaching Wastes.Play
+Bot1.Battlefield.Encroaching Wastes.Activate(Ability: {T}: Add {C})
+
+[Expect]
+Bot1.Battlefield.Encroaching Wastes.Tapped = true
+Bot1.Mana = {C}

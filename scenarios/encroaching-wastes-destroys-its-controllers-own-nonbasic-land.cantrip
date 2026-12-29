@@ -1,0 +1,40 @@
+# Encroaching Wastes: the target may be a nonbasic land its own controller controls. Bot1's own Bazaar of Baghdad is destroyed
+# and Encroaching Wastes is sacrificed for the {4}, paid exactly from four floated mana.
+
+[Bot1 Deck]
+Forest
+Plains
+Swamp
+Mountain
+Encroaching Wastes
+Bazaar of Baghdad
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Encroaching Wastes.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Bazaar of Baghdad.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Encroaching Wastes.Activate(Ability: Destroy; Bot1.Battlefield.Bazaar of Baghdad)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Bazaar of Baghdad; Encroaching Wastes
+Bot1.Battlefield = Forest; Plains; Swamp; Mountain

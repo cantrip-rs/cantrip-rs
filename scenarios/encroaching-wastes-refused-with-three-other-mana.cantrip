@@ -1,0 +1,33 @@
+# Encroaching Wastes: "{4}, {T}, Sacrifice this land" with only three other mana sources floated (Forest, Plains, Swamp) is refused:
+# one too few for the {4}. Bot2's Bazaar of Baghdad is a legal target, so only the cost refuses the ability.
+
+[Bot1 Deck]
+Forest
+Plains
+Swamp
+Encroaching Wastes
+Island x16
+
+[Bot2 Deck]
+Bazaar of Baghdad
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Bazaar of Baghdad.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Encroaching Wastes.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Encroaching Wastes.Activate(Ability: Destroy; Bot2.Battlefield.Bazaar of Baghdad; Mana: short)
+
+[Expect]
+Bot1.Battlefield = Forest; Plains; Swamp; Encroaching Wastes
+Bot1.Battlefield.Encroaching Wastes.Tapped = false
+Bot2.Battlefield = Bazaar of Baghdad
