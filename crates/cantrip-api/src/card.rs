@@ -4878,6 +4878,11 @@ pub enum PlayRule {
     /// time of their own (`Game::additional_votes`, read by `cantrip_mechanics::vote`). Several add up. Tivit, Seller of
     /// Secrets prints it.
     AdditionalVotes(u8),
+    /// "Your devotion to each color and each combination of colors is increased by [N]" (CR 700.5): added once to each count of its
+    /// controller's devotion, to one color or to several. `cantrip_mechanics::devotion` reads it from the permanent's own text, not
+    /// among the play rules that apply: devotion is worked out before the effects of layers 4 to 7 (CR 700.5a), so an effect that takes
+    /// the permanent's abilities away takes nothing off the count. Altar of the Pantheon prints it.
+    DevotionIncreased(u8),
     /// "You may look at face-down creatures [your opponents control / you don't control] any time" (CR 708.5): the rule's
     /// controller may look at the face-down permanents on the battlefield the predicate passes, asked with the rule's
     /// source/controller and the permanent. Its face is theirs to see while the rule applies - and only then, so one that
