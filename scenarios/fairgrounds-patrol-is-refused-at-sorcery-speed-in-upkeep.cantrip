@@ -1,0 +1,38 @@
+# "Activate only as a sorcery" (CR 602.5d): on Bot1's turn 3 upkeep Mox Pearl and Mox Ruby are untapped and pay {1}{W}, so only
+# the timing refuses the graveyard activation. Shock kills the Patrol on turn 2; no Thopter is made.
+
+[Bot1 Deck]
+Fairgrounds Patrol
+Mox Pearl
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Shock
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fairgrounds Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Fairgrounds Patrol)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Graveyard.Fairgrounds Patrol.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Fairgrounds Patrol
+Exile =
+Bot1.Battlefield = Mox Pearl; Mox Ruby
+Stack.Count = 0
