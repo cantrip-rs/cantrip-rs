@@ -1,0 +1,72 @@
+# Katsumasa: in your upkeep, counters on noncreature artifacts, the opponent's Mox among them (an artifact creature can't
+# be targeted): two, then three, never four. Its ability makes a Vehicle a creature that keeps its printed 3/3 and a Mox a 1/1
+# flier with its counters on top, until end of turn (CR 205.1b, 613.4b); the opponent's Mox can't be animated.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Katsumasa, the Animator
+Smuggler's Copter
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Ornithopter
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Katsumasa, the Animator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Target(Ornithopter)
+Bot1.Target(Mox Sapphire; Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+[T5 Bot1.Upkeep]
+! Bot1.Target(Mox Sapphire; Mox Ruby; Mox Jet; Smuggler's Copter)
+Bot1.Target(Mox Sapphire; Mox Ruby; Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Katsumasa, the Animator.Activate(Mox Ruby)
+Bot1.Battlefield.Katsumasa, the Animator.Activate(Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Power = 4
+? Bot1.Battlefield.Smuggler's Copter.Keywords = Flying
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Katsumasa, the Animator.Activate(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Keywords = Flying
+? Bot1.Battlefield.Mox Sapphire.Power = 3
+? Bot1.Battlefield.Mox Sapphire.Types = Artifact; Creature
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mox Sapphire.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Mox Ruby.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Sapphire.Power = (absent)
+Bot1.Battlefield.Mox Sapphire.Keywords = (absent)
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
