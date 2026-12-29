@@ -1,0 +1,11 @@
+{
+  "name": "Meria's Outrider",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Elf Archer",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Reach\nDomain — When this creature enters, it deals damage to each opponent equal to the number of basic land types among lands you control.",
+  "keywords": [
+    "Reach"
+  ]
+}
