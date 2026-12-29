@@ -1,0 +1,66 @@
+# Summon: Esper Valigarmanda: chapter I exiles an instant or sorcery card from each graveyard (Bot1's Lightning Bolt, Bot2's
+# Ancestral Recall), not the Black Lotus there. Chapter II adds {R}{R} and casts the Recall with red mana; at III Bot1 casts nothing
+# and keeps the {R}{R}{R}; IV adds {R}{R}{R}{R} and casts the Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Summon: Esper Valigarmanda
+Island x16
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Summon: Esper Valigarmanda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Ancestral Recall)
+? Exile = Lightning Bolt; Ancestral Recall
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ancestral Recall)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Mana = {R}{R}{R}
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+? Bot1.Mana = {R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
