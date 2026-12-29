@@ -1,0 +1,93 @@
+# Killian, Ink Duelist: spells you cast that target a creature cost {2} less, generic only. Bot1's Lightning Strike at Grizzly
+# Bears is paid with {R} alone; at a player it takes {1}{R}, both Moxen; Pacifism, an Aura spell, costs {W}; Arc Trail ({1}{R})
+# at Bot2 and a creature costs {R}, one creature among the targets being enough. Bot2's Strike at Killian takes the full {1}{R}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Killian, Ink Duelist
+Mox Ruby
+Lightning Strike
+Pacifism
+Mox Pearl
+Lightning Strike
+Arc Trail
+Forest x19
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Strike
+Black Lotus
+Grizzly Bears
+Black Lotus
+Black Lotus
+Hill Giant
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Killian, Ink Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Killian, Ink Duelist.Keywords = Lifelink; Menace
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Strike#1.Cast(Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacifism.Cast(Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arc Trail.Cast(Looks: unpayable)
+Bot1.Target(Bot2)
+Bot1.Target(Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest#1.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Strike.Cast(Killian, Ink Duelist)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15

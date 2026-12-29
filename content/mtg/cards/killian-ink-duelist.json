@@ -1,0 +1,12 @@
+{
+  "name": "Killian, Ink Duelist",
+  "manaCost": "{W}{B}",
+  "type": "Legendary Creature — Human Warlock",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Lifelink\nMenace (This creature can't be blocked except by two or more creatures.)\nSpells you cast that target a creature cost {2} less to cast.",
+  "keywords": [
+    "Lifelink",
+    "Menace"
+  ]
+}
