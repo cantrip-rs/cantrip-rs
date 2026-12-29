@@ -1,0 +1,39 @@
+# Delay on Magic Missile, which can't be countered: the Missile is not countered this way, so it gets no time counters and
+# resolves, dealing its 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Delay
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Magic Missile
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Magic Missile.Cast
+Bot2.Divide(Bot1: 3)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Delay.Cast(Stack.Magic Missile)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Exile =
+Bot2.Graveyard = Magic Missile; Black Lotus

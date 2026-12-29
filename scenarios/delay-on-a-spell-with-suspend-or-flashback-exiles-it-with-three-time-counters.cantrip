@@ -1,0 +1,69 @@
+# Delay on Rift Bolt, which has suspend already: it gains no second one, so one counter comes off at Bot2's upkeep, not two. Delay on
+# Think Twice cast with flashback: Delay's effect exiles it, not flashback's (the ruling), so it has three time counters, and
+# its own suspend takes one off.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Delay
+Delay
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Rift Bolt
+Mox Sapphire
+Mox Jet
+Think Twice
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Rift Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Delay#1.Cast(Stack.Rift Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Rift Bolt.Counters.Time = 3
+[T4 Bot2.Main1]
+? Bot2.Exile.Rift Bolt.Counters.Time = 2
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Think Twice.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Delay.Cast(Stack.Think Twice)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Think Twice.Counters.Time = 3
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Exile.Rift Bolt.Counters.Time = 1
+Bot2.Exile.Think Twice.Counters.Time = 2
+Bot1.Life = 20
