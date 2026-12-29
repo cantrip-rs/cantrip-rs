@@ -1,0 +1,60 @@
+# Jiwari, the Earth Aflame, battlefield: X = 2 against Bot2's Phyrexian Walker (0/3, no flying). The Walker takes exactly 2
+# damage and survives (CR 107.3, 120.3). One more (X+1 = 3) would kill it; one less (X-1 = 1) would leave it with 1 damage. Turn
+# 1 Bot1 casts Mox Ruby, Mox Emerald, Mox Pearl, Mox Jet and plays a Mountain, then pays {3}{R}{R} exactly with those five
+# sources to cast Jiwari. Turn 3 Bot1 plays a second Mountain and activates X = 2 paying {2}{R} from the Mountain and two Moxen
+# (pool empty); Jiwari is tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mountain
+Jiwari, the Earth Aflame
+Mountain x20
+[Bot2 Deck]
+Phyrexian Walker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jiwari, the Earth Aflame.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Jiwari, the Earth Aflame.Activate(X: 2; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 2
+
+[Expect]
+Bot2.Battlefield = Phyrexian Walker
+Bot1.Battlefield.Jiwari, the Earth Aflame.Tapped = true
+Stack.Count = 0
