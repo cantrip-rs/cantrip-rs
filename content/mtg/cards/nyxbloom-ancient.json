@@ -1,0 +1,11 @@
+{
+  "name": "Nyxbloom Ancient",
+  "manaCost": "{4}{G}{G}{G}",
+  "type": "Enchantment Creature — Elemental",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nIf you tap a permanent for mana, it produces three times as much of that mana instead.",
+  "keywords": [
+    "Trample"
+  ]
+}

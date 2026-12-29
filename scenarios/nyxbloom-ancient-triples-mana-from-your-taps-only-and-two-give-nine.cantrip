@@ -1,0 +1,72 @@
+# Nyxbloom Ancient (CR 106.12b, 614.1a): a permanent you tap for mana produces three times as much. Turn 1: the Ancient off
+# three Lotuses. Turn 3: a Forest taps for {G}{G}{G}; Wild Growth's extra {G} is a triggered mana ability and is not tripled
+# (the ruling of 2020-01-24), so the enchanted Forest gives four; Ashnod's Altar has no {T} and gives {C}{C}; Bot2's own Forest
+# gives one. Turn 5: a second Ancient is cast off the two Forests; turn 7: a Forest gives nine (the ruling).
+
+[Bot1 Deck]
+Nyxbloom Ancient
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Wild Growth
+Ashnod's Altar
+Forest
+Nyxbloom Ancient
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nyxbloom Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {G}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}{G}
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+? Bot1.Mana = {G}{G}{G}{G}
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana = {G}{G}{G}{G}{G}{G}{G}
+Bot1.Hand.Nyxbloom Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana = {G}{G}{G}{G}{G}{G}{G}{G}{G}
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+? Bot1.Mana = {G}{G}{G}{G}{G}{G}{C}{C}
+
+[Expect]
+Bot1.Battlefield.Nyxbloom Ancient#1.Power = 5
+Bot1.Battlefield.Nyxbloom Ancient#1.Types = Enchantment; Creature
+Bot1.Battlefield.Nyxbloom Ancient#1.Keywords = Trample
