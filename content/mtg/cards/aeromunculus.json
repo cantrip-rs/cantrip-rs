@@ -1,0 +1,11 @@
+{
+  "name": "Aeromunculus",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Homunculus Mutant",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\n{2}{G}{U}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)",
+  "keywords": [
+    "Flying"
+  ]
+}
