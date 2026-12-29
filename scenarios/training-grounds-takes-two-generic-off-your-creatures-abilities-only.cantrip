@@ -1,0 +1,81 @@
+# Training Grounds: Greenbelt Guardian's exhaust ({3}{G}) costs {1}{G}: refused with {G} alone, paid with {G}{R}. Its {G}
+# ability has no generic mana to take and still costs {G}. Jayemdae Tome is no creature and still costs {4}. Bot2's Guardian is not one
+# Bot1 controls and still costs {3}{G} (the ruling on what "creatures you control" covers).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Training Grounds
+Greenbelt Guardian
+Jayemdae Tome
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Greenbelt Guardian
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Training Grounds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Greenbelt Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Greenbelt Guardian.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+! Bot2.Battlefield.Greenbelt Guardian.Activate(Ability: Exhaust; Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Greenbelt Guardian.Activate(Ability: Exhaust; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Greenbelt Guardian.Activate(Ability: Exhaust)
+? Bot1.Mana =
+! Bot1.Battlefield.Greenbelt Guardian.Activate(Ability: trample; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jayemdae Tome.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Jayemdae Tome.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Greenbelt Guardian.Power = 5
