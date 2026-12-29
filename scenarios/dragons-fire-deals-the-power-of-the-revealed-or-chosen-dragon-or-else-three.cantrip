@@ -1,0 +1,81 @@
+# Dragon's Fire: 3 damage, or "equal to the power of that card or creature" if a Dragon was revealed or chosen (CR 701.20a). Bot1
+# reveals a Shivan Dragon (power 5), not Bot2's Dragon and not a Dragon's Fire, killing Bot2's; then casts one without revealing, though it could, and Bot2's Craw Wurm
+# (toughness 4) survives its 3; then chooses its Dragon Hatchling (power 0), and Bot2's Memnite survives.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Dragon Hatchling
+Shivan Dragon
+Dragon's Fire
+Dragon's Fire
+Dragon's Fire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Shivan Dragon
+Craw Wurm
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon's Fire.Cast(Bot2.Battlefield.Shivan Dragon)
+Bot1.Modes(Reveal a Dragon card or choose a Dragon you control)
+! Bot1.Choose(Bot2.Battlefield.Shivan Dragon)
+! Bot1.Choose(Bot1.Hand.Dragon's Fire)
+Bot1.Choose(Bot1.Hand.Shivan Dragon)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon's Fire.Cast(Craw Wurm)
+Bot1.Modes(Cast without revealing or choosing)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Craw Wurm; Memnite
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon's Fire.Cast(Memnite)
+Bot1.Modes(Reveal a Dragon card or choose a Dragon you control)
+Bot1.Choose(Dragon Hatchling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Craw Wurm; Memnite
+Bot1.Graveyard = Dragon's Fire; Dragon's Fire; Dragon's Fire

@@ -1,0 +1,64 @@
+# Dragon's Fire ruling (CR 608.2h): Bot1 chooses its Shivan Dragon, pumps it to power 6, and Bot2 exiles it with Swords to
+# Plowshares in response. Dragon's Fire deals 6, its last power on the battlefield: Bot2's Colossal Dreadmaw (6/6) dies.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Shivan Dragon
+Dragon's Fire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Colossal Dreadmaw
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Colossal Dreadmaw.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon's Fire.Cast(Colossal Dreadmaw)
+Bot1.Modes(Reveal a Dragon card or choose a Dragon you control)
+Bot1.Choose(Shivan Dragon)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Shivan Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shivan Dragon.Power = 6
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Shivan Dragon)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Shivan Dragon
+Bot2.Graveyard.Count = 4
+Bot1.Life = 26
