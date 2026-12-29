@@ -1,0 +1,57 @@
+# Ensnared by the Mara in a game of three. Bot2 chooses to exile until a nonland card: two Islands and Hill Giant, which Bot1 casts without paying
+# its mana cost before Bot3 faces its choice. Bot3 exiles its top four cards, Hill Giant (4), Island (0), Memnite (0) and Grizzly Bears (2), and
+# is dealt 6 damage. {2}{R}{R} is not paid with one red.
+
+[Bot1 Deck]
+Gleemox x4
+Ensnared by the Mara
+Island x20
+
+[Bot2 Deck]
+Island x10
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Island x8
+Hill Giant
+Island
+Memnite
+Grizzly Bears
+Shivan Dragon
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+! Bot1.Hand.Ensnared by the Mara.Cast(Mana: short)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Ensnared by the Mara.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(1)
+Bot1.Choose(Hill Giant)
+Bot3.Modes(2)
+? Bot3.Life = 14
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Hill Giant
+Bot2.Life = 20
+Bot3.Life = 14

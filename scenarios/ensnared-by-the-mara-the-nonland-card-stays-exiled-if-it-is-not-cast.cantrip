@@ -1,0 +1,35 @@
+# Ensnared by the Mara: Bot2 exiles Island and Grizzly Bears, and Bot1 may decline to cast the Bears, which stays in exile. Memnite below it
+# is not exiled.
+
+[Bot1 Deck]
+Gleemox x4
+Ensnared by the Mara
+Island x20
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Ensnared by the Mara.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(1)
+Bot1.Choose()
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot2.Life = 20
+Exile = Grizzly Bears; Island
