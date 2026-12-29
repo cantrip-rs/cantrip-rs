@@ -1,0 +1,64 @@
+# Flatline (CR 613.4b, 611.2c, the rulings): Bot2's Giant Spider becomes base 0/1 (1/2 with its Glorious Anthem); a Memnite
+# that enters after is not affected, nor is Bot1's Grizzly Bears. It ends with the turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Flatline
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Black Lotus
+Giant Spider
+Glorious Anthem
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Giant Spider.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flatline.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Giant Spider.Power = 1
+? Bot2.Battlefield.Giant Spider.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Giant Spider.Power = 3
+Bot2.Battlefield.Giant Spider.Toughness = 5
