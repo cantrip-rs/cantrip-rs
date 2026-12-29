@@ -1,0 +1,6 @@
+{
+  "name": "Persecute",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose a color. Target player reveals their hand and discards all cards of that color."
+}
