@@ -588,6 +588,10 @@ public enum ManaSpendFilterView
     /// spells too (Piracy).
     /// </summary>
     ColorlessSpellsOrSpellsWithColorlessCosts = 62,
+    /// <summary>
+    /// Only to cast a spell that has a color and no {X} in its mana cost (CR 106.6, 105.2, 107.3): Titans' Nest's.
+    /// </summary>
+    ColoredSpellsWithoutX = 63,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

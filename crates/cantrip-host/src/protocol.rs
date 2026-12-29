@@ -471,6 +471,8 @@ pub enum ManaSpendFilterView {
     /// Only to cast colorless spells, or spells whose total cost contains {C}: Cultivator Drone's mana that may be spent only to cast
     /// spells too (Piracy).
     ColorlessSpellsOrSpellsWithColorlessCosts,
+    /// Only to cast a spell that has a color and no {X} in its mana cost (CR 106.6, 105.2, 107.3): Titans' Nest's.
+    ColoredSpellsWithoutX,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

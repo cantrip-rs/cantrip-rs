@@ -4230,6 +4230,11 @@ pub enum ManaRestriction {
     /// that color. The color is the one the mana was made with, kept with it: a printed ability says none (`None`, "the chosen
     /// color"), read as the mana is added (`restriction_from`), and with none chosen the mana may be spent on nothing.
     MonocoloredSpells(Option<Color>),
+    /// "Spend this mana only to cast a spell that's one or more colors without {X} in its mana cost" (CR 106.6, 105.2, 107.3; Titans'
+    /// Nest): only on casting a spell that has a color as it is on the stack (CR 601.2a, 601.2g) - its colors the layers' (CR 105.3,
+    /// 613.1e) - and whose mana cost has no {X}, whatever cost it is cast for: an {X} of an additional or alternative cost is no
+    /// matter (its ruling of 2020-04-17). Never on an ability.
+    ColoredSpellsWithoutX,
     /// "Spend this mana only to turn [permanents | creatures] face up" (CR 106.6, 116.2b, 702.37e, 702.168d, 701.40b, 701.58b): only on the
     /// special action of turning a face-down permanent face up (CR 116.2) - the mana of its morph or disguise cost or of the
     /// mana cost of a manifested or cloaked creature card (the rulings of Creeping Peeper and Overgrown Zealot) - never on a
@@ -4700,7 +4705,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 51] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 52] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::Colorless, "ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts"),
@@ -4728,6 +4733,7 @@ impl ManaRestriction {
         (ManaRestriction::MonocoloredSpells(Some(Color::Black)), "MonocoloredBlackSpells"),
         (ManaRestriction::MonocoloredSpells(Some(Color::Red)), "MonocoloredRedSpells"),
         (ManaRestriction::MonocoloredSpells(Some(Color::Green)), "MonocoloredGreenSpells"),
+        (ManaRestriction::ColoredSpellsWithoutX, "ColoredSpellsWithoutX"),
         (ManaRestriction::TURN_FACE_UP, "TurnFaceUp"),
         (ManaRestriction::TURN_CREATURES_FACE_UP, "TurnCreaturesFaceUp"),
         (ManaRestriction::CREATURE_ABILITIES, "CreatureAbilities"),
@@ -4799,6 +4805,7 @@ impl ManaRestriction {
             | ManaRestriction::FaceDownSpells
             | ManaRestriction::ColorlessSpells
             | ManaRestriction::MonocoloredSpells(_)
+            | ManaRestriction::ColoredSpellsWithoutX
             | ManaRestriction::NonSpells(_)
             | ManaRestriction::ManaValue(_)
             | ManaRestriction::SpellsFrom(_)
@@ -4830,6 +4837,7 @@ impl ManaRestriction {
             | (ManaRestriction::YourCommander, ManaRestriction::YourCommander)
             | (ManaRestriction::FaceDownSpells, ManaRestriction::FaceDownSpells)
             | (ManaRestriction::ColorlessSpells, ManaRestriction::ColorlessSpells)
+            | (ManaRestriction::ColoredSpellsWithoutX, ManaRestriction::ColoredSpellsWithoutX)
             | (ManaRestriction::FlashbackSpellsFromGraveyards, ManaRestriction::FlashbackSpellsFromGraveyards)
             | (ManaRestriction::ClassLevels, ManaRestriction::ClassLevels)
             | (ManaRestriction::MorphOrManifested, ManaRestriction::MorphOrManifested)
@@ -4922,6 +4930,7 @@ impl ManaRestriction {
             | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
             | ManaRestriction::ColorlessSpells
             | ManaRestriction::MonocoloredSpells(_)
+            | ManaRestriction::ColoredSpellsWithoutX
             | ManaRestriction::Colorless
             | ManaRestriction::OnlySpellsColorless => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_subtypes_or_colors()),
@@ -4930,13 +4939,17 @@ impl ManaRestriction {
     }
 
     /// Whether it limits mana by the colors of the spell it pays for (CR 105.2c): "colorless [subtype] spells"
-    /// (`SubtypeSpells::colorless`), "colorless spells" (`ColorlessSpells`, `Colorless`) or monocolored ones of a color
-    /// (`MonocoloredSpells`), as itself or as a part of a union. Only then
+    /// (`SubtypeSpells::colorless`), "colorless spells" (`ColorlessSpells`, `Colorless`), monocolored ones of a color
+    /// (`MonocoloredSpells`) or those that have one (`ColoredSpellsWithoutX`), as itself or as a part of a union. Only then
     /// does a spell's color need working out.
     pub fn reads_colors(self) -> bool {
         match self {
             ManaRestriction::Subtypes(s) => s.colorless,
-            ManaRestriction::ColorlessSpells | ManaRestriction::Colorless | ManaRestriction::OnlySpellsColorless | ManaRestriction::MonocoloredSpells(_) => true,
+            ManaRestriction::ColorlessSpells
+            | ManaRestriction::Colorless
+            | ManaRestriction::OnlySpellsColorless
+            | ManaRestriction::MonocoloredSpells(_)
+            | ManaRestriction::ColoredSpellsWithoutX => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_colors()),
             _ => false,
         }
@@ -5038,6 +5051,7 @@ impl ManaRestriction {
             (ManaRestriction::FaceDownSpells, ManaPayment::Spell { face_down, .. }) => face_down,
             (ManaRestriction::ColorlessSpells, ManaPayment::Spell { colors, .. }) => colors.is_empty(),
             (ManaRestriction::MonocoloredSpells(color), ManaPayment::Spell { colors, .. }) => color.is_some_and(|c| colors == ColorSet::of(c)),
+            (ManaRestriction::ColoredSpellsWithoutX, ManaPayment::Spell { colors, x, .. }) => !colors.is_empty() && !x,
             (ManaRestriction::TurnFaceUp { creature }, ManaPayment::TurnFaceUp { creature: is, .. }) => is || !creature,
             (ManaRestriction::MorphOrManifested, ManaPayment::TurnFaceUp { morph_or_manifested, .. }) => morph_or_manifested,
             _ => false,
@@ -6337,6 +6351,25 @@ mod tests {
         assert_eq!(ManaRestriction::parse(["MonocoloredGreenSpells"].into_iter()), Some(green));
         assert!(green.is_known() && green.limits() && green.pays_generic() && green.effects() == 0 && green.reads_subtypes_or_colors() && green.reads_colors());
         assert_eq!(green.only_to_cast_spells(), green);
+    }
+
+    /// "Spend this mana only to cast a spell that's one or more colors without {X} in its mana cost" (CR 106.6, 105.2, 107.3; Titans'
+    /// Nest): a spell of any color or colors; not a colorless one, nor one whose mana cost has {X}; an {X} of an additional or
+    /// alternative cost (its total cost's, `symbols`) is no matter (its ruling of 2020-04-17); no ability, nor anything else.
+    #[test]
+    fn colored_spells_without_x() {
+        let nest = ManaRestriction::ColoredSpellsWithoutX;
+        let spell = |colors, x, in_total| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, symbols: CostSymbols::NONE.or_x(in_total) };
+        let red = ColorSet::of(Color::Red);
+        assert!(nest.may_pay(&spell(red, false, false)) && nest.may_pay(&spell(red.with(Color::White), false, false)));
+        assert!(nest.may_pay(&spell(red, false, true)), "an {{X}} of another cost");
+        assert!(!nest.may_pay(&spell(red, true, true)) && !nest.may_pay(&spell(red, true, false)), "an {{X}} of the mana cost, whatever is paid");
+        assert!(!nest.may_pay(&spell(ColorSet::NONE, false, false)), "a colorless spell");
+        assert!(!nest.may_pay(&ManaPayment::Ability { source: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: red, on_battlefield: true, equip: false, class_level: false, symbols: CostSymbols::NONE }));
+        assert!(!nest.may_pay(&ManaPayment::OTHER));
+        assert_eq!(ManaRestriction::parse([nest.name().as_str()].into_iter()), Some(nest));
+        assert!(nest.is_known() && nest.limits() && nest.pays_generic() && nest.effects() == 0 && nest.reads_subtypes_or_colors() && nest.reads_colors());
+        assert_eq!(nest.only_to_cast_spells(), nest);
     }
 
     /// "Spend this mana only to cast spells" (CR 106.6, 601.2g-h; Klauth, Unrivaled Ancient, Leyline Immersion, Piracy): the

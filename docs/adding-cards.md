@@ -639,6 +639,7 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   colorless as the spell is on the stack; a part of an `AnyOf` union for "a colorless spell or ..."),
   `ManaRestriction::MONOCOLORED_SPELLS_OF_THE_CHOSEN_COLOR` "spend this mana only to cast monocolored spells of that color" (Throne of
   Eldraine, whose other ability's "spend only mana of the chosen color to activate this ability" is `.spend_only(lands::chosen_color)`),
+  `ManaRestriction::ColoredSpellsWithoutX` "only to cast a spell that's one or more colors without {X} in its mana cost" (Titans' Nest),
   `ManaRestriction::SPELLS` "spend this mana only to cast spells" (any spell; Klauth, Unrivaled Ancient, Leyline Immersion,
   Piracy), `ManaRestriction::CLASS_LEVELS` "to gain a Class level" (CR 717.2c), a part of the union
   `INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS` (Sorcerer Class), `ManaRestriction::mana_value_at_least(4)` "spells with mana value 4 or greater" (and `mana_value_at_least_or_x(5)`

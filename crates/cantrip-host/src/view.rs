@@ -220,6 +220,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             Some(Color::Red) => ManaSpendFilterView::MonocoloredRedSpells,
             Some(Color::Green) => ManaSpendFilterView::MonocoloredGreenSpells,
         },
+        ManaRestriction::ColoredSpellsWithoutX => ManaSpendFilterView::ColoredSpellsWithoutX,
         r if r == ManaRestriction::TURN_FACE_UP => ManaSpendFilterView::TurningFaceUp,
         r if r == ManaRestriction::TURN_CREATURES_FACE_UP => ManaSpendFilterView::TurningCreaturesFaceUp,
         r if r == ManaRestriction::INSTANT_OR_SORCERY_SPELLS => ManaSpendFilterView::InstantOrSorcerySpells,
@@ -3297,6 +3298,10 @@ mod tests {
         let (filter, effect, subtypes, mana_value) = restriction_view(ManaRestriction::MonocoloredSpells(Some(Color::Black)));
         assert_eq!((filter, effect), (ManaSpendFilterView::MonocoloredBlackSpells, ManaSpendEffectView::None));
         assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(ManaRestriction::MonocoloredSpells(Some(Color::Black))));
+        // Titans' Nest's: spells with a color and no {X} in their mana costs.
+        let (filter, effect, subtypes, mana_value) = restriction_view(ManaRestriction::ColoredSpellsWithoutX);
+        assert_eq!((filter, effect), (ManaSpendFilterView::ColoredSpellsWithoutX, ManaSpendEffectView::None));
+        assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(ManaRestriction::ColoredSpellsWithoutX));
         // Smoky Lounge's: Room spells and unlocking doors.
         let lounge = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let (filter, effect, subtypes, mana_value) = restriction_view(lounge);

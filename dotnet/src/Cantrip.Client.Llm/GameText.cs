@@ -502,7 +502,8 @@ public static class GameText
             or ManaSpendFilterView.SpellsWithXCosts or ManaSpendFilterView.Nothing or ManaSpendFilterView.NotGenericCosts
             or ManaSpendFilterView.SpellsNotGenericCosts or ManaSpendFilterView.MonocoloredWhiteSpells or ManaSpendFilterView.MonocoloredBlueSpells
             or ManaSpendFilterView.MonocoloredBlackSpells or ManaSpendFilterView.MonocoloredRedSpells or ManaSpendFilterView.MonocoloredGreenSpells
-            or ManaSpendFilterView.ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts or ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts))
+            or ManaSpendFilterView.ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts or ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts
+            or ManaSpendFilterView.ColoredSpellsWithoutX))
         {
             string only = apart.Filter switch
             {
@@ -520,6 +521,7 @@ public static class GameText
                 ManaSpendFilterView.MonocoloredBlackSpells => " (only for monocolored black spells)",
                 ManaSpendFilterView.MonocoloredRedSpells => " (only for monocolored red spells)",
                 ManaSpendFilterView.MonocoloredGreenSpells => " (only for monocolored green spells)",
+                ManaSpendFilterView.ColoredSpellsWithoutX => " (only for spells that have a color and no {X} in their mana cost)",
                 _ => "",
             };
             text.Append(CultureInfo.InvariantCulture,

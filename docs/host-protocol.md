@@ -475,6 +475,10 @@ permanent, or pay a cost that contains {C}" (CR 106.6, 105.2c, 107.4c) is the `M
 special action's or one paid as something resolves. The pool chip reads "colorless & costs with {C}". Where Piracy lets the mana
 be spent only to cast spells as well it is `ColorlessSpellsOrSpellsWithColorlessCosts` (62). Version 278.
 
+**Mana for colored spells without {X}.** Titans' Nest's "Spend this mana only to cast a spell that's one or more colors without {X} in
+its mana cost" (CR 106.6, 105.2, 107.3) is the `ManaSpendFilterView` `ColoredSpellsWithoutX` (63). An {X} in an additional or alternative cost
+doesn't keep the mana from it. The pool chip reads "colored spells without {X}". Version 279.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -785,6 +789,9 @@ Protocol 276 adds the mana spend filters `MonocoloredWhiteSpells` (56) to `Monoc
 
 Protocol 278 adds the mana spend filters `ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts` (61) and
 `ColorlessSpellsOrSpellsWithColorlessCosts` (62; CR 106.6), for Cultivator Drone. Prior filter values are unchanged.
+
+Protocol 279 adds the mana spend filter `ColoredSpellsWithoutX` (63; CR 106.6, 105.2, 107.3), for Titans' Nest. Prior filter values are
+unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

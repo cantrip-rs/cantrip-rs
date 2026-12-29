@@ -4014,6 +4014,7 @@ of the Ancient Way's "a noncreature spell": an artifact creature spell is a crea
 casting a spell colorless as it is on the stack (CR 105.2c: Shrine of the Forsaken Gods; the advice works the card's colors
 out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`), `MonocoloredSpells(color)` only for one that is
 exactly that color (CR 105.2a: Throne of Eldraine; printed with no color, "that color" being the chosen one, read as the mana is added),
+`ColoredSpellsWithoutX` only for one with a color and no {X} in its mana cost, an {X} of another cost being no matter (Titans' Nest),
 `ManaValue(ManaValueSpells)`
 only for casting a spell whose mana value on the stack is N or greater, X counted as announced and a split card's cast
 half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 4; Troyan, Gutsy Explorer's 5 or {X}),
