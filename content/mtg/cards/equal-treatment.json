@@ -1,0 +1,6 @@
+{
+  "name": "Equal Treatment",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "If any source would deal 1 or more damage to a permanent or player this turn, it deals 2 damage to that permanent or player instead.\nDraw a card."
+}
