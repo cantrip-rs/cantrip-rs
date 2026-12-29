@@ -1,0 +1,41 @@
+# Memnite, Ornithopter and Robobrain War Mind are three artifact creatures; the two Mox and Bot2's Memnite don't count. With three cards in hand its
+# power is 3; it pays three energy, draws, and deals 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Ornithopter
+Robobrain War Mind
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Robobrain War Mind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+? Bot1.Battlefield.Robobrain War Mind.Power = 2
+? Bot1.Battlefield.Robobrain War Mind.Toughness = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Robobrain War Mind > Bot2)
+Bot1.Accept
+? Bot1.Energy = 0
+? Bot1.Hand.Count = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Robobrain War Mind.Power = 4
+Bot2.Life = 16

@@ -1,0 +1,33 @@
+# Dress Down takes the ability that defines its power (CR 208.2a), so with cards in hand it has power 0; its toughness stays 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Robobrain War Mind
+Island
+Dress Down
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Robobrain War Mind.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Robobrain War Mind.Power = 5
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Robobrain War Mind.Power = 0
+Bot1.Battlefield.Robobrain War Mind.Toughness = 5
