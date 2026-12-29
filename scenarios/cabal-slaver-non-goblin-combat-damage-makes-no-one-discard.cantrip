@@ -1,0 +1,45 @@
+# Cabal Slaver triggers only on a Goblin (CR 603.2): Bot2's Memnite, an Artifact Creature Construct cast for {0}, deals 1 combat damage
+# to Bot1 on turn 4 and Bot1 discards nothing; the hand is six cards (five Islands and the turn-3 draw).
+
+[Bot1 Deck]
+Black Lotus
+Cabal Slaver
+Island x5
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Goblin Piker
+Memnite
+Mountain x4
+Mountain x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Slaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Count = 6
