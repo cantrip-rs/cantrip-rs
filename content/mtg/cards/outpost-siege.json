@@ -1,0 +1,6 @@
+{
+  "name": "Outpost Siege",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of your upkeep, exile the top card of your library. Until end of turn, you may play that card.\n• Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target."
+}
