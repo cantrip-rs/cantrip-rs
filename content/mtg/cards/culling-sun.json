@@ -1,0 +1,6 @@
+{
+  "name": "Culling Sun",
+  "manaCost": "{2}{W}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy each creature with mana value 3 or less."
+}
