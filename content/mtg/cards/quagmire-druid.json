@@ -1,0 +1,8 @@
+{
+  "name": "Quagmire Druid",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{G}, {T}, Sacrifice a creature: Destroy target enchantment."
+}
