@@ -1,0 +1,39 @@
+# Narci, Fable Singer: History of Benalia's final chapter resolves: each opponent loses 3 (its mana value) and Bot1 gains 3;
+# the Saga is then sacrificed, an enchantment, and Bot1 draws.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Narci, Fable Singer
+History of Benalia
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Narci, Fable Singer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.History of Benalia.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 2
+? Bot2.Life = 20
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 23
+Bot1.Hand.Count = 4
