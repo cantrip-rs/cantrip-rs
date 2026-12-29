@@ -1,0 +1,8 @@
+{
+  "name": "Hada Freeblade",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier Ally",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter on this creature."
+}

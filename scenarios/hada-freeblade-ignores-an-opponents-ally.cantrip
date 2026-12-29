@@ -1,0 +1,42 @@
+# Hada Freeblade: "another Ally you control". Bot2's own Hada Freeblade enters on turn 2 and only Bot2's ability triggers.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hada Freeblade
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Plains
+Hada Freeblade
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Hada Freeblade.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Hada Freeblade.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[Expect]
+Bot1.Battlefield.Hada Freeblade.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Hada Freeblade.Counters.PlusOnePlusOne = 1
+Stack.Count = 0

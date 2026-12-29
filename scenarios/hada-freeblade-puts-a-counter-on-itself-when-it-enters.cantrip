@@ -1,0 +1,27 @@
+# Hada Freeblade ({W}, 0/1) is cast on turn 1 and its enters trigger's "may" is accepted: it gets a +1/+1 counter and is a 1/2.
+
+[Bot1 Deck]
+Plains
+Hada Freeblade
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hada Freeblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hada Freeblade.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hada Freeblade.Power = 1
+Stack.Count = 0

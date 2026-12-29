@@ -1,0 +1,43 @@
+# Two Hada Freeblades (Allies). The first is cast on turn 1 and accepts its own counter (1/2). On turn 3 the second enters: its own trigger and
+# the first's "another Ally enters" trigger both ask, and both are accepted. The first ends with 2 counters (2/3), the second with 1 (1/2).
+
+[Bot1 Deck]
+Plains
+Hada Freeblade
+Hada Freeblade
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hada Freeblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hada Freeblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hada Freeblade#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Hada Freeblade#1.Power = 2
+Bot1.Battlefield.Hada Freeblade#2.Counters.PlusOnePlusOne = 1
+Stack.Count = 0
