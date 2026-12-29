@@ -1,0 +1,6 @@
+{
+  "name": "Erebos's Intervention",
+  "manaCost": "{X}{B}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Target creature gets -X/-X until end of turn. You gain X life.\n• Exile up to twice X target cards from graveyards."
+}

@@ -1,0 +1,71 @@
+# Erebos's Intervention, first mode with X = 2: a 6/4 gets -2/-2 and you gain 2. A second on a Grizzly Bears that dies in response
+# does nothing, the life included (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Erebos's Intervention
+Erebos's Intervention
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Craw Wurm
+Grizzly Bears
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Craw Wurm.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Erebos's Intervention.Cast(X: 2)
+Bot1.Modes(1)
+Bot1.Target(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Power = 4
+? Bot2.Battlefield.Craw Wurm.Toughness = 2
+? Bot1.Life = 22
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Erebos's Intervention.Cast(X: 1)
+Bot1.Modes(1)
+Bot1.Target(Grizzly Bears)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Stack.Count = 0
