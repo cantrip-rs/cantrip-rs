@@ -1,0 +1,23 @@
+# The other side is played as a land. It enters tapped; on turn 3 red is refused and white taken, on turn 5 blue.
+
+[Bot1 Deck]
+Suppression Ray
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Suppression Ray.Play
+? Bot1.Battlefield.Orderly Plaza.Tapped = true
+! Bot1.Battlefield.Orderly Plaza.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Orderly Plaza.Activate(Color: Red)
+Bot1.Battlefield.Orderly Plaza.Activate(Color: White)
+? Bot1.Mana = {W}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Orderly Plaza.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield = Orderly Plaza

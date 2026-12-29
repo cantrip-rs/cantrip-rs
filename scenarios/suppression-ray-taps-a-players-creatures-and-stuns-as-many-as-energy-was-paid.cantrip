@@ -1,0 +1,62 @@
+# Llanowar Elves, tapped for mana on turn 4, are not tapped this way, so they can't be chosen; nor can three creatures for two energy. Bot1 keeps
+# one energy. On turn 6 the stunned Memnite and Ornithopter lose their stun counters instead of untapping (CR 122.1d), and Phyrexian Walker untaps.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Suppression Ray
+Tune the Narrative
+Aether Hub
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Suppression Ray.Cast(Bot2; Mana: short)
+Bot1.Hand.Aether Hub.Play
+Bot1.Battlefield.Aether Hub.Activate(Ability: Add {C})
+Bot1.Hand.Suppression Ray.Cast(Bot2)
+! Bot1.Number(4)
+Bot1.Number(2)
+? Bot1.Energy = 1
+? Bot2.Battlefield.Phyrexian Walker.Tapped = true
+! Bot1.Choose(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Battlefield.Memnite.Tapped = false
+! Bot1.Choose(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Choose(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Counters.Stun = (absent)
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Phyrexian Walker.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Tapped = false
