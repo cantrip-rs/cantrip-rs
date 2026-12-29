@@ -1,0 +1,58 @@
+# "Whenever you cast a creature spell, create a 1/1 green and white Human Soldier creature token with training." Two creature spells
+# make two tokens; a Mox and Bot2's Memnite make none. On turn 3 the 3/3 Hill Giant attacks with Torens and a token: both train
+# (CR 702.149a), Torens 3/3 and the token 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Torens, Fist of the Angels
+Hill Giant
+Memnite
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Torens, Fist of the Angels.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Human Soldier Token#2.Colors = Green; White
+? Bot1.Battlefield.Human Soldier Token#2.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Torens, Fist of the Angels > Bot2; Hill Giant > Bot2; Human Soldier Token#1 > Bot2)
+Bot1.Triggers(Torens, Fist of the Angels; Human Soldier Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Torens, Fist of the Angels.Power = 3
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token#1.Power = 2
+Bot1.Battlefield.Human Soldier Token#2.Power = 1
