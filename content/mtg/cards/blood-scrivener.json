@@ -1,0 +1,8 @@
+{
+  "name": "Blood Scrivener",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "If you would draw a card while you have no cards in hand, instead you draw two cards and you lose 1 life."
+}
