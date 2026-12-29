@@ -1,0 +1,60 @@
+# Clone enters as a copy of Hatchery Sliver (CR 707.2). With the Hatchery Sliver itself killed, Metallic Sliver
+# has replicate {1} from the Clone and is copied once.
+
+[Variant]
+Bot1: hand 13; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Hatchery Sliver
+Clone
+Lightning Bolt
+Metallic Sliver
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Hatchery Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hatchery Sliver#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Hatchery Sliver; Lightning Bolt
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Metallic Sliver.Cast(X: 1)
+Bot1.Choose(Confirm X)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Metallic Sliver#1.Token = true
+Bot1.Battlefield.Metallic Sliver#2.Token = (absent)
