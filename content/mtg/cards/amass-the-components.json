@@ -1,0 +1,6 @@
+{
+  "name": "Amass the Components",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw three cards, then put a card from your hand on the bottom of your library."
+}

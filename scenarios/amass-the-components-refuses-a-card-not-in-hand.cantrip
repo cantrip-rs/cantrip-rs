@@ -1,0 +1,32 @@
+# Amass the Components, {3}{U} sorcery: "Draw three cards, then put a card from your hand on the bottom of your library." The put-on-bottom choice
+# only takes a card in hand: Black Lotus, sacrificed for mana and in the graveyard, is refused, and an Island is then put on the bottom.
+# Library: 21 cards, 7 opening, natural draws on turns 3 and 5 and three draws of Amass leave 9; the bottom put makes it 10.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Amass the Components
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Amass the Components.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Library.Count = 10
+Bot1.Graveyard.Count = 2
