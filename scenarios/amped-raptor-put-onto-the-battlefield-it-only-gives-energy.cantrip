@@ -1,0 +1,29 @@
+# Show and Tell puts Amped Raptor onto the battlefield, so it was not cast from the hand: two energy and nothing exiled.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Amped Raptor
+Island x4
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Amped Raptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 2
+Exile.Count = 0
+Bot1.Battlefield = Amped Raptor

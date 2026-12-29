@@ -1,0 +1,27 @@
+# "You may cast that card": Bot1 declines; Shock stays in exile and can't be cast later, and both energy are kept.
+
+[Bot1 Deck]
+Black Lotus
+Amped Raptor
+Mox Ruby
+Island x4
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Amped Raptor.Cast
+Bot1.Decline
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Shock.Cast(Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Exile = Shock
+Bot1.Energy = 2
+Bot2.Life = 20

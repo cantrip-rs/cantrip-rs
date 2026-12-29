@@ -1,0 +1,25 @@
+# Bonecrusher Giant has mana value 3 and its Adventure Stomp 2. With two energy only Stomp can be cast; it deals 2 damage to Bot2 and the card is
+# exiled on an adventure (CR 715.3a).
+
+[Bot1 Deck]
+Black Lotus
+Amped Raptor
+Island x5
+Bonecrusher Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Amped Raptor.Cast
+Bot1.Accept
+Bot1.Target(Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot2.Life = 18
+Exile = Bonecrusher Giant

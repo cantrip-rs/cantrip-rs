@@ -1,0 +1,38 @@
+# The nonland card is Gray Ogre, mana value 3, and Bot1 has two energy: no cast is offered and it stays in exile (CR 608.2d). On turn 3 the 2/1 with
+# first strike kills the blocking Grizzly Bears and lives (CR 702.7b).
+
+[Bot1 Deck]
+Black Lotus
+Amped Raptor
+Island x5
+Gray Ogre
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Amped Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amped Raptor > Bot2)
+Bot2.Block(Grizzly Bears > Amped Raptor)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Gray Ogre
+Bot1.Energy = 2
+Bot1.Battlefield = Amped Raptor
+Bot2.Graveyard = Grizzly Bears; Black Lotus
