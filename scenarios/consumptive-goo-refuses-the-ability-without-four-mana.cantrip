@@ -1,0 +1,37 @@
+# Consumptive Goo (1/1): with only two Swamps, both tapped to cast it on turn 3, its {2}{B}{B} ability cannot be paid, so it is refused and
+# nothing is targeted. The Goo stays a 1/1 with no counter.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Consumptive Goo
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Consumptive Goo.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Consumptive Goo.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Consumptive Goo.Power = 1
+Bot1.Battlefield.Consumptive Goo.Toughness = 1
