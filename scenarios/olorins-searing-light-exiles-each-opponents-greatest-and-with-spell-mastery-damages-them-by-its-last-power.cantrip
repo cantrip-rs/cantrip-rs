@@ -1,0 +1,98 @@
+# Olórin's Searing Light: "Each opponent exiles a creature with the greatest power among creatures that player controls. Spell
+# mastery - ... deals damage to each opponent equal to the power of the creature they exiled." (CR 101.4, 608.2h.) Three players.
+# Bot2 has a Grizzly Bears and a Runeclaw Bear tied at 2 and picks the Runeclaw Bear; Bot3 a Hill Giant that Bot1's Giant Growth
+# has made 6/6 and a Memnite. Bot1's graveyard holds that Growth and a Lightning Bolt, so Bot2 takes 2 and Bot3 6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Lightning Bolt
+Giant Growth
+Olórin's Searing Light
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Runeclaw Bear
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Runeclaw Bear.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Hill Giant.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Olórin's Searing Light.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Grizzly Bears; Runeclaw Bear)
+Bot2.Choose(Runeclaw Bear)
+! Bot3.Choose(Memnite)
+Bot3.Choose(Hill Giant)
+[T4 Bot1.Main2]
+
+[Expect]
+Exile = Hill Giant; Runeclaw Bear
+Bot1.Life = 17
+Bot2.Life = 18
+Bot3.Life = 14
+Bot2.Battlefield = Grizzly Bears; Mox Emerald
