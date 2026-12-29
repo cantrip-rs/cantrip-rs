@@ -1,0 +1,54 @@
+# Valentin, Dean of the Vein: Arc Lightning kills Bot2's two Memnites at once. Each is exiled instead and gives its own "when
+# you do" (CR 603.12): Bot1 pays {2} for one and declines the other, so there is one Pest.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Valentin, Dean of the Vein
+Arc Lightning
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Valentin, Dean of the Vein.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Arc Lightning.Cast
+Bot1.Divide(Bot2.Battlefield.Memnite#1: 2; Bot2.Battlefield.Memnite#2: 1)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Memnite
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Valentin, Dean of the Vein; Pest Token

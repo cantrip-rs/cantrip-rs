@@ -1,0 +1,47 @@
+# Valentin, Dean of the Vein: Bot2's Memnite is a nontoken creature an opponent controls, so when Bot1's Lightning Bolt kills it,
+# it is exiled instead of dying (CR 614.1a), and Bot1 has the reflexive "when you do" trigger (CR 603.12). Bot1 makes RRR from a
+# Lotus and R from its Mountain before casting the Bolt; the Bolt takes one R and the pool keeps the rest for the {2}. A 1/1 black
+# and green Pest token enters under Bot1's control. Memnite is in exile, not in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Valentin, Dean of the Vein
+Lightning Bolt
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Valentin, Dean of the Vein.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield = Valentin, Dean of the Vein; Mountain; Pest Token
+? Bot2.Battlefield.Memnite = (absent)
+
+[Expect]
+Exile = Memnite
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield = Valentin, Dean of the Vein; Mountain; Pest Token
+Bot1.Battlefield.Pest Token.Power = 1
+Bot1.Life = 20
+Bot2.Life = 20
