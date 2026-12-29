@@ -1,0 +1,6 @@
+{
+  "name": "Explosive Entry",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy up to one target artifact. Put a +1/+1 counter on up to one target creature."
+}
