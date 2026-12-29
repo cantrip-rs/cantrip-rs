@@ -1,0 +1,62 @@
+# Miraculous Recovery (instant, {4}{W}) on turn 9. Bot1's Scute Mob (1/1) dies to Lightning Bolt on turn 3. On turn 9 Miraculous Recovery
+# returns the Scute Mob card from Bot1's graveyard to the battlefield with a +1/+1 counter: it is a 2/2.
+
+[Bot1 Deck]
+Forest
+Scute Mob
+Mountain
+Lightning Bolt
+Miraculous Recovery
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scute Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Miraculous Recovery.Cast(Bot1.Graveyard.Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scute Mob.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Scute Mob.Power = 2
+Stack.Count = 0

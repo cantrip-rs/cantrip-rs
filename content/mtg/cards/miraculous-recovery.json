@@ -1,0 +1,6 @@
+{
+  "name": "Miraculous Recovery",
+  "manaCost": "{4}{W}",
+  "type": "Instant",
+  "oracleText": "Return target creature card from your graveyard to the battlefield. Put a +1/+1 counter on it."
+}
