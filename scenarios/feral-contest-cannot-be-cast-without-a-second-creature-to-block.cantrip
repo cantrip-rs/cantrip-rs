@@ -1,0 +1,39 @@
+# Feral Contest (3G, sorcery): it needs two targets, "target creature you control" and "another target creature". Turn 3 Bot2 has
+# no creature on the battlefield, so casting it with only Thraben Inspector is refused: no counter is put on Thraben.
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Mox Pearl
+Mox Emerald
+Mox Jet
+Forest
+Feral Contest
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Feral Contest.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thraben Inspector.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Thraben Inspector.Power = 1
+Stack.Count = 0
