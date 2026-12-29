@@ -1,0 +1,47 @@
+# Abjure: "As an additional cost to cast this spell, sacrifice a blue permanent. Counter target spell." (CR 118.8, 701.6). Bot1 casts
+# Ceta Disciple on turn 1 with Mox Sapphire and keeps its Island untapped. On turn 2 Bot2 casts Mox Pearl; Bot1 pays {U} with the
+# Island, casts Abjure, sacrifices the blue Ceta Disciple as the additional cost and counters the Mox.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Ceta Disciple
+Abjure
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Abjure.Cast(Stack.Mox Pearl)
+Bot1.Choose(Ceta Disciple)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Mox Pearl
+Bot1.Graveyard = Abjure; Ceta Disciple
