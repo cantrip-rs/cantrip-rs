@@ -3235,6 +3235,13 @@ impl<'s> Run<'s> {
                 for spec in action.positional() {
                     let in_library = self.objects(action, spec.trim(), library)?;
                     if in_library.is_empty() {
+                        // A card below the cards searched instead of the whole library (CR 701.23f) is not findable: the
+                        // question does not show it, though it is in that library.
+                        let state = &self.game.state;
+                        let whole: Vec<ObjectId> = library.first().map(|&c| state.zone(Zone::library(state.obj(c).owner)).to_vec()).unwrap_or_default();
+                        if !self.objects(action, spec.trim(), &whole)?.is_empty() {
+                            continue;
+                        }
                         return fail(format!("line {line}: {text} proves nothing: no such card is in the library searched"));
                     }
                     if in_library.iter().any(|c| eligible.contains(c)) {
