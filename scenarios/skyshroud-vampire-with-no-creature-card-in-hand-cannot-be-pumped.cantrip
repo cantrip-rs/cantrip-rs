@@ -1,0 +1,50 @@
+# Skyshroud Vampire's pump needs a creature card to discard (CR 602.2b): on turn 3 Bot1's hand holds a Swamp and an Island only, so the
+# activation is refused and the Vampire stays 3/3 with its three cards in hand (two lands plus the turn 3 draw).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Skyshroud Vampire
+Swamp
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skyshroud Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Skyshroud Vampire.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skyshroud Vampire.Power = 3
+Bot1.Battlefield.Skyshroud Vampire.Toughness = 3
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Black Lotus

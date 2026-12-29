@@ -1,0 +1,59 @@
+# Skyshroud Vampire (3/3 flying, {3}{B}{B}) is cast on turn 1 with three Moxes and Black Lotus (six mana). On turn 3 Bot1 discards
+# Grizzly Bears for the {discard a creature card} cost (CR 602.2, 701.9a) and the Vampire is 5/5 once the ability resolves (CR 611.2a);
+# on turn 4 the effect has ended and the Vampire is 3/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Skyshroud Vampire
+Grizzly Bears
+Swamp
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skyshroud Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Skyshroud Vampire.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyshroud Vampire.Power = 5
+? Bot1.Battlefield.Skyshroud Vampire.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Skyshroud Vampire.Power = 3
+Bot1.Battlefield.Skyshroud Vampire.Toughness = 3
+Bot1.Graveyard = Grizzly Bears; Black Lotus

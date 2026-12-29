@@ -1,0 +1,11 @@
+{
+  "name": "Skyshroud Vampire",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nDiscard a creature card: This creature gets +2/+2 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
