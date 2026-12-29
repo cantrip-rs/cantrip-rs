@@ -1,0 +1,74 @@
+# Three players. Bot1 chooses Bot2 for Sawhorn Nemesis. Lightning Bolt deals 6 to Bot2 and 3 to Bot3. On turn 2 a Gut
+# Shot that Bot2 itself casts deals 2 to its own Darksteel Myr: any source counts, and permanents of the chosen player
+# do.
+
+[Bot1 Deck]
+Black Lotus x3
+Sawhorn Nemesis
+Lightning Bolt x2
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Darksteel Myr
+Gut Shot
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sawhorn Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 14
+? Bot3.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gut Shot.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sawhorn Nemesis.ChosenPlayer = 2
+Bot2.Battlefield.Darksteel Myr.Damage = 2

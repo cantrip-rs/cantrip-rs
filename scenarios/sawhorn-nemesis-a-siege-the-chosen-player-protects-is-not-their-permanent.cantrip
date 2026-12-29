@@ -1,0 +1,45 @@
+# Bot1's Invasion of Segovia is protected by Bot2, the chosen player, but Bot1 controls it. Lightning Bolt removes 3
+# of its 4 defense counters, not 6.
+
+[Bot1 Deck]
+Black Lotus x4
+Sawhorn Nemesis
+Invasion of Segovia
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sawhorn Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Invasion of Segovia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Invasion of Segovia)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Invasion of Segovia.Counters.Defense = 1
