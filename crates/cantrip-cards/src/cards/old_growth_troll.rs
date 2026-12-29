@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{attach::attached_object, enduring, targets};
+use cantrip_mechanics::{attach::attached_object, effects, enduring, targets};
 use cantrip_oracle as oracle;
 
 /// "Enchant Forest you control" (CR 702.5a, 303.4): a Forest on the battlefield under the Aura's controller. Forest is a word
@@ -43,23 +43,11 @@ fn make_troll(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// with the first `delayed` ability, which is the static one.
 static AS_AURA: EntersAs = EntersAs { aura: true, abilities: &[0], ..EntersAs::NONE };
 
-/// "When Old-Growth Troll dies, if it was a creature, return it to the battlefield. It's an Aura enchantment ...": it comes
-/// back under the control of the ability's controller, not its owner (the rulings), and stays in the graveyard when there is
-/// no Forest it could enchant (CR 303.4g). A token copy has ceased to exist and is not found there (CR 111.7, 400.7). Each card of
-/// a merged permanent returns, together (CR 731.3c).
-fn return_as_aura(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let cards: Vec<(ObjectId, PlayerId)> = g.found_all_after_move(item.object).into_iter().map(|c| (c, item.controller)).collect();
-    if !cards.is_empty() {
-        g.put_all_onto_battlefield_becoming(&cards, item, &AS_AURA, &[])?;
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     becomes_aura_enchant: Some(target(forest_you_control)),
     abilities: &[triggered(
         when(EventMask::ZONE_CHANGE, enduring::dies_as_a_creature),
-        return_as_aura,
+        |g, item| effects::return_it_as(g, item, &AS_AURA),
         "When Old-Growth Troll dies, if it was a creature, return it to the battlefield. It's an Aura enchantment with enchant Forest you control and \"Enchanted Forest has '{T}: Add {G}{G}' and '{1}, {T}, Sacrifice this land: Create a tapped 4/4 green Troll Warrior creature token with trample.'\"",
     )],
     delayed: &[

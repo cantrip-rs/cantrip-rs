@@ -4925,6 +4925,20 @@ pub fn return_what_it_became_under(g: &mut dyn Game, left: ObjectId, controller:
     Ok(())
 }
 
+/// "When [this] dies, return it to the battlefield. It's [what it says]" (CR 110.2a, 400.7, 603.10a, 614.12): the card the permanent
+/// became in the graveyard, if it is still there, enters as `what` says it is. It enters under the control of the ability's
+/// controller, whoever owns it, as the text names nobody else. A token has ceased to exist and is not found (CR 111.7). Each card
+/// of a merged permanent returns, together (CR 731.3c). One returned as an Aura is put on something its controller chooses as it
+/// enters, and stays in the graveyard with nothing it could enchant (CR 303.4f, 303.4g). Bronzehide Lion, Old-Growth Troll, Harold
+/// and Bob, First Numens (Auras), Tom, Bert, and William (an artifact) and Princess Yue (a land) print it.
+pub fn return_it_as(g: &mut dyn Game, item: &StackItem, what: &'static EntersAs) -> Result<(), Suspend> {
+    let cards: Vec<(ObjectId, PlayerId)> = g.found_all_after_move(item.object).into_iter().map(|c| (c, item.controller)).collect();
+    if !cards.is_empty() {
+        g.put_all_onto_battlefield_becoming(&cards, item, what, &[])?;
+    }
+    Ok(())
+}
+
 /// "Return it to the battlefield tapped under its owner's control" as a "when this dies" ability's effect (CR 110.2a, 400.7,
 /// 603.10a): the card the permanent became in the graveyard, each card of a merged permanent together (CR 731.3c); a token has
 /// ceased to exist, so there is nothing to return. Pain 101, Perigee Beckoner, Vincent's Limit Break and Fake Your Own Death

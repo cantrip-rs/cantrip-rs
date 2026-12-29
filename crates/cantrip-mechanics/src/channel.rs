@@ -4,8 +4,9 @@
 use cantrip_api::*;
 
 /// "This ability costs {1} less to activate for each legendary creature you control" (CR 601.2f by way of 602.2b): the
-/// channel ability's own cost change (`ActivatedDef::cost_change`), asked only as that ability is activated - from the
-/// hand, the only zone it functions in - and counted for the player activating it.
+/// ability's own cost change (`ActivatedDef::cost_change`), asked only as that ability is activated - a channel ability's from
+/// the hand, the only zone it functions in - and counted for the player activating it. Mirror of Galadriel prints it on a
+/// permanent's ability.
 pub fn cheaper_per_legendary_creature(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
     let legends = q
         .permanents_of(asker.controller)
