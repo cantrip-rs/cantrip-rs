@@ -1,0 +1,26 @@
+# Elvish Eulogist: "Sacrifice this creature: You gain 1 life for each Elf card in your graveyard." The Eulogist is an Elf and is already in the
+# graveyard when the ability resolves, so it counts itself: gain 1 (20 -> 21).
+
+[Bot1 Deck]
+Mox Emerald
+Elvish Eulogist
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Eulogist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elvish Eulogist.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard = Elvish Eulogist

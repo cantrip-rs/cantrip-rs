@@ -1,0 +1,35 @@
+# Elvish Eulogist (Elf Shaman, {G}): "Sacrifice this creature: You gain 1 life for each Elf card in your graveyard." Artificial Evolution changes the
+# Eulogist's type line (Elf -> Construct) and the ability's "Elf" to "Construct" (CR 612.2). After the sacrifice the Eulogist is in the graveyard
+# and no Construct card counts there, so Bot1 gains nothing: 20.
+
+[Bot1 Deck]
+Mox Emerald
+Elvish Eulogist
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Eulogist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Elvish Eulogist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Construct)
+Bot1.Battlefield.Elvish Eulogist.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Elvish Eulogist; Artificial Evolution
