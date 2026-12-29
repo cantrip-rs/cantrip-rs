@@ -1,0 +1,40 @@
+# Sanguimancy: X is the devotion itself, one below a second black symbol. Bot1's only black symbol is Blood Pet {B}, so X is 1:
+# one card drawn and one life lost. Library 15 at the start, 4 draws by turn 9 (turns 3, 5, 7, 9), 11 before the spell, 10 after.
+
+[Bot1 Deck]
+Blood Pet
+Sanguimancy
+Swamp x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Blood Pet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Sanguimancy.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Library.Count = 10
