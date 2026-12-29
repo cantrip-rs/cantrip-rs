@@ -1,0 +1,6 @@
+{
+  "name": "Scarring Memories",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery — Lesson",
+  "oracleText": "You may cast this spell as though it had flash if you control an attacking legendary creature.\nTarget opponent sacrifices a creature of their choice, discards a card, and loses 3 life."
+}
