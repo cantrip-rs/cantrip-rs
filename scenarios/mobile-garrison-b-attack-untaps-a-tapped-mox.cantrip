@@ -1,0 +1,44 @@
+# Mobile Garrison: the attack trigger targets Mox Ruby, which was tapped for mana on turn 3, and untaps it (CR 701.26a). Juggernaut,
+# which crewed the Garrison, stays tapped. Garrison hits Bot2 for 3, so Bot2 goes to 17.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mobile Garrison
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mobile Garrison.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Mobile Garrison.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Mobile Garrison > Bot2)
+Bot1.Target(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Juggernaut.Tapped = true
