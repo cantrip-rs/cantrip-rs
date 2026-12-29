@@ -1,0 +1,44 @@
+# "Elemental" is a word of Embodiment of Fury's text (CR 612.2). Artificial Evolution changes it to Goblin, in its type line
+# too, so the Mountain that its landfall animates is a 3/3 Goblin Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Embodiment of Fury
+Artificial Evolution
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Embodiment of Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Embodiment of Fury)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Embodiment of Fury.Subtypes = Goblin
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Mountain.Power = 3
+Bot1.Battlefield.Mountain.Toughness = 3
+Bot1.Battlefield.Mountain.Subtypes = Goblin; Mountain

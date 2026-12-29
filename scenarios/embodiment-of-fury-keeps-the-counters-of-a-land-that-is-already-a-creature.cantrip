@@ -1,0 +1,53 @@
+# Embodiment of Fury's effect sets a land's size to 3/3 and leaves counters alone (CR 613.4b, 613.4c). Roaring Earth's channel
+# made the Mountain a 0/0 with one +1/+1 counter; on turn 5 the landfall makes it 4/4 for the turn, and on turn 6 it is 1/1
+# again.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Embodiment of Fury
+Mox Emerald
+Mox Ruby
+Roaring Earth
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Embodiment of Fury.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Roaring Earth.Activate(X: 1; Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Mountain.Power = 4
+? Bot1.Battlefield.Mountain.Toughness = 4
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mountain.Power = 1
+Bot1.Battlefield.Mountain.Toughness = 1
