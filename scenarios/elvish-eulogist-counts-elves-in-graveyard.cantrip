@@ -1,0 +1,45 @@
+# Elvish Eulogist counts every Elf card in its controller's graveyard. Bot1's Llanowar Elves dies to its own Noxious Grasp (gain 1) on turn 1;
+# on turn 3 the Eulogist is sacrificed and counts the Elves plus itself: gain 2. Bot1 ends at 23.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Llanowar Elves
+Noxious Grasp
+Elvish Eulogist
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Noxious Grasp.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Eulogist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elvish Eulogist.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
