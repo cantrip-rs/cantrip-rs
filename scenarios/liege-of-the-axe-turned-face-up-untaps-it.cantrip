@@ -1,0 +1,53 @@
+# Liege of the Axe (Morph {1}{W}), cast face down on turn 1 with Black Lotus; the Moxes are cast first. It attacks face down on turn 3, so it is tapped
+# (no vigilance face down), then turned face up in the second main phase for {1}{W} from Mox Pearl and Mox Ruby. "When this creature is turned face up,
+# untap it" (CR 702.37e): it is untapped, and it is a 2/3 with vigilance. Bot2 takes the 2 damage from the face-down 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Liege of the Axe
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Liege of the Axe.Cast(Ability: Morph)
+? Stack..FaceDown = true
+? Stack..FaceDownName = Liege of the Axe
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Liege of the Axe.Tapped = false
+Bot1.Battlefield.Liege of the Axe.Power = 2
+Bot1.Battlefield.Liege of the Axe.Toughness = 3
+Bot1.Battlefield.Liege of the Axe.Keywords = Morph; Vigilance
