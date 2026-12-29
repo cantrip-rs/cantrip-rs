@@ -1,0 +1,70 @@
+# Fortunate Few in a game of three: Bot1 chooses first, Bot2's Memnite; Bot2 may choose neither its own Ornithopter nor a permanent already
+# chosen, and saves Bot1's Darksteel Myr; Bot3 saves Bot2's Ornithopter. Every other nonland permanent is destroyed. Seat of the Synod is
+# an artifact but a land: it can't be chosen and isn't destroyed. {3}{W}{W} is not paid with one white.
+
+[Bot1 Deck]
+Gleemox x5
+Darksteel Myr
+Fortunate Few
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Seat of the Synod
+Island x20
+
+[Bot3 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Darksteel Myr.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Seat of the Synod.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+! Bot1.Hand.Fortunate Few.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Fortunate Few.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Bot1.Battlefield.Darksteel Myr)
+! Bot1.Choose(Bot2.Battlefield.Seat of the Synod)
+Bot1.Choose(Bot2.Battlefield.Memnite)
+! Bot2.Choose(Bot2.Battlefield.Ornithopter)
+Bot2.Choose(Bot1.Battlefield.Darksteel Myr)
+! Bot3.Choose(Bot2.Battlefield.Memnite)
+Bot3.Choose(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield = Darksteel Myr
+Bot2.Battlefield = Memnite; Ornithopter; Seat of the Synod
+Bot3.Battlefield.Count = 0
+Bot1.Graveyard = Fortunate Few; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox
+Bot3.Graveyard = Phyrexian Walker; Island

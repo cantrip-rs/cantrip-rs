@@ -1,0 +1,40 @@
+# Fortunate Few: Bot2 has no nonland permanent, so Bot1 has nothing to choose (CR 609.3). Bot2 chooses Bot1's Memnite; Bot1's Gleemoxes are
+# destroyed and the indestructible Darksteel Myr, not chosen, stays.
+
+[Bot1 Deck]
+Gleemox x5
+Darksteel Myr
+Memnite
+Fortunate Few
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Fortunate Few.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose()
+Bot2.Choose(Bot1.Battlefield.Memnite)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Darksteel Myr; Memnite
+Bot2.Life = 20

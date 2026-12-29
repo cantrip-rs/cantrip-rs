@@ -1,0 +1,6 @@
+{
+  "name": "Fortunate Few",
+  "manaCost": "{3}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Choose a nonland permanent you don't control, then each other player chooses a nonland permanent they don't control that hasn't been chosen this way. Destroy all other nonland permanents."
+}
