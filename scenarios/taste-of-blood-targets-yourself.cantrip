@@ -1,0 +1,22 @@
+# Taste of Blood may target any player, including its caster: Bot1 takes 1 damage and gains 1, ending at 20 with Bot2 untouched.
+
+[Bot1 Deck]
+Mox Jet
+Taste of Blood
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Taste of Blood.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

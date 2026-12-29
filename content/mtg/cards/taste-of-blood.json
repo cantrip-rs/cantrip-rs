@@ -1,0 +1,6 @@
+{
+  "name": "Taste of Blood",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Taste of Blood deals 1 damage to target player or planeswalker and you gain 1 life."
+}
