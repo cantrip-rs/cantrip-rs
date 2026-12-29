@@ -1,0 +1,23 @@
+# Quinjet Technician: "{T}: Add {R}." carries no restriction. On turn 3 that {R} casts Raging Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Quinjet Technician
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Quinjet Technician.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Quinjet Technician.Activate(Ability: Add {R}.)
+? Bot1.Mana = {R}
+Bot1.Hand.Raging Goblin.Cast
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Quinjet Technician; Raging Goblin

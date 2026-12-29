@@ -1,0 +1,8 @@
+{
+  "name": "Quinjet Technician",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Add {R}.\n{T}: Add {R}{R}. Spend this mana only to activate power-up abilities."
+}
