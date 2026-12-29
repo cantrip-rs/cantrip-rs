@@ -1,0 +1,69 @@
+# Brilliant Halo makes the Bears 3/4. Disenchant puts it into the graveyard and it returns to hand. Cast again and destroyed
+# again, Tormod's Crypt exiles Bot1's graveyard with the return trigger on the stack: the card stays in exile.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Black Lotus
+Black Lotus
+Black Lotus
+Brilliant Halo
+Tormod's Crypt
+Grizzly Bears
+Disenchant
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Brilliant Halo.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Brilliant Halo.Subtypes = Aura
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Disenchant.Cast(Brilliant Halo)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Brilliant Halo.Colors = White
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brilliant Halo.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Disenchant.Cast(Brilliant Halo)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Brilliant Halo = (absent)
