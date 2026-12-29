@@ -1,0 +1,8 @@
+{
+  "name": "Spirit of Malevolence",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, each opponent loses 1 life and you gain 1 life."
+}

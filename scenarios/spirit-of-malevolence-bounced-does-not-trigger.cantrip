@@ -1,0 +1,37 @@
+# Spirit of Malevolence: no dies trigger when Narrow Escape returns it to hand (CR 700.4). Mox Jet and Pearl pay {1}{B}; Black Lotus
+# (three white) pays Narrow Escape. Bot1 gains 4 and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+Spirit of Malevolence
+Narrow Escape
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spirit of Malevolence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Narrow Escape.Cast(Bot1.Battlefield.Spirit of Malevolence)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
