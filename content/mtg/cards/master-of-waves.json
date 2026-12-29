@@ -1,0 +1,8 @@
+{
+  "name": "Master of Waves",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from red\nElemental creatures you control get +1/+1.\nWhen this creature enters, create a number of 1/0 blue Elemental creature tokens equal to your devotion to blue. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)"
+}

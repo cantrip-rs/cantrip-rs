@@ -1,0 +1,41 @@
+# Master of Waves gives its 1/0 Elementals +1/+1. When Bot2's Unsummon returns the Master to its owner's hand, the token
+# is 1/0 again and is put into the graveyard (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Master of Waves
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Master of Waves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Toughness = 1
+? Bot1.Battlefield.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Master of Waves)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire
