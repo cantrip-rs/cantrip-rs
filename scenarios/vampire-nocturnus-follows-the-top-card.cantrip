@@ -1,0 +1,94 @@
+# Vampire Nocturnus: while your top card is black (Murder, then the multicolored Terminate) it and your other Vampires get
+# +2/+1 and flying, not Grizzly Bears or the opponent's Child of Night; with the green Grizzly Bears on top nobody does. Artificial
+# Evolution turning Vampire into Bear moves the bonus to Grizzly Bears, this creature keeping its own. With the white
+# Savannah Lions on top nobody has it, until Sleight of Mind turns black into white (CR 401.5, 604.1, 612;
+# rulings).
+
+[Bot1 Deck]
+Vampire Nocturnus
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Child of Night
+Artificial Evolution
+Murder
+Grizzly Bears
+Terminate
+Sleight of Mind
+Savannah Lions
+Plains x10
+
+[Bot2 Deck]
+Black Lotus
+Child of Night
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Nocturnus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Nocturnus.Power = 5
+? Bot1.Battlefield.Vampire Nocturnus.Toughness = 4
+? Bot1.Battlefield.Vampire Nocturnus.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Child of Night.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Child of Night.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Nocturnus.Power = 3
+? Bot1.Battlefield.Child of Night.Power = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Child of Night.Power = 4
+? Bot1.Battlefield.Child of Night.Toughness = 2
+? Bot1.Battlefield.Child of Night.Keywords = Flying; Lifelink
+? Bot2.Battlefield.Child of Night.Power = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Vampire Nocturnus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Bear)
+
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Child of Night.Power = 2
+? Bot1.Battlefield.Vampire Nocturnus.Power = 5
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Vampire Nocturnus.Power = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Vampire Nocturnus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(White)
+
+[Expect]
+Bot1.Battlefield.Vampire Nocturnus.Power = 5
+Bot1.Battlefield.Grizzly Bears.Power = 4
