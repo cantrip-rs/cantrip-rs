@@ -1,0 +1,6 @@
+{
+  "name": "Hoodwink",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Return target artifact, enchantment, or land to its owner's hand."
+}
