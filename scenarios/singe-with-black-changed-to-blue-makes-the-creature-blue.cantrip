@@ -1,0 +1,41 @@
+# Sleight of Mind changes Singe's text on the stack, black to blue (CR 612.2): the creature becomes blue instead.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x2
+Singe
+Sleight of Mind
+Mountain x20
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Singe.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Stack.Singe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 1
+Bot2.Battlefield.Hill Giant.Colors = Blue
+Turn = 3
