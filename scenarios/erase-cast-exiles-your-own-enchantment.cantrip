@@ -1,0 +1,28 @@
+# Erase's target is any enchantment, Bot1's own included: Bot1 casts Fastbond on turn 1 and Erase on turn 3 targets it. The
+# Fastbond is exiled from Bot1's battlefield, and Erase, not the enchantment, goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Forest
+Fastbond
+Plains
+Erase
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fastbond.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Erase.Cast(Bot1.Battlefield.Fastbond)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Erase
+Exile = Fastbond
+Bot1.Battlefield = Forest; Plains

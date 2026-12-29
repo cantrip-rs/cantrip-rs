@@ -1,0 +1,6 @@
+{
+  "name": "Erase",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Exile target enchantment."
+}
