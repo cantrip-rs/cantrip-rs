@@ -1,0 +1,86 @@
+# Doomsday Confluence with X = 3 costs {6}{B} and has three modes, one of each here. Bot1 has no creature to sacrifice; Bot2 sacrifices Grizzly Bears,
+# its only nonartifact creature, and keeps Memnite; Bot3 chooses between two and sacrifices Hill Giant. Then the Dalek is created, and each
+# opponent discards a card of their choice.
+
+[Bot1 Deck]
+Gleemox x6
+Doomsday Confluence
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Grizzly Bears
+Zuran Orb
+Island x20
+
+[Bot3 Deck]
+Gleemox x4
+Hill Giant
+Grizzly Bears
+Zuran Orb
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot3.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot3.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot3.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot3.Hand.Hill Giant.Cast
+[T6 Bot3.Main1]
+Bot3.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot3.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Doomsday Confluence.Cast(X: 3)
+! Bot1.Modes(1; 2)
+Bot1.Modes(1; 2; 3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot3.Choose(Bot3.Battlefield.Gleemox#1)
+Bot3.Choose(Hill Giant)
+Bot2.Choose(Zuran Orb)
+Bot3.Choose(Zuran Orb)
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Dalek Token
+Bot1.Battlefield.Dalek Token.Power = 3
+Bot1.Battlefield.Dalek Token.Toughness = 3
+Bot1.Battlefield.Dalek Token.Colors = Black
+Bot1.Battlefield.Dalek Token.Keywords = Menace
+Bot1.Battlefield.Dalek Token.Types = Artifact; Creature
+Bot2.Battlefield = Gleemox; Gleemox; Memnite
+Bot2.Graveyard = Zuran Orb; Grizzly Bears
+Bot3.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Grizzly Bears
+Bot3.Graveyard = Zuran Orb; Hill Giant

@@ -1,0 +1,35 @@
+# Doomsday Confluence with X = 0 is cast for {B} with no mode chosen and does nothing as it resolves.
+
+[Bot1 Deck]
+Gleemox
+Doomsday Confluence
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Doomsday Confluence.Cast(X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Gleemox
+Bot2.Battlefield = Gleemox; Gleemox; Grizzly Bears
+Bot1.Graveyard = Doomsday Confluence
+Bot2.Hand.Count = 5

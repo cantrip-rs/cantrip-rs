@@ -1,0 +1,56 @@
+# Doomsday Confluence with X = 2, the Dalek mode chosen twice. Bot2 copies it with Twincast: "If an effect copies Doomsday Confluence, the copy will
+# have the same modes chosen the same number of times." Each player creates two Daleks. {X}{X}{B} with X = 2 takes black: five other mana don't pay.
+
+[Bot1 Deck]
+Gleemox x5
+Doomsday Confluence
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Twincast
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+! Bot1.Hand.Doomsday Confluence.Cast(X: 1; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Doomsday Confluence.Cast(X: 2)
+Bot1.Modes(2; 2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Twincast.Cast(Stack.Doomsday Confluence)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Gleemox; Gleemox; Dalek Token; Dalek Token
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Dalek Token; Dalek Token
+Bot2.Battlefield = Gleemox; Gleemox; Dalek Token; Dalek Token
