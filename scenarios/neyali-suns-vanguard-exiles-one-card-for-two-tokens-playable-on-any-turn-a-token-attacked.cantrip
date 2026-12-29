@@ -1,0 +1,79 @@
+# Neyali, Suns' Vanguard: "Attacking tokens you control have double strike. Whenever one or more tokens you control attack a player,
+# exile the top card of your library. During any turn you attacked with a token, you may play that card." Turn 3: Neyali and two Goblin
+# tokens attack Bot2: one card exiled for both tokens (CR 603.2c), the top one (a Mountain), and 3 + 2 + 2 damage (CR 702.4b), Neyali
+# having no double strike of its own. Bot1 doesn't play the Mountain. Turn 5: Neyali attacks alone, which exiles nothing and lets Bot1
+# play nothing: the only attacker was no token. Turn 6: Neyali leaves the battlefield. Turn 7: the Mountain can't be played before the
+# attack; one Goblin attacks, is destroyed while it attacks, and Bot1 plays the Mountain after combat, without Neyali and without
+# the token (its rulings of 2023-02-04).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Neyali, Suns' Vanguard
+Dragon Fodder
+Plains
+Mountain
+Plains x11
+
+[Bot2 Deck]
+Gleemox
+Swords to Plowshares
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Neyali, Suns' Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neyali, Suns' Vanguard; Goblin Token#1; Goblin Token#2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Mountain
+? Bot1.Battlefield.Goblin Token#1.Keywords = DoubleStrike
+? Bot1.Battlefield.Neyali, Suns' Vanguard.Keywords = (absent)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.Battlefield.Goblin Token#1.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Neyali, Suns' Vanguard)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot2.Life = 10
+! Bot1.Exile.Mountain.Play
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Neyali, Suns' Vanguard)
+[T7 Bot1.Main1]
+! Bot1.Exile.Mountain.Play
+Bot1.Attack(Goblin Token#1)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main2]
+Bot1.Exile.Mountain.Play
+
+[Expect]
+Turn = 7
+Exile = Neyali, Suns' Vanguard
+Bot2.Life = 10
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Goblin Token; Mountain

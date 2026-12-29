@@ -1,0 +1,106 @@
+# Neyali, Suns' Vanguard's second ability triggers once for each player attacked by one or more tokens, and not for a planeswalker
+# attacked (its ruling of 2023-02-04). Turn 3: Bot3's two Goblin tokens attack Bot1, who controls Neyali: they are not Bot1's, so
+# nothing is exiled and they deal 1 damage each. Turn 4: Bot1's one Goblin attacks Bot2 and the other Bot3's Ral Zarek: one card, a
+# Swamp. Turn 7: one attacks Bot2 and the other Bot3: two cards, Shock and Divination. Shock is cast at once, in the declare attackers
+# step; Divination, a sorcery, only after combat (the ruling: the effect doesn't change when a card may be cast).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Neyali, Suns' Vanguard
+Dragon Fodder
+Plains
+Plains
+Swamp
+Plains
+Shock
+Divination
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Gleemox
+Gleemox
+Black Lotus
+Black Lotus
+Ral Zarek, Guest Lecturer
+Dragon Fodder
+Fervor
+Island x13
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Neyali, Suns' Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Black Lotus.Cast
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+Bot3.Hand.Ral Zarek, Guest Lecturer.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Fervor.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Hand.Dragon Fodder.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Attack(Goblin Token#1 > Bot1; Goblin Token#2 > Bot1)
+? Stack.Count = 0
+[T3 Bot3.Main2]
+? Bot1.Life = 18
+? Exile =
+[T4 Bot1.Main1]
+Bot1.Attack(Goblin Token#1 > Bot2; Goblin Token#2 > Ral Zarek, Guest Lecturer)
+? Stack.Count = 1
+[T4 Bot1.Main2]
+? Exile = Swamp
+? Bot2.Life = 18
+[T7 Bot1.Main1]
+Bot1.Attack(Goblin Token#1 > Bot2; Goblin Token#2 > Bot3)
+Bot1.Triggers(Neyali, Suns' Vanguard; Neyali, Suns' Vanguard)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Swamp; Shock; Divination
+! Bot1.Exile.Divination.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Exile.Shock.Cast(Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 14
+? Bot3.Life = 18
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Exile.Divination.Cast
+
+[Expect]
+Exile = Swamp

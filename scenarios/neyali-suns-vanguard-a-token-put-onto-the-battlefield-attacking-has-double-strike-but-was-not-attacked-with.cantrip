@@ -1,0 +1,55 @@
+# A token put onto the battlefield attacking is an attacking token, so Neyali, Suns' Vanguard gives it double strike, but it never
+# attacked (CR 508.4): it exiles nothing and Bot1 hasn't "attacked with a token" that turn. Turn 3: a Goblin token attacks and a
+# Mountain is exiled, which Bot1 leaves there. Turn 5: Hanweir Garrison attacks and makes two Human tokens attacking: 2 + 2 + 2 damage,
+# no card exiled, and the Mountain can't be played.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Neyali, Suns' Vanguard
+Dragon Fodder
+Hanweir Garrison
+Mountain
+Plains x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Neyali, Suns' Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hanweir Garrison.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Goblin Token#1)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Exile = Mountain
+[T5 Bot1.Main1]
+Bot1.Attack(Hanweir Garrison)
+[T5 Bot1.Main2]
+? Bot2.Life = 12
+? Exile = Mountain
+! Bot1.Exile.Mountain.Play
+
+[Expect]
+Turn = 5
+Exile = Mountain
