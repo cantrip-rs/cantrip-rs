@@ -1,0 +1,39 @@
+# Light the Way {W} mode one puts a +1/+1 counter on Bot1's attacking Bears and untaps them (CR 701.26): the Bears are tapped from attacking on turn 5, and the untap is visible after Light the Way resolves.
+[Bot1 Deck]
+Plains
+Forest
+Grizzly Bears
+Light the Way
+Island x16
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Light the Way.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Tapped = false
