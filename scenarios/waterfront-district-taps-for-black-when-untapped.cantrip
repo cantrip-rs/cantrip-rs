@@ -1,0 +1,17 @@
+# Turn 3: the untapped District taps for {B}, the other of its two colours. The pool holds exactly {B} and nothing else.
+
+[Bot1 Deck]
+Waterfront District
+Island x19
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Waterfront District.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Waterfront District.Activate(Ability: Add; Color: Black)
+
+[Expect]
+Bot1.Mana = {B}
+Bot1.Battlefield.Waterfront District.Tapped = true

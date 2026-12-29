@@ -1,0 +1,34 @@
+# "{2}{U}{B}, {T}, Sacrifice this land: Draw a card." Turn 3: Mox Sapphire ({U}), Mox Jet ({B}) and Mox Emerald ({G}) are floated and the
+# refusal is made, since the pool is one mana short. Then Mox Ruby is cast and floats {R}; the pool holds {U}{B}{G}{R}, which pays the
+# cost (the two generic from {G} and {R}). The District is sacrificed, Bot1 draws one card and the pool is empty afterwards.
+
+[Bot1 Deck]
+Waterfront District
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Waterfront District.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Waterfront District.Activate(Ability: Draw; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Waterfront District.Activate(Ability: Draw)
+
+[Expect]
+Bot1.Graveyard = Waterfront District
+Bot1.Mana =
+Bot1.Hand.Count = 4
+Stack.Count = 0

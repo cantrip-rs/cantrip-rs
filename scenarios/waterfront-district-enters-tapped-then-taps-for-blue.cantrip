@@ -1,0 +1,21 @@
+# "This land enters tapped." (CR 614.1d): on its play turn the District cannot be tapped for mana (the refusal). On turn 3 it is untapped
+# and taps for {U}; the other colour, {B}, is the next scenario.
+
+[Bot1 Deck]
+Waterfront District
+Island x19
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Waterfront District.Play
+? Bot1.Battlefield.Waterfront District.Tapped = true
+! Bot1.Battlefield.Waterfront District.Activate(Ability: Add; Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Waterfront District.Activate(Ability: Add; Color: Blue)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Waterfront District.Tapped = true
+Bot1.Mana = {U}
