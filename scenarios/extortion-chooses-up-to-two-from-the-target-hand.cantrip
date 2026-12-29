@@ -1,0 +1,36 @@
+# Extortion: "Look at target player's hand and choose up to two cards from it. That player discards those cards." (CR 608.2d, 701.9a).
+# Bot1 pays {3}{B}{B} with Black Lotus (BBB), Swamp and Mox Ruby; Bot1 chooses Grizzly Bears and Lightning Bolt from Bot2's hand.
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Ruby
+Extortion
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Extortion.Cast(Bot2)
+Bot1.Pass
+! Bot1.Choose(Grizzly Bears; Lightning Bolt; Ornithopter)
+Bot1.Choose(Grizzly Bears; Lightning Bolt)
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
