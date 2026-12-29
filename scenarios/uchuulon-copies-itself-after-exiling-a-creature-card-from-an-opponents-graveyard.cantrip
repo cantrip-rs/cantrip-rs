@@ -1,0 +1,67 @@
+# Uchuulon's power counts your Crabs, Oozes and Horrors, a creature with all three once (Universal Automaton, a changeling);
+# Bot2's Automaton counts for nothing. Turn 1's end step has no creature card to exile, so no token. On turn 3 Bot1's own
+# Memnite in Bot1's graveyard is no target, Bot2's Memnite card is exiled, and the token copy counts too: 3 for each.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Uchuulon
+Universal Automaton
+Memnite
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Universal Automaton
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Uchuulon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Universal Automaton.Cast
+? Bot1.Battlefield.Uchuulon.Power = 1
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Exile =
+? Bot1.Battlefield.Uchuulon.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+! Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield = Uchuulon; Uchuulon; Universal Automaton
+Bot1.Battlefield.Uchuulon#1.Power = 3
+Bot1.Battlefield.Uchuulon#2.Power = 3
+Bot1.Battlefield.Uchuulon#2.Toughness = 4

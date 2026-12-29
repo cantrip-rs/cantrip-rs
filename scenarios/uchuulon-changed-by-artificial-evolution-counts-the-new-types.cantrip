@@ -1,0 +1,39 @@
+# "Horror" in Uchuulon's text is a creature type word (CR 612.2): Artificial Evolution changes it to Soldier on the spell, which
+# rewrites the type line too (Crab Ooze Soldier), so Eager Cadet, a Soldier, counts with Uchuulon: power 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Uchuulon
+Artificial Evolution
+Eager Cadet
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Uchuulon.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Uchuulon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Horror)
+Bot1.Modes(Soldier)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Uchuulon.Power = 2
