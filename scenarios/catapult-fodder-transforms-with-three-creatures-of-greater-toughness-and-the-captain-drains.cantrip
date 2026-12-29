@@ -1,0 +1,76 @@
+# Catapult Fodder, Wall of Omens and Steel Wall have toughness greater than power and Grizzly Bears doesn't: with two such
+# (Bot2's Ornithopter isn't Bot1's) nothing triggers, with three it transforms at the beginning of combat. The black Captain sacrifices Wall of Omens pumped by
+# Giant Growth, not itself, and Bot2 loses its toughness of 7.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Catapult Fodder
+Wall of Omens
+Mox Emerald
+Steel Wall
+Giant Growth
+Grizzly Bears
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Catapult Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wall of Omens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Catapult Captain.Colors = Black
+? Bot1.Battlefield.Catapult Captain.Power = 2
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Catapult Captain.Activate(Bot2)
+! Bot1.Choose(Catapult Captain)
+Bot1.Choose(Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Catapult Captain.Tapped = true
