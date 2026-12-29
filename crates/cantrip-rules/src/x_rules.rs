@@ -54,7 +54,8 @@ pub(crate) fn upper(q: &dyn Query, asker: &Asker, rule: Option<XRule>, targets: 
 pub(crate) fn defines(rule: Option<XRule>) -> bool {
     matches!(rule, Some(XRule::OfPlayer { .. }))
 }
-/// A text-defined X is not a freely announced number. A player's count is read once as the spell is cast.
+/// A text-defined X is not a freely announced number. A player's count is read once as the spell is cast or the ability
+/// activated.
 /// The choice of player is not a target, and uses the existing typed player-choice protocol.
 pub(crate) fn choose(
     cx: &mut Cx,

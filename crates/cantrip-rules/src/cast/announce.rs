@@ -1008,12 +1008,18 @@ pub(crate) const fn x_only_zero(x_cant_be_zero: bool, printed_x: u8, paid_x: u8)
 }
 
 /// An activation cost `cost` with the X its ability's text defines (CR 107.3c, `ActivatedDef::x_defined`) filled in for the
-/// targets announced, as `activate` determines it (CR 601.2f by way of 602.2b), and no {X} left to announce; `cost`
-/// unchanged for an ability whose X is announced.
+/// targets announced, as `activate` determines it (CR 601.2f by way of 602.2b), and no {X} left to announce; an X that is a value
+/// of a player still to be chosen (`ActivatedDef::x_rule`) at the least a player allowed makes it; `cost` unchanged for an ability
+/// whose X is announced.
 pub(crate) fn with_defined_x(cx: &Cx, asker: &Asker, def: &ActivatedDef, x_mana: XMana, cost: ManaCost, targets: &[Target]) -> ManaCost {
-    match def.x_defined {
-        Some(defined) if cost.x > 0 => {
-            let mut total = cost.with_x_mana(x_mana).plus_x(defined(cx, asker, targets) * u32::from(cost.x), x_mana);
+    let defined = match def.x_defined {
+        Some(defined) => Some(defined(cx, asker, targets)),
+        None if crate::x_rules::defines(def.x_rule) => crate::x_rules::values(cx, asker, def.x_rule, targets, 0, u32::MAX).min(),
+        None => None,
+    };
+    match defined {
+        Some(n) if cost.x > 0 => {
+            let mut total = cost.with_x_mana(x_mana).plus_x(n * u32::from(cost.x), x_mana);
             total.x = 0;
             total
         }
