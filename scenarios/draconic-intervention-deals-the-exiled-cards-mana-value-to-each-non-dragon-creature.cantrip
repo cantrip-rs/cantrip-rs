@@ -1,0 +1,40 @@
+# Draconic Intervention: Bot1 casts Annihilating Fire (mana value 3) at Bot2, then exiles it as the additional cost. X is 3, so the
+# 3 damage goes to each non-Dragon creature: Bot1's Memnite (1/1) would die, so it is exiled instead. Slumbering Dragon, a Dragon, is
+# not dealt damage and stays on the battlefield. Draconic Intervention is exiled as its last instruction.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Slumbering Dragon
+Memnite
+Annihilating Fire
+Draconic Intervention
+Swamp x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Slumbering Dragon.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Annihilating Fire.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Hand.Draconic Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Slumbering Dragon.Toughness = 3
+Bot1.Battlefield.Slumbering Dragon.Power = 3
+Exile = Memnite; Annihilating Fire; Draconic Intervention
+Bot2.Life = 17
