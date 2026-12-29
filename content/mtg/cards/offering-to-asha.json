@@ -1,0 +1,6 @@
+{
+  "name": "Offering to Asha",
+  "manaCost": "{2}{W}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell unless its controller pays {4}. You gain 4 life."
+}
