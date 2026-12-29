@@ -1,0 +1,56 @@
+# Feast of Sanity: "Whenever you discard a card, this enchantment deals 1 damage to any target and you gain 1 life." Turn 1 is paid
+# with four moxen and a Mountain: Feast costs four, Faithless Looting one. The Looting draws two Plains and discards both, so
+# there are two triggers. A Mox Jet is no legal "any target" and is refused. Each trigger hits Bot2 (20 -> 18) and gains Bot1 1 (20 -> 22).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Feast of Sanity
+Faithless Looting
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Feast of Sanity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield = Feast of Sanity; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Mountain
