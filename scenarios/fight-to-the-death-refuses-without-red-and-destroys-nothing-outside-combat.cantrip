@@ -1,0 +1,34 @@
+# Fight to the Death ({R}{W}): white and blue mana, the right amount without red, is refused. Paid with a Mountain in
+# Bot1's main phase it resolves, and as no creature is blocking or blocked, nothing is destroyed (CR 509.1h).
+
+[Bot1 Deck]
+Fight to the Death
+Mox Pearl
+Mox Sapphire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Fight to the Death.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fight to the Death.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Fight to the Death
