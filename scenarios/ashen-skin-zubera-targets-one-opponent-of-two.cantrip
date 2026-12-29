@@ -1,0 +1,41 @@
+# "Target opponent" (CR 115.1): with three players Bot1 cannot target itself and targets Bot3, which discards a card. Bot2 keeps
+# its seven.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Ashen-Skin Zubera
+Innocent Blood
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashen-Skin Zubera.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Island)
+
+[Expect]
+Turn = 1
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 6
+Bot3.Graveyard = Island

@@ -1,0 +1,44 @@
+# Artificial Evolution changes Zubera to Construct in Ashen-Skin Zubera's text and type line (CR 612.1, 612.2): it is a Construct
+# and counts "each Construct that died this turn". Innocent Blood makes Bot1 sacrifice it and Bot2 its Memnite, a Construct, at once:
+# two Constructs died, so Bot2 discards two of its six cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ashen-Skin Zubera
+Artificial Evolution
+Innocent Blood
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashen-Skin Zubera.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Ashen-Skin Zubera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zubera)
+Bot1.Modes(Construct)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+
+[Expect]
+Bot2.Hand.Count = 4
+Bot2.Graveyard = Island; Island; Memnite
