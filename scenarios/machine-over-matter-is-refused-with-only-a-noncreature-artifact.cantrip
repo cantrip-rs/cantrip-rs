@@ -1,0 +1,26 @@
+# Machine Over Matter {1}{U} costs {1} less only if you control an artifact creature (CR 601.2f): Skullclamp is a noncreature artifact, so with one untapped Island the cast is refused on turn 3.
+[Bot1 Deck]
+Island
+Skullclamp
+Machine Over Matter
+Island x17
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Skullclamp.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Machine Over Matter.Cast(Bot1.Battlefield.Skullclamp; Cost: short)
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard.Count = 0
