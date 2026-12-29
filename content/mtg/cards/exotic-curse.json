@@ -1,0 +1,6 @@
+{
+  "name": "Exotic Curse",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nDomain — Enchanted creature gets -1/-1 for each basic land type among lands you control."
+}
