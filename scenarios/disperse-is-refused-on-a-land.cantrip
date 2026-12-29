@@ -1,0 +1,33 @@
+# Disperse returns a nonland permanent: Bot2's Forest is refused, and Bot1's own Ornithopter may be returned (CR 115.1).
+
+[Bot1 Deck]
+Gleemox x2
+Ornithopter
+Disperse
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Disperse.Cast(Target: Bot2.Battlefield.Forest)
+Bot1.Hand.Disperse.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Ornithopter.Colors =
+Bot2.Battlefield.Forest.Types = Land

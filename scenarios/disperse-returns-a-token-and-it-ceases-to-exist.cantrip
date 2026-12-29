@@ -1,0 +1,48 @@
+# A token returned to its owner's hand ceases to exist (CR 111.7, 704.5d). Bot2 casts Lingering Souls on turn 6, making two
+# Spirit tokens; on turn 7 Bot1 disperses one of them. It is not in Bot2's hand, and one Spirit is left on the battlefield.
+# Bot1's cleanup on turn 5 discards an Island to hand size (CR 514.1), so Bot1's graveyard holds that Island too.
+
+[Bot1 Deck]
+Island
+Disperse
+Island x18
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Lingering Souls
+Plains x14
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Hand.Lingering Souls.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot2.Battlefield.Count = 5
+Bot1.Hand.Disperse.Cast(Bot2.Battlefield.Spirit Token#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 4
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Graveyard = Disperse; Island
+Bot2.Battlefield.Spirit Token.Types = Creature
+Bot2.Hand.Count = 6
+Bot2.Battlefield.Count = 4
+Bot2.Graveyard = Lingering Souls
