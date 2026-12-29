@@ -1,0 +1,8 @@
+{
+  "name": "Grakk the Pacifist",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Orc",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Grakk can't attack or block.\nWhenever you cast an Aura spell that targets a creature an opponent controls, draw a card. This ability triggers only once each turn."
+}
