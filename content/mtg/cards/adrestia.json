@@ -1,0 +1,11 @@
+{
+  "name": "Adrestia",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact — Vehicle",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWhenever Adrestia attacks, if an Assassin crewed it this turn, draw a card. Adrestia becomes an Assassin in addition to its other types until end of turn.\nCrew 1",
+  "keywords": [
+    "Islandwalk"
+  ]
+}

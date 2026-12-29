@@ -1,0 +1,47 @@
+# Adrestia has islandwalk (CR 702.14c): Bot2 controls an Island, so its Grizzly Bears can't block Adrestia, though it may block the
+# Juggernaut that attacks beside it. Adrestia deals 4 to Bot2.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Adrestia
+Memnite
+Juggernaut
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Adrestia.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Juggernaut.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Adrestia.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+[Bot1.BeginCombat]
+Bot1.Attack(Adrestia > Bot2; Juggernaut > Bot2)
+! Bot2.Block(Grizzly Bears > Adrestia)
+Bot2.Block(Grizzly Bears > Juggernaut)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Grizzly Bears; Black Lotus
