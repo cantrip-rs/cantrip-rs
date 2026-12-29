@@ -1,0 +1,31 @@
+# Meteor Crater: "{T}: Choose a color of a permanent you control. Add one mana of that color." Bot1 casts Mox Emerald (colorless,
+# taps for green) and then Llanowar Elves, a green permanent. Before the Elves are out, Meteor Crater has no colored permanent to
+# choose from, so Green is refused. Once the Elves are out, the only color on its permanents is green: Blue and Red are refused
+# and Green is allowed. Meteor Crater itself and the Mox are colorless (CR 105.2).
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Meteor Crater
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Meteor Crater.Play
+! Bot1.Battlefield.Meteor Crater.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Meteor Crater.Activate(Color: Blue)
+! Bot1.Battlefield.Meteor Crater.Activate(Color: Red)
+Bot1.Battlefield.Meteor Crater.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Meteor Crater.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Tapped = false
