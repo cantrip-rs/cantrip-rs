@@ -1,0 +1,69 @@
+# Nezahal, Primal Tide: it can't be countered (CR 101.2) though Bot2's Counterspell targets it, and once on the battlefield it
+# draws Bot1 a card for Bot2's noncreature spell (a Mox) but none for Bot2's creature spell (Memnite) or Bot1's own Mox. No
+# maximum hand size (CR 402.2, 514.1): Bot1 keeps more than seven cards through its cleanup steps.
+
+[Bot1 Deck]
+Nezahal, Primal Tide
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Counterspell
+Black Lotus
+Mox Ruby
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nezahal, Primal Tide.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Nezahal, Primal Tide)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nezahal, Primal Tide.Power = 7
+? Bot1.Hand.Count = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 5
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 5
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T13 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Nezahal, Primal Tide.Toughness = 7
+Bot1.Battlefield.Nezahal, Primal Tide.Subtypes = Dinosaur; Elder
+Bot1.Hand.Count = 8

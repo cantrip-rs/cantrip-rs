@@ -1,0 +1,67 @@
+# Nezahal, Primal Tide: "Discard three cards: Exile Nezahal. Return it to the battlefield tapped under its owner's control at
+# the beginning of the next end step" (CR 603.7). Bot2 takes Bot1's Nezahal with Act of Treason and discards three Islands: it
+# is exiled at once, and at Bot2's end step it returns tapped to Bot1, its owner, not to Bot2. Bot2's Act of Treason is a
+# noncreature spell of an opponent, so Bot1 draws for it as for each of Bot2's three Moxen: seven cards.
+
+[Bot1 Deck]
+Nezahal, Primal Tide
+Black Lotus
+Black Lotus
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Act of Treason
+Mox Ruby
+Mox Pearl
+Mox Jet
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nezahal, Primal Tide.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Nezahal, Primal Tide)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Nezahal, Primal Tide.Power = 7
+? Bot1.Hand.Count = 7
+Bot2.Battlefield.Nezahal, Primal Tide.Activate
+Bot2.Choose(Island; Island; Island)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Nezahal, Primal Tide = (absent)
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nezahal, Primal Tide.Tapped = true
+[T3 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Nezahal, Primal Tide.Power = 7
+Bot2.Battlefield.Nezahal, Primal Tide = (absent)
+Bot2.Graveyard.Count = 4
