@@ -1,0 +1,6 @@
+{
+  "name": "Tendrils of Corruption",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "Tendrils of Corruption deals X damage to target creature and you gain X life, where X is the number of Swamps you control."
+}
