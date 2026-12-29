@@ -1,0 +1,45 @@
+# Mortality Spear: {2}{B}{G}, or {B}{G} after you gained life this turn. Life gained on turn 1 does not make it cheaper on turn 3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Healing Salve
+Healing Salve
+Mortality Spear
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Mortality Spear.Cast(Mana: short)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mortality Spear.Cast(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Ruby
+Bot1.Mana =
+Bot1.Life = 26
