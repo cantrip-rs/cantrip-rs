@@ -1,0 +1,6 @@
+{
+  "name": "Tome of the Guildpact",
+  "manaCost": "{5}",
+  "type": "Artifact — Book",
+  "oracleText": "Whenever you cast a multicolored spell, draw a card.\n{T}: Add one mana of any color."
+}
