@@ -1,0 +1,59 @@
+# Bot1's graveyard holds Memnite and Ornithopter (mana value 0), Opt and Tome Scour (1), Fireball (1, its {X} is 0 there, CR
+# 202.3e), Grizzly Bears (2) and a Mountain, a land, which is left out. The different mana values are 0, 1 and 2: three cards.
+
+[Variant]
+Bot1: hand 11; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Opt
+Tome Scour
+Sudden Insight
+Memnite
+Ornithopter
+Fireball
+Grizzly Bears
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 20
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sudden Insight.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Library.Count = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Library.Count = 16

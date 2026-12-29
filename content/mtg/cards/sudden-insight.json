@@ -1,0 +1,6 @@
+{
+  "name": "Sudden Insight",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Draw a card for each different mana value among nonland cards in your graveyard."
+}
