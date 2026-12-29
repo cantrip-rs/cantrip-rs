@@ -1,0 +1,44 @@
+# Decorated Champion (CR 603.6a): Bot1 casts Decorated Champion on turn 1 with Forest and Mox Pearl. On turn 3 Ainok Strike Leader, a Dog
+# Warrior, enters under Bot1's control, so Decorated Champion gets a +1/+1 counter and is a 3/3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Decorated Champion
+Ainok Strike Leader
+Forest
+Plains
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Decorated Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ainok Strike Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Decorated Champion.Power = 3
+Bot1.Battlefield.Decorated Champion.Toughness = 3
+Bot1.Battlefield.Ainok Strike Leader.Power = 2

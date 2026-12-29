@@ -1,0 +1,41 @@
+# Decorated Champion (CR 603.6a): the trigger needs another Warrior. Bot1's Memnite, an artifact creature that is not a Warrior, enters on
+# turn 3 and Decorated Champion stays a 2/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Decorated Champion
+Ainok Strike Leader
+Forest
+Plains
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Decorated Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Decorated Champion.Power = 2
+Bot1.Battlefield.Decorated Champion.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
