@@ -1,0 +1,6 @@
+{
+  "name": "Dragonscale Boon",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "Put two +1/+1 counters on target creature and untap it."
+}
