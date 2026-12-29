@@ -1,0 +1,35 @@
+# Bot1 pays on turns 5 and 7. On turn 9 it has none, one short, so Static Prison goes without a question and Memnite returns.
+
+[Bot1 Deck]
+Mox Pearl
+Static Prison
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Life]
+Bot1: 20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Static Prison.Cast
+[T5 Bot1.Main1]
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Accept
+? Bot1.Energy = 0
+? Bot2.Battlefield.Count = 0
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Graveyard = Static Prison; Island
+Bot2.Battlefield = Memnite
