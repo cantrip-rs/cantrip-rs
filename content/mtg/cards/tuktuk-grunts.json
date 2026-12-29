@@ -1,0 +1,11 @@
+{
+  "name": "Tuktuk Grunts",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Goblin Warrior Ally",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nWhenever this creature or another Ally you control enters, you may put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Haste"
+  ]
+}
