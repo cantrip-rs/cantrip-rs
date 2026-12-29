@@ -1095,8 +1095,15 @@ pub fn each_in_turn(
 /// print it.
 pub fn exile_first_target_then_return_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
+    exile_and_return_tapped(g, &[permanent])
+}
+
+/// "Exile [these permanents], then return them to the battlefield tapped under their owner's control": `exile_and_return`, each
+/// card entering tapped (CR 110.5b). Gandalf, Shadow's Foe prints it of up to three lands, and
+/// `exile_first_target_then_return_tapped` is it of one target.
+pub fn exile_and_return_tapped(g: &mut dyn Game, permanents: &[ObjectId]) -> Result<(), Suspend> {
     let returning: Vec<(ObjectId, PlayerId, bool)> = g
-        .exile_all(&[permanent])
+        .exile_all(permanents)
         .into_iter()
         .filter(|&card| !g.obj(card).token && g.obj(card).zone.is(ZoneKind::Exile))
         .map(|card| (card, g.obj(card).owner, true))
