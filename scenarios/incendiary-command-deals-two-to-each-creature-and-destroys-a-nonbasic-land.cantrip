@@ -1,0 +1,50 @@
+# Incendiary Command, modes 2 and 3: 2 damage to each creature, both players', and a nonbasic land is destroyed; a basic one is
+# no target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Hill Giant
+Incendiary Command
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Tundra
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Incendiary Command.Cast
+Bot1.Modes(2; 3)
+! Bot1.Target(Forest)
+Bot1.Target(Tundra)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Emerald; Forest
+Bot1.Battlefield.Hill Giant.Damage = 2
+Bot2.Graveyard = Grizzly Bears; Tundra
