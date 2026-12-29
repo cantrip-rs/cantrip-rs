@@ -1,0 +1,78 @@
+# Nils, Discipline Enforcer: at your end step, a +1/+1 counter on up to one target creature of each player; a creature with
+# counters can't attack you or planeswalkers you control unless its controller pays {X}, X its counters of every kind (the
+# ruling). Bot2's Arcbound Worker has its own +1/+1 counter, a charge counter from Filigree Vector and Nils's: {3} to attack
+# Bot1's Ajani. Its Memnite with none attacks freely.
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Nils, Discipline Enforcer
+Mox Jet
+Ajani Resolute
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Arcbound Worker
+Memnite
+Black Lotus
+Filigree Vector
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nils, Discipline Enforcer.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Target()
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Filigree Vector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target()
+Bot2.Target(Bot2.Battlefield.Arcbound Worker)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Arcbound Worker.Counters.Charge = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Resolute.Cast
+[T3 Bot1.End]
+Bot1.Target(Bot1.Battlefield.Nils, Discipline Enforcer)
+! Bot1.Target(Bot2.Battlefield.Arcbound Worker; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Arcbound Worker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Arcbound Worker > Bot1.Battlefield.Ajani Resolute)
+? Combat.AttackCost = {3}
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Ajani Resolute; Black Lotus
+Bot1.Battlefield.Nils, Discipline Enforcer.Counters.PlusOnePlusOne = 1
