@@ -1,0 +1,36 @@
+# Rix Maadi, Dungeon Palace's "{T}: Add {C}" (CR 605.1a, 106.1): played as the land on turn 1, it pays the {1} of Grizzly Bears ({1}{G}) on
+# turn 3 while the Forest pays {G}. The Bears resolve, so the colourless mana was made and spent (CR 106.4).
+[Bot1 Deck]
+Rix Maadi, Dungeon Palace
+Forest
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Rix Maadi, Dungeon Palace.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Rix Maadi, Dungeon Palace.Activate(Ability: {T}: Add {C})
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Rix Maadi, Dungeon Palace.Tapped = true

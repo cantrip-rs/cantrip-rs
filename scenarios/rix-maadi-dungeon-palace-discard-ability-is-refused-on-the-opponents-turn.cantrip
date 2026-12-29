@@ -1,0 +1,32 @@
+# Rix Maadi, Dungeon Palace's discard ability is "Activate only as a sorcery" (CR 602.5d): on Bot2's turn, with Bot1's Moxes untapped and
+# every cost payable, Bot1 cannot activate it. Rix Maadi stays untapped and Bot1 discards nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Rix Maadi, Dungeon Palace
+Plains
+Forest
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Rix Maadi, Dungeon Palace.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Rix Maadi, Dungeon Palace.Activate(Ability: discards)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Rix Maadi, Dungeon Palace.Tapped = false
+Bot1.Hand = Plains; Forest; Island
+Bot1.Graveyard.Count = 0
