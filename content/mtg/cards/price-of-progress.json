@@ -1,0 +1,6 @@
+{
+  "name": "Price of Progress",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Price of Progress deals damage to each player equal to twice the number of nonbasic lands that player controls."
+}
