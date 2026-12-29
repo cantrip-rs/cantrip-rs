@@ -1,0 +1,22 @@
+# Reinforced Ronin: the channel costs {1}{R}, two mana. With only the Mountain on the battlefield Bot1 has one mana, so the
+# channel is refused (`Mana: short`); the card stays in hand and the graveyard stays empty.
+
+[Bot1 Deck]
+Mountain
+Reinforced Ronin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Reinforced Ronin.Activate(Mana: short)
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
