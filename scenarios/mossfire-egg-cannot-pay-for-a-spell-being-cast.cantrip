@@ -1,0 +1,35 @@
+# Mossfire Egg's "Add {R}{G}. Draw a card." moves a card from a library, so it is no mana ability (CR 605.1a): with {U}{B} in the pool and
+# the Egg untapped, Llanowar Elves ({G}) can't be cast. {U}{B} pays for the Egg instead, whose ability resolves from the stack,
+# and its {G} then casts the spell.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mossfire Egg
+Llanowar Elves
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mossfire Egg.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Llanowar Elves.Cast(Mana: short)
+Bot1.Battlefield.Mossfire Egg.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{G}
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana = {R}
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Mossfire Egg
+Bot1.Battlefield = Llanowar Elves; Mox Jet; Mox Sapphire
