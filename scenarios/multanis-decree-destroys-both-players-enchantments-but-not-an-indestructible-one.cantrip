@@ -1,0 +1,52 @@
+# Multani's Decree: "Destroy all enchantments. You gain 2 life for each enchantment destroyed this way." Each player's Darkest Hour is
+# destroyed; Bot2's Iroas, God of Victory is an enchantment too but indestructible, so it stays and gains nothing. Bot1 gains 4 (20 ->
+# 24).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Emerald
+Darkest Hour
+Multani's Decree
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Mox Pearl
+Darkest Hour
+Iroas, God of Victory
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darkest Hour.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Darkest Hour.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Iroas, God of Victory.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Multani's Decree.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield = Mox Emerald; Mox Jet
+Bot2.Battlefield = Iroas, God of Victory; Mox Jet; Mox Pearl
+Bot2.Graveyard = Darkest Hour; Black Lotus

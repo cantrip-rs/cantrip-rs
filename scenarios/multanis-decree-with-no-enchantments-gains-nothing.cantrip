@@ -1,0 +1,27 @@
+# Multani's Decree with no enchantments destroys nothing and gains no life: Bot1 stays at 20; Mox Emerald and Black Lotus (GGG) pay {3}{G}.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Multani's Decree
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Multani's Decree.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Mox Emerald
