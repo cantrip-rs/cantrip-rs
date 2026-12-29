@@ -1,0 +1,8 @@
+{
+  "name": "Ogre Gatecrasher",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Ogre Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, destroy target creature with defender."
+}

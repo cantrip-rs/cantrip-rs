@@ -1,0 +1,41 @@
+# Ogre Gatecrasher: "When this creature enters, destroy target creature with defender." Bot2 has two, Steel Wall and Shield Sphere.
+# Memnite, without defender, is refused; Steel Wall is destroyed.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Ogre Gatecrasher
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Steel Wall
+Shield Sphere
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ogre Gatecrasher.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Steel Wall
+Bot2.Battlefield = Mox Pearl; Shield Sphere; Memnite
+Bot1.Battlefield = Mountain; Ogre Gatecrasher
+Turn = 3
