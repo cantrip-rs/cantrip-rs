@@ -1,0 +1,41 @@
+# Gideon's Defeat cast by Bot1 in its own combat. Bot2's Gideon's Lawkeeper blocks Bot1's Memnite and Bot2's Savannah Lions stays out of
+# combat: the Lions, white but not attacking or blocking, are refused as a target and the Lawkeeper is exiled. It has Gideon only in its
+# name, it is not a Gideon planeswalker, so Bot1 gains nothing.
+
+[Bot1 Deck]
+Plains
+Memnite
+Gideon's Defeat
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Gideon's Lawkeeper
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Gideon's Lawkeeper.Cast
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Gideon's Lawkeeper > Memnite)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Gideon's Defeat.Cast(Savannah Lions)
+Bot1.Hand.Gideon's Defeat.Cast(Gideon's Lawkeeper)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Gideon's Lawkeeper
+Bot1.Life = 20
+Bot2.Battlefield = Mox Pearl; Plains; Savannah Lions
