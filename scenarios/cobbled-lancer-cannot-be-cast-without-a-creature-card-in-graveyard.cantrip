@@ -1,0 +1,28 @@
+# Cobbled Lancer refused: its additional cost is to exile a creature card from your graveyard, and the only card there is a
+# Lightning Bolt, so the cast is refused though the untapped Island can pay {U}. The Lancer stays in hand.
+
+[Bot1 Deck]
+Island
+Cobbled Lancer
+Mox Ruby
+Lightning Bolt
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Lightning Bolt
+! Bot1.Hand.Cobbled Lancer.Cast(Cost: short)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand = Cobbled Lancer; Island; Island; Island
