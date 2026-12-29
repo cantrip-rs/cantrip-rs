@@ -1,0 +1,8 @@
+{
+  "name": "Ghost-Lit Nourisher",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}{G}, {T}: Target creature gets +2/+2 until end of turn.\nChannel — {3}{G}, Discard this card: Target creature gets +4/+4 until end of turn."
+}
