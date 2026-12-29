@@ -1,0 +1,6 @@
+{
+  "name": "Statute of Denial",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. If you control a blue creature, draw a card, then discard a card."
+}

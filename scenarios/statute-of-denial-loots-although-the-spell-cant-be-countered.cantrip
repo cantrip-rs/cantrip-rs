@@ -1,0 +1,45 @@
+# Statute of Denial: "Counter target spell. If you control a blue creature, draw a card, then discard a card." Bot2's
+# Allosaurus Shepherd can't be countered (CR 101.2). Bot1 has Ceta Disciple, so it still draws and then discards a Swamp it
+# held; the Shepherd resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Ceta Disciple
+Statute of Denial
+Swamp
+Swamp
+Forest
+Island x19
+
+[Bot2 Deck]
+Forest
+Allosaurus Shepherd
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ceta Disciple.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Allosaurus Shepherd.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Statute of Denial.Cast(Stack.Allosaurus Shepherd)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+? Stack.Count = 1
+? Bot1.Hand = Forest; Swamp
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Statute of Denial; Swamp; Black Lotus
+Bot2.Battlefield.Count = 2
