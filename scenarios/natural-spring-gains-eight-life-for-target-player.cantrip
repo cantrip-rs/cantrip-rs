@@ -1,0 +1,37 @@
+# Natural Spring: "Target player gains 8 life" (CR 119.3). Bot1 pays {3}{G}{G} exactly from Black Lotus, Mox Emerald and
+# Mox Jet, targets Bot2, who gains 8 and Bot1 keeps its 20. The pool is empty after the payment.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Natural Spring
+Island x25
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Natural Spring.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 28
+Bot1.Graveyard = Natural Spring; Black Lotus
+Bot1.Mana =
