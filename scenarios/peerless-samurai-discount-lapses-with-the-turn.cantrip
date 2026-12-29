@@ -1,0 +1,38 @@
+# "The next spell you cast this turn" (CR 611.2a): the turn 3 attack's discount is not used and is gone on turn 5, when the Ogre's
+# {2}{R} is owed in full: with two Mountains tapped in the upkeep, one Mountain does not pay it.
+
+[Bot1 Deck]
+Black Lotus
+Peerless Samurai
+Gray Ogre
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Peerless Samurai.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Peerless Samurai > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Gray Ogre.Cast(Mana: short)
+
+[Expect]
+Bot2.Life = 18

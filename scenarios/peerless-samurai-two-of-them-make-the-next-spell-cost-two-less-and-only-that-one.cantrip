@@ -1,0 +1,57 @@
+# "The next spell you cast this turn costs {1} less to cast." (CR 601.2f): two Peerless Samurai both trigger when one of them attacks
+# alone (CR 506.5), so the next spell costs {2} less and the one after it nothing less. The Grizzly Bears can't block the Samurai
+# alone (menace).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Peerless Samurai
+Peerless Samurai
+Gray Ogre
+Gray Ogre
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Peerless Samurai.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Peerless Samurai.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Peerless Samurai#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears > Peerless Samurai#1)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Gray Ogre#1.Cast
+Bot1.Pass
+! Bot1.Hand.Gray Ogre.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Gray Ogre.Power = 2
+Bot2.Life = 18
