@@ -1,0 +1,49 @@
+# Hellish Rebuke (CR 603.2, 120.2, the rulings): Bot1 casts two while Bot2's Grizzly Bears and Memnite attack. Each permanent
+# gains two abilities, so each creature's combat damage makes two triggers: each creature is sacrificed once and Bot2 loses 2
+# life for each of the four. Bot1's permanents gain nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hellish Rebuke
+Hellish Rebuke
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Memnite
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Hand.Hellish Rebuke.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Hellish Rebuke.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 12
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Memnite = (absent)

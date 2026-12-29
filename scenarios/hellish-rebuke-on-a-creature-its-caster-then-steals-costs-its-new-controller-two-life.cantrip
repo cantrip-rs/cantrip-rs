@@ -1,0 +1,45 @@
+# Hellish Rebuke: Bot2's Prodigal Sorcerer gains the ability, then Bot1 takes it with Act of Treason and pings itself. Bot1 is still
+# the player who cast Hellish Rebuke, and "you" is the Sorcerer's controller now: Bot1 sacrifices it and loses 2 life, Bot2 none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hellish Rebuke
+Act of Treason
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Hellish Rebuke.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard = Prodigal Sorcerer; Black Lotus

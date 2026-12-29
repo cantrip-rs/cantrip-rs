@@ -1,0 +1,58 @@
+# Hellish Rebuke's ruling: Bot2 takes control of it on the stack with Sudden Substitution, so the permanents of Bot2's
+# opponents - Bot1's - gain the ability; but Bot1 cast it, so it triggers for damage to Bot1. Bot1's Prodigal Sorcerer pings
+# Bot1: it is sacrificed and Bot1 loses 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Prodigal Sorcerer
+Hellish Rebuke
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Black Lotus
+Grizzly Bears
+Sudden Substitution
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Hellish Rebuke.Cast
+Bot1.Pass
+Bot2.Hand.Sudden Substitution.Cast
+Bot2.Target(Stack.Hellish Rebuke)
+Bot2.Target(Bot2.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Battlefield.Prodigal Sorcerer = (absent)
