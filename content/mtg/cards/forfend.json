@@ -1,0 +1,6 @@
+{
+  "name": "Forfend",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Prevent all damage that would be dealt to creatures this turn."
+}
