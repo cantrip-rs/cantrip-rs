@@ -1,0 +1,32 @@
+# Rethink {2}{U}: "Counter target spell unless its controller pays {X}, where X is its mana value." Mox Pearl's mana value is
+# 0, so {0} is asked. Bot2 may still choose not to pay it (CR 118.12a), and then the Mox is countered.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Rethink
+Island x23
+
+[Bot2 Deck]
+Mox Pearl
+Island x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rethink.Cast(Stack.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Mox Pearl
+Bot2.Battlefield.Count = 0

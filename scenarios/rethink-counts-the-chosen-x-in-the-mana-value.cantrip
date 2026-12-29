@@ -1,0 +1,41 @@
+# Rethink: "Counter target spell unless its controller pays {X}, where X is its mana value." Bot2 casts Walking Ballista
+# ({X}{X}) with X = 1; on the stack its mana value is 2 (CR 202.3e). Bot2 has one mana left, can't pay {2} and the Ballista
+# is countered.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Rethink
+Island x23
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Walking Ballista
+Mountain x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rethink.Cast(Stack.Walking Ballista)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+! Bot2.PayCost
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Walking Ballista
