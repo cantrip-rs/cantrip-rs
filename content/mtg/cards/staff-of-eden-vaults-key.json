@@ -1,0 +1,6 @@
+{
+  "name": "Staff of Eden, Vault's Key",
+  "manaCost": "{6}",
+  "type": "Legendary Artifact",
+  "oracleText": "When Staff of Eden enters, put target legendary permanent card not named Staff of Eden, Vault's Key from a graveyard onto the battlefield under your control.\n{T}: Draw a card for each permanent you control but don't own."
+}

@@ -1,0 +1,85 @@
+# Staff of Eden: its enters trigger may take a legendary permanent card from any graveyard, never a Staff, a nonlegendary
+# card or a legendary sorcery card. It takes Bot2's Black Tom Cassidy, then draws one for it; with Bot2's Memnite stolen too,
+# it draws two.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Dream Twist
+Lightning Bolt
+Staff of Eden, Vault's Key
+Memnite
+Black Tom Cassidy
+Urza's Ruinous Blast
+Island
+Island
+Staff of Eden, Vault's Key
+Act of Treason
+Island x12
+
+[Bot2 Deck]
+Gleemox x4
+Black Tom Cassidy
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Dream Twist.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Dream Twist.Cast(Bot1; Ability: Flashback)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Black Tom Cassidy.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Black Tom Cassidy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Staff of Eden, Vault's Key.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Staff of Eden, Vault's Key)
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Urza's Ruinous Blast)
+Bot1.Target(Bot2.Graveyard.Black Tom Cassidy)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Tom Cassidy.Power = 1
+Bot1.Battlefield.Staff of Eden, Vault's Key.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Staff of Eden, Vault's Key.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Black Tom Cassidy.Power = 1
+Bot1.Hand.Count = 3
