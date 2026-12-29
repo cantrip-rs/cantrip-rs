@@ -1,0 +1,6 @@
+{
+  "name": "Ethereal Haze",
+  "manaCost": "{W}",
+  "type": "Instant — Arcane",
+  "oracleText": "Prevent all damage that would be dealt by creatures this turn."
+}
