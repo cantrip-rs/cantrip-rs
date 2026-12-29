@@ -1,0 +1,44 @@
+# Shoal Serpent: on turn 3 Bot1's Island takes defender away and the Serpent attacks for 5. On turn 5 no land enters, so the
+# Serpent has defender and can't attack (CR 702.3b), while Memnite can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Shoal Serpent
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shoal Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shoal Serpent > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Shoal Serpent > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
