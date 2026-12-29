@@ -134,6 +134,25 @@ pub fn all_combat_damage_dealt_by_target_this_turn(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "Prevent all damage [combat damage] one or two target creatures would deal this turn" (CR 615.1, 611.2a): for each target still
+/// legal as the spell resolves (CR 608.2b), an effect about that creature, of the damage the card's first granted prevention is about
+/// (`DAMAGE_DEALT_BY` or `COMBAT_DAMAGE_DEALT_BY`, index 0). Soul Parry and Serene Sunset (X targets) print it.
+pub fn dealt_by_each_target_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    instruction(g, |g| {
+        for slot in 0..item.target_count as usize {
+            if let Some(creature) = crate::targets::object(g, item, slot) {
+                g.add_effect(
+                    item.object,
+                    creature,
+                    EffectKind::Prevention { card: item.ability.card, index: 0, to: Target::None, shield: Shield::All },
+                    Duration::EndOfTurn,
+                );
+            }
+        }
+    });
+    Ok(())
+}
+
 /// The player the spell last had as a target (CR 601.2c), as recorded when it was cast or copied or its targets were changed
 /// (CR 115.7), so an effect can still tell who it was after the spell has left the stack. A spell resolves in the turn it is cast.
 fn player_targeted_by(q: &dyn Query, spell: ObjectId) -> Option<PlayerId> {
