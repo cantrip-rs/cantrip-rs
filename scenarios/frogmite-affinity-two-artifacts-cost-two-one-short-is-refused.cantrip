@@ -1,0 +1,38 @@
+# Frogmite: "Affinity for artifacts" (CR 702.41a) costs {1} less for each artifact its caster controls: {4} less two = {2}.
+# Bot1 controls Mox Sapphire and Bonesplitter (two artifacts). Bot2's Mox Jet does not count. With only Mox Sapphire untapped
+# (one mana) the cast is refused one mana short; after an Island it is cast for exactly two mana, none left in the pool.
+
+[Bot1 Deck]
+Mox Sapphire
+Bonesplitter
+Frogmite
+Island x17
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bonesplitter.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Frogmite.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Frogmite.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Frogmite.Types = Artifact; Creature
+Bot1.Battlefield.Frogmite.Power = 2
+Bot1.Battlefield.Frogmite.Toughness = 2
