@@ -1,0 +1,72 @@
+# Biotransference makes Bot1's creature spells artifacts, so Iron Man, Bleeding Edge copies Vulpikeet cast for
+# its mutate cost. The copy has the same target, Memnite, with no new one offered (CR 707.10, 702.140), and merges
+# with it before the original does.
+
+[Variant]
+Bot1: hand 17; maximum 40
+
+[Bot1 Deck]
+Gleemox x12
+Iron Man, Bleeding Edge
+Biotransference
+Memnite
+Ornithopter
+Vulpikeet
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Iron Man, Bleeding Edge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Hand.Biotransference.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Hand.Vulpikeet.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Triggers(Biotransference; Iron Man, Bleeding Edge)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Target
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Vulpikeet.Types = Creature; Artifact
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
