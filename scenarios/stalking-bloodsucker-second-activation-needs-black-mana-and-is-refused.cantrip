@@ -1,0 +1,57 @@
+# Stalking Bloodsucker's {1}{B} needs black mana each time (CR 602.2): on turn 3 the one activation pays its {B} from Mox Jet, so the
+# second is refused for cost (CR 118.3) - Mox Sapphire and Mox Pearl make no black. Only one Grizzly Bears is discarded; the
+# Bloodsucker stays 6/6 this turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Stalking Bloodsucker
+Grizzly Bears
+Island
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stalking Bloodsucker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Stalking Bloodsucker.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Stalking Bloodsucker.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stalking Bloodsucker.Power = 6
+Bot1.Battlefield.Stalking Bloodsucker.Toughness = 6
+Bot1.Graveyard = Grizzly Bears; Black Lotus

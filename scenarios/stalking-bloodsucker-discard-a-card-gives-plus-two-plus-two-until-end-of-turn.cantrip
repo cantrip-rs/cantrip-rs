@@ -1,0 +1,60 @@
+# Stalking Bloodsucker (4/4 flying, {4}{B}{B}) is cast on turn 1 with Black Lotus and three Moxes (six mana). On turn 3 Bot1 pays {1}{B}
+# with its untapped Moxes and discards Grizzly Bears: the Bloodsucker is 6/6 until end of turn (CR 602.2, 611.2a). On turn 4 it is 4/4.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Stalking Bloodsucker
+Grizzly Bears
+Island
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stalking Bloodsucker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Stalking Bloodsucker.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stalking Bloodsucker.Power = 6
+? Bot1.Battlefield.Stalking Bloodsucker.Toughness = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Stalking Bloodsucker.Power = 4
+Bot1.Battlefield.Stalking Bloodsucker.Toughness = 4
+Bot1.Graveyard = Grizzly Bears; Black Lotus
