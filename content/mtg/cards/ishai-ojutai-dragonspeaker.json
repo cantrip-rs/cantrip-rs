@@ -1,0 +1,11 @@
+{
+  "name": "Ishai, Ojutai Dragonspeaker",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Bird Monk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever an opponent casts a spell, put a +1/+1 counter on Ishai.\nPartner (You can have two commanders if both have partner.)",
+  "keywords": [
+    "Flying"
+  ]
+}
