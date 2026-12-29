@@ -1,0 +1,6 @@
+{
+  "name": "Seeds of Innocence",
+  "manaCost": "{1}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all artifacts. They can't be regenerated. The controller of each of those artifacts gains life equal to its mana value."
+}
