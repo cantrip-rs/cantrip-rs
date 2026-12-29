@@ -1,0 +1,58 @@
+# Retribution of the Ancients (CR 118.3, 107.3): Pledge of Unity puts a counter on each of Bot1's Memnite and Ornithopter. X = 0
+# removes nothing and gives -0/-0; X = 2, one from each, gives Bot2's Grizzly Bears -2/-2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Black Lotus
+Memnite
+Ornithopter
+Retribution of the Ancients
+Pledge of Unity
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Retribution of the Ancients.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pledge of Unity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Retribution of the Ancients.Activate(X: 0; Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Retribution of the Ancients.Activate(X: 2; Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.RemoveCounters(Memnite: 1; Ornithopter: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
