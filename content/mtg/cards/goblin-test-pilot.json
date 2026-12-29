@@ -1,0 +1,11 @@
+{
+  "name": "Goblin Test Pilot",
+  "manaCost": "{1}{U}{R}",
+  "type": "Creature — Goblin Pilot Wizard",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Flying\n{T}: This creature deals 2 damage to any target chosen at random.",
+  "keywords": [
+    "Flying"
+  ]
+}

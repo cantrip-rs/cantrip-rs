@@ -1,0 +1,42 @@
+# Goblin Test Pilot's target is drawn before its cost is known (CR 601.2c, 601.2f, 602.2b). The draw is fixed to the fourth legal target,
+# Bot2's Kopala, Warden of Waves, so the ability costs {2} more. Bot1 has one mana, a Mox Ruby: the activation is reversed (CR 733.1),
+# and the Pilot is untapped with nothing on the stack. With a Mountain as well Bot1 pays {2}, and Kopala, a 2/2, dies.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Goblin Test Pilot
+Mountain x20
+[Bot2 Deck]
+Black Lotus
+Kopala, Warden of Waves
+Island x20
+[Dice]
+4
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Test Pilot.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Kopala, Warden of Waves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Goblin Test Pilot.Activate
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Stack.Count = 0
+? Bot1.Battlefield.Goblin Test Pilot.Tapped = false
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Goblin Test Pilot.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Kopala, Warden of Waves; Black Lotus
+Bot1.Life = 20
+Bot2.Life = 20
+Turn = 3

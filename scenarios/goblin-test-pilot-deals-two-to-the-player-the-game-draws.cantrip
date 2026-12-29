@@ -1,0 +1,35 @@
+# Goblin Test Pilot, a flying 0/2: {T}, and the game draws the target among Bot1, Bot2 and the Pilot itself. The draw is fixed to the
+# second of them, Bot2, who is dealt 2. It is summoning sick on turn 1, so it cannot pay {T} until turn 3 (CR 302.6).
+[Variant]
+Bot1: hand 5; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Goblin Test Pilot
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Dice]
+2
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Goblin Test Pilot.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Goblin Test Pilot.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Test Pilot.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Goblin Test Pilot.Tapped = true
+Bot1.Battlefield.Goblin Test Pilot.Damage = 0
+Bot1.Battlefield.Goblin Test Pilot.Keywords = Flying

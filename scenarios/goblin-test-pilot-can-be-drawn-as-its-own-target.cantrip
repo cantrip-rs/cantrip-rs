@@ -1,0 +1,33 @@
+# Goblin Test Pilot is a legal target of its own ability (ruling of 2013-04-15). The draw is fixed to the third legal target, after the
+# two players: the Pilot, which deals 2 damage to itself and dies.
+[Variant]
+Bot1: hand 5; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Goblin Test Pilot
+Mountain x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Dice]
+3
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Goblin Test Pilot.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Test Pilot.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Goblin Test Pilot
+Bot2.Battlefield.Memnite.Damage = 0
+Turn = 3

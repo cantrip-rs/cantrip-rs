@@ -1,0 +1,44 @@
+# Goblin Test Pilot's target is chosen as the ability is activated, and players answer knowing it (ruling of 2013-04-15). The game draws
+# Memnite; Bot2 returns it to hand with Unsummon. The only target is illegal, so the ability does nothing (CR 608.2b) and none is drawn
+# in its place.
+[Variant]
+Bot1: hand 5; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Goblin Test Pilot
+Mountain x20
+[Bot2 Deck]
+Gleemox
+Memnite
+Unsummon
+Island x20
+[Dice]
+4
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Goblin Test Pilot.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Test Pilot.Activate
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Goblin Test Pilot.Damage = 0
+Turn = 3
