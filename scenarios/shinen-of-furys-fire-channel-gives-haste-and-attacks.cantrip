@@ -1,0 +1,41 @@
+# Shinen of Fury's Fire's channel, "{R}, Discard this card: Target creature gains haste until end of turn." (CR 602.2b, 611.2a).
+# Bot1's Memnite, cast on turn 1, has no haste of its own; on turn 3 the channel from hand gives it haste and it attacks Bot2
+# for 1 (20 -> 19). The one red mana is the Mountain; the Mountain stays on the battlefield, so only the Shinen is in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Memnite
+Shinen of Fury's Fire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shinen of Fury's Fire.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Shinen of Fury's Fire

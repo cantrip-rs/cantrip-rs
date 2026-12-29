@@ -1,0 +1,11 @@
+{
+  "name": "Shinen of Fury's Fire",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Haste\nChannel — {R}, Discard this card: Target creature gains haste until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,24 @@
+# Shinen of Fury's Fire ({2}{R}, 2/1, Haste) cast as a creature. Turn 1 Bot1 casts Black Lotus, taps it for three red, and pays {2}{R}
+# for the Shinen. The Shinen on the battlefield keeps its printed haste (CR 702.10), with power 2 and toughness 1.
+
+[Bot1 Deck]
+Black Lotus
+Shinen of Fury's Fire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shinen of Fury's Fire.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shinen of Fury's Fire.Keywords = Haste
+Bot1.Battlefield.Shinen of Fury's Fire.Power = 2
+Bot1.Battlefield.Shinen of Fury's Fire.Toughness = 1
