@@ -1,0 +1,11 @@
+{
+  "name": "Drana's Emissary",
+  "manaCost": "{1}{W}{B}",
+  "type": "Creature — Vampire Cleric Ally",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nAt the beginning of your upkeep, each opponent loses 1 life and you gain 1 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

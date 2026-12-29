@@ -1,0 +1,39 @@
+# Drana's Emissary has flying (CR 702.9): Bot2's Memnite, a 1/1 with no flying or reach, is refused as its blocker, so the 2 damage
+# goes through. Bot1's upkeep on turn 3 drains Bot2 by exactly 1 first (20 to 19), then Bot2 takes 2 (to 17) and Bot1 gains 1 (to 21).
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Drana's Emissary
+Island x3
+Island x10
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Drana's Emissary.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Drana's Emissary > Bot2)
+! Bot2.Block(Memnite > Drana's Emissary)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Life = 17
+Bot1.Battlefield = Swamp; Mox Pearl; Mox Jet; Drana's Emissary
