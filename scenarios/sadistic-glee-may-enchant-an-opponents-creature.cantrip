@@ -1,0 +1,37 @@
+# Sadistic Glee enchants any creature: on Bot2's Hill Giant, it puts the counter there when Bot1's own Memnite dies.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sadistic Glee
+Memnite
+Shock
+Island
+Island x20
+[Bot2 Deck]
+Hill Giant
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sadistic Glee.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+Stack.Count = 0
