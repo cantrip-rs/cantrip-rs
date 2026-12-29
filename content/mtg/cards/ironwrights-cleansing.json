@@ -1,0 +1,6 @@
+{
+  "name": "Ironwright's Cleansing",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Exile target artifact or enchantment."
+}
