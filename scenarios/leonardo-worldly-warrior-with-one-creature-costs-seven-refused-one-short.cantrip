@@ -1,0 +1,64 @@
+# Leonardo, Worldly Warrior: "Affinity for creatures" (CR 702.41a) costs {1} less for each creature its caster controls: {7}{W} less one = {6}{W}.
+# Bot1's Crowd of True Believers is the only creature; Bot2's Goblin Maskmaker does not count. On turn 3, after the second Plains,
+# six sources (four Moxen and two Plains) are one short of the seven needed: refused. The third Plains makes seven; pool empty.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Plains
+Crowd of True Believers
+Plains
+Leonardo, Worldly Warrior
+Plains
+Island x18
+
+[Bot2 Deck]
+Mountain
+Goblin Maskmaker
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Crowd of True Believers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Maskmaker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Leonardo, Worldly Warrior.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Leonardo, Worldly Warrior.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Leonardo, Worldly Warrior.Types = Creature
+Bot1.Battlefield.Leonardo, Worldly Warrior.Power = 5
+Bot1.Battlefield.Leonardo, Worldly Warrior.Toughness = 5
+Bot1.Battlefield.Leonardo, Worldly Warrior.Keywords = DoubleStrike
