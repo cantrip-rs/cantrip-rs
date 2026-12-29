@@ -1,0 +1,53 @@
+# Akoum Flameseeker: "Tap an untapped Ally you control". Bot2 casts Freedom Fighter Recruit (an Ally) on its turn 2. On turn 3 Bot1 has no
+# other Ally, so Akoum's ability cannot be activated: the opponent's Ally does not pay the cost. Nothing is discarded or drawn.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Akoum Flameseeker
+Plains
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Freedom Fighter Recruit
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Akoum Flameseeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Freedom Fighter Recruit.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Akoum Flameseeker.Activate(Cost: short)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 19
+Bot2.Battlefield.Freedom Fighter Recruit.Power = 1

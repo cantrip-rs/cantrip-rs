@@ -1,0 +1,52 @@
+# Akoum Flameseeker (cohort, {T}, tap an untapped Ally you control: discard a card, if you do draw a card). Turn 1 Bot1 casts Akoum with
+# Mountain, Mox Ruby and Mox Jet. Turn 3 Bot1 plays Forest, casts Freedom Fighter Recruit (an Ally, summoning sick, which may still be
+# tapped for a cost) and activates Akoum: Bot1 discards a Plains, then draws the Forest. Hand Plains and Forest; library 18.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Akoum Flameseeker
+Freedom Fighter Recruit
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Akoum Flameseeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Freedom Fighter Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Akoum Flameseeker.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Plains
+Bot1.Library.Count = 18
