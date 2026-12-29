@@ -1,0 +1,6 @@
+{
+  "name": "Blunt the Assault",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "You gain 1 life for each creature on the battlefield. Prevent all combat damage that would be dealt this turn."
+}
