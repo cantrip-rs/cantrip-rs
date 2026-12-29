@@ -4988,6 +4988,18 @@ pub fn deals_combat_damage_to_an_opponent(q: &dyn Query, source: ObjectId, event
     }
 }
 
+/// "Whenever enchanted creature deals combat damage to an opponent" (CR 510.2, 603.2), of an Aura: the creature it enchants, more
+/// than no damage (CR 120.8), to a player who is an opponent of the Aura's controller - not of the creature's (CR 109.5). The player
+/// is the subject and the creature rides in `data[1]`, so that "it" is that creature however the Aura or it has changed by then.
+/// Sleeper's Robe and Super State print it.
+pub fn attached_creature_deals_combat_damage_to_an_opponent(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Damage { source, target: Target::Player(player), amount, kind, .. } = event else { return None };
+    if kind.is_combat() && *amount > 0 && q.attached_to(asker.source) == Some(*source) && q.state().opponents(asker.controller).any(|p| p == *player) {
+        return Some(Fired { subject: Target::Player(*player), data: [0, source.0] });
+    }
+    None
+}
+
 /// "Whenever a creature deals combat damage to one of your opponents" (CR 510.2, 603.2): one trigger for each creature, whichever
 /// player controls it, that deals combat damage above zero to a player who is an opponent of `me`'s controller (CR 120.8). The
 /// creature is the subject ("its controller", read as the trigger's subject), and the damaged player rides along in `data[0]`
