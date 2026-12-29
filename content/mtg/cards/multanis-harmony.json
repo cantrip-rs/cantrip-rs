@@ -1,0 +1,6 @@
+{
+  "name": "Multani's Harmony",
+  "manaCost": "{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has \"{T}: Add one mana of any color.\""
+}
