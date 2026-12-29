@@ -1,0 +1,6 @@
+{
+  "name": "Tandem Tactics",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Up to two target creatures each get +1/+2 until end of turn. You gain 2 life."
+}

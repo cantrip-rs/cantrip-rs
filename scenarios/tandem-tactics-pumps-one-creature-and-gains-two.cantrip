@@ -1,0 +1,34 @@
+# Tandem Tactics: "Up to two target creatures each get +1/+2 until end of turn. You gain 2 life." One target only: Bot1's Memnite (1/1)
+# becomes 2/3, Mox Pearl and Mox Jet pay {1}{W}, and Bot1 gains 2 (20 -> 22).
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Tandem Tactics
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tandem Tactics.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 3

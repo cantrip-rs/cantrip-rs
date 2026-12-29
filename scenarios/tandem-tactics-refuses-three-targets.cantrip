@@ -1,0 +1,38 @@
+# Tandem Tactics says "up to two target creatures": with mana to pay ({1}{W} from Mox Pearl and Mox Jet), three targets is refused.
+# Bot1 then picks two of the three Memnites: both get +1/+2 (1/1 -> 2/3) and Bot1 gains 2 (20 -> 22). The third Memnite stays 1/1.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Memnite
+Mox Pearl
+Mox Jet
+Tandem Tactics
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tandem Tactics.Cast
+! Bot1.Target(Bot1.Battlefield.Memnite#1; Bot1.Battlefield.Memnite#2; Bot1.Battlefield.Memnite#3)
+Bot1.Target(Bot1.Battlefield.Memnite#1; Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield = Mox Pearl; Mox Jet; Memnite; Memnite; Memnite
