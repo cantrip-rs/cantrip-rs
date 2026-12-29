@@ -1,0 +1,46 @@
+# Shared Summons ({3}{G}{G}), cast at instant speed in Bot2's upkeep: the two creature cards found must have different
+# names (CR 201.2b), so two Grizzly Bears are refused and one Bears with a Hill Giant is taken into the hand, revealed; the
+# library is shuffled. Bot2's creature cards stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Shared Summons
+Island
+Island
+Island
+Grizzly Bears
+Grizzly Bears
+Hill Giant
+Counterspell
+
+[Bot2 Deck]
+Grizzly Bears x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shared Summons.Cast
+? Turn = 2
+? Step = Upkeep
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears; Grizzly Bears)
+! Bot1.Search(Counterspell)
+Bot1.Search(Grizzly Bears; Hill Giant)
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Hill Giant; Island; Island; Island
+Bot1.Graveyard = Shared Summons; Black Lotus
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

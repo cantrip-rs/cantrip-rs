@@ -1,0 +1,35 @@
+# Shared Summons: "up to two" (CR 701.23b): one creature card is found and put into the hand though two could be, and the library is
+# shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Shared Summons
+Island
+Island
+Island
+Grizzly Bears
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shared Summons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+
+[Expect]
+Bot1.Hand = Hill Giant; Island; Island; Island
+Bot1.Library = Grizzly Bears
+Bot1.Shuffles = 1

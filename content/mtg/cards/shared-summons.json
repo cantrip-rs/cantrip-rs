@@ -1,0 +1,6 @@
+{
+  "name": "Shared Summons",
+  "manaCost": "{3}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Search your library for up to two creature cards with different names, reveal them, put them into your hand, then shuffle."
+}
