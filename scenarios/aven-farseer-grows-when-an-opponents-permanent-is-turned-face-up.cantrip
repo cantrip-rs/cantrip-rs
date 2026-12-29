@@ -1,0 +1,49 @@
+# Aven Farseer (CR 708.8): "Whenever a permanent is turned face up" is a permanent of any player. Bot2 casts Grim Haruspex face down on turn 2 and
+# turns it face up for {B} on turn 4; Bot1's Farseer gets the counter.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Aven Farseer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grim Haruspex
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aven Farseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Grim Haruspex.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Aven Farseer.Power = 1
+? Bot1.Battlefield.Aven Farseer.Toughness = 1
+? Bot1.Battlefield.Aven Farseer.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Grim Haruspex.Power = 3
+Bot2.Battlefield.Grim Haruspex.Toughness = 2
+Bot2.Battlefield.Grim Haruspex.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Aven Farseer.Power = 2
+Bot1.Battlefield.Aven Farseer.Toughness = 2
+Bot1.Battlefield.Aven Farseer.Counters.PlusOnePlusOne = 1

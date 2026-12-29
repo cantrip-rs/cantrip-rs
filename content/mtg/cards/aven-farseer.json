@@ -1,0 +1,11 @@
+{
+  "name": "Aven Farseer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever a permanent is turned face up, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
