@@ -1,0 +1,51 @@
+# Reverent Hunter: devotion to green is counted as the trigger resolves. Bot1 controls Llanowar Elves ({G}: one green symbol) and
+# Bellows Lizard ({R}: no green symbol), and the Hunter itself ({2}{G}: one). Devotion 2, so two counters, 3/3. Counting the Lizard's
+# red would make it 4/4; counting only the Elves (not the Hunter's own symbol) would make it 2/2.
+
+[Bot1 Deck]
+Llanowar Elves
+Bellows Lizard
+Mountain
+Forest x3
+Reverent Hunter
+Forest x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Bellows Lizard.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Reverent Hunter.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Reverent Hunter.Power = 3
+Bot1.Battlefield.Reverent Hunter.Toughness = 3
+Bot1.Battlefield.Reverent Hunter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Bellows Lizard.Power = 1
