@@ -1,0 +1,29 @@
+# Tribal Flames: Bot1 controls a Mountain and an Island, two basic land types, so Tribal Flames deals 2 damage to Bot2 (20 to 18).
+
+[Bot1 Deck]
+Tribal Flames
+Mountain
+Island
+Mountain x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tribal Flames.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
