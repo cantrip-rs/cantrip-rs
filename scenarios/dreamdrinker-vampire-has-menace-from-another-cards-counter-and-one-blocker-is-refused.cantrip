@@ -1,0 +1,55 @@
+# Dreamdrinker Vampire: "one or more +1/+1 counters" by any means. Battlegrowth's counter on turn 3 gives it menace: Bot2's one
+# Ornithopter may not block it alone (CR 702.111b), and two may. A 3/2 with lifelink blocked by two 0/2s, it deals its three
+# damage to them and Bot1 goes to 23; the menace ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Dreamdrinker Vampire
+Battlegrowth
+Island x12
+
+[Bot2 Deck]
+Ornithopter x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Dreamdrinker Vampire.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Dreamdrinker Vampire; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dreamdrinker Vampire.Keywords = Lifelink; Menace
+Bot1.Attack(Dreamdrinker Vampire > Bot2)
+! Bot2.Block(Ornithopter#1 > Dreamdrinker Vampire)
+Bot2.Block(Ornithopter#1 > Dreamdrinker Vampire; Ornithopter#2 > Dreamdrinker Vampire)
+[T3 Bot1.Main2]
+? Bot1.Life = 23
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Dreamdrinker Vampire.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dreamdrinker Vampire.Keywords = Lifelink
