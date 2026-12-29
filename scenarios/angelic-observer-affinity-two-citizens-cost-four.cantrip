@@ -1,0 +1,58 @@
+# Angelic Observer: "Affinity for Citizens" (CR 702.41a) costs {1} less for each Citizen creature its caster controls: {5}{W} less two = {3}{W}.
+# Bot1 has two Crowd of True Believers (Human Citizens); Mox Pearl and two Plains make three sources against the four needed: refused.
+# The Island makes four, which pay the cost exactly; pool empty. Bot2's Goblin Maskmaker (a Goblin Citizen) does not count.
+
+[Bot1 Deck]
+Plains
+Crowd of True Believers
+Crowd of True Believers
+Mox Pearl
+Angelic Observer
+Plains
+Island
+Island x17
+
+[Bot2 Deck]
+Mountain
+Goblin Maskmaker
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Crowd of True Believers.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Maskmaker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Crowd of True Believers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Angelic Observer.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Angelic Observer.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Angelic Observer.Types = Creature
+Bot1.Battlefield.Angelic Observer.Power = 3
+Bot1.Battlefield.Angelic Observer.Toughness = 3
+Bot1.Battlefield.Angelic Observer.Keywords = Flying
