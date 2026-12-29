@@ -1,0 +1,8 @@
+{
+  "name": "Pardic Swordsmith",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Dwarf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}, Discard a card at random: This creature gets +2/+0 until end of turn."
+}
