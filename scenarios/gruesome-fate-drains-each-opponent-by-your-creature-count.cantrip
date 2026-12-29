@@ -1,0 +1,43 @@
+# Gruesome Fate in a three-player game: Bot1 controls three creatures and a Mox, Bot2 one creature, Bot3 none. Each opponent
+# loses 3, one for each creature you control (not theirs, not the Mox), and Bot1 loses nothing (CR 119.3).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Ornithopter
+Ornithopter
+Memnite
+Gruesome Fate
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gruesome Fate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Mana =
+Bot1.Graveyard = Gruesome Fate; Black Lotus
