@@ -1,0 +1,48 @@
+# CR 702.37c, 702.37e, 708.2a. Ponyback Brigade is cast face down for {3} from a Black Lotus: a nameless 2/2 with no
+# keywords and no creature types. With 3 green mana and {R}{W} in the pool the morph cost {2}{R}{W}{B} can't be paid for
+# want of one {B}; the Swamp then played gives it, and 1 green mana stays in the pool, so the cost took no more than it
+# says. Face up it is a 2/2 Goblin Warrior.
+
+[Bot1 Deck]
+Ponyback Brigade
+Black Lotus x2
+Mox Ruby
+Mox Pearl
+Swamp
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ponyback Brigade.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Subtypes = (absent)
+? Bot1.Battlefield..ProtectionFromSubtypes = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Ponyback Brigade.Power = 2
+Bot1.Battlefield.Ponyback Brigade.Toughness = 2
+Bot1.Battlefield.Ponyback Brigade.Subtypes = Goblin; Warrior
+Bot1.Battlefield.Ponyback Brigade.Keywords = Morph
+Bot1.Battlefield.Ponyback Brigade.FaceDown = (absent)
+Bot1.Battlefield.Ponyback Brigade.FaceDownName = (absent)
