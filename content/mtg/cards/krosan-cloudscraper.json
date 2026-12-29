@@ -1,0 +1,8 @@
+{
+  "name": "Krosan Cloudscraper",
+  "manaCost": "{7}{G}{G}{G}",
+  "type": "Creature — Beast Mutant",
+  "power": 13,
+  "toughness": 13,
+  "oracleText": "At the beginning of your upkeep, sacrifice this creature unless you pay {G}{G}.\nMorph {7}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)"
+}
