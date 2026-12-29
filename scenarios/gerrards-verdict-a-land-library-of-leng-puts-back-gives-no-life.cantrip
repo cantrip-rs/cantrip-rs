@@ -1,0 +1,40 @@
+# Bot2 discards Plains and Mountain to Gerrard's Verdict and lets Library of Leng put the first on top of its library. A card discarded
+# into a hidden zone unrevealed has undefined characteristics (CR 701.9c), so it is no land card "discarded this way": Bot1 gains 3 life
+# for the other land alone.
+
+[Bot1 Deck]
+Mox Pearl
+Swamp
+Gerrard's Verdict
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Library of Leng
+Plains
+Mountain
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Library of Leng.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gerrard's Verdict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Plains; Mountain)
+Bot2.Accept
+Bot2.Decline
+
+[Expect]
+Bot1.Life = 23
+Bot2.Graveyard.Count = 1
+Bot2.Hand.Count = 4

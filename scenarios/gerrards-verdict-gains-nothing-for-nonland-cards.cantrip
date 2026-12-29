@@ -1,0 +1,29 @@
+# Gerrard's Verdict with two nonland cards discarded: no land card is discarded this way, so Bot1 gains no life (CR 701.9a).
+[Bot1 Deck]
+Mox Pearl
+Swamp
+Gerrard's Verdict
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Lightning Bolt
+Grizzly Bears
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gerrard's Verdict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears; Lightning Bolt)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 5
