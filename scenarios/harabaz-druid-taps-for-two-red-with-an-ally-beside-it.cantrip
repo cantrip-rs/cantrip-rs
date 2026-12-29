@@ -1,0 +1,52 @@
+# Harabaz Druid's "Add X mana of any one color, where X is the number of Allies you control" (CR 605.1a): Bot1 controls the
+# Druid itself, Earth King's Lieutenant, a Human Soldier Ally, and Memnite, no Ally; Bot2 controls an Earth King's Lieutenant
+# of its own. X is 2, so the Druid adds {R}{R}.
+
+[Bot1 Deck]
+Harabaz Druid
+Black Lotus
+Mox Emerald
+Mox Pearl
+Memnite
+Earth King's Lieutenant
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Earth King's Lieutenant
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harabaz Druid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Earth King's Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Earth King's Lieutenant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Harabaz Druid.Activate(Color: Red)
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Earth King's Lieutenant.Types = Creature
+Bot2.Battlefield.Earth King's Lieutenant.Types = Creature
+Bot1.Battlefield.Harabaz Druid.Tapped = true
