@@ -1,0 +1,34 @@
+# Vona's controller has 6 life: 7 can't be paid (CR 119.4), so the ability isn't offered. Bot2's Memnite stays a target.
+
+[Life]
+Bot1: 6
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vona, Butcher of Magan
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vona, Butcher of Magan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vona, Butcher of Magan.Activate(Bot2.Battlefield.Memnite; Cost: short)
+
+[Expect]
+Bot1.Life = 6
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Vona, Butcher of Magan.Tapped = false

@@ -1,0 +1,50 @@
+# At exactly 7 life the cost can be paid (CR 119.4): Bot1 goes to 0 and, with Platinum Angel, doesn't lose, and the ability
+# destroys Bot2's Memnite. The Angel itself is a nonland permanent Bot1 could name; a Plains is not.
+
+[Life]
+Bot1: 7
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Platinum Angel
+Vona, Butcher of Magan
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Platinum Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vona, Butcher of Magan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vona, Butcher of Magan.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Life = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 0
+Bot2.Graveyard = Memnite
