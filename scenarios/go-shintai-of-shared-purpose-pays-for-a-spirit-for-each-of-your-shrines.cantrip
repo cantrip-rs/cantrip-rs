@@ -1,0 +1,59 @@
+# Go-Shintai of Shared Purpose: at turn 1's end step Bot1 declines to pay and creates nothing. At turn 3 it pays {1} and, with
+# two Shrines (Bot2's is not counted), creates two Spirits.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Go-Shintai of Shared Purpose
+Sanctum of Tranquil Light
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Sanctum of Tranquil Light
+Plains x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Go-Shintai of Shared Purpose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanctum of Tranquil Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Spirit Token = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sanctum of Tranquil Light.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#2.Toughness = 1
+Bot1.Battlefield.Spirit Token#3 = (absent)
+Bot1.Battlefield.Go-Shintai of Shared Purpose.Keywords = Vigilance

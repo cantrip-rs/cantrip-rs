@@ -1,0 +1,11 @@
+{
+  "name": "Go-Shintai of Shared Purpose",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Enchantment Creature — Shrine",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Vigilance\nAt the beginning of your end step, you may pay {1}. If you do, create a 1/1 colorless Spirit creature token for each Shrine you control.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
