@@ -1,0 +1,52 @@
+# Umara Raptor under Artificial Evolution (CR 612.2): on turn 3 Bot1 changes "Ally" to "Elf" in the Raptor's text, so it now reads "this creature
+# or another Elf you control". Llanowar Elves enters, Bot1 accepts, and the Raptor has its second counter.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Emerald
+Umara Raptor
+Artificial Evolution
+Llanowar Elves
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Umara Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Umara Raptor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Umara Raptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ally)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Umara Raptor.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Umara Raptor.Power = 3
