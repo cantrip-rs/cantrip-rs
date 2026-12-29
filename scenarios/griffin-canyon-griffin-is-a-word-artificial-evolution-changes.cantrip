@@ -1,0 +1,41 @@
+# Artificial Evolution (CR 612.2) turns "Griffin" into "Goblin" in Griffin Canyon's text: "Untap target Goblin." Raging Goblin, which
+# was no target before, attacks on turn 1 and is untapped after combat as a 2/2. The land keeps its name (CR 612.2).
+
+[Bot1 Deck]
+Griffin Canyon
+Mox Ruby
+Mox Sapphire
+Raging Goblin
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Griffin Canyon.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Griffin Canyon.Activate(Bot1.Battlefield.Raging Goblin; Ability: Untap)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Griffin Canyon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Griffin)
+Bot1.Modes(Goblin)
+Bot1.Attack(Raging Goblin > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Raging Goblin.Tapped = true
+Bot1.Battlefield.Griffin Canyon.Activate(Bot1.Battlefield.Raging Goblin; Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+? Bot1.Battlefield.Raging Goblin.Power = 2
+
+[Expect]
+Turn = 1
+Bot2.Life = 19
