@@ -1,0 +1,33 @@
+# Spore Swarm: cast in the opponent's upkeep, it creates three 1/1 green Saproling creature tokens under its controller.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Spore Swarm
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spore Swarm.Cast
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Saproling Token; Saproling Token; Saproling Token
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#1.Toughness = 1
+Bot1.Battlefield.Saproling Token#1.Colors = Green
+Bot1.Battlefield.Saproling Token#1.Subtypes = Saproling
+Bot2.Battlefield =
+Bot1.Mana =
+Bot1.Graveyard = Spore Swarm; Black Lotus
