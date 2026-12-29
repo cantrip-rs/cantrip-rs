@@ -1,0 +1,11 @@
+{
+  "name": "Getaway Car",
+  "manaCost": "{3}",
+  "type": "Artifact — Vehicle",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Haste\nWhenever this Vehicle attacks or blocks, return up to one target creature that crewed it this turn to its owner's hand.\nCrew 1",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,38 @@
+# Getaway Car, "to its owner's hand": Bot2's Memnite, taken with Act of Treason, crews the Car and goes to Bot2's hand.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Getaway Car
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Getaway Car.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Main2]
+? Bot2.Hand = Plains
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Getaway Car.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+[Bot1.BeginCombat]
+Bot1.Attack(Getaway Car > Bot2)
+Bot1.Target(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Hand = Memnite; Plains
+Bot1.Hand = Island
