@@ -1,0 +1,45 @@
+# Blighted Gorge's "2 damage to any target" (CR 115.4, 120.3e) can be aimed at a creature: Bot2's Phyrexian Walker, a 0/3, has
+# 2 damage marked on it and survives. The five Moxes pay exactly {4}{R}, and Bot2's life does not change.
+
+[Bot1 Deck]
+Blighted Gorge
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Blighted Gorge.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Blighted Gorge.Activate(Ability: {4}{R}, {T}, Sacrifice this land; Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+? Bot1.Graveyard = Blighted Gorge
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Life = 20

@@ -1,0 +1,17 @@
+# Blighted Gorge: "{T}: Add {C}." (CR 605.1a). Played on turn 1 it taps for {C}.
+
+[Bot1 Deck]
+Blighted Gorge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blighted Gorge.Play
+Bot1.Battlefield.Blighted Gorge.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Blighted Gorge.Tapped = true
+Bot1.Life = 20

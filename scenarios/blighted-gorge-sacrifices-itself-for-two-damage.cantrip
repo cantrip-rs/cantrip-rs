@@ -1,0 +1,40 @@
+# Blighted Gorge: "{4}{R}, {T}, Sacrifice this land: It deals 2 damage to any target." (CR 602.2, 120.3a). Five Moxes cast free on turn 1 pay
+# {4}{R} on turn 3; the Gorge is sacrificed and deals 2 to Bot2 (20 to 18).
+
+[Bot1 Deck]
+Blighted Gorge
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blighted Gorge.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Blighted Gorge.Activate(Ability: {4}{R}, {T}, Sacrifice this land; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Blighted Gorge
+Bot1.Battlefield.Blighted Gorge = (absent)

@@ -1,0 +1,39 @@
+# Blighted Gorge: "{4}{R}, {T}, Sacrifice this land" (CR 602.2, 118.3). On turn 3 Bot1 has five mana - Mox Pearl, Mox Jet, Mox Sapphire,
+# Mox Emerald and an Island - and not one red source. {4}{R} cannot be paid, so the activation is refused and the Gorge stays
+# on the battlefield; Bot2 stays at 20.
+
+[Bot1 Deck]
+Blighted Gorge
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blighted Gorge.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Battlefield.Blighted Gorge.Activate(Ability: {4}{R}, {T}, Sacrifice this land; Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Blighted Gorge.Tapped = false

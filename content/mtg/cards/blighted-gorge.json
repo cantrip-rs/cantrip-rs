@@ -1,0 +1,5 @@
+{
+  "name": "Blighted Gorge",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{4}{R}, {T}, Sacrifice this land: It deals 2 damage to any target."
+}
