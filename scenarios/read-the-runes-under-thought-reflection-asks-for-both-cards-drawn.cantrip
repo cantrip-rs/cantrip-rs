@@ -1,0 +1,46 @@
+# With Thought Reflection ("If you would draw a card, draw two cards instead") Read the Runes with X = 1 draws two cards, Mountain and
+# Swamp (CR 614.6), and both are "drawn this way": Bot1 is asked twice and then discards two cards together.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Thought Reflection
+Read the Runes
+Plains
+Forest
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thought Reflection.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Read the Runes.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+Bot1.Choose(Plains; Forest)
+
+[Expect]
+Bot1.Hand = Mountain; Swamp
+Bot1.Graveyard = Read the Runes; Forest; Plains; Black Lotus
+Bot1.Library.Count = 10
