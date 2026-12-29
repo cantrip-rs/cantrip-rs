@@ -1,0 +1,65 @@
+# Ancient Imperiosaur has ward {2}. Four convoking Memnites give it eight counters (14/14). Bot2's Lightning Bolt is countered, as only {1}
+# is left to pay with (CR 702.21a). With {2} left the next Bolt resolves. Bot1's own Bolt on turn 3 meets no ward.
+
+[Bot1 Deck]
+Black Lotus
+Memnite x4
+Ancient Imperiosaur
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Lightning Bolt
+Mox Pearl
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ancient Imperiosaur.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Ancient Imperiosaur.Power = 14
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ancient Imperiosaur)
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Battlefield.Ancient Imperiosaur.Damage = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ancient Imperiosaur)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Bot1.Battlefield.Ancient Imperiosaur.Damage = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ancient Imperiosaur)
+Bot2.PayCost
+Bot2.Pass
+? Bot2.Mana =
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Ancient Imperiosaur.Damage = 3
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

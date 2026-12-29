@@ -1,0 +1,52 @@
+# Ancient Imperiosaur ({5}{G}{G}; "This creature enters with two +1/+1 counters on it for each creature that convoked it"): on turn 9 Bot1 pays
+# {G}{G} from two Forests, {3} from three Islands and {1} from each of two convoking creatures: Grizzly Bears (not an artifact) and a Memnite.
+# Four counters make it a 10/10, so the Bears counts as a convoker, not only the artifact creatures.
+
+[Bot1 Deck]
+Forest
+Forest
+Island
+Island
+Island
+Grizzly Bears
+Ancient Imperiosaur
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Ancient Imperiosaur.Cast(Convoke: Grizzly Bears, Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Ancient Imperiosaur.Power = 10
+Bot1.Battlefield.Ancient Imperiosaur.Toughness = 10

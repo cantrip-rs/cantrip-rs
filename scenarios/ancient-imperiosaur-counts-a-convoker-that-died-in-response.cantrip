@@ -1,0 +1,70 @@
+# Ancient Imperiosaur ({5}{G}{G}; "This creature enters with two +1/+1 counters on it for each creature that convoked it"): on turn 9 Bot1 convokes
+# Grizzly Bears and a Memnite. Bot2 answers with Lightning Bolt on the Bears while Imperiosaur is on the stack, so the Bears is a creature card in
+# the graveyard when Imperiosaur enters. The Bears still convoked it, so both convokers count: four counters, Imperiosaur is 10/10.
+
+[Bot1 Deck]
+Forest
+Forest
+Island
+Island
+Island
+Grizzly Bears
+Ancient Imperiosaur
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Ancient Imperiosaur.Cast(Convoke: Grizzly Bears, Memnite)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Battlefield.Ancient Imperiosaur.Power = 10
+Bot1.Battlefield.Ancient Imperiosaur.Toughness = 10
+Bot1.Graveyard = Grizzly Bears
+Bot2.Graveyard = Lightning Bolt
