@@ -1,0 +1,47 @@
+# Bot2's creatures are tapped, its Mox Pearl isn't. Bot1 pays two energy and stuns Llanowar Elves alone: "up to that many".
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Suppression Ray
+Tune the Narrative
+Aether Hub
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Aether Hub.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Aether Hub.Activate(Ability: Add {C})
+Bot1.Hand.Suppression Ray.Cast(Bot2)
+Bot1.Number(2)
+! Bot1.Choose(Bot2.Battlefield.Mox Pearl)
+Bot1.Choose(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Energy = 1
+? Bot2.Battlefield.Mox Pearl.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Battlefield.Llanowar Elves.Counters.Stun = 1
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Counters.Stun = (absent)
