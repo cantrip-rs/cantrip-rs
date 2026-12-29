@@ -1,0 +1,59 @@
+# Grim Poppet enters with three -1/-1 counters (1/1), and its ability takes one off it as the cost and puts one on another
+# creature, of either player, never on itself (CR 602.2b, 614.1c, 122.1; ruling: it may target the same creature again). Two
+# activations on Ornithopter and Memnite leave it 3/3.
+
+[Bot1 Deck]
+Grim Poppet
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grim Poppet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Poppet.Power = 1
+? Bot1.Battlefield.Grim Poppet.Counters.MinusOneMinusOne = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Grim Poppet.Activate(Grim Poppet)
+Bot1.Battlefield.Grim Poppet.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Grim Poppet.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grim Poppet.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Grim Poppet.Power = 3
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Memnite
