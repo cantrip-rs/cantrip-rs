@@ -85,6 +85,7 @@ static ONCE_REDIRECT: CardDef = CardDef {
         once: true,
         counted: false,
         becomes: false,
+        whose_control: false,
         text: "",
     }],
     ..CardDef::BLANK

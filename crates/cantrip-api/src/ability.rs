@@ -1818,7 +1818,7 @@ impl ReplacementDef {
 
 /// A replacement effect a resolving spell or ability makes for a while (CR 611.2), about the object it was made for.
 pub const fn granted_replacement(kind: ReplacementKind, applies: GrantedApplies, apply: GrantedApply, hint: &'static str) -> GrantedReplacementDef {
-    GrantedReplacementDef { hint, show_captured_value: false, kind, applies, apply, then: None, turns_face_up: false, damage: None, optional: None, once: false, counted: false, becomes: false, text: "" }
+    GrantedReplacementDef { hint, show_captured_value: false, kind, applies, apply, then: None, turns_face_up: false, damage: None, optional: None, once: false, counted: false, becomes: false, whose_control: false, text: "" }
 }
 
 impl GrantedReplacementDef {
@@ -1871,6 +1871,18 @@ impl GrantedReplacementDef {
     /// applying to the permanent it becomes (`GrantedReplacementDef::becomes`).
     pub const fn of_the_permanent_it_becomes(self) -> GrantedReplacementDef {
         GrantedReplacementDef { becomes: true, ..self }
+    }
+
+    /// "It enters under your control instead", "is created under your control instead" (CR 616.1b): the effect changes whose
+    /// control that is and nothing else, and applies before the event's other replacements
+    /// (`GrantedReplacementDef::whose_control`). One about tokens applies to each token a player would create, whatever it is.
+    pub const fn of_whose_control(self) -> GrantedReplacementDef {
+        assert!(
+            matches!(self.kind, ReplacementKind::ZoneChange | ReplacementKind::TokenCreation)
+                && self.then.is_none() && self.optional.is_none() && !self.once && !self.turns_face_up,
+            "under whose control an object enters or a token is created, changed and nothing more"
+        );
+        GrantedReplacementDef { whose_control: true, ..self }
     }
 
     /// The effect's words as its card's Oracle text prints them (`GrantedReplacementDef::text`): "If a creature dealt damage

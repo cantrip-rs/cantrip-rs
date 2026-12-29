@@ -932,6 +932,116 @@ fn candidates(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Option<&
     found
 }
 
+/// The lasting effects that change under whose control an object enters or a token is created (`GrantedReplacementDef::whose_control`),
+/// each with its place and its definition.
+fn whose_control_effects<'a>(cx: &'a Cx, kind: ReplacementKind) -> impl Iterator<Item = (&'a ContinuousEffect, u8, &'static GrantedReplacementDef)> + 'a {
+    let cards = cx.cards();
+    cx.s().effects.iter().filter_map(move |e| {
+        let (EffectKind::Replacement { card, index, .. } | EffectKind::ReplacementRule { card, index, .. }) = e.kind else { return None };
+        let def = &cards.get(card).granted_replacements[usize::from(index)];
+        (def.whose_control && def.kind == kind).then_some((e, index, def))
+    })
+}
+
+/// Whether an effect that changes under whose control an object enters (or a token is created, as `kind` says) lasts now: the
+/// guard that keeps every other entry and creation free of `next_whose_control`.
+pub(crate) fn whose_control_may_change(cx: &Cx, kind: ReplacementKind) -> bool {
+    whose_control_effects(cx, kind).next().is_some()
+}
+
+/// What `next_whose_control` applies.
+pub(crate) enum WhoseControl {
+    /// The entering permanent's own text (`CardDef::enters_under`), for its caller to apply.
+    Own,
+    /// A lasting effect: it enters, or is created, under this player's control.
+    Player(PlayerId),
+}
+
+/// The next replacement of whose control an object would enter under, or a token would be created under (CR 616.1b): those come
+/// before the event's other replacements, one after another until none applies (CR 616.1f), each once (CR 614.5, `applied`). The
+/// player under whose control it would be as `proposal` stands chooses among several (CR 616.1), so two opposing effects may take
+/// it to and fro. `own` is the entering object and the text whose own replacement of this kind has not had its turn. None gives
+/// it to a player who has left the game (CR 800.4b).
+pub(crate) fn next_whose_control(cx: &mut Cx, proposal: &Proposal, own: Option<(ObjectId, CardId)>, applied: &mut Vec<Applied>) -> Option<WhoseControl> {
+    loop {
+        let mut found: Vec<(Candidate, WhoseControl)> = own
+            .map(|(source, card)| (Candidate { source, index: 0, origin: Origin::Enters(card) }, WhoseControl::Own))
+            .into_iter()
+            .collect();
+        {
+            // Each effect's own text, its source's now (`Cx::own_text`).
+            let _others = cx.others_text();
+            for (e, index, def) in whose_control_effects(cx, proposal.kind()) {
+                let origin = Origin::Granted(e.timestamp);
+                if (!e.kind.outlives_affected() && matches!(e.kind, EffectKind::Replacement { .. }) && !live(cx.s(), e.affected))
+                    || applied.contains(&(e.source, index, origin))
+                {
+                    continue;
+                }
+                let Some(asker) = granted_asker(cx, e.source, e) else { continue };
+                let reads = WithWords::effect(cx, e);
+                if !(def.applies)(&reads, &asker, e.affected, proposal) {
+                    continue;
+                }
+                let mut after = *proposal;
+                (def.apply)(&reads, &asker, e.affected, &mut after);
+                let player = affected(cx, &after);
+                if cx.s().in_game(player) {
+                    found.push((Candidate { source: e.source, index, origin }, WhoseControl::Player(player)));
+                }
+            }
+        }
+        let pick = match found.len() {
+            0 => return None,
+            1 => 0,
+            _ => {
+                let offered: Vec<Candidate> = found.iter().map(|&(c, _)| c).collect();
+                match choose(cx, proposal, &offered) {
+                    Some(pick) => pick,
+                    // A player conceded at the question: what is left is looked for again.
+                    None => continue,
+                }
+            }
+        };
+        let (Candidate { source, index, origin }, whose) = found.swap_remove(pick);
+        if let WhoseControl::Player(_) = whose {
+            applied.push((source, index, origin));
+        }
+        return Some(whose);
+    }
+}
+
+/// Under whose control each player's tokens of one creation are created (CR 616.1b), before anything else replaces them: Crafty
+/// Cutpurse's "each token that would be created under an opponent's control this turn is created under your control instead".
+/// Every token a player would create is given to one player together, in turn order (CR 101.4). The player who would have created
+/// them still creates and owns them (`TokenCreation::creator`, CR 111.2). Whether any changed hands.
+fn created_under_whom(cx: &mut Cx, groups: &mut [TokenCreation]) -> bool {
+    if !whose_control_may_change(cx, ReplacementKind::TokenCreation) {
+        return false;
+    }
+    let asked: Vec<TokenCreation> = groups.to_vec();
+    let order = in_turn_order(cx, asked.iter().map(|g| g.controller));
+    let mut done: Vec<PlayerId> = Vec::new();
+    for n in 0..asked.len() {
+        let mut creation = asked[order.as_ref().map_or(n, |order| order[n])];
+        let player = creation.controller;
+        if done.contains(&player) {
+            continue;
+        }
+        done.push(player);
+        let mut applied: Vec<Applied> = cx.lineage.clone();
+        while let Some(WhoseControl::Player(under)) = next_whose_control(cx, &Proposal::TokenCreation(creation), None, &mut applied) {
+            creation.controller = under;
+        }
+        for (group, asked) in groups.iter_mut().zip(&asked) {
+            if asked.controller == player {
+                group.controller = creation.controller;
+            }
+        }
+    }
+    groups.iter().zip(&asked).any(|(now, asked)| now.controller != asked.controller)
+}
+
 /// Formation may retain independent replacement histories within one source/recipient event (CR 614.5, 700.1).
 /// Each effect is tested against exactly the quantity whose lineage still permits that effect. Other proposal kinds
 /// use the original proposal unchanged; availability, source text, redirection legality and candidate order stay here.
@@ -1161,6 +1271,10 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
             continue;
         }
         if def.kind != kind || applied.contains(&(e.source, index, Origin::Granted(e.timestamp))) {
+            continue;
+        }
+        // Whose control it is under was settled before any of these (CR 616.1b, `next_whose_control`).
+        if def.whose_control {
             continue;
         }
         let asker = crate::static_rules::lasting_asker(cx, &e, RuleList::GrantedReplacements, card, usize::from(index));
@@ -3251,7 +3365,7 @@ fn plus_of(
     let _text = static_text(cx, c);
     let mut for_the_event = Vec::new();
     for p in plus(cx, &asker, t) {
-        let group = |count| TokenCreation { controller: t.controller, token: p.token, copy: p.copy, count };
+        let group = |count| TokenCreation { creator: t.creator, controller: t.controller, token: p.token, copy: p.copy, count };
         match p.count {
             PlusCount::OneForTheEvent => for_the_event.push(group(1)),
             PlusCount::ForTheGroup(0) => {}
@@ -4056,7 +4170,25 @@ pub fn draw_replaced(cx: &mut Cx, player: PlayerId) -> bool {
     matches!(proposal, Proposal::Draw(CardDraw { replaced: true, .. }))
 }
 
-/// Apply token-creation replacements to a creation, grouped by definition, copy and controller (CR 614.1a). Return the
+/// A token to be made, as the replacements of its creation left it (`token_batch`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NewToken {
+    pub card: CardId,
+    pub copy: Option<Copiable>,
+    /// Who creates it, and so owns it (CR 111.2).
+    pub creator: PlayerId,
+    /// Under whose control it is created: the creator, unless an effect said otherwise (CR 616.1b).
+    pub controller: PlayerId,
+}
+
+impl NewToken {
+    /// One no effect has replaced: `creator` creates it under their own control.
+    pub fn asked(&(card, copy, creator): &(CardId, Option<Copiable>, PlayerId)) -> NewToken {
+        NewToken { card, copy, creator, controller: creator }
+    }
+}
+
+/// Apply token-creation replacements to a creation, grouped by definition, copy and creator (CR 614.1a). Return the
 /// resulting counts and token types. The creation is one event: the tokens each player would create are replaced together,
 /// that player ordering the effects (CR 616.1), each asked once and applied once to all of them (`apply_to_parts`).
 ///
@@ -4070,24 +4202,26 @@ pub fn draw_replaced(cx: &mut Cx, player: PlayerId) -> bool {
 /// never take one past what a `u32` holds, none of their arithmetic needs to saturate and no run is longer than that. How
 /// many of them each player has room for is judged as they enter (`ops::token_room`, in `create_tokens_entering`), where a
 /// token that is not created leaves its place to the next.
-pub fn token_batch(cx: &mut Cx, tokens: &[(CardId, Option<Copiable>, PlayerId)]) -> Option<(Vec<(CardId, Option<Copiable>, PlayerId)>, Vec<Option<usize>>)> {
+pub fn token_batch(cx: &mut Cx, tokens: &[(CardId, Option<Copiable>, PlayerId)]) -> Option<(Vec<NewToken>, Vec<Option<usize>>)> {
     if !possible(cx, None) {
         return None;
     }
-    // The runs of one definition, copy and controller, in the order given, and where each starts.
+    // The runs of one definition, copy and creator, in the order given, and where each starts.
     let mut groups: Vec<TokenCreation> = Vec::new();
     let mut starts: Vec<usize> = Vec::new();
     let mut i = 0;
     while i < tokens.len() {
-        let (token, copy, controller) = tokens[i];
+        let (token, copy, creator) = tokens[i];
         starts.push(i);
         let mut count = 0u32;
-        while i < tokens.len() && tokens[i] == (token, copy, controller) {
+        while i < tokens.len() && tokens[i] == (token, copy, creator) {
             count += 1;
             i += 1;
         }
-        groups.push(TokenCreation { controller, token, copy, count });
+        groups.push(TokenCreation { creator, controller: creator, token, copy, count });
     }
+    // CR 616.1b: whose they are comes before how many and what they are.
+    let changed_hands = created_under_whom(cx, &mut groups);
     let mut after = groups.clone();
     // The groups an effect added to the event (`ReplacementDef::plus`), each with the run its tokens are made for, if any.
     let mut added: Vec<(TokenCreation, Option<usize>)> = Vec::new();
@@ -4114,18 +4248,20 @@ pub fn token_batch(cx: &mut Cx, tokens: &[(CardId, Option<Copiable>, PlayerId)])
         added.extend(parts);
     }
     // Keep the final replacement’s token definition and copy values (CR 614.1a).
-    let changed = !added.is_empty() || groups.iter().zip(&after).any(|(b, a)| a.count != b.count || a.token != b.token || a.copy != b.copy);
+    let changed = changed_hands || !added.is_empty() || groups.iter().zip(&after).any(|(b, a)| a.count != b.count || a.token != b.token || a.copy != b.copy);
     if !changed {
         return None;
     }
-    let mut out: Vec<(CardId, Option<Copiable>, PlayerId)> = Vec::with_capacity(tokens.len());
+    // Who creates them and under whose control is settled before `apply_to_parts`, which changes neither.
+    let made = |a: &TokenCreation, b: &TokenCreation| NewToken { card: a.token, copy: a.copy, creator: b.creator, controller: b.controller };
+    let mut out: Vec<NewToken> = Vec::with_capacity(tokens.len());
     let mut stands_for: Vec<Option<usize>> = Vec::with_capacity(tokens.len());
     for ((b, a), &start) in groups.iter().zip(&after).zip(&starts) {
-        out.extend(std::iter::repeat((a.token, a.copy, b.controller)).take(a.count as usize));
+        out.extend(std::iter::repeat_n(made(a, b), a.count as usize));
         stands_for.extend((0..a.count as usize).map(|t| Some(start + t % b.count as usize)));
     }
     for &(a, run) in &added {
-        out.extend(std::iter::repeat((a.token, a.copy, a.controller)).take(a.count as usize));
+        out.extend(std::iter::repeat_n(made(&a, &a), a.count as usize));
         stands_for.extend((0..a.count as usize).map(|t| run.map(|j| starts[j] + t % groups[j].count as usize)));
     }
     Some((out, stands_for))

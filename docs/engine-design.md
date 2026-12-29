@@ -1823,6 +1823,14 @@ four cards of that library instead", Aven Mindcensor), read by `cantrip_api::sea
 a searched library (`cantrip_mechanics::library::searched_portion`). It is still a search, and the whole library is shuffled. Several
 searches by one effect before the shuffle are one (CR 701.23h), so a later one is of what is left of the same cards.
 
+Which effects come first is CR 616.1a-f's order. One that would change under whose control something enters (`of_whose_control`, CR
+616.1b) is chosen before every other but a self-replacement effect, and those left are looked at again for the new controller. For
+tokens there are two moments (CR 616.1g): one about the creation (Crafty Cutpurse: "is created under your control instead") applies to
+`Proposal::TokenCreation`, before the doublers of tokens under the first player's control, and one about entering (Gather Specimens)
+applies to each token as it enters. Neither changes who creates the token, and so who owns it (`TokenCreation::creator`, CR 111.2):
+"whenever you create a token" and "if you would create" are the creator's, "if tokens would be created under your control" is the
+controller's.
+
 What an effect does besides reshaping the event is its `then`, and **when that is run is decided in one place, from the kind of
 event alone** (`ReplacementKind::more_done`); no card says it, and there is one way for a card to say what it does. A draw is one at
 a time, what replaced one completed before the next (CR 121.2, 614.11a), and a connive, an explore and a proliferate are each one
