@@ -1,0 +1,29 @@
+# Soothing Balm targeting its own caster: "Target player gains 5 life" (CR 119.3). Bot1 targets itself, so Bot1 gains 5
+# and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Soothing Balm
+Island x25
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soothing Balm.Cast(Bot1)
+Bot1.Pass
+? Bot1.Mana =
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 20
+Bot1.Graveyard = Soothing Balm
+Bot1.Mana =

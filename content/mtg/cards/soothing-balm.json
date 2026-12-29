@@ -1,0 +1,6 @@
+{
+  "name": "Soothing Balm",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Target player gains 5 life."
+}
