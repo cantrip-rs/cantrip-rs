@@ -1,0 +1,33 @@
+# Dream Salvage: "Draw cards equal to the number of cards target opponent discarded this turn." (CR 121.1). Ostracize makes Bot2
+# discard Grizzly Bears this turn, so Dream Salvage draws one card for Bot1 (CR 608.2c).
+[Bot1 Deck]
+Swamp
+Black Lotus
+Ostracize
+Dream Salvage
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ostracize.Cast(Bot2)
+Bot1.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Hand.Dream Salvage.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 6
