@@ -1,0 +1,46 @@
+# The Aura on a creature gives it +3/+3 and reach while it is a creature (CR 604.1, 613.1d, 702.17b): the enchanted Bears block
+# a flier.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Emerald
+Grizzly Bears
+Favor of Jukai
+Forest
+Island x20
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Favor of Jukai.Cast(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+? Bot1.Battlefield.Grizzly Bears.Keywords = Reach
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake > Bot1)
+Bot1.Block(Grizzly Bears > Wind Drake)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Grizzly Bears.Damage = 2
+Bot1.Battlefield.Favor of Jukai.AttachedTo = Grizzly Bears
+Bot2.Battlefield.Wind Drake = (absent)
