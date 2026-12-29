@@ -1,0 +1,50 @@
+# Bargaining Table: Bot2 has played the last card of their hand, so X is 0. The ability is activated with no mana, and its only cost
+# is the tap: the same Table can't be activated again.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Bargaining Table
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Bargaining Table.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot2.Hand.Count = 0
+? Bot1.Mana =
+Bot1.Battlefield.Bargaining Table.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bargaining Table.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Library.Count = 18
+Bot1.Battlefield.Bargaining Table.Tapped = true
