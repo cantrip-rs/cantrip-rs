@@ -2,14 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, effects, lasting_rules, select, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever one or more creatures you control deal combat damage to a player" (CR 510.2, 603.2c): each creature that dealt some is a
-/// member of the batch for the player it damaged (`data[1]`, `batch_by_data`), so it triggers once for each player and is about them.
-fn creatures_deal_combat_damage_to_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let Event::Damage { target: Target::Player(player), .. } = event else { return None };
-    let about_it = triggers::creature_you_control_deals_combat_damage_to_player_about_it(q, me, event)?;
-    Some(Fired { data: [0, player.0 as u32], ..about_it })
-}
-
 /// "You may return one of them to its owner's hand. If you do, you may activate loyalty abilities of Kaito twice this turn rather
 /// than only once" (CR 606.3, 608.2c): one of the creatures that dealt the damage, if it is still on the battlefield. "If you do" asks
 /// whether that player chose to and did it, not where the creature ended up (CR 118.12, 614.6). The rule is about the Kaito whose ability
@@ -54,7 +46,7 @@ fn create_a_drone(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::DAMAGE, creatures_deal_combat_damage_to_a_player),
+            when_asked(EventMask::DAMAGE, triggers::creatures_you_control_deal_combat_damage_to_a_player),
             return_one_of_them,
             "Whenever one or more creatures you control deal combat damage to a player, you may return one of them to its owner's hand. If you do, you may activate loyalty abilities of Kaito twice this turn rather than only once.",
         )

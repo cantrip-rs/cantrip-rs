@@ -5083,6 +5083,16 @@ pub fn creature_you_control_deals_combat_damage_to_player_about_it(q: &dyn Query
     Fired::about(Target::Object(*from))
 }
 
+/// "Whenever one or more creatures you control deal combat damage to a player" for an ability that refers to them ("one of
+/// them") (CR 510.2, 603.2c): `creature_you_control_deals_combat_damage_to_player_about_it`, each dealer a member of the batch of
+/// the player it damaged (the player in `data[1]`), so with `once_per_batch().batch_by_data()` it triggers once for each player
+/// and the dealers are its `event_objects`. Kaito, Dancing Shadow and Descendants' Fury print it.
+pub fn creatures_you_control_deal_combat_damage_to_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Damage { target: Target::Player(player), .. } = event else { return None };
+    let about_it = creature_you_control_deals_combat_damage_to_player_about_it(q, me, event)?;
+    Some(Fired { data: [0, player.0 as u32], ..about_it })
+}
+
 /// `creature_you_control_deals_combat_damage_to_player` for an ability that refers to the damage ("that many", "that
 /// much"): the player is the trigger's subject and the amount of that creature's damage its `data[0]`. Starwinder and Old Gnawbone
 /// ("create that many Treasure tokens") print it.
