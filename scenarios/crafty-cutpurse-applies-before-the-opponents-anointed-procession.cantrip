@@ -1,0 +1,53 @@
+# Bot2 has Anointed Procession and casts Dragon Fodder on turn 4 after Bot1's Crafty Cutpurse has entered. Whose
+# control comes first (CR 616.1b): the tokens would be created under Bot1's control, and Bot2's Procession no longer
+# applies. Two Goblins, not four.
+
+[Bot1 Deck]
+Black Lotus x2
+Crafty Cutpurse
+Island x20
+
+[Bot2 Deck]
+Black Lotus x3
+Anointed Procession
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Anointed Procession.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crafty Cutpurse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Crafty Cutpurse; Goblin Token; Goblin Token
+Bot2.Battlefield = Anointed Procession

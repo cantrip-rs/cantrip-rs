@@ -1,0 +1,50 @@
+# On turn 4 Bot2's Hanweir Garrison attacks Bot1, and its two Humans "tapped and attacking" are created under Bot1's
+# control. They are tapped, but Bot1 isn't the attacking player, so they don't attack (CR 506.3b): only the Garrison's
+# 2 damage are dealt to Bot1.
+
+[Bot1 Deck]
+Black Lotus x2
+Crafty Cutpurse
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hanweir Garrison
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hanweir Garrison.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crafty Cutpurse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hanweir Garrison > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Combat.Attackers = Hanweir Garrison > Bot1
+? Bot1.Battlefield.Human Token#2.Tapped = true
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield = Hanweir Garrison

@@ -1,0 +1,74 @@
+# Three players. On turn 4 Bot2's and Bot3's Crafty Cutpurses have both entered, and Bot1 casts Dragon Fodder. Each token is
+# created under the control of whom the effect applied last says, and Bot1 chooses which applies first for each token alone
+# (CR 616.1, 700.1). For the first Goblin Bot3's effect, offered first since it was made first, is applied and then Bot2's:
+# it is Bot2's. For the second it is the other way round: it is Bot3's.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Crafty Cutpurse
+Island x20
+
+[Bot3 Deck]
+Black Lotus x2
+Crafty Cutpurse
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Crafty Cutpurse.Cast
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Crafty Cutpurse.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Replace(1)
+? Bot1.Battlefield = Mox Ruby; Mox Emerald
+Bot1.Replace(2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Emerald
+Bot2.Battlefield = Crafty Cutpurse; Goblin Token
+Bot3.Battlefield = Crafty Cutpurse; Goblin Token

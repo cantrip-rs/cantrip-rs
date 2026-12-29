@@ -1,0 +1,49 @@
+# Bot1 has Crafty Cutpurse and Jinnie Fay, Jetmir's Second, "if you would create one or more tokens". Bot2 creates the
+# Goblins of its Dragon Fodder, though they are created under Bot1's control: Jinnie Fay doesn't apply, and Bot1 gets
+# the Goblins.
+
+[Bot1 Deck]
+Black Lotus x3
+Jinnie Fay, Jetmir's Second
+Crafty Cutpurse
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jinnie Fay, Jetmir's Second.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crafty Cutpurse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Jinnie Fay, Jetmir's Second; Crafty Cutpurse; Goblin Token; Goblin Token
