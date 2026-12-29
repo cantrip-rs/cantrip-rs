@@ -1,0 +1,8 @@
+{
+  "name": "Energizer",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Juggernaut",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}, {T}: Put a +1/+1 counter on this creature."
+}
