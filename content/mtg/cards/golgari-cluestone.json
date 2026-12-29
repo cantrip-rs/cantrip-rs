@@ -1,0 +1,6 @@
+{
+  "name": "Golgari Cluestone",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {B} or {G}.\n{B}{G}, {T}, Sacrifice this artifact: Draw a card."
+}
