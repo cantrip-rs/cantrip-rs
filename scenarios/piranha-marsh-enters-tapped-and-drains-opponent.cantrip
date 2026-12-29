@@ -1,0 +1,28 @@
+# Piranha Marsh: "This land enters tapped. When this land enters, target player loses 1 life. {T}: Add {B}." The trigger targets Bot2,
+# which goes from 20 to 19, and the Marsh is tapped as it enters.
+
+[Bot1 Deck]
+Piranha Marsh
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Piranha Marsh.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Piranha Marsh.Tapped = true

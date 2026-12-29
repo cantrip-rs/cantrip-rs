@@ -1,0 +1,5 @@
+{
+  "name": "Piranha Marsh",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhen this land enters, target player loses 1 life.\n{T}: Add {B}."
+}
