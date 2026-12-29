@@ -1,0 +1,6 @@
+{
+  "name": "Dream Salvage",
+  "manaCost": "{U/B}",
+  "type": "Instant",
+  "oracleText": "Draw cards equal to the number of cards target opponent discarded this turn."
+}

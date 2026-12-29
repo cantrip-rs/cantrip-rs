@@ -1,0 +1,24 @@
+# Dream Salvage with no discard by target opponent this turn draws zero cards (CR 121.1, 608.2c).
+[Bot1 Deck]
+Swamp
+Dream Salvage
+Forest
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dream Salvage.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
