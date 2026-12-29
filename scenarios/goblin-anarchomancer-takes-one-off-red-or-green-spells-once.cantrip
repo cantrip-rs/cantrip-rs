@@ -1,0 +1,71 @@
+# Goblin Anarchomancer (CR 601.2f, 118.7a): "Each spell you cast that's red or green costs {1} less". Turn 1: the Anarchomancer
+# ({R}{G}) off two Moxen. Turn 3: the red Immolation Shaman ({1}{R}) is paid with Mox Ruby alone and the green Grizzly Bears
+# ({1}{G}) with Mox Emerald alone. Turn 5: the red and green Gruul War Chant ({2}{R}{G}) costs {1} less, not {2} (the ruling of
+# 2021-06-18): three Moxen are all it takes, nothing is left. Turn 2: Bot2's own red Immolation Shaman is paid in full.
+
+[Bot1 Deck]
+Goblin Anarchomancer
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Immolation Shaman
+Grizzly Bears
+Gruul War Chant
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Immolation Shaman
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Goblin Anarchomancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Immolation Shaman.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Immolation Shaman.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gruul War Chant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Goblin Anarchomancer.Subtypes = Goblin; Shaman
+Bot1.Battlefield.Goblin Anarchomancer.Power = 2
+Bot1.Battlefield.Goblin Anarchomancer.Toughness = 2
+Bot1.Battlefield.Gruul War Chant.Types = Enchantment
