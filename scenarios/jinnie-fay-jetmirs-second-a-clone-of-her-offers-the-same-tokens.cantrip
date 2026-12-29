@@ -1,0 +1,49 @@
+# Clone enters as a copy of Jinnie Fay, and Bot1 keeps the Clone under the "legend rule" (CR 704.5j). Dragon Fodder's
+# tokens may become Dogs all the same.
+
+[Bot1 Deck]
+Black Lotus x3
+Jinnie Fay, Jetmir's Second
+Clone
+Dragon Fodder
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jinnie Fay, Jetmir's Second.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Jinnie Fay, Jetmir's Second#2)
+? Bot1.Graveyard = Jinnie Fay, Jetmir's Second; Black Lotus; Black Lotus
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Dog)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Jinnie Fay, Jetmir's Second; Mox Sapphire; Dog Token; Dog Token
