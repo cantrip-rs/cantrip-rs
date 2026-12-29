@@ -1,0 +1,11 @@
+{
+  "name": "Cavalier of Dawn",
+  "manaCost": "{2}{W}{W}{W}",
+  "type": "Creature — Elemental Knight",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Vigilance\nWhen this creature enters, destroy up to one target nonland permanent. Its controller creates a 3/3 colorless Golem artifact creature token.\nWhen this creature dies, return target artifact or enchantment card from your graveyard to your hand.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

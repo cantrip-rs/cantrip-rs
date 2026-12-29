@@ -1,0 +1,38 @@
+# Cavalier of Dawn: "up to one target" - no target chosen, no Golem for anyone (the ruling). Vigilance: the Cavalier attacks
+# and stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cavalier of Dawn
+Island x20
+
+[Bot2 Deck]
+Darksteel Relic
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Relic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Cavalier of Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Cavalier of Dawn > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Darksteel Relic
+Bot2.Life = 16
+Bot1.Battlefield.Cavalier of Dawn.Tapped = false

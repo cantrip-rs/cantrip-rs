@@ -1,0 +1,52 @@
+# Cavalier of Dawn (CR 701.8, 608.2h): Bot2's indestructible Darksteel Relic isn't destroyed but Bot2, its controller, gets a
+# 3/3 colorless Golem artifact creature token (the ruling). The Cavalier, sacrificed to Ashnod's Altar, then returns the
+# artifact card among Bot1's graveyard to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ashnod's Altar
+Cavalier of Dawn
+Island x20
+
+[Bot2 Deck]
+Darksteel Relic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Relic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Cavalier of Dawn.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Darksteel Relic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Golem Token.Power = 3
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Cavalier of Dawn)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Darksteel Relic; Golem Token
+Bot2.Battlefield.Golem Token.Toughness = 3
+Bot2.Battlefield.Golem Token.Subtypes = Golem
+Bot2.Battlefield.Golem Token.Types = Artifact; Creature
+Bot1.Hand.Black Lotus.Colors =
+Bot1.Graveyard.Count = 3
