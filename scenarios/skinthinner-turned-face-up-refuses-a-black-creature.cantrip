@@ -1,0 +1,47 @@
+# CR 603.3d, 708.8. "Target nonblack creature": Bot2's Festering Goblin and the Skinthinner itself are black and are
+# refused. Bot1's own Ornithopter is legal too; Bot1 destroys Bot2's Memnite.
+
+[Bot1 Deck]
+Skinthinner
+Black Lotus x2
+Mox Jet
+Ornithopter
+Swamp
+Island x14
+
+[Bot2 Deck]
+Festering Goblin
+Memnite
+Swamp
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Skinthinner.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Festering Goblin.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+! Bot1.Target(Bot2.Battlefield.Festering Goblin)
+! Bot1.Target(Bot1.Battlefield.Skinthinner)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Festering Goblin.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
