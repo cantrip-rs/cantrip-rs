@@ -1,0 +1,56 @@
+# Hungry Megasloth ({2}{G}, 3/3) is cast on turn 9 with three of five lands, and the other two then give the {2} of its cost. Its {T} ability is
+# refused only because the Megasloth came under Bot1's control this turn (summoning sickness): it stays a 3/3 with no counter.
+
+[Bot1 Deck]
+Forest x4
+Hungry Megasloth
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Hungry Megasloth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+! Bot1.Battlefield.Hungry Megasloth.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hungry Megasloth.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Hungry Megasloth.Power = 3
+Stack.Count = 0
