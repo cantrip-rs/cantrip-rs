@@ -1,0 +1,41 @@
+# Nasty End: "As an additional cost to cast this spell, sacrifice a creature. Draw two cards. If the sacrificed creature was legendary,
+# draw three cards instead." (CR 118.8, 608.2h.) The first Nasty End sacrifices Isamaru rather than the Memnite and draws three, the
+# second the Memnite and draws two: five cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Memnite
+Isamaru, Hound of Konda
+Nasty End
+Nasty End
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nasty End.Cast
+Bot1.Choose(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nasty End.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
