@@ -1,0 +1,40 @@
+# Zenith Festival at X = 3: the Mountain is played from exile the same turn, the Memnite cast in Bot1's next turn; the
+# permission has run out after it, so the Grizzly Bears stays exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Zenith Festival
+Island
+Island
+Island
+Island
+Mountain
+Memnite
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Zenith Festival.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 3
+Bot1.Exile.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Grizzly Bears.Cast
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield = Memnite; Mountain
+Bot1.Graveyard = Zenith Festival; Black Lotus; Black Lotus
