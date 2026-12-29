@@ -1,0 +1,60 @@
+# Defiant Salvager is cast on turn 5 and Voracious Null ({2}{B}, 2/2) on turn 7. On turn 9 Bot1 pays {1}{B} and sacrifices the Salvager to put two
+# +1/+1 counters on the Null: it becomes a 4/4.
+
+[Bot1 Deck]
+Swamp x3
+Defiant Salvager
+Voracious Null
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Defiant Salvager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Voracious Null.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Voracious Null.Activate(Sacrifice: Defiant Salvager)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voracious Null.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Voracious Null.Power = 4
+Bot1.Graveyard = Defiant Salvager
+Stack.Count = 0
