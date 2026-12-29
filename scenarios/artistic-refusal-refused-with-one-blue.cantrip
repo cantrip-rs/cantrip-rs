@@ -1,0 +1,28 @@
+# Artistic Refusal ({4}{U}{U}): Mox Sapphire, Mox Ruby and four colourless Memnites make six mana, but only one of it is blue.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Memnite x4
+Artistic Refusal
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Artistic Refusal.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4; Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Artistic Refusal
+Bot1.Battlefield.Memnite#1.Tapped = false
