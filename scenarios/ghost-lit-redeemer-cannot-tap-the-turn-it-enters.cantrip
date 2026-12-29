@@ -1,0 +1,30 @@
+# Ghost-Lit Redeemer came under Bot1's control this turn, so its {W}, {T} ability is refused though two white mana are in the pool (CR
+# 302.6). They would pay for its channel too, which discards it from the hand and is no ability of it on the battlefield (CR 207.2c).
+
+[Bot1 Deck]
+Ghost-Lit Redeemer
+Plains
+Mox Pearl
+Mox Pearl
+Plains x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ghost-Lit Redeemer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+? Bot1.Mana = {W}{W}
+! Bot1.Battlefield.Ghost-Lit Redeemer.Activate(Ability: {T}; Cost: short)
+! Bot1.Battlefield.Ghost-Lit Redeemer.Activate(Ability: Discard)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ghost-Lit Redeemer.Power = 1
