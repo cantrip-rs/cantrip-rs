@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, face_down};
 use cantrip_oracle as oracle;
 
 /// "As this creature enters, turn all other nontoken creatures face down. (They're 2/2 creatures.)" (CR 614.1c, 708.2a): before Ixidron
@@ -18,7 +18,7 @@ fn turn_the_others_face_down(g: &mut dyn Game, entering: &mut Entering) -> Resul
 /// "Ixidron's power and toughness are each equal to the number of face-down creatures on the battlefield" (CR 604.3, 613.4a): whoever
 /// controls them, read through the layers before this one, in every zone Ixidron is in.
 fn power_and_toughness_are_face_down_creatures(q: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    let count = q.state().battlefield().iter().filter(|&&id| q.state().obj(id).face_down && q.chars(id).is(CardType::Creature)).count() as i32;
+    let count = face_down::creatures_on_the_battlefield_in_layers(q);
     chars.power = Some(count);
     chars.toughness = Some(count);
 }

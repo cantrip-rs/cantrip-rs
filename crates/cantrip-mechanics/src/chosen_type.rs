@@ -54,6 +54,24 @@ pub fn planeswalker_type_now(g: &mut dyn Game, player: PlayerId, source: ObjectI
     Ok(chosen)
 }
 
+/// "This creature becomes the creature type of your choice until end of turn" (CR 205.1a, 608.2d, 611.2a): its controller chooses as the
+/// ability resolves, and the type replaces the creature types the permanent has. Mistform Seaswift and Mistform Shrieker print it.
+pub fn this_becomes_the_creature_type_of_your_choice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gets_the_creature_type_of_your_choice(g, item, EffectKind::SetCreatureType)
+}
+
+/// "This permanent becomes the creature type of your choice in addition to its other types until end of turn" (CR 205.1b, 608.2d,
+/// 611.2a): `this_becomes_the_creature_type_of_your_choice` with the types it has kept. Mistform Sliver prints it.
+pub fn this_becomes_the_creature_type_of_your_choice_in_addition(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gets_the_creature_type_of_your_choice(g, item, EffectKind::AddSubtype)
+}
+
+fn this_gets_the_creature_type_of_your_choice(g: &mut dyn Game, item: &StackItem, change: fn(Subtype) -> EffectKind) -> Result<(), Suspend> {
+    let chosen = creature_type_now(g, item.controller, item.object)?;
+    g.add_effect(item.object, item.object, change(chosen), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// `choose_creature_type` as a card's `enters`. Chronicle of Victory, Door of Destinies, Obelisk of Urd and Patchwork Banner print exactly this.
 pub fn enters_choosing_a_creature_type(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     choose_creature_type(g, entering)?;

@@ -3897,12 +3897,19 @@ pub fn of_subtype_you_control_turned_face_up<const SUBTYPE: u16>(q: &dyn Query, 
 /// "Whenever a permanent you control is turned face up" (CR 708.8, 603.2): a permanent its source's controller controls as it is
 /// turned up, whoever turns it and whatever turns it up - its mana cost or morph cost (CR 116.2b) or an effect; one that enters
 /// face up, or is exiled and returns, is not turned face up. The trigger is about that permanent (`StackItem::subject`). Mastery
-/// of the Unseen and Temur War Shaman print it.
+/// of the Unseen prints it.
 pub fn permanent_you_control_turned_face_up(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::TurnedFaceUp { permanent, .. } if q.controller(*permanent) == me.controller => Fired::about(Target::Object(*permanent)),
         _ => None,
     }
+}
+
+/// "Whenever a permanent you control is turned face up, if it's a creature" and "whenever a creature you control is turned face up" (CR
+/// 708.8, 603.4): `permanent_you_control_turned_face_up` for a permanent that is a creature once it shows its own face. Temur War
+/// Shaman, Trail of Mystery and Pine Walker print it.
+pub fn creature_you_control_turned_face_up(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    permanent_you_control_turned_face_up(q, me, event).filter(|fired| matches!(fired.subject, Target::Object(id) if q.chars(id).is(CardType::Creature)))
 }
 
 /// "Whenever [this permanent] or another [subtype] you control enters" (CR 603.6a, 201.5): this permanent, whatever it is as it

@@ -8462,6 +8462,14 @@ pub fn add_one_each_of_two_kinds<const A: u8, const B: u8>(g: &mut dyn Game, ite
     Ok(())
 }
 
+/// Add one mana of the kind `A`, one of the kind `B` and one of the kind `C` (CR 106.4): `add_one_each_of_two_kinds` for three, "Add
+/// {R}{W}{B}". Mardu Warshrieker and Rattleclaw Mystic print it.
+pub fn add_one_each_of_three_kinds<const A: u8, const B: u8, const C: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    add_one_each_of_two_kinds::<A, B>(g, item)?;
+    g.add_mana(item.controller, Mana::ALL[C as usize], 1);
+    Ok(())
+}
+
 /// Switch a creature's power and toughness until end of turn (CR 613.4d, 611.2a).
 /// Transmutation and Twisted Image print this effect.
 pub fn switch_power_toughness_this_turn(g: &mut dyn Game, source: ObjectId, creature: ObjectId) {

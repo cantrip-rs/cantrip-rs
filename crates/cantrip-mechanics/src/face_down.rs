@@ -36,3 +36,9 @@ fn is_face_down_creature(q: &dyn Query, chars: &Chars) -> bool {
 pub fn first_creature_spell_you_cast_this_turn(q: &dyn Query, spell: ObjectId, player: PlayerId) -> bool {
     creature(q, spell) && !q.history().casts_by(player).any(|c| c.spell != spell && is_face_down_creature(q, &c.chars(q)))
 }
+
+/// The number of face-down creatures on the battlefield, whoever controls them (CR 708.2a), read through the layers before the one being
+/// applied. A face-up copy of a face-down creature has its values but is not face down (CR 707.2). Ixidron and Primal Whisperer count them.
+pub fn creatures_on_the_battlefield_in_layers(q: &dyn LayerQuery) -> i32 {
+    q.state().battlefield().iter().filter(|&&id| q.state().obj(id).face_down && q.chars(id).is(CardType::Creature)).count() as i32
+}
