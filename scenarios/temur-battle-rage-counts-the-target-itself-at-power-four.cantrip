@@ -1,0 +1,31 @@
+# Temur Battle Rage: a creature of power exactly 4 that is the target itself meets "you control a creature with power 4 or greater"
+# (CR 608.2c): Tyrox gains double strike and trample, both until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Tyrox, Saurid Tyrant
+Temur Battle Rage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tyrox, Saurid Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temur Battle Rage.Cast(Tyrox, Saurid Tyrant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tyrox, Saurid Tyrant.Keywords = DoubleStrike; Trample
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Tyrox, Saurid Tyrant.Keywords = (absent)

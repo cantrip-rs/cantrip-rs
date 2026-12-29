@@ -1,0 +1,86 @@
+# Temur Battle Rage: "Target creature gains double strike until end of turn. Ferocious - That creature also gains trample until end
+# of turn if you control a creature with power 4 or greater." (CR 611.2a, 608.2c.) Bot1 has a Grizzly Bears and a Hill Giant
+# (power 3) while Bot2 has an Alpine Grizzly (power 4): the Rage gives double strike alone, which ends with the turn. On turn
+# 9 Giant Growth on the Hill Giant in response to a second Rage makes the condition true as it resolves: the Bears gain trample
+# too, and keep it when Bot2 exiles the Hill Giant (the 2021-03-19 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Hill Giant
+Temur Battle Rage
+Temur Battle Rage
+Giant Growth
+Mox Ruby
+Mox Emerald
+Island x19
+
+[Bot2 Deck]
+Black Lotus
+Alpine Grizzly
+Mox Pearl
+Swords to Plowshares
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temur Battle Rage.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = DoubleStrike
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Temur Battle Rage.Cast(Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Hill Giant)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Hill Giant
+Bot1.Battlefield.Grizzly Bears.Keywords = DoubleStrike; Trample

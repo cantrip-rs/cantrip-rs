@@ -1,0 +1,6 @@
+{
+  "name": "Temur Battle Rage",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gains double strike until end of turn.\nFerocious — That creature also gains trample until end of turn if you control a creature with power 4 or greater."
+}
