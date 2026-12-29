@@ -1,0 +1,30 @@
+# Dinosaur Hunter: "Whenever this creature deals damage to a Dinosaur, destroy that creature." Phyrexian Walker (0/3), a Construct,
+# blocks it and takes 2 damage; nothing triggers and the Walker stays.
+
+[Bot1 Deck]
+Black Lotus
+Dinosaur Hunter
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dinosaur Hunter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dinosaur Hunter)
+Bot2.Block(Phyrexian Walker > Dinosaur Hunter)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Phyrexian Walker
+Bot1.Battlefield = Dinosaur Hunter
+Turn = 3
