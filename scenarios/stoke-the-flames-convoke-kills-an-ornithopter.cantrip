@@ -1,0 +1,48 @@
+# Stoke the Flames ({2}{R}{R}, convoke): Bot2's Ornithopter (0/2) is the target; 4 damage kills it. Bot1 pays with two Mountains (RR in the pool)
+# and two Memnites. The Ornithopter goes to Bot2's graveyard and Bot2 keeps its 20 life.
+
+[Bot1 Deck]
+Stoke the Flames
+Mountain
+Mountain
+Memnite
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Stoke the Flames.Cast(Bot2.Battlefield.Ornithopter; Convoke: Memnite#1, Memnite#2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Stoke the Flames
