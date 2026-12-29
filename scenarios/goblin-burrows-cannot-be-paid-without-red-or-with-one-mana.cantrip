@@ -1,0 +1,42 @@
+# Goblin Burrows's pump costs {1}{R} (CR 118.3), and Goblin Fireslinger is a legal target throughout. On turn 3 {W}{U} is two
+# mana but none of it red: refused. On turn 5 the one {R} of Mox Ruby is too little: refused.
+
+[Bot1 Deck]
+Goblin Burrows
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Goblin Fireslinger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Goblin Burrows.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Fireslinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Goblin Burrows.Activate(Ability: {1}{R}, {T}; Bot1.Battlefield.Goblin Fireslinger; Cost: short)
+? Bot1.Mana = {W}{U}
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Goblin Burrows.Activate(Ability: {1}{R}, {T}; Bot1.Battlefield.Goblin Fireslinger; Cost: short)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Goblin Burrows.Tapped = false
+Bot1.Battlefield.Goblin Fireslinger.Power = 1
