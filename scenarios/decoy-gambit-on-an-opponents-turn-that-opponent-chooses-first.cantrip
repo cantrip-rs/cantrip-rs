@@ -1,0 +1,47 @@
+# Decoy Gambit cast in Bot3's turn: "if it's an opponent's turn, the opponent whose turn it is" chooses first, so Bot3 answers before
+# Bot2. Both let Bot1 draw, and it draws two cards.
+
+[Bot1 Deck]
+Gleemox x3
+Decoy Gambit
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Decoy Gambit.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Memnite)
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Accept
+Bot2.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot2.Battlefield = Memnite
+Bot3.Battlefield = Memnite
