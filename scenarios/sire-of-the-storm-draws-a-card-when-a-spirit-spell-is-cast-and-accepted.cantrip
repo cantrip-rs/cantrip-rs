@@ -1,0 +1,42 @@
+# Sire of the Storm, {4}{U}{U} 3/3 flyer: "Whenever you cast a Spirit or Arcane spell, you may draw a card." Bot1 casts Sire on turn 5 with
+# Black Lotus (UUU) and three Islands, then casts Lantern Bearer (a Spirit, {U}) on turn 7. Bot1 accepts the optional draw. Library: 21 cards, 7 opening,
+# natural draws on turns 3, 5 and 7 leave 11; the accepted draw leaves 10. Hand: 4.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Black Lotus
+Sire of the Storm
+Lantern Bearer
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Sire of the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Lantern Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Library.Count = 10
+Bot1.Hand.Count = 4

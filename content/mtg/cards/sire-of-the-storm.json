@@ -1,0 +1,11 @@
+{
+  "name": "Sire of the Storm",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast a Spirit or Arcane spell, you may draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
