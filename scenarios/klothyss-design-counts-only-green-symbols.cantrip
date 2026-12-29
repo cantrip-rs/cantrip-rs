@@ -1,0 +1,60 @@
+# Klothys's Design: X is Bot1's devotion to green, and Bellows Lizard's {R} is no green symbol. Bot1 has Llanowar Elves {G} and
+# Bellows Lizard {R} (1/1): devotion 1, so the pump is +1/+1 - Elves 1/1 -> 2/2, Lizard 1/1 -> 2/2. Were red counted, X would be 2
+# and both would be 3/3.
+
+[Bot1 Deck]
+Llanowar Elves
+Bellows Lizard
+Klothys's Design
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Bellows Lizard.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Klothys's Design.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Bellows Lizard.Power = 2
+Bot1.Battlefield.Bellows Lizard.Toughness = 2
