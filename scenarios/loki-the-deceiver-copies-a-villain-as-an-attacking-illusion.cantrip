@@ -1,0 +1,47 @@
+# Loki: attacking, he makes a tapped and attacking copy of another target Villain (the legendary Black Tom Cassidy), not
+# legendary (both stay) and an Illusion too. Loki, Black Tom and the token deal combat damage together: one card drawn. The token
+# is sacrificed at the next end step.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Loki, the Deceiver
+Black Tom Cassidy
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Loki, the Deceiver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Tom Cassidy.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Loki, the Deceiver > Bot2; Black Tom Cassidy > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Tom Cassidy#2.Subtypes = Illusion; Mutant; Villain
+? Bot1.Battlefield.Black Tom Cassidy#2.Tapped = true
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Black Tom Cassidy.Power = 1
+Bot1.Battlefield.Loki, the Deceiver.Power = 4

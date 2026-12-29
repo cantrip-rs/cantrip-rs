@@ -1,0 +1,8 @@
+{
+  "name": "Loki, the Deceiver",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Creature — God Sorcerer Villain",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever Loki attacks, create a tapped and attacking token that's a copy of another target Villain you control, except it isn't legendary and it's an Illusion in addition to its other types. Sacrifice that token at the beginning of the next end step.\nWhenever one or more Villains you control deal combat damage to a player, draw a card."
+}

@@ -1,0 +1,51 @@
+# Loki under Parallel Lives: two tapped and attacking copies of Black Tom Cassidy, and "that token" is both of them, sacrificed
+# at the next end step. Bot2 takes 4 + 1 + 1.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Loki, the Deceiver
+Black Tom Cassidy
+Parallel Lives
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Black Tom Cassidy.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Loki, the Deceiver.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Loki, the Deceiver > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Tom Cassidy#3.Tapped = true
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Black Tom Cassidy.Power = 1
