@@ -1,0 +1,6 @@
+{
+  "name": "Rakdos Cluestone",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {B} or {R}.\n{B}{R}, {T}, Sacrifice this artifact: Draw a card."
+}
