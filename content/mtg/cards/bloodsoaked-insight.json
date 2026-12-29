@@ -1,0 +1,12 @@
+{
+  "name": "Bloodsoaked Insight",
+  "manaCost": "{5}{B/R}{B/R}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {1} less to cast for each 1 life your opponents have lost this turn.\nTarget opponent exiles the top three cards of their library. Until the end of your next turn, you may play those cards. If you cast a spell this way, mana of any type can be spent to cast it.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Sanguine Morass",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {B} or {R}."
+  }
+}

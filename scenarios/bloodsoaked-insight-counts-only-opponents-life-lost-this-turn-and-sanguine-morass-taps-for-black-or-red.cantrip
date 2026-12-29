@@ -1,0 +1,47 @@
+# Life Bot1 lost itself doesn't reduce the cost, nor does life Bot2 lost on an earlier turn (CR 601.2f): with five Moxen the {7}
+# spell is refused both times. The second copy is played as Sanguine Morass, which enters tapped and adds {R} from the next turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Pearl
+Bloodsoaked Insight
+Lightning Bolt
+Lightning Bolt
+Bloodsoaked Insight
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+! Bot1.Hand.Bloodsoaked Insight.Cast(Bot2; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Bloodsoaked Insight.Cast(Bot2; Mana: short)
+Bot1.Hand.Bloodsoaked Insight.Play(Ability: back face)
+? Bot1.Battlefield.Sanguine Morass.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sanguine Morass.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot2.Life = 17
