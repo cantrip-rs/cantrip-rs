@@ -1,0 +1,46 @@
+# Sphinx of the Chimes: "Discard two nonland cards with the same name: Draw four cards." In Bot2's upkeep, at instant speed, Bot1 may not
+# discard Memnite with Ornithopter, nor three cards; the two Memnites pay, are in the graveyard as the ability waits on
+# the stack (CR 602.2b), and Bot1 draws four.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Sphinx of the Chimes
+Memnite
+Memnite
+Ornithopter
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sphinx of the Chimes.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Bot1.Hand = Memnite; Memnite; Ornithopter
+Bot2.Pass
+Bot1.Battlefield.Sphinx of the Chimes.Activate
+! Bot1.Choose(Memnite; Ornithopter)
+! Bot1.Choose(Memnite; Memnite; Ornithopter)
+Bot1.Choose(Memnite; Memnite)
+? Bot1.Graveyard = Memnite; Memnite; Black Lotus
+? Bot1.Hand = Ornithopter
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Ornithopter; Plains; Plains; Plains; Plains
+Bot1.Library.Count = 11

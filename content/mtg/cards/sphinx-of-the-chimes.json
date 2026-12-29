@@ -1,0 +1,11 @@
+{
+  "name": "Sphinx of the Chimes",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying\nDiscard two nonland cards with the same name: Draw four cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
