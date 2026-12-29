@@ -1,0 +1,50 @@
+# Volatile Claws: "Until end of turn, creatures you control get +2/+0 and gain all creature types." Bot1's Memnite gets +2/+0
+# and, being a Goblin now, Goblin King's +1/+1: 4/2. Bot2's Memnite is not Bot1's: 1/1. A Memnite cast after it resolved is
+# 1/1 (CR 611.2c). The next turn the first Memnite is 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Goblin King
+Memnite
+Black Lotus
+Volatile Claws
+Memnite
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin King.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Volatile Claws.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Goblin King.Power = 4
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Goblin King.Power = 2

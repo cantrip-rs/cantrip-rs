@@ -1,0 +1,6 @@
+{
+  "name": "Volatile Claws",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, creatures you control get +2/+0 and gain all creature types."
+}
