@@ -1,0 +1,44 @@
+# Rhystic Syphon (CR 118.12a, 119.3) cast by Bot1 on turn 3 at Bot2, who has one Island and so cannot pay {3}: the pay
+# question is refused for want of mana, Bot2 declines, and Bot2 loses 5 (20 -> 15) while Bot1 gains 5 (20 -> 25).
+# Bot1 pays {3}{B}{B} from the Black Lotus (BBB) and two Swamps.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Black Lotus
+Rhystic Syphon
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Rhystic Syphon.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot2.PayCost
+Bot2.Decline
+? Bot2.Life = 15
+? Bot1.Life = 25
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 25
+Bot1.Graveyard = Rhystic Syphon; Black Lotus

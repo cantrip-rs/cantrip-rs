@@ -1,0 +1,49 @@
+# Rhystic Syphon (CR 118.12a, 119.3) cast by Bot1 on turn 7 at Bot3 in a three-player game. Bot3 has no lands, so it cannot pay
+# and declines: Bot3 loses 5 (20 -> 15) and Bot1 gains 5 (20 -> 25). Bot2 is not asked and stays at 20.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Black Lotus
+Rhystic Syphon
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Rhystic Syphon.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot3.PayCost
+Bot3.Decline
+? Bot2.Life = 20
+? Bot3.Life = 15
+? Bot1.Life = 25
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 20
+Bot3.Life = 15
