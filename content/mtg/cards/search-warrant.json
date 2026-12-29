@@ -1,0 +1,6 @@
+{
+  "name": "Search Warrant",
+  "manaCost": "{W}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player reveals their hand. You gain life equal to the number of cards in that player's hand."
+}
