@@ -1,0 +1,6 @@
+{
+  "name": "Defend the Hearth",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Prevent all combat damage that would be dealt to players this turn."
+}
