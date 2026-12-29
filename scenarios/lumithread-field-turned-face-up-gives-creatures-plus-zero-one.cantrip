@@ -1,0 +1,47 @@
+# CR 613.4c. Lumithread Field, turned face up on turn 3, gives +0/+1 to the creatures Bot1 controls: Memnite is 1/2 and
+# the face-down Whipcorder 2/3. Bot2's Memnite stays 1/1, and the Field, an enchantment and no longer a creature, has no
+# power.
+
+[Bot1 Deck]
+Lumithread Field
+Whipcorder
+Black Lotus x2
+Mox Pearl
+Memnite
+Plains
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lumithread Field.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Whipcorder.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Toughness = 3
+Bot1.Battlefield.Lumithread Field.Power = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
