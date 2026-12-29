@@ -1,0 +1,43 @@
+# Mnemonic Deluge: Bot2's Scavenging Ooze exiles the target in response, so the Deluge does nothing at all (CR 608.2b): no
+# copies, and it is put into its owner's graveyard, not exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Black Lotus
+Black Lotus
+Mnemonic Deluge
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Scavenging Ooze
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Scavenging Ooze.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mnemonic Deluge.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Lightning Bolt)
+
+[Expect]
+Exile = Lightning Bolt
+Bot1.Graveyard = Mnemonic Deluge; Black Lotus; Black Lotus; Black Lotus
+Bot2.Life = 17

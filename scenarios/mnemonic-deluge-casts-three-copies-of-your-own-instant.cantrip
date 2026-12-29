@@ -1,0 +1,41 @@
+# Mnemonic Deluge: Lightning Bolt from your own graveyard, copied three times and cast three times without paying, each with
+# a target of its own (CR 707.12): 3 + 3 to Bot2 beside the first Bolt, 3 to Bot1.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Black Lotus
+Black Lotus
+Mnemonic Deluge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mnemonic Deluge.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot1)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+? Stack.Count = 3
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 17
+Exile = Lightning Bolt; Mnemonic Deluge
+Bot1.Graveyard.Count = 3
