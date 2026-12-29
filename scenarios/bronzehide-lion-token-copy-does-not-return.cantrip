@@ -1,0 +1,40 @@
+# A token copy of Bronzehide Lion that dies ceases to exist (CR 111.7): its trigger returns nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bronzehide Lion
+Black Lotus
+Cackling Counterpart
+Black Lotus
+Murder
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bronzehide Lion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cackling Counterpart.Cast(Bot1.Battlefield.Bronzehide Lion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Bronzehide Lion#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Bronzehide Lion
+Bot1.Battlefield.Bronzehide Lion.Types = Creature

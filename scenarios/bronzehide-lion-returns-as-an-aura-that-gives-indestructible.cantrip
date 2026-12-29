@@ -1,0 +1,82 @@
+# Bronzehide Lion made indestructible survives Bot2's Murder; a second Murder kills it and it returns as an Aura on a creature
+# Bot1 chooses, Grizzly Bears, not Memnite. It is an enchantment with only the Aura's {G}{W}, which gives the Bears
+# indestructible.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Bronzehide Lion
+Grizzly Bears
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Murder
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bronzehide Lion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Bronzehide Lion)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Bronzehide Lion.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bronzehide Lion.Keywords = Indestructible
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Bronzehide Lion)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Battlefield.Bronzehide Lion.Types = Enchantment
+? Bot1.Battlefield.Bronzehide Lion.Subtypes = Aura
+? Bot1.Battlefield.Bronzehide Lion.AttachedTo = Grizzly Bears
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Bronzehide Lion.Activate(Ability: This creature)
+Bot1.Battlefield.Bronzehide Lion.Activate(Ability: Enchanted)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible
+Bot1.Battlefield.Memnite.Keywords = (absent)
