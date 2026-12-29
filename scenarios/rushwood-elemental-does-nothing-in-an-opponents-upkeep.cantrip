@@ -1,0 +1,32 @@
+# Rushwood Elemental (CR 503.1): "At the beginning of your upkeep". Bot2's upkeep on turn 2 asks Bot1 nothing, and the Elemental is still a 4/4
+# in Bot2's main phase.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rushwood Elemental
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rushwood Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Rushwood Elemental.Power = 4
+Bot1.Battlefield.Rushwood Elemental.Toughness = 4
+Bot1.Battlefield.Rushwood Elemental.Counters.PlusOnePlusOne = (absent)

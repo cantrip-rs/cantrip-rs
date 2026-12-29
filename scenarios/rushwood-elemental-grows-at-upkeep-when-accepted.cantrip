@@ -1,0 +1,51 @@
+# Rushwood Elemental (CR 603.5, 122.1): at Bot1's upkeep the "may" is asked; accepting puts one +1/+1 counter on it, so it is 5/5 on turn 5.
+# The five green pips are paid on turn 3 with Black Lotus (GGG) and two Forests.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Rushwood Elemental
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Rushwood Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rushwood Elemental.Power = 4
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Rushwood Elemental.Power = 5
+Bot1.Battlefield.Rushwood Elemental.Toughness = 5
+Bot1.Battlefield.Rushwood Elemental.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Rushwood Elemental.Keywords = Trample
