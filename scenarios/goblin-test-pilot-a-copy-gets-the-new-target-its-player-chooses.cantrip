@@ -1,0 +1,51 @@
+# Rings of Brighthearth copies Goblin Test Pilot's ability: "You may choose new targets for the copy" (CR 707.10c) is Bot1's own choice,
+# not a draw. The game drew Bot2 for the ability; Bot1 points the copy at Memnite.
+[Variant]
+Bot1: hand 10; maximum 30
+[Bot1 Deck]
+Gleemox x8
+Goblin Test Pilot
+Rings of Brighthearth
+Mountain x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Dice]
+2
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Goblin Test Pilot.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Rings of Brighthearth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Goblin Test Pilot.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Graveyard = Memnite
+Turn = 3

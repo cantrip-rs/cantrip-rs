@@ -1,0 +1,28 @@
+# Goblin Test Pilot: the draw does not favor anyone. Fixed to the first legal target, it is Bot1, the Pilot's own controller, who is
+# dealt 2.
+[Variant]
+Bot1: hand 5; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Goblin Test Pilot
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Dice]
+1
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Goblin Test Pilot.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Test Pilot.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Turn = 3
