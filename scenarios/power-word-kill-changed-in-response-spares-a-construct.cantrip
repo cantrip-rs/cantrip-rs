@@ -1,0 +1,39 @@
+# Power Word Kill reads its four types from its own text (CR 612.2). In response to its own spell Bot1 changes Angel to Construct with
+# Artificial Evolution: Memnite, a Construct, is no legal target any more and stays.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Power Word Kill
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Power Word Kill.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Power Word Kill)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Graveyard = Power Word Kill; Artificial Evolution
+Turn = 3
