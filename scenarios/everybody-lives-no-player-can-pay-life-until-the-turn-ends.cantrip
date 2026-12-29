@@ -1,0 +1,45 @@
+# Everybody Lives!: a cost that has a player pay life can't be paid while they can't lose life (CR 119.8). After it resolves on
+# turn 3, neither its caster's cycling for 2 life (Street Wraith) nor the opponent's Polluted Delta, 1 life, can be paid for; on
+# turn 4 both can.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Everybody Lives!
+Street Wraith
+Plains x20
+
+[Bot2 Deck]
+Polluted Delta
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Everybody Lives!.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Polluted Delta.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Everybody Lives!.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Street Wraith.Activate(Cost: short)
+Bot1.Pass
+! Bot2.Battlefield.Polluted Delta.Activate(Cost: short)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Polluted Delta.Activate
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Island)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 19
+Bot1.Graveyard = Street Wraith; Everybody Lives!
+Bot2.Battlefield = Island

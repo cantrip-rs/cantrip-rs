@@ -1,0 +1,53 @@
+# Everybody Lives! in a three-player game, Bot2 casting it on Bot1's turn. Players can always concede (the 2023-10-13 ruling, CR
+# 104.3a): Bot2 does, and what its spell made of the players goes on: Syphon Soul's 2 damage takes no life from Bot3, though Bot1
+# gains 2 for it. Then Bot3 concedes, and Bot1, the last player left, wins though players can't win the game this turn (CR 104.2a).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Syphon Soul
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Everybody Lives!
+Plains x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Syphon Soul.Cast
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Everybody Lives!.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Concede
+? Result = InProgress
+? Stack = Syphon Soul
+Bot1.Pass
+Bot3.Pass
+? Bot3.Life = 20
+? Bot1.Life = 22
+? Bot1.CantWin = true
+Bot3.Concede
+
+[Expect]
+Result = Bot1 won
+Bot1.Graveyard = Syphon Soul
+Turn = 4

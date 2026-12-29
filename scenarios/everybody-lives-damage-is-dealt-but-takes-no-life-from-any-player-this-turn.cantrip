@@ -1,0 +1,53 @@
+# Everybody Lives!: "Players can't lose life this turn" (CR 119.8). On turn 3 Ankh of Mishra deals 2 damage to its own caster, Bot1,
+# and Vampire Nighthawk 2 to Bot2: both are dealt, so its lifelink gains 2 (CR 120.3f), but no life is lost, and gaining is not
+# stopped. It ends with the turn (CR 514.2): on turn 4 the Ankh's 2 damage takes 2 of Bot2's life.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Vampire Nighthawk
+Ankh of Mishra
+Mox Jet
+Mox Pearl
+Everybody Lives!
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Nighthawk.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ankh of Mishra.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Everybody Lives!.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Ankh of Mishra
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Attack(Vampire Nighthawk > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Life = 22
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Turn = 4

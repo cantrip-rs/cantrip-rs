@@ -1,0 +1,55 @@
+# Everybody Lives! stops the loss of life, not the damage that would cause it (CR 119.8, 120.3): Locke Cole, Bot1's commander, deals 2 combat
+# damage to Bot2, who stays at 20. Its "whenever Locke Cole deals combat damage to a player" triggers and Bot1 draws and discards, lifelink
+# gains Bot1 2 (CR 120.3f), and Bot2 has been dealt 2 combat damage by that commander (CR 903.10a).
+
+[Format]
+Commander
+
+[Life]
+Bot1: 20
+Bot2: 20
+
+[Bot1 Commander]
+Locke Cole
+
+[Bot1 Deck]
+Gleemox x5
+Everybody Lives!
+Plains
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Command.Locke Cole.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Everybody Lives!.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Locke Cole > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack = Locke Cole
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Commander.Locke Cole.DamageTo.Bot2 = 2
+Bot1.Graveyard = Plains; Everybody Lives!

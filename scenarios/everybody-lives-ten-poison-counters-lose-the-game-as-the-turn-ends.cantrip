@@ -1,0 +1,51 @@
+# Everybody Lives! stops no damage: a Blighted Agent of power 10 gives Bot2 ten poison counters (CR 120.3b), and Bot2 can't lose
+# the game for them this turn (CR 704.5c). The effect ends in the cleanup step (CR 514.2), whose check of state-based actions
+# (CR 514.3a) then has Bot2 lose, still on turn 5.
+
+[Bot1 Deck]
+Island
+Plains
+Mox Sapphire
+Blighted Agent
+Black Lotus
+Everybody Lives!
+Giant Growth
+Giant Growth
+Giant Growth
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blighted Agent.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Everybody Lives!.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Blighted Agent)
+Bot1.Hand.Giant Growth.Cast(Blighted Agent)
+Bot1.Hand.Giant Growth.Cast(Blighted Agent)
+Bot1.Attack(Blighted Agent > Bot2)
+[T5 Bot1.End]
+? Bot2.Poison = 10
+? Bot2.Status = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Bot2.LostTo = Poison
+Bot2.Life = 20
+Turn = 5

@@ -1,0 +1,82 @@
+# Everybody Lives! gives Bot2 hexproof, which Detection Tower has Bot1's Soul Conduit ignore; but Bot1, at 20, can't lose life, so it can't
+# exchange life totals with Bot2, at 5, and neither changes (CR 119.8). On turn 3 the Conduit exchanges them.
+
+[Life]
+Bot2: 5
+
+[Variant]
+Bot1: hand 18; maximum 40
+
+[Bot1 Deck]
+Gleemox x15
+Detection Tower
+Soul Conduit
+Everybody Lives!
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Detection Tower.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Soul Conduit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Hand.Everybody Lives!.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Detection Tower.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Battlefield.Gleemox#13.Activate(Color: White)
+Bot1.Battlefield.Gleemox#14.Activate(Color: White)
+Bot1.Battlefield.Gleemox#15.Activate(Color: White)
+Bot1.Battlefield.Soul Conduit.Activate
+Bot1.Target(Bot1; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot2.Life = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Soul Conduit.Activate
+Bot1.Target(Bot1; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 5
+Bot2.Life = 20

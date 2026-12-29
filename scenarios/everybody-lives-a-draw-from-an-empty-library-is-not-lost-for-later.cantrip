@@ -1,0 +1,43 @@
+# Everybody Lives!, then Ancestral Recall with two cards left in the library: the third draw would lose the game at the next check of
+# state-based actions (CR 704.5b), which finds that Bot1 can't lose. That rule asks only for a draw attempted since the last
+# check, so nothing remains to lose for as the turn ends, and Bot1 is still in on turn 2; the draw of turn 3 loses.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Everybody Lives!
+Ancestral Recall
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Everybody Lives!.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot1.Status = (absent)
+[T2 Bot2.End]
+? Bot1.Status = (absent)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot2 won
+Bot1.LostTo = EmptyLibrary
+Turn = 3

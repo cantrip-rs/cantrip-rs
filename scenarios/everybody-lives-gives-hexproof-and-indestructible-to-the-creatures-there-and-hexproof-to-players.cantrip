@@ -1,0 +1,67 @@
+# Everybody Lives!: the creatures on the battlefield as it resolves, either player's, gain hexproof and indestructible, and one that
+# comes later doesn't (CR 611.2c); every player gains hexproof (CR 702.11c). Bot2's Shock can target neither Bot1 nor Bot1's
+# Ornithopter, and Bot1's can't target Bot2, but the Memnite cast afterwards dies to Bot2's. Wrath of God then destroys the
+# second Memnite alone. On turn 4 the Ornithopter can be targeted again, and destroyed.
+
+[Bot1 Deck]
+Ornithopter
+Black Lotus
+Black Lotus
+Everybody Lives!
+Memnite
+Wrath of God
+Shock
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Shock
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Everybody Lives!.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof; Indestructible
+? Bot2.Battlefield.Ornithopter.Keywords = Flying; Hexproof; Indestructible
+? Bot1.Battlefield.Memnite#1.Keywords = (absent)
+! Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+! Bot2.Hand.Shock.Cast(Bot1)
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Ornithopter
+? Bot2.Battlefield = Ornithopter; Mountain
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Turn = 4

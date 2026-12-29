@@ -1,0 +1,6 @@
+{
+  "name": "Everybody Lives!",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "All creatures gain hexproof and indestructible until end of turn. Players gain hexproof until end of turn. Players can't lose life this turn and players can't lose the game or win the game this turn."
+}

@@ -1,0 +1,54 @@
+# Everybody Lives!: "players can't lose the game or win the game this turn" (CR 101.2, 104.2b, 104.3e). Show and Tell puts Phage the
+# Untouchable, not cast, onto the battlefield for Bot1, who would lose for it, and Thassa's Oracle for Bot2, whose two blue
+# symbols are as many as the cards in its library, so that Bot2 would win. Both abilities resolve and the game goes on, on
+# the next turn too, when players can win again.
+
+[Bot1 Deck]
+Everybody Lives!
+Show and Tell
+Phage the Untouchable
+Black Lotus
+Black Lotus
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Thassa's Oracle
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Everybody Lives!.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.CantWin = true
+? Bot2.CantWin = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Phage the Untouchable)
+Bot2.Choose(Thassa's Oracle)
+? Stack.Count = 2
+? Bot2.Library.Count = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Result = InProgress
+Bot1.Status = (absent)
+Bot2.Status = (absent)
+Bot1.CantWin = (absent)
+Bot2.CantWin = (absent)
+Bot1.Battlefield = Phage the Untouchable
+Bot2.Battlefield = Thassa's Oracle
+Bot2.Library.Count = 1

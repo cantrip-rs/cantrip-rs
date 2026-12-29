@@ -1,0 +1,55 @@
+# Everybody Lives! doesn't change a life total: Bot1, at 0 life since a cycled Street Wraith and kept in the game by Platinum Angel,
+# casts it and sacrifices the Angel to Phyrexian Altar. "Players can't lose the game" keeps Bot1 in for the turn (CR 704.5a), and in
+# the cleanup step, the effect ended (CR 514.2, 514.3a), Bot1 loses.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Platinum Angel
+Phyrexian Altar
+Street Wraith
+Everybody Lives!
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Platinum Angel.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Phyrexian Altar.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Street Wraith.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Everybody Lives!.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Phyrexian Altar.Activate(Sacrifice: Platinum Angel; Color: White)
+[T3 Bot1.End]
+? Bot1.Life = 0
+? Bot1.Status = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot2 won
+Bot1.LostTo = Life
+Turn = 3
