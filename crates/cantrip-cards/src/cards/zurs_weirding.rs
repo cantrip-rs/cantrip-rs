@@ -25,8 +25,9 @@ fn if_player_would_draw_card_then_steps(
     _: [u32; 2],
 ) -> Result<(), Suspend> {
     let Some(player) = subject.player() else { return Ok(()) };
-    // The revealed object is the top of the library, and the payment refers to that same object.
-    let revealed = g.state().zone(Zone::library(player)).first().copied();
+    // The revealed card is the top of the library - under a token the same resolution put there, which is no card (CR 108.2b) - and the
+    // payment refers to that same object.
+    let revealed = g.state().library_top(player);
     if let Some(card) = revealed {
         g.begin_effect_reveal(player, &[card]);
     }

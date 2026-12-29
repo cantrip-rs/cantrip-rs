@@ -1,0 +1,76 @@
+# "If a player would draw a card, they reveal it instead": a token is no card (CR 108.2b). Bot1's token copy of Gandalf, Wandering Wizard
+# is shuffled into its empty library, where it stays until state-based actions are checked (CR 704.5d), and its owner draws three:
+# nothing is revealed for any of the three draws (only turn 3's Black Lotus was), and Bot2 pays 2 life for each.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sol Ring
+Mana Vault
+Gandalf, Wandering Wizard
+Cackling Counterpart
+Black Lotus
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Zur's Weirding
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Gandalf, Wandering Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cackling Counterpart.Cast(Gandalf, Wandering Wizard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gandalf, Wandering Wizard#2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Zur's Weirding.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot2.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Library.Count = 0
+Bot1.Battlefield.Gandalf, Wandering Wizard.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Black Lotus
+Bot2.Accept
+Bot2.Accept
+Bot2.Accept
+
+[Expect]
+Bot2.Life = 14
+Bot1.Library.Count = 0
+Bot1.Hand.Count = 0

@@ -2314,7 +2314,8 @@ pub fn reveal_until_nonland_for_its_mana_value_then_bottom(
 /// "Reveal cards from the top of your library until you reveal `n` cards that `qualifies`" (CR 701.20, 400.3): the cards
 /// are revealed together from the top down to the `n`th that qualifies, or the whole library when it holds fewer (nothing
 /// from an empty one, and nothing at all for `n` of 0). The cards that qualified, in the order revealed, and every other
-/// revealed card, in the order revealed, for the caller to put where they go. Dack Fayden, Helping Hand (X creature cards,
+/// revealed card, in the order revealed, for the caller to put where they go. A token the same resolution put there (Proteus
+/// Staff) is no card (CR 108.2b) and is passed over (`GameState::library_cards`). Dack Fayden, Helping Hand (X creature cards,
 /// X the number of opponents you have).
 pub fn reveal_until_n(
     g: &mut dyn Game,
@@ -2325,7 +2326,7 @@ pub fn reveal_until_n(
     let mut found: Vec<ObjectId> = Vec::new();
     let mut rest: Vec<ObjectId> = Vec::new();
     let mut shown: Vec<ObjectId> = Vec::new();
-    for card in g.state().zone(Zone::library(player)).to_vec() {
+    for card in g.state().library_cards(player).collect::<Vec<_>>() {
         if found.len() == n {
             break;
         }

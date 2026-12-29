@@ -12,7 +12,7 @@ const SKIP_DRAW_FROM_AN_EMPTY_LIBRARY: ReplacementDef =
 /// and only while its controller's library is empty, asked again whenever characteristics are computed.
 fn itself_while_your_library_is_empty(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     let state = q.state();
-    source == affected && state.zone(Zone::library(state.obj(source).controller)).is_empty()
+    source == affected && state.library_top(state.obj(source).controller).is_none()
 }
 
 /// "Hexproof" is the core keyword from the content JSON. "If you would draw a card while your library has no cards in it, skip that draw
