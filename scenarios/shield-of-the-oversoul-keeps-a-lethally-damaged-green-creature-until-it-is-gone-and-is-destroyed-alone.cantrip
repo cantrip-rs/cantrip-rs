@@ -1,0 +1,52 @@
+# Shield of the Oversoul on a green Bears: Lightning Bolt's 3 damage is lethal for a 3/3 but it is indestructible. Akroma's
+# Vengeance then destroys the Shield and the Bears at once: only the Shield goes (ruling 2008-05-01), and then, without
+# indestructible, the damaged 2/2 is destroyed by the next state-based check (ruling 2013-07-01).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Shield of the Oversoul
+Akroma's Vengeance
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Shield of the Oversoul.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Damage = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Akroma's Vengeance.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard.Count = 9

@@ -1,0 +1,108 @@
+# Shield of the Oversoul: each sentence on its own. On the green Bears it is +1/+1 and indestructible; on the white Savannah
+# Lions +1/+1 and flying; on Watchwolf, both colors, both (the ruling); on the colorless Memnite nothing (until Purelace makes it white). Then Sleight of Mind
+# changes "white" to "black" on Watchwolf's Shield: only the green half is left (CR 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Memnite
+Grizzly Bears
+Savannah Lions
+Watchwolf
+Shield of the Oversoul
+Shield of the Oversoul
+Shield of the Oversoul
+Shield of the Oversoul
+Sleight of Mind
+Mox Sapphire
+Purelace
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Shield of the Oversoul.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Shield of the Oversoul.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Shield of the Oversoul.Cast(Bot1.Battlefield.Watchwolf)
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Shield of the Oversoul.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Keywords = Flying
+? Bot1.Battlefield.Watchwolf.Power = 5
+? Bot1.Battlefield.Watchwolf.Toughness = 5
+? Bot1.Battlefield.Watchwolf.Keywords = Flying; Indestructible
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T17 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Shield of the Oversoul#3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Black)
+[T21 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Purelace.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Watchwolf.Power = 4
+Bot1.Battlefield.Watchwolf.Keywords = Indestructible
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Savannah Lions.Keywords = Flying
+Bot1.Battlefield.Shield of the Oversoul#1.Subtypes = Aura
