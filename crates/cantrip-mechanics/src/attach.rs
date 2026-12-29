@@ -407,6 +407,17 @@ pub fn is_equipped(q: &dyn Query, creature: ObjectId) -> bool {
     q.state().battlefield().iter().any(|&id| q.attached_to(id) == Some(creature) && q.chars(id).has_subtype(Subtype::Equipment))
 }
 
+/// "Whenever an equipped creature you control attacks" (CR 508.3a, 603.2c, 301.5a): declaring attackers names each attacker in its own
+/// event, so the ability triggers once for each attacking creature of its controller's that has an Equipment attached to it as it is
+/// declared, and is about that attacker. A creature put onto the battlefield attacking was never declared. Swordsman, Sharp Scoundrel
+/// and Nahiri, Forged in Fury print it.
+pub fn equipped_creature_you_control_attacks(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, .. } if q.controller(*attacker) == me.controller && is_equipped(q, *attacker) => Fired::about(Target::Object(*attacker)),
+        _ => None,
+    }
+}
+
 /// "When this Aura enters, enchanted creature gains [a keyword] until end of turn" (CR 611.2a). The enchanted creature is the one the Aura
 /// is attached to as the ability resolves, or, if the Aura has left the battlefield by then, the one it was attached to as it left
 /// (CR 608.2h); an effect on a creature that has left does nothing (CR 400.7). "Equipped creature gains ..." is the same of an
