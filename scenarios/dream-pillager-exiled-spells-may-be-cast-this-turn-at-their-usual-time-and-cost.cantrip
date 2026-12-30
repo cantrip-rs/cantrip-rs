@@ -1,0 +1,72 @@
+# Dream Pillager deals 4 combat damage to Bot2, so Bot1 exiles its top four cards face up. "Until end of turn, you may cast spells from
+# among those exiled cards" (CR 601.3): in the combat damage step only the instant can be cast, for its mana cost; Memnite waits for the
+# main phase (its ruling). The Mountain is no spell and is never playable, though Bot1 has played no land. Divination, left uncast, can't
+# be cast on Bot1's next turn.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Concordant Crossroads
+Dream Pillager
+Memnite
+Mountain
+Lightning Bolt
+Divination
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dream Pillager.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Dream Pillager > Bot2)
+[T1 Bot1.CombatDamage]
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Exile = Divination; Lightning Bolt; Memnite; Mountain
+? Exile.FaceDown = (absent)
+! Bot1.Exile.Memnite.Cast
+! Bot1.Exile.Divination.Cast
+! Bot1.Exile.Mountain.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 13
+! Bot1.Exile.Mountain.Play
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Divination; Mountain
+[T3 Bot1.Main1]
+! Bot1.Exile.Divination.Cast
+! Bot1.Exile.Mountain.Play
+
+[Expect]
+Turn = 3
+Exile = Divination; Mountain
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Dream Pillager.Keywords = Flying; Haste
