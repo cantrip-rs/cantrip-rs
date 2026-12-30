@@ -1,0 +1,45 @@
+# Golden Ratio on turn 5 counts every creature Bot1 controls. Memnite (power 1, an artifact) and Wall of Mulch (power 0, not an artifact) make two
+# different powers, so two cards are drawn. Bot1 library 13 to 12 (turn 3) to 11 (turn 5) to 9 (Golden Ratio). Hand 4 (Island, Island, and the two drawn).
+
+[Bot1 Deck]
+Memnite
+Wall of Mulch
+Mox Sapphire
+Forest x2
+Golden Ratio
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Wall of Mulch.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Golden Ratio.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 9
