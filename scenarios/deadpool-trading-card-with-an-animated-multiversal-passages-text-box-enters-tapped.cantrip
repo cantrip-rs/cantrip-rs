@@ -1,0 +1,39 @@
+# Living Plane makes Multiversal Passage a creature, so Deadpool may get its text box as he enters. He enters as it says (CR 616.1f): a
+# basic land type is chosen, 2 life isn't paid, and he enters tapped.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 0; maximum 40
+
+[Bot1 Deck]
+Black Lotus x4
+Omniscience
+Living Plane
+Multiversal Passage
+Deadpool, Trading Card
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Omniscience.Cast
+Bot1.Hand.Multiversal Passage.Play
+Bot1.Modes(1)
+Bot1.Accept
+Bot1.Hand.Living Plane.Cast(Ability: Without paying)
+Bot1.Hand.Deadpool, Trading Card.Cast(Ability: Without paying)
+Bot1.Choose(Multiversal Passage)
+Bot1.Modes(3)
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Deadpool, Trading Card.Tapped = true

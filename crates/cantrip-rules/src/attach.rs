@@ -80,7 +80,8 @@ fn kinds_allow(q: &dyn Query, it: Judged, source: ObjectId, controller: PlayerId
     let fortification = ac.has_subtype(Subtype::Fortification);
     if equipment {
         // An Equipment that's a creature can't equip unless it has reconfigure (CR 301.5c), and then only as it attaches.
-        let creature_ok = attaching && q.card(ac.card).reconfigure;
+        // The ability is of its text box (CR 612.5), and lost with its others (CR 613.1f).
+        let creature_ok = attaching && !ac.lost_all && q.card(ac.text).reconfigure;
         if (ac.is(CardType::Creature) && !creature_ok)
             || !host.object().is_some_and(|id| q.is_on_battlefield(id) && q.chars(id).is(CardType::Creature)) {
             return false;

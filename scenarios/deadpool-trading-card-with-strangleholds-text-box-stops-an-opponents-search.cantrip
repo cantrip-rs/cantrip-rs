@@ -1,0 +1,48 @@
+# Opalescence makes Stranglehold a creature, and Deadpool gets its text box (CR 612.5). Only he has "Your opponents can't search
+# libraries" now, so Rampant Growth finds Bot2 nothing (CR 701.23).
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 3; maximum 40
+
+[Bot1 Deck]
+Black Lotus x4
+Omniscience
+Stranglehold
+Opalescence
+Deadpool, Trading Card
+Island x30
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Rampant Growth
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Omniscience.Cast
+Bot1.Hand.Stranglehold.Cast(Ability: Without paying)
+Bot1.Hand.Opalescence.Cast(Ability: Without paying)
+Bot1.Hand.Deadpool, Trading Card.Cast(Ability: Without paying)
+Bot1.Choose(Stranglehold)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot2.Search
+
+[Expect]
+Bot2.Battlefield = Mox Emerald; Mox Pearl
+Bot2.Graveyard = Rampant Growth

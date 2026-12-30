@@ -4013,7 +4013,8 @@ impl Cx<'_> {
     /// The sacrifice of an entering object's own replacement, each permanent really sacrificed recorded with the entry
     /// (`Event::EntrySacrifice`), and whether a devour ability sacrificed it (CR 702.82b).
     fn entry_sacrifice(&mut self, entering: &Entering, player: PlayerId, permanents: &[ObjectId], devoured: bool) -> LeftBattlefield {
-        let text = self.cards().linked_card(ops::entering_card(self, entering));
+        // Asked by the text whose replacement is applying (`Entering::own`), the one it got in an exchange too (CR 612.5).
+        let text = self.cards().linked_card(entering.own.unwrap_or_else(|| ops::entering_text(self, entering)));
         // Several permanents enter together: what their devour abilities sacrifice is sacrificed at the same time, once all have chosen.
         if devoured && self.g.devouring.is_some() {
             let named: Vec<ObjectId> = permanents.iter().copied().filter(|&id| ops::sacrificeable(self, player, id)).collect();

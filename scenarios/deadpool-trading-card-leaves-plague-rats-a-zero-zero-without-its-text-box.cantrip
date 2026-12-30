@@ -1,0 +1,37 @@
+# Deadpool gets Plague Rats' text box, and with it the ability that defines its power and toughness (CR 612.5, 604.3): the Rats are 0/0
+# and Glorious Anthem's +1/+1.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 0; maximum 40
+
+[Bot1 Deck]
+Black Lotus x4
+Omniscience
+Plague Rats
+Deadpool, Trading Card
+Glorious Anthem
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Omniscience.Cast
+Bot1.Hand.Glorious Anthem.Cast(Ability: Without paying)
+Bot1.Hand.Plague Rats.Cast(Ability: Without paying)
+Bot1.Hand.Deadpool, Trading Card.Cast(Ability: Without paying)
+Bot1.Choose(Plague Rats)
+
+[Expect]
+Bot1.Battlefield.Plague Rats.Power = 1
+Bot1.Battlefield.Plague Rats.Toughness = 1
+Bot1.Battlefield.Plague Rats.TextBox = Deadpool, Trading Card

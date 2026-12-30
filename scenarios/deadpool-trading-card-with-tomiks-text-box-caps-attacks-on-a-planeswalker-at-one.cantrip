@@ -1,0 +1,45 @@
+# Deadpool has the text box of Tomik, Orzhov Lawmage, so the planeswalkers he gives the ability to can't be attacked by two creatures
+# (CR 508.1c, 612.5); one of them may attack Wrenn and Six and the other Bot1.
+
+[Variant]
+Bot1: hand 9; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Black Lotus x4
+Omniscience
+Tomik, Orzhov Lawmage
+Deadpool, Trading Card
+Wrenn and Six
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Omniscience.Cast
+Bot1.Hand.Tomik, Orzhov Lawmage.Cast(Ability: Without paying)
+Bot1.Hand.Deadpool, Trading Card.Cast(Ability: Without paying)
+Bot1.Choose(Tomik, Orzhov Lawmage)
+Bot1.Hand.Wrenn and Six.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+! Bot2.Attack(Ornithopter > Wrenn and Six; Memnite > Wrenn and Six)
+Bot2.Attack(Ornithopter > Wrenn and Six; Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Deadpool, Trading Card.TextBox = Tomik, Orzhov Lawmage

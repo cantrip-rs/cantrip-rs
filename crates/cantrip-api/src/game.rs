@@ -311,15 +311,16 @@ impl From<&'static Question> for Wording {
 pub fn may_cause(q: &dyn Query, causer: PlayerId, player: PlayerId, kind: CauseKind) -> bool {
     for &id in q.state().battlefield() {
         let o = q.obj(id);
-        let card = q.card_table().current(o);
-        let def = q.card(card);
-        // A permanent that has lost all its abilities has no such rule (CR 613.1f).
-        if def.cause_rules.is_empty() || q.lost_all_abilities(id) {
-            continue;
-        }
-        let asker = |k| Asker::rule(q.card_table(), q.state(), id, o.controller, None, card, crate::RuleList::CauseRules, k);
-        if def.cause_rules.iter().enumerate().any(|(k, rule)| !rule(q, &asker(k), causer, player, kind)) {
-            return false;
+        for (card, by) in q.card_table().texts_linked(q.state(), id) {
+            let def = q.card(card);
+            // A permanent that has lost all its abilities has no such rule (CR 613.1f).
+            if def.cause_rules.is_empty() || q.lost_all_abilities(id) {
+                continue;
+            }
+            let asker = |k| Asker::rule(q.card_table(), q.state(), id, o.controller, by, card, crate::RuleList::CauseRules, k);
+            if def.cause_rules.iter().enumerate().any(|(k, rule)| !rule(q, &asker(k), causer, player, kind)) {
+                return false;
+            }
         }
     }
     true

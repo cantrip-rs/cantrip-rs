@@ -1,0 +1,38 @@
+# Deadpool has Lizard Blades' text box, reconfigure with it, and an Equipment that is a creature can't equip a creature unless it has
+# reconfigure (CR 301.5c, 612.5): Iron Hills Stalwart doesn't attach it.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 0; maximum 40
+
+[Bot1 Deck]
+Black Lotus x4
+Omniscience
+Lizard Blades
+Deadpool, Trading Card
+Iron Hills Stalwart
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Omniscience.Cast
+Bot1.Hand.Lizard Blades.Cast(Ability: Without paying)
+Bot1.Hand.Deadpool, Trading Card.Cast(Ability: Without paying)
+Bot1.Choose(Lizard Blades)
+Bot1.Hand.Iron Hills Stalwart.Cast(Ability: Without paying)
+Bot1.Target(Lizard Blades)
+Bot1.Target(Deadpool, Trading Card)
+
+[Expect]
+Bot1.Battlefield.Lizard Blades.AttachedTo = (absent)
+Bot1.Battlefield.Lizard Blades.Types = Artifact; Creature

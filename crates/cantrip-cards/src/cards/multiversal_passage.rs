@@ -8,7 +8,7 @@ const TYPES: [Subtype; 5] = [Subtype::Plains, Subtype::Island, Subtype::Swamp, S
 /// "As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped."
 /// The type is chosen first (kept on the permanent, CR 614.12a); the payment is asked only of a player who can make it.
 fn enters(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    let card = entering.copy.map(|c| c.card).unwrap_or(g.obj(entering.object).card);
+    let card = g.card_id(&CARD);
     let chosen = choose::one_of(g, entering.controller, entering.object, (0..5).map(|i| Label::Card(card, i)).collect())?;
     entering.chosen_subtype = Some(TYPES[chosen as usize]);
 

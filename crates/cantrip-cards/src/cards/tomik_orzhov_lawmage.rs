@@ -10,10 +10,9 @@ use cantrip_oracle as oracle;
 /// The ability is granted to the planeswalker (`grant_delayed_ability`, layer 6 in timestamp order, CR 613.1f, 613.7), so the
 /// planeswalker is capped when it has that granted ability and nothing else: one that lost all its abilities before the grant still has it,
 /// one that lost them after does not. The core reads the rule only while Tomik has his abilities.
-fn one_attacker(q: &dyn Query, asker: &Asker, target: Target) -> Option<u32> {
+fn one_attacker(q: &dyn Query, _: &Asker, target: Target) -> Option<u32> {
     let Target::Object(id) = target else { return None };
-    let source = q.obj(asker.source);
-    let granted = AbilityRef::delayed(source.copied_card().unwrap_or(source.card), 0);
+    let granted = AbilityRef::delayed(q.card_id(&CARD), 0);
     q.chars(id).abilities.contains(&Some(granted)).then_some(1)
 }
 

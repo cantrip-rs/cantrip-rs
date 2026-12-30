@@ -1,0 +1,41 @@
+# Deadpool gets Wood Elemental's text box as he enters, so he sacrifices Forests as he enters (CR 616.1f), and the linked ability counts
+# them (CR 607.2d): 1/1, and Glorious Anthem's +1/+1. Wood Elemental has no ability that defines its size, so it is 0/0 and the bonus.
+
+[Variant]
+Bot1: hand 9; maximum 40
+Bot2: hand 0; maximum 40
+
+[Bot1 Deck]
+Black Lotus x4
+Omniscience
+Glorious Anthem
+Wood Elemental
+Forest x1
+Deadpool, Trading Card
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Omniscience.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Glorious Anthem.Cast(Ability: Without paying)
+Bot1.Hand.Wood Elemental.Cast(Ability: Without paying)
+Bot1.Choose()
+Bot1.Hand.Deadpool, Trading Card.Cast(Ability: Without paying)
+Bot1.Choose(Wood Elemental)
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Deadpool, Trading Card.Power = 2
+Bot1.Battlefield.Wood Elemental.Power = 1
+Bot1.Graveyard = Forest; Black Lotus; Black Lotus; Black Lotus; Black Lotus
