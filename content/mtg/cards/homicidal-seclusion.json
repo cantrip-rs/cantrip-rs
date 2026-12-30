@@ -1,0 +1,6 @@
+{
+  "name": "Homicidal Seclusion",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment",
+  "oracleText": "As long as you control exactly one creature, that creature gets +3/+1 and has lifelink."
+}
