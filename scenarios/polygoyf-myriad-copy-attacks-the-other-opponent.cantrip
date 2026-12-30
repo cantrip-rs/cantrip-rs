@@ -1,0 +1,50 @@
+# Myriad (CR 702.116a): Polygoyf (1/2, Black Lotus in the graveyard) attacks Bot2 in a three-player game. For Bot3, the other opponent, Bot1 makes a
+# token copy tapped and attacking Bot3; both take 1, and the token is exiled at end of combat. Bot2 and Bot3 each play an Island on their turn
+# so that their hand is at most seven at cleanup and no card of theirs reaches a graveyard (that would add a type and change Polygoyf's size).
+[Bot1 Deck]
+Polygoyf
+Black Lotus
+Forest x20
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Polygoyf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Polygoyf > Bot2)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Combat.Attackers = Polygoyf > Bot2; Polygoyf > Bot3
+? Bot1.Battlefield.Polygoyf#2.Token = true
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Delayed.Count = 0
+
+[Expect]
+Bot1.Battlefield = Forest; Polygoyf
+Bot1.Battlefield.Polygoyf#2 = (absent)
+Bot1.Battlefield.Polygoyf.Keywords = Trample
