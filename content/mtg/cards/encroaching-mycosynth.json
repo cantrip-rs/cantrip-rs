@@ -1,0 +1,6 @@
+{
+  "name": "Encroaching Mycosynth",
+  "manaCost": "{3}{U}",
+  "type": "Artifact",
+  "oracleText": "Nonland permanents you control are artifacts in addition to their other types. The same is true for permanent spells you control and nonland permanent cards you own that aren't on the battlefield."
+}

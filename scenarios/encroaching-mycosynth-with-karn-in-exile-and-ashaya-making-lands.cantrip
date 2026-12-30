@@ -1,0 +1,71 @@
+# Encroaching Mycosynth, with Chrome Mox's exiled Kazandu Mammoth: a creature card with a land on its back is a nonland permanent card
+# in exile, so Karn, the Great Creator takes it as an artifact card. Bot1's Grizzly Bears outside the game is no artifact card (CR
+# 400.11c), and the second Mammoth, played as Kazandu Valley, is only a land. Karn himself is an artifact planeswalker. Ashaya, Soul of
+# the Wild comes later and makes herself a Forest land: the Mycosynth waits for that (CR 613.8a), so she is no artifact.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Chrome Mox
+Mox Sapphire
+Kazandu Mammoth
+Kazandu Mammoth
+Encroaching Mycosynth
+Karn, the Great Creator
+Black Lotus
+Ashaya, Soul of the Wild
+Island x20
+
+[Bot1 Sideboard]
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Chrome Mox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kazandu Mammoth#1)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Encroaching Mycosynth.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Kazandu Mammoth.Play(Ability: back face)
+? Bot1.Battlefield.Kazandu Valley.Types = Land
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Karn, the Great Creator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Karn, the Great Creator.Types = Planeswalker; Artifact
+Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: You may reveal an artifact)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Kazandu Mammoth)
+? Bot1.Hand = Kazandu Mammoth
+? Exile.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Kazandu Valley.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ashaya, Soul of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Ashaya, Soul of the Wild.Types = Creature; Land
+Bot1.Battlefield.Kazandu Valley.Types = Land

@@ -1,0 +1,114 @@
+# Encroaching Mycosynth: Bot1's permanent spells, permanents and permanent cards are artifacts. Bot2's Annul counters Savannah Lions on
+# the stack; Academy Ruins (a land, no artifact) takes it back from the graveyard, though not Lightning Bolt (an instant). Fabricate
+# finds Grizzly Bears in the library, not Island, and Master Transmuter puts it from the hand, returning an artifact, not the land.
+# Raise the Alarm's tokens are artifacts; Bot2's own Savannah Lions is none until Act of Treason gives Bot1 control of it.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Encroaching Mycosynth
+Savannah Lions
+Academy Ruins
+Master Transmuter
+Fabricate
+Raise the Alarm
+Act of Treason
+Mox Ruby
+Island x10
+Grizzly Bears
+Lightning Bolt
+Island x5
+
+[Bot2 Deck]
+Island
+Annul
+Savannah Lions
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Academy Ruins.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Encroaching Mycosynth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Academy Ruins.Types = Land
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Types = Creature
+? Bot2.Battlefield.Mox Pearl.Types = Artifact
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Annul.Cast(Stack.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Savannah Lions; Black Lotus
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Master Transmuter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Academy Ruins.Activate(Ability: Put; Bot1.Graveyard.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Academy Ruins.Activate(Ability: Add)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#1.Types = Creature; Artifact
+[T13 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Types = Creature; Artifact
+[T14 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Types = Creature
+[T15 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Academy Ruins.Activate(Ability: Add)
+Bot1.Hand.Fabricate.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Grizzly Bears)
+[T17 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Master Transmuter.Activate
+! Bot1.Choose(Academy Ruins)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Grizzly Bears.Types = Creature; Artifact
+Bot1.Battlefield.Master Transmuter.Types = Artifact; Creature
+Bot1.Battlefield.Academy Ruins.Types = Land
