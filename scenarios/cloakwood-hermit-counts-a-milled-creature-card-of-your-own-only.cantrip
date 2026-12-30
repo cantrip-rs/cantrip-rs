@@ -1,0 +1,66 @@
+# CR 603.4: "put into your graveyard from anywhere". Thought Scour mills Bot1's own Grizzly Bears, and Isamaru's ability makes two tapped
+# Squirrels at Bot1's end step. Two turns later Thought Scour mills a Grizzly Bears of Bot2's, into another graveyard, and nothing triggers.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Cloakwood Hermit
+Thought Scour
+Island x2
+Grizzly Bears
+Island
+Thought Scour
+Island x10
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cloakwood Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Grizzly Bears.Power = 2
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Token#2.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Squirrel Token#2.Power = 1
+Bot1.Battlefield.Squirrel Token#3 = (absent)

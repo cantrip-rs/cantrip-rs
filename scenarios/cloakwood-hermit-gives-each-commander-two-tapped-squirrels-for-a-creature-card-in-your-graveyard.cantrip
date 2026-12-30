@@ -1,0 +1,73 @@
+# CR 903.3, 603.4. Careful Study puts Grizzly Bears into Bot1's graveyard before Cloakwood Hermit is cast; at the end step each
+# of Bot1's two commander creatures still triggers (the ruling), for four tapped Squirrels. On Bot1's next turn only a Squirrel
+# token dies, which is no card, and nothing triggers.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Memnite
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Careful Study
+Grizzly Bears
+Cloakwood Hermit
+Black Lotus
+Mox Ruby
+Shock
+Island x14
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Command.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Island)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cloakwood Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Triggers(Isamaru, Hound of Konda; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Token#1.Tapped = true
+? Bot1.Battlefield.Squirrel Token#4.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Squirrel Token#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Squirrel Token#3.Power = 1
+Bot1.Battlefield.Squirrel Token#4 = (absent)
+Bot2.Battlefield =

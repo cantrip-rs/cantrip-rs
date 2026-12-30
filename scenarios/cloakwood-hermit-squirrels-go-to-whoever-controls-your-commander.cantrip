@@ -1,0 +1,57 @@
+# CR 603.3a, 109.5. Act of Treason gives Bot2 Bot1's commander. Bot2 discards a creature card to Careful Study: at Bot2's end
+# step the commander's ability is Bot2's, and Bot2 gets the Squirrels, not Bot1.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cloakwood Hermit
+Island x17
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Act of Treason
+Careful Study
+Grizzly Bears
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cloakwood Hermit.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Grizzly Bears; Island)
+[T3 Bot1.Upkeep]
+
+[Expect]
+Bot2.Battlefield.Squirrel Token#2.Tapped = true
+Bot2.Battlefield.Squirrel Token#3 = (absent)
+Bot1.Battlefield.Squirrel Token = (absent)
