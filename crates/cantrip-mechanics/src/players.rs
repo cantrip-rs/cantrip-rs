@@ -34,6 +34,12 @@ pub fn each_in_turn(
     })
 }
 
+/// "Only your opponents may activate this ability" (CR 602.2, 102.3), for `activated_by`: the opponents of the controller of the
+/// ability's source, whoever owns it, and never that controller. Clergy of the Holy Nimbus, Oft-Nabbed Goat and Soul Ransom print it.
+pub fn only_your_opponents(q: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
+    q.state().opponents(asker.controller).any(|opponent| opponent == player)
+}
+
 /// The opponents of `player` with three or more poison counters (CR 122.1f, 102.3), in turn order: what a corrupted card asks of
 /// ("corrupted" is an ability word, CR 207.2c). Viral Spawning and Wurmquake print it.
 pub fn opponents_with_three_or_more_poison_counters(q: &dyn Query, player: PlayerId) -> Vec<PlayerId> {

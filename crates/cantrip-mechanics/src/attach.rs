@@ -430,6 +430,17 @@ pub fn plus_one_counter_on_enchanted_creature(g: &mut dyn Game, item: &StackItem
     Ok(())
 }
 
+/// "Put a -1/-1 counter on enchanted creature" as an ability of the Aura (CR 122.1a, 303.4m, 608.2h): of the creature
+/// `plus_one_counter_on_enchanted_creature` reads. Glistening Oil and Biting Tether print it.
+pub fn minus_one_counter_on_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(enchanted) = g.last_attached_to(item.object)
+        && targets::permanent(g, enchanted)
+    {
+        g.add_counters(enchanted, CounterKind::MinusOne, 1);
+    }
+    Ok(())
+}
+
 /// "At the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's [color]." (CR 608.2c, 608.2h): an "if"
 /// that follows the effect, so no intervening "if" (CR 603.4) - the colour is asked as the ability resolves, of the creature
 /// the Equipment is attached to then, or, if the Equipment has left the battlefield, the one it was attached to as it left.
