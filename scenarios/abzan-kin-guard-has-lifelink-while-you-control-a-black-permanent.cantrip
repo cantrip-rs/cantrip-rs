@@ -1,0 +1,79 @@
+# Abzan Kin-Guard (3/3, {3}{G}) has lifelink as long as its controller controls a white or black permanent: the second colour of the two. Turn 5
+# Bot1 casts it with Forest, Swamp, Forest and Llanowar Elves; Bot1 has no white or black permanent then (a Swamp is colourless, Llanowar Elves
+# is green), so no keywords. On turn 7 Bot1 casts Carrion Feeder (black, 1/1, {B}), and the Kin-Guard then has Lifelink. Carrion Feeder itself
+# has only its printed CantBlock; Bot2's Forest is not one Bot1 controls and changes nothing.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Forest
+Swamp
+Abzan Kin-Guard
+Forest
+Carrion Feeder
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Abzan Kin-Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Abzan Kin-Guard.Power = 3
+? Bot1.Battlefield.Abzan Kin-Guard.Toughness = 3
+? Bot1.Battlefield.Abzan Kin-Guard.Keywords = (absent)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Carrion Feeder.Power = 1
+? Bot1.Battlefield.Carrion Feeder.Toughness = 1
+? Bot1.Battlefield.Carrion Feeder.Keywords = CantBlock
+? Bot1.Battlefield.Abzan Kin-Guard.Keywords = Lifelink
+? Bot1.Battlefield.Abzan Kin-Guard.Power = 3
+
+[Expect]
+Bot1.Battlefield = Forest; Llanowar Elves; Swamp; Forest; Abzan Kin-Guard; Carrion Feeder
+Bot2.Battlefield = Forest
