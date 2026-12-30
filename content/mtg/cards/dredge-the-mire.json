@@ -1,0 +1,6 @@
+{
+  "name": "Dredge the Mire",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent chooses a creature card in their graveyard. Put those cards onto the battlefield under your control."
+}

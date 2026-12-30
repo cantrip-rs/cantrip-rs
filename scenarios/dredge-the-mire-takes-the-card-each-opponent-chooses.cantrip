@@ -1,0 +1,45 @@
+# Three players: Bot2 and Bot3 each choose a creature card in their own graveyard, not none and not another's, and both
+# enter together under Bot1's control. Bot1's own Memnite isn't touched.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dredge the Mire
+Tome Scour
+Tome Scour
+Entomb
+Memnite
+Island x14
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Hill Giant
+Island x12
+
+[Bot3 Deck]
+Island x7
+Serra Angel
+Llanowar Elves
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Hand.Tome Scour.Cast(Bot3)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dredge the Mire.Cast
+! Bot2.Choose()
+Bot2.Choose(Grizzly Bears)
+! Bot3.Choose(Hill Giant)
+Bot3.Choose(Serra Angel)
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Serra Angel
+Bot2.Graveyard.Hill Giant.Power = 3
+Bot3.Graveyard.Llanowar Elves.Power = 1
