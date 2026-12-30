@@ -1,0 +1,79 @@
+# Feywild Visitor beside the commander Isamaru, three players. On turn 4 Isamaru and Memnite both attack Bot2: one trigger, one Faerie
+# Dragon. On turn 7 Isamaru and the Dragon attack Bot2 and Memnite Bot3: Bot2's and Bot3's damage are two triggers. On turn 10 the two
+# Dragons attack alone: they are tokens, so nothing triggers.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Feywild Visitor
+
+[Format]
+Commander
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Command.Feywild Visitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2; Memnite > Bot2)
+[T4 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Faerie Dragon Token.Power = 1
+[T4 Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2; Faerie Dragon Token > Bot2; Memnite > Bot3)
+[T7 Bot1.CombatDamage]
+Bot1.Triggers(Isamaru, Hound of Konda; Isamaru, Hound of Konda)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Attack(Faerie Dragon Token#1 > Bot2; Faerie Dragon Token#2 > Bot3)
+[T10 Bot1.CombatDamage]
+? Stack.Count = 0
+[T10 Bot1.Main2]
+
+[Expect]
+Turn = 10
+Bot1.Battlefield = Faerie Dragon Token; Faerie Dragon Token; Faerie Dragon Token; Isamaru, Hound of Konda; Memnite; Mox Pearl; Mox Sapphire; Feywild Visitor

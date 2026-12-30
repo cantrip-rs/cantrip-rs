@@ -1,0 +1,64 @@
+# Feywild Visitor grants the ability to the commander creatures Bot1 owns, so Isamaru keeps it when Bot2 steals it: it
+# deals combat damage to Bot1, and Bot2, its controller, gets one Faerie Dragon. Back with Bot1 on turn 3, it deals damage to
+# Bot2, and Bot1 gets one.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Act of Treason
+Island x20
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Feywild Visitor
+
+[Format]
+Commander
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Command.Feywild Visitor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Isamaru, Hound of Konda > Bot1)
+[T2 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Faerie Dragon Token.Power = 1
+[T3 Bot1.Main1]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Faerie Dragon Token.Power = 1
+Bot2.Battlefield.Faerie Dragon Token.Power = 1
+Bot1.Life = 38
+Bot2.Life = 38
