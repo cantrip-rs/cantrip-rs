@@ -1,0 +1,28 @@
+# Urn of Godfire's {2} ability is refused with one untapped Forest, since it costs {2} (Oracle text, CR 602.2): the Urn adds no mana.
+[Bot1 Deck]
+Urn of Godfire
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Urn of Godfire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Urn of Godfire.Activate(Ability: Add; Color: Red; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Urn of Godfire",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{2}: Add one mana of any color.\n{6}, {T}, Sacrifice this artifact: Destroy target creature or enchantment."
+}

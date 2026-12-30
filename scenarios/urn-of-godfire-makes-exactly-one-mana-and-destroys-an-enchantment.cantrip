@@ -1,0 +1,40 @@
+# Urn of Godfire. On turn 3 its {2} ability turns {B}{B} into exactly one {R} (CR 605.1a). On turn 5 its {6}, {T}, sacrifice ability destroys
+# Bot2's Deafening Silence, an enchantment.
+[Bot1 Deck]
+Urn of Godfire
+Black Lotus
+Black Lotus
+Swamp x17
+[Bot2 Deck]
+Deafening Silence
+Plains x19
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Urn of Godfire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Deafening Silence.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}{B}
+Bot1.Battlefield.Urn of Godfire.Activate(Ability: Add; Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Urn of Godfire.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Urn of Godfire.Activate(Bot2.Battlefield.Deafening Silence; Ability: Destroy target creature)
+? Bot1.Mana =
+? Bot1.Battlefield.Urn of Godfire = (absent)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Bot2.Graveyard = Deafening Silence
+Bot1.Graveyard = Urn of Godfire; Black Lotus; Black Lotus
