@@ -1,0 +1,11 @@
+{
+  "name": "Crimson Honor Guard",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Vampire Knight",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Trample\nAt the beginning of each player's end step, this creature deals 4 damage to that player unless they control a commander.",
+  "keywords": [
+    "Trample"
+  ]
+}
