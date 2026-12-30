@@ -1,0 +1,72 @@
+# Hooded Horror with three players: Bot3 has two creatures, Bot1 and Bot2 one each. Attacking Bot2, who hasn't the most, it can be blocked,
+# though the third player has more. Attacking Bot3's Liliana, its controller Bot3 is the defending player (CR 508.5) and has the most:
+# neither of Bot3's creatures may block it, and Liliana's 3 loyalty is gone.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Hooded Horror
+Swamp x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Gleemox x3
+Liliana of the Veil
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hooded Horror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Gleemox.Activate(Color: Black)
+Bot3.Battlefield.Gleemox.Activate(Color: Black)
+Bot3.Battlefield.Gleemox.Activate(Color: Black)
+Bot3.Hand.Liliana of the Veil.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Hooded Horror > Bot2)
+Bot2.Block(Ornithopter > Hooded Horror)
+[T4 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Ornithopter = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Hooded Horror > Liliana of the Veil)
+! Bot3.Block(Memnite > Hooded Horror)
+! Bot3.Block(Ornithopter > Hooded Horror)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot3.Life = 20
+Bot3.Battlefield.Liliana of the Veil = (absent)
