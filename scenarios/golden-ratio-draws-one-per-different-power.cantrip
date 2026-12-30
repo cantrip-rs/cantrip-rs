@@ -1,0 +1,36 @@
+# Golden Ratio on turn 3 with Forest, Mox Sapphire and Island: creatures of power 1 (two Memnites) and power 0 (Ornithopter) make two
+# different powers, so two cards are drawn. Bot1 library 13 to 12 (turn 3 draw) to 10 (Golden Ratio).
+
+[Bot1 Deck]
+Memnite x2
+Ornithopter
+Mox Sapphire
+Forest
+Golden Ratio
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Golden Ratio.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 10

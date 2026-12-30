@@ -1,0 +1,6 @@
+{
+  "name": "Golden Ratio",
+  "manaCost": "{1}{G}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card for each different power among creatures you control."
+}
