@@ -1,0 +1,46 @@
+# Chandra, Legacy of Fire destroyed by Hero's Downfall with her end step ability on the stack: X is counted as it resolves (CR
+# 608.2h), Jace Beleren alone, and Chandra as she last existed deals that 1 (CR 113.7a). On turn 1, with both, it was 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Chandra, Legacy of Fire
+Jace Beleren
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Hero's Downfall
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Chandra, Legacy of Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Hero's Downfall.Cast(Chandra, Legacy of Fire)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Chandra, Legacy of Fire = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3

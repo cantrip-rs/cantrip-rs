@@ -1,0 +1,7 @@
+{
+  "name": "Chandra, Legacy of Fire",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Planeswalker — Chandra",
+  "loyalty": 3,
+  "oracleText": "At the beginning of your end step, Chandra deals X damage to each opponent, where X is the number of planeswalkers you control.\n+1: Add {R} for each planeswalker you control.\n0: Remove a loyalty counter from each of any number of permanents you control. Exile that many cards from the top of your library. You may play them this turn."
+}
