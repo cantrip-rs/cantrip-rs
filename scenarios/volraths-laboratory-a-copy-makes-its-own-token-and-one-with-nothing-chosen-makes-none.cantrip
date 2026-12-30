@@ -1,0 +1,89 @@
+# Volrath's Laboratory with White and Shapeshifter chosen makes a white Shapeshifter. Sculpting Steel entering as a copy of
+# it chooses its own color and type (CR 614.12), Blue and Wall, and makes a blue Wall. The Mycosynth Gardens becomes a copy
+# without entering as one, so nothing is chosen for it (CR 607.5a, 707.6): its ability makes no token.
+
+[Bot1 Deck]
+Gleemox x5
+Volrath's Laboratory
+Sculpting Steel
+The Mycosynth Gardens
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Volrath's Laboratory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Modes(Shapeshifter)
+[T3 Bot1.Main1]
+Bot1.Hand.The Mycosynth Gardens.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Volrath's Laboratory)
+Bot1.Colors(Blue)
+Bot1.Modes(Wall)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Volrath's Laboratory#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shapeshifter Token.Colors = White
+? Bot1.Battlefield.Shapeshifter Token.Subtypes = Shapeshifter
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Volrath's Laboratory#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall Token.Colors = Blue
+? Bot1.Battlefield.Wall Token.Subtypes = Wall
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.The Mycosynth Gardens.Activate(Ability: becomes; X: 5)
+Bot1.Target(Bot1.Battlefield.Volrath's Laboratory#1)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Volrath's Laboratory#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Volrath's Laboratory#2.ChosenColor = (absent)
+? Bot1.Battlefield.Volrath's Laboratory#2.Tapped = true
+
+[Expect]
+Turn = 11
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Shapeshifter Token; Volrath's Laboratory; Volrath's Laboratory; Volrath's Laboratory; Wall Token

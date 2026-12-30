@@ -1,0 +1,6 @@
+{
+  "name": "Volrath's Laboratory",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "As this artifact enters, choose a color and a creature type.\n{5}, {T}: Create a 2/2 creature token of the chosen color and type."
+}
