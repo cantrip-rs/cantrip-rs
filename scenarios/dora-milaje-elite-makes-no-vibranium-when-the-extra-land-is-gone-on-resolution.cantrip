@@ -1,0 +1,50 @@
+# "If an opponent controls more lands than you" is checked again as the ability resolves (CR 603.4). Bot2 has one Island and Bot1 no land
+# when Dora Milaje Elite enters, so the ability triggers; in response Bot2 sacrifices the Island to Zuran Orb. No Vibranium token is created.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Dora Milaje Elite
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Island
+Zuran Orb
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Zuran Orb.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dora Milaje Elite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Zuran Orb.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 42
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Sol Ring; Dora Milaje Elite
