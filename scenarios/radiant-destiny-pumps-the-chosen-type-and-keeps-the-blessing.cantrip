@@ -1,0 +1,97 @@
+# Radiant Destiny, Cat chosen. Savannah Lions and the changeling Changeling Outcast get +1/+1, Memnite and Bot2's own Lions don't. At nine
+# permanents there is no vigilance; the tenth gives the city's blessing, and it stays when Bot2's Shock takes a permanent away. On turn
+# 11 Artificial Evolution makes Bot1's Lions a Goblin: the Lions are no longer a Cat.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Radiant Destiny
+Savannah Lions
+Memnite
+Changeling Outcast
+Ornithopter
+Ornithopter
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Radiant Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cat)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Changeling Outcast.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+[T9 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+[T11 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cat)
+Bot1.Modes(Goblin)
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Battlefield.Changeling Outcast.Keywords = CantBeBlocked; CantBlock; Changeling; Vigilance
