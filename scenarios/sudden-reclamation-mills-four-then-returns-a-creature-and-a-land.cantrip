@@ -1,0 +1,34 @@
+# "Mill four cards, then return a creature card and a land card from your graveyard to your hand" (CR 701.17a,
+# 608.2c). Bot1 mills Shock, Grizzly Bears, Memnite and Forest. The return is not optional: returning nothing is
+# refused, and so are two creature cards. The Bears and the Forest go to hand together.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Sudden Reclamation
+Island x4
+Shock
+Grizzly Bears
+Memnite
+Forest
+Island x5
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sudden Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Shock)
+! Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Choose(Grizzly Bears; Forest)
+
+[Expect]
+Bot1.Graveyard = Sudden Reclamation; Memnite; Shock; Black Lotus
+Bot1.Hand = Forest; Grizzly Bears; Island; Island; Island; Island

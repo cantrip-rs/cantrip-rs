@@ -1,0 +1,29 @@
+# With no creature card in the graveyard Bot1 returns as much as it can, the land card alone (CR 609.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Sudden Reclamation
+Island x4
+Shock
+Shock
+Forest
+Shock
+Island x5
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sudden Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Graveyard = Sudden Reclamation; Shock; Shock; Shock; Black Lotus
+Bot1.Hand = Forest; Island; Island; Island; Island

@@ -1,0 +1,31 @@
+# Dryad Arbor is a land card and a creature card, so it can be either half of the pair. Of Dryad Arbor, Grizzly Bears
+# and Forest, the Bears and the Forest are a pair, and so are the Arbor and either of the others. Bot1 returns the
+# Arbor as its creature card with the Forest.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Sudden Reclamation
+Island x4
+Shock
+Dryad Arbor
+Grizzly Bears
+Forest
+Island x5
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sudden Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dryad Arbor; Forest)
+
+[Expect]
+Bot1.Graveyard = Sudden Reclamation; Grizzly Bears; Shock; Black Lotus
+Bot1.Hand = Dryad Arbor; Forest; Island; Island; Island; Island
