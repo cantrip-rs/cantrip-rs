@@ -1,0 +1,8 @@
+{
+  "name": "Vulpine Harvester",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Phyrexian Fox",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever one or more Phyrexians you control attack, return target artifact card from your graveyard to the battlefield if its mana value is less than or equal to their total power."
+}

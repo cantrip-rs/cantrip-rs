@@ -1,0 +1,55 @@
+# Vulpine Harvester attacks with Phyrexian Walker and Memnite on turn 3: one trigger. The Phyrexians' total power is 3, Memnite, no Phyrexian, not counted, so Thran Dynamo, mana value 4, may be chosen as the target and stays in the graveyard. On
+# turn 5 Sol Ring, mana value 1, returns.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vulpine Harvester
+Phyrexian Walker
+Memnite
+Entomb
+Entomb
+Sol Ring
+Thran Dynamo
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vulpine Harvester.Cast(Ability: Without paying)
+Bot1.Hand.Phyrexian Walker.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Entomb.Cast(Ability: Without paying)
+Bot1.Search(Sol Ring)
+Bot1.Hand.Entomb.Cast(Ability: Without paying)
+Bot1.Search(Thran Dynamo)
+[T3 Bot1.Main1]
+Bot1.Attack(Vulpine Harvester > Bot2; Phyrexian Walker > Bot2; Memnite > Bot2)
+! Bot1.Target(Bot1.Graveyard.Entomb)
+Bot1.Target(Bot1.Graveyard.Thran Dynamo)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+[T5 Bot1.Main1]
+Bot1.Attack(Vulpine Harvester > Bot2; Memnite > Bot2)
+Bot1.Target(Bot1.Graveyard.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Omniscience; Vulpine Harvester; Phyrexian Walker; Memnite; Sol Ring
