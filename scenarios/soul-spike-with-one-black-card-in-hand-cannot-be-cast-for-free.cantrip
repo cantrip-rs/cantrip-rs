@@ -1,0 +1,24 @@
+# Soul Spike: the alternative cost needs two black cards in hand (CR 118.9). Bot1 holds one Typhoid Rats and five Islands, no lands
+# on the battlefield, so the mana cost {5}{B}{B} is out of reach too. Casting it for free is refused: both players stay at 20 and
+# Bot1 keeps all seven cards.
+
+[Bot1 Deck]
+Soul Spike
+Typhoid Rats
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+! Bot1.Hand.Soul Spike.Cast(Bot2; Ability: Exile two black; Cost: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Hand.Count = 7

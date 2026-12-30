@@ -1,0 +1,27 @@
+# Soul Spike: "You may exile two black cards from your hand rather than pay this spell's mana cost." Bot1 has no lands, so the mana cost
+# is out of reach; it casts Soul Spike for free by exiling its two Typhoid Rats (black). "Soul Spike deals 4 damage to any target and
+# you gain 4 life": Bot2 20 -> 16, Bot1 20 -> 24. Three cards left the hand (Soul Spike and both Rats), so four Islands remain.
+
+[Bot1 Deck]
+Soul Spike
+Typhoid Rats
+Typhoid Rats
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Soul Spike.Cast(Bot2; Ability: Exile two black)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Soul Spike
