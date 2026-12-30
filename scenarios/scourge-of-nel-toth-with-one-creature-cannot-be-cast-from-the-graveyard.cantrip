@@ -1,0 +1,30 @@
+# Two creatures are asked for; a creature and an artifact that is none do not pay it, though the mana is there.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Memnite
+Accorder's Shield
+Mox Jet
+Island
+Island
+Scourge of Nel Toth
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Accorder's Shield.Cast
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Scourge of Nel Toth)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Graveyard.Scourge of Nel Toth.Cast(Cost: short)
+
+[Expect]
+Bot1.Graveyard.Scourge of Nel Toth.Power = 6
+Bot1.Battlefield.Memnite.Power = 1
