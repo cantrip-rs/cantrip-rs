@@ -1,0 +1,8 @@
+{
+  "name": "Nezumi Bladeblesser",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Rat Samurai",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This creature has deathtouch as long as you control an artifact.\nThis creature has menace as long as you control an enchantment. (It can't be blocked except by two or more creatures.)"
+}

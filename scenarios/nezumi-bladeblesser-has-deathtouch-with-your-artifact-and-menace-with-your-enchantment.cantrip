@@ -1,0 +1,44 @@
+# Nezumi Bladeblesser: deathtouch with an artifact you control, menace with an enchantment. Bot2's Mox and Glorious Anthem
+# give it neither; Bot1's Spear of Heliod, an artifact enchantment, gives both.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nezumi Bladeblesser
+Spear of Heliod
+Swamp x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Glorious Anthem
+Swamp x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nezumi Bladeblesser.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nezumi Bladeblesser.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nezumi Bladeblesser.Keywords = Deathtouch
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spear of Heliod.Cast
+
+[Expect]
+Bot1.Battlefield.Nezumi Bladeblesser.Keywords = Deathtouch; Menace
