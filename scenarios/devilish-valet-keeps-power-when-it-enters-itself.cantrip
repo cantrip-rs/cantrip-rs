@@ -1,0 +1,24 @@
+# Devilish Valet ({2}{R}, 1/3): the Alliance trigger is for ANOTHER creature entering. The Valet entering itself does not trigger it, so its
+# power stays at 1. Black Lotus (red) pays for the Valet.
+
+[Bot1 Deck]
+Black Lotus
+Devilish Valet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Devilish Valet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devilish Valet.Power = 1
+
+[Expect]
+Bot1.Battlefield.Devilish Valet.Power = 1
+Bot1.Graveyard = Black Lotus
