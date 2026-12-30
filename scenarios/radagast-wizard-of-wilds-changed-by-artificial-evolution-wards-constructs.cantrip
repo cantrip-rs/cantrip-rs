@@ -1,0 +1,67 @@
+# Artificial Evolution changes Beast to Construct in Radagast's text (CR 612.2): Memnite has ward, so Bot2's Shock at it is countered as Bot2 doesn't pay {1}, and the Beast mode creates a Construct token.
+
+[Bot1 Deck]
+Gleemox x5
+Radagast, Wizard of Wilds
+Artificial Evolution
+Memnite
+Air Elemental
+Plains x15
+
+[Bot2 Deck]
+Gleemox x2
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Radagast, Wizard of Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Radagast, Wizard of Wilds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Beast)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Air Elemental.Cast
+Bot1.Modes(Create a 3/3 green Beast creature token.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Construct Token.Power = 3
+Bot1.Battlefield.Construct Token.Subtypes = Construct
