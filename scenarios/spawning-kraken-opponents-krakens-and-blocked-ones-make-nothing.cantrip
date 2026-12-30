@@ -1,0 +1,46 @@
+# Spawning Kraken: "you control ... to a player". Bot2 attacks with its Cephalid Looter, an Octopus,
+# on turn 4: 2 combat damage to Bot1 and no token for either player. On turn 5 the Kraken is blocked by Caelorna and makes none.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Spawning Kraken
+Island x16
+
+[Bot2 Deck]
+Cephalid Looter
+Island
+Caelorna, Coral Tyrant
+Gleemox
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Cephalid Looter)
+Bot1.Hand.Spawning Kraken.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Cephalid Looter > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+? Bot1.Battlefield.Count = 2
+? Bot2.Battlefield.Count = 4
+[T5 Bot1.Main1]
+Bot1.Attack(Spawning Kraken > Bot2)
+Bot2.Block(Caelorna, Coral Tyrant > Spawning Kraken)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Count = 2

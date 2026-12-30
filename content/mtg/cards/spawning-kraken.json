@@ -1,0 +1,8 @@
+{
+  "name": "Spawning Kraken",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Kraken",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Whenever a Kraken, Leviathan, Octopus, or Serpent you control deals combat damage to a player, create a 9/9 blue Kraken creature token."
+}
