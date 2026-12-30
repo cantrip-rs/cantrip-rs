@@ -1,0 +1,72 @@
+# Nalia de'Arnise, a Rogue, with Soul Warden, Prodigal Sorcerer and Changeling Outcast as the Warrior is a full party: at the beginning of combat each creature Bot1 controls gets a +1/+1 counter and deathtouch, Memnite too, but no Gleemox and not Bot2's Memnite.
+# Deathtouch is gone on the next turn. On turn 5, with no Cleric, nothing triggered.
+
+[Bot1 Deck]
+Gleemox x6
+Nalia de'Arnise
+Prodigal Sorcerer
+Changeling Outcast
+Soul Warden
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Nalia de'Arnise.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+? Bot1.Battlefield.Nalia de'Arnise.Keywords = Deathtouch
+? Bot1.Battlefield.Nalia de'Arnise.Power = 4
+? Bot1.Battlefield.Gleemox#1.Counters.PlusOnePlusOne = (absent)
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Soul Warden.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
