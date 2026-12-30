@@ -1,0 +1,11 @@
+{
+  "name": "Hunted Lammasu",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Lammasu",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, target opponent creates a 4/4 black Horror creature token.",
+  "keywords": [
+    "Flying"
+  ]
+}

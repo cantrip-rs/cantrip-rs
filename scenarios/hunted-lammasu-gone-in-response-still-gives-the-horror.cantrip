@@ -1,0 +1,38 @@
+# Hunted Lammasu: the ability no longer needs its source once it has triggered (CR 113.7a). Bot2 exiles the Lammasu with Swords
+# to Plowshares in response, and gets the Horror all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Hunted Lammasu
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hunted Lammasu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Hunted Lammasu)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 25
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl
+Bot2.Battlefield = Horror Token; Mox Pearl

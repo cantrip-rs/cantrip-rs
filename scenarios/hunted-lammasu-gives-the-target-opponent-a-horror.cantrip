@@ -1,0 +1,37 @@
+# Hunted Lammasu: "When this creature enters, target opponent creates a 4/4 black Horror creature token." Three players: Bot1
+# can't choose itself and chooses Bot3, who has the Horror (CR 111.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Hunted Lammasu
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hunted Lammasu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Hunted Lammasu; Mox Pearl
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield = Horror Token
+Bot3.Battlefield.Horror Token.Power = 4
+Bot3.Battlefield.Horror Token.Toughness = 4
+Bot3.Battlefield.Horror Token.Colors = Black
+Bot3.Battlefield.Horror Token.Subtypes = Horror
+Bot1.Battlefield.Hunted Lammasu.Keywords = Flying
