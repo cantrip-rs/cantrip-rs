@@ -1,0 +1,38 @@
+# "{1}{U}, Discard this card: Look at the top two cards of your library. Put one of them into your hand and the other into your
+# graveyard." One Island can't pay; with two, the top two are Ancestral Recall and Mox Jet: the Jet is taken and the Recall goes to
+# the graveyard beside the Waker. The other player's library is untouched.
+
+[Bot1 Deck]
+Island
+Island
+Waker of Waves
+Island
+Island
+Island
+Island
+Island
+Ancestral Recall
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Waker of Waves.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Waker of Waves.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mox Jet | Ancestral Recall)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Mox Jet
+Bot1.Graveyard = Ancestral Recall; Waker of Waves
+Bot1.Library.Count = 20
+Bot2.Library.Count = 17
