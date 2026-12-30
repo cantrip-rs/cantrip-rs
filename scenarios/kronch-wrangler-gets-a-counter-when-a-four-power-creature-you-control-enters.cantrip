@@ -1,0 +1,56 @@
+# Kronch Wrangler {1}{G} 2/1 Trample: "Whenever a creature you control with power 4 or greater enters, put a +1/+1 counter on this
+# creature." On turn 5 Bot1 casts Questing Beast (4/4). Its entry triggers Kronch once, so Kronch becomes a 3/2. Kronch itself enters
+# as a 2/1, below the threshold, so it does not trigger on its own entry.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Kronch Wrangler
+Questing Beast
+Frenzied Baloth
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Kronch Wrangler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Questing Beast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Questing Beast.Power = 4
+Bot1.Battlefield.Kronch Wrangler.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kronch Wrangler.Power = 3

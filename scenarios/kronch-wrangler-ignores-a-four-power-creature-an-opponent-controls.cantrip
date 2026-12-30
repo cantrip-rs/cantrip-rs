@@ -1,0 +1,64 @@
+# Kronch Wrangler {1}{G} 2/1 Trample: "Whenever a creature you control with power 4 or greater enters, put a +1/+1 counter on this
+# creature." "You control" is a limiting word: on turn 6 Bot2 casts Questing Beast (4/4), which enters under Bot2's control, so Bot1's
+# Kronch gets no counter and stays a 2/1.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Kronch Wrangler
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Questing Beast
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Kronch Wrangler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Questing Beast.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Questing Beast.Power = 4
+Bot1.Battlefield.Kronch Wrangler.Power = 2
+Bot1.Battlefield.Kronch Wrangler.Toughness = 1
+Bot1.Battlefield.Kronch Wrangler.Counters.PlusOnePlusOne = (absent)

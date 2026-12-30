@@ -1,0 +1,49 @@
+# Kronch Wrangler {1}{G} 2/1: "Whenever a creature you control with power 4 or greater enters" does not say "another". With two Glorious Anthems
+# out the Wrangler itself enters as a 4/3, so it triggers for itself and ends as a 5/4 with one counter.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Black Lotus
+Black Lotus
+Glorious Anthem
+Glorious Anthem
+Kronch Wrangler
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kronch Wrangler.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Kronch Wrangler.Power = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kronch Wrangler.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kronch Wrangler.Power = 5
+Bot1.Battlefield.Kronch Wrangler.Toughness = 4
