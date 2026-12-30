@@ -1,0 +1,52 @@
+# Arcade Cabinet ({3}): on entering, a +1/+1 counter goes on each of up to four target creatures (CR 122.1, 601.2c). Three Memnites
+# are cast for nothing, then three Moxen pay for the Cabinet, which targets all three: each Memnite becomes a 2/2. A two-target
+# limit would refuse the third target.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Memnite
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Arcade Cabinet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arcade Cabinet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite#1.Power = 2
+? Bot1.Battlefield.Memnite#1.Toughness = 2
+? Bot1.Battlefield.Memnite#2.Power = 2
+? Bot1.Battlefield.Memnite#2.Toughness = 2
+? Bot1.Battlefield.Memnite#3.Power = 2
+? Bot1.Battlefield.Memnite#3.Toughness = 2
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#3.Counters.PlusOnePlusOne = 1
