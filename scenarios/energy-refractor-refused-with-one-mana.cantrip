@@ -1,0 +1,29 @@
+# Energy Refractor costs {2}: with one blue mana in the pool it is refused (Mana: short), and cast once Mox Jet is cast and activated; its enters trigger then draws (CR 601.2f-h, 603.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Energy Refractor
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Energy Refractor.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Energy Refractor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Energy Refractor
+Bot1.Library.Count = 5

@@ -1,0 +1,28 @@
+# Energy Refractor's enters-the-battlefield trigger draws its controller a card (CR 603.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Energy Refractor
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Energy Refractor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Energy Refractor
+Bot1.Library.Count = 5
