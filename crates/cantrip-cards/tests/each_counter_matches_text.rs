@@ -61,7 +61,8 @@ fn begins(words: &[&str], pattern: &str) -> bool {
 ///
 /// - one counter put or removed, of a kind or of any: "whenever a/an/another [kind] counter is put on / removed from ...",
 ///   "whenever you put/remove a/an [kind] counter on/from ..." - once for each counter of an event (CR 603.2c);
-/// - "one or more [kind] counters are put/removed", "you put/remove one or more [kind] counters" - once for the event;
+/// - "one or more [kind] counters are put/removed", "you put/remove one or more [kind] counters", "an opponent puts one or more
+///   [kind] counters" - once for the event;
 /// - "the last/fourth/... [kind] counter is put/removed", "you remove the last [kind] counter" - once, for that one counter;
 /// - a counter that only describes an object or a state ("a creature with a +1/+1 counter on it dies", "there are four or
 ///   more tide counters on this creature", "Garruk has two or fewer loyalty counters on him", "the number of charge counters") with no counter put or removed - no counter
@@ -83,6 +84,7 @@ fn single_counter(condition: &str) -> Option<bool> {
     }
     if begins(&words, "when|whenever one or more KIND counters are put|removed")
         || begins(&words, "when|whenever you put|remove one or more KIND counters on|from")
+        || begins(&words, "when|whenever an opponent puts one or more KIND counters on")
         || begins(&words, "when|whenever the ORDINAL KIND counter is put|removed")
         || begins(&words, "when|whenever you remove the ORDINAL KIND counter from")
     {
@@ -114,6 +116,7 @@ fn the_reader_reads_the_printed_forms() {
         ("Whenever one or more +1/+1 counters are put on this creature, draw a card.", Some(false)),
         ("Whenever you put one or more +1/+1 counters on a creature you control, scry 1.", Some(false)),
         ("Whenever one or more counters are put on a creature you control, you gain 1 life.", Some(false)),
+        ("Whenever an opponent puts one or more counters on a creature they control, draw a card.", Some(false)),
         // Once, for that counter.
         ("When the fourth plan counter is put on this enchantment, sacrifice it.", Some(false)),
         ("When the tenth +1/+1 counter is put on Shang-Chi, you win the game.", Some(false)),
