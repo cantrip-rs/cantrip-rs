@@ -1,0 +1,41 @@
+# Relearn ({1}{U}{U}, CR 115.1, 400.3): Bot1's graveyard holds a Lightning Bolt, and by turn 5 it has three lands, but only one Island,
+# so the {U}{U} cannot be paid. Bot2 holds only Forests and no card is in its graveyard to target.
+
+[Bot1 Deck]
+Island
+Mountain
+Lightning Bolt
+Relearn
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Relearn.Cast(Bot1.Graveyard.Lightning Bolt; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Lightning Bolt
