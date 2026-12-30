@@ -1,0 +1,49 @@
+# Artificial Evolution changes Spirit to Dog in its text (CR 612.2): Isamaru, a Dog, gets +1/+1 for the one cast from
+# the command zone, and Shacklegeist, a Spirit, no more.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus x2
+Vanguard of the Restless
+Shacklegeist
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vanguard of the Restless.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shacklegeist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shacklegeist.Power = 3
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Vanguard of the Restless)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Dog)
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 3
+Bot1.Battlefield.Shacklegeist.Power = 2
