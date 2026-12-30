@@ -1,0 +1,81 @@
+# Commander's Insight on Bot2 with X = 0: Bot2 cast its commander once, Bot1 its own twice, so Bot2 draws one card. A second one on Bot1,
+# with X = 1, draws three.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 13; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Gleemox x10
+Commander's Insight
+Commander's Insight
+Unsummon
+Island x30
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot2 Deck]
+Gleemox
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Commander's Insight.Cast(Bot2; X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 2
+? Bot1.Hand.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Commander's Insight.Cast(Bot1; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 2
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 2

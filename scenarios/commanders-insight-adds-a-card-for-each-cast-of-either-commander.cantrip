@@ -1,0 +1,62 @@
+# Commander's Insight with X = 2: Bot1 has cast each of its two commanders once from the command zone, so it draws four cards. Raging
+# Goblin's later cast from hand is none of those.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Bot1 Commander]
+Raging Goblin
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Gleemox x9
+Commander's Insight
+Unsummon
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Commander's Insight.Cast(Bot1; X: 2)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Hand.Count = 4
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 4
