@@ -1,0 +1,8 @@
+{
+  "name": "Pygmy Pyrosaur",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Lizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature can't block.\n{R}: This creature gets +1/+0 until end of turn."
+}
