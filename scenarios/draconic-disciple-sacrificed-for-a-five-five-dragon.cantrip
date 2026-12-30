@@ -1,0 +1,58 @@
+# Draconic Disciple's second ability: {7}, {T}, sacrifice this creature. By turn 15 Bot1 has eight Islands, and seven of
+# them pay {7} while Draconic Disciple itself is tapped and sacrificed; a 5/5 red Dragon creature token with flying comes under Bot1's control.
+
+[Bot1 Deck]
+Draconic Disciple
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Draconic Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Draconic Disciple.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Count = 11
+Bot1.Graveyard = Draconic Disciple
+Bot1.Battlefield.Dragon Token.Power = 5
+Bot1.Battlefield.Dragon Token.Toughness = 5
+Bot1.Battlefield.Dragon Token.Colors = Red
+Bot1.Battlefield.Dragon Token.Types = Creature
+Bot1.Battlefield.Dragon Token.Keywords = Flying
