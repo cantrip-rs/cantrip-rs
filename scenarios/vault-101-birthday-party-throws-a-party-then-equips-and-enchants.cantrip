@@ -1,0 +1,68 @@
+# Vault 101: Birthday Party. I makes a 1/1 white Human Soldier and a Food (CR 111.10b). II, on turn 3: the Grizzly Bears card can't be put onto the battlefield, nor both Short Sword and Pacifism; Short Sword is, and is attached to the
+# Human Soldier. III, on turn 5: Pacifism comes from the graveyard and may enchant Bot2's Slippery Bogle, hexproof or not, as nothing is targeted (CR 303.4f).
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vault 101: Birthday Party
+Short Sword
+Pacifism
+Memnite
+Grizzly Bears
+Tormenting Voice
+Island x25
+
+[Bot2 Deck]
+Slippery Bogle
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Slippery Bogle)
+Bot1.Hand.Vault 101: Birthday Party.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Omniscience; Vault 101: Birthday Party; Human Soldier Token; Food Token
+? Bot1.Battlefield.Human Soldier Token.Tapped = false
+? Bot1.Battlefield.Food Token.Tapped = false
+? Bot1.Battlefield.Human Soldier Token.Power = 1
+? Bot1.Battlefield.Human Soldier Token.Toughness = 1
+? Bot1.Battlefield.Human Soldier Token.Colors = White
+? Bot1.Battlefield.Human Soldier Token.Subtypes = Human; Soldier
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Short Sword; Pacifism)
+Bot1.Choose(Short Sword)
+! Bot1.Choose(Slippery Bogle)
+Bot1.Choose(Human Soldier Token)
+? Bot1.Battlefield.Human Soldier Token.Power = 2
+? Bot1.Battlefield.Short Sword.Tapped = false
+Bot1.Hand.Tormenting Voice.Cast(Ability: Without paying)
+Bot1.Choose(Pacifism)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pacifism)
+Bot1.Target(Slippery Bogle)
+
+[Expect]
+Bot1.Battlefield.Pacifism.AttachedTo = Slippery Bogle
+Bot1.Graveyard = Vault 101: Birthday Party; Tormenting Voice; Show and Tell; Black Lotus
