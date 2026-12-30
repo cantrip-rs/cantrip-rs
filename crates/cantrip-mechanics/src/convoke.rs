@@ -4,7 +4,7 @@ use cantrip_api::*;
 
 /// Whether `spell`, which `caster` cast, has convoke (CR 702.51a): printed on it, given to it by an effect of a resolved spell or
 /// ability ("the next spell you cast this turn has convoke"), or given by a permanent ("creature spells you cast have convoke").
-/// Whether a creature was tapped for it is not asked (the ruling). Kasla, the Broken Halo and Saint Traft and Rem
+/// Whether a creature was tapped for it is not asked (the ruling). Kasla, the Broken Halo, Joyful Stormsculptor and Saint Traft and Rem
 /// Karolus ask it.
 pub fn spell_has_convoke(q: &dyn Query, spell: ObjectId, caster: PlayerId) -> bool {
     let (table, chars) = (q.card_table(), q.chars(spell));

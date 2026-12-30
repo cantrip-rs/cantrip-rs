@@ -340,3 +340,14 @@ pub fn more_if_an_opponent_targets_your<const N: u32>(q: &dyn Query, source: Obj
         CostDelta::NONE
     }
 }
+
+/// "Spells your opponents cast that target this creature cost {N} more to cast" (CR 601.2c, 601.2f): a cost change of a permanent.
+/// The caster is an opponent of its controller, and the spell's chosen targets include it. An activated ability is no spell and
+/// is not taxed. Charix, the Raging Isle (2) and Pursued Whale (3) print it.
+pub fn spells_your_opponents_cast_that_target_this_cost_more<const N: u32>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {
+    let Costed::Spell(_) = costed else { return CostDelta::NONE };
+    if !q.state().opponents(q.controller(source)).any(|p| p == player) || !targets.contains(&Target::Object(source)) {
+        return CostDelta::NONE;
+    }
+    CostDelta::more(N)
+}
