@@ -1,0 +1,65 @@
+# The Fourth Doctor on turn 1: only Bot1 may look at the top card, Sol Ring, which is cast from there for its cost and makes a Food; Karakas, a legendary land and the next on top, is not playable that turn, as the
+# once is used (CR 601.3). On turn 3 Great Furnace, an artifact land, is played from the top and makes another Food; Grizzly Bears, not historic, is not castable from there on turn 5, though Bot1 has the mana. On turn 7 Plains, not
+# historic, can't be played from there, though the Ornithopter under it is.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Fourth Doctor
+Gleemox
+Gleemox
+Memnite
+Sol Ring
+Karakas
+Great Furnace
+Forest
+Grizzly Bears
+Plains
+Ornithopter
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.The Fourth Doctor.Cast(Ability: Without paying)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+? Bot1.MayLookAtLibraryTop = true
+? Bot2.MayLookAtLibraryTop = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Library.Sol Ring.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Subtypes = Food
+? Bot1.Battlefield.Sol Ring = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+! Bot1.Library.Karakas.Play
+[T3 Bot1.Main1]
+Bot1.Library.Great Furnace.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+! Bot1.Library.Grizzly Bears.Cast
+[T7 Bot1.Main1]
+! Bot1.Library.Plains.Play
+
+[Expect]
+Bot1.Battlefield = Omniscience; The Fourth Doctor; Gleemox; Gleemox; Sol Ring; Food Token; Great Furnace; Food Token; Forest
+Bot1.Library.Count = 20

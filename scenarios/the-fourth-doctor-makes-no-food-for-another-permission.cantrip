@@ -1,0 +1,47 @@
+# The Fourth Doctor beside Mystic Forge: Ornithopter cast from the top with the Forge's permission makes no Food, and leaves the Doctor's once unused: Sol Ring is cast with the Doctor's own and makes one. Memnite cast from
+# the hand makes none.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Fourth Doctor
+Mystic Forge
+Memnite
+Gleemox
+Ornithopter
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.The Fourth Doctor.Cast(Ability: Without paying)
+Bot1.Hand.Mystic Forge.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+Bot1.Library.Ornithopter.Cast(Ability: Mystic Forge)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Library.Sol Ring.Cast(Ability: The Fourth Doctor)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Omniscience; The Fourth Doctor; Mystic Forge; Memnite; Gleemox; Ornithopter; Food Token; Sol Ring
