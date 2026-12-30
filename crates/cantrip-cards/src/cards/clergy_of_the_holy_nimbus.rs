@@ -1,31 +1,6 @@
 use cantrip_api::*;
+use cantrip_mechanics::regenerate;
 use cantrip_oracle as oracle;
-
-/// "If this creature would be destroyed, regenerate it." (CR 701.19b).
-fn if_creature_would_be_destroyed_applies(
-    _: &dyn Query,
-    asker: &Asker,
-    proposal: &Proposal,
-) -> bool {
-    let Proposal::ZoneChange(z) = proposal else { return false };
-    let id = z.object;
-    if z.destruction() && asker.source == id {
-        return true;
-    }
-    false
-}
-
-/// "If this creature would be destroyed, regenerate it." (CR 701.19b).
-fn if_creature_would_be_destroyed_apply(
-    _: &dyn Query,
-    _: &Asker,
-    proposal: &mut Proposal,
-) {
-    let seen = *proposal;
-    let Proposal::ZoneChange(_) = &seen else { return };
-    let Proposal::ZoneChange(z) = proposal else { return };
-    z.regenerated = z.destroy;
-}
 
 /// "{1}: This creature can't be regenerated this turn. Only your opponents may activate this ability." (CR 608.2, 611.2a).
 fn creature_cant_be_regenerated_only(
@@ -67,13 +42,6 @@ pub static CARD: CardDef = CardDef {
             )
             .activated_by(creature_cant_be_regenerated_only_activators),
     ],
-    replacements: &[
-        replacement(
-            ReplacementKind::ZoneChange,
-            if_creature_would_be_destroyed_applies,
-            if_creature_would_be_destroyed_apply,
-            "If this creature would be destroyed, regenerate it.",
-        ),
-    ],
+    replacements: &[regenerate::THIS_IF_IT_WOULD_BE_DESTROYED],
     ..oracle::CLERGY_OF_THE_HOLY_NIMBUS
 };
