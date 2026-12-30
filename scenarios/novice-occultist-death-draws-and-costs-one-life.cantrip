@@ -1,0 +1,35 @@
+# When Novice Occultist dies, its controller draws a card and loses 1 life (CR 603.2, 119.3); Lightning Bolt kills it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Novice Occultist
+Island x12
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Novice Occultist.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Novice Occultist)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Novice Occultist
+Bot1.Life = 19
+Bot1.Library.Count = 7
