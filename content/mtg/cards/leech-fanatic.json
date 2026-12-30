@@ -1,0 +1,8 @@
+{
+  "name": "Leech Fanatic",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Warlock",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "During your turn, this creature has lifelink."
+}
