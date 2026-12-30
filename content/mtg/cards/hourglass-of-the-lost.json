@@ -1,0 +1,6 @@
+{
+  "name": "Hourglass of the Lost",
+  "manaCost": "{2}{W}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {W}. Put a time counter on this artifact.\n{T}, Remove X time counters from this artifact and exile it: Return each nonland permanent card with mana value X from your graveyard to the battlefield. Activate only as a sorcery."
+}

@@ -1,0 +1,64 @@
+# Hourglass of the Lost: "Return EACH nonland permanent card with mana value X from your graveyard". Two Llanowar Elves (mana value 1) were
+# bolted on turn 2, and X = 1 on turn 3 returns both. "Activate only as a sorcery" (CR 307.5): with Memnite on the stack the ability is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Llanowar Elves
+Llanowar Elves
+Hourglass of the Lost
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hourglass of the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hourglass of the Lost.Activate(Ability: #1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Llanowar Elves; Llanowar Elves; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack = Memnite
+! Bot1.Battlefield.Hourglass of the Lost.Activate(Ability: #2; X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hourglass of the Lost.Activate(Ability: #2; X: 1)
+Bot1.Pass
+? Exile = Hourglass of the Lost
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Emerald; Forest; Memnite; Llanowar Elves; Llanowar Elves
+Bot1.Graveyard = Black Lotus
