@@ -1,0 +1,59 @@
+# Citadel Siege's ruling (2014-11-24): a permanent that enters as a copy of a Siege makes its own choice. The Siege chooses Khans, a Copy Enchantment
+# chooses Dragons: one trigger in Bot1's combat gives Memnite two counters, one in Bot2's combat taps Bot2's Memnite.
+
+[Bot1 Deck]
+Gleemox x4
+Citadel Siege
+Copy Enchantment
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Citadel Siege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Khans)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Copy Enchantment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Name(Dragons)
+? Bot1.Battlefield.Citadel Siege#1.ChosenOption = Khans
+? Bot1.Battlefield.Citadel Siege#2.ChosenOption = Dragons
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.BeginCombat]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Tapped = true
