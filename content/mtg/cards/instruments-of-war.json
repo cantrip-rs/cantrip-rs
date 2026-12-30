@@ -1,0 +1,9 @@
+{
+  "name": "Instruments of War",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Flash\nAs this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.",
+  "keywords": [
+    "Flash"
+  ]
+}
