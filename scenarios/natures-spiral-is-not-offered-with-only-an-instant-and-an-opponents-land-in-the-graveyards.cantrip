@@ -1,0 +1,45 @@
+# Nature's Spiral (CR 115.1, 400.3): Bot1's graveyard holds only its Lightning Bolt, an instant, and Bot2's graveyard holds a Forest
+# it discarded at cleanup on turn 2 (eight cards, no land played). Neither is a permanent card in Bot1's own graveyard, so the
+# sorcery has no target, though Bot1 has the mana for it on turn 5.
+
+[Bot1 Deck]
+Forest
+Mountain
+Lightning Bolt
+Nature's Spiral
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Forest x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Forest
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Nature's Spiral.Cast(Bot2.Graveyard.Forest)
+! Bot1.Hand.Nature's Spiral.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard.Count = 2
