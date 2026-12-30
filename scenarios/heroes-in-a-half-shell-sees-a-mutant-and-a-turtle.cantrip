@@ -1,0 +1,54 @@
+# Squirrelanoids, a Mutant, and Horned Turtle, a Turtle, deal combat damage to Bot2: Heroes in a Half Shell triggers once and each of the two gets a +1/+1 counter. Heroes, at home, gets
+# none.
+
+[Bot1 Deck]
+Gleemox x5
+Heroes in a Half Shell
+Squirrelanoids
+Horned Turtle
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Heroes in a Half Shell.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heroes in a Half Shell.Keywords = Haste; Menace; Trample; Vigilance
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Squirrelanoids.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Horned Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Squirrelanoids > Bot2; Horned Turtle > Bot2)
+? Bot1.Library.Count = 14
+[T5 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 13
+Bot1.Battlefield.Squirrelanoids.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Horned Turtle.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Heroes in a Half Shell.Counters.PlusOnePlusOne = (absent)
