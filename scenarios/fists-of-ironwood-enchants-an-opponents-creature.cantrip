@@ -1,0 +1,40 @@
+# Fists of Ironwood ({1}{G}, Enchant creature): an Aura may enchant any creature, so Bot1 casts it on turn 3 onto Bot2's Memnite (cast on
+# turn 2). The Aura's enter trigger still makes two 1/1 Saprolings for Bot1: five permanents on Bot1's side (two Moxes, the Aura, two tokens).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Fists of Ironwood
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fists of Ironwood.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fists of Ironwood.AttachedTo = Memnite
+? Bot1.Battlefield.Count = 5
+
+[Expect]
+Bot1.Battlefield.Fists of Ironwood.AttachedTo = Memnite
+Bot1.Battlefield.Count = 5
