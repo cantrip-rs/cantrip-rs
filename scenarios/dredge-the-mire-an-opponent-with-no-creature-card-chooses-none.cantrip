@@ -1,0 +1,42 @@
+# Bot2's graveyard has no creature card: only Bot3's comes, and Memnite in Bot1's own graveyard stays there.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dredge the Mire
+Tome Scour
+Tome Scour
+Entomb
+Island
+Memnite
+Island x14
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Sol Ring
+Island x12
+
+[Bot3 Deck]
+Island x7
+Serra Angel
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Hand.Tome Scour.Cast(Bot3)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dredge the Mire.Cast
+
+[Expect]
+Bot1.Battlefield = Serra Angel
+Bot1.Graveyard.Memnite.Power = 1
+Bot3.Graveyard.Count = 4
