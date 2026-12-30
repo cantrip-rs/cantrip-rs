@@ -1,0 +1,53 @@
+# Orzhov Keyrune becomes a Thrull; Artificial Evolution then changes "Thrull" to "Bear" in its text and it is activated
+# again that turn. Becoming a Bear replaces its earlier creature type (CR 205.1a), so it is a Bear only.
+
+[Variant]
+Bot1: hand 10; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Orzhov Keyrune
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Orzhov Keyrune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Orzhov Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orzhov Keyrune.Subtypes = Thrull
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Orzhov Keyrune)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Thrull)
+Bot1.Modes(Bear)
+? Bot1.Battlefield.Orzhov Keyrune.Subtypes = Thrull
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Orzhov Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Orzhov Keyrune.Subtypes = Bear
+Bot1.Battlefield.Orzhov Keyrune.Power = 1

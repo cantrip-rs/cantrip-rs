@@ -1,0 +1,65 @@
+# Orzhov Keyrune ({3} artifact): Bot1 casts it on turn 5. On turn 7 Plains and Swamp pay {W}{B} and it becomes a 1/4
+# white and black Thrull artifact creature with lifelink, and attacks Bot2 unblocked: Bot2 takes 1 and Bot1 gains 1. On
+# turn 9 it is only an artifact again, and taps for {B}.
+
+[Bot1 Deck]
+Orzhov Keyrune
+Plains
+Plains
+Swamp
+Swamp
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Orzhov Keyrune.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Orzhov Keyrune.Types = Artifact
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Orzhov Keyrune.Activate(Ability: {W}{B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orzhov Keyrune.Types = Artifact; Creature
+? Bot1.Battlefield.Orzhov Keyrune.Subtypes = Thrull
+? Bot1.Battlefield.Orzhov Keyrune.Colors = Black; White
+? Bot1.Battlefield.Orzhov Keyrune.Power = 1
+? Bot1.Battlefield.Orzhov Keyrune.Toughness = 4
+? Bot1.Battlefield.Orzhov Keyrune.Keywords = Lifelink
+Bot1.Attack(Orzhov Keyrune > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Orzhov Keyrune.Activate(Ability: {T}; Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Orzhov Keyrune.Types = Artifact
+
+[Expect]
+Turn = 9
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield.Orzhov Keyrune.Types = Artifact

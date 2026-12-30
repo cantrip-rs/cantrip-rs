@@ -1,0 +1,58 @@
+# Sleight of Mind changes "white" to "red" and Artificial Evolution "Thrull" to "Bear" in Orzhov Keyrune's text (CR
+# 612.2): it becomes a 1/4 black and red Bear artifact creature with lifelink. The mana symbols are no words, so the
+# cost is still {W}{B}.
+
+[Variant]
+Bot1: hand 10; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Orzhov Keyrune
+Sleight of Mind
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Orzhov Keyrune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Orzhov Keyrune)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Orzhov Keyrune)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Thrull)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Orzhov Keyrune.Activate(Ability: becomes)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orzhov Keyrune.Types = Artifact; Creature
+? Bot1.Battlefield.Orzhov Keyrune.Power = 1
+? Bot1.Battlefield.Orzhov Keyrune.Toughness = 4
+? Bot1.Battlefield.Orzhov Keyrune.Keywords = Lifelink
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Orzhov Keyrune.Colors = Black; Red
+Bot1.Battlefield.Orzhov Keyrune.Subtypes = Bear
