@@ -1,0 +1,55 @@
+# Kresh the Bloodbraided: the same board as the accept scenario, but Bot1 declines the "you may" when Savannah Lions dies: Kresh stays a 3/3
+# with no counters (CR 603.5, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Kresh the Bloodbraided
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kresh the Bloodbraided.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Kresh the Bloodbraided.Toughness = 3
+Bot1.Battlefield.Kresh the Bloodbraided.Power = 3

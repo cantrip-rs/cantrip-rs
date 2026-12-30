@@ -1,0 +1,56 @@
+# Kresh the Bloodbraided: Bot1 casts Kresh on T1 with Black Lotus (red), Mox Jet and Mox Emerald (CR 107.3, no Ruby needed). Bot2's
+# Savannah Lions (power 2) dies to Bot1's Lightning Bolt on T3. Bot1 accepts the "you may": Kresh gets 2 +1/+1 counters, 5/5 (CR 603.5, 122.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Kresh the Bloodbraided
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kresh the Bloodbraided.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Kresh the Bloodbraided.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Kresh the Bloodbraided.Power = 5
+Bot1.Battlefield.Kresh the Bloodbraided.Toughness = 5

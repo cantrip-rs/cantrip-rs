@@ -1,0 +1,8 @@
+{
+  "name": "Kresh the Bloodbraided",
+  "manaCost": "{2}{B}{R}{G}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power."
+}
