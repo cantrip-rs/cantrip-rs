@@ -1,0 +1,33 @@
+# King's Assassin's ability cannot target an untapped creature (Oracle text, CR 115.1): the refused activation leaves Bot1's untapped Llanowar Elves alive.
+[Bot1 Deck]
+King's Assassin
+Llanowar Elves
+Mox Jet
+Forest
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.King's Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.King's Assassin.Activate(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
