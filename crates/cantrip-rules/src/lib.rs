@@ -552,6 +552,8 @@ mod investigate_event_tests;
 #[cfg(test)]
 mod clash_tests;
 #[cfg(test)]
+mod villainous_tests;
+#[cfg(test)]
 mod vote_tests;
 #[cfg(test)]
 mod kinship_tests;
@@ -2993,12 +2995,12 @@ impl<'a> Cx<'a> {
         // CR 113.11: the part of it that would give the object an ability an effect says it can't have doesn't apply to it, now or
         // once that effect has ended; its other parts do.
         let kind = match kind {
-            EffectKind::AddKeywords(k) => match Keywords(k.0 & !layers::cant_have(&self.g.state, affected).0) {
+            EffectKind::AddKeywords(k) => match Keywords(k.0 & !self.banned_keywords(affected).0) {
                 given if given == k => kind,
                 Keywords(0) => return,
                 given => EffectKind::AddKeywords(given),
             },
-            EffectKind::HexproofFrom(_) if layers::cant_have(&self.g.state, affected).has(Keyword::Hexproof) => return,
+            EffectKind::HexproofFrom(_) if self.banned_keywords(affected).has(Keyword::Hexproof) => return,
             other => other,
         };
         // "During its controller's next turn" counts from the turn it begins in, which the core reads, never the card.
@@ -4149,6 +4151,11 @@ impl Cx<'_> {
             Some(e) if e.object == id => layers::CharsRef::Printed(&e.chars),
             _ => layers::source_chars_ref(self.g.cards, &self.g.state, &self.g.log, id),
         }
+    }
+
+    /// Every keyword something says `id` can't have (CR 113.11).
+    fn banned_keywords(&self, id: ObjectId) -> Keywords {
+        layers::banned_keywords(self.g.cards, &self.g.state, &self.g.log, id)
     }
 
     /// What a sacrifice or a destruction did (`LeftBattlefield`): the new objects it returned, and the permanents whose own
@@ -5430,7 +5437,7 @@ impl cantrip_api::Game for Cx<'_> {
         // doesn't apply, now or once that effect has ended. What it copies it copies, and layer 6 takes it (`layers::starting`).
         let given = Keywords(values.extra_keywords.0 & !copied.extra_keywords.0);
         if given.0 != 0 {
-            values.extra_keywords = Keywords(values.extra_keywords.0 & !(given.0 & layers::cant_have(&self.g.state, permanent).0));
+            values.extra_keywords = Keywords(values.extra_keywords.0 & !(given.0 & self.banned_keywords(permanent).0));
         }
         self.instruction(|cx| ops::become_copy(cx, source, permanent, values, duration), |_| true);
     }
@@ -5521,6 +5528,18 @@ impl cantrip_api::Game for Cx<'_> {
             _ => {}
         });
         votes
+    }
+
+    fn additional_villainous_choices(&self, player: PlayerId) -> u32 {
+        let mut additional = 0;
+        for opponent in self.s().apnap().filter(|&p| p != player) {
+            permissions::each_play_rule(self, self.cards(), opponent, |_, rule| {
+                if let PlayRule::OpponentsAdditionalVillainousChoices(n) = rule {
+                    additional += u32::from(*n);
+                }
+            });
+        }
+        additional
     }
 
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool) {

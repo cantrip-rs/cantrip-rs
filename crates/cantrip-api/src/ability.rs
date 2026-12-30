@@ -1730,6 +1730,12 @@ impl StaticDef {
         StaticDef { makes_world: true, ..self }
     }
 
+    /// What it affects loses these keyword abilities and can't have or gain them (CR 113.11): `StaticDef::cant_have`.
+    pub const fn cant_have(self, banned: Keywords) -> StaticDef {
+        assert!(matches!(self.layer, Layer::Ability), "what can't be had is taken in layer 6 (CR 613.1f)");
+        StaticDef { cant_have: banned, ..self }
+    }
+
     /// It affects objects anywhere, not only permanents (CR 611.3a).
     pub const fn everywhere(self) -> StaticDef {
         StaticDef { everywhere: true, ..self }
@@ -1803,6 +1809,12 @@ pub const fn fixed_mana_replacement(minimum: u32, source: crate::ManaReplacement
     ReplacementDef { hint, kind: ReplacementKind::ManaProduction,
         fixed_mana: Some(crate::FixedManaReplacement { minimum, source, mana, amount }),
         ..ReplacementDef::BLANK }
+}
+
+/// "As [a permanent] enters, it becomes ..." (CR 614.1c): a replacement effect on the entry `applies` says, which has the permanent enter
+/// as `what` says (`ReplacementDef::enters_as`).
+pub const fn enters_as_replacement(applies: ReplacementApplies, what: &'static crate::EntersAs, hint: &'static str) -> ReplacementDef {
+    ReplacementDef { hint, kind: ReplacementKind::ZoneChange, applies, enters_as: Some(what), ..ReplacementDef::BLANK }
 }
 
 impl ReplacementDef {

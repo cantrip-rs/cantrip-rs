@@ -120,6 +120,9 @@ pub struct Entering {
     /// The different colors of "as this enters, choose two colors" (CR 614.12a, 607.2d), read with `GameState::chosen_colors`
     /// (`cantrip_mechanics::effects::enters_choosing_two_colors`).
     pub chosen_colors: Option<ColorSet>,
+    /// The word each player chose as it enters, of the two its text offers them (CR 614.12a, 607.2f): Archangel of Strife's war or
+    /// peace (`cantrip_mechanics::choose::each_player_chooses_option_as_enters`).
+    pub chosen_players_options: Option<PlayersOptions>,
     /// The player chosen as it enters (CR 614.12a): True-Name Nemesis.
     pub chosen_player: Option<PlayerId>,
     /// The player chosen in secret as it enters (CR 614.12a), by the player it enters under: Guardian Archon
@@ -190,6 +193,10 @@ pub struct Entering {
     pub instead: Option<Zone>,
     /// What the effect putting it onto the battlefield says it is as it enters (CR 614.12, 613.1): `Game::put_onto_battlefield_as`.
     pub becomes: Option<Becomes>,
+    /// What a replacement effect says it becomes as it enters (CR 614.1c, 614.12, `ReplacementDef::enters_as`), over what
+    /// `becomes` says it is: Displaced Dinosaurs' "it becomes a 7/7 Dinosaur creature". Set by the engine as it applies that; a card
+    /// never reads or sets it.
+    pub also_becomes: Option<Becomes>,
     /// Its own "enters tapped / enters with / as it enters" replacements still to apply (`CardDef::enters` of the text it
     /// enters with: its face's, or that of what it enters as a copy of, CR 707.9a - one text, never both - with those of the texts
     /// that copy's exceptions add, `Copiable::with_text`: Flesh Duplicate's vanishing 3), set by the engine
@@ -233,6 +240,7 @@ impl Entering {
             chosen_subtype_pair: None,
             chosen_player_pair: None,
             chosen_colors: None,
+            chosen_players_options: None,
             chosen_player: None,
             secret_player: None,
             chosen_card: None,
@@ -255,6 +263,7 @@ impl Entering {
             haste_this_turn: false,
             instead: None,
             becomes: None,
+            also_becomes: None,
             own: None,
             melded: None,
             counters_if: None,
@@ -650,6 +659,12 @@ pub struct StaticDef {
     /// 704.5k); the layers refuse, in debug builds, a static ability that makes something a World without saying so, and
     /// the card table one that functions elsewhere than on the battlefield.
     pub makes_world: bool,
+    /// Its effect says that what it affects can't have these keyword abilities (CR 113.11, layer 6: "lose flying and can't have or
+    /// gain flying"): `cant_have`. The layers take them as it applies and after everything that applies later, whatever the
+    /// timestamps, and an effect of a spell or ability that would begin to give one meanwhile never does
+    /// (`Chars::cant_have`). A resolved effect says it with `EffectKind::CantHaveKeywords`. Only a card's own `statics` can say it:
+    /// `CardTable::new` refuses one that is granted.
+    pub cant_have: Keywords,
 }
 
 fn affects_nothing(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, _: &Chars) -> bool {
@@ -676,6 +691,7 @@ impl StaticDef {
             lingers_until_end_of_turn: false,
             sets_land_subtypes: false,
             makes_world: false,
+            cant_have: Keywords::of(&[]),
         };
 }
 
@@ -5057,6 +5073,10 @@ pub enum PlayRule {
     /// creature turned face down after the rule began is seen too. Face-down spells on the stack stay hidden (the rulings
     /// of Found Footage and Lumbering Laundry). Found Footage; Lumbering Laundry's activated ability grants it.
     LookAtFaceDown(fn(&dyn Query, &Asker, ObjectId) -> bool),
+    /// "If an opponent would face a villainous choice, they face that choice an additional time" (CR 701.55c): each
+    /// opponent of the permanent's controller faces one this many more times, whoever says to face it (The Valeyard).
+    /// `Game::additional_villainous_choices`.
+    OpponentsAdditionalVillainousChoices(u8),
     /// "As long as [condition], [rules]": the rules apply only while the condition holds, asked with the permanent as source
     /// and its controller. A Case's "Solved - [static ability]" means "As long as this Case is solved, [static ability]"
     /// (CR 702.169b): `cantrip_mechanics::solved::play_rules`.
@@ -7519,6 +7539,8 @@ impl CardTable {
             for ability in card.abilities.iter().chain(card.delayed) {
                 if let AbilityDef::Static(s) = ability {
                     assert!(s.layer >= Layer::Ability, "{}: a granted static ability applies in layer 6 or later (CR 613.1f)", card.name);
+                    // `layers::banned_keywords` looks for one among what cards print.
+                    assert!(s.cant_have.0 == 0, "{}: a static ability that says what can't be had is printed, never granted", card.name);
                 }
             }
             // `world::sync` looks for what can make a World on the battlefield and in the command zone.

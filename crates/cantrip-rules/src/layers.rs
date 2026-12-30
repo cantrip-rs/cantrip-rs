@@ -1171,6 +1171,17 @@ pub(crate) fn cant_have(state: &GameState, id: ObjectId) -> Keywords {
     })
 }
 
+/// Every keyword something says `id` can't have (CR 113.11): the effects on it (`cant_have`), and the static abilities that affect
+/// it (`StaticDef::cant_have`), as its characteristics are now. The characteristics are worked out only while a source of such an
+/// ability is there.
+pub(crate) fn banned_keywords(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId) -> Keywords {
+    let by_effects = cant_have(state, id);
+    if !(state.statics_seen && static_sources(cards, state).banning) {
+        return by_effects;
+    }
+    Keywords(by_effects.0 | chars(cards, state, log, id).cant_have.0)
+}
+
 /// Takes `lost` from an object (CR 113.10, 613.1f): losing hexproof loses every "hexproof from [quality]" too (CR 702.11e), and
 /// losing banding every special kind, whether or not it has ordinary banding (CR 702.22b).
 fn lose_keywords(cards: &CardTable, lost: Keywords, chars: &mut Chars) {
@@ -1944,6 +1955,7 @@ fn static_sources<'a>(cards: &CardTable, state: &'a GameState) -> std::cell::Ref
             }
         }
         made.lingering = made.list.iter().any(|&(source, _, _)| statics_of(cards, state, source).any(|st| st.lingers_until_end_of_turn));
+        made.banning = made.list.iter().any(|&(source, _, _)| statics_of(cards, state, source).any(|st| st.cant_have.0 != 0));
         made.retained_layers = 0;
         made.retained_loses_all = false;
         for e in &state.effects {
@@ -2084,6 +2096,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         name_and_cost: NameAndCost::PRINTED.with_no_cost(no_cost),
         lost_all: false,
         text_lost: false,
+        cant_have: Keywords::NONE,
     };
     changeling(&mut chars);
     devoid(&mut chars);
@@ -2247,6 +2260,10 @@ fn apply_static(st: &StaticDef, view: &View, source: ObjectId, id: ObjectId, cha
     // The World intervals are kept only where something can make a World (`world::sync`): one that does is marked so
     // (`StaticDef::makes_world`).
     debug_assert!(st.makes_world || !chars.supertypes.world || world, "{}: a static ability that makes a World is marked makes_world()", st.text);
+    // What it can't have (CR 113.11) `apply_raw` takes, now and after whatever applies later.
+    if st.cant_have.0 != 0 {
+        chars.cant_have = Keywords(chars.cant_have.0 | st.cant_have.for_effect().0);
+    }
 }
 
 /// Every static ability `source`'s card lists (`CardDef::statics`): those of the definition it has, then, for a merged
@@ -2942,9 +2959,10 @@ fn strippers_present(cards: &CardTable, state: &GameState) -> bool {
 fn apply_raw(view: &View, layer: Layer, o: &ObjCtx, entry: &GEntry, chars: &mut Chars) {
     if layer != Layer::Type {
         apply_written(view, layer, o, entry, chars);
-        // Nothing gives it what an effect says it can't have (CR 113.11).
-        if layer == Layer::Ability && o.cant_have.0 != 0 {
-            lose_keywords(view.cards, o.cant_have, chars);
+        // Nothing gives it what an effect says it can't have (CR 113.11), a resolved one or a static ability's.
+        let banned = Keywords(o.cant_have.0 | chars.cant_have.0);
+        if layer == Layer::Ability && banned.0 != 0 {
+            lose_keywords(view.cards, banned, chars);
         }
         return;
     }
@@ -3548,7 +3566,7 @@ fn fields(c: &Chars) -> [(&'static str, Field); 26] {
         ("colors", bits(c.colors.0.into())),
         ("power", Field::Number(c.power)),
         ("toughness", Field::Number(c.toughness)),
-        ("keywords", Field::Bits(vec![c.keywords.0 as u64, (c.keywords.0 >> 64) as u64])),
+        ("keywords", Field::Bits([c.keywords, c.cant_have].iter().flat_map(|k| [k.0 as u64, (k.0 >> 64) as u64]).collect())),
         ("protection", bits(c.protection.0.into())),
         // Each instance adds bits, and a moment that stands if it is the first (`SparedProtection`).
         ("protection sparing Auras", Field::Bits(c.protection_spared.bits())),
@@ -3746,6 +3764,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     // losses
     vary(&|c| c.lost_all = !c.lost_all);
     vary(&|c| c.text_lost = !c.text_lost);
+    vary(&|c| c.cant_have = Keywords::of(&[Keyword::Flying]));
     // the rest
     vary(&|c| c.spell = !c.spell);
     vary(&|c| c.corrupted = !c.corrupted);
@@ -5420,6 +5439,7 @@ mod tests {
             name_and_cost: NameAndCost::PRINTED,
             lost_all: false,
             text_lost: false,
+            cant_have: Keywords::NONE,
         };
         let grant = |t| effect(t, EffectKind::AddAbility(ability));
         let strip = |t| effect(t, EffectKind::LoseAllAbilities);

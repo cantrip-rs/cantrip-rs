@@ -128,6 +128,7 @@ mod tests {
                 name_and_cost: NameAndCost::PRINTED,
                 lost_all: false,
                 text_lost: false,
+                cant_have: Keywords::NONE,
             }
         }
 
