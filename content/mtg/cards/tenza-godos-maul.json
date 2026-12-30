@@ -1,0 +1,6 @@
+{
+  "name": "Tenza, Godo's Maul",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+1. As long as it's legendary, it gets an additional +2/+2. As long as it's red, it has trample.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)"
+}

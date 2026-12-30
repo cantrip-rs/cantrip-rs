@@ -1,0 +1,88 @@
+# Tenza, Godo's Maul, {3}: "Equipped creature gets +1/+1. As long as it's legendary, it gets an additional +2/+2. As long as
+# it's red, it has trample." (CR 613.4c, 613.1f.) Moved from creature to creature: Memnite (neither) is a 2/2, Goblin Piker
+# (red) a 3/2 with trample, Isamaru (legendary, white) a 5/5 without, and Kari Zev (legendary and red) a 4/6 with trample.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Memnite
+Goblin Piker
+Isamaru, Hound of Konda
+Kari Zev, Skyship Raider
+Tenza, Godo's Maul
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Kari Zev, Skyship Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Tenza, Godo's Maul.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tenza, Godo's Maul.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Tenza, Godo's Maul.Activate(Bot1.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Power = 3
+? Bot1.Battlefield.Goblin Piker.Toughness = 2
+? Bot1.Battlefield.Goblin Piker.Keywords = Trample
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tenza, Godo's Maul.Activate(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 5
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tenza, Godo's Maul.Activate(Bot1.Battlefield.Kari Zev, Skyship Raider)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Kari Zev, Skyship Raider.Power = 4
+Bot1.Battlefield.Kari Zev, Skyship Raider.Toughness = 6
+Bot1.Battlefield.Kari Zev, Skyship Raider.Keywords = FirstStrike; Menace; Trample
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
