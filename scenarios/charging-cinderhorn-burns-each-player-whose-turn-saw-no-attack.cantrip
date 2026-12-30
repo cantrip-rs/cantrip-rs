@@ -1,0 +1,37 @@
+# Charging Cinderhorn: "At the beginning of each player's end step, if no creatures attacked this turn, put a fury counter on
+# this creature. Then this creature deals damage equal to the number of fury counters on it to that player." Nobody attacks on
+# turn 1, so Bot1 is dealt 1, nor on turn 2, so Bot2 is dealt 2. On turn 3 Cinderhorn attacks for 4 and nothing triggers (CR
+# 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Charging Cinderhorn
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Charging Cinderhorn.Cast
+[T2 Bot2.Main1]
+? Bot1.Life = 19
+? Bot1.Battlefield.Charging Cinderhorn.Counters.Fury = 1
+[T3 Bot1.Main1]
+? Bot2.Life = 18
+? Bot1.Battlefield.Charging Cinderhorn.Counters.Fury = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Charging Cinderhorn > Bot2)
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 14
+Bot1.Battlefield.Charging Cinderhorn.Counters.Fury = 2
+Bot1.Battlefield.Charging Cinderhorn.Keywords = Haste
