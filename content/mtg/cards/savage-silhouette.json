@@ -1,0 +1,6 @@
+{
+  "name": "Savage Silhouette",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +2/+2 and has \"{1}{G}: Regenerate this creature.\""
+}
