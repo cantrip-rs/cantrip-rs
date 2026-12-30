@@ -113,7 +113,24 @@ pub fn copy_this_spell_for_each_time_cast<const NEW_TARGETS: bool>(g: &mut dyn G
 /// zone, of a commander they own, all of a player's commanders together, a cast later countered included (the rulings); a copy
 /// is not cast (CR 707.10). Fury Storm prints it, as do the other Commander storms and Henzie "Toolbox" Torre.
 pub fn times_cast_from_the_command_zone(q: &dyn Query, player: PlayerId) -> u32 {
-    let state = q.state();
-    let theirs = |spell: ObjectId| state.obj(spell).commander_id.is_some() && state.obj(spell).owner == player;
-    q.history().all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && theirs(c.spell))).count() as u32
+    casts_of_your_commander(q.state(), q.history(), player)
+}
+
+/// `times_cast_from_the_command_zone`, read from the state and its history, so that a static ability counts it too
+/// (`LayerQuery::history`): Commander's Insignia's +1/+1 for each, and The Swarmlord's counters.
+pub fn casts_of_your_commander(state: &GameState, history: History<'_>, player: PlayerId) -> u32 {
+    commander_casts(state, history, player, |commander| commander.owner == player)
+}
+
+/// "For each time [a player has] cast a commander from the command zone this game" (CR 903.8): every cast by `player`, from the
+/// command zone, of any commander, whoever owns it. Jeska, Thrice Reborn ("you") and Commander's Insight ("they") print it.
+pub fn times_cast_a_commander_from_the_command_zone(q: &dyn Query, player: PlayerId) -> u32 {
+    commander_casts(q.state(), q.history(), player, |_| true)
+}
+
+/// The casts by `player` from the command zone (CR 903.8) of a commander `counts` takes. A spell countered later was cast all the
+/// same, and a copy was not (CR 707.10).
+fn commander_casts(state: &GameState, history: History<'_>, player: PlayerId, counts: impl Fn(&Obj) -> bool) -> u32 {
+    let commander = |spell: ObjectId| state.obj(spell).commander_id.is_some() && counts(state.obj(spell));
+    history.all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && commander(c.spell))).count() as u32
 }

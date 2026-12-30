@@ -37,6 +37,7 @@ pub mod companion;
 pub mod compleated;
 pub mod conspire;
 pub mod convert;
+pub mod convoke;
 pub mod copy;
 pub mod counters;
 pub mod cumulative_upkeep;
