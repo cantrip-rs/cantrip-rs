@@ -1,0 +1,68 @@
+# "As long as this creature is attacking": Siege Behemoth stays home while Grizzly Bears attacks, so the blocked Bears deals its damage to the
+# blocker and nobody is asked. Hexproof: Bot2 may not aim Lightning Bolt at the Behemoth, but may at the Bears.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox x2
+Siege Behemoth
+Grizzly Bears
+Forest
+Gleemox
+Forest x12
+
+[Bot2 Deck]
+Wall of Air
+Gleemox x4
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Siege Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Wall of Air.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+Bot2.Block(Wall of Air > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Wall of Air.Damage = 2
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Siege Behemoth)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Siege Behemoth.Power = 7
