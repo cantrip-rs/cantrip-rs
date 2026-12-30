@@ -1,0 +1,36 @@
+# Mysterious Tome: its {2} ability draws one card and transforms it. Hand arithmetic: after turn 1 Bot1 holds three Mountains.
+# Turn 3's draw makes four, and the Tome's activation draws one more (five) before the turn 5 draw makes six.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mysterious Tome
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mysterious Tome.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mysterious Tome.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Chilling Chronicle.Tapped = false
+Bot1.Battlefield.Mysterious Tome = (absent)
+Bot1.Hand.Count = 6
