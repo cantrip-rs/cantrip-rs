@@ -1,0 +1,23 @@
+# Words of Wisdom in a two-player game: Bot1 draws two cards and the one opponent, Bot2, draws one. Bot1 library 5 to 3; Bot2 13 to 12.
+
+[Bot1 Deck]
+Mox Sapphire
+Words of Wisdom
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Words of Wisdom.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Words of Wisdom
+Bot1.Library.Count = 3
+Bot2.Library.Count = 12

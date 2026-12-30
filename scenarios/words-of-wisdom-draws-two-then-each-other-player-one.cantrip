@@ -1,0 +1,29 @@
+# Words of Wisdom in a game of three: the first player draws on turn 1 (CR 103.8c), so Bot1 library 12 to 4 to 2 after Words draws two;
+# each opponent's library goes from 13 to 12 (seven-card opening hands from Island x20).
+
+[Bot1 Deck]
+Mox Sapphire
+Words of Wisdom
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Words of Wisdom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Graveyard = Words of Wisdom
+Bot1.Library.Count = 2
+Bot2.Library.Count = 12
+Bot3.Library.Count = 12
