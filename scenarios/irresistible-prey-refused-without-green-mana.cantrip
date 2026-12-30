@@ -1,0 +1,38 @@
+# Irresistible Prey costs {G}: with one black mana in the pool it is refused (Mana: short), and cast once Mox Emerald adds green
+# (CR 601.2f-h).
+
+[Bot1 Deck]
+Memnite
+Irresistible Prey
+Mox Emerald
+Mox Jet
+Island x8
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Irresistible Prey.Cast(Bot1.Battlefield.Memnite#1; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Irresistible Prey.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Irresistible Prey
+Bot1.Library.Count = 3

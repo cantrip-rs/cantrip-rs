@@ -1,0 +1,6 @@
+{
+  "name": "Irresistible Prey",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature must be blocked this turn if able.\nDraw a card."
+}
