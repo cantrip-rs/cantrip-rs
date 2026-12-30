@@ -1,0 +1,60 @@
+# Barbed-Back Wurm's {B} ability gives its green blocker -1/-1. Bot2's Cathedral Acolyte (1/2) is blocking the Wurm on turn 5: after the
+# ability resolves it is 0/1, still alive (not -1/0 or dead). It is then dealt the Wurm's 4 combat damage, but the check is made first.
+
+[Bot1 Deck]
+Plains
+Swamp
+Black Lotus
+Barbed-Back Wurm
+Plains x10
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Forest
+Cathedral Acolyte
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Barbed-Back Wurm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Cathedral Acolyte.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Barbed-Back Wurm > Bot2)
+Bot2.Block(Cathedral Acolyte > Barbed-Back Wurm)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Barbed-Back Wurm.Activate(Bot2.Battlefield.Cathedral Acolyte)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Cathedral Acolyte.Power = 0
+? Bot2.Battlefield.Cathedral Acolyte.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Cathedral Acolyte.Toughness = 1
+Bot2.Battlefield.Cathedral Acolyte.Power = 0

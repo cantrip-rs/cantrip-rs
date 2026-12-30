@@ -1,0 +1,55 @@
+# Barbed-Back Wurm ({B}: target green creature blocking this creature gets -1/-1) kills Bot2's Llanowar Elves, a 1/1 green creature blocking the Wurm on
+# turn 5. Black Lotus paid for the Wurm on turn 3, and Swamp is untapped on turn 5 to pay {B}.
+
+[Bot1 Deck]
+Plains
+Swamp
+Black Lotus
+Barbed-Back Wurm
+Plains x10
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Barbed-Back Wurm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Barbed-Back Wurm > Bot2)
+Bot2.Block(Llanowar Elves > Barbed-Back Wurm)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Barbed-Back Wurm.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Llanowar Elves
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
