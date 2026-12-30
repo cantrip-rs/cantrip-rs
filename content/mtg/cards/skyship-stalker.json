@@ -1,0 +1,11 @@
+{
+  "name": "Skyship Stalker",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Cat Dragon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{R}: This creature gets +1/+0 until end of turn.\n{R}: This creature gains first strike until end of turn.\n{R}: This creature gains haste until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
