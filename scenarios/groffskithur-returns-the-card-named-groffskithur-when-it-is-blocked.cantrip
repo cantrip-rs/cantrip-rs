@@ -1,0 +1,68 @@
+# Groffskithur: "Whenever this creature becomes blocked, you may return target card named Groffskithur from your graveyard to your hand."
+# Careful Study puts two cards named Groffskithur into Bot1's graveyard and one into Bot2's. Bot1's third Groffskithur attacks on turn 5
+# and Memnite blocks it. Careful Study, a card of another name, and Bot2's Groffskithur are refused; Bot1 returns one of its own.
+
+[Bot1 Deck]
+Island
+Careful Study
+Groffskithur
+Groffskithur
+Groffskithur
+Forest
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island
+Careful Study
+Groffskithur
+Memnite
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Groffskithur#1; Groffskithur#2)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Groffskithur; Plains)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Groffskithur.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Groffskithur > Bot2)
+Bot2.Block(Memnite > Groffskithur)
+! Bot1.Target(Bot1.Graveyard.Careful Study)
+! Bot1.Target(Bot2.Graveyard.Groffskithur)
+Bot1.Target(Bot1.Graveyard.Groffskithur#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Island; Island; Island; Groffskithur
+Bot1.Graveyard = Black Lotus; Careful Study; Groffskithur
+Bot1.Battlefield.Groffskithur.Power = 3
+Bot2.Graveyard.Count = 4
