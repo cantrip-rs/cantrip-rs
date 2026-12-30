@@ -1,0 +1,72 @@
+# Seal of the Guildpact with Red and White chosen, the same color refused twice. Warleader's Helix ({2}{R}{W}), both colors,
+# costs {R}{W} and Hill Giant ({3}{R}), one of them, {2}{R} (CR 601.2f): each payment leaves the pool empty. Divination
+# ({2}{U}) is neither and still takes three. The Seal does nothing for Bot2, whose Hill Giant three Mountains can't pay for.
+
+[Bot1 Deck]
+Gleemox x5
+Seal of the Guildpact
+Warleader's Helix
+Hill Giant
+Divination
+Island x12
+
+[Bot2 Deck]
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Seal of the Guildpact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+! Bot1.Colors(Red)
+Bot1.Colors(White)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Warleader's Helix.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+! Bot2.Hand.Hill Giant.Cast(Mana: short)
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Seal of the Guildpact.ChosenColors = White; Red
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Life = 24
+Bot2.Life = 16

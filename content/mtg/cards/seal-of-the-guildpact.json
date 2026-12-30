@@ -1,0 +1,6 @@
+{
+  "name": "Seal of the Guildpact",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "As this artifact enters, choose two colors.\nEach spell you cast costs {1} less to cast for each of the chosen colors it is."
+}
