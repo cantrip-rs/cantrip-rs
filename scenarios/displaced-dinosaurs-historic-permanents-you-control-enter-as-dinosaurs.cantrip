@@ -1,0 +1,79 @@
+# Displaced Dinosaurs: a legendary creature, an artifact and a Saga Bot1 controls enter as 7/7 Dinosaur creatures with their other types;
+# Raging Goblin, which is none of the three, does not, and neither does Bot2's Mox Pearl. The Gleemoxes were there before.
+
+[Variant]
+Bot1: hand 17; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Deck]
+Gleemox x12
+Displaced Dinosaurs
+Isamaru, Hound of Konda
+Mox Pearl
+History of Benalia
+Raging Goblin
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Displaced Dinosaurs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.History of Benalia.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Types = Artifact; Creature
+? Bot1.Battlefield.Mox Pearl.Subtypes = Dinosaur
+? Bot1.Battlefield.Mox Pearl.Power = 7
+? Bot1.Battlefield.Mox Pearl.Toughness = 7
+? Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dinosaur; Dog
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 7
+? Bot1.Battlefield.History of Benalia.Types = Enchantment; Creature
+? Bot1.Battlefield.History of Benalia.Subtypes = Dinosaur; Saga
+? Bot1.Battlefield.History of Benalia.Toughness = 7
+? Bot1.Battlefield.Raging Goblin.Power = 1
+? Bot1.Battlefield.Raging Goblin.Subtypes = Berserker; Goblin
+? Bot1.Battlefield.Gleemox#1.Types = Artifact
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot2.Battlefield.Mox Pearl.Types = Artifact
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Mox Pearl.Types = Artifact
