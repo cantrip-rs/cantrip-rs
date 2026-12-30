@@ -1,0 +1,49 @@
+# Provoke on Bot2's tapped Grizzly Bears: the creature is untapped and must block this turn if able (CR 509.1c, 701.26b). Bot2 refuses to declare no blockers, and the Bears block Bot1's attacking Memnite.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Memnite
+Provoke
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Provoke.Cast(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Memnite)
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Grizzly Bears.Tapped = false
