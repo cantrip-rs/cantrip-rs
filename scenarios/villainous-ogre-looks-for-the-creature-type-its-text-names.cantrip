@@ -1,0 +1,43 @@
+# Artificial Evolution changes Demon to Elf in Villainous Ogre's text (CR 612.2): with Llanowar Elves the ability is refused before the change
+# and is there after it.
+
+[Bot1 Deck]
+Black Lotus
+Villainous Ogre
+Mox Emerald
+Llanowar Elves
+Mox Sapphire
+Artificial Evolution
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Villainous Ogre.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Villainous Ogre.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Villainous Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Demon)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Villainous Ogre.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0

@@ -1,0 +1,36 @@
+# Universal Automaton is every creature type, a Demon too, but Bot2 controls it: Villainous Ogre has no regeneration for Bot1, and Shock
+# destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Villainous Ogre
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Universal Automaton
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Villainous Ogre.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Villainous Ogre)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Villainous Ogre.Activate
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Villainous Ogre = (absent)
