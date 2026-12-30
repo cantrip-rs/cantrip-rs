@@ -1,0 +1,49 @@
+# Paranoid Parish-Blade (3/2 printed) with four card types in Bot1's graveyard: +1/+0 and first strike, 4/2 first strike. Cast on turn 7 for {2}{W}.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Plains
+Forest
+Paranoid Parish-Blade
+Plains
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Paranoid Parish-Blade.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Paranoid Parish-Blade.Power = 4
+Bot1.Battlefield.Paranoid Parish-Blade.Toughness = 2
+Bot1.Battlefield.Paranoid Parish-Blade.Keywords = FirstStrike
+Bot1.Graveyard.Count = 6
