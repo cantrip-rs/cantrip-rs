@@ -1,0 +1,69 @@
+# Reaper of Flight Moonsilver with three card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune; creature:
+# Ornithopters). No land is discarded, so there is no delirium and the sacrifice ability cannot be activated: it is refused, and the
+# Reaper stays 3/3 with both Memnites on the battlefield.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Memnite
+Memnite
+Plains
+Plains
+Plains
+Plains
+Reaper of Flight Moonsilver
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Reaper of Flight Moonsilver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reaper of Flight Moonsilver.Power = 3
+! Bot1.Battlefield.Reaper of Flight Moonsilver.Activate
+? Bot1.Battlefield.Memnite#1.Power = 1
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Reaper of Flight Moonsilver.Power = 3
+Bot1.Battlefield.Reaper of Flight Moonsilver.Toughness = 3
+Bot1.Battlefield.Memnite#1.Power = 1

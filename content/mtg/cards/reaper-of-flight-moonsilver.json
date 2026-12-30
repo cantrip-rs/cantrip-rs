@@ -1,0 +1,11 @@
+{
+  "name": "Reaper of Flight Moonsilver",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nDelirium — Sacrifice another creature: This creature gets +2/+1 until end of turn. Activate only if there are four or more card types among cards in your graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}
