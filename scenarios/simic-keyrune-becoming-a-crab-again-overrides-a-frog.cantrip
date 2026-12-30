@@ -1,0 +1,58 @@
+# Bot1 activates the Keyrune twice. Between the two, Bot1's Turn to Frog makes it a blue 1/1 Frog without abilities (CR
+# 613.7). The second ability, already on the stack, then sets 2/3, green and blue, and Crab in place of Frog (CR
+# 205.1b), with hexproof again.
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Bot1 Deck]
+Simic Keyrune
+Turn to Frog
+Gleemox x9
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Simic Keyrune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Simic Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Simic Keyrune.Activate(Ability: becomes)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Turn to Frog.Cast(Bot1.Battlefield.Simic Keyrune)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Simic Keyrune.Subtypes = Frog
+? Bot1.Battlefield.Simic Keyrune.Power = 1
+? Bot1.Battlefield.Simic Keyrune.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Simic Keyrune.Subtypes = Crab
+Bot1.Battlefield.Simic Keyrune.Power = 2
+Bot1.Battlefield.Simic Keyrune.Toughness = 3
+Bot1.Battlefield.Simic Keyrune.Colors = Blue; Green
+Bot1.Battlefield.Simic Keyrune.Keywords = Hexproof
