@@ -1,0 +1,39 @@
+# Sling-Gang Lieutenant: "When this creature enters, create two 1/1 red Goblin creature tokens." and "Sacrifice a Goblin: Target player
+# loses 1 life and you gain 1 life." Bot1 casts the Lieutenant on turn 1 with Black Lotus and a Swamp (four mana). Its entry makes two
+# Goblin tokens. Bot1 then sacrifices one token to drain Bot2 once: Bot1 gains 1 (20 to 21) and Bot2 loses 1 (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Sling-Gang Lieutenant
+Swamp x2
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Sling-Gang Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Sling-Gang Lieutenant.Activate(Bot2)
+Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Stack.Count = 0

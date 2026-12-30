@@ -1,0 +1,42 @@
+# Sling-Gang Lieutenant: "Sacrifice a Goblin: Target player loses 1 life and you gain 1 life." The Lieutenant is a Goblin, so it may
+# sacrifice itself. After its entry, Bot1 sacrifices a Goblin token (drain once: 20 to 21, 20 to 19), then activates the Lieutenant
+# again, sacrificing the Lieutenant itself (drain again: 21 to 22, 19 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Sling-Gang Lieutenant
+Swamp x2
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Sling-Gang Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Sling-Gang Lieutenant.Activate(Bot2)
+Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Sling-Gang Lieutenant.Activate(Bot2)
+Bot1.Choose(Sling-Gang Lieutenant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Stack.Count = 0

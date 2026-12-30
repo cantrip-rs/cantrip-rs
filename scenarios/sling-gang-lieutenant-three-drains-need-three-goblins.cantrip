@@ -1,0 +1,49 @@
+# Sling-Gang Lieutenant makes two Goblin tokens and is itself a Goblin, so there are three Goblins to sacrifice. Bot1 drains three times:
+# sacrifice a token (20 to 21, 20 to 19), sacrifice the other token (21 to 22, 19 to 18), then sacrifice the Lieutenant itself (22 to 23,
+# 18 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Sling-Gang Lieutenant
+Swamp x2
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Sling-Gang Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+# Battlefield after the Lieutenant resolves: Swamp, the Lieutenant, two tokens = 4 (the Lotus was sacrificed). Three tokens would give 5.
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Sling-Gang Lieutenant.Activate(Bot2)
+Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Sling-Gang Lieutenant.Activate(Bot2)
+Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Battlefield.Sling-Gang Lieutenant.Activate(Bot2)
+Bot1.Choose(Sling-Gang Lieutenant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Stack.Count = 0
