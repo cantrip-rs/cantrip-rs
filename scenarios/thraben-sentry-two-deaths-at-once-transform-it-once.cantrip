@@ -1,0 +1,52 @@
+# Two of Bot1's Memnites die in the same combat and Thraben Sentry triggers for each. The first to resolve transforms it. The
+# second does not turn it back: it has transformed since that ability was put on the stack (CR 701.27g, ruling). On turn 5 the 5/4
+# Militia tramples over a Memnite for 4, and attacking taps it, as it has no vigilance.
+
+[Bot1 Deck]
+Gleemox x4
+Thraben Sentry
+Memnite x2
+Mountain x25
+
+[Bot2 Deck]
+Memnite x3
+Island x4
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Thraben Sentry.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1; Memnite#2 > Bot2)
+Bot2.Block(Memnite#1 > Memnite#1; Memnite#2 > Memnite#2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Memnite; Memnite
+? Bot1.Battlefield.Thraben Militia.Power = 5
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Thraben Militia > Bot2)
+Bot2.Block(Memnite > Thraben Militia)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Thraben Militia.Power = 5
+Bot2.Life = 16
+Bot1.Battlefield.Thraben Militia.Tapped = true
