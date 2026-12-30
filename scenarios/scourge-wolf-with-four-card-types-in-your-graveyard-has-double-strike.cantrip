@@ -1,0 +1,48 @@
+# Scourge Wolf (RR) with delirium (CR 207.2c, 702.4): four card types in Bot1's graveyard via Black Lotus, Wheel of Fortune, Ornithopter and Islands. The Wolf is cast on turn 7 with two Mountains: 2/2, first strike printed, double strike from delirium.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Mountain
+Mountain
+Scourge Wolf
+Mountain
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scourge Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scourge Wolf.Power = 2
+Bot1.Battlefield.Scourge Wolf.Toughness = 2
+Bot1.Battlefield.Scourge Wolf.Keywords = DoubleStrike; FirstStrike
+Bot1.Graveyard.Count = 6
