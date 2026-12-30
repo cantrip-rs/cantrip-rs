@@ -1,0 +1,43 @@
+# "You may": Bot1 puts no creature onto the battlefield, though Llanowar Elves is among the seven. All seven go to the bottom, so
+# the eighth card, a Swamp, is on top.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sol Ring
+Black Lotus
+Turntimber Symbiosis
+Island
+Llanowar Elves
+Island x6
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turntimber Symbiosis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Hand = Island
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 28

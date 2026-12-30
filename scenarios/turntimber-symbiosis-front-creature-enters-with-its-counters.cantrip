@@ -1,0 +1,55 @@
+# The counters are on the creature as it enters (CR 614.1c), not put on it afterwards: Llanowar Elves enters with power 4, so
+# Elemental Bond ("a creature you control with power 3 or greater enters") draws Bot1 a card.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sol Ring
+Elemental Bond
+Black Lotus
+Turntimber Symbiosis
+Forest
+Llanowar Elves
+Swamp x6
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elemental Bond.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turntimber Symbiosis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 3
+Bot1.Hand = Mountain

@@ -1,0 +1,40 @@
+# Turntimber Symbiosis ({4}{G}{G}{G}, paid with Sol Ring, Mox Emerald, Mox Jet and Black Lotus) looks at the top seven cards. Llanowar Elves
+# is the seventh card of the library, so it is seen and can be chosen; it enters with three +1/+1 counters and is a 4/4.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sol Ring
+Black Lotus
+Turntimber Symbiosis
+Island
+Island x6
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turntimber Symbiosis.Cast
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Llanowar Elves.Power = 4
+Bot1.Battlefield.Llanowar Elves.Toughness = 4
+Bot1.Battlefield.Llanowar Elves.Tapped = false

@@ -1,0 +1,28 @@
+# Turntimber, Serpentine Wood is played from hand as a land on turn 1. Paying 3 life keeps it untapped (Bot1 goes 20 to 17), and its
+# {T} ability adds {G}, which casts Llanowar Elves in the same main phase.
+
+[Bot1 Deck]
+Turntimber Symbiosis
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Turntimber Symbiosis.Play(Ability: back face)
+Bot1.PayCost
+Bot1.Battlefield.Turntimber, Serpentine Wood.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Stack.Count = 0
