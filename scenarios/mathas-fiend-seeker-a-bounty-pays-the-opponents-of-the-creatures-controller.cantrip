@@ -1,0 +1,73 @@
+# Three players. At Bot1's end step Mathas puts a bounty counter on Bot2's Memnite; Bot1's own creature is no target. When the Memnite
+# dies its ability is controlled by Bot2 (CR 603.3a), so each opponent of Bot2, Bot1 and Bot3, draws a card and gains 2 life. Bot3's
+# Ornithopter without a counter gives nothing.
+
+[Bot1 Deck]
+Gleemox x5
+Mathas, Fiend Seeker
+Shock
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Mathas, Fiend Seeker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.End]
+? Bot1.Battlefield.Mathas, Fiend Seeker.Keywords = Menace
+! Bot1.Target(Mathas, Fiend Seeker)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.Counters.Bounty = 1
+[T5 Bot2.Main1]
+? Bot1.Hand.Count = 3
+? Bot3.Hand.Count = 7
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 22
+? Bot3.Life = 22
+? Bot1.Hand.Count = 3
+? Bot3.Hand.Count = 8
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot2.Life = 20
+Bot3.Life = 22
