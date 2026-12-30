@@ -432,6 +432,18 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives cascade while four or more card types are among cards in its controller's graveyard, and the synthetic graveyards hold only creature cards; its scenarios show cascade with four types and none with three",
     ),
     (
+        "Colossal Rattlewurm",
+        "its effect gives it flash while its controller controls a Desert, and the synthetic boards hold none; its scenarios show flash with a Desert, on the stack and on the battlefield, and none without one",
+    ),
+    (
+        "Crashing Tide",
+        "its effect gives it flash on the stack while its controller controls a Merfolk, and the synthetic boards hold none; its scenarios show what looks for a spell with flash finding it with a Merfolk",
+    ),
+    (
+        "Take for a Ride",
+        "its effect gives it flash on the stack while its controller has committed a crime this turn, and the synthetic histories hold none; its scenarios show what looks for a spell with flash finding it after a crime and not before",
+    ),
+    (
         "Meatsqueak, Hoard Lord",
         "its effect counts every full seven Foods its controller controls, and the synthetic boards hold no Food; its scenarios show nothing for six Foods, +3/+3 for seven and +6/+6 for fourteen",
     ),

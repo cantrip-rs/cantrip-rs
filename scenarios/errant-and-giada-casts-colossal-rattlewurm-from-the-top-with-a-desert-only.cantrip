@@ -1,0 +1,45 @@
+# Errant and Giada: "spells with flash or flying": Colossal Rattlewurm on top of the library, a spell that would have flash only
+# as long as its caster controls a Desert (CR 113.6e, 601.3e), is refused without one and cast from there with one.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Errant and Giada
+Desert
+Island
+Colossal Rattlewurm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Errant and Giada.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Colossal Rattlewurm
+! Bot1.Library.Colossal Rattlewurm.Cast
+Bot1.Hand.Desert.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Library.Colossal Rattlewurm.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Colossal Rattlewurm.Keywords = Flash; Trample
