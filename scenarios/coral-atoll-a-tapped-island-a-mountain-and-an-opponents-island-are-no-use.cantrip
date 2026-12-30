@@ -1,0 +1,30 @@
+# Only an untapped Island its controller controls can be returned: Bot1 has a tapped Island and an untapped Mountain and
+# Bot2 an untapped Island, so Coral Atoll is sacrificed without a question.
+
+[Bot1 Deck]
+Island
+Mountain
+Coral Atoll
+Mountain x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Coral Atoll.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Island; Mountain
+Bot1.Graveyard = Coral Atoll
+Bot2.Battlefield = Island
