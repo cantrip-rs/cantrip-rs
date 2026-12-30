@@ -1,0 +1,63 @@
+# The Dalek Emperor with two Daleks of Bot1's costs {3}{B}{R}: five mana pays for it exactly (CR 702.41a). Cult of Skaro, cast this turn, may attack at once; the Emperor
+# itself, no other Dalek, may not. At the beginning of combat Bot2 chooses to sacrifice a creature: the Ornithopter goes, and no Dalek is made.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dalek Squadron
+Cult of Skaro
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Mountain
+The Dalek Emperor
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Dalek Squadron.Cast(Ability: Without paying)
+Bot1.Hand.Cult of Skaro.Cast(Ability: Without paying)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.The Dalek Emperor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(You sacrifice a creature)
+? Bot2.Battlefield =
+[T1 Bot1.Attackers]
+! Bot1.Attack(The Dalek Emperor > Bot2)
+Bot1.Attack(Cult of Skaro > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cult of Skaro.Keywords = Haste
+Bot1.Battlefield.The Dalek Emperor.Keywords = (absent)
+Bot2.Graveyard = Ornithopter
