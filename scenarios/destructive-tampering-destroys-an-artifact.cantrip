@@ -1,0 +1,34 @@
+# Destructive Tampering's first mode destroys Bot2's Mox Pearl, an artifact (Oracle text: choose one).
+[Bot1 Deck]
+Destructive Tampering
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Forest
+Forest
+Mountain x20
+[Bot2 Deck]
+Mox Pearl
+Forest x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Destructive Tampering.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot2.Life = 20

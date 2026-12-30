@@ -1,0 +1,6 @@
+{
+  "name": "Destructive Tampering",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Destroy target artifact.\n• Creatures without flying can't block this turn."
+}
