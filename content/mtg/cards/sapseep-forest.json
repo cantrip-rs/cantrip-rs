@@ -1,0 +1,5 @@
+{
+  "name": "Sapseep Forest",
+  "type": "Land — Forest",
+  "oracleText": "({T}: Add {G}.)\nThis land enters tapped.\n{G}, {T}: You gain 1 life. Activate only if you control two or more green permanents."
+}
