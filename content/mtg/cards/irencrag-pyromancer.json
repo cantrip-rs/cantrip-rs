@@ -1,0 +1,8 @@
+{
+  "name": "Irencrag Pyromancer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Whenever you draw your second card each turn, this creature deals 3 damage to any target."
+}

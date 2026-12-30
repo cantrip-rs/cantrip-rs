@@ -1,0 +1,42 @@
+# CR 608.2h. With the trigger on the stack Swords to Plowshares exiles the Pyromancer; it still deals 3 damage, as it last
+# existed.
+
+[Bot1 Deck]
+Black Lotus
+Irencrag Pyromancer
+Ancestral Recall
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Irencrag Pyromancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Irencrag Pyromancer)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Irencrag Pyromancer
+Bot2.Life = 17
