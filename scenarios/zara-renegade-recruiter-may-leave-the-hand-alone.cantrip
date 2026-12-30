@@ -1,0 +1,43 @@
+# Bot1 may put no card onto the battlefield, though Grizzly Bears could go. Bot2's Memnite can't block Zara, flying.
+
+[Bot1 Deck]
+Gleemox x5
+Zara, Renegade Recruiter
+Island x12
+
+[Bot2 Deck]
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Zara, Renegade Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zara, Renegade Recruiter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+! Bot2.Block(Memnite > Zara, Renegade Recruiter)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot2.Hand.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears = (absent)
