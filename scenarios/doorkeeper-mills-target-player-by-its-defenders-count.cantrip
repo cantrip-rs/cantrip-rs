@@ -1,0 +1,39 @@
+# "{2}{U}, {T}: Target player mills X cards, where X is the number of creatures you control with defender": Doorkeeper (0/4,
+# Defender) is the only defender Bot1 controls, so X is 1 and Bot2 mills one card (CR 701.17a, 608.2h). Bot2 draws on turns 2
+# and 4, leaving 10 cards in its library.
+
+[Bot1 Deck]
+Doorkeeper
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Doorkeeper.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Doorkeeper.Activate(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot2.Library.Count = 10
+Bot2.Life = 20

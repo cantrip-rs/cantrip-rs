@@ -1,0 +1,44 @@
+# X counts only the creatures the activating player controls with defender (CR 701.17a, 608.2h). Bot2 has its own Doorkeeper
+# (a defender) in play, which does not count: Bot1's Doorkeeper activated against Bot2 mills exactly one card, not two.
+# Bot2 draws on turns 2 and 4 from a 21-card library, leaving 11 cards after the mill.
+
+[Bot1 Deck]
+Doorkeeper
+Island x20
+
+[Bot2 Deck]
+Doorkeeper
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Doorkeeper.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Doorkeeper.Cast
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Doorkeeper.Activate(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot2.Library.Count = 11
+Bot2.Battlefield.Doorkeeper.Tapped = false
