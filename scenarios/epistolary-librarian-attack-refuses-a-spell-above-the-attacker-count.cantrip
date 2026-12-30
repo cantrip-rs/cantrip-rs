@@ -1,0 +1,44 @@
+# Epistolary Librarian: X is the number of attacking creatures, so with the Librarian attacking alone X is 1. Grizzly Bears (mana value 2)
+# is not offered and cannot be chosen; Sol Ring (mana value 1) is, and it is the one cast for nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Epistolary Librarian
+Grizzly Bears
+Sol Ring
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Epistolary Librarian.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Epistolary Librarian > Bot2)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Sol Ring)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Hand = Grizzly Bears; Plains
+Stack.Count = 0
