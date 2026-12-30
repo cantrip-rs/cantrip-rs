@@ -1,0 +1,41 @@
+# Mystic Melting's target is an artifact or enchantment: Bot2's Forest is refused, and the Mox Pearl it could not target stays (Oracle text, CR 115.1).
+[Bot1 Deck]
+Mystic Melting
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Forest
+Forest
+Shock
+Lightning Bolt
+Swamp x20
+[Bot2 Deck]
+Mox Pearl
+Forest x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Mystic Melting.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Mystic Melting.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot2.Battlefield.Forest.Tapped = false

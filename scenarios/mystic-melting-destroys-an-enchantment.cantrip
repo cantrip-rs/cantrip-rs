@@ -1,0 +1,55 @@
+# Mystic Melting destroys Bot2's Pacifism, an enchantment, on the Llanowar Elves it enchants (Oracle text: destroy target artifact or enchantment).
+[Bot1 Deck]
+Mystic Melting
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Plains
+Pacifism
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mystic Melting.Cast(Bot2.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Pacifism
+Bot1.Graveyard = Mystic Melting
