@@ -1,0 +1,8 @@
+{
+  "name": "Phantom General",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Spirit Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Creature tokens you control get +1/+1."
+}
