@@ -1,0 +1,6 @@
+{
+  "name": "Bonder's Ornament",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add one mana of any color.\n{4}, {T}: Each player who controls a permanent named Bonder's Ornament draws a card."
+}
