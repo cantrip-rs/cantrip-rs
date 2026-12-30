@@ -1,0 +1,58 @@
+# Nova Flame with X = 0 ({2}{R}{R}): no counters go on Memnite, so it deals damage equal to its own power, 1 (CR 120.1).
+# That kills Savannah Lions (2/1) but not Silvercoat Lion (2/2), which shows the damage is 1 and not 2. Memnite stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Nova Flame
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Silvercoat Lion
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Silvercoat Lion.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Nova Flame.Cast(X: 0; Bot1.Battlefield.Memnite)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Silvercoat Lion.Power = 2
+Bot2.Graveyard = Savannah Lions
