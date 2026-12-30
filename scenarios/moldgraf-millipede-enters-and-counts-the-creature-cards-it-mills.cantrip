@@ -1,0 +1,43 @@
+# Moldgraf Millipede ({4}{G}): on entering, mill three cards, then a +1/+1 counter for each creature card in your graveyard
+# (CR 701.17a, 122.1). The library is all Memnite, so the three milled cards are creatures and the Millipede becomes a 5/5.
+# Black Lotus gives three green mana; Mox Pearl and Mox Ruby pay the other two.
+
+[Bot1 Deck]
+Moldgraf Millipede
+Black Lotus
+Mox Pearl
+Mox Ruby
+Forest
+Forest
+Forest
+Memnite x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Moldgraf Millipede.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+? Bot1.Battlefield.Moldgraf Millipede.Power = 5
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Moldgraf Millipede.Power = 5
+Bot1.Battlefield.Moldgraf Millipede.Toughness = 5
+Bot1.Graveyard.Count = 4
