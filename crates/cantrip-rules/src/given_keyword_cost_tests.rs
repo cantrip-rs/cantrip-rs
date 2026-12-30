@@ -48,11 +48,23 @@ static CHEAPER: CardDef = CardDef {
     name: "Given Blitz Test Cheaper",
     types: TypeSet::of(&[CardType::Artifact]),
     cost_changes: &[|q, _, _, costed, _| match costed {
-        Costed::Spell(spell) if q.casting_for(spell, WayKind::Blitz) => CostDelta::less(1),
+        Costed::Spell(spell) if q.casting_for(spell, WayKind::Blitz) => CostDelta::less_of_keyword(1),
         _ => CostDelta::NONE,
     }],
     ..CardDef::BLANK
 };
+
+/// "Blitz costs you pay cost {4} less", "creature spells cost {1} more to cast" and "creature spells cost {1} less to cast".
+static MUCH_CHEAPER: CardDef = CardDef {
+    name: "Given Blitz Test Much Cheaper",
+    cost_changes: &[|q, _, _, costed, _| match costed {
+        Costed::Spell(spell) if q.casting_for(spell, WayKind::Blitz) => CostDelta::less_of_keyword(4),
+        _ => CostDelta::NONE,
+    }],
+    ..CHEAPER
+};
+static TAX: CardDef = CardDef { name: "Given Blitz Test Tax", cost_changes: &[|_, _, _, _, _| CostDelta::more(1)], ..CHEAPER };
+static DISCOUNT: CardDef = CardDef { name: "Given Blitz Test Discount", cost_changes: &[|_, _, _, _, _| CostDelta::less(1)], ..CHEAPER };
 
 const fn creature(name: &'static str, cost: ManaCost) -> CardDef {
     CardDef { name, cost, types: TypeSet::of(&[CardType::Creature]), power: Some(3), toughness: Some(3), ..CardDef::BLANK }
@@ -60,6 +72,9 @@ const fn creature(name: &'static str, cost: ManaCost) -> CardDef {
 static FIVE: CardDef = creature("Given Blitz Test Five", mana("{5}"));
 static THREE: CardDef = creature("Given Blitz Test Three", mana("{3}"));
 static VARIABLE: CardDef = creature("Given Blitz Test Variable", mana("{X}{2}"));
+static COLORLESS: CardDef = creature("Given Blitz Test Colorless", mana("{C}{C}{C}{C}"));
+static ONE_GENERIC: CardDef = creature("Given Blitz Test One Generic", mana("{1}{C}{C}{C}"));
+static TWOBRID: CardDef = creature("Given Blitz Test Twobrid", mana("{2/R}{2/R}"));
 /// Its own blitz, for {2}.
 static OWN: CardDef = CardDef { ways: &[WayDef { kind: WayKind::Blitz, ..way(cost("{2}"), ZoneKind::Hand, "Blitz {2}") }], ..creature("Given Blitz Test Own", mana("{4}")) };
 
@@ -72,7 +87,7 @@ fn put(g: &mut Game, def: &'static CardDef, zone: Zone) -> ObjectId {
 
 /// Your main phase with `card` in your hand, the giver and what makes blitz cheaper on the battlefield, and ten mana.
 fn game(card: &'static CardDef) -> (Game, ObjectId, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &CHEAPER, &FIVE, &THREE, &VARIABLE, &OWN])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &CHEAPER, &FIVE, &THREE, &VARIABLE, &OWN, &MUCH_CHEAPER, &TAX, &DISCOUNT, &COLORLESS, &ONE_GENERIC, &TWOBRID])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -116,6 +131,8 @@ fn pay(g: &mut Game, x: u32) -> Option<(ObjectId, u32)> {
                 let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("the pool pays");
                 g.answer(r.id, r.player, Answer::Act(Action::of(pay))).expect("a legal answer")
             }
+            // Each {2/R} as {2}.
+            RequestKind::ChooseModes { eligible, .. } => g.answer(r.id, r.player, Answer::Modes(eligible.clone())).expect("a legal announcement"),
             _ => break,
         }
     }
@@ -144,6 +161,34 @@ fn the_cost_is_the_mana_cost_paid_as_a_cost_of_that_keyword() {
     assert_eq!(paid(&THREE, given), None, "a mana value of 3");
     assert_eq!(paid(&OWN, given), Some(3));
     assert_eq!(paid(&OWN, its_own), Some(1), "its own blitz cost is one too");
+}
+
+/// The owner's ruling, 2026-12-29: "blitz costs you pay cost {4} less" takes generic mana off the blitz cost, its X's and that of a
+/// {2/R} announced as {2} included, and never off what else is in the total (CR 601.2f, 118.7a); "spells cost {1} less" takes it
+/// off the whole total.
+#[test]
+fn a_change_of_the_keywords_cost_takes_nothing_off_the_rest_of_the_total() {
+    let paid = |def: &'static CardDef, x: u32, changers: &[&'static CardDef]| {
+        let set_up = || {
+            let (mut g, card, _) = game(def);
+            let cheaper = g.state.zone(Zone::BATTLEFIELD).iter().copied().find(|&id| std::ptr::eq(g.cards.get(g.state.obj(id).card), &CHEAPER)).expect("put there");
+            g.state.zone_remove(Zone::BATTLEFIELD, cheaper);
+            for &changer in changers {
+                put(&mut g, changer, Zone::BATTLEFIELD);
+            }
+            (g, card)
+        };
+        let (mut g, card) = set_up();
+        assert!(begin(&mut g, card, given));
+        pay(&mut g, x).expect("cast").1
+    };
+    assert_eq!(paid(&COLORLESS, 0, &[&MUCH_CHEAPER, &TAX]), 5, "no generic mana in the blitz cost, and the tax whole");
+    assert_eq!(paid(&COLORLESS, 0, &[&MUCH_CHEAPER, &TAX, &DISCOUNT]), 4, "the spell's own reduction takes the tax");
+    assert_eq!(paid(&ONE_GENERIC, 0, &[&MUCH_CHEAPER, &MUCH_CHEAPER, &TAX]), 4, "two of them take the one generic mana once");
+    assert_eq!(paid(&FIVE, 0, &[&MUCH_CHEAPER, &TAX]), 2, "generic mana enough");
+    assert_eq!(paid(&VARIABLE, 2, &[&MUCH_CHEAPER, &TAX]), 1, "X's too");
+    assert_eq!(paid(&TWOBRID, 0, &[&MUCH_CHEAPER, &TAX]), 1, "a monocolored hybrid announced as generic mana");
+    assert_eq!(paid(&FIVE, 0, &[&TAX]), 6);
 }
 
 /// CR 202.3e, 601.4: the X announced may be what gives the spell the quality; one that doesn't takes the cast back.

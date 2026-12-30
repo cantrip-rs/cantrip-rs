@@ -199,7 +199,7 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
     advice.with(|cx| {
         let _face_up = layers::judged_face_up(cx.s(), card);
         let _way = judged_way(cx.s(), card, own_way(option));
-        let _kind = judged_for(cx, card, parts.kind);
+        let _kind = judged_for(cx, card, parts.kind, parts.way.mana);
         let _reduced = cast_change(cx, card, CostDelta::less(parts.reduced));
         let other = |cost: &Cost| can_pay_other_now(cx, &Asker::spell(card, player), cost, Judged::Cast, Some(CostFor::Spell));
         if !other(&parts.way) || !parts.owed.iter().all(other) {
@@ -534,7 +534,7 @@ fn cast_option_costs(advice: &Advice, player: PlayerId, option: &ActionOption, c
     let game = advice.game;
     // A card exiled face down is judged as the spell it would be (CR 406.3a).
     let _face_up = layers::judged_face_up(&game.state, card);
-    let Some(CastParts { def, face, paid, for_life, life, base, reduced, kind, .. }) = cast_parts(advice, player, option, card) else { return OptionCosts::default() };
+    let Some(CastParts { def, face, paid, for_life, life, base, reduced, kind, way, .. }) = cast_parts(advice, player, option, card) else { return OptionCosts::default() };
     let given = paid.is_some();
     let own = life;
     let mut costs = OptionCosts { life: own, own_life: own, base, paid, for_life, ..OptionCosts::default() };
@@ -548,7 +548,7 @@ fn cast_option_costs(advice: &Advice, player: PlayerId, option: &ActionOption, c
     costs.life = advice.with(|cx| {
         let _face_up = layers::judged_face_up(cx.s(), card);
         let _way = judged_way(cx.s(), card, own_way(option));
-        let _kind = judged_for(cx, card, kind);
+        let _kind = judged_for(cx, card, kind, way.mana);
         let _reduced = cast_change(cx, card, CostDelta::less(reduced));
         // Each total with the cost's own life and what the changes add: the life the cast pays.
         let total = |targets: &[Target]| {
@@ -848,14 +848,14 @@ pub fn cast_total(advice: &Advice, player: PlayerId, option: &ActionOption) -> O
     let card = option.source?;
     // A card exiled face down is judged as the spell it would be (CR 406.3a).
     let _face_up = layers::judged_face_up(&advice.game.state, card);
-    let CastParts { def, face, paid, for_life, base, reduced, kind, .. } = cast_parts(advice, player, option, card)?;
+    let CastParts { def, face, paid, for_life, base, reduced, kind, way, .. } = cast_parts(advice, player, option, card)?;
     if paid.is_some() || for_life.is_some() || base.x > 0 || !cast_changes(advice, card, def) && reduced == 0 {
         return None;
     }
     let (total, life) = advice.with(|cx| {
         let _face_up = layers::judged_face_up(cx.s(), card);
         let _way = judged_way(cx.s(), card, own_way(option));
-        let _kind = judged_for(cx, card, kind);
+        let _kind = judged_for(cx, card, kind, way.mana);
         let _reduced = cast_change(cx, card, CostDelta::less(reduced));
         change_total(cx, advice.sources(), player, Costed::Spell(card), base, face, &[])
     });

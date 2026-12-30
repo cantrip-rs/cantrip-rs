@@ -717,6 +717,13 @@ pub struct CostDelta {
     /// Gadgeteer, Zirda, the Dawnwaker). Applied to the cost every other increase and reduction has left, together, and
     /// leaving at least one mana where there was any; 0 for none.
     pub less_to_one: u32,
+    /// Generic mana taken off the cost of the keyword the spell is cast for, and off no other part of its total (the owner's ruling,
+    /// 2026-12-29): "blitz costs you pay cost {1} less" (Henzie "Toolbox" Torre), "flashback costs you pay cost {2} less" (Catalyst
+    /// Stone) reduce that cost, X's part of it included, and neither the commander tax (CR 903.8) nor another additional cost or
+    /// increase, as Memory Crystal's rulings say of buyback costs ("Does not apply to other parts of the cost"). All such changes
+    /// together take off no more generic mana than that cost has. Read only of a spell being cast for such a cost
+    /// (`Query::casting_for`).
+    pub less_of_keyword: u32,
     /// Loyalty added to a loyalty ability's cost (CR 606.4, 606.5): "planeswalkers' loyalty abilities you activate cost an
     /// additional [+1] to activate" (Carth the Lion) is 1. Every such change and the ability's own cost are one cost
     /// (CR 606.5), `Cost::with_loyalty_change`: [−3] is [−2], paid with two counters, [0] is [+1]. Read for a loyalty ability
@@ -726,7 +733,7 @@ pub struct CostDelta {
 
 impl CostDelta {
     /// No change.
-    pub const NONE: CostDelta = CostDelta { more: ManaCost::ZERO, less: ManaCost::ZERO, less_colored: [0; 5], life: 0, at_least: 0, less_to_one: 0, loyalty: 0 };
+    pub const NONE: CostDelta = CostDelta { more: ManaCost::ZERO, less: ManaCost::ZERO, less_colored: [0; 5], life: 0, at_least: 0, less_to_one: 0, less_of_keyword: 0, loyalty: 0 };
 
     /// "Costs {n} more": `n` generic mana added.
     pub const fn more(n: u32) -> CostDelta {
@@ -763,6 +770,11 @@ impl CostDelta {
     /// "Costs {n} less ... can't reduce the mana in that cost to less than one mana" (`less_to_one`).
     pub const fn less_to_one(n: u32) -> CostDelta {
         CostDelta { less_to_one: n, ..CostDelta::NONE }
+    }
+
+    /// "[Keyword] costs cost {n} less": `n` generic mana off that cost alone (`less_of_keyword`).
+    pub const fn less_of_keyword(n: u32) -> CostDelta {
+        CostDelta { less_of_keyword: n, ..CostDelta::NONE }
     }
 
     /// "Costs [n] mana to cast" where it would cost less: the total cost's least mana (CR 601.2f, `at_least`).

@@ -56,7 +56,7 @@ static CONDITIONAL: CardDef = CardDef {
 /// "Flashback costs you pay cost {2} less."
 fn stone(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
     match costed {
-        Costed::Spell(spell) if player == q.obj(source).controller && q.casting_for(spell, WayKind::Flashback) => CostDelta::less(2),
+        Costed::Spell(spell) if player == q.obj(source).controller && q.casting_for(spell, WayKind::Flashback) => CostDelta::less_of_keyword(2),
         _ => CostDelta::NONE,
     }
 }

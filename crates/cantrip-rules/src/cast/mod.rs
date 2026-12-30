@@ -331,7 +331,7 @@ pub(crate) fn cast(
     if reduced > 0 {
         changes.push((spell, CostDelta::less(reduced)));
     }
-    cx.g.cast_for.set(Some(crate::CastFor { spell, kind, had_flashback }));
+    cx.g.cast_for.set(Some(crate::CastFor { spell, kind, cost: way_cost.mana, had_flashback }));
     // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8), and its X bounded where that one is.
     let flash_owed = flash_needed && other_flash.is_empty();
     let flash_x = flash_x.filter(|_| other_flash.is_empty());
@@ -786,6 +786,9 @@ pub(crate) fn cast(
     // CR 601.2b, 107.4f: which Phyrexian symbols are paid with life is announced before any target.
     let before = cost.mana;
     announce_twobrids_for(cx, player, spell, &mut cost.mana, any, None, Some(Costed::Spell(spell)))?;
+    if let Some(cast) = cx.g.cast_for.get_mut() {
+        cost::twobrids_announced(&mut cast.cost, &before, &cost.mana);
+    }
     let life = announce_life(cx, player, spell, &mut cost.mana, any, Some(CostFor::Spell))?;
     if any_type_part(&mana_cost_share) {
         on_announced(&mut mana_cost_share, &before, &cost.mana, &[]);

@@ -1,0 +1,61 @@
+# "Flashback costs you pay cost {2} less" takes generic mana off the flashback cost and off nothing else in the total (CR 601.2f,
+# 118.7a; the owner's ruling, 2026-12-29). Under a Sphere of Resistance, Think Twice's flashback {2}{U} costs {U} and the Sphere's {1}
+# with two Catalyst Stones: {U} alone can't pay it.
+
+[Bot1 Deck]
+Catalyst Stone
+Catalyst Stone
+Sphere of Resistance
+Think Twice
+Mana Crypt x3
+Mox Sapphire x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Catalyst Stone.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Catalyst Stone.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Sphere of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Battlefield.Mana Crypt#3.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Think Twice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Graveyard.Think Twice.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Think Twice

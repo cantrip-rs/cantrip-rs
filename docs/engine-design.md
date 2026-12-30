@@ -3410,7 +3410,10 @@ too, so the card is offered where some X would give it the mana value, and the c
 `end_step_rider` (the sacrifice) is of a static ability that works as the spell resolves, so it is made only if the giver still
 gives the spell the keyword then (`kept_end_step_rider`, CR 608.3g, 611.3b). What reads or changes a keyword's cost - "blitz costs
 you pay cost {1} less", Catalyst Stone's flashback costs - asks `Query::casting_for(spell, kind)`, true of the card's own way, a
-given way and a given alternative cost alike, and answered for the advice as for the cast (`judged_for`, `Game::cast_for`).
+given way and a given alternative cost alike, and answered for the advice as for the cast (`judged_for`, `Game::cast_for`). "[Keyword]
+costs cost {1} less" is `CostDelta::less_of_keyword` (the owner's ruling, 2026-12-29): it takes generic mana off that cost alone, X's and
+a {2/W}'s announced as {2} included (`CastFor::cost`), all such changes together no more than it has (`keyword_generic`), and none off the
+commander tax, another additional cost or an increase, which a reduction of the spell (`CostDelta::less`) reaches.
 One a resolved spell or ability gave the next spell ("the next red or green creature spell you cast this turn can be cast
 without paying its mana cost", World War Hulk's chapter I) is a player effect, `EffectKind::SpellAlternative` naming one of
 its card's `lasting_spell_alternatives` (`Game::next_spell_alternative_this_turn`, CR 611.2a/c): offered as a static one is,

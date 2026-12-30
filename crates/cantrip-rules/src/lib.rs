@@ -786,6 +786,9 @@ pub(crate) struct CastFor {
     /// The keyword whose cost it is cast for, if any: what a change of "flashback costs", "blitz costs" or of a spell "cast this
     /// way" asks (`Query::casting_for`).
     pub(crate) kind: Option<WayKind>,
+    /// The mana of that cost, with no additional cost and its symbols as announced so far: what a change of that keyword's costs
+    /// may take off (`CostDelta::less_of_keyword`).
+    pub(crate) cost: ManaCost,
     /// Its card had flashback in the graveyard it is cast from, whatever cost it is cast for, or the spell is cast for a flashback
     /// cost, as an Adventure is whose creature card has no flashback itself (`ManaPayment::Spell`).
     pub(crate) had_flashback: bool,
