@@ -20,6 +20,13 @@ fn from_each_opponent_apply(view: &dyn LayerQuery, source: ObjectId, chars: &mut
     }
 }
 
+/// "Protection from everything" (CR 702.16j, layer 6) as a static ability's `StaticDef::apply`: it can't be blocked, enchanted,
+/// equipped or targeted, and damage to it is prevented; the core does each of those. Progenitus, Hexdrinker and Vexilus Praetor
+/// print it.
+pub fn from_everything_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.protection_everything = true;
+}
+
 /// "This has protection as long as [a card in exile] has protection": every protection `card` has, whatever it is from (CR 702.16a),
 /// added to `chars` in layer 6. Protection from anything but colors is printed as a static ability, which no layer applies to a card
 /// that is not on the battlefield, so the printed ones are applied here. A new kind of protection in `Chars` is added here, once.

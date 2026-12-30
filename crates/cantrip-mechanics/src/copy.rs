@@ -862,6 +862,16 @@ pub fn copy_that_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
+/// "Copy it, except the copy isn't legendary", of the spell a triggered ability is about (CR 707.10): the exception is part of the
+/// copy's copiable values (CR 707.9b, 707.2), so the token a permanent spell's copy becomes as it resolves (CR 608.3f) is not legendary
+/// either. The text lets nobody choose new targets for it (CR 707.10c). The Clone Saga and The Sixth Doctor print it.
+pub fn copy_that_spell_nonlegendary(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = item.subject.object() else { return Ok(()) };
+    let values = g.copiable_values(spell).nonlegendary();
+    g.copy_spell_as(spell, item.controller, false, values)?;
+    Ok(())
+}
+
 /// What `each_may_copy_the_spell` asks each player.
 const COPY_THAT_SPELL: Question =
     Question::new("CopySpell", "copy that spell?", "You may choose new targets for the copy you control", "Copy it", "Don't copy");

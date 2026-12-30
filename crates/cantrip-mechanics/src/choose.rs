@@ -836,6 +836,29 @@ pub fn option_as_enters(g: &mut dyn Game, entering: &mut Entering, def: &'static
     Ok(())
 }
 
+/// "As [this] enters, each player chooses A or B" (CR 614.12a, 607.2f): before it enters, each player in turn order beginning with the
+/// one whose turn it is (CR 101.4) chooses one of the two words of `def`'s `labels`, knowing the choices made before theirs,
+/// and the permanent keeps them all as `option_as_enters` keeps the one. The linked abilities read them with
+/// `player_chose_in_layers`. Archangel of Strife prints it.
+pub fn each_player_chooses_option_as_enters(g: &mut dyn Game, entering: &mut Entering, def: &'static CardDef) -> Result<(), Suspend> {
+    let card = g.card_id(def);
+    let words = g.words_as_enters(entering);
+    let mut chosen = PlayersOptions::none(card);
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    for player in players {
+        let options = (0..2).map(|i| Label::Option(card, i).with_words(words)).collect();
+        chosen.choose(player, one_of_captured(g, player, entering.object, options)?);
+    }
+    entering.chosen_players_options = Some(chosen);
+    Ok(())
+}
+
+/// Whether `player` chose the word `index` of `def`'s `labels` as the source `id` entered (`each_player_chooses_option_as_enters`), for a
+/// static ability linked to that choice (CR 607.2f, 607.5), which reads through the layers (CR 613).
+pub fn player_chose_in_layers(q: &dyn LayerQuery, id: ObjectId, def: &'static CardDef, player: PlayerId, index: u8) -> bool {
+    q.state().chosen_players_options(q.linked_to(id)).is_some_and(|c| std::ptr::eq(q.cards().get(c.card), def) && c.of(player) == Some(index))
+}
+
 /// "Choose a number between `least` and `most`" (CR 107.1, 614.12a): endpoints are included, and the choice is asked even
 /// when only one value is legal. `heading` is the card's named ability or instruction. Expel the Interlopers and Nyota
 /// Uhura, Communications print this choice. A player who leaves the game as an "each player" step asks them chooses none, and
