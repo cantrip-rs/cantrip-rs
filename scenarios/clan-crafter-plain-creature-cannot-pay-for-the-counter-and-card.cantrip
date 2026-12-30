@@ -1,0 +1,35 @@
+# Clan Crafter gives its ability only to commander creatures you own. Clan Crafter itself is not a commander, so on turn 3 it has
+# no "{2}, Sacrifice an artifact" ability and the activation is refused. Mox Jet stays on the battlefield and Bot1 draws nothing.
+
+[Bot1 Deck]
+Island
+Clan Crafter
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clan Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Clan Crafter.Activate
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Island; Mox Jet; Mox Sapphire; Mox Pearl; Clan Crafter
+Bot1.Graveyard.Count = 0
