@@ -1,0 +1,54 @@
+# Swab Goblin, a Pirate, has encore while Graywater's Fixer is on the battlefield. With the Fixer dead neither it nor
+# the Fixer, itself an outlaw card in the graveyard, has encore.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Lotus
+Entomb
+Graywater's Fixer
+Swab Goblin
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Swab Goblin)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Graywater's Fixer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Graywater's Fixer)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Graveyard.Swab Goblin.Activate
+! Bot1.Graveyard.Graywater's Fixer.Activate
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Swab Goblin.Power = 2
+Bot1.Graveyard.Graywater's Fixer.Power = 4
