@@ -226,3 +226,76 @@ fn commander_identity_under_a_merged_top_is_snapshotted_for_damage_and_component
     });
     assert_eq!(game.commander_damage(commander, THEM), 5, "damage before the component became a commander does not count retroactively");
 }
+
+/// "If [this] is your commander, choose a color before the game begins. [This] is the chosen color."
+static CHOOSER: CardDef = CardDef {
+    name: "Commander Color Test",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    chooses_commander_color: true,
+    statics: &[characteristic_defining(Layer::Color, |view, source, chars| {
+        if let Some(color) = view.state().commanders_chosen_color(view.linked_to(source)) { chars.colors = ColorSet::of(color); }
+    }, "[This] is the chosen color.")],
+    ..CardDef::BLANK
+};
+static RED_CARD: CardDef = CardDef { name: "Commander Color Red Card", types: TypeSet::of(&[CardType::Creature]), color_identity: ColorSet::of(Color::Red), power: Some(1), toughness: Some(1), ..CardDef::BLANK };
+static BLUE_CARD: CardDef = CardDef { name: "Commander Color Blue Card", types: TypeSet::of(&[CardType::Creature]), color_identity: ColorSet::of(Color::Blue), power: Some(1), toughness: Some(1), ..CardDef::BLANK };
+
+/// Both players have the choosing commander, `YOU` a deck of `yours` and `THEM` a deck of the colorless leader's card.
+fn color_choice(yours: &[&'static CardDef]) -> Game {
+    let cards = Box::leak(Box::new(CardTable::new([&LEADER, &CHOOSER, &RED_CARD, &BLUE_CARD])));
+    let mut game = Game::new(cards, &Setup {
+        decks: vec![(0..10).map(|at| cards.id_of(yours[at % yours.len()])).collect(), vec![cards.id_of(&LEADER); 10]],
+        commander: true,
+        commanders: vec![vec![cards.id_of(&CHOOSER)]; 2],
+        ..Default::default()
+    });
+    game.run();
+    game
+}
+
+fn colors_offered(game: &Game) -> Option<(PlayerId, ColorSet)> {
+    let r = game.pending()?;
+    match r.kind { RequestKind::ChooseColors { choices, .. } => Some((r.player, choices)), _ => None }
+}
+
+fn choose(game: &mut Game, color: Color) {
+    let (id, player) = { let r = game.pending().expect("the choice of a color"); (r.id, r.player) };
+    game.answer(id, player, Answer::Colors(vec![color])).expect("a color offered");
+}
+
+#[test]
+fn a_commanders_color_is_chosen_before_the_game_and_kept_through_every_zone() {
+    let mut game = color_choice(&[&LEADER]);
+    assert_eq!(game.commander_color_identity(YOU), Some(ColorSet::NONE));
+    assert_eq!(colors_offered(&game), Some((YOU, ColorSet(0x1f))), "the starting player first, any color");
+    choose(&mut game, Color::Green);
+    assert_eq!(colors_offered(&game), Some((THEM, ColorSet(0x1f))), "then the next player in turn order");
+    choose(&mut game, Color::Black);
+    assert_eq!(colors_offered(&game), None);
+    assert_eq!(game.commander_color_identity(YOU), Some(ColorSet::of(Color::Green)));
+    assert_eq!(game.commander_color_identity(THEM), Some(ColorSet::of(Color::Black)));
+
+    let mut commander = game.state.zone(Zone::COMMAND).iter().copied().find(|&id| game.state.obj(id).owner == YOU).unwrap();
+    assert_eq!(game.chars(commander).colors, ColorSet::of(Color::Green));
+    // Not to its hand or library: its owner would be asked about the command zone (CR 903.9b).
+    for zone in [Zone::BATTLEFIELD, Zone::graveyard(YOU), Zone::exile(YOU), Zone::BATTLEFIELD] {
+        commander = crate::ops::move_to(&mut Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }, commander, zone);
+        assert_eq!(game.chars(commander).colors, ColorSet::of(Color::Green), "in {zone:?}");
+        assert_eq!(game.commander_color_identity(YOU), Some(ColorSet::of(Color::Green)), "in {zone:?}");
+    }
+    // The same card that is no commander has no chosen color.
+    let other = game.state.push_obj(Obj::new(game.state.obj(commander).card, YOU, Zone::BATTLEFIELD));
+    game.state.zone_push(Zone::BATTLEFIELD, other);
+    assert_eq!(game.chars(other).colors, ColorSet::NONE);
+}
+
+#[test]
+fn a_commanders_color_is_the_one_its_deck_was_built_with() {
+    let game = color_choice(&[&LEADER, &RED_CARD]);
+    assert_eq!(colors_offered(&game), Some((YOU, ColorSet::of(Color::Red))), "the one color the deck needs");
+    // No single color makes this deck one its commander can have: nothing is told of the choice, and it is any color.
+    let game = color_choice(&[&BLUE_CARD, &RED_CARD]);
+    assert_eq!(colors_offered(&game), Some((YOU, ColorSet(0x1f))));
+}

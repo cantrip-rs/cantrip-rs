@@ -1436,6 +1436,13 @@ impl GameState {
         self.obj(by.object).marks.choices.color(by)
     }
 
+    /// The color chosen before the game began for the commander `by`'s object is, to `by` (CR 903.4b): kept with the commander's
+    /// first object, so that it is the same choice in every zone the commander goes to (CR 607.2p). None for a card that is no
+    /// commander, a copy of one among them.
+    pub fn commanders_chosen_color(&self, by: Linked) -> Option<Color> {
+        self.chosen_color(Linked { object: self.obj(by.object).commander_id?, ..by })
+    }
+
     /// The creature or land type chosen for `by`'s object, to `by` (`chosen_color`).
     pub fn chosen_subtype(&self, by: Linked) -> Option<Subtype> {
         self.obj(by.object).marks.choices.subtype(by)

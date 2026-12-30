@@ -5413,6 +5413,10 @@ pub struct CardDef {
     /// Its companion ability's condition (CR 702.139a), which functions outside the game: the core asks it before the game
     /// begins of the card in its owner's sideboard (CR 103.2b). None for a card without companion.
     pub companion: Option<CompanionCondition>,
+    /// "If [this card] is your commander, choose a color before the game begins" (CR 903.4b): its owner is asked as the commanders
+    /// are put into the command zone (CR 103.2c). The color is the commander's through every zone (CR 607.2p,
+    /// `GameState::commanders_chosen_color`) and is in its color identity.
+    pub chooses_commander_color: bool,
     /// Its back face (CR 711): the characteristics of the object when it is transformed. A double-faced card's
     /// back face is not a card of its own: nothing can be drawn or cast as it.
     pub back: Option<&'static CardDef>,
@@ -5943,6 +5947,7 @@ impl CardDef {
         opening_hand: None,
         opening_reveal: None,
         companion: None,
+        chooses_commander_color: false,
         back: None,
         flip: None,
         back_land: false,

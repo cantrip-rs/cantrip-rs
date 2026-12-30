@@ -1,7 +1,7 @@
 //! The turn (CR 500-514): steps and their turn-based actions, combat, cleanup, and the priority round of each step.
 
 use cantrip_api::*;
-use cantrip_state::{FixedShuffle, Frame, FrameKind, Turn};
+use cantrip_state::{ChoiceRecord, Choices, FixedShuffle, Frame, FrameKind, Turn};
 
 use crate::layers::{self, live, summoning_sick};
 use crate::{Cx, Flow, Game, R, Stop, actions, cast, mana, pay, ops};
@@ -548,6 +548,7 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
     }
     let order: Vec<PlayerId> = cx.s().apnap().collect();
     reveal_companions(cx, &order);
+    choose_commander_colors(cx, &order)?;
     if !dealt {
         // CR 103.5: each player draws their starting hand size, seven unless a variant says otherwise.
         for &p in &order {
@@ -685,6 +686,40 @@ fn reveal_companions(cx: &mut Cx, order: &[PlayerId]) {
         cx.st().update_player(p, |pl| pl.companion = Some(card));
         cx.record(Event::Revealed { player: p, card });
     }
+}
+
+/// The commanders of `player` in the command zone whose color their owner chooses before the game begins (CR 903.4b).
+pub(crate) fn commanders_choosing_color(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
+    let s = q.state();
+    s.zone(Zone::COMMAND).iter().copied()
+        .filter(|&id| s.obj(id).commander && s.obj(id).owner == player && q.card(s.obj(id).card).chooses_commander_color)
+        .collect()
+}
+
+/// "If [this card] is your commander, choose a color before the game begins" (CR 903.4b, 103.2c), each player in turn order for
+/// theirs.
+fn choose_commander_colors(cx: &mut Cx, order: &[PlayerId]) -> R<()> {
+    for &p in order {
+        for commander in commanders_choosing_color(cx, p) {
+            let choices = commander_colors_allowed(cx, p);
+            let kind = RequestKind::ChooseColors { source: commander, choices, count: 1, purpose: ColorUse::Benefit };
+            let Some(Answer::Colors(chosen)) = cx.ask_rule(p, kind)? else { continue };
+            let made = cantrip_state::Entered { color: chosen.first().copied(), ..Default::default() };
+            let text = cx.s().obj(commander).card;
+            cx.st().update_obj(commander, |o| o.marks.choices = Choices::entered(text, made));
+        }
+    }
+    Ok(())
+}
+
+/// The colors `player` may choose for a commander. The choice applied as the deck was built (CR 903.4b): where the deck has cards
+/// of one color outside the commanders' identity so far (CR 903.5c), that color is the one chosen. Otherwise it is any color.
+fn commander_colors_allowed(q: &dyn Query, player: PlayerId) -> ColorSet {
+    let s = q.state();
+    let identity = q.commander_color_identity(player).unwrap_or(ColorSet::NONE);
+    let deck = s.zone(Zone::library(player)).iter().chain(s.zone(Zone::hand(player))).copied().chain(s.player(player).companion);
+    let outside = deck.fold(0, |colors, id| colors | q.card(s.obj(id).card).color_identity.0) & !identity.0;
+    if outside.count_ones() == 1 { ColorSet(outside) } else { ColorSet(0x1f) }
 }
 
 /// The cards with companion `player` owns outside the game whose condition their starting deck - their library and hand, before

@@ -5589,6 +5589,17 @@ it names sets up what the card says. That is a delayed triggered ability control
 opponent casts their first spell of the game" is one `DelayedWhen::WhenEvent` ability for each opponent, made about that player
 (`Delayed::watched_player`) and used up by the spell.
 
+### A commander's color
+
+"If [this card] is your commander, choose a color before the game begins. [This card] is the chosen color." (CR 903.4b, 103.2c: Clara
+Oswald.) `CardDef::chooses_commander_color` declares the first sentence. The opening asks each owner in turn order, after the companions
+are revealed and before any hand is drawn (`turn::choose_commander_colors`), with an ordinary `RequestKind::ChooseColors`. The choice is
+recorded with the commander's first object, the one `Obj::commander_id` names in every zone the commander goes to, so the second
+sentence, a characteristic-defining ability, reads the same color everywhere (`GameState::commanders_chosen_color`, CR 607.2p), and a
+card that is no commander has none. `commander_color_identity_of` adds the color. The choice applied as the deck was built too: where
+the deck's cards need exactly one color more than the commanders have, that color alone is offered. The deck rules
+(`DeckRules.IdentitiesOf`) let such a commander's deck have the cards of any one color more.
+
 ### Companion
 
 Companion (CR 702.139) is a keyword ability that functions outside the game. A card with it declares its condition,

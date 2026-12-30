@@ -406,6 +406,10 @@ pub fn commander_color_identity_of(card: &dyn Fn(CardId) -> &'static CardDef, st
         if roots.contains(&root) { continue; }
         roots.push(root);
         identity = ColorSet(identity.0 | card(o.card).color_identity.0);
+        // The color chosen for it before the game began is in its identity, wherever it is and whatever it is a copy of (CR 903.4a-b).
+        if let Some(color) = state.chosen_color(Linked { object: root, text: o.card, acquired: Acquired::OWN }) {
+            identity = identity.with(color);
+        }
     }
     (!roots.is_empty()).then_some(identity)
 }

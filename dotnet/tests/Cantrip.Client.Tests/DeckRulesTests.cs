@@ -254,6 +254,35 @@ public sealed class DeckRulesTests
     }
 
     [Fact]
+    public void A_commander_whose_color_is_chosen_lets_its_deck_have_the_cards_of_one_color_more()
+    {
+        CatalogCard clara = Card("Clara Oswald", legendary: true,
+            text: "Impossible Girl — If Clara Oswald is your commander, choose a color before the game begins. Clara Oswald is the chosen color.\nDoctor's companion (You can have two commanders if the other is the Doctor.)");
+        CatalogCard doctor = Card("The Blue Doctor", legendary: true, subtypes: ["Time Lord", "Doctor"], identity: [ColorView.Blue]);
+        CatalogCard island = Card("Island", CardTypeView.Land, basic: true, identity: [ColorView.Blue]);
+        CatalogCard charm = Card("Izzet Charm", CardTypeView.Instant, identity: [ColorView.Blue, ColorView.Red]);
+        Dictionary<string, CatalogCard> cards = Catalog(clara, doctor, island, charm, Bolt, Forest);
+
+        Assert.Empty(DeckRules.Problems(Deck("commander", [new("Forest", 99)], commanders: [new("Clara Oswald", 1)]), cards));
+        Assert.Empty(DeckRules.Problems(Deck("commander", [new("Island", 99)], commanders: [new("Clara Oswald", 1)]), cards));
+        // One color, not two: the card outside is the one the fewest need.
+        Assert.Equal(["Lightning Bolt is outside the commander's color identity."],
+            DeckRules.Problems(Deck("commander", [new("Island", 98), new("Lightning Bolt", 1)], commanders: [new("Clara Oswald", 1)]), cards));
+        // Beside a Doctor it is one color more than the Doctor's.
+        Assert.Empty(DeckRules.Problems(Deck("commander", [new("Island", 96), new("Izzet Charm", 1), new("Lightning Bolt", 1)], commanders: [new("Clara Oswald", 1), new("The Blue Doctor", 1)]), cards));
+        // A Doctor's own colors are no choice.
+        Assert.Contains("Lightning Bolt is outside the commander's color identity.",
+            DeckRules.Problems(Deck("commander", [new("Island", 98), new("Lightning Bolt", 1)], commanders: [new("The Blue Doctor", 1)]), cards));
+
+        DeckFormat commander = DeckFormat.Find("commander")!;
+        bool Offered(CatalogCard card, params CatalogCard[] deck) => DeckRules.IdentitiesOf([clara], deck).Any(identity => DeckRules.Fits(card, commander, identity));
+        Assert.True(Offered(Bolt));
+        Assert.True(Offered(Bolt, Bolt));
+        Assert.False(Offered(Bolt, island));
+        Assert.False(Offered(charm));
+    }
+
+    [Fact]
     public void A_Commander_deck_has_a_legal_commander_including_legendary_Vehicles_and_Spacecraft_with_stats()
     {
         CatalogCard planeswalker = Card("Teferi, Temporal Archmage", CardTypeView.Planeswalker, "Teferi, Temporal Archmage can be your commander.", legendary: true);

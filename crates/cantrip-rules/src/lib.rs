@@ -1202,9 +1202,11 @@ impl Game {
                 let card = cards.get(game.state.obj(id).card);
                 card.opening_hand.is_some() || card.opening_reveal.is_some()
             };
+            // CR 103.2c: a commander's color may be chosen as it is put into the command zone.
             let begins = game.state.seats().any(|p| {
                 game.state.zone(Zone::hand(p)).iter().any(|&id| acts(id))
                     || game.state.player(p).companion_to_reveal.is_some()
+                    || !turn::commanders_choosing_color(&game, p).is_empty()
             });
             if begins {
                 game.state.frame_push(Frame::new(FrameKind::Opening));
