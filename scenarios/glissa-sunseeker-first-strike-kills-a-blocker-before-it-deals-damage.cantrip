@@ -1,0 +1,47 @@
+# Glissa Sunseeker (3/2 first strike) attacks on turn 5; Bot2's Grizzly Bears (2/2) blocks. First-strike damage kills the Bears before it deals damage, so Glissa survives (Oracle text, CR 510.4, 702.7b).
+[Bot1 Deck]
+Black Lotus
+Glissa Sunseeker
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glissa Sunseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Glissa Sunseeker)
+Bot2.Block(Grizzly Bears > Glissa Sunseeker)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Glissa Sunseeker.Damage = 0

@@ -1,0 +1,29 @@
+# Glissa Sunseeker: Bot1 leaves one {G} unspent, so the ability destroys Bot2's Sol Ring, mana value 1. The mana is counted as the ability
+# resolves and is not spent by it (CR 608.2h).
+[Bot1 Deck]
+Glissa Sunseeker
+Black Lotus
+Mox Emerald
+Forest x17
+[Bot2 Deck]
+Sol Ring
+Forest x19
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glissa Sunseeker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Glissa Sunseeker.Activate(Bot2.Battlefield.Sol Ring)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}
+[Expect]
+Turn = 3
+Bot2.Graveyard = Sol Ring
