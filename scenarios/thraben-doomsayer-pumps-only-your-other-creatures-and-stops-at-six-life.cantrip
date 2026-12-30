@@ -1,0 +1,62 @@
+# Thraben Doomsayer, fateful hour: "As long as you have 5 or less life, other creatures you control get +2/+2" (CR
+# 604.1, 613.4c). At 5 life Bot1's Memnite is a 3/3, the Doomsayer itself stays a 2/2 and Bot2's Memnite stays a 1/1. On
+# turn 3 Healing Salve takes Bot1 to 8 life and the Memnite is a 1/1 again at once.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Thraben Doomsayer
+Memnite
+Healing Salve
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thraben Doomsayer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Thraben Doomsayer.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 8
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
