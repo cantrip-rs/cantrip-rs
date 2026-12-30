@@ -1,0 +1,18 @@
+{
+  "name": "Kindly Stranger",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Delirium — {2}{B}: Transform this creature. Activate only if there are four or more card types among cards in your graveyard.",
+  "backFace": {
+    "name": "Demon-Possessed Witch",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Human Shaman",
+    "power": 4,
+    "toughness": 3,
+    "oracleText": "When this creature transforms into Demon-Possessed Witch, you may destroy target creature."
+  }
+}
