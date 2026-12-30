@@ -1,0 +1,42 @@
+# The Safe exiles the top two cards face down, and not even Bot1 may look at them (its ruling). Both players choose 2: the Safe is
+# sacrificed and the cards go to their owner's hand.
+
+[Bot1 Deck]
+Gleemox x3
+Expert-Level Safe
+Island x3
+Memnite
+Shock
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Expert-Level Safe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.FaceDown = Memnite; Shock
+? Bot1.Sees.Bot1.FaceDownExile =
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Expert-Level Safe.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot2.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Memnite; Shock
+Exile.Count = 0
+Bot1.Graveyard = Expert-Level Safe

@@ -1,0 +1,61 @@
+# Three players. Bot1 chooses 1 and Bot3, the target, 3: the top card of the library is exiled face down with the others and the Safe
+# stays. On turn 4 it is Bot2, and both choose 3: three cards come back.
+
+[Bot1 Deck]
+Gleemox x4
+Expert-Level Safe
+Island x3
+Memnite
+Shock
+Hill Giant
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Expert-Level Safe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Expert-Level Safe.Activate(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(1)
+Bot3.Modes(3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.FaceDown = Hill Giant; Memnite; Shock
+? Bot1.Battlefield.Expert-Level Safe.Tapped = true
+[T4 Bot1.Main1]
+? Bot1.Hand = Forest; Island; Island; Island
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Expert-Level Safe.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(3)
+Bot2.Modes(3)
+[T4 Bot1.Main2]
+? Bot1.Hand = Forest; Hill Giant; Island; Island; Island; Memnite; Shock
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot1.Graveyard = Expert-Level Safe

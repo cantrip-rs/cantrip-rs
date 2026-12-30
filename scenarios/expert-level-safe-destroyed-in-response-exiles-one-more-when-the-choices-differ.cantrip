@@ -1,0 +1,47 @@
+# Bot2 destroys Expert-Level Safe in response to its ability. The choices, 1 and 2, don't match: the top card of the library is exiled
+# face down too, and all three stay in exile for good.
+
+[Bot1 Deck]
+Gleemox x3
+Expert-Level Safe
+Island x3
+Memnite
+Shock
+Forest
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Expert-Level Safe.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Expert-Level Safe.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Expert-Level Safe)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot2.Modes(2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest; Island; Island; Island
+Exile.FaceDown = Hill Giant; Memnite; Shock
