@@ -1,0 +1,42 @@
+# Kronch Wrangler {1}{G} 2/1 trample: cast on turn 3 with Gleemox (green) and Mox Pearl. On turn 5 it attacks Bot2 and Bot2's Memnite (1/1)
+# blocks. Trample assigns lethal damage (1) to the Memnite and the excess (1) to Bot2: Bot2 goes from 20 to 19. Without trample
+# no damage would be dealt to Bot2, which would stay at 20.
+
+[Bot1 Deck]
+Gleemox
+Mox Pearl
+Kronch Wrangler
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kronch Wrangler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Kronch Wrangler > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Kronch Wrangler)
+Bot1.Pass
+Bot2.Pass
+Bot1.AssignDamage(Kronch Wrangler > Memnite: 1; Kronch Wrangler > Bot2: 1)
+
+[Expect]
+Bot2.Life = 19

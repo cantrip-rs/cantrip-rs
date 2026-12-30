@@ -1,0 +1,57 @@
+# Kronch Wrangler: the power is checked as the creature enters, not again as the ability resolves. On turn 5 Questing Beast enters with power 4, and
+# with the trigger on the stack Bot2's Disfigure gives it -2/-2. The Wrangler still gets its counter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Kronch Wrangler
+Questing Beast
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Disfigure
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Kronch Wrangler.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Questing Beast.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Questing Beast)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Questing Beast.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Kronch Wrangler.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kronch Wrangler.Power = 3

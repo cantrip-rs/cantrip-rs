@@ -1,0 +1,11 @@
+{
+  "name": "Kronch Wrangler",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Trample\nWhenever a creature you control with power 4 or greater enters, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
