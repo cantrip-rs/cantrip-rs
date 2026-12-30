@@ -1,0 +1,49 @@
+# Reyhan, one of Bot1's two commanders (partner, CR 702.124), would be returned to hand by Unsummon and goes to the
+# command zone instead (CR 903.9b): her ability triggers and puts her three counters on Memnite.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Reyhan, Last of the Abzan
+Thrasios, Triton Hero
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Reyhan, Last of the Abzan.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Reyhan, Last of the Abzan)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Command = Reyhan, Last of the Abzan; Thrasios, Triton Hero

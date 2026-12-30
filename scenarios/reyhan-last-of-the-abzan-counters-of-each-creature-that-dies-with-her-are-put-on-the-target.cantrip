@@ -1,0 +1,70 @@
+# Reyhan enters with three +1/+1 counters. Damnation kills her, Arcbound Worker (one counter) and Memnite (none): she
+# sees what leaves with her (CR 603.10a), so two abilities of hers trigger, and Darksteel Myr gets three and one. Bot2's
+# Endless One, with counters too, isn't a creature Bot1 controls.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Reyhan, Last of the Abzan
+Black Lotus
+Darksteel Myr
+Memnite
+Battlegrowth
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Jet
+Damnation
+Endless One
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reyhan, Last of the Abzan.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reyhan, Last of the Abzan.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Reyhan, Last of the Abzan.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Endless One.Cast(X: 2)
+Bot2.Choose(Confirm X)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Damnation.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Darksteel Myr.Counters.PlusOnePlusOne = 3
+Bot1.Graveyard = Memnite; Reyhan, Last of the Abzan; Black Lotus

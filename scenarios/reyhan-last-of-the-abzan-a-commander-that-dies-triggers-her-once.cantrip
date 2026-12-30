@@ -1,0 +1,51 @@
+# Murder kills Reyhan, Bot1's commander: she dies, and her owner then puts her into the command zone from the graveyard
+# (CR 903.9a). That is one time she left the battlefield, so one trigger: Memnite gets three counters, not six.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Reyhan, Last of the Abzan
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Reyhan, Last of the Abzan.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Reyhan, Last of the Abzan)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Command = Reyhan, Last of the Abzan
