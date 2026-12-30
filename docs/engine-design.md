@@ -591,7 +591,11 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   covers copy effects, which are of layer 1. What an exception of a copy added is granted, no part of the text box (612.3):
   it stays with the copy (`Copiable::rules_text`). "As this enters, exchange its text box ..." is
   `Game::exchange_text_as_enters` in a `CardDef::enters` marked `enters_exchanging_text`: the text it gets is then asked
-  how the permanent enters (616.1f; `ops::exchanged_text_enters`), and both effects begin as it arrives.
+  how the permanent enters (616.1f; `ops::exchanged_text_enters`), and both effects begin as it arrives. The exceptions' own
+  "enters" replacements (Flesh Duplicate's vanishing 3, copying Deadpool) are offered beside the exchange, which may come before
+  or after them (616.1e; `ops::exceptions_before_exchange`, `Entering::exceptions_applied`).
+- **A copy of a merged permanent enters as every component's text says** (702.140e, 707.2, 614.12): `ops::entering_texts` walks
+  them, and those of a text box got as it enters, for each question an entry asks of its text.
 - **Choice captions in changed text (612).** Labels that quote the source's text capture its words as
   `Label::WordedCard` or `WordedOption`; their printed card and option index stay fixed. `choose::one_of` captures the
   source text read by the resolving instruction. An entry choice instead reads `Query::words_as_enters`: prospective

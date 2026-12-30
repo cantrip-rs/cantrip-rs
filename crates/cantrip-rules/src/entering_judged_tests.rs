@@ -456,7 +456,7 @@ fn a_bestowed_aura_applies_its_enters_with_once() {
     ops::prepare_entry(&mut cx, &mut e).expect("nothing is asked");
     assert_eq!(e.own, Some(table.id_of(&BESTOWER)), "its card's still");
     assert!(ops::as_it_would_exist(&mut cx, &e).chars.has_subtype(Subtype::Aura));
-    ops::apply_own_entering(&mut cx, &mut e, P0, false);
+    ops::apply_own_entering(&mut cx, &mut e, P0, false, false);
     assert_eq!(e.counters[CounterKind::PlusOne as usize], 2);
 }
 

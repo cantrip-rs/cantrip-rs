@@ -2123,7 +2123,7 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // the other replacements that modify how it enters, in the order its controller chooses (CR 616.1, `entry_replacements`).
     let card = entering_card(cx, entering);
     // An exception of that copy may add a text with one ("except it has vanishing 3", CR 707.9a, 702.63a), applied with it.
-    let has_own = cx.cards().get(card).enters.is_some() || added_enters(cx, entering).next().is_some();
+    let has_own = text_enters(cx, entering).next().is_some() || exception_enters(cx, entering).next().is_some();
     if has_own && !lost(cx, entering) {
         own_to_apply(entering, card);
     }
@@ -2145,7 +2145,8 @@ fn apply_entering_under(cx: &mut Cx, entering: &mut Entering, enters_under: Ente
 
 /// Applies the replacement the text it would have now has of whose control it enters under (CR 616.1b, `CardDef::enters_under`), if any.
 fn its_text_enters_under(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<()> {
-    match cx.cards().get(entering_text(cx, entering)).enters_under {
+    let own = entering_texts(cx, entering).find_map(|(text, _)| cx.cards().get(text).enters_under);
+    match own {
         Some(under) if !lost_as_it_enters(cx, entering, may_lose) => apply_entering_under(cx, entering, under),
         _ => Ok(()),
     }
@@ -2225,7 +2226,7 @@ fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool, under: 
     cx.g.next_copies.retain(|&(id, _)| id != object);
     let mut own_had_its_turn = false;
     loop {
-        let own = cx.cards().get(entering_card(cx, entering)).enters_as_copy.filter(|_| !own_had_its_turn);
+        let own = entering_texts(cx, entering).find_map(|(text, _)| cx.cards().get(text).enters_as_copy).filter(|_| !own_had_its_turn);
         let own = own.filter(|_| !lost_as_it_enters(cx, entering, may_lose)).map(CopyEntry::Own);
         let mut found: Vec<CopyEntry> = own.into_iter().collect();
         if next {
@@ -2400,6 +2401,8 @@ fn apply_entering_as_copy(cx: &mut Cx, entering: &mut Entering, enters_as_copy: 
         *copys += now - before;
     }
     if entering.copied.is_some() {
+        // Its exceptions are this copy's from here on.
+        entering.exceptions_applied = false;
         return Ok(true);
     }
     entering.copied = earlier;
@@ -2485,7 +2488,7 @@ fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<
 /// an entry with no riot free of the judging.
 fn riot_may_apply(cx: &Cx, entering: &Entering) -> bool {
     let def = cx.cards().get(entering_card(cx, entering));
-    def.riot
+    entering_texts(cx, entering).any(|(text, _)| cx.cards().get(text).riot)
         || entering.becomes.is_some()
         || def.statics.iter().any(|s| s.layer == Layer::Ability)
         || layers::ability_grants_present(cx.cards(), cx.s())
@@ -2519,11 +2522,8 @@ fn riot_instances(cx: &mut Cx, entering: &Entering) -> u16 {
 /// as a permanent spell (CR 400.7a) could give it one. The guard that keeps every other entry free of the judging.
 fn enters_with_may_apply(cx: &Cx, entering: &Entering) -> bool {
     let is_one = |a: &AbilityDef| matches!(a, AbilityDef::EntersWith(_));
-    let def = cx.cards().get(entering_text(cx, entering));
-    let got = cx.s().text_box(entering.text);
-    def.abilities.iter().any(is_one)
-        || def.delayed.iter().any(is_one)
-        || got.is_some_and(|(values, others)| CardTable::box_texts(values, others).any(|(text, _, _)| cx.cards().get(text).abilities.iter().any(is_one)))
+    let prints = |def: &CardDef| def.abilities.iter().any(is_one) || def.delayed.iter().any(is_one);
+    entering_texts(cx, entering).any(|(text, _)| prints(cx.cards().get(text)))
         || entering.copy.is_some_and(|c| c.extra_instances().any(|a| is_one(cx.cards().ability(a))))
         || entering.becomes.is_some_and(|b| cx.cards().get(b.card).delayed.iter().any(is_one))
         || layers::enters_with_given_possible(cx.cards(), cx.s())
@@ -2642,14 +2642,50 @@ fn own_to_apply(entering: &mut Entering, card: CardId) {
 }
 
 /// The texts with a `CardDef::enters` that the exceptions of the copy it enters as add (`Copiable::with_text`, CR 707.9a), every
-/// instance (CR 113.2c); none of one entering face down, whose copy being face down hides (CR 708.2, 708.10).
-///
-/// With them, every text but the first of a text box it got as it enters (`Entering::text`).
-fn added_enters<'a>(cx: &'a Cx, entering: &'a Entering) -> impl Iterator<Item = CardId> + 'a {
+/// instance (CR 113.2c), those of a merged permanent's other components too (CR 702.140e); none of one entering face down, whose
+/// copy being face down hides (CR 708.2, 708.10). They stay with the copy whatever becomes of its text box (`Copiable::rules_text`).
+/// None once they have applied (`Entering::exceptions_applied`).
+fn exception_enters<'a>(cx: &'a Cx, entering: &'a Entering) -> impl Iterator<Item = CardId> + 'a {
+    let copy = entering.copy.as_ref().filter(|_| !entering.exceptions_applied && turned_face_down(cx, cx.s().obj(entering.object)).is_none());
+    copy.into_iter()
+        .flat_map(|c| cx.s().merged_sources(c).iter().chain(std::iter::once(c)))
+        .flat_map(Copiable::extra_texts)
+        .filter(|&text| cx.cards().get(text).enters.is_some())
+}
+
+/// The texts of `entering`'s text, each with the component it is of where that is another than the topmost: the one it is named by
+/// (`entering_text`), then those of a text box it got (`CardTable::box_texts`), or of the merged permanent it enters as a copy of (CR
+/// 702.140e, 707.2: a Clone copying Gemrazer over Triskelion has Triskelion's "enters with" as well).
+pub(crate) fn entering_texts<'a>(cx: &'a Cx, entering: &'a Entering) -> impl Iterator<Item = (CardId, Option<CardId>)> + 'a {
     let held = cx.s().text_box(entering.text);
-    let copy = entering.copy.as_ref().filter(|_| turned_face_down(cx, cx.s().obj(entering.object)).is_none());
-    let texts = held.into_iter().flat_map(|(values, others)| CardTable::box_texts(values, others).skip(1).map(|(text, _, _)| text));
-    texts.chain(copy.into_iter().flat_map(Copiable::extra_texts)).filter(|&text| cx.cards().get(text).enters.is_some())
+    let own = if held.is_none() { Some((entering_card(cx, entering), None)) } else { None };
+    let merged = entering.copy.as_ref().filter(|c| held.is_none() && c.merged != 0 && turned_face_down(cx, cx.s().obj(entering.object)).is_none());
+    own.into_iter()
+        .chain(held.into_iter().flat_map(|(values, others)| CardTable::box_texts(values, others).map(|(text, component, _)| (text, component))))
+        .chain(merged.into_iter().flat_map(|c| cx.s().merged_sources(c)).map(|v| (cx.cards().half_up(v.card, entering.flipped), Some(v.card))))
+}
+
+/// Those of `entering_texts` with a `CardDef::enters`.
+fn text_enters<'a>(cx: &'a Cx, entering: &'a Entering) -> impl Iterator<Item = CardId> + 'a {
+    entering_texts(cx, entering).map(|(text, _)| text).filter(|&text| cx.cards().get(text).enters.is_some())
+}
+
+/// The one of its texts that chose, sacrificed or made what the entry says as it entered (CR 607.2d): the one with the "as this
+/// enters", and with none the text it is named by, whose copy replacement did (Primal Clay's).
+fn entry_maker(cx: &Cx, entering: &Entering) -> CardId {
+    text_enters(cx, entering).next().unwrap_or_else(|| entering_text(cx, entering))
+}
+
+/// Whether an own replacement of `entering` still to apply may exchange its text box (`CardDef::enters_exchanging_text`).
+pub(crate) fn may_exchange_text(cx: &Cx, entering: &Entering) -> bool {
+    entering.own.is_some_and(|own| own != cx.cards().intrinsic) && text_enters(cx, entering).any(|text| cx.cards().get(text).enters_exchanging_text)
+}
+
+/// The text of a copy's exceptions whose replacement may be applied before one that would exchange the text box (CR 616.1e): Flesh
+/// Duplicate's "has vanishing 3", as a copy of Deadpool, Trading Card. Exchanged first, it may become a copy of something else and have
+/// no vanishing. With no exchange to come they are applied with its text's (`apply_own_entering`).
+pub(crate) fn exceptions_before_exchange(cx: &Cx, entering: &Entering) -> Option<CardId> {
+    if may_exchange_text(cx, entering) { exception_enters(cx, entering).next() } else { None }
 }
 
 /// The definition whose rules text `entering` would have as it enters: `entering_card`'s, or that of the text box it got (CR 612.5).
@@ -2713,13 +2749,14 @@ fn texts_exchanged(cx: &mut Cx, object: ObjectId, id: ObjectId, text: u32, judge
 fn exchanged_text_enters(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     let (object, got) = (entering.object, entering.text);
     if cx.g.next_texts.iter().any(|&(of, _, text)| of == object && text == got) {
-        if added_enters(cx, entering).next().is_some() {
+        if exception_enters(cx, entering).next().is_some() {
             own_to_apply(entering, cx.cards().intrinsic);
         }
         return Ok(());
     }
     its_text_enters_under(cx, entering, true)?;
-    if let Some(enters_as_copy) = cx.cards().get(entering_text(cx, entering)).enters_as_copy
+    let own = entering_texts(cx, entering).find_map(|(text, _)| cx.cards().get(text).enters_as_copy);
+    if let Some(enters_as_copy) = own
         && !lost_as_it_enters(cx, entering, true)
     {
         let before = entering.copy.filter(|_| copy_over(cx, entering));
@@ -2735,7 +2772,7 @@ fn exchanged_text_enters(cx: &mut Cx, entering: &mut Entering) -> R<()> {
         entering.transformed = true;
     }
     let text = entering_text(cx, entering);
-    if cx.cards().get(text).enters.is_some() || added_enters(cx, entering).next().is_some() {
+    if text_enters(cx, entering).next().is_some() || exception_enters(cx, entering).next().is_some() {
         own_to_apply(entering, text);
     }
     Ok(())
@@ -2746,18 +2783,20 @@ fn exchanged_text_enters(cx: &mut Cx, entering: &mut Entering) -> R<()> {
 /// emptied once it has applied, and names the text applying while it does (`Query::enters_asker`). The texts the exceptions of the
 /// copy it enters as add (`Copiable::with_text`) apply theirs with it, after it, each instance once (CR 707.9a, 113.2c): Flesh
 /// Duplicate's "has vanishing 3". They are one replacement here, so no other is ordered between them, and what an exception's text
-/// chose is not kept as a choice of the permanent's (`keep_chosen` reads the one text it enters with): none has one. One that asks a question with no answer yet leaves the entry as far as it got; the run goes on and is
+/// chose is not kept as a choice of the permanent's (`keep_chosen` reads the one text it enters with): none has one. Where its text
+/// may exchange its text box they are a replacement of their own, which may be applied first (`exceptions_before_exchange`, applied
+/// with `exceptions` alone). One that asks a question with no answer yet leaves the entry as far as it got; the run goes on and is
 /// replayed with the answer (`Cx::ask_core`), as for every question a zone change asks.
 ///
 /// A text that exchanges its text box as it enters (`CardDef::enters_exchanging_text`) leaves the permanent with another text, whose own
 /// replacements are the ones to apply next, with those of the copy's exceptions, which are not of the text box
 /// (`exchanged_text_enters`).
-pub(crate) fn apply_own_entering(cx: &mut Cx, entering: &mut Entering, controller: PlayerId, tapped: bool) {
+pub(crate) fn apply_own_entering(cx: &mut Cx, entering: &mut Entering, controller: PlayerId, tapped: bool, exceptions: bool) {
     let Some(card) = entering.own else { return };
     entering.controller = controller;
     entering.tapped = tapped;
-    let printed = Some(card).filter(|&card| cx.cards().get(card).enters.is_some());
-    let texts: Vec<CardId> = printed.into_iter().chain(added_enters(cx, entering)).collect();
+    let own = Some(()).filter(|_| !exceptions && card != cx.cards().intrinsic);
+    let texts: Vec<CardId> = own.into_iter().flat_map(|_| text_enters(cx, entering)).chain(exception_enters(cx, entering)).collect();
     for text in texts {
         let Some(enters) = cx.cards().get(text).enters else { continue };
         entering.own = Some(text);
@@ -2775,11 +2814,12 @@ pub(crate) fn apply_own_entering(cx: &mut Cx, entering: &mut Entering, controlle
             return;
         }
     }
-    entering.own = None;
+    entering.exceptions_applied = true;
+    entering.own = Some(card).filter(|_| exceptions);
 }
 
 /// What `entering` chose as it entered (CR 614.12a), as the permanent keeps it: with the text that made the choices
-/// (`Choices`, CR 607.2d, 607.2f): the text it enters with (`entering_text`), whose own "as this enters" is the only one of
+/// (`Choices`, CR 607.2d, 607.2f): the text it enters with (`entry_maker`), whose own "as this enters" is the only one of
 /// its own that modifies how it enters (`prepare_entry`: its face's, or what it enters as a copy of, CR 707.9a), printed or
 /// of the copiable values it enters with, acquired as its own (CR 607.5).
 fn keep_chosen(cx: &Cx, entering: &Entering) -> Choices {
@@ -2796,7 +2836,7 @@ fn keep_chosen(cx: &Cx, entering: &Entering) -> Choices {
         number: entering.chosen_number,
         object: entering.chosen_object,
     };
-    let text = if made.any() { cx.cards().linked_card(entering_text(cx, entering)) } else { CardId(0) };
+    let text = if made.any() { cx.cards().linked_card(entry_maker(cx, entering)) } else { CardId(0) };
     let mut choices = Choices::entered(text, made);
     if let Some(other) = entering.other_chosen_card {
         choices.keep(Linked { object: entering.object, text, acquired: Acquired::OWN }, Kept::another_name(other));
@@ -2843,10 +2883,10 @@ fn entry_replacements(cx: &mut Cx, entering: &mut Entering, proposed: ZoneChange
     // The counters the effect putting it there gives it for what it is (`Entering::counters_if`) are judged on it as it would
     // exist as they apply, ordered with the rest (CR 614.12, 616.1): never the shortcut.
     // Nor is a text that exchanges its text box: the one it gets may bring any kind of them (CR 616.1f).
-    let exchanges = entering.own.is_some_and(|card| cx.cards().get(card).enters_exchanging_text);
+    let exchanges = may_exchange_text(cx, entering);
     if entering.counters_if.is_none() && !exchanges && [own, riot, with, intrinsic, others].into_iter().filter(|&kind| kind).count() <= 1 {
         let mut proposed = proposed;
-        apply_own_entering(cx, entering, proposed.controller, proposed.tapped);
+        apply_own_entering(cx, entering, proposed.controller, proposed.tapped, false);
         proposed.controller = entering.controller;
         proposed.tapped = entering.tapped;
         // An entry its own replacement turned into a move elsewhere (CR 614.12): it does not enter at all.
@@ -3096,6 +3136,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         counters_if: _,
         own: _,
         instead: _,
+        exceptions_applied: _,
         text,
     } = entering;
     #[cfg(test)]
@@ -4384,7 +4425,7 @@ pub(crate) fn begin_with_emblem(cx: &mut Cx, def: CardId, player: PlayerId) -> O
 /// `permanent`, the new object it is by now, is the object it names (CR 400.7).
 fn emblem_as_it_arrives(cx: &mut Cx, entering: &Entering, permanent: ObjectId) {
     let Some(def) = entering.emblem else { return };
-    let maker = Linked { object: permanent, text: cx.cards().linked_card(entering_card(cx, entering)), acquired: Acquired::OWN };
+    let maker = Linked { object: permanent, text: cx.cards().linked_card(entry_maker(cx, entering)), acquired: Acquired::OWN };
     let words = Query::words(&*cx, permanent);
     let player = cx.s().obj(permanent).controller;
     emblem_with_words(cx, def, player, words, None, Some(maker));
@@ -9861,7 +9902,7 @@ mod tests {
             let mut entering = entering(id);
             assert!(prepare_entry(&mut cx, &mut entering).is_ok());
             // Its own replacements left to apply (`Entering::own`), applied as they would be with nothing else to order.
-            apply_own_entering(&mut cx, &mut entering, PlayerId(0), false);
+            apply_own_entering(&mut cx, &mut entering, PlayerId(0), false, false);
             assert!(cx.s().obj(id).zone == hand && cx.s().zone(hand).contains(&id) && !cx.s().battlefield().contains(&id));
             out.push((cx.cards().get(cx.s().obj(id).card).name, entering.counters[CounterKind::PlusOne as usize]));
         }

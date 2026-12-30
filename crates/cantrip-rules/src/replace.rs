@@ -444,13 +444,15 @@ fn source_texts_linked<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = (Ca
     std::iter::once(first).chain(rest.into_iter().flatten()).chain(entering_texts(cx, id))
 }
 
-/// The texts but the first of the text box `id` got as it enters (CR 612.5, `Entering::text`), while it is judged as it would exist: a
-/// Room's unlocked doors' and a merged permanent's other components'. None for nearly every one.
+/// The texts but the first `id` would have as it enters (`ops::entering_texts`), while it is judged as it would exist: a merged
+/// permanent's other components' - one it is a copy of, or whose text box it got (CR 612.5) - and a Room's unlocked doors'. None for
+/// nearly every one.
 fn entering_texts<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = (CardId, Option<Linked>)> + 'a {
-    let held = cx.entering.as_ref().filter(|w| w.object == id).and_then(|w| cx.s().text_box(w.entering.text));
-    held.into_iter()
-        .flat_map(|(values, others)| CardTable::box_texts(values, others).skip(1))
-        .map(move |(card, component, _)| (card, component.map(|c| cx.cards().component_link(cx.s(), id, c))))
+    let entering = cx.entering.as_ref().filter(|w| w.object == id);
+    entering
+        .into_iter()
+        .flat_map(|w| crate::ops::entering_texts(cx, &w.entering).skip(1))
+        .map(move |(card, component)| (card, component.map(|c| cx.cards().component_link(cx.s(), id, c))))
 }
 
 /// A source's printed replacement or prevention effect (`printed_replacements`, `printed_preventions`): its definition, the
@@ -655,7 +657,7 @@ fn given_among(cx: &Cx, kinds: u32, subject: Option<ObjectId>) -> bool {
 /// Whether the copy effect `copy`, which a permanent enters with, brings it replacement effects: what it copies prints, or an
 /// exception gives it (CR 707.9a).
 pub(crate) fn copy_replaces(cx: &Cx, copied: CardId, copy: &Copiable) -> bool {
-    cx.cards().replaces[copied.0 as usize] || crate::layers::exception_gives_replacement(cx.cards(), copy, !0)
+    cx.cards().replaces[copied.0 as usize] || cx.s().merged_sources(copy).iter().any(|v| cx.cards().replaces[v.card.0 as usize]) || crate::layers::exception_gives_replacement(cx.cards(), copy, !0)
 }
 
 /// `id`'s printed prevention effect `index` (`printed_preventions`).
@@ -1359,8 +1361,10 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         && !cx.entering.as_ref().is_some_and(|w| w.object == e.object && w.lost)
     {
         let own = e.own.map(|card| Candidate { source: e.object, index: 0, origin: Origin::Enters(card) });
-        let after_own = usize::from(own.is_some());
-        found.splice(0..0, own);
+        // Those of a copy's exceptions, which stay with it if its text box is exchanged, may apply before that (CR 616.1e).
+        let exceptions = crate::ops::exceptions_before_exchange(cx, e).map(|text| Candidate { source: e.object, index: 1, origin: Origin::Enters(text) });
+        let after_own = usize::from(own.is_some()) + usize::from(exceptions.is_some());
+        found.splice(0..0, own.into_iter().chain(exceptions));
         // An instance of riot it would have and that has not applied yet (CR 702.136b), judged as it would exist with those
         // applied so far (CR 616.1f): one its own "as this enters" gives it applies after that one. Offered after its own.
         if let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object) {
@@ -1630,6 +1634,8 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
             _ => "",
         },
         Origin::PlayedTapped => PLAYED_TAPPED_HINT,
+        // Offered on its own, an exception's is told from the text's by what the exception says.
+        Origin::Enters(card) if c.index == 1 => cx.cards().get(card).text,
         Origin::Enters(card) => enters_hint(cx.cards().get(card)),
         Origin::Riot => RIOT_HINT,
         Origin::EntersWith(ability) => cx.cards().ability(ability).text(),
@@ -1889,8 +1895,7 @@ fn outcomes(cx: &mut Cx, (z, e): &Entry, c: Candidate) -> Option<Vec<Entry>> {
 /// its abilities: one of its own static abilities changes such things, and may read what it chose, or what it would be depends on
 /// whether it is tapped or on the counters on it. One that exchanges its text box may get any such ability.
 fn own_decides_what_it_is(cx: &mut Cx, (z, e): (&ZoneChange, &Entering)) -> bool {
-    let text = cx.card(crate::ops::entering_text(cx, e));
-    if crate::layers::changes_kind(text) || text.enters_exchanging_text {
+    if crate::ops::entering_texts(cx, e).any(|(text, _)| crate::layers::changes_kind(cx.card(text))) || crate::ops::may_exchange_text(cx, e) {
         return true;
     }
     if !crate::ops::may_differ_there(cx, e) {
@@ -2322,7 +2327,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             // elsewhere instead, is no entry at all.
             Origin::Enters(_) => {
                 if let (Some(e), Proposal::ZoneChange(z)) = (entry.as_deref_mut(), &mut *proposal) {
-                    crate::ops::apply_own_entering(cx, e, z.controller, z.tapped);
+                    crate::ops::apply_own_entering(cx, e, z.controller, z.tapped, index == 1);
                     z.controller = e.controller;
                     z.tapped = e.tapped;
                     if let Some(instead) = e.instead {

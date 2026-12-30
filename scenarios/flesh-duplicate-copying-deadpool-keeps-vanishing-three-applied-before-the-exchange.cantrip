@@ -1,0 +1,48 @@
+# Flesh Duplicate enters as a copy of Deadpool, Trading Card with vanishing 3. Its controller applies vanishing's time counters before
+# the exchange of text boxes (CR 616.1e). The text box it gets is Clone's, so it becomes a copy of Serra Angel (CR 616.1f), with no
+# vanishing any more, and the counters stay.
+
+[Variant]
+Bot1: hand 10; maximum 40
+Bot2: hand 0; maximum 40
+
+[Bot1 Deck]
+Black Lotus x4
+Omniscience
+Glorious Anthem
+Clone
+Serra Angel
+Deadpool, Trading Card
+Flesh Duplicate
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Omniscience.Cast
+Bot1.Hand.Glorious Anthem.Cast(Ability: Without paying)
+Bot1.Hand.Clone.Cast(Ability: Without paying)
+Bot1.Hand.Deadpool, Trading Card.Cast(Ability: Without paying)
+Bot1.Choose()
+Bot1.Hand.Serra Angel.Cast(Ability: Without paying)
+Bot1.Hand.Flesh Duplicate.Cast(Ability: Without paying)
+Bot1.Accept
+Bot1.Target(Deadpool, Trading Card)
+Bot1.Replace(Vanishing)
+Bot1.Choose(Clone)
+Bot1.Accept
+Bot1.Target(Serra Angel)
+
+[Expect]
+Bot1.Battlefield.Serra Angel#2.Counters.Time = 3
+Bot1.Battlefield.Serra Angel#2.TextBox = Clone
+Bot1.Battlefield.Clone.TextBox = Deadpool, Trading Card

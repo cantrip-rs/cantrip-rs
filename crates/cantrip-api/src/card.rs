@@ -209,6 +209,9 @@ pub struct Entering {
     /// names one: what its text says from here on, the "enters" replacements still to apply to it among it (CR 616.1f). Zero for
     /// its own. A card never reads or sets it.
     pub text: u32,
+    /// The "enters" replacements of the texts the exceptions of the copy it enters as add have applied, before those of its text
+    /// (`own`), which may still exchange its text box: its controller chose so (CR 616.1e). A card never reads or sets it.
+    pub exceptions_applied: bool,
 }
 
 impl Entering {
@@ -256,6 +259,7 @@ impl Entering {
             melded: None,
             counters_if: None,
             text: 0,
+            exceptions_applied: false,
         }
     }
 
