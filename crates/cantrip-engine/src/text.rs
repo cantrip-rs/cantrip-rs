@@ -627,6 +627,7 @@ mod tests {
             "Splinter, Aging Champion | Splinter | arget tapped creature. / When [Splinter] leaves the battlefield, | name",
             "Splinter, Hamato Yoshi | Splinter | not in its text | -",
             "Splinter, Radical Rat | Splinter | not in its text | -",
+            "Splinter, the Mentor | Splinter | Menace / Whenever [Splinter] or another nontoken cre | name",
             "Swamp | Swamp | not in its text | -",
             "Vulcan | Vulcan | not in its text | -",
             "Wolverine, Best There Is | Wolverine |  on him. / {1}{G}: Regenerate [Wolverine]. (The next time he woul | name",
