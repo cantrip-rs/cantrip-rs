@@ -1,0 +1,57 @@
+# Monastery Siege's ruling: a spell that targets both you and a permanent you control costs {2} more only once. Forked Bolt ({R}) divided between Bot1 and
+# its Memnite costs {2}{R}, and with {R}{R} alone it is refused. Prodigal Sorcerer's ability, no spell, costs only {T}.
+
+[Bot1 Deck]
+Gleemox x4
+Monastery Siege
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Gleemox x3
+Prodigal Sorcerer
+Forked Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Monastery Siege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Dragons)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Forked Bolt.Cast
+Bot2.Divide(Bot1.Battlefield.Memnite: 1; Bot1: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Memnite
