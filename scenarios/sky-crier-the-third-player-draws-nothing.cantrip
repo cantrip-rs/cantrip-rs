@@ -1,0 +1,55 @@
+# Sky Crier: "You and target opponent each draw a card." In a three-player game Bot1 can't target itself; it targets Bot3, so
+# Bot1 and Bot3 draw and Bot2 does not. Omniscience makes Sky Crier free and Mox Pearl with Mana Vault pays {3}{W}. Libraries of
+# 13 become 12 for Bot1 and Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sky Crier
+Mana Vault
+Mox Pearl
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Sky Crier.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mana Vault.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mana Vault.Activate
+! Bot1.Battlefield.Sky Crier.Activate(Bot1)
+Bot1.Battlefield.Sky Crier.Activate(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Library.Count = 13
+Bot3.Library.Count = 12

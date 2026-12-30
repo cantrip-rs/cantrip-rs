@@ -1,0 +1,33 @@
+# Sky Crier has flying (CR 702.9b): Bot2's Memnite, a ground creature with no flying or reach, cannot block it (CR 509.1b). Sky Crier, a 1/1,
+# attacks on turn 3 and deals its 1 damage to Bot2: 20 to 19. Bot1 casts Sky Crier on turn 1 with Plains and Mox Pearl.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Sky Crier
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sky Crier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sky Crier > Bot2)
+! Bot2.Block(Memnite > Sky Crier)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
