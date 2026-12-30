@@ -1,0 +1,31 @@
+# Aura Finesse targets any Aura Bot1 controls. Wild Growth has "Enchant land" and can't be attached to Memnite, so it stays on
+# the Forest, and Bot1 still draws a card (CR 701.3b). Library 13, 12 after the draw.
+
+[Bot1 Deck]
+Forest
+Wild Growth
+Memnite
+Mox Sapphire
+Aura Finesse
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aura Finesse.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wild Growth.AttachedTo = Forest
+Bot1.Graveyard = Aura Finesse
+Bot1.Library.Count = 12
