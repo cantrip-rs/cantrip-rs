@@ -1,0 +1,49 @@
+# Rust Monster's cost is "an artifact", and Rust Monster itself is not an artifact: when asked what to sacrifice, Bot1 is refused
+# Rust Monster and chooses Memnite. Only Memnite is sacrificed.
+
+[Bot1 Deck]
+Mountain
+Rust Monster
+Memnite
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Rust Monster.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Rust Monster.Activate
+! Bot1.Choose(Rust Monster)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rust Monster.Power = 4
+
+[Expect]
+Bot1.Battlefield.Rust Monster.Power = 4
+Bot1.Graveyard = Memnite
