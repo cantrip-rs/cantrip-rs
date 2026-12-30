@@ -1,0 +1,27 @@
+# "Up to two": Bot1 chooses none, so the milled Shock stays in its graveyard. Bond of Insight is exiled all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Bond of Insight
+Island x4
+Shock
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bond of Insight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Exile = Bond of Insight
+Bot1.Graveyard = Island; Island; Island; Shock; Black Lotus
+Bot1.Hand.Count = 4

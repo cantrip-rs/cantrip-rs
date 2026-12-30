@@ -1,0 +1,31 @@
+# With no instant or sorcery card in Bot1's graveyard the only answer is to return none. Bot2 has only two cards in
+# its library and mills both (CR 701.17b). Bond of Insight is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Bond of Insight
+Island x12
+
+[Bot2 Deck]
+Island x7
+Shock
+Forest
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bond of Insight.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose()
+
+[Expect]
+Exile = Bond of Insight
+Bot1.Graveyard.Count = 5
+Bot1.Hand.Count = 4
+Bot2.Graveyard = Forest; Shock
+Bot2.Library.Count = 0
