@@ -1,0 +1,33 @@
+# Settlement Blacksmith: "if you control an Equipment". Accorder's Shield is Bot2's. The ability does not trigger and nothing is
+# drawn. Library 13, 12 after the turn's draw.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Settlement Blacksmith
+Island x16
+
+[Bot2 Deck]
+Accorder's Shield
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Accorder's Shield.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Settlement Blacksmith.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Settlement Blacksmith.Power = 3
+Bot2.Battlefield = Accorder's Shield
+Bot1.Library.Count = 12

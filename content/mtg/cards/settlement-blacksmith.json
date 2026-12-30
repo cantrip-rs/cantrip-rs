@@ -1,0 +1,8 @@
+{
+  "name": "Settlement Blacksmith",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, if you control an Equipment, draw a card."
+}
