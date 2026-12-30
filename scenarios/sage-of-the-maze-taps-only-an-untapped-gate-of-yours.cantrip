@@ -1,0 +1,51 @@
+# On turn 5 the Sage taps for {W}{U}, two different colors. Its untap cost takes an untapped Gate Bot1 controls: Boros Guildgate
+# (it entered tapped), Bot2's untapped Manor Gate and Mox Jet, no Gate, are refused; one Gate is tapped, and the other stays
+# untapped.
+
+[Bot1 Deck]
+Black Lotus
+Sage of the Maze
+Azorius Guildgate
+Basilisk Gate
+Boros Guildgate
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Manor Gate
+Island x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of the Maze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Manor Gate.Play
+Bot2.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Basilisk Gate.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Boros Guildgate.Play
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #1)
+Bot1.Colors(White; Blue)
+? Bot1.Mana = {W}{U}
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #3)
+! Bot1.Choose(Boros Guildgate)
+! Bot1.Choose(Bot2.Battlefield.Manor Gate)
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Basilisk Gate)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sage of the Maze.Tapped = false
+Bot1.Battlefield.Basilisk Gate.Tapped = true
+Bot1.Battlefield.Azorius Guildgate.Tapped = false

@@ -1,0 +1,33 @@
+# Dryad Arbor is a land that is a creature already. With one Gate it becomes a 2/2 Citizen "in addition to its other types": still
+# a Dryad and a Forest, with haste.
+
+[Bot1 Deck]
+Black Lotus
+Sage of the Maze
+Azorius Guildgate
+Dryad Arbor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of the Maze.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #2; Target: Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Subtypes = Citizen; Dryad; Forest
+Bot1.Battlefield.Dryad Arbor.Power = 2
+Bot1.Battlefield.Dryad Arbor.Toughness = 2
+Bot1.Battlefield.Dryad Arbor.Keywords = Haste

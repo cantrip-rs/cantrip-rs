@@ -1,0 +1,39 @@
+# Artificial Evolution changes Citizen to Goblin in the Sage's text (CR 612.2): the land becomes a 2/2 Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Sage of the Maze
+Azorius Guildgate
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of the Maze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Sage of the Maze)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Citizen)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #2; Target: Azorius Guildgate)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Azorius Guildgate.Subtypes = Gate; Goblin
+Bot1.Battlefield.Azorius Guildgate.Power = 2
