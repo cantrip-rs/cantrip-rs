@@ -1,0 +1,56 @@
+# X = 1 mills two cards: with one other card in the graveyard Glorious Anthem can't escape. With three there, but The Master of Keys gone,
+# it can't either.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+The Master of Keys
+Unsummon
+Tormod's Crypt
+Lotus Petal
+Lotus Petal
+Lotus Petal
+Glorious Anthem
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.The Master of Keys.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Glorious Anthem
+! Bot1.Graveyard.Glorious Anthem.Cast(Ability: Escape; Cost: short)
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: White)
+Bot1.Battlefield.Lotus Petal.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(The Master of Keys)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Glorious Anthem.Cast(Ability: Escape)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Lotus Petal; The Master of Keys; Tormod's Crypt
+Bot1.Graveyard = Unsummon; Lotus Petal; Lotus Petal; Memnite; Glorious Anthem
