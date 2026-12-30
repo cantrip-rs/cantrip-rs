@@ -1,0 +1,47 @@
+# Neglected Heirloom: "When equipped creature transforms, transform this Equipment." Avacynian Missionaries is cast on turn 1, and on turn 3
+# the Heirloom is equipped to it. At Bot1's end step the equipped Missionaries transforms into Lunarch Inquisitors (4/4); the Heirloom's
+# trigger transforms the Equipment into Ashmouth Blade. The Lunarch is then 4/4 +3/+3 = 7/7 with first strike, the Heirloom no longer on battlefield.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Avacynian Missionaries
+Neglected Heirloom
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Avacynian Missionaries.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Neglected Heirloom.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Neglected Heirloom.Activate(Avacynian Missionaries)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lunarch Inquisitors.Power = 7
+Bot1.Battlefield.Lunarch Inquisitors.Toughness = 7
+Bot1.Battlefield.Lunarch Inquisitors.Keywords = FirstStrike
+Bot1.Battlefield.Ashmouth Blade.AttachedTo = Lunarch Inquisitors
+Bot1.Battlefield.Neglected Heirloom = (absent)

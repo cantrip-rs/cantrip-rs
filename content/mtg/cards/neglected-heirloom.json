@@ -1,0 +1,11 @@
+{
+  "name": "Neglected Heirloom",
+  "manaCost": "{1}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+1.\nWhen equipped creature transforms, transform this Equipment.\nEquip {1}",
+  "backFace": {
+    "name": "Ashmouth Blade",
+    "type": "Artifact — Equipment",
+    "oracleText": "Equipped creature gets +3/+3 and has first strike.\nEquip {3}"
+  }
+}

@@ -1,0 +1,57 @@
+# Ashmouth Blade: "Equip {3}". Same setup as the transform scenario: the Heirloom is equipped to Avacynian Missionaries on turn 3,
+# the Missionaries transform at Bot1's end step, and the Heirloom turns into Ashmouth Blade. On turn 5 Bot1 casts Grizzly Bears
+# (Forest plus Plains pay {1}{G}) and re-equips the Blade to the Bears for exactly three mana: Plains, Mox Pearl and Mox Ruby. Mox
+# Jet is never activated, so only three sources are tapped.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Avacynian Missionaries
+Neglected Heirloom
+Plains
+Forest
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Avacynian Missionaries.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Neglected Heirloom.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Neglected Heirloom.Activate(Avacynian Missionaries)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ashmouth Blade.Activate(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Ashmouth Blade.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Grizzly Bears.Toughness = 5
+Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike

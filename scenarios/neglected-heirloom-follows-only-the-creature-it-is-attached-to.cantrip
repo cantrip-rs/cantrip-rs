@@ -1,0 +1,78 @@
+# "When equipped creature transforms, transform this Equipment." With Neglected Heirloom on Memnite, one Heir of Falkenrath
+# transforms and the Heirloom does not. Moved to the second Heir, it transforms with it and stays attached as Ashmouth Blade: Heir
+# to the Night, 3/2, is 6/5 with first strike. When the Blade moves to Memnite, the Heir has lost both.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Neglected Heirloom
+Heir of Falkenrath x2
+Memnite
+Swamp x2
+Swamp x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Neglected Heirloom.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Heir of Falkenrath.Cast
+Bot1.Hand.Heir of Falkenrath.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Neglected Heirloom.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Heir of Falkenrath#1.Activate
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heir to the Night.Power = 3
+? Stack.Count = 0
+? Bot1.Battlefield.Neglected Heirloom.AttachedTo = Memnite
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Neglected Heirloom.Activate(Heir of Falkenrath)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Heir of Falkenrath.Activate
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashmouth Blade.AttachedTo = Heir to the Night
+? Bot1.Battlefield.Heir to the Night#2.Power = 6
+? Bot1.Battlefield.Heir to the Night#2.Toughness = 5
+? Bot1.Battlefield.Heir to the Night#2.Keywords = FirstStrike; Flying
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Ashmouth Blade.Activate(Memnite; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Ashmouth Blade.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Heir to the Night#2.Power = 3
+Bot1.Battlefield.Heir to the Night#2.Keywords = Flying
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Memnite.Keywords = FirstStrike
