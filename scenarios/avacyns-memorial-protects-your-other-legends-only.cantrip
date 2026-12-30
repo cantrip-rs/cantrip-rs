@@ -1,0 +1,77 @@
+# Avacyn's Memorial: Bot1's Isamaru survives Wrath of God and then lethal damage from Lightning Bolt; Bot1's Memnite and Bot2's Happy
+# Hogan (a legend too, but not Bot1's) die. The Memorial itself is indestructible from its own keyword, and Bot1's Academy Ruins, a
+# legendary permanent that is no creature, from the Memorial.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Avacyn's Memorial
+Isamaru, Hound of Konda
+Memnite
+Mox Pearl
+Academy Ruins
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Happy Hogan, Dauntless Driver
+Black Lotus
+Wrath of God
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Avacyn's Memorial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Indestructible
+? Bot1.Battlefield.Avacyn's Memorial.Keywords = Indestructible
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Happy Hogan, Dauntless Driver.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Academy Ruins.Play
+? Bot1.Battlefield.Academy Ruins.Keywords = Indestructible
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Academy Ruins; Avacyn's Memorial; Isamaru, Hound of Konda; Mox Pearl
+Bot1.Battlefield.Isamaru, Hound of Konda.Damage = 3
+Bot2.Battlefield.Happy Hogan, Dauntless Driver = (absent)

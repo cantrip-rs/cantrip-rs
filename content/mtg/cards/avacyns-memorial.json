@@ -1,0 +1,9 @@
+{
+  "name": "Avacyn's Memorial",
+  "manaCost": "{5}{W}{W}{W}",
+  "type": "Legendary Artifact",
+  "oracleText": "Indestructible\nOther legendary permanents you control have indestructible.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
