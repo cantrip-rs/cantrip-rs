@@ -1,0 +1,69 @@
+# Blazing Archon (5/6 flying, "Creatures can't attack you."): Bot1 casts it on turn 7 with nine mana (three Plains, Mox Pearl, Sol Ring,
+# Black Lotus), then on turn 9 attacks Bot2 with it. Bot2's Grizzly Bears has no flying and may not block (the refusal), so the Archon
+# connects for 5: Bot2 goes from 20 to 15. Bot1 stays at 20 (the Grizzly Bears never attacks it while the Archon is out).
+
+[Bot1 Deck]
+Plains x3
+Sol Ring
+Mox Pearl
+Black Lotus
+Blazing Archon
+Island x20
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blazing Archon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.DeclareAttackers]
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Blazing Archon > Bot2)
+! Bot2.Block(Grizzly Bears > Blazing Archon)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
