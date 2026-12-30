@@ -1,0 +1,74 @@
+# Dovescape: Bot2 casts Blaze with X = 2 and Bot1's Mystic Snake counters it before Dovescape's ability resolves, which still
+# makes Bot2 three Birds, the X as it last was on the stack (ruling 2006-05-01, CR 608.2h). Bot2 then casts the Fire half of
+# Fire // Ice, mana value 2 and not 4, for two more. Mystic Snake, a creature spell, makes none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gleemox
+Dovescape
+Mystic Snake
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Blaze
+Fire // Ice
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Dovescape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Blaze.Cast(Bot1; X: 2)
+Bot2.Choose(Confirm X)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Mystic Snake.Cast
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Blaze
+? Stack.Count = 1
+? Bot2.Battlefield.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 7
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Fire // Ice.Cast(Ability: Fire)
+Bot2.Divide(Bot1: 2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Count = 9
+Bot1.Battlefield = Dovescape; Gleemox; Island; Mystic Snake
+Bot2.Graveyard = Fire // Ice; Blaze

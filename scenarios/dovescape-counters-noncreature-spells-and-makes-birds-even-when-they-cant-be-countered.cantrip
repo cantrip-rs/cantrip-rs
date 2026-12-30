@@ -1,0 +1,103 @@
+# Dovescape: Bot1's own Lightning Bolt is countered and Bot1 gets one 1/1 white and blue flying Bird. Bot2's Divination is
+# countered for three Birds, its {0} Memnite (a creature) is untouched, its Blaze with X = 2 makes three (CR 202.3e), and its
+# Black Lotus, mana value 0, is countered for none. Bot1's Supreme Verdict can't be countered and still makes four Birds
+# (ruling 2006-05-01), which it then destroys with the rest.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Mox Ruby
+Dovescape
+Lightning Bolt
+Island
+Supreme Verdict
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Divination
+Memnite
+Blaze
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Dovescape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bird Token.Colors = Blue; White
+? Bot1.Battlefield.Bird Token.Keywords = Flying
+? Bot1.Battlefield.Bird Token.Power = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Blaze.Cast(Bot1; X: 2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 8
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Supreme Verdict.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 11
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Black Lotus; Blaze; Black Lotus; Divination; Black Lotus
+Bot1.Battlefield = Dovescape; Gleemox; Gleemox; Gleemox; Island; Mox Ruby

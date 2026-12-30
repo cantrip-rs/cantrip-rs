@@ -1,0 +1,6 @@
+{
+  "name": "Dovescape",
+  "manaCost": "{3}{W/U}{W/U}{W/U}",
+  "type": "Enchantment",
+  "oracleText": "({W/U} can be paid with either {W} or {U}.)\nWhenever a player casts a noncreature spell, counter that spell. That player creates X 1/1 white and blue Bird creature tokens with flying, where X is the spell's mana value."
+}
