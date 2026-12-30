@@ -1,0 +1,85 @@
+# Raised by Giants: "Commander creatures you own have base power and toughness 10/10 and are Giants in addition to their
+# other types." Bot1's commander Isamaru is a 10/10 Dog Giant; Bot2's commander Yargle and Bot1's Grizzly Bears are not, nor is
+# Raised by Giants itself, Bot1's other commander but no creature (the ruling). Isamaru keeps it under Bot2's control (Act of
+# Treason: Bot1 still owns it), where +1/+1 from Glorious Anthem stacks.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Raised by Giants
+
+[Bot2 Commander]
+Yargle, Glutton of Urborg
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Glorious Anthem
+Act of Treason
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.Raised by Giants.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 10
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 10
+? Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog; Giant
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Raised by Giants.Subtypes = Background
+? Bot1.Battlefield.Raised by Giants.Power = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot2.Command.Yargle, Glutton of Urborg.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Yargle, Glutton of Urborg.Power = 9
+? Bot2.Battlefield.Yargle, Glutton of Urborg.Toughness = 3
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 11
+Bot2.Battlefield.Isamaru, Hound of Konda.Toughness = 11
+Bot1.Battlefield.Grizzly Bears.Power = 2
