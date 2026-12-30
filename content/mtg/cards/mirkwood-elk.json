@@ -1,0 +1,11 @@
+{
+  "name": "Mirkwood Elk",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Elk",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhenever this creature enters or attacks, return target Elf card from your graveyard to your hand. You gain life equal to that card's power.",
+  "keywords": [
+    "Trample"
+  ]
+}
