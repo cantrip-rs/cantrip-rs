@@ -1,0 +1,49 @@
+# Artificial Evolution changes Rat to Elf in Swarmyard's text (CR 612.2): Bog Rats is refused, and Llanowar Elves is regenerated and lives
+# through Shock.
+
+[Bot1 Deck]
+Swarmyard
+Mox Jet
+Bog Rats
+Mox Emerald
+Llanowar Elves
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Swarmyard.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Swarmyard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rat)
+Bot1.Modes(Elf)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+! Bot1.Battlefield.Swarmyard.Activate(Bot1.Battlefield.Bog Rats; Ability: Regenerate)
+Bot1.Battlefield.Swarmyard.Activate(Bot1.Battlefield.Llanowar Elves; Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Damage = 0
