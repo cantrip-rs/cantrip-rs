@@ -1,0 +1,74 @@
+# Storage Matrix beside Imi Statue, "players can't untap more than one artifact during their untap steps" (the ruling of 2005-08-01): on
+# turn 3 Bot1 chooses artifact and untaps one of two Moxen, and Island stays tapped. Grim Monolith doesn't untap though artifact is chosen
+# (the ruling of 2004-10-04), and is none of the artifacts the one is chosen from. On turn 5 Bot1 chooses land: Island untaps, no artifact
+# does, and nothing is asked for the Statue.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Storage Matrix
+Imi Statue
+Island
+Grim Monolith
+Plains x15
+
+[Bot2 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Storage Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Imi Statue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T2 Bot2.Main1]
+Bot1.Modes(artifact)
+! Bot1.Choose(Mox Pearl; Mox Jet)
+Bot1.Choose(Mox Jet)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Mox Jet.Activate
+[T4 Bot2.Main1]
+Bot1.Modes(land)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Mox Jet.Tapped = true
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+[T6 Bot2.Main1]
+Bot1.Modes(artifact)
+Bot1.Choose(Mox Pearl)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grim Monolith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Grim Monolith.Activate
+[T8 Bot2.Main1]
+Bot1.Modes(artifact)
+! Bot1.Choose(Grim Monolith)
+Bot1.Choose(Mox Pearl)
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Grim Monolith.Tapped = true
+Bot1.Battlefield.Island.Tapped = true

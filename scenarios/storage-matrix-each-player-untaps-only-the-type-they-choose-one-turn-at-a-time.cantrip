@@ -1,0 +1,81 @@
+# Storage Matrix (CR 502.3): in each player's own untap step that player chooses artifact, creature or land, and nothing else of theirs
+# untaps. Turn 3 Bot1 chooses land: Island untaps, the Moxen don't. Turn 4 Bot2 chooses land too: their Island untaps and Mox Ruby doesn't.
+# Turn 5 Bot1 chooses artifact: the Moxen untap, Llanowar Elves and Island don't. Turn 7 Bot1 chooses creature: the Elves and Memnite, an
+# artifact creature (the ruling: any of its types), untap, Mox Jet and Island don't. On turn 2 Bot2, with nothing tapped, isn't asked.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Storage Matrix
+Llanowar Elves
+Island
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Wastes x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Storage Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Island.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot1.Modes(land)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot2.Modes(land)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = false
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot1.Modes(artifact)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+? Bot1.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Attack(Memnite > Bot2)
+[T6 Bot2.Main1]
+Bot1.Modes(creature)
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Island.Tapped = true

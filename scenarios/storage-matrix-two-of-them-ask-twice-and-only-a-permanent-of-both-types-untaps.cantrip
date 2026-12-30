@@ -1,0 +1,55 @@
+# Two of Storage Matrix, one of each player, each have Bot1 choose. On turn 3 Bot1 chooses artifact for one and land for the other: Seat of the Synod, an artifact
+# land, untaps, and neither Mox Pearl nor Island does. On turn 5 Bot1 chooses artifact for both: Seat of the Synod and Mox Pearl untap, and
+# Island stays tapped.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Storage Matrix
+Seat of the Synod
+Island
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Storage Matrix
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Storage Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Seat of the Synod.Play
+Bot1.Battlefield.Seat of the Synod.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Storage Matrix.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Modes(artifact)
+Bot1.Modes(land)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Seat of the Synod.Tapped = false
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Seat of the Synod.Activate
+[T4 Bot2.Main1]
+Bot1.Modes(artifact)
+Bot1.Modes(artifact)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Seat of the Synod.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Island.Tapped = true

@@ -1,0 +1,55 @@
+# Storage Matrix holds only "as long as this artifact is untapped". On turn 3 it is untapped: Bot1 chooses artifact, so Mox Pearl untaps
+# and Island stays tapped. On Bot2's turn 4 Bot1 taps it with Pacification Array, so in Bot1's turn-5 untap step nobody chooses and an
+# artifact, a land and the Matrix itself all untap.
+[Bot1 Deck]
+Storage Matrix
+Pacification Array
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Storage Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacification Array.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+[T2 Bot2.Main1]
+Bot1.Modes(artifact)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+? Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pacification Array.Activate(Bot1.Battlefield.Storage Matrix)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Storage Matrix.Tapped = true
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Storage Matrix.Tapped = false
+Bot1.Battlefield.Pacification Array.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Island.Tapped = false
