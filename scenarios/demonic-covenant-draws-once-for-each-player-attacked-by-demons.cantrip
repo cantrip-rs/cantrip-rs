@@ -1,0 +1,71 @@
+# Demonic Covenant, three players: two Demons attack Bot2 and Changeling Outcast, a Demon too, attacks Bot3. One trigger for each player attacked (ruling): Bot1
+# draws two cards and loses 2 life. Memnite, no Demon, attacks Bot3 as well and adds none.
+
+[Bot1 Deck]
+Gleemox x7
+Demonic Covenant
+Memnite
+Shock
+Changeling Outcast
+Memnite
+Shock
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Demonic Covenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+? Bot1.Life = 20
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Demon Token#1 > Bot2; Demon Token#2 > Bot2; Changeling Outcast > Bot3)
+Bot1.Triggers(Demonic Covenant; Demonic Covenant)
+? Stack.Count = 2
+? Bot1.Library.Count = 19
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Library.Count = 17
+Bot2.Life = 10
+Bot3.Life = 19

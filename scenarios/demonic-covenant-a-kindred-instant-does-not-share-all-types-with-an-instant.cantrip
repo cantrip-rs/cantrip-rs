@@ -1,0 +1,37 @@
+# Demonic Covenant mills Tarfire, a Kindred Instant, and Lightning Bolt, an Instant: kindred is a card type of its own (CR 308.1), so they don't share all their card
+# types and the Covenant stays.
+
+[Bot1 Deck]
+Gleemox x6
+Demonic Covenant
+Tarfire
+Lightning Bolt
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Demonic Covenant.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Tarfire
+Bot1.Battlefield.Demonic Covenant.Tapped = false

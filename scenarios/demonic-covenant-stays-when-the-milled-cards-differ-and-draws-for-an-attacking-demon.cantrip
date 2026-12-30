@@ -1,0 +1,62 @@
+# Demonic Covenant ({4}{B}{B}): at Bot1's end step it creates a 5/5 black Demon with flying, then mills two. Memnite (artifact creature) and Grizzly Bears (creature)
+# share a card type but not all their card types, so the Covenant stays. On turn 3 the Demon attacks Bot2: Bot1 draws a card and loses 1 life. Nothing on Bot2's turn.
+
+[Bot1 Deck]
+Gleemox x6
+Demonic Covenant
+Memnite
+Grizzly Bears
+Plains
+Plains
+Shock
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Demonic Covenant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Grizzly Bears; Memnite
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Demon Token > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot1.Hand = Plains; Plains
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Demonic Covenant.Tapped = false
+Bot1.Battlefield.Demon Token#1.Power = 5
+Bot1.Battlefield.Demon Token#1.Colors = Black
+Bot1.Battlefield.Demon Token#1.Keywords = Flying
+Bot1.Battlefield.Demon Token#2.Toughness = 5
+Bot1.Battlefield.Demon Token#3 = (absent)
+Bot1.Graveyard = Memnite; Shock; Grizzly Bears; Memnite
