@@ -1,0 +1,44 @@
+# Gitaxian Mindstinger: "Whenever this creature deals combat damage to a player or battle, draw a card." On turn 5 it attacks
+# Invasion of Dominaria, a battle Bot2 protects: 3 damage is dealt to the battle, none to Bot2, and Bot1 draws a card.
+
+[Bot1 Deck]
+Gleemox x5
+Aetherblade Agent
+Invasion of Dominaria
+Mountain x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Aetherblade Agent.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Invasion of Dominaria.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Aetherblade Agent.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 22
+Bot1.Attack(Gitaxian Mindstinger > Bot1.Battlefield.Invasion of Dominaria)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Invasion of Dominaria.Counters.Defense = 2
+Bot2.Life = 20
+Bot1.Library.Count = 21

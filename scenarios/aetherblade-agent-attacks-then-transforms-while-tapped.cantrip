@@ -1,0 +1,49 @@
+# Aetherblade Agent: "{4}{U/P}: Transform this creature. Activate only as a sorcery." Turn 3 the 1/1 Deathtouch attacks Bot2,
+# which has no creature, so it is tapped in the second main phase. The five Moxen pay {4}{U/P} with the U from Mox Sapphire and
+# four generic, so Bot1.Life stays 20 and Bot2 takes 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Aetherblade Agent
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aetherblade Agent.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Aetherblade Agent.Keywords = Deathtouch
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aetherblade Agent > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Aetherblade Agent.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Aetherblade Agent.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Gitaxian Mindstinger.Power = 3
+Bot1.Battlefield.Gitaxian Mindstinger.Toughness = 3
+Bot1.Battlefield.Gitaxian Mindstinger.Keywords = Deathtouch
+Bot1.Battlefield.Aetherblade Agent = (absent)
+Bot1.Life = 20
