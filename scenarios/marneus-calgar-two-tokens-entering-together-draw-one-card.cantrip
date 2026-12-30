@@ -1,0 +1,46 @@
+# Chapter Master makes two Astartes Warriors at once and Master Tactician triggers once for both (CR 603.2c), so one
+# card is drawn. {6} is paid with seven mana and one is left.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus x3
+Marneus Calgar
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Marneus Calgar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand =
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}{B}
+Bot1.Battlefield.Marneus Calgar.Activate
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Battlefield.Astartes Warrior Token#1.Keywords = Vigilance
+Bot1.Battlefield.Astartes Warrior Token#2.Power = 2
+Bot1.Battlefield.Astartes Warrior Token#3 = (absent)
+Bot1.Battlefield.Marneus Calgar.Keywords = DoubleStrike
