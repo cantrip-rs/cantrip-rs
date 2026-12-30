@@ -1,0 +1,41 @@
+# Slobad, Goblin Tinkerer ({1}{R} 1/2): "Sacrifice an artifact: Target artifact gains indestructible until end of turn." Bot1 casts Mox
+# Ruby and Sol Ring on turn 1 and Slobad on turn 3. Slobad's ability sacrifices Sol Ring and targets Mox Ruby: Mox Ruby gains
+# indestructible, and Sol Ring is gone from the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Plains
+Slobad, Goblin Tinkerer
+Memnite
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Slobad, Goblin Tinkerer.Cast
+Bot1.Battlefield.Slobad, Goblin Tinkerer.Activate(Bot1.Battlefield.Mox Ruby; Sacrifice: Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Keywords = Indestructible
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Keywords = Indestructible
+Bot1.Battlefield.Slobad, Goblin Tinkerer.Power = 1

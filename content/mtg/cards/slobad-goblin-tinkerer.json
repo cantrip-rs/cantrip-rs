@@ -1,0 +1,8 @@
+{
+  "name": "Slobad, Goblin Tinkerer",
+  "manaCost": "{1}{R}",
+  "type": "Legendary Creature — Goblin Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Sacrifice an artifact: Target artifact gains indestructible until end of turn."
+}

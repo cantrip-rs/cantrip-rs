@@ -1,0 +1,37 @@
+# Slobad's target is chosen before the cost is paid (CR 602.2b, 601.2c, 601.2h), so Bot1 may sacrifice the very Mox Ruby it targets. The
+# ability then has no legal target and does nothing (CR 608.2b): Sol Ring, the other artifact, doesn't become indestructible.
+
+[Bot1 Deck]
+Gleemox x2
+Mox Ruby
+Sol Ring
+Slobad, Goblin Tinkerer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Slobad, Goblin Tinkerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Slobad, Goblin Tinkerer.Activate(Bot1.Battlefield.Mox Ruby; Sacrifice: Mox Ruby)
+? Bot1.Graveyard = Mox Ruby
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Mox Ruby
+Bot1.Battlefield.Sol Ring.Keywords = (absent)
