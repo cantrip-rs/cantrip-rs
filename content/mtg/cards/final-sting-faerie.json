@@ -1,0 +1,11 @@
+{
+  "name": "Final-Sting Faerie",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Faerie Assassin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, destroy target creature that was dealt damage this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
