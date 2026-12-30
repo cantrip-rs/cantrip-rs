@@ -1,0 +1,67 @@
+# Plague Engineer with Bear chosen and a Clone of it, which chooses Goblin as it enters (CR 614.12): Bot2's Grizzly Bears is
+# a 1/1 and its Goblin Piker, a 2/1, is dead (CR 704.5f). Bot1's own Goblin Piker stays a 2/1.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Ruby
+Plague Engineer
+Clone
+Goblin Piker
+Swamp x13
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Forest
+Mountain
+Grizzly Bears
+Goblin Piker
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Engineer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+? Bot2.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Plague Engineer)
+Bot1.Modes(Goblin)
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot2.Graveyard = Goblin Piker
+Bot1.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Goblin Piker.Toughness = 1
