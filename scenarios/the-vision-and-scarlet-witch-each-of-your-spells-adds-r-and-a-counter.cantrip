@@ -1,0 +1,43 @@
+# The Vision and Scarlet Witch: "Whenever you cast a spell, add {R} and put a +1/+1 counter on The Vision and Scarlet Witch." (CR 603.2, 106.4,
+# 122.1) Bot1 casts the Vision on turn 1 with Black Lotus's three and a Mountain (a 3/3 flyer). On turn 3 Bot1 casts Memnite (no cost): the trigger
+# adds {R} and a counter (a 4/4), and the {R} stays in the pool through the main phase to pay for a Lightning Bolt. The Bolt's cast triggers again:
+# another counter (a 5/5) and another {R}, which is still in the pool after the Bolt resolves. Bot2 takes 3.
+[Bot1 Deck]
+Black Lotus
+The Vision and Scarlet Witch
+Memnite
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.The Vision and Scarlet Witch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+[Expect]
+Bot1.Battlefield.The Vision and Scarlet Witch.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.The Vision and Scarlet Witch.Power = 5
+Bot1.Battlefield.The Vision and Scarlet Witch.Toughness = 5
+Bot2.Life = 17
