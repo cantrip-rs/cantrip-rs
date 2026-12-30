@@ -1,0 +1,62 @@
+# "Loses all abilities" takes those of an exchanged text box, whichever came first (CR 613.1c, 613.1f). Merfolk Trickster takes Prodigal
+# Sorcerer's abilities before Deadpool exchanges with it: it can't activate the one it gets that turn. On Bot1's next turn another Trickster
+# takes the abilities of Deadpool, with the Sorcerer's text since then: he can't deal damage. The turn after, he can.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 6; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Prodigal Sorcerer
+Black Lotus
+Mox Ruby
+Deadpool, Trading Card
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Merfolk Trickster
+Merfolk Trickster
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Merfolk Trickster.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Prodigal Sorcerer)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Prodigal Sorcerer.Activate
+? Bot1.Battlefield.Prodigal Sorcerer.TextBox = Deadpool, Trading Card
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Merfolk Trickster.Cast
+Bot2.Target(Deadpool, Trading Card)
+[T5 Bot1.Main1]
+? Bot1.Life = 17
+! Bot1.Battlefield.Deadpool, Trading Card.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Deadpool, Trading Card.Activate(Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

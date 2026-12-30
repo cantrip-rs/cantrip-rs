@@ -1,0 +1,49 @@
+# The text box of a merged permanent holds the text of each of its components (CR 702.140e). From Gemrazer mutated over Llanowar Elves,
+# Deadpool gets Gemrazer's reach and trample and the Elves' mana ability; Gemrazer, 4/4 still, has neither keyword and has his upkeep.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Black Lotus
+Gemrazer
+Black Lotus
+Mox Ruby
+Deadpool, Trading Card
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gemrazer.Cast(Llanowar Elves; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Gemrazer.Keywords = Mutate; Reach; Trample
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Gemrazer)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Gemrazer.Activate(Ability: Add)
+[T5 Bot1.Main1]
+? Bot1.Life = 17
+Bot1.Battlefield.Deadpool, Trading Card.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Deadpool, Trading Card.Keywords = Mutate; Reach; Trample
+Bot1.Battlefield.Gemrazer.Keywords = (absent)
+Bot1.Battlefield.Gemrazer.Power = 4

@@ -1,0 +1,44 @@
+# A face-down creature has no text (CR 708.2a), so Deadpool gets an empty text box from Bot1's face-down Grinning Demon: his upkeep costs
+# nothing. The Demon, a 2/2 still, has Deadpool's text: Bot1 loses 3 life, and turned face up it would have no morph (CR 702.37e, 708.7).
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Grinning Demon
+Black Lotus
+Mox Ruby
+Deadpool, Trading Card
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grinning Demon.Cast(Ability: Morph)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Bot1.Battlefield.#1)
+[T3 Bot1.Main1]
+? Bot1.Life = 17
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.#1.Activate(Ability: morph cost)
+! Bot1.Battlefield.Deadpool, Trading Card.Activate
+Bot1.Battlefield.#1.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Grinning Demon; Black Lotus; Black Lotus; Black Lotus
+Bot2.Hand.Count = 2

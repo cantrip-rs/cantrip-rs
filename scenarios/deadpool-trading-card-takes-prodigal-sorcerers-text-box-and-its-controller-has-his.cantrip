@@ -1,0 +1,71 @@
+# As Deadpool enters, Bot1 exchanges his text box and that of Bot2's Prodigal Sorcerer (CR 701.12h, 612.5). Each keeps its name, types
+# and size and has the other's abilities, whose "you" is its own controller (CR 109.5): Bot2 loses 3 life at their upkeep and pays {3}
+# to sacrifice the Sorcerer, and each other player, Bot1 and Bot3, draws. The Sorcerer gone, Deadpool still has its text (CR 611.2a):
+# Bot1 loses no life in their upkeep, and he deals 1 damage to Bot3.
+
+[Variant]
+Bot1: hand 3; maximum 30
+Bot2: hand 5; maximum 30
+Bot3: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Deadpool, Trading Card
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Prodigal Sorcerer
+Black Lotus
+Island
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Prodigal Sorcerer)
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Deadpool, Trading Card.TextBox = Prodigal Sorcerer
+? Bot1.Battlefield.Deadpool, Trading Card.Subtypes = Hero; Mercenary; Mutant
+? Bot1.Battlefield.Deadpool, Trading Card.Power = 5
+? Bot1.Battlefield.Deadpool, Trading Card.Toughness = 3
+? Bot2.Battlefield.Prodigal Sorcerer.TextBox = Deadpool, Trading Card
+? Bot2.Battlefield.Prodigal Sorcerer.Subtypes = Human; Sorcerer; Wizard
+? Bot2.Battlefield.Prodigal Sorcerer.Power = 1
+[T5 Bot2.Main1]
+? Bot2.Life = 17
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Hand.Count = 2
+? Bot2.Hand.Count = 4
+? Bot3.Hand.Count = 1
+Bot2.Battlefield.Prodigal Sorcerer.Activate
+? Bot2.Graveyard = Prodigal Sorcerer; Black Lotus; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 4
+? Bot3.Hand.Count = 2
+[T7 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Battlefield.Deadpool, Trading Card.Activate(Bot3)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 19
+Bot1.Battlefield.Deadpool, Trading Card.TextBox = Prodigal Sorcerer

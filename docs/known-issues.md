@@ -126,8 +126,25 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-319](#ki-319-illusion-of-choices-questions-dont-say-whose-vote-is-chosen) | Illusion of Choice's questions don't say whose vote is chosen | Pri-2 | Open |
 | [KI-200](#ki-200-a-spell-that-chooses-x-modes-is-announced-with-an-x-of-at-most-255) | A spell that chooses X modes is announced with an X of at most 255 | Pri-3 | Won't fix: beyond practical scale |
 | [KI-201](#ki-201-reverse-the-sands-shows-a-life-total-below-zero-as-0) | Reverse the Sands shows a life total below zero as 0 | Pri-2 | Open |
+| [KI-373](#ki-373-a-choice-of-cards-asked-in-a-cards-own-words-is-captioned-to-keep) | A choice of cards asked in a card's own words is captioned "to keep" | Pri-2 | Open |
 
 ## Issues
+
+### KI-373: A choice of cards asked in a card's own words is captioned "to keep"
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | client | 2026-12-30, implementation of Deadpool, Trading Card |
+
+**Notes.** A `ChooseCards` question with `Purpose::Ask(&question)` loses the question: the host sends the purpose as `Keep`
+(`cantrip-host/src/prompt.rs`, `purpose_view`) and no text, so the page's title is "choose any number of permanents to keep". Sin,
+Unending Cataclysm (remove all counters) and Chandra, Legacy of Fire (remove a loyalty counter from each) are asked this way. The
+choice itself is right. A fix sends the question's words with the prompt and shows them, or gives those cards a purpose that has
+its own caption, as Deadpool's choice has.
+
+**Scenarios.** None checks the caption;
+[`scenarios/sin-unending-cataclysm-takes-counters-and-moves-them-as-it-dies.cantrip`](../scenarios/sin-unending-cataclysm-takes-counters-and-moves-them-as-it-dies.cantrip)
+asks the question.
 
 ### KI-193: The scenario runner loops for ever when its default answer picks a card that can't be cast
 

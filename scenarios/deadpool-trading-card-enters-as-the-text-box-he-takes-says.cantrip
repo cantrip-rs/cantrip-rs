@@ -1,0 +1,61 @@
+# What the text box he gets says of how he enters applies to him (CR 614.12, 616.1f, 616.2). From Servant of the Scale, Bot1's Deadpool
+# enters with a +1/+1 counter, and the Servant keeps its own. From Voice of All, Bot2's enters with red chosen, and has flying and
+# protection from red; Voice of All has neither, nor the protection from blue chosen for it, which its lost text gave it.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 6; maximum 30
+
+[Bot1 Deck]
+Mox Emerald
+Servant of the Scale
+Black Lotus
+Mox Ruby
+Deadpool, Trading Card
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Voice of All
+Black Lotus
+Mox Ruby
+Deadpool, Trading Card
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Servant of the Scale)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Deadpool, Trading Card.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Deadpool, Trading Card.Power = 6
+? Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Voice of All.Cast
+Bot2.Colors(Blue)
+? Bot2.Battlefield.Voice of All.ProtectionFrom = Blue
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Deadpool, Trading Card.Cast
+Bot2.Choose(Voice of All)
+Bot2.Colors(Red)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Deadpool, Trading Card.ProtectionFrom = Red
+Bot2.Battlefield.Deadpool, Trading Card.Keywords = Flying
+Bot2.Battlefield.Voice of All.ProtectionFrom = (absent)
+Bot2.Battlefield.Voice of All.Keywords = (absent)

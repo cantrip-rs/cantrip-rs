@@ -1,0 +1,44 @@
+# With Primal Clay's text box, Deadpool enters as the form Bot1 chooses for him (CR 614.12, 616.1f): a 1/6 Wall artifact creature with
+# defender in addition to his other types. Primal Clay stays the 2/2 with flying it entered as, and has Deadpool's text.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Primal Clay
+Black Lotus
+Mox Ruby
+Deadpool, Trading Card
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Primal Clay.Cast
+Bot1.Modes(2/2 artifact creature with flying)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Primal Clay)
+Bot1.Modes(1/6 Wall artifact creature with defender)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Deadpool, Trading Card.Power = 1
+Bot1.Battlefield.Deadpool, Trading Card.Toughness = 6
+Bot1.Battlefield.Deadpool, Trading Card.Keywords = Defender
+Bot1.Battlefield.Deadpool, Trading Card.Subtypes = Hero; Mercenary; Mutant; Wall
+Bot1.Battlefield.Primal Clay.Power = 2
+Bot1.Battlefield.Primal Clay.Toughness = 2
+Bot1.Battlefield.Primal Clay.Keywords = Flying

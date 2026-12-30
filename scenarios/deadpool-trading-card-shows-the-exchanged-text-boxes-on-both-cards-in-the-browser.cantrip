@@ -1,0 +1,40 @@
+# Browser
+# What a player sees of Deadpool's exchange: the page asks for a creature, captioned as the exchange, and Bot1 clicks Prodigal Sorcerer.
+# From then on the face of each card shows the other's rules text under its own name (CR 612.5).
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Prodigal Sorcerer
+Memnite
+Black Lotus
+Mox Ruby
+Deadpool, Trading Card
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Pass
+Bot2.Pass
+? Client.Bot1.Prompt.Title = Deadpool, Trading Card: choose up to a creature to exchange text boxes with
+Bot1.Choose(Prodigal Sorcerer)
+? Client.Bot1.Battlefield.Deadpool, Trading Card.Rules = {T}: This creature deals 1 damage to any target.
+? Client.Bot1.Battlefield.Prodigal Sorcerer.Rules = As Deadpool enters, you may exchange his text box and another creature's. / At the beginning of your upkeep, you lose 3 life. / {3}, Sacrifice this creature: Each other player draws a card.
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Deadpool, Trading Card.TextBox = Prodigal Sorcerer

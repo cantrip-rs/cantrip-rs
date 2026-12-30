@@ -1,0 +1,55 @@
+# With Clone's text box, Deadpool may enter as a copy of a creature (CR 616.1c, 616.1f). As Serra Angel he has her name, types and size (5/5
+# with Glorious Anthem) and not her text: the exchange, in layer 3, applies over the copy of layer 1 (CR 613.1a, 613.1c), so he has
+# neither flying nor vigilance. Clone, a 0/0 that copied nothing, has Deadpool's text: Bot1 loses 3 life in their upkeep.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Gleemox x3
+Glorious Anthem
+Clone
+Serra Angel
+Deadpool, Trading Card
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Serra Angel.Cast
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Clone)
+Bot1.Accept
+Bot1.Target(Serra Angel)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Serra Angel#2.TextBox = Clone
+? Bot1.Battlefield.Serra Angel#2.Power = 5
+? Bot1.Battlefield.Serra Angel#2.Keywords = (absent)
+? Bot1.Battlefield.Serra Angel#2.Subtypes = Angel
+? Bot1.Battlefield.Clone.TextBox = Deadpool, Trading Card
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 17

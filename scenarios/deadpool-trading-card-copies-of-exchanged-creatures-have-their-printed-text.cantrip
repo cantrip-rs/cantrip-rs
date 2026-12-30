@@ -1,0 +1,59 @@
+# An exchanged text box is no copiable value (CR 707.2): Clone as a copy of Prodigal Sorcerer, which has Deadpool's, has the Sorcerer's own
+# text and deals damage. Deadpool returned to his owner's hand is a new object with his own text (CR 400.7), and the Sorcerer keeps
+# Deadpool's: entering again he exchanges with Clone, and in Bot1's upkeep both creatures with his text cost Bot1 3 life each.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Gleemox x3
+Prodigal Sorcerer
+Deadpool, Trading Card
+Clone
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Prodigal Sorcerer)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Prodigal Sorcerer)
+? Bot1.Battlefield.Prodigal Sorcerer#1.TextBox = Deadpool, Trading Card
+? Bot1.Battlefield.Prodigal Sorcerer#2.TextBox = (absent)
+[T3 Bot1.Main1]
+? Bot1.Life = 17
+Bot1.Battlefield.Prodigal Sorcerer#2.Activate(Bot2)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Deadpool, Trading Card)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Prodigal Sorcerer#2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Prodigal Sorcerer#1.TextBox = Deadpool, Trading Card
+? Bot1.Battlefield.Prodigal Sorcerer#2.TextBox = Deadpool, Trading Card
+? Bot1.Battlefield.Deadpool, Trading Card.TextBox = Prodigal Sorcerer
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 11

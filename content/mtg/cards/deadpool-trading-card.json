@@ -1,0 +1,8 @@
+{
+  "name": "Deadpool, Trading Card",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Mutant Mercenary Hero",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "As Deadpool enters, you may exchange his text box and another creature's.\nAt the beginning of your upkeep, you lose 3 life.\n{3}, Sacrifice this creature: Each other player draws a card."
+}

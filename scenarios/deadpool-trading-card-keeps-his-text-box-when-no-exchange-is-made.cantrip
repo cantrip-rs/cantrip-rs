@@ -1,0 +1,48 @@
+# "You may": Bot1 declines to exchange text boxes with Memnite, and Deadpool keeps his. In Bot1's upkeep, not Bot2's, Bot1 loses 3 life;
+# for {3} and himself, Bot2 draws a card and Bot1 none.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Ruby
+Deadpool, Trading Card
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Deadpool, Trading Card)
+Bot1.Choose()
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Deadpool, Trading Card.TextBox = (absent)
+? Bot1.Battlefield.Memnite.TextBox = (absent)
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 20
+? Bot2.Hand.Count = 1
+[T3 Bot1.Main1]
+? Bot1.Life = 17
+? Bot1.Hand.Count = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Deadpool, Trading Card.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Deadpool, Trading Card; Black Lotus; Black Lotus
+Bot1.Hand.Count = 1
+Bot2.Hand.Count = 2

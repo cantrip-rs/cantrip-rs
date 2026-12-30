@@ -1,0 +1,62 @@
+# A static ability and changed words go with the text box (CR 612.2, 612.5). Artificial Evolution makes Elvish Champion's "Elf" Goblin, in
+# its text and type line. With that text Deadpool pumps other Goblins: the Champion, a Goblin still, is 3/3 with forestwalk, and he is
+# not. A second Evolution, cast after the exchange, makes his "Goblin" Bear, so the Champion is 2/2 and Grizzly Bears 3/3.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus x2
+Elvish Champion
+Grizzly Bears
+Artificial Evolution
+Deadpool, Trading Card
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Champion.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Elvish Champion)
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Elvish Champion.Subtypes = Goblin
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Elvish Champion)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Elvish Champion.Subtypes = Goblin
+? Bot1.Battlefield.Elvish Champion.Power = 3
+? Bot1.Battlefield.Elvish Champion.Keywords = Forestwalk
+? Bot1.Battlefield.Deadpool, Trading Card.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Deadpool, Trading Card)
+Bot1.Modes(Goblin)
+Bot1.Modes(Bear)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elvish Champion.Power = 2
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Deadpool, Trading Card.Subtypes = Hero; Mercenary; Mutant
