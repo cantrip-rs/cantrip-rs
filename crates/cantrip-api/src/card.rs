@@ -6700,8 +6700,9 @@ pub struct CardTable {
     pub statics_read: Vec<StaticReads>,
     /// What the mana abilities of a card do beside adding mana that a cost paid after them could hang on (`ManaChanges`).
     pub mana_changes: Vec<ManaChanges>,
-    /// Which cards have a mana ability that is activated from the hand (Elvish Spirit Guide's, CR 113.6, 605.1a).
-    pub hand_mana: Vec<bool>,
+    /// Which cards have a mana ability that is activated from the hand (Elvish Spirit Guide's) or from the graveyard
+    /// (Jack-o'-Lantern's, CR 113.6, 605.1a).
+    pub card_mana: Vec<bool>,
     /// Whether any card limits the spells cast each turn.
     pub any_cast_limit: bool,
     /// Which cards have block rules, blocker limits (CR 509.1b) or block capacities (CR 509.1a): the permanents whose static
@@ -7641,8 +7642,10 @@ impl CardTable {
             .collect();
         let statics_read: Vec<StaticReads> = cards.iter().map(|c| StaticReads::of(c)).collect();
         let mana_changes: Vec<ManaChanges> = cards.iter().map(|c| ManaChanges::of(c)).collect();
-        let hand_mana: Vec<bool> =
-            cards.iter().map(|c| c.abilities.iter().any(|a| matches!(a, AbilityDef::Activated(d) if d.from == ZoneKind::Hand && d.is_mana_ability()))).collect();
+        let card_mana: Vec<bool> = cards
+            .iter()
+            .map(|c| c.abilities.iter().any(|a| matches!(a, AbilityDef::Activated(d) if matches!(d.from, ZoneKind::Hand | ZoneKind::Graveyard) && d.is_mana_ability())))
+            .collect();
         let any_cast_limit = cards.iter().any(|c| c.cast_limit > 0);
         // Where a card's cost changes function (`CardDef::cost_changes_function_in`): the zones the engine looks for their
         // sources in, the battlefield and the command zone (CR 113.6b: eminence); one said to function anywhere else would
@@ -7829,7 +7832,7 @@ impl CardTable {
             mana_effect_sacrifices,
             statics_read,
             mana_changes,
-            hand_mana,
+            card_mana,
             any_cast_limit,
             block_rules,
             attack_rules,

@@ -305,7 +305,7 @@ impl Could {
                 could.untold |= reads.cards && (made.cards || moves_cards(def)) || counts_counters(def, reads);
             }
         }
-        could.untold |= reads.cards && cx.s().zone(Zone::hand(player)).iter().any(|&id| cards.hand_mana[cx.s().obj(id).card.0 as usize]);
+        could.untold |= reads.cards && crate::pay::window::cards_with_mana(cx, player).next().is_some();
         could.takes = takes;
         could.take = takes && (reads.board || gives);
         could.free = takes && may_free(cx, player, player, None, &Taking { outlet: true, unmet: some_unmet(cx, player), ..Default::default() });

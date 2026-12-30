@@ -22,7 +22,7 @@ use crate::pay::offer::{
 };
 use crate::pay::bans::{life_fixed, life_restricted, payable_life_for};
 use crate::pay::offer::{pays_permanents, source_counter_x_cost};
-use crate::pay::window::{ManaWindow, UnderWay};
+use crate::pay::window::{cards_with_mana, ManaWindow, UnderWay};
 use crate::special::{granted_special_actions, SPECIAL_ACTION_LIMIT};
 
 /// Whether `player` could pay `total`, a declaration's total cost to attack (CR 508.1h-j), with `a`, what they have to pay
@@ -214,9 +214,9 @@ pub(crate) struct More {
     pub(super) symbol_budget: SymbolBudget,
     /// The mana abilities that each turn one mana into one other, as often as there is mana to pay them (`Filter`).
     filters: Vec<Filter>,
-    /// The cards in their hand some mana ability of which is counted (Elvish Spirit Guide's "Exile this card from your hand"), and those
-    /// of it or of a graveyard that another's takes (`Repeat::Card`): one of them being cast, or whose own ability is being
-    /// activated, makes no mana for that (`Available::apart_from`).
+    /// The cards in their hand or graveyard some mana ability of which is counted (Elvish Spirit Guide's "Exile this card from
+    /// your hand"), and those of a hand or of a graveyard that another's takes (`Repeat::Card`): one of them being cast, or whose
+    /// own ability is being activated, makes no mana for that (`Available::apart_from`).
     cards: Vec<ObjectId>,
 }
 
@@ -1554,9 +1554,9 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
             kept.extend_from_slice(&alternatives);
         }
     }
-    // The mana abilities of the cards in their hand (CR 113.6, 605.1a: Elvish Spirit Guide's "Exile this card from your hand"): a
-    // source each, as a permanent is, whose one use takes the card. None for a card played with the mana of lands alone.
-    let mut cards = if viewer == player && !lands_only { hand_sources(cx, player, skip, window, &changers, &forbidders, &under_way, &mut too_many) } else { Vec::new() };
+    // The mana abilities of the cards in their hand and graveyard (CR 113.6, 605.1a: Elvish Spirit Guide's "Exile this card from your
+    // hand"): a source each, as a permanent is, whose one use takes the card. None for a card played with the mana of lands alone.
+    let mut cards = if !lands_only { card_sources(cx, player, viewer, skip, window, &changers, &forbidders, &under_way, &mut too_many) } else { Vec::new() };
     if card_takers {
         // A mana ability that draws or mills may bring a card for one of these to take (Millikin's for Molt Tender): which, nobody knows.
         too_many |= moves_unknown_cards(cx, player);
@@ -1814,32 +1814,32 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
     available
 }
 
-/// The mana abilities `player` could activate of cards in their hand (CR 113.6, 605.1a: Elvish Spirit Guide's), as the menu of
-/// mana abilities offers them (`mana_ability_options_as`), but for one whose mana they may be short of, which is judged with the
-/// rest of it: each card with its alternatives, one of which is made as its cost takes the card. `unknown` is set where one
-/// makes mana its text doesn't state, or has a cost announced as it is paid, as a permanent's does. Nothing but a look at the
-/// cards of the hand where none has one.
+/// The mana abilities `player` could activate of cards in their hand (CR 113.6, 605.1a: Elvish Spirit Guide's) or their graveyard
+/// (Jack-o'-Lantern's), those in the hand only where `viewer` is they (CR 400.2), as the menu of mana abilities offers them
+/// (`mana_ability_options_as`), but for one whose mana they may be short of, which is judged with the rest of it: each card with
+/// its alternatives, one of which is made as its cost takes the card. `unknown` is set where one makes mana its text doesn't
+/// state, or has a cost announced as it is paid, as a permanent's does. Nothing but a look at the cards of the two zones where
+/// none has one.
 #[allow(clippy::too_many_arguments)]
-fn hand_sources(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaWindow, changers: &[ObjectId], forbidders: &[ObjectId], under_way: &UnderWay, unknown: &mut bool) -> Vec<unsure::Uses> {
+fn card_sources(cx: &Cx, player: PlayerId, viewer: PlayerId, skip: Option<ObjectId>, window: ManaWindow, changers: &[ObjectId], forbidders: &[ObjectId], under_way: &UnderWay, unknown: &mut bool) -> Vec<unsure::Uses> {
     let mut sources = Vec::new();
-    for &id in cx.s().zone(Zone::hand(player)) {
-        let card = cx.s().obj(id).card;
-        if !cx.cards().hand_mana[card.0 as usize] || skip == Some(id) {
+    for id in cards_with_mana(cx, player) {
+        if skip == Some(id) || viewer != player && cx.s().obj(id).zone.is(ZoneKind::Hand) {
             continue;
         }
         let chars = cx.chars(id);
         let mut alternatives: Vec<Alternative> = Vec::new();
-        for (index, ability) in cx.card(card).abilities.iter().enumerate() {
-            let AbilityDef::Activated(def) = ability else { continue };
-            let ability = AbilityRef { card, index: index as u8 };
+        for (index, ability) in chars.abilities().enumerate() {
+            let Some(def) = activated(cx, ability) else { continue };
             if !def.is_mana_ability()
                 || !window.allows(def)
-                || def.from != ZoneKind::Hand
+                || !cx.s().obj(id).zone.is(def.from)
                 || static_rules::activation_barred(cx, forbidders, player, id, def)
-                || !under_way.abilities.is_empty() && under_way.bars(cx, id, &chars, index, ability, def)
+                || under_way.bars(cx, id, &chars, index, ability, def)
             {
                 continue;
             }
+            let _text = ability_text(cx, id, index);
             let cost = mana_activation_cost(cx, changers, player, Costed::Ability(id, ability, None), def);
             if !can_pay_other_as(cx, &cost_asker(cx, player, id, &chars, index, ability, None, def, &cost), &cost, Judged::Nested, Some(CostFor::ManaAbility))
                 || def.condition.is_some_and(|condition| {
