@@ -1,0 +1,41 @@
+# Three players, no creature card in an opponent's graveyard: Bot1 chooses which opponent picks a card in its own graveyard, and that
+# card may still come back.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dawnbreak Reclaimer
+Buried Alive
+Island x3
+Serra Angel
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Serra Angel; Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dawnbreak Reclaimer.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Memnite)
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Serra Angel.Power = 4
