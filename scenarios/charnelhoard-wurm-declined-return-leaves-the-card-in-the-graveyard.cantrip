@@ -1,0 +1,74 @@
+# Charnelhoard Wurm: Bot1 bolts Bot2 on T3, casts the Wurm on T5 with seven mana, and it deals 6 to Bot2 on T7. Bot1's only card in
+# its graveyard is the Bolt, so the target is chosen for it; Bot1 declines the "may" and the Bolt stays in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Gleemox
+Mox Ruby
+Mox Emerald
+Mountain
+Lightning Bolt
+Island
+Charnelhoard Wurm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Charnelhoard Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charnelhoard Wurm.Power = 6
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Charnelhoard Wurm > Bot2)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+
+[Expect]
+Turn = 7
+Bot1.Hand = Island
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Lightning Bolt
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Charnelhoard Wurm.Power = 6
+Bot1.Battlefield.Charnelhoard Wurm.Toughness = 6
+Bot1.Battlefield.Charnelhoard Wurm.Keywords = Trample
+Bot2.Life = 11
