@@ -97,7 +97,8 @@ impl Receiving {
         if entering.keywords.0 != 0 || CounterKind::KEYWORDS.iter().any(|&kind| entering.counters[kind as usize] > 0) {
             one.does.own = one.does.own.with(Acts::GIVE);
         }
-        if entering.counters[CounterKind::Hone as usize] > 0 {
+        // Hone counters that remain on it do too; keyword counters that remain have the timestamps they had.
+        if entering.counters[CounterKind::Hone as usize] > 0 || (entering.counters_remain && row.counters(CounterKind::Hone) > 0) {
             one.does.host = one.does.host.with(Acts::GIVE).with(Acts::CHANGE_PT);
         }
         one

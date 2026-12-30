@@ -274,12 +274,10 @@ fn place_prepared_with_limit(cx: &mut Cx, placements: &[Placement], limit: Optio
             cx.st().see_statics();
         }
         // CR 613.7c: a counter gets a timestamp as it is put on, and every counter of its kind already there gets the same
-        // one; the ability a keyword counter gives applies in layer 6 at it (CR 613.1f, 122.1b).
-        if cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
-            for k in CounterKind::KEYWORDS {
-                if counts[k as usize] > 0 {
-                    cx.st().stamp_counters(id, k);
-                }
+        // one; the ability a keyword counter gives applies in layer 6 at it (CR 613.1f), on a card in any zone (CR 122.1b).
+        for k in CounterKind::KEYWORDS {
+            if counts[k as usize] > 0 {
+                cx.st().stamp_counters(id, k);
             }
         }
         // The counters that were put are announced (CR 121.1, 122.6a), for a Saga's chapters (CR 715.2b) and for "whenever
@@ -615,6 +613,33 @@ pub fn place_arrived(cx: &mut Cx, id: ObjectId, counts: [i32; CounterKind::COUNT
             events.push(Event::CountersPut { object: id, kind, amount, total, by, types });
         }
     }
+}
+
+/// Whether the counters on `id` remain on it as it moves to a zone of the kind `to`, the exception some cards make to CR 122.2
+/// (`CardDef::counters_remain`): asked of it as it is where it is, before anything moves, so an effect that takes its abilities
+/// there (Yixlid Jailer's in a graveyard, Humility's on the battlefield) takes this one.
+pub(crate) fn remain(cx: &Cx, id: ObjectId, to: ZoneKind) -> bool {
+    may_remain(cx, id)
+        && !matches!(to, ZoneKind::Hand | ZoneKind::Library)
+        && !cx.s().obj(id).face_down_card()
+        && !crate::layers::lost_all_abilities(cx.cards(), cx.s(), &cx.g.log, id)
+}
+
+/// Whether `id` has counters and its card says they remain on it as it moves, lost though that ability may be.
+pub(crate) fn may_remain(cx: &Cx, id: ObjectId) -> bool {
+    let obj = cx.s().obj(id);
+    obj.has_counters() && cx.cards().texts(cx.s(), obj).any(|text| cx.card(text).counters_remain)
+}
+
+/// Has the counters on `was` remain on `new`, the object it is after its move (`remain`), before those it arrives with are put on
+/// it (`put`). They are not put on it: nothing replaces or is told of it. Keyword counters keep their timestamps, but for a kind
+/// more of which it arrives with, all of them having the new ones' (CR 613.7c).
+pub(crate) fn keep(cx: &mut Cx, was: &Obj, from: ObjectId, new: ObjectId, put: &[i32; CounterKind::COUNT]) {
+    let counts = was.counter_array();
+    let kinds: Vec<CounterKind> =
+        CounterKind::KEYWORDS.into_iter().filter(|&kind| counts[kind as usize] > 0 && put[kind as usize] <= 0).collect();
+    cx.st().keep_counter_stamps(from, new, &kinds);
+    cx.st().update_obj(new, |o| o.put_path_add(&counts));
 }
 
 /// The permanent as it would exist on the battlefield with the counters it would enter with (CR 614.12): not counters
