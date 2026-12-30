@@ -1,0 +1,56 @@
+# With three players the Sphinx deals damage to Bot3, who alone guesses. Bot1 chose an Island: "greater" is wrong, but a
+# land can't be cast (the ruling), so Bot1 is asked but has nothing to choose. The next time Bot3 is wrong about Shock,
+# and Bot1 declines to cast it.
+
+[Variant]
+Bot1: hand 12; maximum 12
+
+[Bot1 Deck]
+Master of Predicaments
+Shock
+Island
+Gleemox x5
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Master of Predicaments.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Predicaments > Bot3)
+Bot1.Choose(Island)
+Bot3.Accept
+! Bot1.Choose(Island)
+Bot1.Choose()
+[T4 Bot1.Main2]
+? Bot3.Life = 16
+? Bot1.Battlefield.Island = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Predicaments > Bot3)
+Bot1.Choose(Shock)
+Bot3.Accept
+Bot1.Choose()
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot3.Life = 12
+Bot2.Life = 20
+Bot1.Graveyard =
