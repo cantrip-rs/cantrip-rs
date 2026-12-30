@@ -1,0 +1,50 @@
+# Each of three players votes, Bot1 first. Dominion gets two votes to guidance's one, so the Ring tempts Bot1 and Llanowar Elves,
+# chosen over Galadriel, gets the counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Galadriel, Elven-Queen
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galadriel, Elven-Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(dominion)
+Bot2.Modes(guidance)
+Bot3.Modes(dominion)
+Bot1.Choose(Llanowar Elves)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.RingTempted = 1
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Galadriel, Elven-Queen.Power = 4

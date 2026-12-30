@@ -1,0 +1,42 @@
+# Galadriel is cast on turn 1. On turn 3 Llanowar Elves enters, so at the beginning of combat another Elf entered this turn and the will
+# of the council happens. Bot1 and Bot2 both vote dominion, so the Ring tempts Bot1 (Llanowar Elves is the ring-bearer) and it gets a +1/+1 counter.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Sol Ring
+Galadriel, Elven-Queen
+Llanowar Elves
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galadriel, Elven-Queen.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Modes(dominion)
+Bot2.Modes(dominion)
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Bot1.RingTempted = 1
+Bot1.Battlefield.Llanowar Elves.RingBearer = true
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1

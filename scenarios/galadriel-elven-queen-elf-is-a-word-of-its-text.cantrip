@@ -1,0 +1,50 @@
+# Artificial Evolution changes Elf to Goblin in Galadriel's text (CR 612.2): Raging Goblin, which entered this turn, makes the
+# council vote. A tie draws Bot1 a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Galadriel, Elven-Queen
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Galadriel, Elven-Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Artificial Evolution.Cast(Galadriel, Elven-Queen)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(guidance)
+Bot2.Modes(dominion)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.RingTempted = (absent)

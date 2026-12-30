@@ -1,0 +1,50 @@
+# Llanowar Elves enters and dies before combat on turn 1. It entered under Bot1's control this turn all the same, so the council
+# votes. Guidance gets both votes: Bot1 draws a card, and the Ring tempts no one.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Galadriel, Elven-Queen
+Mox Emerald
+Llanowar Elves
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galadriel, Elven-Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(guidance)
+Bot2.Modes(guidance)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.RingTempted = (absent)
+Bot1.Battlefield.Galadriel, Elven-Queen.Power = 4
