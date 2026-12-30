@@ -1,0 +1,47 @@
+# Silverchase Fox's ability targets an enchantment only: with Authority of the Consuls also on Bot2's side, an Ornithopter (a creature) is refused as the target and nothing is sacrificed.
+
+[Bot1 Deck]
+Silverchase Fox
+Mox Pearl
+Mox Sapphire
+Plains x2
+Island x20
+
+[Bot2 Deck]
+Authority of the Consuls
+Plains
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Silverchase Fox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+? Bot1.Mana = {W}{W}
+! Bot1.Battlefield.Silverchase Fox.Activate(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Authority of the Consuls.ManaValue = 1
+Bot1.Battlefield.Silverchase Fox.Power = 2
+Bot1.Battlefield.Silverchase Fox.Toughness = 2
