@@ -1,0 +1,8 @@
+{
+  "name": "Tolarian Kraken",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Kraken",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Whenever you draw a card, you may pay {1}. When you do, you may tap or untap target creature."
+}
