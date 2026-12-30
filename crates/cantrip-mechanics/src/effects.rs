@@ -5441,16 +5441,6 @@ pub fn untap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     Ok(())
 }
 
-/// "Untap [any number of] target creatures. They each get +`P`/+`T` until end of turn." (CR 608.2c, 611.2a, 701.26b): the targets still legal
-/// as the spell resolves (CR 608.2b), untapped at one time; the pump is the next sentence. `untap_target_creature_and_it_gets` is the form
-/// with one target. Fancy Footwork (one or two), Join Forces and Synchronized Strike (up to two) print it with +2/+2, Hope and Glory (two)
-/// with +1/+1.
-pub fn untap_targets_and_they_each_get<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    untap_targets(g, item)?;
-    g.end_sentence();
-    targets_get::<P, T>(g, item)
-}
-
 /// "Tap target creature. It doesn't untap during its controller's untap step for as long as you control [this creature]."
 /// (CR 502.3, 611.2b): it ends the first time this creature is gone or another player controls it, and never comes back (the
 /// rulings); if it has already left or changed hands as this resolves, the target is still tapped but untaps normally. With no
