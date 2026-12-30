@@ -1,0 +1,41 @@
+# Compulsory Rest on Bot1's own Memnite (turn 3): the Memnite "has" "{2}, Sacrifice this creature: You gain 2 life." On turn 5 Bot1
+# pays {2} with two lands and sacrifices the Memnite: 20 -> 22. The Rest then has no creature and goes to the graveyard with it.
+
+[Bot1 Deck]
+Plains
+Plains
+Memnite
+Compulsory Rest
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Compulsory Rest.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard.Count = 2
