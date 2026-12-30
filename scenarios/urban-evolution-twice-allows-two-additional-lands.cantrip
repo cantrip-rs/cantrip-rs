@@ -1,0 +1,39 @@
+# Two Urban Evolutions in one turn add up: Bot1 may play its usual land and two more, and a fourth is refused. Omniscience makes
+# the spells free. Library 14, 8 after six cards.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Urban Evolution
+Urban Evolution
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Urban Evolution.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Urban Evolution.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield = Omniscience; Island; Island; Island
+Bot1.Library.Count = 8
