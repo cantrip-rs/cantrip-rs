@@ -1,0 +1,43 @@
+# Molting Snakeskin's granted "{2}{B}: Regenerate this creature." (CR 701.19a): with one Mox Jet untapped the cost is short, so the ability is refused and the Shock destroys the 2/2 Ornithopter.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Molting Snakeskin
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Molting Snakeskin.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+! Bot1.Battlefield.Ornithopter.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Ornithopter = (absent)
