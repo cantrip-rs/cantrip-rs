@@ -79,6 +79,12 @@ pub fn goblin(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
     q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Goblin))
 }
 
+/// A Spirit, read through the words of the card whose text says it (CR 612): any permanent with the subtype, a noncreature one too
+/// (CR 205.3m). He Who Hungers and Kykar, Wind's Fury sacrifice one as a cost.
+pub fn spirit(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Spirit))
+}
+
 /// A Kithkin, read through the words of the card whose text says it (CR 612): a permanent or a card in a hand. Kinsbaile
 /// Aspirant and Champion of the Clachan behold one.
 pub fn kithkin(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
