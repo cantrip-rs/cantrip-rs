@@ -1,0 +1,8 @@
+{
+  "name": "Matopi Golem",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}: Regenerate this creature. When it regenerates this way, put a -1/-1 counter on it."
+}

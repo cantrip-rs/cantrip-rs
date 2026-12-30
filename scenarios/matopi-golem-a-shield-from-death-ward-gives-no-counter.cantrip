@@ -1,0 +1,65 @@
+# Matopi Golem has its own shield and one from Death Ward. Bot1 says which one replaces the destruction (CR 616.1): Death Ward's saves it from
+# the first Lightning Bolt and nothing triggers, since the Golem did not regenerate "this way". The second Bolt uses the Golem's own shield,
+# and that one gives the -1/-1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Matopi Golem
+Sol Ring
+Mox Pearl
+Death Ward
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Matopi Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Matopi Golem)
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Matopi Golem.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Death Ward.Cast(Bot1.Battlefield.Matopi Golem)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(1)
+? Stack.Count = 0
+? Bot1.Battlefield.Matopi Golem.Tapped = true
+? Bot1.Battlefield.Matopi Golem.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Matopi Golem)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Matopi Golem.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Matopi Golem.Power = 2
