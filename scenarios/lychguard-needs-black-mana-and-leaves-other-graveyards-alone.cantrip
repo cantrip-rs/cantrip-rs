@@ -1,0 +1,67 @@
+# Lychguard's Guardian Protocols cost {3}{B}. On turn 5 Mox Jet's black mana has paid for an Entomb, and Sol Ring, Mox Pearl, Plains and Island
+# make five mana but no black: refused. On turn 7 Mox Jet pays the {B}: Isamaru returns from Bot1's graveyard to hand, while Grizzly Bears, not
+# legendary, stays there and Headliner Scarlett stays in Bot2's graveyard.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Sol Ring
+Lychguard
+Entomb
+Island
+Island
+Entomb
+Island x4
+Isamaru, Hound of Konda
+Grizzly Bears
+
+[Bot2 Deck]
+Swamp
+Entomb
+Island x10
+Headliner Scarlett
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Isamaru, Hound of Konda)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Headliner Scarlett)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lychguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+! Bot1.Battlefield.Lychguard.Activate(Mana: short)
+? Turn = 5
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lychguard.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Hand = Isamaru, Hound of Konda; Island; Island
+Bot1.Graveyard = Lychguard; Entomb; Grizzly Bears; Entomb
+Bot2.Graveyard = Island; Entomb; Headliner Scarlett
