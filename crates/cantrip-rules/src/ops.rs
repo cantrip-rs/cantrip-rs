@@ -61,6 +61,31 @@ pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Targ
     emit_together(cx, &became);
 }
 
+/// `became_targets` of the targets announced as a spell is cast, an ability activated or a triggered one put on the stack (CR 601.2c,
+/// 602.2b, 603.3d), and its player's choosing them (`targets_chosen`), unless the game chose every one of them (`TargetSpec::at_random`).
+pub(crate) fn announced_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Target>, item: &StackItem) {
+    became_targets(cx, targets, item);
+    if !crate::settle::listened(cx, &cx.cards().targets_chosen) {
+        return;
+    }
+    let s = cx.s();
+    let by_a_player = |(slot, &t): (usize, &Target)| {
+        t != Target::None && crate::resolve::slot_spec(cx.cards(), s, item, slot).is_none_or(|(spec, _)| !spec.at_random)
+    };
+    if s.targets(item).iter().enumerate().any(by_a_player) {
+        targets_chosen(cx, item);
+    }
+}
+
+/// A player chose targets for the spell or ability `item` is, which became its targets just now (`Event::TargetsChosen`): emitted,
+/// and recorded, only while an ability in the game could trigger on it (`listened`). `became_targets` alone is for targets no
+/// player chose.
+pub(crate) fn targets_chosen(cx: &mut Cx, item: &StackItem) {
+    if crate::settle::listened(cx, &cx.cards().targets_chosen) {
+        cx.emit(Event::TargetsChosen { by: item.object, ability: item.kind != StackKind::Spell, serial: item.serial });
+    }
+}
+
 /// One object about to move, and how it arrives if it is entering the battlefield.
 #[derive(Clone, Copy, Default)]
 pub enum PutBy {
@@ -5812,6 +5837,7 @@ fn spell_copy(cx: &mut Cx, spell: ObjectId, copier: PlayerId, values: Option<Cop
 /// (CR 707.10c).
 fn put_spell_copy(cx: &mut Cx, mut item: StackItem, spell: ObjectId, copier: PlayerId, new_targets: bool) -> R<Option<ObjectId>> {
     let copy = item.object;
+    let copied = cx.s().targets(&item).to_vec();
     if new_targets && cx.s().in_game(copier) {
         item.since = cx.g.log.len() as u32;
         item = retarget(cx, item, spell, copier)?;
@@ -5829,7 +5855,12 @@ fn put_spell_copy(cx: &mut Cx, mut item: StackItem, spell: ObjectId, copier: Pla
     copy_amounts_paid(cx, spell, copy, copier);
     let item = *cx.s().stack.last().expect("the copy was just put on the stack");
     let targets = cx.s().targets(&item).to_vec();
+    // Those it keeps, no player chose for it (CR 707.10).
+    let chosen = targets != copied;
     became_targets(cx, targets, &item);
+    if chosen {
+        targets_chosen(cx, &item);
+    }
     cx.emit(Event::Copied { copy, original: spell, player: copier });
     Ok(Some(copy))
 }
@@ -5903,6 +5934,7 @@ fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets
     // while choosing targets follow the original activation, and the original ability remains a distinct candidate.
     item.serial = cx.st().timestamp();
     cx.record(Event::AbilityCopied { copy: item.serial, original: serial });
+    let copied = cx.s().targets(&item).to_vec();
 
     match new_targets {
         CopyTargets::Same => {}
@@ -5921,7 +5953,12 @@ fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets
     let item = *cx.s().stack.last().expect("the ability copy was just put on the stack");
     // Each object or player it targets becomes a target once, however many of its slots name it (CR 115.2).
     let targets = cx.s().targets(&item).to_vec();
+    // Those it keeps, and one the effect names, no player chose for it (CR 707.10, 707.10e).
+    let chosen = matches!(new_targets, CopyTargets::MayChooseNew) && targets != copied;
     became_targets(cx, targets, &item);
+    if chosen {
+        targets_chosen(cx, &item);
+    }
     Ok(Some(item.serial))
 }
 
@@ -6062,8 +6099,13 @@ pub fn choose_new_targets(cx: &mut Cx, of: Target, chooser: PlayerId) -> R<()> {
     let after = retarget(cx, item, item.object, chooser)?;
     let Some(at) = named_on_stack(cx.s(), of) else { return Ok(()) };
     cx.st().stack_set(at, after);
-    let new: Vec<Target> = cx.s().targets(&after).iter().copied().filter(|t| !before.contains(t)).collect();
+    let now = cx.s().targets(&after).to_vec();
+    let new: Vec<Target> = now.iter().copied().filter(|t| !before.contains(t)).collect();
     became_targets(cx, new, &after);
+    // Two targets changed each to the other were chosen, though neither newly became a target.
+    if now != before {
+        targets_chosen(cx, &after);
+    }
     Ok(())
 }
 
@@ -6181,7 +6223,12 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget)
     let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
     cx.st().set_item_targets(&mut item, &changed, &of, &shares);
     cx.st().stack_set(at, item);
+    let any = changed.iter().any(|&t| t != Target::None);
     became_targets(cx, changed, &item);
+    // The one an effect names, no player chose.
+    if any && !matches!(new, NewTarget::This(_)) {
+        targets_chosen(cx, &item);
+    }
     Ok(())
 }
 

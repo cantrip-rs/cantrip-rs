@@ -249,6 +249,13 @@ pub enum Event {
     /// "an ability that targets a creature you control" is asked of them of a targeting past, whatever the permanent is, and
     /// wherever it is, since (Professor Hojo). A target that is no permanent has no types and is nobody's.
     BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool, serial: u32, types: TypeSet, whose: Option<PlayerId> },
+    /// A player chose one or more targets for the spell or ability `by` is (`ability`, `serial` as `BecameTarget` has them): as it
+    /// was cast, activated or put on the stack (CR 601.2c, 602.2b, 603.3d), for a copy of it (CR 707.10c), or anew (CR 115.7a,
+    /// 115.7d). One event for all it chose at once, after their `BecameTarget`s, and one of its own because neither says the other: a
+    /// target a copy keeps, one an effect names and one picked at random become targets with no player choosing them, and a player who
+    /// changes two targets each to the other chooses targets where nothing becomes one. "Whenever a player chooses one or more
+    /// targets" (Psychic Battle) listens for it; it is emitted and recorded only while an ability in the game could.
+    TargetsChosen { by: ObjectId, ability: bool, serial: u32 },
     /// An object moved between zones. A token's creation comes from no zone (`Zone::GONE`).
     ///
     /// `part`: `new` is one of the merged permanent `old`'s components other than its topmost, put into `to` as `old` left the
@@ -1185,6 +1192,7 @@ impl Event {
             Event::LandPlayed { land, .. } => land == object,
             Event::Copied { copy, original, .. } => copy == object || original == object,
             Event::BecameTarget { target, by, .. } => by == object || target == Target::Object(object),
+            Event::TargetsChosen { by, .. } => by == object,
             Event::ZoneChange { old, new, .. } => old == object || new == object,
             Event::EntrySacrifice { entering, sacrificed, .. } => entering == object || sacrificed == object,
             Event::EntryAttemptFailed { entering } => entering == object,
@@ -1386,6 +1394,8 @@ impl EventMask {
     pub const BENT: EventMask = EventMask(1 << 76);
     /// A triggered ability was put on the stack (CR 603.3b).
     pub const TRIGGER_ON_STACK: EventMask = EventMask(1 << 77);
+    /// A player chose one or more targets (CR 601.2c, 115.7).
+    pub const TARGETS_CHOSEN: EventMask = EventMask(1 << 106);
     /// A player collected evidence (CR 701.59a).
     pub const COLLECTED_EVIDENCE: EventMask = EventMask(1 << 71);
     /// A card became plotted (CR 702.170a).
@@ -1496,6 +1506,7 @@ impl EventMask {
             Event::SpellCast { .. } => EventMask::SPELL_CAST,
             Event::LandPlayed { .. } => EventMask::LAND_PLAYED,
             Event::BecameTarget { .. } => EventMask::BECAME_TARGET,
+            Event::TargetsChosen { .. } => EventMask::TARGETS_CHOSEN,
             Event::ZoneChange { .. } => EventMask::ZONE_CHANGE,
             Event::ControlChanged { .. } => EventMask::CONTROL_CHANGED,
             Event::Damage { .. } => EventMask::DAMAGE,

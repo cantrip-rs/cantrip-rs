@@ -1283,10 +1283,11 @@ Triggers are indexed by the kinds of event they listen for (`EventMask`), so an 
 could match it. The mask uses 128 bits, with distinct bits for exerting, tapping, mutating and transforming
 (CR 701.43a-b, 701.26, 702.140). Both the trigger index (`EventMask::of`) and the history's filing
 (`EventMask::of_history`) therefore keep those different rules events separate; the recorded `Event` stays unchanged.
-Two kinds few cards listen for are looked at for triggers only while something in the game could trigger on them
+Three kinds few cards listen for are looked at for triggers only while something in the game could trigger on them
 (`settle::listened`, over the card table's `Listeners` for the kind and the objects there are now, those an ability could be
 lent from among them - Koh, the Face Stealer's card in exile - but none in a hidden zone): a triggered ability
-being put on the stack (`Event::TriggerOnStack`, not recorded either while nothing listens) and a spell or ability
+being put on the stack (`Event::TriggerOnStack`, not recorded either while nothing listens), a player choosing targets
+(`Event::TargetsChosen`, likewise; what becomes a target is `Event::BecameTarget`, always recorded) and a spell or ability
 resolving (`Event::Resolved`, always recorded, as the history is asked of it). What a resolution triggers is looked for
 once the spell or ability has left the stack (`resolve::resolution_triggers`; CR 608.2n, Tom Bombadil's ruling): a
 permanent the resolution put onto the battlefield sees it, and the state-based actions are checked between it and the

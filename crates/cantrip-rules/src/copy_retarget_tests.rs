@@ -42,7 +42,7 @@ static COPIER: CardDef = CardDef { name: "Retarget ability copier", abilities: &
 static BLUE_SPELL: CardDef = CardDef { name: "Retarget blue spell", colors: Some(ColorSet::of(Color::Blue)), ..SPELL };
 static YOUR_SPELL: CardDef = CardDef { name: "Retarget your creature spell", spell: spell(&[target(your_creature)], nothing), ..SPELL };
 fn game() -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &HEXPROOF, &PROTECTED_RED, &SPELL, &BLUE_SPELL, &YOUR_SPELL, &COPIER, &TWO_TARGETS, &DEPENDENT_TARGETS])));
+    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &HEXPROOF, &PROTECTED_RED, &SPELL, &BLUE_SPELL, &YOUR_SPELL, &COPIER, &TWO_TARGETS, &DEPENDENT_TARGETS, &CHOICE_WATCHER])));
     let mut g = Game::new(table, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
     g.state.frame_push(Frame::new(FrameKind::Resolve { serial: 1 }));
     g
@@ -1001,4 +1001,67 @@ fn doubling_x_changes_the_spell_on_the_stack_and_what_copies_it() {
     let elsewhere = put(&mut g, &SPELL, YOU, Zone::graveyard(YOU));
     ops::double_x(&mut cx(&mut g), elsewhere);
     assert_eq!(g.state.obj(elsewhere).x, 0);
+}
+
+/// "Whenever a player chooses one or more targets."
+static CHOICE_WATCHER: CardDef = CardDef {
+    name: "Retarget choice watcher", types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(when_asked(EventMask::TARGETS_CHOSEN, |_, _, _| Fired::PLAIN), nothing, "Whenever a player chooses one or more targets, nothing.")],
+    ..CardDef::BLANK
+};
+
+/// How often a player chose targets, and how often something became a target.
+fn choices_and_targetings(g: &Game) -> (usize, usize) {
+    let of = |kind: EventMask| g.log.iter().filter(|r| EventMask::of(&r.event) == kind).count();
+    (of(EventMask::TARGETS_CHOSEN), of(EventMask::BECAME_TARGET))
+}
+
+/// A copy's target becomes a target (CR 707.10c), but its player chose it only if they chose it anew, and an effect that changes a target to
+/// one it names (CR 115.7) has no one choose it.
+#[test]
+fn a_target_kept_by_a_copy_or_named_by_an_effect_was_not_chosen() {
+    for anew in [false, true] {
+        let mut g = game();
+        put(&mut g, &CHOICE_WATCHER, YOU, Zone::BATTLEFIELD);
+        let kept = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+        let other = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+        let original = on_stack(&mut g, &SPELL, YOU, kept);
+        let answer = if anew { vec![Target::Object(other)] } else { vec![] };
+        g.state.update_frame(0, |f| f.answers.push((Some(THEM), Answer::Targets(answer))));
+        ops::copy_spell(&mut cx(&mut g), original, THEM, true).unwrap();
+        assert_eq!(choices_and_targetings(&g), (usize::from(anew), 1), "chosen anew: {anew}");
+    }
+
+    let mut g = game();
+    put(&mut g, &CHOICE_WATCHER, YOU, Zone::BATTLEFIELD);
+    let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let named = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let spell = on_stack(&mut g, &SPELL, YOU, first);
+    ops::change_a_target_to(&mut cx(&mut g), Target::Object(spell), named, THEM).unwrap();
+    assert_eq!(choices_and_targetings(&g), (0, 1), "the effect named it");
+}
+
+/// Two targets changed each to the other (CR 115.7d) are chosen by the player, of the spell and of a copy of it, though for the spell
+/// nothing becomes a target that wasn't one. Nothing is recorded of it while no ability in the game could trigger on it.
+#[test]
+fn swapping_two_targets_is_choosing_targets() {
+    for (watched, copy) in [(true, false), (true, true), (false, false)] {
+        let mut g = game();
+        if watched {
+            put(&mut g, &CHOICE_WATCHER, YOU, Zone::BATTLEFIELD);
+        }
+        let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+        let second = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+        let spell = two_target_spell(&mut g, first, second);
+        for new in [second, first] {
+            g.state.update_frame(0, |f| f.answers.push((Some(THEM), Answer::Targets(vec![Target::Object(new)]))));
+        }
+        if copy {
+            ops::copy_spell(&mut cx(&mut g), spell, THEM, true).unwrap();
+        } else {
+            ops::choose_new_targets(&mut cx(&mut g), Target::Object(spell), THEM).unwrap();
+        }
+        assert_eq!(g.state.targets(g.state.stack.last().unwrap()), &[Target::Object(second), Target::Object(first)]);
+        assert_eq!(choices_and_targetings(&g), (usize::from(watched), if copy { 2 } else { 0 }), "a copy: {copy}");
+    }
 }

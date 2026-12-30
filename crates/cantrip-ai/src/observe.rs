@@ -406,8 +406,9 @@ impl View<'_> {
             // or an ability having had a player add mana (`ManaAdded`),
             // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own,
             // or a player investigating (`Investigated`), whose Clue is told as it enters,
-            // or a permanent regenerating (`Regenerated`), whose tapping is told and whose row carries the rest.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::PlayerCountersRemoved { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::ManaAdded { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. } | Event::Regenerated { .. }))
+            // or a permanent regenerating (`Regenerated`), whose tapping is told and whose row carries the rest,
+            // or a player choosing targets (`TargetsChosen`), which are told as they become targets.
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::PlayerCountersRemoved { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::ManaAdded { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. } | Event::Regenerated { .. } | Event::TargetsChosen { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;

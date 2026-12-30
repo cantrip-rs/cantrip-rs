@@ -884,7 +884,7 @@ pub(crate) fn cast(
     if !targets.is_empty()
         && let Some(&item) = cx.s().stack.iter().rfind(|i| i.kind == StackKind::Spell && i.object == spell)
     {
-        ops::became_targets(cx, targets.iter().copied(), &item);
+        ops::announced_targets(cx, targets.iter().copied(), &item);
     }
 
     // CR 601.6: the proposal (CR 601.2a-d) is complete; a spell with qualities a static ability forbids now (its X announced,

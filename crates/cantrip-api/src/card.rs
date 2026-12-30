@@ -6797,6 +6797,8 @@ pub struct CardTable {
     pub any_granted_replacements: u32,
     /// The cards that could listen for a triggered ability being put on the stack (`Event::TriggerOnStack`, CR 603.3b).
     pub trigger_on_stack: Listeners,
+    /// The cards that could listen for a player choosing targets (`Event::TargetsChosen`, CR 601.2c, 115.7).
+    pub targets_chosen: Listeners,
     /// The cards that could listen for a spell or ability resolving (`Event::Resolved`, CR 608.2n, 608.3).
     pub resolved: Listeners,
     /// The cards that could listen for damage being prevented (`Event::DamagePrevented`, CR 615.13): only then does it matter
@@ -7730,6 +7732,7 @@ impl CardTable {
         let grants_ways: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::GrantedWay(_)))).collect();
         let any_granted_ways = grants_ways.iter().any(|&g| g);
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
+        let targets_chosen = Listeners::among(&cards, EventMask::TARGETS_CHOSEN);
         let resolved = Listeners::among(&cards, EventMask::RESOLVED);
         let damage_prevented = Listeners::among(&cards, EventMask::DAMAGE_PREVENTED);
         let mana_added = Listeners::among(&cards, EventMask::MANA_ADDED);
@@ -7958,6 +7961,7 @@ impl CardTable {
             grants_replacements,
             any_granted_replacements,
             trigger_on_stack,
+            targets_chosen,
             resolved,
             damage_prevented,
             mana_added,
