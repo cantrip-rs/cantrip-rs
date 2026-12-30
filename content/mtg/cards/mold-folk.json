@@ -1,0 +1,11 @@
+{
+  "name": "Mold Folk",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Fungus Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Lifelink\nMold Harvest — {1}, Sacrifice another creature or an artifact: Put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
