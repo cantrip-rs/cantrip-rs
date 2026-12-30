@@ -1,0 +1,54 @@
+# Abandoned Sarcophagus gives a permission and no cost of its own (CR 118.9, 601.3): with all its mana spent, Bot1 casts the cycled Censor from the graveyard by
+# discarding the blue Opt to Dream Halls. It counters Memnite, and is exiled.
+
+[Bot1 Deck]
+Gleemox x4
+Abandoned Sarcophagus
+Dream Halls
+Censor
+Opt
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Abandoned Sarcophagus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Censor.Activate(Ability: Cycling)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dream Halls.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Graveyard.Censor.Cast(Stack.Memnite; Ability: Discard a card)
+Bot1.Choose(Opt)
+? Bot1.Graveyard = Opt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Exile = Censor
+Bot1.Graveyard = Opt
+Bot2.Graveyard.Memnite.Power = 1

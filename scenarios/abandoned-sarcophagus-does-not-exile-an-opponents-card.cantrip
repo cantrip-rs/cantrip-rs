@@ -1,0 +1,35 @@
+# Bot2's Barkhide Mauler is discarded to Bot1's Mind Rot: it goes to Bot2's graveyard, not Bot1's, so Abandoned Sarcophagus doesn't exile it.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Abandoned Sarcophagus
+Mind Rot
+Island x12
+
+[Bot2 Deck]
+Barkhide Mauler
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Abandoned Sarcophagus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mind Rot.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Barkhide Mauler; Island)
+
+[Expect]
+Turn = 1
+Bot2.Graveyard.Count = 2
+Bot2.Graveyard.Barkhide Mauler.Power = 4
+Exile =
