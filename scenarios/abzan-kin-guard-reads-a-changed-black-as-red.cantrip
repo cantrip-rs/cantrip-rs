@@ -1,0 +1,53 @@
+# Sleight of Mind changes "black" to "red" in Abzan Kin-Guard's text (CR 612.2): the black Carrion Feeder no longer
+# gives it lifelink, and a red Raging Goblin does.
+
+[Variant]
+Bot1: hand 11; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Abzan Kin-Guard
+Carrion Feeder
+Sleight of Mind
+Raging Goblin
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Abzan Kin-Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Abzan Kin-Guard.Keywords = Lifelink
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Abzan Kin-Guard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+? Bot1.Battlefield.Abzan Kin-Guard.Keywords = (absent)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Abzan Kin-Guard.Keywords = Lifelink
+Bot1.Battlefield.Carrion Feeder.Colors = Black

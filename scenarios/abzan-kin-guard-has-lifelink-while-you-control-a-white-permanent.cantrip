@@ -1,0 +1,83 @@
+# Abzan Kin-Guard (3/3 Human Warrior, {3}{G}) has lifelink only while its controller controls a white or black permanent (CR 604.1, 613.1f).
+# Turn 5 Bot1 casts it with Forest, Plains, Forest and Llanowar Elves (4 mana): Bot1 controls no white or black permanent then. Its controller
+# has a Forest, a Plains (colourless), and a green Llanowar Elves; Bot2's Savannah Lions is white but is not one Bot1 controls. So the Kin-Guard
+# has no keywords. On turn 7 Bot1 casts its own Savannah Lions (white): the Kin-Guard then has Lifelink. Bot2's Savannah Lions keeps no keywords.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Forest
+Plains
+Abzan Kin-Guard
+Forest
+Savannah Lions
+Forest x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Abzan Kin-Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Abzan Kin-Guard.Power = 3
+? Bot1.Battlefield.Abzan Kin-Guard.Toughness = 3
+? Bot1.Battlefield.Abzan Kin-Guard.Keywords = (absent)
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Abzan Kin-Guard.Keywords = Lifelink
+? Bot1.Battlefield.Abzan Kin-Guard.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield = Forest; Llanowar Elves; Plains; Forest; Abzan Kin-Guard; Savannah Lions
+Bot2.Battlefield = Plains; Savannah Lions

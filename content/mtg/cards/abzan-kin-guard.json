@@ -1,0 +1,8 @@
+{
+  "name": "Abzan Kin-Guard",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature has lifelink as long as you control a white or black permanent."
+}
