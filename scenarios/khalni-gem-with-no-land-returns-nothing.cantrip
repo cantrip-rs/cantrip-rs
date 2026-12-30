@@ -1,0 +1,41 @@
+# Ruling 2009-10-01: with no land under Bot1's control as the trigger resolves, nothing happens. The four Moxen that paid for the Gem are no lands and
+# stay, as does Bot2's Island.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Khalni Gem
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Khalni Gem.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Jet)
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Khalni Gem; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Hand.Count = 3
+Bot2.Battlefield = Island

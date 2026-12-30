@@ -1,0 +1,42 @@
+# Khalni Gem's mana ability: "{T}: Add two mana of any one color." The Gem is cast on turn 1 as in the one-land scenario, so the Island
+# returns to hand. On turn 3 the Gem taps for two Red in one step: the pool holds {R}{R}, one colour, and the Gem is tapped.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Emerald
+Khalni Gem
+Forest
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T1 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Khalni Gem.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Khalni Gem.Activate(Color: Red)
+? Bot1.Mana = {R}{R}
+? Bot1.Battlefield.Khalni Gem.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Khalni Gem; Mox Emerald; Mox Jet; Mox Ruby
+Bot1.Battlefield.Khalni Gem.Tapped = true
