@@ -1,0 +1,64 @@
+# Genestealer Patriarch attacks Bot2's Jace Beleren: Bot2 is the defending player (CR 508.5). The infection counter goes on Bot2's Walking Ballista, and as the infected Ballista (X = 1) dies, the token copy
+# enters with X = 0 and dies at once (the ruling on {X}).
+
+[Bot1 Deck]
+Gleemox x6
+Genestealer Patriarch
+Shock
+Plains x15
+
+[Bot2 Deck]
+Gleemox x3
+Jace Beleren
+Walking Ballista
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Genestealer Patriarch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Genestealer Patriarch > Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Walking Ballista.Counters.Infection = 1
+[T5 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Walking Ballista; Jace Beleren
+Bot1.Battlefield.Walking Ballista = (absent)

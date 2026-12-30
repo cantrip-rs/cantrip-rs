@@ -1,0 +1,89 @@
+# Genestealer Patriarch ({4}{U}, 4/4), three players: it attacks Bot2, so Bot3's Memnite and Bot1's own can't get the infection counter; Bot2's Grizzly Bears does. As Shock kills it, Bot1 creates a token that's a
+# copy of it, except it's a Tyranid too. Bot2's Memnite, without a counter, dies and makes none.
+
+[Bot1 Deck]
+Gleemox x6
+Genestealer Patriarch
+Shock
+Shock
+Plains x15
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Genestealer Patriarch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Genestealer Patriarch > Bot2)
+! Bot1.Target(Bot3.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Genestealer Patriarch)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Grizzly Bears.Counters.Infection = 1
+[T4 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Life = 16
+Bot2.Graveyard = Grizzly Bears; Memnite
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Tyranid
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Colors = Green
+Bot1.Battlefield.Grizzly Bears.Counters.Infection = (absent)
