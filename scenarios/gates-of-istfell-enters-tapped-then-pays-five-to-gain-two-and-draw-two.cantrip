@@ -1,0 +1,44 @@
+# Gates of Istfell enters tapped, taps for {W}, and its {2}{W}{U}{U}, {T}, Sacrifice ability (CR 118.3, 602.2b) is paid exactly: Black
+# Lotus (three blue), Mox Sapphire (blue) and Mox Pearl (white) make the five mana, the pool is empty afterwards, and Bot1 gains 2 and draws 2.
+
+[Bot1 Deck]
+Gates of Istfell
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Forest
+Forest
+Grizzly Bears
+Memnite
+Surrak, Elusive Hunter
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gates of Istfell.Play
+? Bot1.Battlefield.Gates of Istfell.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Gates of Istfell.Tapped = false
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{U}{U}{U}
+Bot1.Battlefield.Gates of Istfell.Activate(Ability: {2}{W}{U}{U})
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot1.Battlefield.Gates of Istfell = (absent)
+Bot1.Graveyard = Gates of Istfell; Black Lotus
+Bot1.Battlefield.Black Lotus = (absent)
+Bot1.Hand = Forest; Forest; Grizzly Bears; Memnite; Surrak, Elusive Hunter; Forest
