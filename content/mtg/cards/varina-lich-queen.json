@@ -1,0 +1,8 @@
+{
+  "name": "Varina, Lich Queen",
+  "manaCost": "{1}{W}{U}{B}",
+  "type": "Legendary Creature — Zombie Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever you attack with one or more Zombies, draw that many cards, then discard that many cards. You gain that much life.\n{2}, Exile two cards from your graveyard: Create a tapped 2/2 black Zombie creature token."
+}
