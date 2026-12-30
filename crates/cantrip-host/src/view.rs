@@ -921,7 +921,7 @@ impl<'a> Projector<'a> {
             summary.pending_effects.push(format!("{who} may play {lands} this turn."));
         }
         // "Skips their next untap step", "draw step", "combat phase" (CR 500.11, 614.10): one effect for each still to skip.
-        for part in [SkippedPart::UntapStep, SkippedPart::DrawStep, SkippedPart::CombatPhase] {
+        for part in [SkippedPart::UntapStep, SkippedPart::DrawStep, SkippedPart::MainPhase, SkippedPart::CombatPhase] {
             let name = part.name();
             // One that ends with the turn (Moment of Silence) says so.
             for (duration, when) in [(Duration::Indefinite, ""), (Duration::EndOfTurn, " this turn")] {
@@ -944,7 +944,7 @@ impl<'a> Projector<'a> {
         // "Target player skips all combat phases of their next turn", "skip your draw step this turn", "skip the untap step of that
         // turn" (CR 500.11, 614.10): said once however many effects say it of the same turn, about the player and on no object.
         let (who, whose) = if p == self.viewer { ("You", "your") } else { ("They", "their") };
-        for part in [SkippedPart::UntapStep, SkippedPart::DrawStep, SkippedPart::CombatPhase] {
+        for part in [SkippedPart::UntapStep, SkippedPart::DrawStep, SkippedPart::MainPhase, SkippedPart::CombatPhase] {
             let name = part.name();
             for e in s.effects.iter().filter(|e| e.kind == EffectKind::SkipEvery { player: p, part }) {
                 let of = match e.duration {
@@ -1886,6 +1886,7 @@ impl<'a> Projector<'a> {
             SpellsAllowed::Noncreature => text.push_str(", as a noncreature spell"),
             SpellsAllowed::Artifact => text.push_str(", as an artifact spell"),
             SpellsAllowed::Equipment => text.push_str(", as an Equipment spell"),
+            SpellsAllowed::OneOfEachCardType => text.push_str(", one spell of each nonland card type"),
             SpellsAllowed::None => text.push_str(", as a land only"),
         }
         if grant.sorcery_speed {

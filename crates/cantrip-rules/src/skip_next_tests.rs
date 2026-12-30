@@ -135,6 +135,33 @@ static WHOLE_TURN: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Skip each main phase this turn", in a turn that gets another main phase, as P1's every turn does.
+static MAIN_PHASES: CardDef = CardDef {
+    name: "Skip Next Test Main Phases",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        triggered(
+            when(EventMask::STEP_BEGAN, begins::<2, { Step::Upkeep as u8 }>),
+            |g, item| {
+                g.skip_every(item, P1, SkippedPart::MainPhase, Duration::EndOfTurn);
+                Ok(())
+            },
+            "Skip each main phase this turn.",
+        ),
+        triggered(
+            when(EventMask::STEP_BEGAN, |q, _, event| {
+                if q.state().turn.active == P1 && matches!(event, Event::StepBegan { step: Step::BeginCombat }) { Fired::PLAIN } else { None }
+            }),
+            |g, _| {
+                g.add_phases(PhaseAnchor::Current, &[PhaseSpec::Whole(Phase::Main)]);
+                Ok(())
+            },
+            "There is an additional main phase after this phase.",
+        ),
+    ],
+    ..CardDef::BLANK
+};
+
 /// "Players skip their untap steps."
 static NO_UNTAP: CardDef = CardDef {
     name: "Skip Next Test No Untap",
@@ -170,7 +197,7 @@ fn until_step(g: &mut Game, number: u32, step: Step) {
 
 /// A game of two about to begin with P0's turn 1, `held` on the battlefield under P1's control.
 fn game(held: &'static CardDef) -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &LATE_SKIP, &UPKEEPS, &TOO_LATE_THIS_TURN, &BOTH_SKIPS, &TWO_EXTRA_TURNS, &WHOLE_TURN, &NO_UNTAP])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &LATE_SKIP, &UPKEEPS, &TOO_LATE_THIS_TURN, &BOTH_SKIPS, &TWO_EXTRA_TURNS, &WHOLE_TURN, &MAIN_PHASES, &NO_UNTAP])));
     let deck = vec![table.id_of(&FILLER); 40];
     let mut g = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
     g.verify = true;
@@ -300,6 +327,18 @@ fn a_skip_of_the_whole_turn_skips_an_additional_step_too() {
     until_step(&mut g, 4, Step::End);
     assert_eq!(turns_with(&g, Step::Draw), vec![3, 4, 4]);
     assert_eq!(turns_with(&g, Step::Upkeep), vec![1, 2, 2, 3, 4, 4], "the additional phases came");
+    assert!(g.state.effects.is_empty(), "it ended with its turn");
+}
+
+/// "Each instance of the main phase this turn" (CR 505.1, 614.10): the precombat one, the postcombat one and one an effect adds, and
+/// none of another turn. The combat phase between them goes on.
+#[test]
+fn a_skip_of_every_main_phase_skips_both_kinds_and_an_additional_one() {
+    let (mut g, _) = game(&MAIN_PHASES);
+    until_step(&mut g, 4, Step::End);
+    assert_eq!(turns_with(&g, Step::PrecombatMain), vec![1, 3, 4]);
+    assert_eq!(turns_with(&g, Step::PostcombatMain), vec![1, 3, 4, 4]);
+    assert_eq!(turns_with(&g, Step::BeginCombat), vec![1, 2, 3, 4]);
     assert!(g.state.effects.is_empty(), "it ended with its turn");
 }
 

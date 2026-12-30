@@ -4072,6 +4072,7 @@ mod tests {
         for (part, event) in [
             (SkippedPart::UntapStep, "Your untap step would begin"),
             (SkippedPart::DrawStep, "Your draw step would begin"),
+            (SkippedPart::MainPhase, "Your main phase would begin"),
             (SkippedPart::CombatPhase, "Your combat phase would begin"),
         ] {
             let request = Request { id: 1, player, may_cancel: false, words: None, kind: RequestKind::ChooseReplacement {
