@@ -19,7 +19,7 @@ use crate::cast::payable::offer_begun;
 use crate::layers::{self, live};
 use crate::permissions::{
     Allows, alternatives_for, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, Given, grant_acquired,
-    granted_ways_of, graveyard_play, hand_play, judging_cast, named_alternative, named_exile_cast, named_way, own_zone_casts,
+    granted_ways_of, graveyard_play, hand_play, judging_cast, library_top_play, named_alternative, named_exile_cast, named_way, own_zone_casts,
     pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of,
 };
 use crate::pay::offer::spell_measured_most;
@@ -838,24 +838,32 @@ fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectI
     // The top card of the library, for a player a permanent or a resolved effect lets cast spells from there (CR 601.3): for
     // life rather than its mana cost (Bolas's Citadel, Gwenom, Remorseless, CR 118.9), or for its costs (Mystic Forge, Case
     // of the Locked Hothouse), each its own.
+    let mut from_the_top = |top: ObjectId, routes: &[Route]| {
+        let def = cx.card(cx.s().obj(top).card);
+        if routes.is_empty() || !def.can_be_cast() || static_rules::play_forbidden(cx, cx.cards(), top, player) {
+            return;
+        }
+        let asker = Asker::spell(top, player);
+        let out = &mut |way: Way| {
+            if face_may_be_cast(cx, def, way.face_index, &asker) {
+                f(top, way);
+            }
+        };
+        for route in routes {
+            judging_cast(cx, top, route.by, player, || ways.by_route(top, def, route, |way| way.from == ZoneKind::Hand && !way.only_from, out));
+        }
+    };
     if let Some(top) = library_top_castable(cx, player, barred) {
         let mut routes = Vec::new();
         each_play_rule_named(cx, cx.cards(), player, |source, ability, rule| {
             routes.extend(Route::library_top(cx, cx.cards(), player, Grant::new(source, ability), rule));
         });
-        if !routes.is_empty() {
-            let def = cx.card(cx.s().obj(top).card);
-            if def.can_be_cast() && !static_rules::play_forbidden(cx, cx.cards(), top, player) {
-                let asker = Asker::spell(top, player);
-                let out = &mut |way: Way| {
-                    if face_may_be_cast(cx, def, way.face_index, &asker) {
-                        f(top, way);
-                    }
-                };
-                for route in &routes {
-                    judging_cast(cx, top, route.by, player, || ways.by_route(top, def, route, |way| way.from == ZoneKind::Hand && !way.only_from, out));
-                }
-            }
+        from_the_top(top, &routes);
+    }
+    // And the top card of another player's, by an effect that lets this player (Xanathar, Guild Kingpin).
+    for (owner, by, terms) in library_top_play(cx, player) {
+        if let Some(top) = cx.s().library_top(owner).filter(|_| !barred.contains(Zone::library(owner))) {
+            from_the_top(top, &[Route::permission(Some(by), terms)]);
         }
     }
     ways.flash_by_target.get()
@@ -1089,6 +1097,14 @@ fn by_named(q: &dyn Query, cards: &CardTable, player: PlayerId, card: ObjectId, 
     }
     if let Some(p) = s.permissions.iter().find(|p| p.player == player && p.by == g && s.permission_covers(p, card)) {
         return Some(By::Route(Route::permission(by, p.grant)));
+    }
+    if s.obj(card).zone.is(ZoneKind::Library) {
+        return s.effects.iter().find_map(|e| match e.kind {
+            EffectKind::PlayFromLibraryTopOf { owner, any_color } if Zone::library(owner) == s.obj(card).zone && e.source == g.object && e.controller == player => {
+                Some(By::Route(Route::permission(by, PlayGrant { any_color, ..PlayGrant::CAST })))
+            }
+            _ => None,
+        });
     }
     s.effects
         .iter()

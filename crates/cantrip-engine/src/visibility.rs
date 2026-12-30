@@ -111,13 +111,9 @@ pub fn observable(game: &Game, viewer: PlayerId, extra: &HashSet<ObjectId>) -> H
         }
         if s.sees_as(viewer, p) {
             visible.extend(s.zone(Zone::hand(p)).iter().copied());
-            // "You may look at the top card of your library any time" (CR 401.2): its player sees it while a permanent says
-            // so, and so does the player controlling them (CR 724.4).
-            if game.may_look_at_library_top(p)
-                && let Some(top) = game.visible_library_top(p)
-            {
-                visible.insert(top);
-            }
+            // "You may look at the top card of your library any time", or of another player's (CR 401.2): the player it says so
+            // of sees it while it does, and so does the player controlling them (CR 724.4); the library's owner does not.
+            visible.extend(s.seats().filter(|&owner| game.may_look_at_library_top(p, owner)).filter_map(|owner| game.visible_library_top(owner)));
         }
         visible.extend(s.zone(Zone::graveyard(p)).iter().copied());
         visible.extend(s.zone(Zone::exile(p)).iter().copied());

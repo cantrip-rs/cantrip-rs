@@ -476,7 +476,7 @@ impl StateDump {
                 d.set(format!("{b}.CantWin"), true);
             }
             // "You may look at the top card of your library any time" (CR 401.2): absent while nothing lets the player.
-            if game.may_look_at_library_top(p) {
+            if game.may_look_at_library_top(p, p) {
                 d.set(format!("{b}.MayLookAtLibraryTop"), true);
             }
             // The engine's filtered visibility, for each opponent as well as the owner.

@@ -501,7 +501,7 @@ public sealed partial class MainPage
         bool lit = offers || (browsable && (kind == ZoneKindView.Graveyard ? _graveyardsOpen : _peek == (kind, seat)));
 
         string? note = contents.Count == 0 && shownTop is not null
-            ? "The top card of your library. Click to look."
+            ? "The top card of this library. Click to look."
             : contents.Count == 0 && known.Count > 0
             ? $"You know {known.Count} card{(known.Count == 1 ? string.Empty : "s")} in this library. Click to look."
             : offers && !_graveyardsOpen

@@ -3229,7 +3229,8 @@ play a land (CR 116.2a, 305.1) - and an offered action (`ActionOption`) names fo
 
 **Every open combination is its own option.** `castable_ways` (`Offer`) offers each card by each `Route` that lets it be
 cast from where it is - the rules for the hand; each resolved "you may play lands and cast spells from that player's hand"
-(`EffectKind::PlayFromHandOf`, Sen Triplets, whose land plays `land_plays` offers too); each play permission; each permanent's permission to cast from exile; the
+(`EffectKind::PlayFromHandOf`, Sen Triplets, whose land plays `land_plays` offers too) or "the top card of their library"
+(`EffectKind::PlayFromLibraryTopOf`, Xanathar, Guild Kingpin, with mana as though of any color for these casts alone); each play permission; each permanent's permission to cast from exile; the
 card's own say-so or Yawgmoth's Will for the graveyard, retrace beside them; each way a permanent gives that is a permission
 (`GrantedWay::permission`: Lurrus, Serra Paragon); each rule for the top of the library (Bolas's Citadel's for life, Mystic
 Forge's, Case of the Locked Hothouse's) - and by each route, each face it allows (judged as that face, CR 601.3e), for the
@@ -5379,7 +5380,9 @@ permanent is not suspected again (CR 701.60d). `Event::Suspected` is recorded. N
 longer suspected"): no card in content says so.
 
 "You may look at the top card of your library any time" (CR 401.2) is `PlayRule::LookAtLibraryTop` (Bolas's Citadel, Mystic
-Forge, a solved Case of the Locked Hothouse): the host shows that card to its player (`Game::may_look_at_library_top`).
+Forge, a solved Case of the Locked Hothouse): the host shows that card to its player (`Game::may_look_at_library_top`). Of another
+player's library a resolved effect says it, naming whose (`EffectKind::LookAtLibraryTopOf`, Xanathar, Guild Kingpin): the same
+question, asked with the library's owner, who sees nothing, and the same wait for a new top (CR 401.5).
 
 "The chosen player reveals each card they draw" (CR 701.20a) is `PlayRule::RevealsCardsDrawn` (Booby Trap): the draw records
 `Event::Revealed` just before `Event::Drew`, one card at a time and once however many rules say so. It opens no hand.

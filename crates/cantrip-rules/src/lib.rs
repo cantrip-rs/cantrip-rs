@@ -1968,9 +1968,10 @@ impl Game {
         hand_visibility::cards(self, self.cards, &self.log)
     }
 
-    /// Whether `player` may look at the top card of their library any time (CR 401.2), as a permanent they control says.
-    pub fn may_look_at_library_top(&self, player: PlayerId) -> bool {
-        permissions::may_look_at_library_top(self, self.cards, player)
+    /// Whether `player` may look at the top card of `owner`'s library any time (CR 401.2): of their own, as a permanent they control
+    /// says, or of another player's, as a resolved effect does.
+    pub fn may_look_at_library_top(&self, player: PlayerId, owner: PlayerId) -> bool {
+        permissions::may_look_at_library_top(self, self.cards, player, owner)
     }
 
     /// Whether `player` may look at `id`, a face-down permanent on the battlefield, as a rule says (CR 708.5): Found Footage,

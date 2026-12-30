@@ -9,7 +9,7 @@ use crate::cast::as_cast::QueryAsFace;
 use crate::cast::ways::outside_reached;
 use crate::layers::{self, live};
 use crate::permissions::{
-    exile_casts_of, Given, granted_ways_of, hand_play, land_rules, LandRules, own_zone_casts, permission_stands,
+    exile_casts_of, Given, granted_ways_of, hand_play, land_rules, LandRules, library_top_play, own_zone_casts, permission_stands,
 };
 
 /// The land plays `player` may make now (CR 305.1, 305.2), each by what lets the land be played from where it is: the rules
@@ -55,6 +55,12 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     let offer = |id: ObjectId, by: Option<Grant>, options: &mut Vec<ActionOption>| offer_judged(id, by, None, options);
     if let Some(top) = cx.s().library_top(player) {
         for &by in &top_lands {
+            offer(top, Some(by), options);
+        }
+    }
+    // The top card of another player's library, by an effect that lets this player (Xanathar, Guild Kingpin).
+    for (owner, by, _) in library_top_play(cx, player) {
+        if let Some(top) = cx.s().library_top(owner) {
             offer(top, Some(by), options);
         }
     }

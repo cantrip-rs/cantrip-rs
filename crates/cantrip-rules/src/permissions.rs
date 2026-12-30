@@ -123,6 +123,22 @@ pub(crate) fn hand_play(cx: &Cx, player: PlayerId) -> Vec<(PlayerId, Grant)> {
         .collect()
 }
 
+/// The players whose library's top card an effect lets `player` play now (`EffectKind::PlayFromLibraryTopOf`: Xanathar, Guild
+/// Kingpin), each with the `Grant` a play or cast by it is made by, as `graveyard_play`'s, and the terms a cast by it has. Two
+/// effects of one source that say the same are one permission.
+pub(crate) fn library_top_play(cx: &Cx, player: PlayerId) -> Vec<(PlayerId, Grant, PlayGrant)> {
+    let mut tops = Vec::new();
+    for e in cx.s().effects.iter().filter(|e| e.controller == player) {
+        if let EffectKind::PlayFromLibraryTopOf { owner, any_color } = e.kind {
+            let top = (owner, Grant::new(e.source, AbilityRef::spell(cx.s().obj(e.source).card)), PlayGrant { any_color, ..PlayGrant::CAST });
+            if !tops.contains(&top) {
+                tops.push(top);
+            }
+        }
+    }
+    tops
+}
+
 /// The play rules that apply to `player` now (`CardDef::play_rules`), each with the permanent whose rule it is: those of the
 /// permanents they control and of the emblems they have (CR 114.4), that have not lost their abilities (CR
 /// 613.1f). A rule under "as long as" (`PlayRule::While`) applies only while its condition holds for its permanent: a
@@ -388,11 +404,14 @@ pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
     Some(maximum.clamp(0, i64::from(u32::MAX)) as u32)
 }
 
-/// Whether `player` may look at the top card of their library any time (CR 401.2): a permanent they control says so (Bolas's
-/// Citadel, Mystic Forge, Case of the Locked Hothouse once solved), or a resolved effect gave them that rule (Gwenom,
-/// Remorseless).
-pub fn may_look_at_library_top(q: &dyn Query, cards: &CardTable, player: PlayerId) -> bool {
-    let mut may = false;
+/// Whether `player` may look at the top card of `owner`'s library any time (CR 401.2). Of their own: a permanent they control says
+/// so (Bolas's Citadel, Mystic Forge, Case of the Locked Hothouse once solved), or a resolved effect gave them that rule (Gwenom,
+/// Remorseless). Of another player's: a resolved effect about that library says so (`EffectKind::LookAtLibraryTopOf`).
+pub fn may_look_at_library_top(q: &dyn Query, cards: &CardTable, player: PlayerId, owner: PlayerId) -> bool {
+    let mut may = q.state().effects.iter().any(|e| e.kind == EffectKind::LookAtLibraryTopOf(owner) && e.controller == player);
+    if may || owner != player {
+        return may;
+    }
     each_play_rule(q, cards, player, |_, rule| may |= matches!(rule, PlayRule::LookAtLibraryTop));
     may
 }

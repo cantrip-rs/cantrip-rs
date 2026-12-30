@@ -2738,6 +2738,15 @@ pub enum EffectKind {
     /// in the named player's hand while the effect lasts, one that arrives later among them, for its ordinary costs and at the
     /// times the rules allow. About players, so it outlives its `affected` object, which is only the source. Sen Triplets.
     PlayFromHandOf(PlayerId),
+    /// "You may look at the top card of that player's library any time" (CR 401.5) for the effect's controller, and nobody else:
+    /// `PlayRule::LookAtLibraryTop`, of the named player's library. About players, so it outlives its `affected` object, which is
+    /// only the source. Xanathar, Guild Kingpin.
+    LookAtLibraryTopOf(PlayerId),
+    /// "You may play the top card of that player's library" (CR 305.1, 601.3) for the effect's controller: whichever card is on top
+    /// while the effect lasts, one after another, for its ordinary costs and at the times the rules allow. With `any_color`, "and you
+    /// may spend mana as though it were mana of any color to cast spells this way" (CR 609.4b, `PlayGrant::any_color`). It shows
+    /// nobody the card. About players, so it outlives its `affected` object, which is only the source. Xanathar, Guild Kingpin.
+    PlayFromLibraryTopOf { owner: PlayerId, any_color: bool },
     /// A play rule the effect's controller has of their own until the effect ends (CR 611.2a, 305.1, 601.3, 401.2): an
     /// `AbilityDef::PlayRule` of the source card's `delayed` list, read as one a permanent they control prints. About the
     /// player, so it outlives its `affected` object, which is only the source, and no "loses all abilities" takes it.
@@ -2969,6 +2978,8 @@ impl EffectKind {
                 | EffectKind::PlayFromGraveyard
                 | EffectKind::CastFromGraveyard
                 | EffectKind::PlayFromHandOf(_)
+                | EffectKind::LookAtLibraryTopOf(_)
+                | EffectKind::PlayFromLibraryTopOf { .. }
                 | EffectKind::PlayerPlayRule(_)
                 | EffectKind::PlayerSpecialAction { .. }
                 | EffectKind::NextSpellCantBeCountered

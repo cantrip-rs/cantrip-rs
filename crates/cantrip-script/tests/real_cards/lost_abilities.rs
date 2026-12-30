@@ -272,7 +272,7 @@ fn case_on_turn_three(silenced: bool) -> (bool, (i32, i32), bool) {
     let case = *game.state.battlefield().iter().find(|&&id| game.name(id) == "Probe Case").expect("the Case");
     let thopter = *game.state.battlefield().iter().find(|&&id| game.name(id) == "Ornithopter").expect("the Ornithopter");
     let c = game.chars(thopter);
-    (game.state.obj(case).marks.solved, (i32::from(c.power.unwrap()), i32::from(c.toughness.unwrap())), game.may_look_at_library_top(PlayerId(0)))
+    (game.state.obj(case).marks.solved, (i32::from(c.power.unwrap()), i32::from(c.toughness.unwrap())), game.may_look_at_library_top(PlayerId(0), PlayerId(0)))
 }
 
 /// CR 702.169b, 720.3c: once the Case is solved, its "Solved" static ability of the layers gives +1/+1 (`solved_in_layers`) and

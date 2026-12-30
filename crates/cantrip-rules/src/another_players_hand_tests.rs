@@ -1,6 +1,7 @@
 //! Resolved effects about one player's plays (CR 611.2c): "you may play lands and cast spells from that player's hand"
-//! (`EffectKind::PlayFromHandOf`, CR 305.1, 601.3) and "that player can't activate abilities" (`EffectKind::PlayerCantActivate`,
-//! CR 602.5). Sen Triplets', over test cards.
+//! (`EffectKind::PlayFromHandOf`, CR 305.1, 601.3), "you may play the top card of their library" and look at it
+//! (`EffectKind::PlayFromLibraryTopOf`, `LookAtLibraryTopOf`), and "that player can't activate abilities"
+//! (`EffectKind::PlayerCantActivate`, CR 602.5). Sen Triplets' and Xanathar's, over test cards.
 
 use crate::actions::priority_options;
 use crate::{Cx, Game, Setup};
@@ -85,6 +86,67 @@ fn cards_in_the_named_players_hand_are_played_as_your_own_would_be() {
     game.state.update_turn(|t| t.active = THEM);
     assert_eq!(offered(&mut game, YOU, ActionKind::CastSpell, sorcery), 0, "a sorcery on their turn");
     assert_eq!(offered(&mut game, YOU, ActionKind::CastSpell, instant), 1);
+}
+
+/// CR 305.1, 601.3: the top card of that player's library and no card below it is yours to play, whichever it is as it comes to the
+/// top, as the rules let you play one of your own; nothing is with their library empty. The permission is yours alone and says
+/// nothing of your own library. Two effects of one source are one permission, and one of another source is another.
+#[test]
+fn the_top_card_of_the_named_players_library_is_played_as_your_own_would_be() {
+    let (mut game, source) = game();
+    let library = Zone::library(THEM);
+    let [instant, land, sorcery] = [&INSTANT, &LAND, &SORCERY].map(|def| put(&mut game, def, THEM, library));
+    let own = put(&mut game, &INSTANT, YOU, Zone::library(YOU));
+    assert_eq!(offered(&mut game, YOU, ActionKind::CastSpell, instant), 0, "nothing lets you yet");
+    let top = |any_color| EffectKind::PlayFromLibraryTopOf { owner: THEM, any_color };
+    effect(&mut game, source, top(true));
+    effect(&mut game, source, top(true));
+    assert_eq!(offered(&mut game, YOU, ActionKind::CastSpell, instant), 1);
+    assert_eq!(offered(&mut game, YOU, ActionKind::PlayLand, land), 0, "not on top");
+    assert_eq!(offered(&mut game, YOU, ActionKind::CastSpell, own), 0, "nor your own library");
+    let other = put(&mut game, &SOURCE, YOU, Zone::BATTLEFIELD);
+    effect(&mut game, other, top(false));
+    assert_eq!(offered(&mut game, YOU, ActionKind::CastSpell, instant), 2, "another source's is another permission");
+    game.state.update_turn(|t| t.priority = THEM);
+    assert_eq!(offered(&mut game, THEM, ActionKind::CastSpell, instant), 0, "not theirs");
+    game.state.update_turn(|t| t.priority = YOU);
+    game.state.zone_remove(library, instant);
+    assert_eq!(offered(&mut game, YOU, ActionKind::PlayLand, land), 2);
+    let played = game.state.player(YOU).lands_played;
+    game.state.update_player(YOU, |p| p.lands_played = played + 1);
+    assert_eq!(offered(&mut game, YOU, ActionKind::PlayLand, land), 0, "your one land play is used");
+    game.state.zone_remove(library, land);
+    assert_eq!(offered(&mut game, YOU, ActionKind::CastSpell, sorcery), 2);
+    game.state.update_turn(|t| t.active = THEM);
+    assert_eq!(offered(&mut game, YOU, ActionKind::CastSpell, sorcery), 0, "a sorcery on their turn");
+    game.state.zone_remove(library, sorcery);
+    assert!(priority_options(&mut cx(&mut game), YOU).iter().all(|o| o.kind != ActionKind::CastSpell));
+}
+
+/// CR 101.2: a rule that you can't cast spells from another player's library, or from anywhere, holds against the permission; a
+/// land is played all the same.
+#[test]
+fn a_player_who_cannot_cast_spells_casts_none_from_the_top_of_another_players_library() {
+    let (mut game, source) = game();
+    let instant = put(&mut game, &INSTANT, THEM, Zone::library(THEM));
+    let land = put(&mut game, &LAND, THEM, Zone::library(THEM));
+    effect(&mut game, source, EffectKind::PlayFromLibraryTopOf { owner: THEM, any_color: true });
+    effect(&mut game, source, EffectKind::CantCastSpellsFrom(YOU, CastZones::all_but_their(&[ZoneKind::Hand])));
+    assert_eq!(offered(&mut game, YOU, ActionKind::CastSpell, instant), 0);
+    game.state.zone_remove(Zone::library(THEM), instant);
+    assert_eq!(offered(&mut game, YOU, ActionKind::PlayLand, land), 1);
+}
+
+/// CR 401.2: the look is the named library's top card, for the effect's controller; it is no look at your own library, and to play
+/// a card is not to look at it.
+#[test]
+fn only_the_effects_controller_looks_at_the_top_of_the_named_library() {
+    let (mut game, source) = game();
+    effect(&mut game, source, EffectKind::PlayFromLibraryTopOf { owner: THEM, any_color: true });
+    assert!(!game.may_look_at_library_top(YOU, THEM));
+    effect(&mut game, source, EffectKind::LookAtLibraryTopOf(THEM));
+    let looks = [(YOU, THEM), (THEM, THEM), (YOU, YOU), (THEM, YOU)].map(|(player, owner)| game.may_look_at_library_top(player, owner));
+    assert_eq!(looks, [true, false, false, false]);
 }
 
 /// CR 602.5, 116.2: the player named can't activate an ability of any object, a mana ability among them, but still takes a

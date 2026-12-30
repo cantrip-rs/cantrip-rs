@@ -1249,6 +1249,17 @@ impl<'a> Projector<'a> {
                     let whose = if q == self.viewer { "your".to_string() } else { format!("{}'s", self.names[q.0 as usize]) };
                     format!("{you} may play lands and cast spells from {whose} hand")
                 }
+                // "You may look at the top card of their library any time, you may play the top card of their library, and you may spend
+                // mana as though it were mana of any color to cast spells this way" (CR 401.2, 601.3, 609.4b): Xanathar, Guild Kingpin.
+                EffectKind::LookAtLibraryTopOf(q) if e.controller == p => {
+                    let whose = if q == self.viewer { "your".to_string() } else { format!("{}'s", self.names[q.0 as usize]) };
+                    format!("{you} may look at the top card of {whose} library any time")
+                }
+                EffectKind::PlayFromLibraryTopOf { owner, any_color } if e.controller == p => {
+                    let whose = if owner == self.viewer { "your".to_string() } else { format!("{}'s", self.names[owner.0 as usize]) };
+                    let mana = if any_color { ", spending mana as though it were mana of any color to cast it" } else { "" };
+                    format!("{you} may play the top card of {whose} library{mana}")
+                }
                 // "You may cast [sorcery] spells as though they had flash" (CR 702.8a, 611.2c): a permission about the player, on no
                 // object (Borne Upon a Wind, Teferi, Time Raveler's +1).
                 EffectKind::CastAsThoughFlash(types) if e.controller == p => format!("{you} may cast {} as though they had flash", flash_spells_text(types)),
