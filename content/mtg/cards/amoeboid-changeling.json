@@ -1,0 +1,11 @@
+{
+  "name": "Amoeboid Changeling",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Changeling (This card is every creature type.)\n{T}: Target creature gains all creature types until end of turn.\n{T}: Target creature loses all creature types until end of turn.",
+  "keywords": [
+    "Changeling"
+  ]
+}
