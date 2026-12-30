@@ -1,0 +1,11 @@
+{
+  "name": "Jubilant Skybonder",
+  "manaCost": "{1}{W/U}{W/U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nCreatures you control with flying have \"Spells your opponents cast that target this creature cost {2} more to cast.\"",
+  "keywords": [
+    "Flying"
+  ]
+}
