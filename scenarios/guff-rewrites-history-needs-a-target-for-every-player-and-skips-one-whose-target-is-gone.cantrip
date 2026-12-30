@@ -1,0 +1,76 @@
+# While Bot2 controls only a land and an enchantment Bot1 can't choose a target for each player, so Guff Rewrites
+# History can't be cast (CR 601.2c). With Bot2's Walking Ballista it can; Bot2 removes its counter in response, so
+# Bot2's target is gone, Bot2 shuffles and exiles nothing, and Bot1 still finds Wind Drake and casts it.
+
+[Shuffles]
+Reverse
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Bot1 Deck]
+Guff Rewrites History
+Memnite
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island x20
+Wind Drake
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Fastbond
+Walking Ballista
+Wastes
+Wastes
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Guff Rewrites History.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Wastes.Play
+Bot2.Hand.Wastes.Play
+Bot2.Battlefield.Wastes#1.Activate
+Bot2.Battlefield.Wastes#2.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Guff Rewrites History.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Battlefield.Walking Ballista.Activate(Bot1; Ability: Remove)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire; Wind Drake
+Bot1.Life = 19
+Bot2.Shuffles = 0
+Exile =
+Bot2.Graveyard = Walking Ballista
