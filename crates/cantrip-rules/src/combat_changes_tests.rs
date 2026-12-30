@@ -13,6 +13,7 @@ static BATTLE: CardDef = CardDef { name: "Combat change creature battle", types:
 static FLYER: CardDef = CardDef { name:"Combat change flyer", keywords:Keywords::of(&[Keyword::Flying]), ..CREATURE };
 static MENACE: CardDef = CardDef { name:"Combat change menace", keywords:Keywords::of(&[Keyword::Menace]), ..CREATURE };
 static LONE: CardDef = CardDef { name:"Combat change single-block limit", keywords:Keywords::of(&[Keyword::CantBeBlockedByMoreThanOne]), ..CREATURE };
+static SIX: CardDef = CardDef { name:"Combat change six blockers", keywords:Keywords::of(&[Keyword::CantBeBlockedExceptBySixOrMore,Keyword::Menace,Keyword::CantBeBlockedExceptByThreeOrMore]), ..CREATURE };
 static RED: CardDef = CardDef { name:"Combat change red creature", colors:Some(ColorSet::of(Color::Red)), ..CREATURE };
 static PROTECTED: CardDef = CardDef { name:"Combat change red protection", protection:ColorSet::of(Color::Red), ..CREATURE };
 static MULTI: CardDef = CardDef { name:"Combat change multi blocker", abilities:&[block_allowance(1,"Can block an additional creature.")], ..CREATURE };
@@ -47,7 +48,7 @@ fn cx(g: &mut Game) -> Cx<'_> {
     Cx { g, frame: 0, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 fn game() -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &STRIKER, &WITNESS, &BATTLE,&FLYER,&MENACE,&LONE,&RED,&PROTECTED,&MULTI,&CAP,&DOUBLER,&WALL,&ALARMED])));
+    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &STRIKER, &WITNESS, &BATTLE,&FLYER,&MENACE,&LONE,&SIX,&RED,&PROTECTED,&MULTI,&CAP,&DOUBLER,&WALL,&ALARMED])));
     let deck = vec![table.id_of(&CREATURE); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck; 2], ..Default::default() });
     while !g.state.agenda.is_empty() { g.state.frame_remove(0); }
@@ -259,6 +260,16 @@ fn attacker_exchanges_check_minimum_and_maximum_blocker_counts() {
         let x=put(&mut g,&CREATURE,THEM);let y=put(&mut g,&CREATURE,THEM);let z=put(&mut g,&CREATURE,THEM);
         let pairs=if std::ptr::eq(def,&MENACE) {vec![(x,a),(y,a),(z,b)]}else{vec![(x,a),(y,b),(z,b)]};
         set_pairs(&mut g,&pairs);let before=g.state.blocks.clone();swap(&mut g,a,b,true);assert_eq!(g.state.blocks,before);
+    }
+}
+#[test]
+fn six_or_more_blockers_holds_over_menace_and_three_or_more() {
+    for (theirs,moves) in [(5,false),(6,true)] {
+        let mut g=game();let a=attack_as(&mut g,&SIX);let b=attack(&mut g);
+        assert_eq!(cx(&mut g).chars(a).minimum_blockers(),6);
+        let pairs:Vec<_>=(0..6+theirs).map(|n|(put(&mut g,&CREATURE,THEM),if n<6 {a}else{b})).collect();
+        set_pairs(&mut g,&pairs);let before=g.state.blocks.clone();swap(&mut g,a,b,true);
+        assert_eq!(g.state.blocks!=before,moves,"{theirs} creatures to block it after the exchange");
     }
 }
 #[test]

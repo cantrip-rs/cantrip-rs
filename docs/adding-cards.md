@@ -722,7 +722,7 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
 - **Entering with counters** (CR 122.6, 614.1c): `Game::put_onto_battlefield_with_counters` and
   `create_tokens_with_counters`; `mechanics::tokens::incubate` (CR 701.53). **`Game::win_game`** (CR 104.2b).
 - **Combat**: planeswalkers are attackable (`DeclareAttackers.planeswalkers`); `Keyword::TrampleOverPlaneswalkers` (CR 702.19c, Thrasta, Tempest's Roar) asks how much of the damage past the loyalty its controller is assigned; `Keyword::CantBeAttacked` (CR 508.1c), `Keyword::CantAttack` and `CantAttackItsOwner` for a gained "this creature can't attack [its owner]", `EffectKind::CantAttack` and `CantBlock` for a resolved "can't attack or block" (CR 508.1c, 509.1b; the host writes each on the creature with its duration),
-  `CantBeBlockedByPowerTwoOrLess`, `CantBeBlockedExceptByThreeOrMore` (`Chars::minimum_blockers`, menace's two too),
+  `CantBeBlockedByPowerTwoOrLess`, `CantBeBlockedExceptByThreeOrMore`, `CantBeBlockedExceptBySixOrMore` (`Chars::minimum_blockers`, menace's two too),
   `CantBeBlockedByMoreThanOne` (`Chars::maximum_blockers`; a JSON `keywords` entry when printed, a layer-6 grant otherwise).
   "Can block any number of creatures" / "an additional creature" (CR 509.1a): a static ability is `CardDef::block_capacities`
   (`mechanics::combat::can_block_any_number`, `can_block_an_additional_creature` for the creature's own); a resolved one

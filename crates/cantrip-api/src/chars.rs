@@ -840,10 +840,13 @@ impl Chars {
         if self.has(Keyword::CantBeBlockedByMoreThanOne) { 1 } else { usize::MAX }
     }
 
-    /// The fewest creatures that may block it (CR 509.1b): menace's two, "except by three or more creatures"'s three,
-    /// otherwise one. A creature blocked by fewer, but at least one, is not blocked legally.
+    /// The fewest creatures that may block it (CR 509.1b): menace's two, "except by three or more creatures"'s three, "except
+    /// by six or more creatures"'s six, the highest of them when it has several, otherwise one. A creature blocked by
+    /// fewer, but at least one, is not blocked legally.
     pub fn minimum_blockers(&self) -> usize {
-        if self.has(Keyword::CantBeBlockedExceptByThreeOrMore) {
+        if self.has(Keyword::CantBeBlockedExceptBySixOrMore) {
+            6
+        } else if self.has(Keyword::CantBeBlockedExceptByThreeOrMore) {
             3
         } else if self.has(Keyword::Menace) {
             2

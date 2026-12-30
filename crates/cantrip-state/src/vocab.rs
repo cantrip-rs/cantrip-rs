@@ -2717,6 +2717,8 @@ pub enum Keyword {
     /// Artifact landwalk (CR 702.14): it can't be blocked as long as the defending player controls a land that is also an
     /// artifact (CR 702.14c). Granted by Vectis Gloves.
     ArtifactLandwalk = 98,
+    /// "This creature can't be blocked except by six or more creatures" (CR 509.1b). Hexmark Destroyer prints it.
+    CantBeBlockedExceptBySixOrMore = 99,
 }
 
 impl Keyword {

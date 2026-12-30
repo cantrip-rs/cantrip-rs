@@ -2350,7 +2350,7 @@ fn ask_blocks(cx: &mut Cx, defender: PlayerId, taken_back: bool) -> R<Asked> {
     if let Some(instead) = instead {
         return Ok(Asked::Declared(blocks_instead(cx, &instead, defender, &attackers, &allowed, &rule_sources)?));
     }
-    // Menace (CR 702.111b) and "except by three or more creatures" (CR 509.1b): an attacker that can't be blocked by
+    // Menace (CR 702.111b) and "except by three [or six] or more creatures" (CR 509.1b): an attacker that can't be blocked by
     // fewer than so many creatures is offered only if that many could, and not at all if it can't be blocked by that many
     // either ("can't be blocked by more than one creature" as well, CR 509.1b: the restrictions are cumulative).
     let menace: Vec<ObjectId> = attackers
