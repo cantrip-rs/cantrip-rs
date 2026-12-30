@@ -1,0 +1,68 @@
+# Markov Crusader has haste as long as you control another Vampire: neither itself nor Bot2's Blood Artist counts, and
+# Bot1's own does. Artificial Evolution then changes "Vampire" to "Bear" in its text (CR 612.2): the Blood Artist no
+# longer counts, and Grizzly Bears does.
+
+[Variant]
+Bot1: hand 9; maximum 40
+Bot2: hand 3; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Markov Crusader
+Blood Artist
+Artificial Evolution
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Blood Artist
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Markov Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Hand.Blood Artist.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Markov Crusader.Keywords = Lifelink
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Markov Crusader.Keywords = Haste; Lifelink
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Markov Crusader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Bear)
+? Bot1.Battlefield.Markov Crusader.Keywords = Lifelink
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Markov Crusader.Keywords = Haste; Lifelink
