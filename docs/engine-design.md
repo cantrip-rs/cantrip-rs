@@ -5284,9 +5284,10 @@ proliferate and `Event::PlayerCountersPut` apply to them as to the others; taken
 inherent triggered ability has no source and is controlled by the active player (CR 729.1, an exception to CR 113.8): the
 rules' own `intrinsic::RADIATION`, found by `designations::inherent_triggers` at `StepBegan { PrecombatMain }` (only the
 first main phase of a turn, CR 505.1a) when the active player has a rad counter, and asked again as it resolves (its
-intervening "if", CR 603.4). It mills through `Game::mill`, so mill replacements (The Water Crystal) and triggers see it, and
-counts the nonland cards among those the mill returns - the ones in a graveyard or, by a replacement, in another
-public zone: exile, or the command zone for a commander (CR 701.17c, 903.9b) - losing that much life at once and removing that many rad counters, at most those there are. The check is one
+intervening "if", CR 603.4). It mills through `Game::mill_result`, so mill replacements (The Water Crystal) and triggers see it, and
+counts the nonland cards among all it milled (`MillResult::milled`), wherever a replacement put them: exile, the command zone for a
+commander (CR 903.9b), or the library (Darksteel Colossus; the owner's ruling, 2026-12-29) - losing that much life at once and
+removing that many rad counters, at most those there are. The check is one
 comparison of the active player's count at the beginning of each precombat main phase. The engine has no shared team turns,
 so the ruling's one trigger for each player of the active team does not arise. The host sends rad counters among a player's
 named counters (`PlayerSummaryView::counters`, "rad"), which the client draws beside the life total; the dump key is

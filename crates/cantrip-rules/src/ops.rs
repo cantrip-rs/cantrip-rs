@@ -6336,13 +6336,13 @@ fn discarded_events(cx: &Cx, moves: &[Moving], seen: &[ObjectId]) -> Vec<Event> 
 /// Mills (CR 701.17): the top cards together, top first, so the second card milled ends up above the first unless their
 /// owner arranges them otherwise (CR 404.3, `arrange_graveyards`).
 pub fn mill(cx: &mut Cx, player: PlayerId, count: u32) -> Vec<ObjectId> {
-    mill_together(cx, &[(player, count)])
+    mill_together(cx, &[(player, count)]).cards
 }
 
 /// Mills as `mill` does, with the number the instruction became once the effects that change it applied (CR 614.1a).
 pub fn mill_result(cx: &mut Cx, player: PlayerId, count: u32) -> MillResult {
     let count = replace::mill_count(cx, player, count);
-    MillResult { cards: mill_counted(cx, &[(player, count)]), count }
+    mill_counted(cx, &[(player, count)])
 }
 
 /// Several players mill at once (CR 701.17, 101.4): "each player mills", "any number of target players each mill". Every
@@ -6351,7 +6351,7 @@ pub fn mill_result(cx: &mut Cx, player: PlayerId, count: u32) -> MillResult {
 /// player's cards are their library's top cards, top first. The effects that change how many a player mills apply to
 /// each player's number first (CR 614.1a, `replace::mill_count`), in turn order and every number before any card moves; a player mills as
 /// many as their library holds (CR 701.17b).
-pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
+pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> MillResult {
     let order = replace::in_turn_order(cx, mills.iter().map(|m| m.0));
     let mut counts = mills.to_vec();
     cx.at_once(|cx| {
@@ -6363,18 +6363,19 @@ pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
     mill_counted(cx, &counts)
 }
 
-/// The mill itself, each number already replaced: the cards that went to a public zone, where a milled card is found (CR
-/// 701.17c, 400.2): a graveyard, or where replacement effects sent them instead - exile, the command zone (CR 903.9b).
-fn mill_counted(cx: &mut Cx, counts: &[(PlayerId, u32)]) -> Vec<ObjectId> {
+/// The mill itself, each number already replaced: every card milled, wherever replacement effects sent it - replacing where it goes
+/// doesn't stop it from being milled (the owner's ruling, 2026-12-29) - and those of them that what does something with a milled card
+/// finds, in a public zone (CR 701.17c, 400.2): a graveyard, or where replacement effects sent them instead: exile, the command zone
+/// (CR 903.9b).
+fn mill_counted(cx: &mut Cx, counts: &[(PlayerId, u32)]) -> MillResult {
     let mut moves: Vec<Moving> = Vec::new();
     for &(player, count) in counts {
         // The top cards, a token there being none (CR 108.2b).
         moves.extend(cx.s().library_cards(player).take(count as usize).map(|c| Moving::to(c, Zone::graveyard(player))));
     }
-    move_together(cx, &moves, ZoneReason::Mill)
-        .into_iter()
-        .filter(|&n| !cx.s().obj(n).zone.kind().is_hidden())
-        .collect()
+    let milled = move_together(cx, &moves, ZoneReason::Mill);
+    let cards = milled.iter().copied().filter(|&n| !cx.s().obj(n).zone.kind().is_hidden()).collect();
+    MillResult { milled, cards, count: counts.iter().map(|&(_, count)| count).sum() }
 }
 
 /// Deals damage (CR 120): marked on a creature, removed as loyalty from a planeswalker, lost as life by a player.

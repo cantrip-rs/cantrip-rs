@@ -4377,6 +4377,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::create_tokens_batch(self, tokens, false, None, &[]).map_err(|_| Suspend)
     }
 
+    fn reached_event_limit(&self) -> bool {
+        self.g.log.len() >= self.g.max_events
+    }
+
     fn mill(&mut self, player: PlayerId, count: u32) -> Vec<ObjectId> {
         ops::mill(self, player, count)
     }
@@ -4385,7 +4389,7 @@ impl cantrip_api::Game for Cx<'_> {
         ops::mill_result(self, player, count)
     }
 
-    fn mill_together(&mut self, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
+    fn mill_together(&mut self, mills: &[(PlayerId, u32)]) -> MillResult {
         ops::mill_together(self, mills)
     }
 

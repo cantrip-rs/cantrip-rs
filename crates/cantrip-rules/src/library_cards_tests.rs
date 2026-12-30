@@ -110,7 +110,8 @@ static TO_COMMAND: CardDef = sends("Library cards to the command zone", &[sent::
 static TO_HAND: CardDef = sends("Library cards to a hand", &[sent::<2>()]);
 static TO_LIBRARY: CardDef = sends("Library cards to a library", &[sent::<3>()]);
 
-/// A milled card is found in the zone it moved to if that zone is public (CR 701.17c, 400.2), whichever it is.
+/// A milled card is found in the zone it moved to if that zone is public (CR 701.17c, 400.2), whichever it is; it was milled wherever it
+/// went (the owner's ruling, 2026-12-29).
 #[test]
 fn a_mill_returns_the_cards_that_went_to_a_public_zone() {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CARD, &TO_EXILE, &TO_COMMAND, &TO_HAND, &TO_LIBRARY])));
@@ -128,7 +129,8 @@ fn a_mill_returns_the_cards_that_went_to_a_public_zone() {
             let id = game.state.push_obj(Obj::new(table.id_of(def), P0, zone));
             game.state.zone_push(zone, id);
         }
-        let milled = cx(&mut game).mill(P0, 1);
-        assert_eq!(milled.iter().map(|&id| game.state.obj(id).zone).collect::<Vec<_>>(), Vec::from_iter(found), "{:?}", sender.map(|s| s.name));
+        let result = cx(&mut game).mill_result(P0, 1);
+        assert_eq!((result.milled.len(), result.count), (1, 1), "{:?}", sender.map(|s| s.name));
+        assert_eq!(result.cards.iter().map(|&id| game.state.obj(id).zone).collect::<Vec<_>>(), Vec::from_iter(found), "{:?}", sender.map(|s| s.name));
     }
 }

@@ -3,9 +3,9 @@ use cantrip_mechanics::{cast_from_your_graveyard, effects, permanents_with_subty
 use cantrip_oracle as oracle;
 
 /// +1: "Mill three cards. If at least one Zombie card is milled this way, each opponent loses 2 life and you gain 2 life." (CR
-/// 701.17c): a Zombie card of any card type, once however many there are.
+/// 701.17a): a Zombie card of any card type, once however many there are.
 fn mill_and_drain_for_a_zombie(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let milled = g.mill(item.controller, 3);
+    let milled = g.mill_result(item.controller, 3).milled;
     g.end_sentence();
     let zombie = g.words(item.object).subtype(Subtype::Zombie);
     if milled.iter().any(|&card| g.chars(card).has_subtype(zombie)) {

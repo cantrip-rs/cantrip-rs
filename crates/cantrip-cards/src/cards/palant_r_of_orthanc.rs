@@ -26,7 +26,7 @@ fn offer(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if influence == 0 {
         return Ok(());
     }
-    let milled = g.mill(you, influence);
+    let milled = g.mill_result(you, influence).milled;
     let total: u32 = milled.iter().map(|&card| g.mana_value(card)).sum();
     if total > 0 {
         g.lose_life(them,(total as i32) as i32);

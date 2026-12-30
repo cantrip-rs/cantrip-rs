@@ -8,8 +8,8 @@ use cantrip_oracle as oracle;
 /// and mills two again. One card milled or none, the library being short (CR 701.17b), is no two cards and ends it.
 fn mill_and_repeat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     loop {
-        let milled = g.mill(item.controller, 2);
-        if !library::two_milled_cards_share(&milled, |a, b| select::objects_share_a_card_type(&*g, &[a, b])) {
+        let milled = g.mill_result(item.controller, 2).milled;
+        if g.reached_event_limit() || !library::two_milled_cards_share(&milled, |a, b| select::objects_share_a_card_type(&*g, &[a, b])) {
             return Ok(());
         }
         g.end_sentence();

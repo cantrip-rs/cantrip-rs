@@ -1368,10 +1368,11 @@ pub fn rest_of_exiled_to_bottom_in_random_order(g: &mut dyn Game, exiled: &[Obje
 }
 
 /// "Each player mills `count` cards" (CR 701.17a, 101.4): every player in the game mills together, as one instruction, and a
-/// player with fewer cards mills what they have (CR 701.17b). The cards milled, of every player, as they are where they went (a
-/// graveyard, or another public zone by a replacement effect, CR 701.17c), for "from among the milled cards" and "put into a graveyard this
-/// way". Dread Summons (X) and Gyruda, Doom of Depths (four) read them; `effects::each_player_mills` is the sentence alone.
-pub fn each_player_mills(g: &mut dyn Game, count: u32) -> Vec<ObjectId> {
+/// player with fewer cards mills what they have (CR 701.17b). The cards milled, of every player, as they are where they went
+/// (`MillResult`): those in a public zone (CR 701.17c) for "from among the milled cards" and "put into a graveyard this way" (Dread
+/// Summons, X; Gyruda, Doom of Depths, four), every one for "if a land card was milled this way" (Locke, Treasure Hunter, one).
+/// `effects::each_player_mills` is the sentence alone.
+pub fn each_player_mills(g: &mut dyn Game, count: u32) -> MillResult {
     let mills: Vec<(PlayerId, u32)> = g.state().apnap().map(|p| (p, count)).collect();
     g.mill_together(&mills)
 }
@@ -1703,8 +1704,8 @@ pub fn top_take_one_rest_to_graveyard(
     Ok(())
 }
 
-/// "If two cards that share [a quality] were milled this way" (CR 608.2c, 701.17c): whether any two of `milled`, the cards a
-/// `Game::mill` returned, are such a pair, `share` judging two of them where they went (a graveyard, or another public zone by a
+/// "If two cards that share [a quality] were milled this way" (CR 608.2c): whether any two of `milled`, every card milled
+/// (`MillResult::milled`), are such a pair, `share` judging two of them where they went (a graveyard, or another zone by a
 /// replacement effect). It is asked of every card milled, however many that is and not the two the text says to mill: a replacement effect
 /// may have made it more (CR 614.1a: The Water Crystal), and a short library fewer (CR 701.17b), one or none being no two
 /// cards. Grindstone (a color) and The Tale of Tamiyo (a card type) print it.
@@ -1774,15 +1775,15 @@ pub fn mill_then_put_onto_battlefield(
 
 /// "Mill `count` cards. When you do, [`reflexive`]" (CR 701.17, 603.12): the reflexive ability triggers when the controller
 /// carried out the mill in full - as many cards milled as the instruction said once replacement effects changed it. With
-/// fewer cards in the library they mill what they can and nothing triggers (CR 701.17b; Wick's Patrol's ruling), and so too
-/// when a replacement effect kept a card from being milled. A replacement that changes the number (The Water Crystal's
+/// fewer cards in the library they mill what they can and nothing triggers (CR 701.17b; Wick's Patrol's ruling). A card a
+/// replacement effect puts elsewhere, even into its library, is milled (`MillResult::milled`). A replacement that changes the number (The Water Crystal's
 /// "that many cards plus four instead", CR 614.6) changes what "in full" is: mill three becomes mill seven, and it
 /// triggers only if seven were milled (the project owner's ruling, 2026-11-05). It chooses its target as it goes on the
 /// stack, the milled cards included. Primal Witchstalker, Yathan Roadwatcher, Wick's Patrol, The Last Ronin (II) and
 /// Kraven's Last Hunt (I) print it.
 pub fn mill_then_reflexive(g: &mut dyn Game, item: &StackItem, count: u32, reflexive: AbilityRef) {
     let milled = g.mill_result(item.controller, count);
-    if milled.cards.len() as u32 == milled.count {
+    if milled.milled.len() as u32 == milled.count {
         g.reflexive_trigger(item.object, item.controller, reflexive, Target::None);
     }
 }
@@ -2876,12 +2877,12 @@ pub fn mill_two_then_counters_for_each_artifact_or_creature_card(g: &mut dyn Gam
 }
 
 /// Mills the payer's top cards as a part of a cost (CR 701.17a): nothing is chosen for it, it can't be paid with fewer cards in
-/// the library than it mills (CR 701.17b), and a card a replacement effect puts elsewhere was milled all the same (CR 701.17c).
+/// the library than it mills (CR 701.17b), and a card a replacement effect puts elsewhere was milled all the same.
 static MILL: pay::PayRule = pay::PayRule {
     does: pay::Does::new(pay::Act::Remove, pay::Zones::LIBRARY, pay::Zones::GRAVEYARD),
     able: |q, p| q.state().zone(Zone::library(p.payer())).len() >= p.n as usize,
     pay: |g, p, _| {
-        let milled = g.mill(p.payer(), p.n);
+        let milled = g.mill_result(p.payer(), p.n).milled;
         Ok((milled.len() >= p.n as usize).then_some(milled))
     },
     words: |_, p| if p.n == 1 { "Mill a card".into() } else { format!("Mill {} cards", p.n) },

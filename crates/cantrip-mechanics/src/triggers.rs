@@ -5368,14 +5368,13 @@ pub fn you_discard_a_noncreature_nonland_card(q: &dyn Query, me: &Asker, event: 
 /// `triggered(YOU_DISCARD_A_NONCREATURE_NONLAND_CARD, ..)`.
 pub const YOU_DISCARD_A_NONCREATURE_NONLAND_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_noncreature_nonland_card);
 
-/// The card a mill moved where it can be found, and the player who milled it (the library's owner): `event` is a move with
-/// `ZoneReason::Mill`, always out of a library, into a public zone (CR 701.17c, 400.2) - a graveyard, or where replacement
-/// effects sent it instead: exile (Rest in Peace), or the command zone (Progenitus as a commander, CR 903.9b). A card a
-/// replacement effect shuffles back into its library (Darksteel Colossus) is recorded as a move from the library to the library
-/// with the same reason, so it is told apart by where it went: a hidden zone, where a milled card can't be found.
+/// The card a mill moved, and the player who milled it (the library's owner): `event` is a move with `ZoneReason::Mill`, always out of a
+/// library, into a graveyard or where replacement effects sent it instead: exile (Rest in Peace), the command zone (Progenitus as a
+/// commander, CR 903.9b), or its library, revealed (Darksteel Colossus). Replacing where it goes doesn't stop it from being milled
+/// (the owner's ruling, 2026-12-29); only what would do something with the card later needs it in a public zone (CR 701.17c).
 pub fn milled_card(event: &Event) -> Option<(ObjectId, PlayerId)> {
     match event {
-        Event::ZoneChange { new, from, to, reason: ZoneReason::Mill, .. } if !to.kind().is_hidden() => Some((*new, from.player)),
+        Event::ZoneChange { new, from, reason: ZoneReason::Mill, .. } => Some((*new, from.player)),
         _ => None,
     }
 }

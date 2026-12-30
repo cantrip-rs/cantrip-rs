@@ -32,7 +32,7 @@ fn pay_to_transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// was milled this way." (CR 111.4, 701.17a, 122.1b).
 fn insect_and_mill_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let insects = tokens::create(g, item.controller, &tokens::INSECT_BLACK_GREEN, 1)?;
-    let milled = g.mill(item.controller, 2);
+    let milled = g.mill_result(item.controller, 2).milled;
     g.end_sentence();
     let black = g.words(item.object).color(Color::Black);
     if milled.iter().any(|&card| g.chars(card).colors.has(black)) {

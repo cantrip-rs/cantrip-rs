@@ -1,10 +1,9 @@
-# The Wise Mothman's second ability needs a nonland card that was milled (CR 701.17a, 701.17c). Bot1's Mothman gives each player one
-# rad counter as it enters. Every card below is put somewhere by a different thing and none of them triggers it, with Bot1 and
-# the stack read after the radiation ability has resolved, where a wrong trigger would be waiting: T2 Bot2's radiation mills a
-# Forest, a land, so it costs Bot2 nothing and the counter stays; T3 Bot1's own radiation mills an Island, then Bot1 surveils 1
-# with Consider and puts Grizzly Bears into the graveyard - surveil puts a card there, it does not mill (CR 701.25a vs 701.17a);
-# T4 Bot2's radiation mills Darksteel Colossus, a nonland card that its own replacement effect shuffles into the library
-# instead of the graveyard, so it was not milled and Bot2 loses no life. No creature gets a counter at any point.
+# The Wise Mothman's second ability needs a nonland card that was milled (CR 701.17a). Bot1's Mothman gives each player one rad
+# counter as it enters. T2 Bot2's radiation mills a Forest, a land, so it costs Bot2 nothing and the counter stays; T3 Bot1's own
+# radiation mills an Island, then Bot1 surveils 1 with Consider and puts Grizzly Bears into the graveyard - surveil puts a card there,
+# it does not mill (CR 701.25a). Neither triggers it. T4 Bot2's radiation mills Darksteel Colossus, which its own replacement effect
+# shuffles into the library instead: it was milled all the same (the owner's ruling, 2026-12-29), so Bot2 loses 1 life and the
+# counter, and the Mothman triggers for one card.
 
 [Bot1 Deck]
 Mox Jet
@@ -78,14 +77,17 @@ Bot2.Pass
 ? Stack = (rules)
 Bot2.Pass
 Bot1.Pass
-! Bot1.Target
+? Bot2.Life = 19
+? Bot2.Rad = (absent)
+Bot1.Target(The Wise Mothman)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
 ? Stack.Count = 0
-? Bot2.Life = 20
-? Bot2.Rad = 1
 ? Bot2.Graveyard = Forest; Forest
 ? Bot2.Library.Count = 11
 
 [Expect]
 Turn = 4
-Bot1.Battlefield.The Wise Mothman.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.The Wise Mothman.Counters.PlusOnePlusOne = 1
 Bot2.Graveyard = Forest; Forest
