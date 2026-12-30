@@ -1,0 +1,55 @@
+# Barbed-Back Wurm's target is a green creature blocking it. On turn 5 Bot2 blocks the Wurm with its colourless Ornithopter, so aiming the Wurm's {B}
+# ability at that Ornithopter is refused: the Ornithopter is not green. The Wurm then deals 4 to the 0/2 Ornithopter and it dies.
+
+[Bot1 Deck]
+Plains
+Swamp
+Black Lotus
+Barbed-Back Wurm
+Plains x10
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Barbed-Back Wurm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Barbed-Back Wurm > Bot2)
+Bot2.Block(Ornithopter > Barbed-Back Wurm)
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Barbed-Back Wurm.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter

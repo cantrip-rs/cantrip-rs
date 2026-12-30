@@ -1,0 +1,57 @@
+# Barbed-Back Wurm's target is a green creature blocking it. Bot2's Llanowar Elves is green but stays out of combat: refused. Cathedral
+# Acolyte (green, 1/2) blocks the Wurm and is a legal target: it gets -1/-1.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Jet
+Swamp
+Barbed-Back Wurm
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Cathedral Acolyte
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Barbed-Back Wurm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Cathedral Acolyte.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Barbed-Back Wurm > Bot2)
+Bot2.Block(Cathedral Acolyte > Barbed-Back Wurm)
+! Bot1.Battlefield.Barbed-Back Wurm.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Barbed-Back Wurm.Activate(Bot2.Battlefield.Cathedral Acolyte)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Cathedral Acolyte.Power = 0
+Bot2.Battlefield.Cathedral Acolyte.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
