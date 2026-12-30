@@ -1,0 +1,43 @@
+# Clear the Mind at Bot2, whose Memnite Bot1 killed with Lightning Bolt. Bot2's graveyard goes into its library, 12 cards after
+# its draw and 13 with Memnite, and Bot1's stays as it was. Bot1 draws, Bot2 does not. Bot1's library: 13, 12 after the turn's
+# draw, 11 after the spell.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Clear the Mind
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clear the Mind.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Shuffles = 1
+Bot2.Library.Count = 13
+Bot1.Graveyard = Clear the Mind; Lightning Bolt
+Bot1.Library.Count = 11

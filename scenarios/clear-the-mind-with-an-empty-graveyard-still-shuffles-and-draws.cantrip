@@ -1,0 +1,28 @@
+# Clear the Mind at Bot1, whose graveyard is empty: the library is shuffled all the same and Bot1 draws. The spell is put into
+# the graveyard after that, so it is not shuffled in. Library 13, 12 after the draw.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Clear the Mind
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clear the Mind.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Shuffles = 1
+Bot1.Graveyard = Clear the Mind
+Bot1.Library.Count = 12
