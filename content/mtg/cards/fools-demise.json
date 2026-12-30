@@ -1,0 +1,6 @@
+{
+  "name": "Fool's Demise",
+  "manaCost": "{4}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen enchanted creature dies, return that card to the battlefield under your control.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand."
+}

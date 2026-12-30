@@ -1,0 +1,54 @@
+# Fool's Demise is cast on turn 3 with five Moxes on Bot2's Llanowar Elves, then Bot2 casts Disenchant on the Aura on turn 4. The Aura is
+# put into a graveyard from the battlefield (CR 700.4), so its own trigger returns it to Bot1's hand. The Elves never die, so nothing
+# returns: they stay on Bot2's battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Fool's Demise
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Plains
+Plains
+Disenchant
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fool's Demise.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Fool's Demise)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 3
+Bot2.Graveyard = Disenchant
