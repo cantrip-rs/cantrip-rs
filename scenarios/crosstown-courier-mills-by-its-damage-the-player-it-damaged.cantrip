@@ -1,0 +1,39 @@
+# "Whenever this creature deals combat damage to a player, that player mills that many cards": with Giant Growth the
+# Courier deals 5 damage to Bot3, and Bot3 mills five cards. Bot2 and Bot1 mill none.
+
+[Bot1 Deck]
+Black Lotus
+Crosstown Courier
+Mox Emerald
+Giant Growth
+Island x11
+
+[Bot2 Deck]
+Island x15
+
+[Bot3 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crosstown Courier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Crosstown Courier > Bot3)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Crosstown Courier)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 15
+Bot3.Graveyard.Count = 5
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Giant Growth; Black Lotus
