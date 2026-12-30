@@ -1,0 +1,6 @@
+{
+  "name": "Reknit",
+  "manaCost": "{1}{G/W}",
+  "type": "Instant",
+  "oracleText": "Regenerate target permanent."
+}
