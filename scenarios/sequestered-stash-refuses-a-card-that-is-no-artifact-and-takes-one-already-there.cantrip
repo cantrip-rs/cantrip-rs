@@ -1,0 +1,30 @@
+# "You may put an artifact card from your graveyard on top of your library": the five milled cards are four Islands
+# and Grizzly Bears. The Bears are refused. Black Lotus, in the graveyard since it was sacrificed, needn't have been
+# milled by the Stash, and is put on top.
+
+[Bot1 Deck]
+Sequestered Stash
+Black Lotus
+Mox Jet
+Island x4
+Grizzly Bears
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Sequestered Stash.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sequestered Stash.Activate(Ability: Mill five cards)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Black Lotus)
+
+[Expect]
+Bot1.Library = Black Lotus; Island; Island; Island; Island
+Bot1.Graveyard = Island; Island; Island; Island; Grizzly Bears; Sequestered Stash

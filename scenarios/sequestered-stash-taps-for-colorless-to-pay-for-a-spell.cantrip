@@ -1,0 +1,23 @@
+# Sequestered Stash ({T}: Add {C}.): Bot1 plays it on turn 1 and taps it for {C} to pay the {1} of Wand of Vertebrae.
+# The Stash is left tapped, the Wand resolves onto the battlefield, and Bot1's hand drops from seven to five.
+
+[Bot1 Deck]
+Sequestered Stash
+Wand of Vertebrae
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sequestered Stash.Play
+Bot1.Battlefield.Sequestered Stash.Activate(Ability: {T}: Add)
+Bot1.Hand.Wand of Vertebrae.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Sequestered Stash.Tapped = true
+Bot1.Battlefield.Wand of Vertebrae.Tapped = false
+Bot1.Hand.Count = 5

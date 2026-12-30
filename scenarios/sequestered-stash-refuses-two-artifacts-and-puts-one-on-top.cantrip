@@ -1,0 +1,58 @@
+# Sequestered Stash ({4}, {T}, sacrifice: "Mill five cards. Then you may put an artifact card from your graveyard on top of your library."):
+# the same turns as the Mox Jet scenario, but Black Lotus lies in the library right after Mox Jet, so both artifacts are among the five
+# milled (Island, Island, Mox Jet, Black Lotus, Island). Choosing both is refused (up to one, CR 608.2d); Mox Jet goes on top (library 3,
+# graveyard 5: the Stash, three Islands and Black Lotus).
+
+[Bot1 Deck]
+Sequestered Stash
+Island x12
+Mox Jet
+Black Lotus
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sequestered Stash.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Sequestered Stash.Activate(Ability: Mill five cards)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Jet; Black Lotus)
+Bot1.Choose(Mox Jet)
+
+[Expect]
+Bot1.Library = Mox Jet; Island; Island
+Bot1.Graveyard.Count = 5
