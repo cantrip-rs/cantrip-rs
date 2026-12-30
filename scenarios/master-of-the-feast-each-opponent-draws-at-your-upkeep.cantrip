@@ -1,0 +1,27 @@
+# Master of the Feast on turn 1 (Black Lotus BBB pays {1}{B}{B}). At Bot1's upkeep on turn 3 each opponent draws: Bot2 library 13 to 12
+# (turn 2 draw) to 11 (the trigger). Bot1 library stays 13: the upkeep is before its draw step.
+
+[Bot1 Deck]
+Black Lotus
+Master of the Feast
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Master of the Feast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 11
+Bot1.Library.Count = 13

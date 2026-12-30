@@ -1,0 +1,26 @@
+# Master of the Feast's trigger is "your upkeep": at Bot2's upkeep on turn 2 nothing is drawn beyond Bot2's own draw step.
+# Bot2 library 13 to 12 (turn 2 draw only).
+
+[Bot1 Deck]
+Black Lotus
+Master of the Feast
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Master of the Feast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Library.Count = 12
