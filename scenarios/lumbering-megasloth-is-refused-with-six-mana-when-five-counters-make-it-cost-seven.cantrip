@@ -1,0 +1,52 @@
+# Lumbering Megasloth: with five time counters on Hourglass of the Lost (taps on turns 1 to 9) it costs {10}{G}{G} less five, {5}{G}{G}
+# (seven mana). On turn 9 Bot1 has five Forests and the Hourglass's {W} from the same tap: six mana, one short, so the cast is refused
+# (CR 601.2f, 601.2h). Six would be payable, so this checks the cost is seven and not six.
+
+[Bot1 Deck]
+Black Lotus
+Hourglass of the Lost
+Lumbering Megasloth
+Forest x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hourglass of the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hourglass of the Lost.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Hourglass of the Lost.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Hourglass of the Lost.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Hourglass of the Lost.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Hourglass of the Lost.Activate(Ability: #1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+! Bot1.Hand.Lumbering Megasloth.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Lumbering Megasloth = (absent)
+Bot1.Battlefield.Hourglass of the Lost.Counters.Time = 5

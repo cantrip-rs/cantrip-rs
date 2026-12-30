@@ -1,0 +1,11 @@
+{
+  "name": "Lumbering Megasloth",
+  "manaCost": "{10}{G}{G}",
+  "type": "Creature — Sloth Mutant",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "This spell costs {1} less to cast for each counter among players and permanents.\nTrample\nThis creature enters tapped.",
+  "keywords": [
+    "Trample"
+  ]
+}
