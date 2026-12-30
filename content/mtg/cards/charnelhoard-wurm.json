@@ -1,0 +1,11 @@
+{
+  "name": "Charnelhoard Wurm",
+  "manaCost": "{4}{B}{R}{G}",
+  "type": "Creature — Wurm",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhenever this creature deals damage to an opponent, you may return target card from your graveyard to your hand.",
+  "keywords": [
+    "Trample"
+  ]
+}
