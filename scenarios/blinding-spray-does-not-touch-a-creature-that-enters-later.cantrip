@@ -1,0 +1,47 @@
+# Blinding Spray affects only the creatures Bot1's opponents control as it resolves (CR 611.2c). Bot2's Memnite, there since
+# turn 2, has power -3. The Ornithopter Bot2 puts onto the battlefield with Show and Tell afterwards keeps power 0.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Blinding Spray
+Black Lotus
+Show and Tell
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blinding Spray.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = -3
+Bot2.Battlefield.Ornithopter.Power = 0
