@@ -1,0 +1,37 @@
+# Call the Bloodline ({1}{B}; "{1}, Discard a card: Create a 1/1 black Vampire Knight creature token with lifelink. Activate only once each
+# turn."). On turn 3 Bot1 taps both of its Swamps to cast the enchantment, so it has no mana left for the {1} cost: the ability is refused
+# on turn 3 with a Plains in hand, and nothing is discarded and no token is made. Bot2 never acts.
+
+[Bot1 Deck]
+Call the Bloodline
+Swamp
+Swamp
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Call the Bloodline.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Call the Bloodline.Activate(Mana: short)
+? Bot1.Graveyard.Count = 0
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Call the Bloodline
+Bot1.Graveyard.Count = 0
