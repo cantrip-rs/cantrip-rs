@@ -1,0 +1,6 @@
+{
+  "name": "Aura Finesse",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Attach target Aura you control to target creature.\nDraw a card."
+}
