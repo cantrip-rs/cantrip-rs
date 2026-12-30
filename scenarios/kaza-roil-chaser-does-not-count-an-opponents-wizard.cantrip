@@ -1,0 +1,47 @@
+# Bot2's Prodigal Sorcerer is no Wizard Bot1 controls: X is 1, for Kaza itself, and Divination costs {1}{U}: one of {U}{U}{U} stays.
+
+[Bot1 Deck]
+Gleemox x4
+Kaza, Roil Chaser
+Divination
+Plains x15
+
+[Bot2 Deck]
+Gleemox x3
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kaza, Roil Chaser.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaza, Roil Chaser.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Prodigal Sorcerer.Power = 1
