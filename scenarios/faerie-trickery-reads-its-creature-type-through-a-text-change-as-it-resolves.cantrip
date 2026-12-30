@@ -1,0 +1,43 @@
+# Faerie Trickery with "Faerie" made "Bear" by Artificial Evolution after its target was chosen: the Grizzly Bears it
+# targets is illegal as it resolves (CR 608.2b, 612.2), so the Bears resolve.
+
+[Bot1 Deck]
+Black Lotus
+Faerie Trickery
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Artificial Evolution
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Faerie Trickery.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Artificial Evolution.Cast(Stack.Faerie Trickery)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Faerie)
+Bot2.Modes(Bear)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Faerie Trickery; Black Lotus
+Exile =

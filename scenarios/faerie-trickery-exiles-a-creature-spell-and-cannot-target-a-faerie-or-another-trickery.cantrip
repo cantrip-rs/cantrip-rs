@@ -1,0 +1,70 @@
+# Faerie Trickery: "Counter target non-Faerie spell. If that spell is countered this way, exile it." Bot2's Cloud Sprite, a
+# Faerie creature spell, can't be targeted. Grizzly Bears is countered and exiled. On turn 9 Bot2's Trickery counters
+# Bot1's Shock and exiles it; Bot1's second Trickery can't target that one, a Faerie spell as its type line says.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Faerie Trickery
+Faerie Trickery
+Shock
+Island x3
+Island x12
+
+[Bot2 Deck]
+Island
+Cloud Sprite
+Grizzly Bears
+Faerie Trickery
+Black Lotus
+Island x3
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Cloud Sprite.Cast
+! Bot1.Hand.Faerie Trickery.Cast(Stack.Cloud Sprite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faerie Trickery.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Faerie Trickery.Cast(Stack.Shock)
+Bot2.Pass
+! Bot1.Hand.Faerie Trickery.Cast(Stack.Faerie Trickery)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 2
+Bot2.Life = 20
+Bot1.Hand.Faerie Trickery.Colors = Blue

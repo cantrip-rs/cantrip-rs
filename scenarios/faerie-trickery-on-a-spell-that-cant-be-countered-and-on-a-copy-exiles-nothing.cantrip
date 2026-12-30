@@ -1,0 +1,64 @@
+# Faerie Trickery: "If that spell is countered this way". Bot1's Abrupt Decay can be its target but can't be countered, so it
+# resolves and goes to its owner's graveyard. The copy Fork makes of Bot1's Shock is countered and ceases to exist (CR 707.10a):
+# nothing is exiled, and the Shock itself still deals its 2.
+
+[Bot1 Deck]
+Bayou
+Bayou
+Abrupt Decay
+Shock
+Fork
+Black Lotus
+Bayou x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Faerie Trickery
+Faerie Trickery
+Mox Pearl
+Island x15
+
+[Actions]
+Bot1.Hand.Bayou.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Bayou#1.Activate(Ability: {B})
+Bot1.Battlefield.Bayou#2.Activate(Ability: {G})
+Bot1.Hand.Abrupt Decay.Cast(Mox Pearl)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Hand.Faerie Trickery.Cast(Stack.Abrupt Decay)
+Bot2.Pass
+Bot1.Pass
+? Stack = Abrupt Decay
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Pearl = (absent)
+? Bot1.Graveyard = Abrupt Decay
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Fork.Cast(Stack.Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Faerie Trickery.Cast(Stack.Shock#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 18
+Exile =
+Bot1.Graveyard = Shock; Fork; Black Lotus; Abrupt Decay

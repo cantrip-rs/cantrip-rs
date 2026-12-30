@@ -1,0 +1,6 @@
+{
+  "name": "Faerie Trickery",
+  "manaCost": "{1}{U}{U}",
+  "type": "Kindred Instant — Faerie",
+  "oracleText": "Counter target non-Faerie spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard."
+}
