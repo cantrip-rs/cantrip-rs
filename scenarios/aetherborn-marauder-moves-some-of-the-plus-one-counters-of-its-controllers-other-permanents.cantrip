@@ -1,0 +1,99 @@
+# As the ability resolves Bot1 moves any number of +1/+1 counters from its other permanents (CR 122.5): two of Walking
+# Ballista's three and one of Endless One's two. Bot2's Ballista gives none, nor does the flying counter Abigale put on
+# Bot1's Ballista move. The Marauder is a 5/5 whose flying keeps Bot2's Memnite from blocking it and whose lifelink
+# gains 5 life.
+
+[Variant]
+Bot1: hand 18; maximum 18
+Bot2: hand 9; maximum 9
+
+[Bot1 Deck]
+Aetherborn Marauder
+Walking Ballista
+Endless One
+Abigale, Eloquent First-Year
+Gleemox x10
+Island x20
+
+[Bot2 Deck]
+Walking Ballista
+Memnite
+Gleemox x4
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Endless One.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.Flying = 1
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Aetherborn Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.RemoveCounters(Bot2.Battlefield.Walking Ballista: 1)
+Bot1.RemoveCounters(Walking Ballista: PlusOnePlusOne 2; Endless One: 1)
+? Bot1.Battlefield.Aetherborn Marauder.Power = 5
+? Bot1.Battlefield.Aetherborn Marauder.Toughness = 5
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Walking Ballista.Counters.Flying = 1
+? Bot1.Battlefield.Endless One.Counters.PlusOnePlusOne = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aetherborn Marauder > Bot2)
+! Bot2.Block(Memnite > Aetherborn Marauder)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 25
+Bot2.Life = 15
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,57 @@
+# Metallic Mimic, a Rogue by Bot1's choice, has the Marauder enter with a +1/+1 counter. "Other permanents" leaves that
+# one out: Bot1 can take only Walking Ballista's.
+
+[Variant]
+Bot1: hand 13; maximum 13
+
+[Bot1 Deck]
+Aetherborn Marauder
+Metallic Mimic
+Walking Ballista
+Gleemox x10
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rogue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Hand.Aetherborn Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aetherborn Marauder.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.RemoveCounters(Aetherborn Marauder: 1)
+Bot1.RemoveCounters(Walking Ballista: 1)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Aetherborn Marauder.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
