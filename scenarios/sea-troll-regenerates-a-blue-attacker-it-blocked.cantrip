@@ -1,0 +1,60 @@
+# Sea Troll's ability (CR 509.1h): the Troll blocks a blue Merfolk Looter, so the Troll "blocked a blue creature this turn" and its {U} regeneration is allowed.
+# Regeneration replaces the lethal damage: the Troll is tapped with no damage, and the Looter dies.
+[Bot1 Deck]
+Mox Sapphire
+Sea Troll
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Merfolk Looter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sea Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Merfolk Looter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Merfolk Looter > Bot1)
+Bot1.Block(Sea Troll > Merfolk Looter)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sea Troll.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Merfolk Looter
+Bot1.Battlefield.Sea Troll.Tapped = true
+Bot1.Battlefield.Sea Troll.Damage = 0

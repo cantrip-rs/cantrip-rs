@@ -1,0 +1,46 @@
+# Sea Troll's ability can be activated only if it blocked or was blocked by a blue creature this turn (CR 602.5b): refused on turn 3 before
+# combat, allowed after blue Zephyr Falcon has blocked it, and refused again on turn 4. The shield saves the 2/1 Troll in combat.
+
+[Bot1 Deck]
+Black Lotus
+Sea Troll
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Zephyr Falcon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea Troll.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Zephyr Falcon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Sea Troll.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sea Troll > Bot2)
+Bot2.Block(Zephyr Falcon > Sea Troll)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sea Troll.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Sea Troll.Tapped = true
+? Bot1.Battlefield.Sea Troll.Damage = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Sea Troll.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sea Troll.Damage = 0
+Bot2.Graveyard = Zephyr Falcon; Black Lotus
