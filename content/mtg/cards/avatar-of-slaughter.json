@@ -1,0 +1,8 @@
+{
+  "name": "Avatar of Slaughter",
+  "manaCost": "{6}{R}{R}",
+  "type": "Creature — Avatar",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "All creatures have double strike and attack each combat if able."
+}
