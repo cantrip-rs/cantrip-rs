@@ -1,0 +1,72 @@
+# Mirror Gallery turns the legend rule off and Clone, cast with nothing more paid, copies Chorus of the Conclave.
+# Memnite is then asked for an amount by each of the two: {2} and {1} make three additional counters.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus x2
+Chorus of the Conclave
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mirror Gallery
+Clone
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chorus of the Conclave.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mirror Gallery.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Chorus of the Conclave#2.Power = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast(Kicked: 2; X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3

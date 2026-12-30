@@ -1,0 +1,78 @@
+# Bot1 may add any amount to a creature spell's cost (CR 601.2b, 601.2f): Grizzly Bears with {3} more can't be paid with
+# four mana and can with five, and enters with three counters; Memnite with nothing paid enters with none. Sol Ring, no
+# creature spell, and Bot2's Memnite are asked for no amount. Chorus itself was cast for its {4}{G}{G}{W}{W} alone.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus x2
+Chorus of the Conclave
+Mox Ruby
+Mox Jet
+Grizzly Bears
+Memnite
+Sol Ring
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chorus of the Conclave.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chorus of the Conclave.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+! Bot2.Hand.Memnite.Cast(Kicked: 1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast(Kicked: 3)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast(Kicked: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+! Bot1.Hand.Sol Ring.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Sol Ring.Tapped = false
