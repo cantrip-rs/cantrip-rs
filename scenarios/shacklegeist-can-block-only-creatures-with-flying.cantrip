@@ -1,0 +1,32 @@
+# Shacklegeist can't block Memnite and blocks the flying Ornithopter (CR 509.1b).
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Shacklegeist
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shacklegeist.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Shacklegeist.Keywords = CanBlockOnlyCreaturesWithFlying; Flying
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+! Bot1.Block(Shacklegeist > Memnite)
+Bot1.Block(Shacklegeist > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Graveyard = Ornithopter

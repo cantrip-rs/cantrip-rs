@@ -1,0 +1,46 @@
+# Artificial Evolution changes Spirit to Construct in Shacklegeist's text (CR 612.2): two Memnites pay the cost and
+# Shacklegeist stays untapped; before the change it was the only Spirit and could not pay.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Shacklegeist
+Memnite x2
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shacklegeist.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Shacklegeist.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Shacklegeist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Construct)
+Bot2.Pass
+Bot1.Battlefield.Shacklegeist.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Battlefield.Shacklegeist.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = true

@@ -1,0 +1,43 @@
+# Tap two untapped Spirits you control: summoning-sick Spirits can be tapped, the cost having no {T} (CR 302.6). Only a
+# creature Bot1 doesn't control is a legal target, and with both Spirits tapped the cost can't be paid again.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Shacklegeist x2
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shacklegeist.Cast
+Bot1.Hand.Shacklegeist.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Shacklegeist.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Shacklegeist.Activate(Bot2.Battlefield.Memnite)
+Bot1.Choose(Shacklegeist#1; Shacklegeist#2)
+? Bot1.Battlefield.Shacklegeist#1.Tapped = true
+? Bot1.Battlefield.Shacklegeist#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Shacklegeist.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
