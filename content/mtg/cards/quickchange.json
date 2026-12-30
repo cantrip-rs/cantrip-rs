@@ -1,0 +1,6 @@
+{
+  "name": "Quickchange",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Target creature becomes the color or colors of your choice until end of turn.\nDraw a card."
+}
