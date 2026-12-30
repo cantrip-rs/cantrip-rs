@@ -1,0 +1,54 @@
+# "Activated abilities of creature cards in your graveyard cost {1} less to activate." Tome Scour mills Fatestitcher
+# (Unearth {U}) and Mishra's Research Desk (Unearth {1}{R}). Fatestitcher's cost has no generic mana to take off (CR
+# 118.7a), so Mox Ruby alone can't pay it. The Desk is no creature card, so Mox Ruby alone can't pay for it either.
+# With Mox Sapphire both conditions change in turn: the Sapphire unearths Fatestitcher, and with Mox Jet as well the
+# Ruby and the Jet pay the Desk's full {1}{R}.
+
+[Bot1 Deck]
+Black Lotus
+Embalmer's Tools
+Tome Scour
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Island
+Fatestitcher
+Mishra's Research Desk
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Embalmer's Tools.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Fatestitcher.Activate(Mana: short)
+! Bot1.Graveyard.Mishra's Research Desk.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Fatestitcher.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Mishra's Research Desk.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fatestitcher.Power = 1
+Bot1.Battlefield.Mishra's Research Desk.Tapped = false

@@ -1,0 +1,41 @@
+# Only abilities of cards in the graveyard cost less. Mindshrieker ("{2}: Target player mills a card") is on the
+# battlefield with the Tools, and one Mox can't pay its {2}; with a second Mox the ability is activated and mills
+# Bot2's top card.
+
+[Bot1 Deck]
+Black Lotus
+Embalmer's Tools
+Mindshrieker
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Island x8
+
+[Bot2 Deck]
+Island x7
+Forest
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Embalmer's Tools.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mindshrieker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Battlefield.Mindshrieker.Activate(Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mindshrieker.Activate(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Forest

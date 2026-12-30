@@ -1,0 +1,46 @@
+# "Tap an untapped Zombie you control": Artificial Evolution changes Zombie to Bear in the Tools' text (CR 612.2), so
+# Grizzly Bears pays the cost it could not pay before.
+
+[Bot1 Deck]
+Black Lotus
+Embalmer's Tools
+Grizzly Bears
+Artificial Evolution
+Mox Emerald
+Mox Ruby
+Island
+Island x8
+
+[Bot2 Deck]
+Island x7
+Plains
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Embalmer's Tools.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Embalmer's Tools.Activate(Bot2; Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Embalmer's Tools)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Embalmer's Tools.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Graveyard = Plains
