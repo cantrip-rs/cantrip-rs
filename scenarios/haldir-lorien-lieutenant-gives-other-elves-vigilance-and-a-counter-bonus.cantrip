@@ -1,0 +1,45 @@
+# Haldir with one counter (cast for X = 1) activates its {5}{G} ability on turn 3 and gives Llanowar Elves vigilance and +1/+1 until end
+# of turn. Haldir is not an "other" Elf and keeps its 1/1. The six mana is Black Lotus (green), Sol Ring, and Mox Jet.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sol Ring
+Haldir, Lórien Lieutenant
+Llanowar Elves
+Swamp
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Haldir, Lórien Lieutenant.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Haldir, Lórien Lieutenant.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Keywords = Vigilance
+Bot1.Battlefield.Haldir, Lórien Lieutenant.Power = 1
