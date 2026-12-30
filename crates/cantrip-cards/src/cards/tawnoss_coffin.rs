@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{attach, choose, library, select, targets, triggers};
+use cantrip_mechanics::{attach, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature.
@@ -13,12 +13,7 @@ use cantrip_oracle as oracle;
 /// of a merged Aura among them.
 fn exile_and_note(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    let auras = attach::auras_attached_to(g, item.object, creature);
-    let mut exiling = vec![creature];
-    exiling.extend(&auras);
-    g.exile_all(&exiling);
-    let mut carried = vec![creature];
-    carried.extend(auras.iter().flat_map(|&a| g.found_all_after_move(a)).filter(|&card| library::is_still_exiled(g, card)));
+    let carried = attach::exile_with_its_auras(g, item.object, creature);
     // With no subject of its own, a "when [event]" ability watches its source (`Delayed::watched`): this artifact.
     g.delayed_trigger_about(DelayedWhen::WhenEvent, item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), &carried);
     Ok(())
@@ -35,48 +30,13 @@ fn leaves_or_untaps(q: &dyn Query, coffin: ObjectId, event: &Event) -> Option<Fi
 
 /// "Return that exiled card to the battlefield under its owner's control tapped with the noted number and kind of counters
 /// on it. If you do, return the other exiled cards to the battlefield under their owner's control attached to that
-/// permanent." The creature's card, if it is still in exile (CR 603.7c, 400.7) - every card of a merged creature, each
-/// the same way (CR 731.3c) - enters tapped (the ruling: it is not tapped afterwards) with the counters it had as it was
-/// exiled (CR 122.6), whatever it is now (the ruling). Only if one did, the other exiled cards still in exile follow under
-/// their owners' control, all at once, each attached to it. With several returned permanents an Aura could enchant, its
-/// controller chooses which (CR 303.4d), each owner as theirs enters, the active player first (CR 101.4, 101.4b). One no
-/// returned permanent can hold is named one anyway and the move decides: an Aura stays exiled (CR 303.4i, the ruling),
-/// and anything else - a bestowed creature, which is no Aura in exile (CR 400.7, 702.103b) - enters unattached (CR
-/// 303.4h).
+/// permanent." It enters tapped (the ruling: it is not tapped afterwards) with the counters it had as it was exiled (CR 122.6),
+/// whatever it is now (the ruling).
 fn return_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let carried = g.event_objects(item).to_vec();
-    let creature = carried[0];
+    let creature = g.event_objects(item)[0];
     let noted: Vec<(CounterKind, i32)> =
         CounterKind::ALL.iter().map(|&kind| (kind, g.obj(creature).counters(kind))).filter(|&(_, n)| n > 0).collect();
-    let cards: Vec<(ObjectId, PlayerId, bool)> = g
-        .found_all_after_move(creature)
-        .into_iter()
-        .filter(|&card| library::is_still_exiled(g, card))
-        .map(|card| (card, g.obj(card).owner, true))
-        .collect();
-    let returned = g.put_all_onto_battlefield_with_counters(&cards, &noted)?;
-    let hosts: Vec<ObjectId> = returned.into_iter().filter(|&p| g.is_on_battlefield(p)).collect();
-    if hosts.is_empty() {
-        return Ok(());
-    }
-    let apnap: Vec<PlayerId> = g.state().apnap().collect();
-    let mut others = library::still_exiled(g, &carried[1..]);
-    others.sort_by_key(|&card| apnap.iter().position(|&p| p == g.obj(card).owner));
-    let mut attaching = Vec::new();
-    // Each owner chooses in turn knowing what those before chose (CR 101.4b), and the Auras enter together.
-    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| {
-        for &card in &others {
-            let owner = g.obj(card).owner;
-            let able: Vec<ObjectId> = hosts.iter().copied().filter(|&h| g.could_enter_attached(card, owner, h)).collect();
-            // The one it may be attached to, its owner's pick of several, or - none being possible - any one for the move to judge.
-            let chosen =
-                if able.len() > 1 { choose::select(g, owner, card, Purpose::Attach, able, select::cards(select::exactly(1)))? } else { able };
-            attaching.push((card, owner, chosen.first().copied().unwrap_or(hosts[0])));
-        }
-        Ok(())
-    })?;
-    g.put_all_onto_battlefield_attached(&attaching)?;
-    Ok(())
+    attach::return_exiled_with_its_auras(g, item, true, &noted)
 }
 
 pub static CARD: CardDef = CardDef {
