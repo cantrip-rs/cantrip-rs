@@ -44,8 +44,7 @@ fn return_the_non_phyrexians(g: &mut dyn Game, item: &StackItem) -> Result<(), S
 /// "You may cast any number of spells from your hand without paying their mana costs. Exile this Saga, then return it to the battlefield
 /// (front face up)." (CR 608.2g): the spells are cast one by one as this resolves, and the Saga is back before any of them resolves.
 fn cast_from_your_hand_free_then_return(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let hand: Vec<ObjectId> = g.hand_of(item.controller).iter().copied().collect();
-    choose::cast_any_number_free(g, item.controller, item.object, &hand)?;
+    choose::cast_any_number_from_hand_free(g, item.controller, item.object)?;
     exile_this_then_return_it_front_face_up(g, item)
 }
 

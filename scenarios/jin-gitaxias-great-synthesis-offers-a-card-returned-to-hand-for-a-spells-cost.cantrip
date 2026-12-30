@@ -1,0 +1,44 @@
+# Chapter III casts "any number of spells from your hand". Fear of Isolation's additional cost returns Mox Jet to Bot1's hand as the chapter resolves,
+# and Mox Jet is in the hand by then, so it is cast for nothing as well (CR 601.2h, 608.2g).
+
+[Bot1 Deck]
+Black Lotus
+Jin-Gitaxias
+Mox Sapphire
+Mox Jet
+Island
+Fear of Isolation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jin-Gitaxias.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Jin-Gitaxias.Activate(Ability: Exile Jin-Gitaxias)
+[T17 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fear of Isolation)
+Bot1.Choose(Bot1.Battlefield.Mox Jet)
+Bot1.Choose(Mox Jet)
+Bot1.Choose()
+? Stack = Mox Jet; Fear of Isolation
+[T17 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Fear of Isolation; Island; Island; Jin-Gitaxias; Mox Jet; Mox Sapphire

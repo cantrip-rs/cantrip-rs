@@ -681,10 +681,29 @@ pub fn cast_any_number_free(g: &mut dyn Game, player: PlayerId, source: ObjectId
 /// nothing more offered once `most` have been cast; a cast given up does not count. Doom Reigns Supreme and Plargg
 /// and Nassari print it with two.
 pub fn cast_up_to_free(g: &mut dyn Game, player: PlayerId, source: ObjectId, cards: &[ObjectId], most: usize) -> Result<(), Suspend> {
+    cast_free_among(g, player, source, |_| cards.to_vec(), most)
+}
+
+/// "You may cast any number of spells from your hand without paying their mana costs" (CR 608.2g, 118.9): `cast_any_number_free` of the
+/// cards in `player`'s hand as each cast is offered, so one that a cast put there (Fear of Isolation's additional cost) is offered next.
+/// Aetherflux Conduit and The Great Synthesis print it.
+pub fn cast_any_number_from_hand_free(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(), Suspend> {
+    cast_free_among(g, player, source, |g| g.hand_of(player).to_vec(), usize::MAX)
+}
+
+/// `cast_up_to_free` from among the cards `among` finds before each cast.
+fn cast_free_among(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    among: impl Fn(&dyn Game) -> Vec<ObjectId>,
+    most: usize,
+) -> Result<(), Suspend> {
     let mut cast = 0;
     while cast < most {
+        let cards = among(&*g);
         let castable: Vec<ObjectId> = cards.iter().copied().filter(|&c| g.could_cast_during_resolution_by(c, player)).collect();
-        let chosen = cards_from(g, player, source, Purpose::CastFree, cards.to_vec(), castable, 1, true)?;
+        let chosen = cards_from(g, player, source, Purpose::CastFree, cards, castable, 1, true)?;
         let Some(&card) = chosen.first() else { return Ok(()) };
         g.cast_during_resolution_as(card, CastTerms { instead: Some(ManaCost::ZERO), caster: Some(player), ..CastTerms::default() })?;
         if g.obj(card).became.is_some() {
