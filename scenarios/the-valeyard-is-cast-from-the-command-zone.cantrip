@@ -1,0 +1,52 @@
+# The Valeyard as Bot1's commander: cast from the command zone, Bot1 votes twice in its own Plea for Power, and may stop at one vote.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Commander]
+The Valeyard
+
+[Bot1 Deck]
+Gleemox x9
+Plea for Power
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Command.The Valeyard.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Plea for Power.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(knowledge)
+Bot1.Decline
+Bot2.Modes(knowledge)
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Battlefield.The Valeyard.Power = 4
+Bot1.Battlefield.The Valeyard.Toughness = 5
+Bot1.Commander.The Valeyard.CastCount = 1
+Bot1.Command =

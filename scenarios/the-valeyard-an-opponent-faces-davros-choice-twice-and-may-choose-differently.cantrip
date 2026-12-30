@@ -1,0 +1,55 @@
+# The Valeyard: Bot2 lost 3 life, so at Bot1's end step it faces the villainous choice of Davros, Dalek Creator, and once more for The
+# Valeyard. It discards a card the first time and has Bot1 draw one the second.
+
+[Variant]
+Bot1: hand 14; maximum 20
+
+[Bot1 Deck]
+Gleemox x11
+The Valeyard
+Davros, Dalek Creator
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Valeyard.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Davros, Dalek Creator.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(You discard a card)
+? Bot2.Graveyard.Count = 0
+Bot2.Modes(Davros's controller draws a card)
+[T2 Bot2.Upkeep]
+
+[Expect]
+Turn = 2
+Bot2.Graveyard.Count = 1
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 1
