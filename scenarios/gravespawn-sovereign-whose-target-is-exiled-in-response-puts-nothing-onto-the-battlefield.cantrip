@@ -1,0 +1,59 @@
+# CR 608.2b. Bot1 taps the Sovereign and four Zombie tokens for Memnite in its graveyard. In response Bot2's Tormod's Crypt exiles that
+# graveyard: the ability does nothing, and the five Zombies stay tapped.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gravespawn Sovereign
+Moan of the Unhallowed
+Moan of the Unhallowed
+Memnite
+Shock
+Island x24
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Tormod's Crypt)
+Bot1.Hand.Gravespawn Sovereign.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Moan of the Unhallowed.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Moan of the Unhallowed.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gravespawn Sovereign.Activate(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Gravespawn Sovereign.Tapped = true
+Bot1.Battlefield.Zombie Token#4.Tapped = true
+Stack.Count = 0

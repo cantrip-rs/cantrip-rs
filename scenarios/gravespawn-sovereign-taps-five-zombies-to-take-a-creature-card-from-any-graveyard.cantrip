@@ -1,0 +1,77 @@
+# CR 602.2b, 302.6, the ruling. With the Sovereign and three Gravecrawlers, four Zombies, the ability can't be activated (Bot2's
+# Scathe Zombies doesn't count). With a fourth Gravecrawler, cast that turn, the five are tapped, and Bot2's Serra Angel comes
+# under Bot1's control. Careful Study, not a creature card, can't be the target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Gravespawn Sovereign
+Gravecrawler
+Gravecrawler
+Gravecrawler
+Gravecrawler
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Scathe Zombies
+Mox Sapphire
+Careful Study
+Serra Angel
+Grizzly Bears
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Black)
+Bot1.Hand.Gravespawn Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gravecrawler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Scathe Zombies.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Serra Angel; Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gravespawn Sovereign.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gravespawn Sovereign.Activate(Careful Study)
+Bot1.Battlefield.Gravespawn Sovereign.Activate(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Battlefield.Gravespawn Sovereign.Tapped = true
+Bot2.Graveyard.Grizzly Bears.Colors = Green

@@ -1,0 +1,8 @@
+{
+  "name": "Gravespawn Sovereign",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Tap five untapped Zombies you control: Put target creature card from a graveyard onto the battlefield under your control."
+}
