@@ -1,0 +1,63 @@
+# Titania, Nature's Force: on turn 3 a Forest in Bot1's graveyard is played as the turn's land and makes a 5/3 green Elemental as it enters; then a second Forest
+# may not be played (CR 305.2). On turn 5 the Island beside it may not, and Bayou, a nonbasic land with the type, may. Bot2 may not play the Forest in its own graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Titania, Nature's Force
+Mind Sculpt
+Mental Note
+Mental Note
+Island
+Forest
+Forest
+Island
+Island
+Bayou
+Island x16
+
+[Bot2 Deck]
+Island x7
+Forest
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Titania, Nature's Force.Cast(Ability: Without paying)
+Bot1.Hand.Mind Sculpt.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot2.Graveyard.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mental Note.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mental Note.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Forest#1.Play
+? Bot1.Battlefield.Forest.Tapped = false
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 5
+? Bot1.Battlefield.Elemental Token.Toughness = 3
+? Bot1.Battlefield.Elemental Token.Colors = Green
+? Bot1.Battlefield.Elemental Token.Subtypes = Elemental
+! Bot1.Graveyard.Forest.Play
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Island.Play
+Bot1.Graveyard.Bayou.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Omniscience; Titania, Nature's Force; Forest; Elemental Token; Bayou; Elemental Token
