@@ -1,0 +1,62 @@
+# "Among it and any number of commanders", whoever controls them: Stumpsquall Hydra, cast on turn 3 with X = 3, gives one +1/+1 counter to
+# itself, one to Bot1's commander Memnite and one to Bot2's commander Hill Giant.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot2 Commander]
+Hill Giant
+
+[Bot1 Deck]
+Gleemox x6
+Stumpsquall Hydra
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Island x20
+
+[Actions]
+Bot1.Command.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Command.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Stumpsquall Hydra.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Stumpsquall Hydra)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Choose(Bot2.Battlefield.Hill Giant)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Stumpsquall Hydra.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Hill Giant.Power = 4

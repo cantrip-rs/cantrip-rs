@@ -1,0 +1,8 @@
+{
+  "name": "Stumpsquall Hydra",
+  "manaCost": "{X}{G}{G}{G}",
+  "type": "Creature — Hydra",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, distribute X +1/+1 counters among it and any number of commanders."
+}

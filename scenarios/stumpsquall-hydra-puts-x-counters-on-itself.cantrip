@@ -1,0 +1,34 @@
+# Turn 1: Forest and Black Lotus (three green) pay {X}{G}{G}{G} with X = 1 (four mana). The enters trigger distributes the one +1/+1 counter
+# among Stumpsquall Hydra and any commanders Bot1 controls; Bot1 has no other commander, so Stumpsquall Hydra gets it: 2/2.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Stumpsquall Hydra
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stumpsquall Hydra.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stumpsquall Hydra)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Stumpsquall Hydra.Power = 2
+Bot1.Battlefield.Stumpsquall Hydra.Toughness = 2
