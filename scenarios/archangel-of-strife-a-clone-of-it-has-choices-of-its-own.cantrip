@@ -1,0 +1,78 @@
+# A Clone of Archangel of Strife enters with choices of its own: Bot1 chose war, then peace, Bot2 peace twice. Bot1's Memnite gets +3/+3,
+# Bot2's +0/+6. Once Murder kills the first Archangel, its choices are gone with it.
+
+[Variant]
+Bot1: hand 18; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Deck]
+Gleemox x14
+Archangel of Strife
+Clone
+Memnite
+Murder
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Archangel of Strife.Cast
+Bot1.Modes(War)
+Bot2.Modes(Peace)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Archangel of Strife)
+Bot1.Modes(Peace)
+Bot2.Modes(Peace)
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Archangel of Strife#1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot2.Battlefield.Memnite.Toughness = 4
+? Bot2.Battlefield.Memnite.Power = 1
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot2.Battlefield.Memnite.Toughness = 4
+Bot2.Battlefield.Memnite.Power = 1

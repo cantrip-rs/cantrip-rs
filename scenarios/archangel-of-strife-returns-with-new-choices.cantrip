@@ -1,0 +1,56 @@
+# The 2011-09-22 ruling on Archangel of Strife: players make new choices as it returns. Bot1 chose war and Bot2 peace; after Cloudshift Bot1
+# chooses peace and Bot2 war, and nothing of the first choices is left.
+
+[Variant]
+Bot1: hand 10; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Archangel of Strife
+Cloudshift
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Archangel of Strife.Cast
+Bot1.Modes(War)
+Bot2.Modes(Peace)
+? Bot1.Battlefield.Archangel of Strife.Power = 9
+? Bot2.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Cloudshift.Cast(Archangel of Strife)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Peace)
+Bot2.Modes(War)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot1 = Peace
+Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot2 = War
+Bot1.Battlefield.Archangel of Strife.Power = 6
+Bot1.Battlefield.Archangel of Strife.Toughness = 9
+Bot2.Battlefield.Memnite.Power = 4
+Bot2.Battlefield.Memnite.Toughness = 1
