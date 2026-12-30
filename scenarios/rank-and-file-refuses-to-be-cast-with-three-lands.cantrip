@@ -1,0 +1,44 @@
+# Rank and File costs four. On turn 5 Bot1 has only three lands (Forest, Swamp, Swamp): the cast is refused, and its own Child of Thorns
+# (green, 1/1) is never shrunk, so it stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Child of Thorns
+Memnite
+Swamp
+Swamp
+Swamp
+Rank and File
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Child of Thorns
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Child of Thorns.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Rank and File.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Child of Thorns.Power = 1
+
+[Expect]
+Bot1.Battlefield.Child of Thorns.Power = 1

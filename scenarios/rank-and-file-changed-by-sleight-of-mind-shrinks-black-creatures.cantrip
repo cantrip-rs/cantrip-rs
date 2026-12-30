@@ -1,0 +1,49 @@
+# Sleight of Mind changes "green" in Rank and File to "black" while it is a spell (CR 612.2), and the creature it becomes keeps the change
+# (CR 400.7a). Its trigger spares Bot2's green Llanowar Elves and gives the black Rank and File itself (3/3) -1/-1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Swamp
+Rank and File
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rank and File.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Rank and File)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Rank and File.Power = 2
+Bot1.Battlefield.Rank and File.Toughness = 2
+Bot2.Battlefield.Llanowar Elves.Power = 1

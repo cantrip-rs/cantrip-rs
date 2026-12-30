@@ -1,0 +1,62 @@
+# Rank and File gives each green creature -1/-1. Bot2's Cathedral Acolyte (1/2, green) survives as 0/1 on turn 7. A -2/-1 version would
+# leave it at -1 power, so the Acolyte's power is checked as well as its toughness.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Rank and File
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Forest
+Cathedral Acolyte
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Cathedral Acolyte.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Rank and File.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Cathedral Acolyte.Power = 0
+? Bot2.Battlefield.Cathedral Acolyte.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Cathedral Acolyte.Power = 0
+Bot2.Battlefield.Cathedral Acolyte.Toughness = 1
