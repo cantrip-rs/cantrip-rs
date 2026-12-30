@@ -1,0 +1,8 @@
+{
+  "name": "Triarch Stalker",
+  "manaCost": "{3}{B}{B}",
+  "type": "Artifact Creature — Necron",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Targeting Relay — At the beginning of combat on your turn, choose an opponent.\nCreatures attacking the last chosen player have menace."
+}
