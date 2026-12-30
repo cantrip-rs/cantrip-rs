@@ -1,0 +1,27 @@
+# Adherent of Hope: with no Basri planeswalker on Bot1's side, the beginning-of-combat trigger does not trigger, so Adherent stays a 2/1
+# (CR 603.4). Bot1 casts Adherent of Hope on turn 1 from Plains and one Black Lotus, then goes through combat with no trigger.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Adherent of Hope
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Adherent of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Adherent of Hope.Power = 2
+Bot1.Battlefield.Adherent of Hope.Toughness = 1

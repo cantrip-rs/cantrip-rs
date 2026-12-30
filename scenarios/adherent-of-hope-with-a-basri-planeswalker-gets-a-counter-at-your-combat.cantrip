@@ -1,0 +1,37 @@
+# Adherent of Hope: "At the beginning of combat on your turn, if you control a Basri planeswalker, put a +1/+1 counter on this creature."
+# On turn 1 Bot1 plays Plains and floats white from two Black Lotus to cast Basri Ket ({1}{W}{W}) and then Adherent of Hope ({1}{W}).
+# Adherent is on the battlefield at the beginning of combat on Bot1's turn, Basri Ket is controlled, so the trigger puts one counter
+# on Adherent, which becomes 3/2 (CR 603.4, 122.1).
+
+[Bot1 Deck]
+Plains
+Black Lotus x2
+Basri Ket
+Adherent of Hope
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Basri Ket.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Adherent of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Adherent of Hope.Power = 3
+Bot1.Battlefield.Adherent of Hope.Toughness = 2
