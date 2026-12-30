@@ -1,0 +1,68 @@
+# Bog Naughty ({3}{B}{B}) is cast on turn 3 with Black Lotus (three black) and two Swamps. On turn 5 Sweettooth Witch makes a Food token.
+# On turn 7 Bog Naughty's ability ({2}{B}, sacrifice a Food) gives Bot2's Memnite -3/-3: Memnite dies and the Food is gone.
+
+[Bot1 Deck]
+Black Lotus
+Bog Naughty
+Sweettooth Witch
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Bog Naughty.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Bog Naughty.Activate(Bot2.Battlefield.Memnite; Cost: short)
+Bot1.Hand.Sweettooth Witch.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Bog Naughty.Activate(Bot2.Battlefield.Memnite; Sacrifice: Food Token)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Memnite; Island; Island
+
+[Expect]
+Bot2.Graveyard = Memnite; Island; Island
+Bot1.Battlefield.Food Token = (absent)
+Bot1.Battlefield.Bog Naughty.Power = 3

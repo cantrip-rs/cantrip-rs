@@ -1,0 +1,58 @@
+# Bog Naughty's cost takes any Food artifact, not only a token: Golden Egg is sacrificed. Bot1's Steel Wall (0/4) gets -3/-3 and is -3/1 on
+# turn 3, then 0/4 again on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Jet
+Swamp
+Bog Naughty
+Steel Wall
+Golden Egg
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bog Naughty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Steel Wall.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Golden Egg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Bog Naughty.Activate(Bot1.Battlefield.Steel Wall; Sacrifice: Golden Egg)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Graveyard = Golden Egg; Black Lotus
+? Bot1.Battlefield.Steel Wall.Power = -3
+? Bot1.Battlefield.Steel Wall.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Steel Wall.Power = 0
+Bot1.Battlefield.Steel Wall.Toughness = 4

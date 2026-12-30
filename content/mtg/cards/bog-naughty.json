@@ -1,0 +1,11 @@
+{
+  "name": "Bog Naughty",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Faerie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{2}{B}, Sacrifice a Food: Target creature gets -3/-3 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
