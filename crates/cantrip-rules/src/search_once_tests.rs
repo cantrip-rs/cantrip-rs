@@ -169,3 +169,16 @@ fn a_search_that_is_not_the_resolving_effects_own_is_its_own_search() {
     search(&mut outside, THEM, THEM);
     assert_eq!(searches(&g, THEM, THEM), 2);
 }
+
+/// A player who has left the game searches nothing (CR 800.4a), nor is a library searched that left with its player.
+#[test]
+fn a_player_who_has_left_searches_nothing_and_their_library_is_not_searched() {
+    let mut g = game();
+    let frame = spell_resolving(&mut g);
+    g.state.update_player(THEM, |p| p.lost = true);
+    let mut cx = cx(&mut g, frame);
+    search(&mut cx, THEM, THEM);
+    search(&mut cx, YOU, THEM);
+    search(&mut cx, YOU, YOU);
+    assert_eq!((searches(&g, THEM, THEM), searches(&g, YOU, THEM), searches(&g, YOU, YOU)), (0, 0, 1));
+}

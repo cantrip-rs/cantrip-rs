@@ -1,7 +1,7 @@
-# Bot1's Noble Benefactor dies: "each player may search their library for a card and put that card into their hand". Bot2 says that they
-# will search, and concedes while Bot3 is still asked, before anyone has looked at a library (CR 608.2e, 701.23i): they never searched (CR
-# 800.4a), so Bot1's Archivist of Oghma ("Whenever an opponent searches their library, you gain 1 life and draw a card") triggers for
-# Bot3 alone.
+# Bot1's Noble Benefactor dies: "each player may search their library for a card and put that card into their hand". Each searches, or chooses
+# not to, before the next decides (the ruling of 2008-04-01). Bot3 concedes while Bot2 is searching, before their own turn to decide,
+# so they are not asked and never search (CR 800.4a): Bot1's Archivist of Oghma ("Whenever an opponent searches their library, you gain
+# 1 life and draw a card") triggers for Bot2 alone.
 
 [Bot1 Deck]
 Black Lotus
@@ -16,12 +16,12 @@ Memnite
 Island x11
 
 [Bot2 Deck]
-Island x18
-
-[Bot3 Deck]
 Island x7
 Ornithopter
 Island x10
+
+[Bot3 Deck]
+Island x18
 
 [Actions]
 Bot1.Hand.Black Lotus.Cast
@@ -34,16 +34,16 @@ Bot1.Hand.Mox Ruby.Cast
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Lightning Bolt.Cast(Noble Benefactor)
 Bot1.Accept
-Bot2.Accept
-Bot2.Concede
-Bot3.Accept
 Bot1.Search(Memnite)
-Bot3.Search(Ornithopter)
+Bot2.Accept
+Bot3.Concede
+Bot2.Search(Ornithopter)
+! Bot3.Accept
 [T1 Bot1.Main2]
 
 [Expect]
 Bot1.Life = 21
 Bot1.Searches = 1
-Bot2.Searches = 0
-Bot3.Searches = 1
-Bot3.Shuffles = 1
+Bot2.Searches = 1
+Bot3.Searches = 0
+Bot2.Shuffles = 1

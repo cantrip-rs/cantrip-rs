@@ -475,10 +475,10 @@ pub fn each_searches_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], s
     searches_together(g, searchers, source, tapped, None, rule)
 }
 
-/// `each_searches_basic_lands_together` for "may search": each player in turn order is asked whether to, and then those who will
-/// search at once (CR 608.2e, 701.23i, `library::each_may_search`). A player who declines neither searches nor shuffles; the
-/// lands found still enter in one event. Krenko's Buzzcrusher (each destroyed land's controller
-/// may search, tapped), Old-Growth Dryads (each opponent may search, tapped) and New Frontiers (each player may search,
+/// `each_searches_basic_lands_together` for "may search": each player in turn order is asked whether to and searches before the next is
+/// asked (`library::each_may_search`, which has the rulings). A player who declines neither searches nor shuffles; the lands found
+/// still enter in one event, and then each player who searched shuffles in turn order. Krenko's Buzzcrusher (each destroyed land's
+/// controller may search, tapped), Old-Growth Dryads (each opponent may search, tapped) and New Frontiers (each player may search,
 /// tapped) print it; it is kept beside `each_searches_basic_lands_together` so the order of the players' choices is decided
 /// in one place.
 pub fn each_may_search_basic_lands_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], source: ObjectId, tapped: bool) -> Result<(), Suspend> {
@@ -488,12 +488,11 @@ pub fn each_may_search_basic_lands_together(g: &mut dyn Game, searchers: &[(Play
 fn searches_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], source: ObjectId, tapped: bool, ask: Option<&'static Question>, rule: fn(u32) -> select::Selection) -> Result<(), Suspend> {
     let order: Vec<PlayerId> = g.state().apnap().filter(|p| searchers.iter().any(|&(s, _)| s == *p)).collect();
     let destination = if tapped { SearchDestination::BattlefieldTapped } else { SearchDestination::Battlefield };
-    let searching = match ask {
-        Some(question) => crate::library::each_may_search(g, &order, source, question)?,
-        None => order,
+    let of = |player: PlayerId| rule(searchers.iter().filter(|&&(s, _)| s == player).map(|&(_, n)| n).sum());
+    let found = match ask {
+        Some(question) => crate::library::each_may_search(g, &order, source, question, destination, &of)?,
+        None => crate::library::search_together(g, &order, source, destination, &of)?,
     };
-    let count = |player: PlayerId| searchers.iter().filter(|&&(s, _)| s == player).map(|&(_, n)| n).sum();
-    let found = crate::library::search_together(g, &searching, source, destination, &|player| rule(count(player)))?;
     let lands: Vec<(ObjectId, PlayerId, bool)> = found.iter().flat_map(|(player, lands)| lands.iter().map(|&land| (land, *player, tapped))).collect();
     g.put_all_onto_battlefield_as(&lands)?;
     for (player, _) in found {

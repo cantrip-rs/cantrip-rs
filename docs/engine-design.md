@@ -2316,7 +2316,10 @@ Opposition Agent controls each opponent for the length of a search ("while they'
 every library search goes through, `Game::searching(searches, find)` (`cantrip-rules/src/searching.rs`): it is given who searches
 whose library, all of the searches made at one time together (CR 701.23i), and the closure that looks and asks, and gives back what
 was found of each - without the cards exiled, so that the rest of the instruction does nothing with them and no card's file knows of it.
-A search is what happens in there: "you may search" is answered before it, by the searcher, and the shuffle comes after. A search
+A search is what happens in there: "you may search" is answered before it, by the searcher, and the shuffle comes after.
+Where "each player may search", each decides and searches before the next decides, a search of its own for each (Veteran Explorer's and
+Rootweaver Druid's rulings, `library::each_may_search`); players told to search, and those who have all accepted Tempt with Discovery's
+offer, search at once (`library::search_together`). A search
 the effect can't cause (CR 101.2) or of another player's library is none of the searcher's own. The control is a
 `ControlsPlayer` with `Duration::WhileSearching` and its permanent's timestamp (CR 613.7a), one for each such ability, so the newest
 effect controlling the player works, Mindslaver's included; it is made again when a player leaves the game during the search, the

@@ -21,7 +21,7 @@ const NONBASIC_LAND: Part = select::part(&(nonbasic_land as SelectFn), 0, "");
 /// Not targeted (the ruling): you choose, for each player in turn order, up to one of the nonbasic lands they control as the
 /// ability resolves (CR 608.2d), and the lands chosen are destroyed together (CR 701.8, 101.4). Each land's controller, read
 /// before it is destroyed (CR 608.2h), then may search for a basic land; only a land that was destroyed counts (the new object its destruction made, CR 400.7) (an indestructible
-/// one stays and its controller does not search). The players act in turn order, each deciding and searching before the next (CR 101.4c),
+/// one stays and its controller does not search). The players act in turn order, each deciding and searching before the next (`library::each_may_search`),
 /// the lands found enter at once and each library that was searched is shuffled after (CR 701.23).
 fn destroy_nonbasic_lands(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let mut chosen: Vec<ObjectId> = Vec::new();

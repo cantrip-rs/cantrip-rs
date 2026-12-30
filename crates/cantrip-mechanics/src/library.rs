@@ -101,26 +101,30 @@ fn find_among(g: &mut dyn Game, LibrarySearch { searcher, library: owner }: Libr
     }
 }
 
-/// "Each [of `players`] may search their library" (CR 101.4, 608.2e, 701.23i): those who will, each asked `ask` in the order given
-/// (turn order from the active player) and told what those before chose (CR 101.4b). Whether to search is the choice of one action
-/// and what is found that of the next, which they carry out at once, so all of them have answered before any looks at a library:
-/// `search_together` is the searches. A player whose search the effect can't cause isn't asked and doesn't search (`ask_may_search`).
+/// "Each [of `players`] may search their library for [the cards `rule` allows them]" (CR 101.4, 701.23): each in the order given (turn
+/// order from the active player) is asked `ask` and, if they do, searches, before the next decides whether to, knowing what those
+/// before did (CR 101.4b) - a search of its own for each, unlike `search_together`'s. So the rulings have it: "The player whose turn it is
+/// searches their library (or chooses not to), then each other player in turn order does the same" (Veteran Explorer and Noble
+/// Benefactor, 2008-04-01), "Each opponent will know what players before them did when deciding what they are going to do" (Rootweaver
+/// Druid, 2020-11-10). Those who searched, in that order, with what each found; what becomes of the cards, together, and then the
+/// shuffles are the caller's. A player whose search the effect can't cause isn't asked and doesn't search (`ask_may_search`).
 /// Veteran Explorer, Noble Benefactor and Borderland Explorer print it.
-pub fn each_may_search(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, ask: &'static Question) -> Result<Vec<PlayerId>, Suspend> {
-    let mut searching: Vec<PlayerId> = Vec::new();
+pub fn each_may_search(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, ask: &'static Question, destination: SearchDestination, rule: &dyn Fn(PlayerId) -> Selection) -> Result<Vec<(PlayerId, Vec<ObjectId>)>, Suspend> {
+    let mut searched: Vec<(PlayerId, Vec<ObjectId>)> = Vec::new();
     crate::players::each_in_turn(g, players, |g, player| {
         if ask_may_search(g, player, source, ask)? {
-            searching.push(player);
+            searched.push((player, search(g, player, player, source, destination, rule(player))?));
         }
         Ok(())
     })?;
-    Ok(searching)
+    Ok(searched)
 }
 
 /// Each of `players` searches their own library at once (CR 701.23i): what each found of the cards `rule` allows them, in the order
 /// given - turn order from the active player, in which they decide which cards to find, each knowing how many those before found and
 /// not which (CR 101.4a-b). What becomes of the cards, together, and the shuffles are the caller's. A player who leaves the game
-/// before their turn to choose has looked at their library with the others, and so searched it (CR 800.4i), and found nothing. Field of Ruin, Noble Benefactor and Scheming Symmetry print it.
+/// before their turn to choose has looked at their library with the others, and so searched it (CR 800.4i), and found nothing. Field
+/// of Ruin, Scheming Symmetry and Tempt with Discovery print it.
 pub fn search_together(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, destination: SearchDestination, rule: &dyn Fn(PlayerId) -> Selection) -> Result<Vec<(PlayerId, Vec<ObjectId>)>, Suspend> {
     let searches: Vec<LibrarySearch> = players.iter().map(|&player| LibrarySearch::own(player)).collect();
     let found = g.searching(&searches, &mut |g| {
