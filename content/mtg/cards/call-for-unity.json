@@ -1,0 +1,6 @@
+{
+  "name": "Call for Unity",
+  "manaCost": "{3}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, put a unity counter on this enchantment.\nCreatures you control get +1/+1 for each unity counter on this enchantment."
+}
