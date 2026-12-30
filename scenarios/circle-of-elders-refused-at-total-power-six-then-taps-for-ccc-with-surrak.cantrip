@@ -1,0 +1,62 @@
+# Formidable (CR 602.5): Circle of Elders' mana ability is offered only while creatures you control have total power 8 or greater.
+# Circle (2) + Memnite (1) + Bejeweled Warg (3) is six on the battlefield, so it is refused; Surrak, Elusive Hunter (4) makes ten,
+# and it then taps for {C}{C}{C}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Circle of Elders
+Memnite
+Bejeweled Warg
+Surrak, Elusive Hunter
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Circle of Elders.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Bejeweled Warg.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Circle of Elders.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Surrak, Elusive Hunter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Circle of Elders.Activate
+? Bot1.Mana = {C}{C}{C}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Circle of Elders.Tapped = true
+Bot1.Battlefield.Circle of Elders.Power = 2
+Bot1.Battlefield.Circle of Elders.Keywords = Vigilance
+Bot1.Battlefield.Surrak, Elusive Hunter.Power = 4
+Bot1.Battlefield.Bejeweled Warg.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Mana = {C}{C}{C}

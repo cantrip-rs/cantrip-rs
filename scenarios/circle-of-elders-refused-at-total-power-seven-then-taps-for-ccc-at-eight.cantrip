@@ -1,0 +1,61 @@
+# Formidable (CR 602.5) is refused at total power exactly seven: Circle (2) + Bejeweled Warg (3) + Grizzly Bears (2) is seven on the
+# battlefield once Bears has resolved (both passes), so the ability is refused there: Bot2's Memnite does not count. Bot1's own Memnite (1)
+# makes exactly eight, and then the ability taps Circle for {C}{C}{C}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Circle of Elders
+Memnite
+Bejeweled Warg
+Grizzly Bears
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Circle of Elders.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Bejeweled Warg.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Circle of Elders.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Circle of Elders.Activate
+? Bot1.Mana = {C}{C}{C}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Circle of Elders.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Bejeweled Warg.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Mana = {C}{C}{C}
