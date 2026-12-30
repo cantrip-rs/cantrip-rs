@@ -1,0 +1,47 @@
+# Moriok Rigger {2}{B} 2/2: "Whenever an artifact is put into a graveyard from the battlefield, you may put a +1/+1 counter on this creature."
+# Turn 1 Bot1 casts Moriok Rigger with its three Moxes. Turn 2 Bot2 casts Memnite, an artifact creature. Turn 3 Bot1 bolts Bot2's Memnite,
+# and the Memnite going to Bot2's graveyard from the battlefield triggers Moriok. Bot1 accepts: Moriok becomes 3/3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Moriok Rigger
+Lightning Bolt
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moriok Rigger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Moriok Rigger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Moriok Rigger.Power = 3
