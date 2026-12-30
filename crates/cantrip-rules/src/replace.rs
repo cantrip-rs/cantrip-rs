@@ -27,7 +27,8 @@ pub(crate) enum Origin {
     /// One a spell or ability made (CR 611.2, `EffectKind::Replacement`), named by that effect's timestamp: one of the
     /// `granted_replacements` of the card the effect names.
     Granted(u32),
-    /// Madness's static ability (CR 702.35a), the core's own keyword replacement, of the discarded card itself.
+    /// Madness's static ability (CR 702.35a), the core's own keyword replacement, of the discarded card: the index is its place
+    /// among those the card has (`static_rules::madness`), its own first.
     Madness,
     /// Commander owner's replacement of a move into hand or library (CR 903.9b).
     Commander,
@@ -272,14 +273,18 @@ fn played_tapped_applies(cx: &Cx, z: &ZoneChange) -> bool {
 }
 
 /// Madness (CR 702.35a): "If a player would discard this card, that player discards it, but exiles it instead of putting
-/// it into their graveyard." A static ability of the card itself, functioning while it is in a hand; once another
-/// effect has sent the card elsewhere than the graveyard it no longer applies (CR 616.1f).
+/// it into their graveyard." A static ability of the card, its own or one a permanent gives it (`static_rules::madness`),
+/// functioning while it is in a hand; once another effect has sent the card elsewhere than the graveyard it no longer applies (CR 616.1f).
 fn madness_applies(cx: &Cx, z: &ZoneChange) -> bool {
     z.reason == ZoneReason::Discard
         && z.from.is(ZoneKind::Hand)
         && z.to.is(ZoneKind::Graveyard)
-        && cx.cards().get(card_of(cx, z.object)).madness.is_some()
-        && !cx.lost_all_abilities(z.object)
+        && !crate::static_rules::madness(cx, cx.cards(), z.object).is_empty()
+}
+
+/// The `index`th madness ability of the discarded `card` (`Origin::Madness`).
+fn madness_of(cx: &Cx, card: ObjectId, index: u8) -> Option<Madness> {
+    crate::static_rules::madness(cx, cx.cards(), card).get(index as usize).copied()
 }
 
 /// Flashback's, harmonize's or aftermath's replacement (CR 702.34a, 702.180a, 702.127a): "exile this card instead of putting it
@@ -1471,11 +1476,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     // The discarded card's own madness (CR 702.35a), ordered with the rest (CR 616.1). It is offered first, as the
     // order its owner almost always wants: declining the cast still puts the card into the graveyard, where the other
     // effects meet it again. A player or bot who takes the first offer keeps the madness.
+    // Of several madness abilities the owner chooses the one that exiles it, each an effect of its own.
     if let Proposal::ZoneChange(z) = proposal
-        && !applied.contains(&(z.object, 0, Origin::Madness))
         && madness_applies(cx, z)
     {
-        found.insert(0, Candidate { source: z.object, index: 0, origin: Origin::Madness });
+        let each = (0..crate::static_rules::madness(cx, cx.cards(), z.object).len()).map(|i| Candidate { source: z.object, index: i as u8, origin: Origin::Madness });
+        found.splice(0..0, each.filter(|c| !applied.contains(&(c.source, c.index, c.origin))));
     }
     // A spell's own replacements of its leaving the stack (CR 702.34a, 614.1a), ordered with the rest (CR 616.1): of the spell
     // itself, which is what the player ordering them is shown. Offered first, as the order its controller almost always wants.
@@ -1658,7 +1664,10 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
     match c.origin {
         Origin::Printed | Origin::Given(_) => static_replacement(cx, *c).hint,
         Origin::Granted(timestamp) => granted(cx, timestamp).map_or("", |(_, def)| def.hint),
-        Origin::Madness => MADNESS_HINT,
+        Origin::Madness => match madness_of(cx, c.source, c.index).and_then(|m| m.granter) {
+            Some((granter, i)) => cx.cards().get(granter).granted_madness[i as usize].text,
+            None => MADNESS_HINT,
+        },
         Origin::Commander => "put this commander into the command zone instead",
         Origin::Flashback => FLASHBACK_HINT,
         Origin::ExileInstead => match ExileInsteads::ALL.get(c.index as usize) {
@@ -2362,7 +2371,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             Origin::Madness => {
                 if let Proposal::ZoneChange(z) = proposal {
                     z.to = Zone::exile(z.to.player);
-                    z.madness = true;
+                    z.madness = madness_of(cx, source, index);
                 }
             }
             Origin::Commander => {
@@ -6764,7 +6773,7 @@ mod tests {
             reveal: false,
             shuffle: false,
             is_card: true,
-            madness: false,
+            madness: None,
             pays_characteristic: false,
             cycled: false,
             exiled_with: Some(linked),

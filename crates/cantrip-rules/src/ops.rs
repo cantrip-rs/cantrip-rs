@@ -160,7 +160,7 @@ struct Plan {
     to: Zone,
     requested_to: Zone,
     change: ZoneChange,
-    madness: bool,
+    madness: Option<Madness>,
     /// The object it arrives as anywhere else, and the counters a replacement gave it there (CR 122.6).
     new: Obj,
     last_known: LastKnown,
@@ -431,7 +431,7 @@ fn moving_proposal(cx: &Cx, mut m: Moving, reason: ZoneReason) -> (Moving, ZoneC
         reveal: false,
         shuffle: false,
         is_card: !old.token && !old.card_copy,
-        madness: false,
+        madness: None,
         pays_characteristic: m.pays_characteristic,
         cycled: m.cycled,
         exiled_with: None,
@@ -767,7 +767,7 @@ fn move_together_entering_moves(
         // Madness (CR 702.35a) exiled a discarded card in place of its graveyard, one of the replacements above: it was
         // still discarded, and the linked ability is queued below, once the exiled card exists - if no later effect sent
         // it on elsewhere, so that it was "exiled this way".
-        let madness = change.madness && to.is(ZoneKind::Exile);
+        let madness = change.madness.filter(|_| to.is(ZoneKind::Exile));
         // A merged permanent leaving the battlefield (CR 731.3): one permanent leaves, and each of its components goes to the
         // zone it goes to (CR 731.3d) - but a token one, whose components that are cards a replacement effect for cards alone
         // moves instead (CR 731.3e), judged as the move would be of a card. Where none does, they go as the permanent does.
@@ -1082,14 +1082,14 @@ fn move_together_entering_moves(
         if change.plotted && to.is(ZoneKind::Exile) {
             plots.push(new_id);
         }
-        if madness {
+        if let Some(madness) = madness {
             // "When you do" (CR 702.35a, 603.12): a reflexive trigger of the exiled card, its owner's.
             cx.st().trigger_push(PendingTrigger { chosen: None, cause: None, event_amount: None,
                 source: new_id,
                 ability: AbilityRef::madness(old.card),
                 controller: old.owner,
                 subject: Target::None,
-                data: [0; 2],
+                data: madness.data(),
                 members: cantrip_state::Span::default(),
                 count: None,
                 since: None,
@@ -1693,6 +1693,12 @@ pub(crate) fn hidden_shown_to_controller(cx: &mut Cx, permanent: ObjectId) {
 pub fn put_all_face_down_listed(cx: &mut Cx, under: &[(ObjectId, PlayerId)], values: CardId) -> R<Vec<Option<ObjectId>>> {
     debug_assert!(cx.card(values).face_down, "the characteristics of a face-down permanent");
     put_all_onto_battlefield_face_down_as(cx, under, values, false)
+}
+
+/// `put_all_face_down_listed`, the permanents entering tapped (CR 110.5b, 614.1).
+pub fn put_all_face_down_listed_tapped(cx: &mut Cx, under: &[(ObjectId, PlayerId)], values: CardId) -> R<Vec<Option<ObjectId>>> {
+    debug_assert!(cx.card(values).face_down, "the characteristics of a face-down permanent");
+    put_all_onto_battlefield_face_down_as(cx, under, values, true)
 }
 
 /// Puts an object onto the battlefield face down (CR 708.3; manifest, CR 701.40a; cloak, CR 701.58a): it is turned face

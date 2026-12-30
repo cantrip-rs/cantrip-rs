@@ -8,7 +8,7 @@
 
 use cantrip_state::*;
 
-use crate::card::{Asker, CounterTo};
+use crate::card::{Asker, CounterTo, Madness};
 use crate::event::{LossReason, Together};
 use crate::game::{Game, Query};
 
@@ -67,9 +67,10 @@ pub struct ZoneChange {
     pub shuffle: bool,
     /// It is a card, not a token or a copy of a spell (CR 108.2).
     pub is_card: bool,
-    /// Its own madness (CR 702.35a) has exiled it in place of the graveyard it was discarded to: the core's replacement,
-    /// ordered with the others (CR 616.1), whose linked "when this card is exiled this way" trigger follows the move.
-    pub madness: bool,
+    /// The madness ability (CR 702.35a), its own or one it was given, that has exiled it in place of the graveyard it was
+    /// discarded to: the core's replacement, ordered with the others (CR 616.1), whose linked "when this card is exiled this
+    /// way" trigger follows the move.
+    pub madness: Option<Madness>,
     /// The card is discarded to pay a cost that specifies a characteristic of it ("unless you discard a creature card", "you
     /// may discard a land card instead", "Discard a creature card:"; CR 118.12): set by the discard, never by a replacement.
     /// A card put into a hidden zone unrevealed has its characteristics undefined and can't pay such a cost (CR 701.9c), so

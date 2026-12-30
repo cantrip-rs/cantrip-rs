@@ -3464,6 +3464,48 @@ impl Miracle {
     }
 }
 
+/// A static ability of a permanent that gives cards madness (CR 702.35a): "each Vampire creature card you own that isn't on the
+/// battlefield has madness. The madness cost is equal to its mana cost" (Falkenrath Gorger). It functions while the permanent is
+/// on the battlefield and has its abilities (CR 113.6, 613.1f); the triggered ability of a card discarded with it is independent
+/// of the permanent (CR 113.7a, 607.5) and still offers the cast once that has left.
+#[derive(Clone, Copy)]
+pub struct GrantedMadness {
+    /// What the choice between several madness abilities calls this one (CR 616.1), worded with the permanent's name.
+    pub text: &'static str,
+    /// Whether the object has this madness ability where it is: asked of the granting permanent (`Asker`, its controller "you").
+    pub has: fn(&dyn Query, &Asker, ObjectId) -> bool,
+    /// Its madness cost. None is a cost based on the mana cost of a card that has none, which can't be paid (CR 118.6).
+    pub cost: fn(&dyn Query, CardId) -> Option<ManaCost>,
+}
+
+/// One madness ability a card has (CR 702.35a): its own (`granter` none) or one a permanent gives it, named by the granting
+/// card and the grant's index in its `granted_madness`, which is what the linked triggered ability carries (`StackItem::data`),
+/// since it is linked to that ability alone (CR 607.5).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Madness {
+    pub granter: Option<(CardId, u8)>,
+}
+
+impl Madness {
+    /// The linked triggered ability's data: 0 for the card's own madness, else the granting card's id plus one and the index.
+    pub fn data(&self) -> [u32; 2] {
+        self.granter.map_or([0; 2], |(card, i)| [card.0 as u32 + 1, i as u32])
+    }
+
+    /// The madness ability a linked triggered ability's data names.
+    pub fn of_data(data: [u32; 2]) -> Madness {
+        Madness { granter: data[0].checked_sub(1).map(|card| (CardId(card as u16), data[1] as u8)) }
+    }
+
+    /// Its cost for `card`; none for one that can't be paid (CR 118.6).
+    pub fn cost(&self, q: &dyn Query, card: CardId) -> Option<ManaCost> {
+        match self.granter {
+            None => q.card(card).madness,
+            Some((granter, i)) => q.card(granter).granted_madness.get(i as usize).and_then(|grant| (grant.cost)(q, card)),
+        }
+    }
+}
+
 /// A cost reduced by `less` generic mana (CR 118.7a): its generic mana comes off first, never below nothing, and colored mana
 /// never; what is left of the reduction is taken off what its monocolored hybrid symbols announced as {2} become, which the
 /// cost itself keeps (`ManaCost::less`), or off what an {X} in the cost adds once X is announced, which is given beside it and
@@ -5611,6 +5653,9 @@ pub struct CardDef {
     /// Miracle it gives cards in its controller's hand, while it is on the battlefield (CR 702.94a, 113.6): Lorehold, the
     /// Historian's "each instant and sorcery card in your hand has miracle {2}".
     pub granted_miracles: &'static [GrantedMiracle],
+    /// Madness it gives cards, while it is on the battlefield (CR 702.35a, 113.6): Falkenrath Gorger's "each Vampire creature
+    /// card you own that isn't on the battlefield has madness".
+    pub granted_madness: &'static [GrantedMadness],
     /// What it may do from an opening hand (CR 103.6a): begin the game on the battlefield.
     pub opening_hand: Option<OpeningHandAction>,
     /// What revealing it from an opening hand does (CR 103.6b): the Chancellors, Sphinx of Foresight.
@@ -6174,6 +6219,7 @@ impl CardDef {
         lasting_ways: &[],
         exile_casts: &[],
         granted_miracles: &[],
+        granted_madness: &[],
         opening_hand: None,
         opening_reveal: None,
         mulligan_time: None,
@@ -6722,6 +6768,7 @@ rule_lists! {
         DamageAsThoughUnblocked => |d| d.damage_as_though_unblocked.len(),
         FlashRules => |d| d.flash_rules.len(),
         SpellGains => |d| d.spell_gains.len(),
+        GrantedMadness => |d| d.granted_madness.len(),
         AbilityAlternatives => |d| d.ability_alternatives.len(),
         InstantActivation => |d| d.instant_activation.len(),
         BlockRequirements => |d| d.block_requirements.len() + d.blocks_each_combat.len(),
@@ -8822,7 +8869,8 @@ pub static ENCHANT_ABILITY: AbilityDef = AbilityDef::Static(StaticDef { text: "E
 
 /// Madness's linked triggered ability (CR 702.35a), the core's own: "when this card is exiled this way, its owner may
 /// cast it by paying [its madness cost] rather than its mana cost; if they don't, they put it into their graveyard."
-/// The card is the ability's source, in exile where the discard put it, and its cost is the card's `madness`.
+/// The card is the ability's source, in exile where the discard put it, and its cost is that of the madness ability that
+/// exiled it (`Madness::of_data`, CR 607.5): the card's own, or one a permanent gave it, though that has left since (CR 113.7a).
 pub static MADNESS_ABILITY: AbilityDef = AbilityDef::Triggered(TriggeredDef {
     text: "Madness: cast it for its madness cost or put it into your graveyard.",
     effect: madness_resolves,
@@ -8836,7 +8884,7 @@ fn madness_resolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !in_exile(g) {
         return Ok(());
     }
-    let cost = g.card(g.obj(card).card).madness;
+    let cost = Madness::of_data(item.data).cost(g, g.obj(card).card);
     // Nobody is asked about a card that could not be cast at all (a land, no legal target): it is simply not cast.
     if let Some(cost) = cost
         && g.could_cast_during_resolution(card)

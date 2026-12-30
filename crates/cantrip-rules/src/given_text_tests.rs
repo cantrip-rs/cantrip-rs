@@ -1237,6 +1237,7 @@ static RULES: CardDef = CardDef {
     }],
     exile_casts: &[ExileCast { allows: |q, me, _, _| hear(q, me.source, "exile cast", false), from: ZoneKind::Exile, lands: true, ..cantrip_mechanics::cast_from_your_graveyard::PERMISSION }],
     granted_miracles: &[GrantedMiracle { text: "", has: |q, me, _| hear(q, me.source, "miracle", false), cost: |_, _| None, less: 0 }],
+    granted_madness: &[GrantedMadness { text: "", has: |q, me, _| hear(q, me.source, "madness", false), cost: |_, _| None }],
     play_rules: &[
         PlayRule::LibraryTop,
         PlayRule::LibraryTopSpells(|q, me, _| hear(q, me.source, "library top", false), None),
@@ -1382,6 +1383,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::activates_as_though_haste(cx, YOU, creature);
         rules::instant_activation(cx, YOU, source, 0);
         rules::miracles(cx, cards, big);
+        rules::madness(cx, cards, big);
         crate::turn::can_block(cx, creature, walker, &[source]);
         crate::turn::can_block(cx, creature, flyer, &[source]);
         crate::turn::maximum_blockers(cx, creature, &[source]);
@@ -1435,7 +1437,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 79, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 80, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.

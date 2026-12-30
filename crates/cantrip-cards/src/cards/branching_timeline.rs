@@ -67,6 +67,7 @@ mod tests {
         fn goaders(&self, _: ObjectId) -> Vec<PlayerId> { unreachable!() }
         fn colorless_as_damage_source(&self, _: ObjectId, _: ColorSet) -> bool { unreachable!() }
         fn has_granted_way(&self, _: ObjectId) -> bool { unreachable!() }
+        fn has_madness(&self, _: ObjectId) -> bool { unreachable!() }
         fn has_given_flashback(&self, _: ObjectId) -> bool { unreachable!() }
         fn casting_for(&self, _: ObjectId, _: WayKind) -> bool { unreachable!() }
         fn state(&self) -> &GameState {

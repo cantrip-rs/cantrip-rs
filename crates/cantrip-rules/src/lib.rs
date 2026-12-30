@@ -3867,6 +3867,10 @@ impl Query for Game {
         permissions::has_granted_way(self, self.cards, card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        !static_rules::madness(self, self.cards, card).is_empty()
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         permissions::has_given_flashback(self, self.cards, card)
     }
@@ -3998,6 +4002,10 @@ impl Query for Cx<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         permissions::has_granted_way_as_cast(self, card, None).unwrap_or_else(|| permissions::has_granted_way(self, self.cards(), card))
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        !static_rules::madness(self, self.cards(), card).is_empty()
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
@@ -4779,6 +4787,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn put_all_onto_battlefield_face_down_as(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend> {
         ops::put_all_face_down_listed(self, objects, values).map_err(|_| Suspend)
+    }
+
+    fn put_all_onto_battlefield_face_down_as_tapped(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend> {
+        ops::put_all_face_down_listed_tapped(self, objects, values).map_err(|_| Suspend)
     }
 
     fn put_all_onto_battlefield_face_down(&mut self, objects: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Vec<Option<ObjectId>>, Suspend> {

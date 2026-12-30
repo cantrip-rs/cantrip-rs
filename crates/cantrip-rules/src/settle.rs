@@ -1969,6 +1969,10 @@ impl Query for BoardThen<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.q.has_given_flashback(card)
     }

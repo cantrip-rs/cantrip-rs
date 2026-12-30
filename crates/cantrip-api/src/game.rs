@@ -1575,6 +1575,10 @@ pub trait Query {
     /// What "with no abilities" asks besides the card's own text (`targets::has_no_abilities`).
     fn has_granted_way(&self, card: ObjectId) -> bool;
 
+    /// Whether `card` has madness where it is (CR 702.35a): its own (`CardDef::madness`), or one a permanent gives it
+    /// (`CardDef::granted_madness`: Falkenrath Gorger). "Whenever you discard a card, if it has madness" (Anje Falkenrath).
+    fn has_madness(&self, card: ObjectId) -> bool;
+
     /// Whether `card`, in a graveyard, has flashback an effect gives it there (CR 702.34a): a resolved spell's or ability's
     /// ("target instant or sorcery card in your graveyard gains flashback until end of turn", Snapcaster Mage;
     /// `PlayGrant::flashback`), or a permanent's ("each instant and sorcery card in your graveyard has flashback", Lier,
@@ -2880,6 +2884,8 @@ pub trait Game: Query {
     /// together, each of them what `values` lists. For each object, in the order given, the permanent it became, or None if it did not
     /// enter face down.
     fn put_all_onto_battlefield_face_down_as(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend>;
+    /// `put_all_onto_battlefield_face_down_as`, the permanents entering tapped (CR 110.5b, 614.1): Missy.
+    fn put_all_onto_battlefield_face_down_as_tapped(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend>;
     /// `put_onto_battlefield_face_down` for several objects at once (CR 110.2a): they enter together, so each sees the others
     /// enter (CR 603.6a). For each object, the permanent it became, or None if it did not enter face down.
     fn put_all_onto_battlefield_face_down(&mut self, objects: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Vec<Option<ObjectId>>, Suspend>;

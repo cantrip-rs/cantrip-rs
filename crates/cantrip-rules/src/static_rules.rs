@@ -1924,6 +1924,34 @@ pub fn miracles(q: &dyn Query, cards: &'static CardTable, card: ObjectId) -> Vec
     all
 }
 
+/// Every madness ability `card` has where it is (CR 702.35a): its own first, unless it has lost its abilities, then those the
+/// permanents on the battlefield give it (`CardDef::granted_madness`: Falkenrath Gorger). One given twice by the same text is
+/// listed once: which of the two exiles the card is no choice.
+pub fn madness(q: &dyn Query, cards: &CardTable, card: ObjectId) -> Vec<Madness> {
+    let mut all = Vec::new();
+    if q.card(q.obj(card).card).madness.is_some() && !q.lost_all_abilities(card) {
+        all.push(Madness { granter: None });
+    }
+    let s = q.state();
+    for id in crate::layers::rule_sources(cards, s, RuleList::GrantedMadness.bit(), true) {
+        for (granter, by) in cards.texts_linked(s, id) {
+            let grants = cards.get(granter).granted_madness;
+            // A permanent that has lost all its abilities gives nothing (CR 613.1f).
+            if grants.is_empty() || q.lost_all_abilities(id) {
+                continue;
+            }
+            let t = RuleText::of(q, id, granter, by);
+            for (i, grant) in grants.iter().enumerate() {
+                let given = Madness { granter: Some((granter, i as u8)) };
+                if !all.contains(&given) && (grant.has)(q, &t.asker(q, RuleList::GrantedMadness, i), card) {
+                    all.push(given);
+                }
+            }
+        }
+    }
+    all
+}
+
 /// Whether `player` can't draw `n` more cards right now (CR 121.2b, 121.3, 614.17, `Game::cant_draw`): "each player can't
 /// draw more than one card each turn" (`CardDef::cant_draw`: Spirit of the Labyrinth).
 pub fn cant_draw(q: &dyn Query, cards: &'static CardTable, player: PlayerId, n: u32) -> bool {

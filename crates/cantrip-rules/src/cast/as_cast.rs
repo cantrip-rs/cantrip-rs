@@ -301,6 +301,10 @@ impl Query for AsSpell<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.q.has_given_flashback(card)
     }
@@ -476,6 +480,10 @@ impl Query for WithWords<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
@@ -912,6 +920,10 @@ impl Query for AsFace<'_> {
         as_cast.unwrap_or_else(|| self.cx.has_granted_way(card))
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.cx.has_madness(card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.cx.has_given_flashback(card)
     }
@@ -1136,6 +1148,10 @@ impl Query for QueryAsFace<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.q.has_given_flashback(card)
     }
@@ -1285,6 +1301,10 @@ impl Query for WithX<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {

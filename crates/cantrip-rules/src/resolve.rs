@@ -589,6 +589,10 @@ impl Query for Given<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.q.has_given_flashback(card)
     }
@@ -785,6 +789,10 @@ impl Query for Reader<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         crate::permissions::has_granted_way(self, self.cards, card)
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        !crate::static_rules::madness(self, self.cards, card).is_empty()
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
