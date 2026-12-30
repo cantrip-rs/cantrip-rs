@@ -1,0 +1,78 @@
+# Leadership Vacuum on Bot2, who controls its own commander and, by Act of Treason, Bot1's Isamaru: each goes to its owner's command zone.
+# Bot1's other commander, which Bot2 doesn't control, stays, and so does Bot2's Memnite. Nothing died, so Bot1's Blood Artist does nothing.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 9; maximum 20
+Bot2: hand 6; maximum 20
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Gleemox x7
+Blood Artist
+Leadership Vacuum
+Island x30
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Act of Treason
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Hand.Blood Artist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Isamaru, Hound of Konda; Memnite; Raging Goblin
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Leadership Vacuum.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite
+Bot1.Command = Isamaru, Hound of Konda
+Bot2.Command = Raging Goblin
+Bot1.Battlefield.Kytheon, Hero of Akros.Power = 2
+Bot1.Hand.Count = 1
+Bot1.Life = 40
+Bot2.Life = 40
