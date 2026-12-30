@@ -1,0 +1,50 @@
+# Artificial Evolution, itself a noncreature spell, makes one Spirit; then with Spirit changed to Elf in Kykar's text
+# (CR 612.2) that Spirit can't be sacrificed, Llanowar Elves can, and the next token is an Elf.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Kykar, Wind's Fury
+Artificial Evolution
+Llanowar Elves
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kykar, Wind's Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kykar, Wind's Fury)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Elf)
+! Bot1.Battlefield.Kykar, Wind's Fury.Activate(Sacrifice: Spirit Token)
+Bot1.Battlefield.Kykar, Wind's Fury.Activate(Sacrifice: Llanowar Elves)
+? Bot1.Mana = {R}
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Elf Token.Keywords = Flying
+Bot1.Graveyard = Llanowar Elves; Artificial Evolution; Black Lotus

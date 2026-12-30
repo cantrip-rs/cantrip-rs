@@ -1,0 +1,11 @@
+{
+  "name": "Kykar, Wind's Fury",
+  "manaCost": "{1}{U}{R}{W}",
+  "type": "Legendary Creature — Bird Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast a noncreature spell, create a 1/1 white Spirit creature token with flying.\nSacrifice a Spirit: Add {R}.",
+  "keywords": [
+    "Flying"
+  ]
+}

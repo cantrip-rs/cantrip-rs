@@ -1,0 +1,57 @@
+# A noncreature spell gives Bot1 a 1/1 white flying Spirit, and sacrificing it adds {R} while Lightning Bolt is being
+# paid for (CR 605.3a), a mana ability that uses no stack. Casting the Bolt makes another Spirit.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Kykar, Wind's Fury
+Ornithopter
+Lightning Bolt
+Mountain
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kykar, Wind's Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+? Bot1.Battlefield.Spirit Token.Colors = White
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Kykar, Wind's Fury.Activate(Sacrifice: Spirit Token)
+? Stack.Count = 2
+? Bot1.Battlefield.Spirit Token = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Kykar, Wind's Fury.Power = 3
