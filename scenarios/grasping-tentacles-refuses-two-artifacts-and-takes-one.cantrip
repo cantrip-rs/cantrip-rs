@@ -1,0 +1,49 @@
+# Grasping Tentacles ({1}{U}{B} sorcery): "Target opponent mills eight cards. You may put an artifact card from that player's graveyard onto
+# the battlefield under your control." Bot2's library holds Mox Jet and Black Lotus among its first eight milled cards. Bot1 casts it on turn 5;
+# choosing both artifacts is refused (up to one, CR 608.2d), and Mox Jet alone is taken. Bot2: library 13 - 2 draws - 8 milled = 3;
+# graveyard 8 milled, Mox Jet taken: 7 (Black Lotus stays).
+
+[Bot1 Deck]
+Grasping Tentacles
+Island x3
+Swamp x3
+Island x10
+
+[Bot2 Deck]
+Island x9
+Mox Jet
+Black Lotus
+Island x9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Grasping Tentacles.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Jet; Black Lotus)
+Bot1.Choose(Mox Jet)
+
+[Expect]
+Bot2.Library.Count = 3
+Bot2.Graveyard.Count = 7
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Black Lotus = (absent)

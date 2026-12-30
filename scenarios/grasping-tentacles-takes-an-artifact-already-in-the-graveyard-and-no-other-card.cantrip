@@ -1,0 +1,40 @@
+# "An artifact card from that player's graveyard": Memnite was milled earlier by Tome Scour and can still be taken.
+# Grizzly Bears, no artifact, and Bot1's own Black Lotus are refused. Memnite enters under Bot1's control (CR 110.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Tome Scour
+Grasping Tentacles
+Island x10
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x4
+Mox Ruby
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grasping Tentacles.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard.Count = 12
+Bot2.Library.Count = 4
