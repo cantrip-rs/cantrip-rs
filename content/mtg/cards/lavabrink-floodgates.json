@@ -1,0 +1,6 @@
+{
+  "name": "Lavabrink Floodgates",
+  "manaCost": "{3}{R}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {R}{R}.\nAt the beginning of each player's upkeep, that player may put a doom counter on this artifact or remove a doom counter from it. Then if it has three or more doom counters on it, sacrifice this artifact. When you do, it deals 6 damage to each creature."
+}

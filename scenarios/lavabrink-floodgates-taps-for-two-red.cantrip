@@ -1,0 +1,27 @@
+# Lavabrink Floodgates: "{T}: Add {R}{R}." Bot1 casts the Floodgates on turn 1 (Mox Ruby and Black Lotus, Color: Red, pay {3}{R}), then
+# taps it for {R}{R} in the same main phase. The Floodgates is tapped and has no doom counter (no upkeep has happened yet).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Lavabrink Floodgates
+Mountain x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lavabrink Floodgates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lavabrink Floodgates.Activate
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Battlefield.Lavabrink Floodgates.Tapped = true
+Bot1.Battlefield.Lavabrink Floodgates.Counters.Doom = (absent)
