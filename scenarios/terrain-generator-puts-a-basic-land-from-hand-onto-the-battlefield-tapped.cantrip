@@ -1,0 +1,37 @@
+# Terrain Generator's {2}, {T} ability: Mox Emerald and Mox Jet pay the {2} while Terrain Generator taps itself. Bot1 chooses the one Forest in
+# hand (Island is also a basic land but is not chosen), and it enters tapped. The Forest was not played, so Bot1 still plays the Island this turn.
+
+[Bot1 Deck]
+Terrain Generator
+Mox Emerald
+Mox Jet
+Forest
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Terrain Generator.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Terrain Generator.Activate(Ability: {2})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Terrain Generator; Mox Emerald; Mox Jet; Forest; Island
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Terrain Generator.Tapped = true
+Bot1.Hand = Lightning Bolt; Lightning Bolt; Lightning Bolt
+Bot1.Mana =
