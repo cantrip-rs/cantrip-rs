@@ -40,6 +40,15 @@ pub fn opponents_with_three_or_more_poison_counters(q: &dyn Query, player: Playe
     q.state().opponents(player).filter(|&p| q.state().player(p).poison() >= 3).collect()
 }
 
+/// "Each opponent who has three or more poison counters loses N life." (CR 119.3, 101.4) as an effect: those who have
+/// three as this resolves (CR 608.2h), all at once. Phyrexian Atlas and Feed the Infection print it.
+pub fn corrupted_opponents_lose_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let losses: Vec<(PlayerId, i32)> =
+        opponents_with_three_or_more_poison_counters(g, item.controller).into_iter().map(|player| (player, N)).collect();
+    g.lose_life_together(&losses);
+    Ok(())
+}
+
 const MAY_SCRY_ONE: Question = Question::new("Scry", "scry 1?", "", "Scry 1", "Don't scry");
 
 /// "Each [of `players`] may scry 1" (`each_may_scry`). Eager Construct ("each player") and Myr Custodian ("each opponent") print it.
