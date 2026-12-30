@@ -1,0 +1,53 @@
+# Network Terminal costs {3}: Mox Pearl, Mox Ruby and Mox Jet pay it on turn 1 (pool empties in the same main phase).
+# On turn 3 the Terminal's ability costs {1} (paid from the lands) and taps Mox Pearl as the other untapped artifact: the Terminal
+# itself and the Mountain are no answers.
+# The draw is the ninth card (Swamp); Bot1 chooses Swamp to discard and keeps Island and Lightning Bolt.
+
+[Bot1 Deck]
+Network Terminal
+Mox Pearl
+Mox Ruby
+Mox Jet
+Forest
+Mountain
+Island
+Lightning Bolt
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Network Terminal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Network Terminal.Activate(Ability: {1})
+! Bot1.Choose(Network Terminal)
+! Bot1.Choose(Mountain)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Network Terminal.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Graveyard = Swamp
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Mana =
