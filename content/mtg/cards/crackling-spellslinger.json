@@ -1,0 +1,11 @@
+{
+  "name": "Crackling Spellslinger",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, if you cast it, the next instant or sorcery spell you cast this turn has storm. (When you cast that spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "keywords": [
+    "Flash"
+  ]
+}
