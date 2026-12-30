@@ -1680,17 +1680,18 @@ impl GameState {
         }
     }
 
-    /// Whether a permission's "for as long as you control" duration still holds (`Expiry::WhileControls`, CR 611.2b): its
-    /// holder controls that object, still the object it was (CR 400.7), on the battlefield (phased out is not, CR
-    /// 702.26f). Any other expiry holds as far as this goes.
+    /// Whether a permission's "for as long as" duration still holds (`Expiry::tracked`, CR 611.2b): that object, still the
+    /// object it was (CR 400.7), is on the battlefield (phased out is not, CR 702.26f), and under its holder's control if the
+    /// duration is "you control" (`Expiry::WhileControls`). Any other expiry holds as far as this goes.
     pub fn permission_lasts(&self, p: &PlayPermission) -> bool {
-        p.grant.expiry.controlled().is_none_or(|source| {
+        let expiry = p.grant.expiry;
+        expiry.tracked().is_none_or(|source| {
             let obj = self.obj(source);
-            obj.became.is_none() && obj.zone.is(ZoneKind::Battlefield) && obj.controller == p.player
+            obj.became.is_none() && obj.zone.is(ZoneKind::Battlefield) && (expiry.controlled().is_none() || obj.controller == p.player)
         })
     }
 
-    /// Ends each "for as long as you control" permission whose duration no longer holds (`permission_lasts`): for good,
+    /// Ends each "for as long as" permission whose duration no longer holds (`permission_lasts`): for good,
     /// whatever happens later (CR 611.2b). Free while there is none.
     pub fn end_lapsed_permissions(&mut self) {
         if self.permissions.iter().any(|p| !self.permission_lasts(p)) {

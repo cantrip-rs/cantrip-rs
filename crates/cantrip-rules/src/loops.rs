@@ -580,10 +580,11 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
     }
     s.permissions.len().hash(h);
     for p in &s.permissions {
-        // The object a "for as long as you control" or "until you exile another card with" permission is about, by where it
+        // The object a "for as long as you control", "for as long as [it] remains on the battlefield" or "until you exile another card with" permission is about, by where it
         // is, as every object is.
         let (source, expiry) = match p.grant.expiry {
             Expiry::WhileControls(id) => (Some(canon.id(id)), Expiry::WhileControls(ObjectId::NONE)),
+            Expiry::WhileOnBattlefield(id) => (Some(canon.id(id)), Expiry::WhileOnBattlefield(ObjectId::NONE)),
             Expiry::UntilAnotherExiledWith(id) => (Some(canon.id(id)), Expiry::UntilAnotherExiledWith(ObjectId::NONE)),
             expiry => (None, expiry),
         };

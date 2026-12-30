@@ -178,3 +178,35 @@ fn a_land_that_has_gone_is_not_played() {
     ops::leave_game(&mut cx, &[THEM], None);
     assert!(!land_playable(&mut cx, theirs), "left the game");
 }
+
+/// "For as long as [this permanent] remains on the battlefield" (`Expiry::WhileOnBattlefield`, CR 611.2b), as Intet, the Dreamer words
+/// it: another player's gaining control of it ends nothing; its leaving or phasing out does, and it never begins once it is gone.
+#[test]
+fn while_it_remains_on_the_battlefield_goes_on_under_any_controller_until_it_leaves() {
+    let remains = |spider| PlayGrant { expiry: Expiry::WhileOnBattlefield(spider), ..grant(spider) };
+    let (mut game, spider, land, spell) = game();
+    let mut cx = cx(&mut game);
+    for card in [land, spell] {
+        cantrip_api::Game::allow_play(&mut cx, card, YOU, remains(spider));
+    }
+    cantrip_api::Game::add_effect(&mut cx, spider, spider, EffectKind::Control(THEM), Duration::EndOfTurn);
+    crate::settle::state_based_actions_alone(&mut cx).unwrap();
+    assert_eq!(cx.s().obj(spider).controller, THEM);
+    assert!(land_playable(&mut cx, land));
+    assert!(permissions_for(&cx, spell, YOU).next().is_some());
+    ops::move_to(&mut cx, spider, Zone::graveyard(YOU));
+    assert!(!land_playable(&mut cx, land));
+    assert!(permissions_for(&cx, spell, YOU).next().is_none());
+    crate::settle::state_based_actions_alone(&mut cx).unwrap();
+    assert!(cx.s().permissions.is_empty());
+    cantrip_api::Game::allow_play(&mut cx, land, YOU, remains(spider));
+    assert!(!land_playable(&mut cx, land), "allowed once it has left");
+
+    let (mut game, spider, land, _) = self::game();
+    let mut cx = self::cx(&mut game);
+    cantrip_api::Game::allow_play(&mut cx, land, YOU, remains(spider));
+    assert!(land_playable(&mut cx, land));
+    phasing::phase_out(&mut cx, &[spider], None, false);
+    phasing::untap_step(&mut cx, YOU);
+    assert!(live(cx.s(), spider) && !land_playable(&mut cx, land), "phased out and in again");
+}
