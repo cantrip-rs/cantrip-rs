@@ -1,0 +1,60 @@
+# Three players: "each opponent's upkeep". Bot2 chooses combat phase and its Memnite with haste never attacks; Bot3 chooses draw step, and
+# its own combat goes on. Fatespinner's controller has a whole turn.
+
+[Bot1 Deck]
+Gleemox x4
+Fatespinner
+Concordant Crossroads
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Fatespinner.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Modes(combat phase)
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Step = Main2
+[T3 Bot3.Upkeep]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Modes(draw step)
+[T3 Bot3.Main1]
+? Bot3.Hand.Count = 7
+Bot3.Hand.Memnite.Cast
+[T3 Bot3.DeclareAttackers]
+Bot3.Attack(Memnite > Bot1)
+[T4 Bot1.Main1]
+? Bot1.Life = 19
+? Bot1.Hand.Count = 3
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
