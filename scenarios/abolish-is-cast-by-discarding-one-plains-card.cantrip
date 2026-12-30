@@ -1,0 +1,35 @@
+# Abolish: "You may discard a Plains card rather than pay this spell's mana cost" (CR 118.9). On turn 2 Bot1 holds Islands and no Plains card,
+# so that cost can't be paid. On turn 5 Bot1 holds a Savannah (a Plains by its land type, CR 205.3i) and a Plains, has only Islands in play,
+# and discards the Savannah alone: Mox Pearl is destroyed and the Plains stays in the hand. An Island can't be the card discarded.
+[Bot1 Deck]
+Abolish
+Island x6
+Savannah
+Plains
+Island x11
+[Bot2 Deck]
+Mox Pearl
+Forest x19
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Abolish.Cast(Bot2.Battlefield.Mox Pearl; Ability: You may discard; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Abolish.Cast(Bot2.Battlefield.Mox Pearl; Ability: You may discard)
+! Bot1.Choose(Island)
+Bot1.Choose(Savannah)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Bot2.Graveyard = Mox Pearl
+Bot1.Graveyard = Abolish; Savannah
+Bot1.Hand = Island; Island; Island; Island; Plains

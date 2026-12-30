@@ -1,0 +1,36 @@
+# Abolish cannot be cast with only green mana and no Plains to discard, so the cast is refused and Bot2's Mox Pearl survives (Oracle text: discard a Plains card rather than pay the mana cost).
+[Bot1 Deck]
+Abolish
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Bot2 Deck]
+Mox Pearl
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Abolish.Cast(Bot2.Battlefield.Mox Pearl; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Mox Pearl.Tapped = false
+Bot2.Graveyard.Count = 0
