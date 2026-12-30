@@ -1,0 +1,97 @@
+# Zopandrel doubles the power and toughness of each creature its controller has at each beginning of combat, Bot2's too: on turn 1
+# Memnite is 2/2 and Ornithopter 0/4, and on turn 2, Bot2's combat doubles them again, and not Bot2's own Memnite. On turn 3 Relentless
+# Assault gives a second combat, which doubles what the first left: 16/24. A Memnite cast after combat on turn 5 stays 1/1.
+# On turn 9 Disorient makes that Memnite -6/1 first, and doubling adds -6/+1: -12/2 (CR 701.10c). The activated ability is refused with
+# only one other creature, then paid with 4 life and two sacrificed creatures for an indestructible counter.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Ornithopter
+Memnite
+Zopandrel, Hunger Dominus
+Black Lotus
+Relentless Assault
+Memnite
+Disorient
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zopandrel, Hunger Dominus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Zopandrel, Hunger Dominus.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Zopandrel, Hunger Dominus.Power = 8
+? Bot1.Battlefield.Zopandrel, Hunger Dominus.Toughness = 12
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Zopandrel, Hunger Dominus.Power = 4
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Zopandrel, Hunger Dominus.Power = 8
+? Bot1.Battlefield.Zopandrel, Hunger Dominus.Toughness = 12
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Relentless Assault.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.EndCombat]
+? Bot1.Battlefield.Zopandrel, Hunger Dominus.Power = 16
+? Bot1.Battlefield.Zopandrel, Hunger Dominus.Toughness = 24
+[T5 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Power = 1
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disorient.Cast(Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Power = -6
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Memnite#2.Power = -12
+? Bot1.Battlefield.Memnite#2.Toughness = 2
+Bot1.Battlefield.Zopandrel, Hunger Dominus.Activate
+Bot1.Modes(1; 2)
+Bot1.Choose(Ornithopter; Memnite#1)
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 16
+Bot1.Battlefield.Zopandrel, Hunger Dominus.Counters.Indestructible = 1
+Bot1.Battlefield.Ornithopter = (absent)
