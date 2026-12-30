@@ -1,0 +1,28 @@
+# "{T}: Add {G}" (CR 605.1a): Ulvenwald Captive, cast on turn 1, is no longer summoning sick on turn 3, so tapping it adds
+# exactly one green mana to the pool.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Ulvenwald Captive
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulvenwald Captive.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ulvenwald Captive.Activate(Ability: {T})
+? Bot1.Mana = {G}
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ulvenwald Captive.Power = 1
+Bot1.Battlefield.Ulvenwald Captive.Toughness = 2
