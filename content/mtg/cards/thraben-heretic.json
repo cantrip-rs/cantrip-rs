@@ -1,0 +1,8 @@
+{
+  "name": "Thraben Heretic",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Exile target creature card from a graveyard."
+}

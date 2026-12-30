@@ -1,0 +1,41 @@
+# Thraben Heretic's {T} ability is refused the turn it enters (summoning sickness, CR 302.6, 602.5a): cast on turn 3, the same
+# turn's activation is refused although a creature card (Ornithopter) sits in Bot2's graveyard, and nothing is exiled.
+
+[Bot1 Deck]
+Thraben Heretic
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Heretic.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Thraben Heretic.Activate(Bot2.Graveyard.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Thraben Heretic.Power = 2

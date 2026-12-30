@@ -1,0 +1,44 @@
+# Thraben Heretic: "{T}: Exile target creature card from a graveyard." Bot2 casts Ornithopter and Lightning Bolts it, so the
+# Ornithopter (a creature card) is in its graveyard next to the Bolt. On turn 5 Bot1's Heretic (cast on turn 3, so no summoning
+# sickness) taps and exiles the Ornithopter; the Bolt is refused as a noncreature card (CR 115.1, 602.2).
+
+[Bot1 Deck]
+Thraben Heretic
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Heretic.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Thraben Heretic.Activate(Bot2.Graveyard.Lightning Bolt)
+Bot1.Battlefield.Thraben Heretic.Activate(Bot2.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Ornithopter
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Thraben Heretic.Power = 2
