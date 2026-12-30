@@ -1,0 +1,50 @@
+# Three players. X is 2, so Bot2, the target, chooses exactly two cards from its hand (CR 608.2c). Bot1 looks at those two, not at the
+# rest, and Bot3 sees none. Bot1 may cast one of them without paying its mana cost: Lightning Bolt, at Bot3, which goes to its owner's
+# graveyard. Divination stays in Bot2's hand.
+
+[Bot1 Deck]
+Gleemox x5
+Extract Brain
+Island x20
+
+[Bot2 Deck]
+Divination
+Lightning Bolt
+Wrath of God
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Extract Brain.Cast(Bot2; X: 2)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Divination; Lightning Bolt)
+? Bot1.Looked = Divination; Lightning Bolt
+? Bot3.Looked = (absent)
+? Bot1.Mana =
+! Bot1.Choose(Wrath of God)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot3.Life = 17
+Bot2.Hand = Divination; Island; Island; Island; Island; Wrath of God
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Extract Brain
