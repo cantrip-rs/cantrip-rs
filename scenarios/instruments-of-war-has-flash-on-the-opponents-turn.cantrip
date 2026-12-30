@@ -1,0 +1,38 @@
+# Instruments of War has flash (CR 702.8a): on Bot2's turn 2, with Bot2's Memnite on the stack, Bot1 pays {4} from Black Lotus (blue) and an
+# Island and casts it, and Construct is chosen. Bot1's Memnite, a Construct, becomes 2/2; Bot2's Memnite stays 1/1 (CR 205.3m, 613.4c).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Instruments of War
+Memnite
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Instruments of War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
