@@ -1,0 +1,56 @@
+# Primeval Protector costs {10}{G}, {1} less for each creature Bot2 controls. Bot2 casts two Memnites on turn 2, so nine Forests pay
+# {8}{G} on turn 17 and the Protector (10/10) enters. Its enters trigger puts a +1/+1 counter on Bot1's own Memnite (2/2).
+
+[Bot1 Deck]
+Memnite
+Forest x6
+Primeval Protector
+Forest x12
+
+[Bot2 Deck]
+Memnite x2
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T17 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Primeval Protector.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Primeval Protector.Power = 10
+Bot1.Battlefield.Primeval Protector.Types = Creature
+Bot1.Battlefield.Memnite.Power = 2
