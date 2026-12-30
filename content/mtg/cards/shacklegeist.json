@@ -1,0 +1,11 @@
+{
+  "name": "Shacklegeist",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.\nTap two untapped Spirits you control: Tap target creature you don't control.",
+  "keywords": [
+    "Flying"
+  ]
+}
