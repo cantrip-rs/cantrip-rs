@@ -1,0 +1,31 @@
+# Crypt Creeper with no card in any graveyard (Mox Jet stays on the battlefield; no spell is cast): the sacrifice ability has no
+# legal target at the battlefield Mox Jet, so it is refused (CR 602.2b) and the Creeper stays on the battlefield with two power.
+
+[Bot1 Deck]
+Mox Jet
+Crypt Creeper
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Crypt Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Crypt Creeper.Activate(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Crypt Creeper.Power = 2
