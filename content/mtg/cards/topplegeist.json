@@ -1,0 +1,11 @@
+{
+  "name": "Topplegeist",
+  "manaCost": "{W}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, tap target creature an opponent controls.\nDelirium — At the beginning of each opponent's upkeep, if there are four or more card types among cards in your graveyard, tap target creature that player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
