@@ -1,0 +1,41 @@
+# "{5}{G}{G}: Transform" needs no white. Seven sources (three Forests and four Moxen, no Mox Pearl) pay it on turn 5, and
+# the Captive is a Defender until then.
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Ulvenwald Captive
+Forest
+Forest
+Forest x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulvenwald Captive.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Ulvenwald Captive.Keywords = Defender
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Ulvenwald Captive.Activate(Ability: Transform)
+[T7 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Ulvenwald Abomination.Power = 4
+Bot1.Battlefield.Ulvenwald Abomination.Toughness = 6
+Bot1.Battlefield.Ulvenwald Captive = (absent)

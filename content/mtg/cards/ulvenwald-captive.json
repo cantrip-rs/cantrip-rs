@@ -1,0 +1,18 @@
+{
+  "name": "Ulvenwald Captive",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Werewolf Horror",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Defender\n{T}: Add {G}.\n{5}{G}{G}: Transform this creature.",
+  "keywords": [
+    "Defender"
+  ],
+  "backFace": {
+    "name": "Ulvenwald Abomination",
+    "type": "Creature — Eldrazi Werewolf",
+    "power": 4,
+    "toughness": 6,
+    "oracleText": "{T}: Add {C}{C}."
+  }
+}
