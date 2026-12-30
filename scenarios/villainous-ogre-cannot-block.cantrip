@@ -1,0 +1,70 @@
+# Villainous Ogre can't block (CR 509.1b): the attacking Merfolk Looter is refused a block by the Ogre, and Ammit Eternal (a Demon, not restricted) blocks and kills it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Villainous Ogre
+Ammit Eternal
+Lightning Bolt
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Merfolk Looter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Villainous Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ammit Eternal.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Merfolk Looter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Merfolk Looter > Bot1)
+! Bot1.Block(Villainous Ogre > Merfolk Looter)
+Bot1.Block(Ammit Eternal > Merfolk Looter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Merfolk Looter
+Bot1.Battlefield.Villainous Ogre.Tapped = false

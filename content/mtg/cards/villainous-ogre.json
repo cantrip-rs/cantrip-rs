@@ -1,0 +1,8 @@
+{
+  "name": "Villainous Ogre",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This creature can't block.\nAs long as you control a Demon, this creature has \"{B}: Regenerate this creature.\""
+}
