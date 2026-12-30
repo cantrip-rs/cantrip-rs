@@ -1,0 +1,50 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). Crop Sigil's
+# upkeep ability mills a card on turn 3 as Bot1 accepts. Its last ability returns up to one creature card and up to one land
+# card: Bot1 chooses no creature and returns the Forest it milled. The sacrificed Sigil goes to the graveyard, and
+# Ornithopter stays there.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Crop Sigil
+Island x2
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Crop Sigil.Cast
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 8
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Crop Sigil.Activate
+! Bot1.Target(Black Lotus)
+Bot1.Target()
+Bot1.Target(Forest)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 8
+Bot1.Graveyard.Forest = (absent)
+Bot1.Graveyard.Ornithopter.Power = 0
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl

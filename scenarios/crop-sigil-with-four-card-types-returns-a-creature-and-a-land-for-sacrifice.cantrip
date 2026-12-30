@@ -1,0 +1,64 @@
+# Crop Sigil (CR 602.2, 701.21a, 608.2b) with four card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune;
+# creature: Ornithopter; land: discarded Islands). Bot1 casts Crop Sigil on T3 and on T7 sacrifices it for {2}{G} to return the
+# Ornithopter and an Island to hand. Bot1 declines the upkeep mill on T5 and T7.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Forest
+Crop Sigil
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Crop Sigil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Decline
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Crop Sigil.Activate
+Bot1.Target(Bot1.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Island)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Crop Sigil = (absent)
+Bot1.Graveyard.Ornithopter = (absent)
+Bot1.Graveyard.Count = 5
