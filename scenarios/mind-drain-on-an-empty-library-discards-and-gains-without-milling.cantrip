@@ -1,0 +1,31 @@
+# "Mills a card": Mind Drain, cast on turn 1 off Black Lotus with Bot2 as its target. Bot2 has seven Islands and an empty library,
+# so the mill puts nothing into its graveyard (CR 701.17a). Bot2 discards two by its own choice and loses 1 life, then Bot1 gains
+# 1 life: Bot2 is at 19 with 5 cards in hand and 2 in its graveyard, and Bot1 is at 21.
+
+[Bot1 Deck]
+Black Lotus
+Mind Drain
+Swamp x5
+Forest
+Mountain
+Plains x2
+Swamp x10
+
+[Bot2 Deck]
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mind Drain.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island#1; Island#2)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot2.Library.Count = 0
