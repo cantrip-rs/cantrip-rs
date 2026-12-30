@@ -1531,7 +1531,7 @@ fn exile_linked(cx: &mut Cx, cards: &[ObjectId], by: Linked, until_leaves: bool,
     crate::given::linked(cx, by);
     // Only what is still the object it was is exiled (CR 400.7), so each new object is read with the zone it came from.
     let return_by = cx.acting_player();
-    let cards = live_ones(cx, cards);
+    let cards = exilable_ones(cx, cards);
     let from: Vec<Zone> = cards.iter().map(|&c| cx.s().obj(c).zone).collect();
     let moves: Vec<Moving> = cards.iter().map(|&c| Moving { face_down, ..Moving::to(c, Zone::exile(cx.s().obj(c).owner)) }).collect();
     let new = move_together(cx, &moves, ZoneReason::Exile);
@@ -1579,7 +1579,7 @@ pub fn encode(cx: &mut Cx, card: ObjectId, creature: ObjectId) -> Option<ObjectI
 /// may look at one, wherever it came from - its owner's hand and the battlefield included - until an instruction allows it (CR 406.3):
 /// `look_at`, `controller_may_look`, or its being foretold (CR 702.143a, `Game::allow_play`).
 pub fn exile_face_down(cx: &mut Cx, cards: &[ObjectId], by: Option<Linked>) -> Vec<ObjectId> {
-    let cards = &live_ones(cx, cards)[..];
+    let cards = &exilable_ones(cx, cards)[..];
     let new = match by {
         Some(by) => exile_linked(cx, cards, by, false, true),
         None => {
@@ -8125,6 +8125,26 @@ pub fn sacrificeable(cx: &Cx, player: PlayerId, id: ObjectId) -> bool {
         && !moves_already(cx, id)
         && !crate::static_rules::cant_be_sacrificed(cx, cx.cards(), id)
         && cx.effect_controller().is_none_or(|by| cantrip_api::may_cause(cx, by, player, cantrip_api::CauseKind::Sacrifice))
+        && !own_triggered_ability_cant_take(cx, player, id)
+}
+
+/// Whether a triggered ability `player` controls is resolving that can't cause them to sacrifice or exile the permanent `id`
+/// (CR 101.2, `static_rules::triggered_ability_cant_cause`: The Master, Multiplied). Only what is done by that player: a
+/// permanent an opponent sacrifices for it is not their controller's doing.
+pub(crate) fn own_triggered_ability_cant_take(cx: &Cx, player: PlayerId, id: ObjectId) -> bool {
+    cx.triggered_ability_controller() == Some(player) && crate::static_rules::triggered_ability_cant_cause(cx, cx.cards(), player, id)
+}
+
+/// Whether what is happening may exile `id` (CR 101.2): anything but a permanent the resolving triggered ability can't cause its
+/// controller to exile (`own_triggered_ability_cant_take`). An ability exiles by its controller's hand (CR 608.2c, 701.13a).
+pub(crate) fn exilable(cx: &Cx, id: ObjectId) -> bool {
+    cx.triggered_ability_controller()
+        .is_none_or(|by| !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) || !own_triggered_ability_cant_take(cx, by, id))
+}
+
+/// `live_ones`, for a verb that exiles them: those that may be exiled (`exilable`); the others stay.
+fn exilable_ones(cx: &Cx, ids: &[ObjectId]) -> Vec<ObjectId> {
+    live_ones(cx, ids).into_iter().filter(|&id| exilable(cx, id)).collect()
 }
 
 /// `player` sacrifices permanents (CR 701.21a), together, in the order given: each that is `sacrificeable` by them, so one
@@ -8170,7 +8190,7 @@ pub fn put_into_graveyard(cx: &mut Cx, ids: &[ObjectId]) -> Vec<ObjectId> {
 
 /// Exiles objects together, each to its owner's exile zone (CR 406.2).
 pub fn exile_all(cx: &mut Cx, ids: &[ObjectId]) -> Vec<ObjectId> {
-    let moves: Vec<Moving> = live_ones(cx, ids).into_iter().map(|id| Moving::to(id, Zone::exile(cx.s().obj(id).owner))).collect();
+    let moves: Vec<Moving> = exilable_ones(cx, ids).into_iter().map(|id| Moving::to(id, Zone::exile(cx.s().obj(id).owner))).collect();
     move_together(cx, &moves, ZoneReason::Exile)
 }
 

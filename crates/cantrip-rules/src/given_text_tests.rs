@@ -1279,6 +1279,7 @@ static RULES: CardDef = CardDef {
     cant_draw: &[|q, me, _, _| hear(q, me.source, "draw", false)],
     cant_venture: &[|q, me, _| hear(q, me.source, "venture", false)],
     sacrifice_bans: &[|q, me, _| hear(q, me.source, "sacrifice", false)],
+    triggered_cause_bans: &[|q, me, _, _| hear(q, me.source, "triggered cause", false)],
     regeneration_bans: &[|q, me, _| hear(q, me.source, "regeneration", false)],
     damage_by_toughness: &[|q, me, _| hear(q, me.source, "damage by toughness", false)],
     lethal_by_power: &[|q, me, _| hear(q, me.source, "lethal by power", false)],

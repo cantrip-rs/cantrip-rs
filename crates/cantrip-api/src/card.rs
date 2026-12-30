@@ -4608,6 +4608,12 @@ pub struct LifeForSymbol {
 /// granted, is `Keyword::CantBeSacrificed`; the core reads both (`Game::can_sacrifice`).
 pub type SacrificeBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that says triggered abilities can't cause a player to sacrifice or exile some permanents (CR 101.2, 603.1):
+/// asked of the player who controls the resolving triggered ability and of a permanent that ability would have that same
+/// player sacrifice or exile, true if it can't. The Master, Multiplied's "Triggered abilities you control can't cause you to
+/// sacrifice or exile creature tokens you control". Only the sacrifice or the exile fails: the rest of the ability is done.
+pub type TriggeredCauseBan = fn(&dyn Query, &Asker, PlayerId, ObjectId) -> bool;
+
 /// A static ability saying a permanent can't be regenerated (CR 101.2, 701.19b-c).
 /// The source's abilities must function, but losing the affected permanent's
 /// abilities does not end the prohibition. Bone Shaman grants such an ability;
@@ -5781,6 +5787,9 @@ pub struct CardDef {
     /// Its static abilities that say permanents can't be sacrificed (CR 101.2, 701.21a), while it is on the battlefield with
     /// its abilities: Assault Suit's "equipped creature ... can't be sacrificed". See `SacrificeBan`.
     pub sacrifice_bans: &'static [SacrificeBan],
+    /// Its static abilities that say triggered abilities can't cause a player to sacrifice or exile permanents (CR 101.2),
+    /// while it is on the battlefield with its abilities: The Master, Multiplied. See `TriggeredCauseBan`.
+    pub triggered_cause_bans: &'static [TriggeredCauseBan],
     /// Static rules that forbid regenerating a permanent (CR 701.19b-c).
     /// They do not prevent creating regeneration shields. See `RegenerationBan`.
     pub regeneration_bans: &'static [RegenerationBan],
@@ -6132,6 +6141,7 @@ impl CardDef {
         cost_bans: &[],
         life_for_symbols: &[],
         sacrifice_bans: &[],
+        triggered_cause_bans: &[],
         regeneration_bans: &[],
         face_up_bans: &[],
         suspect_bans: &[],
@@ -6627,6 +6637,7 @@ rule_lists! {
         TargetDemands => |d| d.target_demands.len(),
         TransformBans => |d| d.transform_bans.len(),
         SacrificeBans => |d| d.sacrifice_bans.len(),
+        TriggeredCauseBans => |d| d.triggered_cause_bans.len(),
         RegenerationBans => |d| d.regeneration_bans.len(),
         GrantedWays => |d| d.granted_ways.len(),
         ExileCasts => |d| d.exile_casts.len(),
