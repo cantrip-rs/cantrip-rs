@@ -2883,6 +2883,10 @@ pub enum EffectKind {
     /// object, which is only the source. When it ends, the legend rule applies at once to what they control (its ruling).
     /// The static abilities with these words (Mirror Box, Brothers Yamazaki's pair) are not built.
     NoLegendRule(PlayerId),
+    /// "For that player to ignore this effect until end of turn" (CR 116.2c, 611.2a): this player ignores what the static ability
+    /// of the effect's `source` says - that one object, not another of the same name - for as long as it lasts, which is until
+    /// the cleanup step (CR 514.2). The ability itself asks for it. Leonin Arbiter.
+    IgnoresEffect(PlayerId),
     /// "Artifact spells you cast this turn cost {1} less to cast" (CR 611.2c, 601.2f, 118.7): a cost change a resolved spell
     /// or ability made, which changes the total cost of the spells `player` casts for as long as it lasts, whether or not
     /// its source is still on the battlefield (CR 611.2a). It is the `index`th of the
@@ -3016,6 +3020,7 @@ impl EffectKind {
                 | EffectKind::ControlsPlayer(_)
                 | EffectKind::LandManaOnly { .. }
                 | EffectKind::NoLegendRule(_)
+                | EffectKind::IgnoresEffect(_)
                 | EffectKind::SpellCostChange { .. }
                 | EffectKind::SpellAlternative { .. }
                 | EffectKind::SpellGain { .. }

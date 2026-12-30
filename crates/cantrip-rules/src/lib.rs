@@ -526,6 +526,8 @@ mod crewed_tests;
 #[cfg(test)]
 mod cycled_tests;
 #[cfg(test)]
+mod any_player_action_tests;
+#[cfg(test)]
 mod control_look_back_tests;
 #[cfg(test)]
 mod hideaway_look_tests;

@@ -1105,11 +1105,15 @@ fn describe_way(cards: &'static CardTable, state: &GameState, log: &[Record], op
                 EffectKind::PlayerSpecialAction { ability, .. } if e.source == source => Some(cards.ability(ability).text()),
                 _ => None,
             })
-            // Else a plot action a rule gives the card on top of its owner's library: the one `own_special_actions` numbers so.
+            // Else one no effect gives (a plot action for the card on top of its owner's library, a permanent's action for any
+            // player): the one `own_special_actions` numbers so, for its source's owner first.
             .or_else(|| {
                 let reader = crate::resolve::Reader { cards, state, events: log };
-                let own = own_special_actions(&reader, cards, state.obj(source).owner);
-                own.get(usize::from(option.index - PLAYER_SPECIAL_ACTION)).filter(|a| a.source == source).map(|a| cards.ability(a.ability).text())
+                let owner = state.obj(source).owner;
+                std::iter::once(owner).chain(state.seats()).find_map(|player| {
+                    let own = own_special_actions(&reader, cards, player);
+                    own.get(usize::from(option.index - PLAYER_SPECIAL_ACTION)).filter(|a| a.source == source).map(|a| cards.ability(a.ability).text())
+                })
             })
             .unwrap_or(""),
         ActionKind::ActivateAbility => {

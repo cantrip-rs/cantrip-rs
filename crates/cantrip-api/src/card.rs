@@ -4314,6 +4314,18 @@ pub type UnredirectableRule = fn(&dyn Query, &Asker, ObjectId, Target, bool) -> 
 /// is a layer 6 static granting `Keyword::CantBeCountered`, as a spell's own "can't be countered" is).
 pub type UncounterableAbilityRule = fn(&dyn Query, &Asker, &StackItem) -> bool;
 
+/// An action a permanent lets any player take any time they have priority (CR 116.2c), whoever controls the permanent: "any
+/// player may pay {2} for that player to ignore this effect until end of turn" (Leonin Arbiter). A special action, paid for by
+/// the player who takes it and done at once with no stack (CR 116.1).
+#[derive(Clone, Copy)]
+pub struct AnyPlayerAction {
+    /// What is paid and done: the index of a `special_action` ability of the card's `delayed` list, whose controller, as its
+    /// effect is done, is the player taking it.
+    pub ability: u8,
+    /// Whether this player may take it now.
+    pub offered: fn(&dyn Query, &Asker, PlayerId) -> bool,
+}
+
 /// A static ability that says some unspent mana is not lost as steps and phases end (CR 106.4, 500.5): true for the mana
 /// of one type in a player's pool. "You don't lose unspent red mana as steps and phases end" (Electro, Assaulting Battery),
 /// "... green mana ..." (Omnath, Locus of Mana), "Players don't lose unspent mana ..." (Upwelling).
@@ -5814,6 +5826,9 @@ pub struct CardDef {
     pub turn_begin: &'static [TurnBeginRule],
     /// Its replacements of its controller's draw step beginning (CR 614.10).
     pub step_begin: &'static [StepBeginRule],
+    /// Its actions any player may take any time they have priority (CR 116.2c), while it is on the battlefield with its
+    /// abilities.
+    pub any_player_actions: &'static [AnyPlayerAction],
     /// The conditions of the "for as long as" durations its spells and abilities give their effects (CR 611.2b), which a
     /// `Duration::AsLongAs` names by index.
     pub lasting: &'static [Lasting],
@@ -6074,6 +6089,7 @@ impl CardDef {
         exiles_found: &[],
         turn_begin: &[],
         step_begin: &[],
+        any_player_actions: &[],
         lasting: &[],
         may_not_untap: false,
         untap_in_others_untap_steps: &[],
@@ -6515,6 +6531,7 @@ rule_lists! {
         RollModifiers => |d| d.roll_modifiers.len(),
         CounterBans => |d| d.counter_bans.len(),
         CounterRemovalBans => |d| d.counter_removal_bans.len(),
+        AnyPlayerActions => |d| d.any_player_actions.len(),
         PlayerCounterBans => |d| d.player_counter_bans.len(),
         CostBans => |d| d.cost_bans.len(),
         UntapBans => |d| d.untap_bans.len(),

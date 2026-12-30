@@ -1253,6 +1253,7 @@ static RULES: CardDef = CardDef {
     blocker_limits: &[|q, source, _| hear(q, source, "blocker limit", None)],
     blocker_minimums: &[|q, source, _| hear(q, source, "blocker minimum", None)],
     counter_removal_bans: &[|q, me, _, _, _| hear(q, me.source, "counter removal", false)],
+    any_player_actions: &[AnyPlayerAction { ability: 0, offered: |q, me, _| hear(q, me.source, "any player's action", false) }],
     block_requirements: &[|q, source, _, _| hear(q, source, "block requirement", false)],
     blocks_each_combat: &[|q, source, _| hear(q, source, "blocks each combat", false)],
     must_be_blocked: &[|q, source, _| hear(q, source, "must be blocked", false)],
@@ -1430,7 +1431,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 76, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 77, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.

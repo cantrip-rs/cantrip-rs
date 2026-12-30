@@ -1808,6 +1808,25 @@ pub fn doesnt_lose(q: &dyn Query, cards: &'static CardTable, player: PlayerId, r
         || any_given_game_end(q, cards, |end, q, asker| (end.loses)(q, asker, player, reason))
 }
 
+/// The actions permanents let `player` take any time they have priority, whoever controls them (CR 116.2c,
+/// `CardDef::any_player_actions`), in the battlefield's order: each permanent and the ability its text gives them. One that has
+/// lost its abilities gives none (CR 613.1f).
+pub fn any_player_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -> Vec<(ObjectId, AbilityRef)> {
+    let mut all = Vec::new();
+    for id in crate::layers::rule_sources(cards, q.state(), RuleList::AnyPlayerActions.bit(), false) {
+        for (card, by) in cards.texts_linked(q.state(), id) {
+            let actions = cards.get(card).any_player_actions;
+            if actions.is_empty() || q.lost_all_abilities(id) {
+                continue;
+            }
+            let t = RuleText::of(q, id, card, by);
+            let offered = actions.iter().enumerate().filter(|(k, action)| (action.offered)(q, &t.asker(q, RuleList::AnyPlayerActions, *k), player));
+            all.extend(offered.map(|(_, action)| (id, AbilityRef::delayed(card, action.ability))));
+        }
+    }
+    all
+}
+
 /// Every miracle ability a card in its owner's hand has (CR 702.94a): its own first, then those the permanents on the
 /// battlefield give it (`CardDef::granted_miracles`: Lorehold, the Historian), in the battlefield's order, each rules text of
 /// a merged permanent's included (CR 702.140e), each named by the card it is printed on.
