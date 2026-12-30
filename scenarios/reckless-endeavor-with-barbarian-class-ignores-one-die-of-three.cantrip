@@ -41,7 +41,7 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Red)
 Bot1.Hand.Reckless Endeavor.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Modes(Deal damage equal to the lower result)
+Bot1.Modes(result 3)
 ? Stack.Count = 0
 
 [Expect]

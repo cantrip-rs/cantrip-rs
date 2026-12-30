@@ -382,6 +382,20 @@ pub fn one_of(g: &mut dyn Game, player: PlayerId, source: ObjectId, mut modes: V
     one_of_captured(g, player, source, modes)
 }
 
+/// "Roll two d[`sides`] and choose one result" (CR 706.2, 608.2d): the chosen result, then the other one. They are the results after every
+/// modifier, below zero ones too, and two equal ones leave nothing to choose. None if no two dice were rolled. Grave Endeavor, Reckless
+/// Endeavor, Valiant Endeavor and Wild Endeavor print it.
+pub fn one_result_of_two_dice(g: &mut dyn Game, item: &StackItem, sides: u32) -> Result<Option<[i32; 2]>, Suspend> {
+    let rolls = g.roll_dice(item.controller, sides, 2);
+    let &[first, second] = &rolls[..] else { return Ok(None) };
+    let (first, second) = (first.result, second.result);
+    if first == second {
+        return Ok(Some([first, second]));
+    }
+    let labels = [first, second].map(|result| Label::DieResult { result, cost: None }).to_vec();
+    Ok(Some(if one_of(g, item.controller, item.object, labels)? == 0 { [first, second] } else { [second, first] }))
+}
+
 /// "Choose a counter on [a permanent]" (CR 122.1, 608.2d) as the ability resolves: one of `kinds`, chosen by the ability's controller; not
 /// asked when there is only one, and none when there is no counter to choose. Aven Courier and Ichormoon Gauntlet print it.
 pub fn counter_kind(g: &mut dyn Game, item: &StackItem, kinds: &[CounterKind]) -> Result<Option<CounterKind>, Suspend> {
