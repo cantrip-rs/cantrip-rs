@@ -1,0 +1,49 @@
+# Sleep: "Tap all creatures target player controls. Those creatures don't untap during that player's next untap step." Bot2's
+# Memnite is tapped, and Raging Goblin, tapped since it attacked, is one of "those creatures" too: neither untaps on turn 4 (CR
+# 502.3), and both do on turn 6. Ornithopter, which entered on turn 4, was not affected, nor were Mox Ruby or Bot1's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sleep
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleep.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+? Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot2.Hand.Ornithopter.Cast
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Raging Goblin.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false
