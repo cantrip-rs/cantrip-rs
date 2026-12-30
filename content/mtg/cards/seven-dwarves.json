@@ -1,0 +1,8 @@
+{
+  "name": "Seven Dwarves",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dwarf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This creature gets +1/+1 for each other creature named Seven Dwarves you control.\nA deck can have up to seven cards named Seven Dwarves."
+}
