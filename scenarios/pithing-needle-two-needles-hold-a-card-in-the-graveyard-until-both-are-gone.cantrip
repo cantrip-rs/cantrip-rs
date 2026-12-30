@@ -1,0 +1,73 @@
+# The ruling of 2005-06-01: a Needle naming Eternal Dragon stops its ability in the graveyard. Two Needles name it. Bot1, with the mana
+# there in its upkeep, can't return the Dragon with both on the battlefield nor with one, and can once Disenchant has destroyed the second
+# too.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Eternal Dragon
+Pithing Needle
+Pithing Needle
+Careful Study
+Black Lotus
+Island
+Sol Ring
+Disenchant
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Pithing Needle.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Eternal Dragon)
+Bot1.Hand.Pithing Needle.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Eternal Dragon)
+Bot1.Hand.Careful Study.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Eternal Dragon; Island)
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Graveyard.Eternal Dragon.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Pithing Needle#1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+! Bot1.Graveyard.Eternal Dragon.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Pithing Needle; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Eternal Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Eternal Dragon.Power = 5
+Stack.Count = 0

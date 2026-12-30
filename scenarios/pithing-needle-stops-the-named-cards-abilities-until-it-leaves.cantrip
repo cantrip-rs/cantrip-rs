@@ -1,0 +1,56 @@
+# CR 602.5, 614.12a, 201.4. Pithing Needle names Prodigal Sorcerer: neither player's Sorcerer can ping. Once Bot2 destroys the
+# Needle with Disenchant, Bot1's Sorcerer pings again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Pithing Needle
+Prodigal Sorcerer
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Prodigal Sorcerer
+Disenchant
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pithing Needle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Prodigal Sorcerer)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Pithing Needle)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Pithing Needle = (absent)

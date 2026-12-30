@@ -1,0 +1,57 @@
+# CR 602.5, 605.1a, 702.29a, 606.3. Three Needles name Krosan Tusker, Jace Beleren and Llanowar Elves: the Tusker can't be cycled
+# from hand and Jace's loyalty abilities can't be activated, but the Elves' mana ability, which pays for Grizzly Bears, still can.
+
+[Bot1 Deck]
+Pithing Needle
+Pithing Needle
+Pithing Needle
+Black Lotus
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Jace Beleren
+Grizzly Bears
+Krosan Tusker
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Pithing Needle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Krosan Tusker)
+Bot1.Hand.Pithing Needle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Jace Beleren)
+Bot1.Hand.Pithing Needle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Llanowar Elves)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jace Beleren.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T7 Bot1.Main1]
+! Bot1.Hand.Krosan Tusker.Activate
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Colors = Green
+Bot1.Hand.Krosan Tusker.Colors = Green
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
