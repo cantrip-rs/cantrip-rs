@@ -1,0 +1,39 @@
+# Azorius Guildgate and Basilisk Gate are two Gates when Plaza of Harmony enters: Bot1 gains 3 life. Its last ability
+# offers white, blue and the Basilisk Gate's colorless, with both Gates tapped (the ruling). The middle ability just
+# makes {C}.
+
+[Bot1 Deck]
+Azorius Guildgate
+Basilisk Gate
+Plaza of Harmony
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Basilisk Gate.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Azorius Guildgate.Activate(Color: Blue)
+Bot1.Battlefield.Basilisk Gate.Activate
+? Bot1.Mana = {U}{C}
+Bot1.Hand.Plaza of Harmony.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T7 Bot1.Main1]
+Bot1.Battlefield.Azorius Guildgate.Activate(Color: White)
+Bot1.Battlefield.Basilisk Gate.Activate
+Bot1.Battlefield.Plaza of Harmony.Activate(Ability: any type)
+Bot1.Modes(U)
+? Bot1.Mana = {W}{U}{C}
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plaza of Harmony.Activate(Ability: Add {C})
+
+[Expect]
+Turn = 9
+Bot1.Life = 23
+Bot1.Mana = {C}
