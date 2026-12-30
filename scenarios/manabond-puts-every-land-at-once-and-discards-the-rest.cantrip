@@ -1,0 +1,58 @@
+# Manabond at Bot1's end step: declined on turn 1 (the hand stays). On turn 3 accepted: the three lands enter together, so Glacial
+# Fortress finds no Island there before it and enters tapped, none as a land play, and the rest of the hand is discarded. Bot2's
+# end step triggers nothing. On turn 5 the hand is one Memnite and no land: accepted, it is discarded. On turn 7, after Bot1 casts
+# the Memnite it drew, the empty hand is accepted all the same: nothing moves.
+[Bot1 Deck]
+Mox Emerald
+Manabond
+Island
+Glacial Fortress
+Grizzly Bears
+Memnite
+Memnite
+Island
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Manabond.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Decline
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield = Manabond; Mox Emerald
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Accept
+? Bot1.Battlefield = Glacial Fortress; Island; Island; Manabond; Mox Emerald
+? Bot1.Battlefield.Glacial Fortress.Tapped = true
+? Bot1.Battlefield.Island#1.Tapped = false
+? Bot1.Hand.Count = 0
+[T5 Bot1.End]
+? Bot1.Hand = Memnite
+Bot1.Accept
+? Bot1.Hand.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Hand.Count = 0
+Bot1.Revealed = Glacial Fortress; Grizzly Bears; Island; Island; Memnite; Memnite; Memnite
+Bot1.Battlefield = Glacial Fortress; Island; Island; Manabond; Memnite; Mox Emerald
+Bot1.Graveyard = Memnite; Memnite; Memnite; Grizzly Bears
