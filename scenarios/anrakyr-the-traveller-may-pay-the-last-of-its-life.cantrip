@@ -1,0 +1,31 @@
+# At 4 life Bot1 may pay all of it for Juggernaut (CR 119.4), and loses the game.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Anrakyr the Traveller
+Juggernaut
+Island x3
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Anrakyr the Traveller.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Anrakyr the Traveller > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Juggernaut)
+
+[Expect]
+Bot1.Life = 0
+Bot1.LostTo = Life

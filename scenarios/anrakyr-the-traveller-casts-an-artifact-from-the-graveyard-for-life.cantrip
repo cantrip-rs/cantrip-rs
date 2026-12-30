@@ -1,0 +1,39 @@
+# The same from the graveyard: Entomb put Juggernaut there. The attack goes on: Anrakyr deals 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Anrakyr the Traveller
+Mox Jet
+Entomb
+Island x2
+Island
+Juggernaut
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Anrakyr the Traveller.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Juggernaut)
+[T3 Bot1.Main1]
+Bot1.Attack(Anrakyr the Traveller > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Juggernaut)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Juggernaut.Power = 5
+Bot1.Life = 16
+Bot2.Life = 16
