@@ -1,0 +1,34 @@
+# Halimar Excavator ({1}{U} 1/3 Ally): "Whenever this creature or another Ally you control enters, target player mills X cards, where X is the number of Allies you control."
+# Bot1 casts it alone on turn 3 with two Islands. It is the only Ally, so the trigger targets Bot2 and mills one (library 12 -> 11, graveyard 1).
+
+[Bot1 Deck]
+Halimar Excavator
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Halimar Excavator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 11
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Halimar Excavator.Power = 1
+Bot1.Battlefield.Halimar Excavator.Toughness = 3

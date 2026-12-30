@@ -1,0 +1,47 @@
+# "Whenever this creature or another Ally you control enters ... where X is the number of Allies you control":
+# Artificial Evolution changes Ally to Goblin in the Excavator's text and on its type line (CR 612.2). Mons's Goblin
+# Raiders entering then triggers it, and the two Goblins, the Excavator and the Raiders, make Bot2 mill two more cards
+# after the one of the Excavator's own arrival.
+
+[Bot1 Deck]
+Black Lotus
+Halimar Excavator
+Artificial Evolution
+Mox Ruby
+Mons's Goblin Raiders
+Island x10
+
+[Bot2 Deck]
+Island x7
+Forest
+Plains
+Swamp
+Island x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Halimar Excavator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Forest
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Halimar Excavator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ally)
+Bot1.Modes(Goblin)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Swamp; Plains; Forest
+Bot1.Battlefield.Halimar Excavator.Power = 1
