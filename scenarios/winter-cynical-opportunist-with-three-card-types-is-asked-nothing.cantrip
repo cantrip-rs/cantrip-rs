@@ -1,0 +1,42 @@
+# Winter, Cynical Opportunist with three card types in Bot1's graveyard (artifact, land, sorcery): at the end step there is
+# no way to exile four card types, so Bot1 is asked nothing and the ability resolves with nothing exiled (CR 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Island x5
+Mox Emerald
+Mox Jet
+Mox Pearl
+Swamp
+Winter, Cynical Opportunist
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Winter, Cynical Opportunist.Cast
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard.Count = 7

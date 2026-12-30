@@ -1,0 +1,63 @@
+# Winter, Cynical Opportunist: at Bot1's end step on turn 1 its graveyard holds four card types: artifact, creature, land and
+# sorcery. Black Lotus, the Wheel and the Ornithopter have three among them: that choice exiles nothing, and Bot1 is asked
+# again (CR 118.3, 734.1). Bot1 exiles more cards than it has to, two Islands. Then it puts one permanent card from among
+# them onto the battlefield (CR 122.6): Wheel of Fortune, a sorcery, is refused. On turn 2 Bot2 bolts the Ornithopter: with a
+# finality counter it is exiled instead of dying (CR 122.1h).
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Emerald
+Mox Jet
+Mox Pearl
+Swamp
+Winter, Cynical Opportunist
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x7
+Mox Ruby
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Winter, Cynical Opportunist.Cast
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Black Lotus; Wheel of Fortune; Ornithopter)
+? Exile.Count = 0
+Bot1.PayCost
+Bot1.Choose(Black Lotus; Wheel of Fortune; Ornithopter; Island; Island)
+! Bot1.Choose(Wheel of Fortune)
+Bot1.Choose(Ornithopter)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Counters.Finality = 1
+? Bot1.Battlefield.Ornithopter.Tapped = false
+? Exile = Black Lotus; Wheel of Fortune; Island; Island
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+[T2 Bot2.Main2]
+
+[Expect]
+Exile = Black Lotus; Wheel of Fortune; Island; Island; Ornithopter
+Bot1.Graveyard = Island; Island
+Bot1.Battlefield.Ornithopter = (absent)

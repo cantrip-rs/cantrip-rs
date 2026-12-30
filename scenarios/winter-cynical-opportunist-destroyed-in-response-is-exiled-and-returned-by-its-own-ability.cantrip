@@ -1,0 +1,56 @@
+# Bot1's graveyard holds three card types: artifact, land and sorcery. On turn 3 Bot2 destroys Winter, Cynical Opportunist
+# with Murder while its end step ability is on the stack. The ability resolves all the same (CR 113.7a), and Winter, now a
+# creature card in the graveyard, is the fourth type: the text does not say "other cards". Bot1 exiles it with three more and
+# puts it back onto the battlefield with a finality counter.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Island x5
+Mox Emerald
+Mox Jet
+Mox Pearl
+Swamp
+Winter, Cynical Opportunist
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x7
+Black Lotus
+Murder
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Winter, Cynical Opportunist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Winter, Cynical Opportunist)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Black Lotus; Wheel of Fortune; Island; Winter, Cynical Opportunist)
+Bot1.Choose(Winter, Cynical Opportunist)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Winter, Cynical Opportunist.Counters.Finality = 1
+Exile = Black Lotus; Wheel of Fortune; Island
