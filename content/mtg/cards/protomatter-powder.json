@@ -1,0 +1,6 @@
+{
+  "name": "Protomatter Powder",
+  "manaCost": "{2}{U}",
+  "type": "Artifact",
+  "oracleText": "{4}{W}, {T}, Sacrifice this artifact: Return target artifact card from your graveyard to the battlefield."
+}

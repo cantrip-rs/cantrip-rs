@@ -1,0 +1,52 @@
+# Protomatter Powder: "artifact card" and "from your graveyard". The board is the same as the accepted scenario, but on turn 5 Bot1 taps
+# nothing first: the Powder is refused at Bot2's Memnite (artifact, other player's graveyard) and at Bot1's Lightning Bolt (in its own
+# graveyard, but not an artifact). The Powder stays on the battlefield and all five sources stay untapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Protomatter Powder
+Memnite
+Plains
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Protomatter Powder.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Protomatter Powder.Activate(Bot2.Graveyard.Memnite)
+! Bot1.Battlefield.Protomatter Powder.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Protomatter Powder.Tapped = false
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2
