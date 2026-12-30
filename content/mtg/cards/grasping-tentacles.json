@@ -1,0 +1,6 @@
+{
+  "name": "Grasping Tentacles",
+  "manaCost": "{1}{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent mills eight cards. You may put an artifact card from that player's graveyard onto the battlefield under your control."
+}

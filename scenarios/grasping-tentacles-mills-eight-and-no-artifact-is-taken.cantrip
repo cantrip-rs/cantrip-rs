@@ -1,0 +1,44 @@
+# Grasping Tentacles: the same setup as the other Tentacles scenario, but Bot1 takes no artifact ("you may"). Bot2 still mills eight
+# (library 3, graveyard 8), and Mox Jet stays in Bot2's graveyard.
+
+[Bot1 Deck]
+Grasping Tentacles
+Island x3
+Swamp x3
+Island x10
+
+[Bot2 Deck]
+Island x9
+Mox Jet
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Grasping Tentacles.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot2.Library.Count = 3
+Bot2.Graveyard.Count = 8
+Bot1.Battlefield.Mox Jet = (absent)
