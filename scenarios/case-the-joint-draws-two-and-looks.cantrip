@@ -1,0 +1,26 @@
+# Case the Joint: "Draw two cards, then look at the top card of each player's library." On turn 1 Mox Sapphire and Black Lotus
+# (Blue) pay {3}{U}; Bot1 draws two (Library 13 to 11), and the look moves no card: Bot2's library stays at 13.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Case the Joint
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Case the Joint.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Case the Joint; Black Lotus
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 11
+Bot2.Library.Count = 13

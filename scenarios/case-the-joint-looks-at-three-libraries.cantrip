@@ -1,0 +1,46 @@
+# Case the Joint in a three-player game: Bot1 looks at the top card of all three libraries, its own Mountain, Bot2's Memnite and
+# Bot3's Ornithopter. Bot1 drew the Plains for its turn, then Forest and Swamp from the spell.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Case the Joint
+Island
+Island
+Plains
+Forest
+Swamp
+Mountain
+Island x6
+
+[Bot2 Deck]
+Island x7
+Memnite
+Plains x8
+
+[Bot3 Deck]
+Island x7
+Ornithopter
+Plains x8
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Case the Joint.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Looked = Mountain; Memnite; Ornithopter
+Bot1.Library.Count = 7
+Bot2.Library.Count = 9
+Bot3.Library.Count = 9
