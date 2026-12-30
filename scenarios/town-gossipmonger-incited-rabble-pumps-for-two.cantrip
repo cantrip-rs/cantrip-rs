@@ -1,0 +1,40 @@
+# "{2}: This creature gets +1/+0 until end of turn" (CR 613.4c) on the back face, Incited Rabble. Turn 3 Bot1 transforms Town Gossipmonger
+# by tapping itself and Memnite, then pays {2} from two Plains. The 2/3 Rabble is a 3/3 for the turn and a 2/3 again on turn 5.
+
+[Bot1 Deck]
+Plains
+Town Gossipmonger
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Town Gossipmonger.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Town Gossipmonger.Power = 1
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Town Gossipmonger.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Incited Rabble.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incited Rabble.Power = 3
+? Bot1.Battlefield.Incited Rabble.Toughness = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Incited Rabble.Power = 2
+Bot1.Battlefield.Incited Rabble.Toughness = 3
+Bot1.Battlefield.Town Gossipmonger = (absent)
+Bot1.Mana =

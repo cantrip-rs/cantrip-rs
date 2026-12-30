@@ -1,0 +1,27 @@
+# "Tap an untapped creature you control": the only other creature is Bot2's Memnite, so Town Gossipmonger's cost cannot be paid
+# (CR 118.3).
+
+[Bot1 Deck]
+Gleemox
+Town Gossipmonger
+Plains x5
+Plains x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Town Gossipmonger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Town Gossipmonger.Activate(Cost: short)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Town Gossipmonger.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false

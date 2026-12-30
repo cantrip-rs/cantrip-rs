@@ -1,0 +1,33 @@
+# "{T}, Tap an untapped creature you control: Transform this creature" (CR 602.2b, 118.3): Town Gossipmonger is cast on turn 1
+# for {W}. On turn 3 it taps itself for {T} and taps Memnite, the other creature Bot1 controls, to transform. The back face,
+# Incited Rabble, is a 2/3 in place of the 1/1 Gossipmonger.
+
+[Bot1 Deck]
+Plains
+Town Gossipmonger
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Town Gossipmonger.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Town Gossipmonger.Power = 1
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Town Gossipmonger.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Incited Rabble.Power = 2
+Bot1.Battlefield.Incited Rabble.Toughness = 3
+Bot1.Battlefield.Town Gossipmonger = (absent)

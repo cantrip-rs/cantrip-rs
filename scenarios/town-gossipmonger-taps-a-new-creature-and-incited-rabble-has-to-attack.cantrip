@@ -1,0 +1,51 @@
+# Town Gossipmonger: "{T}, Tap an untapped creature you control: Transform this creature." On turn 1 the Gossipmonger itself is
+# summoning sick, so its {T} is refused. On turn 3 Bot1 may tap the Memnite cast that turn, as that part of the cost is not a {T}
+# of the Memnite (CR 302.6). Incited Rabble "attacks each combat if able": on turn 5 Bot1 cannot attack with nothing. One mana
+# does not pay its {2}; two make it 3/3 for the turn.
+
+[Bot1 Deck]
+Gleemox x2
+Town Gossipmonger
+Memnite x2
+Plains x2
+Plains x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Town Gossipmonger.Cast
+[T1 Bot1.Main2]
+! Bot1.Battlefield.Town Gossipmonger.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Town Gossipmonger.Activate
+Bot1.Choose(Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incited Rabble.Tapped = true
+? Bot1.Battlefield.Memnite#1.Tapped = false
+? Bot1.Battlefield.Memnite#2.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Incited Rabble.Activate(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Incited Rabble.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incited Rabble.Power = 3
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Incited Rabble > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Incited Rabble.Power = 2

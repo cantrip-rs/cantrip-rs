@@ -1,0 +1,24 @@
+# Town Gossipmonger's {T} + tap-an-untapped-creature cost cannot use an untapped artifact. With only Mox Ruby (an artifact, not
+# a creature) in play, the transform is refused and the Gossipmonger stays a 1/1.
+[Bot1 Deck]
+Mox Ruby
+Town Gossipmonger
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Town Gossipmonger.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Town Gossipmonger.Activate(Cost: short)
+[Expect]
+Bot1.Battlefield.Town Gossipmonger.Power = 1
+Bot1.Battlefield.Mox Ruby.Tapped = false
