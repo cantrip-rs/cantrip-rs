@@ -1,0 +1,38 @@
+# Zeriam, Golden Wind under Artificial Evolution (Griffin to Bear, CR 612.2): it watches Bears and makes a Bear. Zeriam, itself a Bear now, connects on turn 3
+# and the token it makes is a 2/2 Bear.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Zeriam, Golden Wind
+Artificial Evolution
+Grizzly Bears
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Zeriam, Golden Wind.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Zeriam, Golden Wind)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Griffin)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Zeriam, Golden Wind > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Zeriam, Golden Wind.Subtypes = Bear
+Bot1.Battlefield.Bear Token.Subtypes = Bear
+Bot1.Battlefield.Bear Token.Keywords = Flying
