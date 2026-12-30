@@ -43,29 +43,22 @@ pub(crate) fn commit_crime(cx: &mut Cx, player: PlayerId, by: ObjectId, targets:
 /// or put on the stack, a copy put on the stack (CR 707.10) and targets changed or chosen anew (CR 115.7), with that
 /// procedure's targets; an empty slot (`Target::None`) is no target. `item` is the spell or ability on the stack: each event
 /// names it by its stack serial as well as its object, so "that spell or ability" is that very item (CR 702.21a), and says what
-/// permanent the target was and whose.
+/// permanent the target was and whose. The targets of one such procedure become targets together: a "one or more" ability
+/// triggers once for them (CR 603.2c, `AbilityDef::once_per_batch`), and one about each of them once for each.
 pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Target>, item: &StackItem) {
     let (by, controller, ability, serial) = (item.object, item.controller, item.kind != StackKind::Spell, item.serial);
-    // The first few in place, any past them in a list made only when there are that many.
-    let mut seen = [Target::None; cantrip_state::INLINE_TARGETS];
-    let mut more: Vec<Target> = Vec::new();
-    let mut n = 0;
+    let mut became: Vec<Event> = Vec::new();
     for target in targets {
-        if target == Target::None || seen[..n].contains(&target) || more.contains(&target) {
+        if target == Target::None || became.iter().any(|e| matches!(*e, Event::BecameTarget { target: seen, .. } if seen == target)) {
             continue;
-        }
-        if n < seen.len() {
-            seen[n] = target;
-            n += 1;
-        } else {
-            more.push(target);
         }
         let (types, whose) = match target {
             Target::Object(id) if cx.s().obj(id).zone.is(ZoneKind::Battlefield) => (cx.chars(id).types, Some(cx.controller(id))),
             _ => (TypeSet::NONE, None),
         };
-        cx.emit(Event::BecameTarget { target, by, controller, ability, serial, types, whose });
+        became.push(Event::BecameTarget { target, by, controller, ability, serial, types, whose });
     }
+    emit_together(cx, &became);
 }
 
 /// One object about to move, and how it arrives if it is entering the battlefield.
