@@ -95,7 +95,7 @@ impl Obj {
             board: controller, controlled_since, world_since;
             Marks::carried: marks;
         }, activated_turn: activated_turn, activated_mask: mask);
-        Obj { row, counters }
+        Obj { row, text: mark(from.text, to.text, here.text), counters }
     }
 }
 

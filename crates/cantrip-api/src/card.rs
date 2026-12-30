@@ -205,6 +205,10 @@ pub struct Entering {
     /// that modify how it enters, in the order its controller chooses (CR 616.1), judged on it as it would exist then
     /// (CR 614.12). Emptied as it applies; a card never reads or sets it.
     pub counters_if: Option<CountersIf>,
+    /// The text box it got as it enters, exchanged for its own (CR 612.5, 701.12h; `Game::exchange_text_as_enters`), as `Obj::text`
+    /// names one: what its text says from here on, the "enters" replacements still to apply to it among it (CR 616.1f). Zero for
+    /// its own. A card never reads or sets it.
+    pub text: u32,
 }
 
 impl Entering {
@@ -251,6 +255,7 @@ impl Entering {
             own: None,
             melded: None,
             counters_if: None,
+            text: 0,
         }
     }
 
@@ -522,7 +527,7 @@ pub trait LayerQuery {
     /// component's card, or for one an effect gave `source` (CR 613.1f) the card that ability is of. What "the card's delayed
     /// ability" a static ability gives is named by.
     fn text_of(&self, source: ObjectId) -> CardId {
-        self.cards().current(self.state().obj(source))
+        self.cards().text_card(self.state(), self.state().obj(source))
     }
     /// The ability that made the emblem `emblem` (`Query::made_by`).
     fn made_by(&self, emblem: ObjectId) -> Option<Linked> {
@@ -5179,6 +5184,8 @@ pub struct CardDef {
     /// each of those is chosen before the others: the first two have hooks of their tiers, `enters_as_copy` and `enters_under`,
     /// and a card that prints the third needs one. A verifying run stops on any of the three.
     pub enters: Option<Enters>,
+    /// `enters` may exchange its text box (`Game::exchange_text_as_enters`), so any kind of replacement of its entry may follow it.
+    pub enters_exchanging_text: bool,
     /// Its replacement that has it enter under another player's control (CR 614.12, 616.1b): "this enchantment enters under the
     /// control of an opponent of your choice" (Captive Audience, `cantrip_mechanics::choose::enters_under_an_opponent`). It sets
     /// `Entering::controller` alone, asking the player it would enter under so far (CR 614.12a). Applied before every other
@@ -5850,6 +5857,7 @@ impl CardDef {
         additional_cost: None,
         additional_choice: &[],
         enters: None,
+        enters_exchanging_text: false,
         enters_under: None,
         enters_as_copy: None,
         enter_as_copy_rules: &[],
@@ -8124,6 +8132,39 @@ impl CardTable {
         self.texts_of(s, obj, self.current(obj))
     }
 
+    /// The definition `obj` has its rules text from: the one it has (`current`), but where an exchange of text boxes gave it another
+    /// object's (CR 612.5, `Obj::text`). `current` says what it is; this, what its text says.
+    #[inline]
+    pub fn text_card(&self, s: &GameState, obj: &Obj) -> CardId {
+        s.held_text(obj).map_or_else(|| self.current(obj), |(values, _)| values.card)
+    }
+
+    /// The texts of a text box an exchange gave (`GameState::text_box`), as `texts_with_exclusions` gives an object's own: the first the one
+    /// it is named by, then a Room's doors unlocked as it was exchanged, and a merged permanent's other components'.
+    pub fn box_texts<'a>(values: &'a Copiable, others: &'a [Copiable]) -> impl Iterator<Item = (CardId, Option<CardId>, CdaExclusions)> + use<'a> {
+        std::iter::once((values.card, None, values.excluded_cdas()))
+            .chain(values.extra_texts_with_exclusions().map(|(card, excluded)| (card, None, excluded)))
+            .chain(others.iter().map(|v| (v.card, Some(v.card), v.excluded_cdas())))
+    }
+
+    /// The texts of an object that got the text box `values` and `others` in an exchange: that text box's (`box_texts`), and those the
+    /// exceptions of its own copiable values `copy` add, which are abilities given it and no part of the text it gave (CR 612.3,
+    /// `Copiable::rules_text`).
+    fn held_texts<'a>(s: &'a GameState, (values, others): (&'a Copiable, &'a [Copiable]), copy: Option<&'a Copiable>) -> impl Iterator<Item = (CardId, Option<CardId>, CdaExclusions)> + use<'a> {
+        let components = copy.map_or(&[][..], |c| s.merged_sources(c));
+        let theirs = components.iter().flat_map(|v| v.extra_texts_with_exclusions().map(move |(card, excluded)| (card, Some(v.card), excluded)));
+        let own = copy.into_iter().flat_map(|c| c.extra_texts_with_exclusions().map(|(card, excluded)| (card, None, excluded)));
+        Self::box_texts(values, others).chain(theirs).chain(own)
+    }
+
+    /// `texts_linked_with_exclusions` of an object that got a text box in an exchange (`held_texts`); none for one with its own.
+    pub fn held_texts_linked<'a>(&'a self, s: &'a GameState, id: ObjectId) -> Option<impl Iterator<Item = (CardId, Option<Linked>, CdaExclusions)> + use<'a>> {
+        let obj = s.obj(id);
+        let held = s.held_text(obj)?;
+        let copy = obj.copy.as_ref().filter(|_| obj.marks.face_down_as.is_none());
+        Some(Self::held_texts(s, held, copy).map(move |(card, component, excluded)| (card, component.map(|c| self.component_link(s, id, c)), excluded)))
+    }
+
     /// The words of `card`'s rules text a text change can change (`rules_text::rules_words`), read from its text once.
     pub fn rules_words(&self, card: CardId) -> WordSet {
         match self.rules_words.get(card.0 as usize) {
@@ -8136,8 +8177,17 @@ impl CardTable {
     /// `card` is the definition it has and `copy` its copiable values (CR 707.2): the type line its copiable values give it
     /// (`copiable_subtypes`), and the rules text of each text it has rules from (`texts_of`: a merged permanent's
     /// components, a Room's unlocked doors, an exception's text), as its copiable values' words make them (a token's text
-    /// is what the text that made it said, CR 612.4). What its text changes are ordered on (`text_changes`).
-    pub fn text_words(&self, s: &GameState, obj: &Obj, card: CardId, copy: Option<&Copiable>) -> WordSet {
+    /// is what the text that made it said, CR 612.4) - of the text box `text` where it got one in an exchange
+    /// (`GameState::held_text`). What its text changes are ordered on (`text_changes`).
+    pub fn text_words(&self, s: &GameState, obj: &Obj, card: CardId, copy: Option<&Copiable>, text: Option<(&Copiable, &[Copiable])>) -> WordSet {
+        let line = WordSet { subtypes: crate::copiable_subtypes(self.get(card), copy), ..WordSet::NONE };
+        if let Some(held) = text {
+            let rules = Self::held_texts(s, held, copy).fold(WordSet::NONE, |set, (text, _, _)| {
+                let given = copy.map_or(Words::NONE, |c| crate::chars::words_given_in(s, c, |t| t == text));
+                set.union(self.rules_words(text).read(&given))
+            });
+            return line.union(rules.read(&held.0.words));
+        }
         let base = copy.map_or(Words::NONE, |c| c.words);
         let doors = self.unlocked_door_ids(obj, card);
         let rules = Self::texts_with_exclusions(s, card, doors, copy)
@@ -8147,7 +8197,7 @@ impl CardTable {
                 let given = copy.filter(|_| text != card).map_or(Words::NONE, |c| crate::chars::words_given_in(s, c, |t| t == text));
                 set.union(if given.is_printed() { words } else { words.read(&given) })
             });
-        WordSet { subtypes: crate::copiable_subtypes(self.get(card), copy), ..WordSet::NONE }.union(rules.read(&base))
+        line.union(rules.read(&base))
     }
 
     /// The unlocked doors of `obj` when `card` is the Room it has (CR 709.5), left first: none for any other card, and
@@ -8162,6 +8212,12 @@ impl CardTable {
     /// The same text walk when the current definition is already known, preserving component and CDA exclusions.
     #[inline]
     pub fn texts_of<'a>(&self, s: &'a GameState, obj: &'a Obj, card: CardId) -> impl Iterator<Item = CardId> + use<'a> {
+        // The text box of an exchange (CR 612.5) takes the place of its card's.
+        if let Some(held) = s.held_text(obj) {
+            let copy = obj.copy.as_ref().filter(|_| obj.marks.face_down_as.is_none());
+            let all: Box<dyn Iterator<Item = CardId> + 'a> = Box::new(Self::held_texts(s, held, copy).map(|(text, _, _)| text));
+            return Texts::Excepted(all);
+        }
         let doors = self.unlocked_door_ids(obj, card);
         // A flipped merged permanent, rarest of all, is read through each component's flipped half (CR 731.2h).
         if obj.flipped && obj.marks.face_down_as.is_none() && obj.copy.as_ref().is_some_and(|c| c.merged != 0) {
@@ -8219,6 +8275,10 @@ impl CardTable {
         let copy = obj.copy.as_ref().filter(|_| obj.marks.face_down_as.is_none());
         let sources = copy.filter(|c| c.merged != 0).map_or(&[][..], |c| s.merged_sources(c));
         let card = self.current(obj);
+        if let Some(held) = self.held_texts_linked(s, id) {
+            let all: Box<dyn Iterator<Item = (CardId, Option<Linked>)> + 'a> = Box::new(held.map(|(card, link, _)| (card, link)));
+            return Texts::Excepted(all);
+        }
         if no_exception_texts(copy, sources) && obj.marks.doors == 0 {
             Texts::Own(std::iter::once((card, None)).chain(sources.iter().map(move |v| (self.half_up(v.card, obj.flipped), Some(self.component_link(s, id, v.card))))))
         } else {
@@ -8259,7 +8319,7 @@ impl CardTable {
     /// Only a merged permanent, or a copy of one, has texts with a link: any other object's are all `None`, and are not
     /// walked (every ability an effect grants asks this).
     pub fn link_of_text(&self, s: &GameState, id: ObjectId, card: CardId) -> Option<Linked> {
-        if s.obj(id).copy.is_none_or(|c| c.merged == 0) {
+        if s.obj(id).copy.is_none_or(|c| c.merged == 0) && s.obj(id).text == 0 {
             return None;
         }
         self.texts_linked(s, id).find(|&(text, _)| text == card).and_then(|(_, link)| link)
@@ -8317,7 +8377,7 @@ impl CardTable {
     /// the definition it has (`current`: a copy's, the face up), read as a whole card (`linked_card`), acquired with that
     /// text (`GameState::copy_acquired`).
     pub fn linked_to(&self, s: &GameState, source: ObjectId) -> Linked {
-        let text = self.linked_card(self.current(s.obj(source)));
+        let text = self.linked_card(self.text_card(s, s.obj(source)));
         Linked { object: source, text, acquired: s.copy_acquired(source, text) }
     }
 

@@ -14,7 +14,7 @@ pub(crate) fn used(cx: &mut Cx, holder: ObjectId, text: CardId, name: Acquired) 
     let mut given = cx.s().given.clone();
     let of = GivenAbility { holder, text, by: name, ability: None, since: 0, had: false };
     if name.by == AcquiredBy::Copy {
-        let had = cx.s().copied_by(holder) == name;
+        let had = cx.s().text_by(holder, text) == name;
         given.push(GivenAbility { had, since: if had { 0 } else { cx.st().timestamp() }, ..of });
     } else {
         let now = layers::given_now(cx.cards(), cx.s(), &cx.g.log, holder);
@@ -59,7 +59,7 @@ pub(crate) fn covered(cx: &mut Cx, id: ObjectId) {
 /// plain mana ability (Chromatic Lantern's, Cryptolith Rite's), which is not kept, but of one Locus of Enlightenment limits.
 pub(crate) fn remembered(cx: &Cx, source: ObjectId, def: &ActivatedDef) -> bool {
     let limited = def.once_each_turn || def.times_each_turn > 0 || def.exhaust || def.once || def.power_up || def.boast;
-    !def.is_mana_ability() || limited || cx.card(cx.chars(source).card).granted_once_each_turn.is_some() || def.mana.is_some() || def.condition.is_some() || def.cost_change.is_some()
+    !def.is_mana_ability() || limited || cx.card(cx.chars(source).text).granted_once_each_turn.is_some() || def.mana.is_some() || def.condition.is_some() || def.cost_change.is_some()
 }
 
 /// Finds which of the abilities the game remembers (`used`) their objects have lost, after each instruction (CR 608.2c) and each
@@ -93,7 +93,6 @@ fn synchronize(cx: &mut Cx) {
             given.retain(|g| g.holder != holder);
             continue;
         }
-        let copied = cx.s().copied_by(holder);
         let phased = cx.s().obj(holder).marks.phased.is_some();
         let now = if given.iter().any(|g| g.holder == holder && g.by.by == AcquiredBy::Grant) { layers::given_now(cx.cards(), cx.s(), &cx.g.log, holder) } else { Vec::new() };
         for at in 0..given.len() {
@@ -105,7 +104,7 @@ fn synchronize(cx: &mut Cx) {
             }
             let has = match g.ability {
                 None if g.by.by == AcquiredBy::Grant => continue,
-                None => copied == g.by,
+                None => cx.s().text_by(holder, g.text) == g.by,
                 Some(ability) => now.contains(&(ability, g.by)),
             };
             if g.had && !has {

@@ -15,7 +15,7 @@ pub const LABELS: &[&str] = &["Replace a color word", "Replace a basic land type
 /// One color word to be replaced with another, or one basic land type with another (CR 612.2), chosen by `player`: the
 /// kind of word, the word, then the word it becomes, which is a different one.
 pub fn color_word_or_basic_land_type(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(Word, Word), Suspend> {
-    let card = g.chars(source).card;
+    let card = g.chars(source).text;
     let kind = crate::choose::one_of(g, player, source, vec![Label::Card(card, 0), Label::Card(card, 1)])?;
     if kind == 0 { color_word(g, player, source) } else { basic_land_type(g, player, source) }
 }

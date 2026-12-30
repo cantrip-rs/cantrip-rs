@@ -1075,7 +1075,7 @@ fn worded(game: &Game, source: ObjectId, words: Words, text: &str) -> String {
     if words.is_printed() {
         return text.to_string();
     }
-    crate::text::changed_text(text, game.cards.get(game.chars(source).card), game.cards, words)
+    crate::text::changed_text(text, game.cards.get(game.chars(source).text), game.cards, words)
 }
 
 /// A label of a choice that is rules text of the spell or ability asking (`Label::in_asking_words`: a mode, a way of paying a
@@ -1925,7 +1925,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             // object has, the ability in the words its item announces (a granted ability, a text-changing effect). A triggered
             // ability is put on the stack only once its targets are chosen (CR 603.3d), so the request carries it, with the
             // words it will have there.
-            let card = game.cards.get(game.chars(*source).card);
+            let card = game.cards.get(game.chars(*source).text);
             let text = match (game.state.stack.last(), trigger) {
                 (_, Some((ability, words))) => crate::text::changed_text(game.cards.ability(*ability).text(), card, game.cards, *words),
                 (Some(item), None) if item.object == *source && item.kind == StackKind::Spell => {

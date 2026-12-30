@@ -1223,6 +1223,9 @@ impl GameState {
         self.effects.push(effect);
         self.log(Undo::EffectPushed);
         self.set_unsettled();
+        if matches!(effect.kind, EffectKind::HoldText { .. }) {
+            self.settle_text(effect.affected);
+        }
     }
 
     /// Replaces the effect at `at` with `effect`, in its place: a prevention shield reduced (CR 615.7).
@@ -1269,6 +1272,9 @@ impl GameState {
         let effect = self.effects.remove(at);
         self.log(Undo::EffectRemoved(at as u32, Box::new(effect)));
         self.set_unsettled();
+        if matches!(effect.kind, EffectKind::HoldText { .. }) {
+            self.settle_text(effect.affected);
+        }
         let EffectKind::RestoreCopy { prior, .. } = effect.kind else { return };
         // A merge just above it in timestamp order (CR 731.2a: a copiable effect) is handed the values it applied over, and
         // the merged permanent's values are worked out again from there (`rechain_merged`).
@@ -1344,6 +1350,45 @@ impl GameState {
             let prior = self.obj(effect.affected).copy;
             self.update_obj(effect.affected, |o| o.copy = Some(values));
             self.effect_push(begun(prior));
+        }
+    }
+
+    /// The latest exchange of `id`'s text box that is still in effect (CR 612.5, 613.7).
+    pub fn text_held(&self, id: ObjectId) -> Option<&ContinuousEffect> {
+        self.effects.iter().filter(|e| e.affected == id && matches!(e.kind, EffectKind::HoldText { .. })).max_by_key(|e| e.timestamp)
+    }
+
+    /// Gives `id` the text the latest exchange still in effect has it hold, or its own again with none (`Obj::text`). An object that
+    /// has left keeps what it last had, as with a copy effect (`effect_remove`).
+    fn settle_text(&mut self, id: ObjectId) {
+        let text = self.text_held(id).map_or(0, |e| if let EffectKind::HoldText { text, .. } = e.kind { text } else { 0 });
+        let obj = self.obj(id);
+        if obj.text != text && obj.became.is_none() && (obj.zone.is(ZoneKind::Battlefield) || obj.zone.is(ZoneKind::PhasedOut)) {
+            self.update_obj(id, |o| o.text = text);
+        }
+    }
+
+    /// The values whose rules text `obj` has in place of its own (`Obj::text`), and those of the other components it is the text of.
+    #[inline]
+    pub fn held_text(&self, obj: &Obj) -> Option<(&Copiable, &[Copiable])> {
+        self.text_box(obj.text)
+    }
+
+    /// Keeps a text box about to be exchanged (CR 701.12h): the rules text of `values` and, for a merged permanent, of its other
+    /// components `others` (CR 702.140e). What `EffectKind::HoldText` names it by. The run is one of `merged_sources`, whose values are
+    /// none of them merged, so what a copy effect excluded of all the components (CR 707.9d) is kept with each.
+    pub fn text_box_push(&mut self, values: Copiable, others: &[Copiable]) -> u32 {
+        let excluded = values.merged_excluded_cdas();
+        let run: Vec<Copiable> = std::iter::once(values).chain(others.iter().map(|v| v.exclude_cdas(excluded))).collect();
+        self.merged_sources_push(&run)
+    }
+
+    /// The text box `text` names (`Obj::text`, `EffectKind::HoldText`), as `held_text` gives it; none for zero.
+    #[inline]
+    pub fn text_box(&self, text: u32) -> Option<(&Copiable, &[Copiable])> {
+        match text {
+            0 => None,
+            n => self.merged_sources.get(n as usize - 1)?.split_first(),
         }
     }
 

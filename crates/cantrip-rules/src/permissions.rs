@@ -1329,7 +1329,7 @@ pub(crate) fn other_flash_permissions(cx: &mut Cx, player: PlayerId, card: Objec
         add(None);
     }
     for source in sources {
-        add(Some(cx.cards().current(cx.s().obj(source))));
+        add(Some(cx.cards().text_card(cx.s(), cx.s().obj(source))));
     }
     if let Some(grant) = alternative {
         add(Some(grant.ability.card));

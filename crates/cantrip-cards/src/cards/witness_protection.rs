@@ -9,8 +9,7 @@ use cantrip_oracle as oracle;
 
 /// "... named Legitimate Businessperson" (CR 612.8, layer 3): a text-changing effect that sets the name; the creature has no other name.
 fn legitimate_businessperson(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.name = "Legitimate Businessperson";
-    chars.name_set = true;
+    chars.set_name("Legitimate Businessperson");
 }
 
 /// "... is a green and white ..." (CR 105.3, layer 5): green and white and no other color. Both are words of this card's rules text (CR 612).

@@ -8,19 +8,7 @@ fn rules<'a>(q: &'a dyn Query, player: PlayerId) -> impl Iterator<Item = (Asker,
     q.state().battlefield().iter().flat_map(move |&source| {
         let obj = q.state().obj(source);
         let cards = q.card_table();
-        let current = cards.current(obj);
-        let components = match obj.copy {
-            Some(ref c) if c.merged != 0 && obj.marks.face_down_as.is_none() => q.state().merged_sources(c).len(),
-            _ => 0,
-        };
-        // A Room's unlocked doors follow its own card (`CardTable::texts`).
-        let doors = cards.unlocked_door_ids(obj, current);
-        let first = 1 + doors.iter().flatten().count();
-        cards.texts_of(q.state(), obj, current).enumerate().flat_map(move |(i, card)| {
-            let by = (i >= first && i < first + components).then(|| {
-                let text = q.linked_card(card);
-                Linked { object: source, text, acquired: q.state().copy_acquired(source, text) }
-            });
+        cards.texts_linked(q.state(), source).flat_map(move |(card, by)| {
             q.card(card).untap_limits.iter().enumerate().filter_map(move |(k, r)| {
                 let asker = Asker::rule(q.card_table(), q.state(), source, obj.controller, by, card, RuleList::UntapLimits, k);
                 (!q.lost_all_abilities(source) && (r.applies)(q, &asker, player)).then_some((asker, r))

@@ -81,7 +81,7 @@ impl GameState {
             && there(by.donor)
             && (by.stamp == 0
                 || self.effects.iter().any(|e| match e.kind {
-                    EffectKind::AddAbility(_) | EffectKind::RestoreCopy { .. } => e.timestamp == by.stamp,
+                    EffectKind::AddAbility(_) | EffectKind::RestoreCopy { .. } | EffectKind::HoldText { .. } => e.timestamp == by.stamp,
                     EffectKind::AttachedIsCopy { .. } => self.obj(e.affected).timestamp == by.stamp,
                     _ => false,
                 }))
@@ -97,18 +97,46 @@ impl GameState {
     /// linked by (`Linked::acquired`); an ability an effect granted it is not of that text. A copy effect that another covered for a
     /// while is another than it was (`GivenAbility`), the one a card entered by too, but what is printed on a card merged with it is not.
     pub fn copy_acquired(&self, id: ObjectId, text: CardId) -> Acquired {
-        let by = self.copied_by(id);
+        let by = self.text_by(id, text);
         if self.given.is_empty() {
             return by;
         }
-        let Some(kept) = self.given.iter().find(|g| g.holder == id && g.by == by) else { return by };
+        let exception = self.kept_exception(id, text);
+        let Some(kept) = self.given.iter().find(|g| g.holder == id && g.by == by && (!exception || g.text == text)) else { return by };
         let merged = |m: &Merge| m.parts.iter().any(|p| p.card == text || p.copy.map_or(p.face, |c| c.card) == text);
         if by == Acquired::OWN && self.merge_of(id).is_some_and(merged) { by } else { kept.name() }
     }
 
     /// The copy effect that gives `id` the text it has, by its timestamp, or its own text. The copy it entered as is its own too,
     /// for the turn (Cursed Mirror) as for good (Clone): what it chose or exiled as it entered is linked to those abilities (CR 607.2d).
+    ///
+    /// A text box it got in an exchange (`EffectKind::HoldText`) covers them all, copy effects made since too (CR 613.1a, 613.1c), and is
+    /// acquired in the same way: anew, or as its own where it entered with it.
     pub fn copied_by(&self, id: ObjectId) -> Acquired {
+        if self.obj(id).text != 0
+            && let Some(e) = self.text_held(id)
+        {
+            let entered = matches!(e.kind, EffectKind::HoldText { entered: true, .. });
+            return if entered { Acquired::OWN } else { Acquired { by: AcquiredBy::Copy, stamp: e.timestamp, ..Acquired::OWN } };
+        }
+        self.values_by(id)
+    }
+
+    /// `copied_by`, for the abilities of `text`: those an exception of its copiable values gave it are as they were, whatever text box it
+    /// got since in an exchange.
+    pub fn text_by(&self, id: ObjectId, text: CardId) -> Acquired {
+        if self.kept_exception(id, text) { self.values_by(id) } else { self.copied_by(id) }
+    }
+
+    /// Whether `text` is of an exception of `id`'s own copiable values, which an exchange of its text box left it
+    /// (`Copiable::rules_text`).
+    fn kept_exception(&self, id: ObjectId, text: CardId) -> bool {
+        let obj = self.obj(id);
+        obj.text != 0 && obj.copy.as_ref().is_some_and(|c| std::iter::once(c).chain(self.merged_sources(c)).any(|v| v.adds_of(text)))
+    }
+
+    /// `copied_by`, of its copiable values, whatever text box it got in an exchange.
+    fn values_by(&self, id: ObjectId) -> Acquired {
         self.effects
             .iter()
             .filter(|e| e.affected == id && matches!(e.kind, EffectKind::RestoreCopy { .. }))

@@ -2682,7 +2682,7 @@ pub fn has_no_abilities(q: &dyn Query, id: ObjectId) -> bool {
 /// a permanent in a layer after the sixth (Muraganda Petroglyphs). A token's definition may
 /// hold a static ability without rules text of its own (Voice of Resurgence's Elemental), so its static abilities are read too.
 pub fn chars_have_no_abilities(cards: &CardTable, chars: &Chars) -> bool {
-    let card = cards.get(chars.card);
+    let card = cards.get(chars.text);
     ((card.text.is_empty() && card.statics.is_empty()) || chars.lost_all || chars.text_lost)
         && chars.abilities().all(|a| cards.turns_face_up(a))
         && chars.keywords == Keywords::NONE

@@ -9,7 +9,7 @@ const PAY_TO_COUNTER: Question = Question::new("Counter", "pay {cost}?", "If you
 /// face-down one among them, which can't be paid (CR 118.6).
 fn that_spells_mana_cost(q: &dyn Query, spell: ObjectId) -> Option<ManaCost> {
     let chars = q.chars(spell);
-    if chars.no_cost || !q.card(chars.card).has_cost {
+    if chars.no_cost() || !q.card(chars.card).has_cost {
         return None;
     }
     let cost = q.mana_cost(spell);

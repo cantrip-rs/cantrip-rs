@@ -403,22 +403,23 @@ fn leaving_applies(cx: &Cx, z: &ZoneChange) -> bool {
 /// (`Query::lost_all_abilities`).
 fn source_card(cx: &Cx, id: ObjectId) -> CardId {
     match &cx.entering {
-        Some(w) if w.object == id => w.chars.card,
+        Some(w) if w.object == id => w.chars.text,
         _ => card_of(cx, id),
     }
 }
 
 /// The card whose definition a permanent's abilities come from: the card it copies, if it copies one, or the face that is up
-/// (CR 712.6c-e: a double-faced permanent with its back face up has only that face's abilities).
+/// (CR 712.6c-e: a double-faced permanent with its back face up has only that face's abilities), or the one whose text box it got in
+/// an exchange (CR 612.5).
 fn card_of(cx: &Cx, id: ObjectId) -> CardId {
-    cx.cards().current(cx.s().obj(id))
+    cx.cards().text_card(cx.s(), cx.s().obj(id))
 }
 
 /// Whether `obj`'s text may be more than its card's (`CardTable::texts`): it has copiable values of its own, as a merged
 /// permanent has (CR 702.140e), or it is a Room with an unlocked door (CR 709.5). Nearly no object is, and there is nothing
 /// more to walk.
 fn has_more_text(obj: &Obj) -> bool {
-    obj.copy.is_some() || obj.marks.doors != 0
+    obj.copy.is_some() || obj.marks.doors != 0 || obj.text != 0
 }
 
 /// The definitions `id`'s printed replacement and prevention effects come from (`source_card`), and, for a merged permanent,
@@ -429,7 +430,8 @@ fn source_text_ids<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = CardId>
     let first = source_card(cx, id);
     let obj = cx.s().obj(id);
     let rest = if entering || !has_more_text(obj) { None } else { Some(cx.cards().texts(cx.s(), obj).skip(1)) };
-    std::iter::once(first).chain(rest.into_iter().flatten())
+    let got = entering_texts(cx, id).map(|(card, _)| card);
+    std::iter::once(first).chain(rest.into_iter().flatten()).chain(got)
 }
 
 /// The cards of `source_text_ids`, each with the link an effect printed on it is asked with (CR 607.1): none for the text the
@@ -439,7 +441,16 @@ fn source_texts_linked<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = (Ca
     let entering = matches!(&cx.entering, Some(w) if w.object == id);
     let first = (source_card(cx, id), None);
     let rest = if entering || !has_more_text(cx.s().obj(id)) { None } else { Some(cx.cards().texts_linked(cx.s(), id).skip(1)) };
-    std::iter::once(first).chain(rest.into_iter().flatten())
+    std::iter::once(first).chain(rest.into_iter().flatten()).chain(entering_texts(cx, id))
+}
+
+/// The texts but the first of the text box `id` got as it enters (CR 612.5, `Entering::text`), while it is judged as it would exist: a
+/// Room's unlocked doors' and a merged permanent's other components'. None for nearly every one.
+fn entering_texts<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = (CardId, Option<Linked>)> + 'a {
+    let held = cx.entering.as_ref().filter(|w| w.object == id).and_then(|w| cx.s().text_box(w.entering.text));
+    held.into_iter()
+        .flat_map(|(values, others)| CardTable::box_texts(values, others).skip(1))
+        .map(move |(card, component, _)| (card, component.map(|c| cx.cards().component_link(cx.s(), id, c))))
 }
 
 /// A source's printed replacement or prevention effect (`printed_replacements`, `printed_preventions`): its definition, the
@@ -1876,9 +1887,10 @@ fn outcomes(cx: &mut Cx, (z, e): &Entry, c: Candidate) -> Option<Vec<Entry>> {
 
 /// Whether the entering permanent's own "as this enters" could decide whether it is a planeswalker, a battle or a Saga there with
 /// its abilities: one of its own static abilities changes such things, and may read what it chose, or what it would be depends on
-/// whether it is tapped or on the counters on it.
+/// whether it is tapped or on the counters on it. One that exchanges its text box may get any such ability.
 fn own_decides_what_it_is(cx: &mut Cx, (z, e): (&ZoneChange, &Entering)) -> bool {
-    if crate::layers::changes_kind(cx.card(crate::ops::entering_card(cx, e))) {
+    let text = cx.card(crate::ops::entering_text(cx, e));
+    if crate::layers::changes_kind(text) || text.enters_exchanging_text {
         return true;
     }
     if !crate::ops::may_differ_there(cx, e) {

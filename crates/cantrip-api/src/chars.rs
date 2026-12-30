@@ -32,6 +32,9 @@ pub enum ProtectionQuality {
 pub struct Chars {
     /// The card whose name and printed values it has: its own, or the one it copies.
     pub card: CardId,
+    /// The card whose rules text it has: `card`, but where an exchange of text boxes gave it another object's (CR 612.5,
+    /// `Obj::text`). What is asked of its text - its abilities and whatever else its card lists - is asked of this one.
+    pub text: CardId,
     /// Its name: the card's, or the one a copy effect says it has (CR 707.9b).
     pub name: &'static str,
     pub types: TypeSet,
@@ -119,12 +122,9 @@ pub struct Chars {
     /// enters (CR 702.136a, 614.12), its choice made separately.
     pub riot: u16,
     pub abilities: [Option<AbilityRef>; MAX_ABILITIES],
-    /// It has no mana cost (CR 118.6, 707.9b): a copy that says so, whatever the card it copies prints. Its mana
-    /// value is 0.
-    pub no_cost: bool,
-    /// A continuous effect set its name (CR 612.8): it has `name` alone, and none of the names it had (a split card's halves,
-    /// a Room's doors).
-    pub name_set: bool,
+    /// Whether it has no mana cost (CR 118.6, 707.9b), and whether a continuous effect set its name (CR 612.8): it has `name` alone then,
+    /// and none of the names it had.
+    pub name_and_cost: NameAndCost,
     /// It lost all its abilities in layer 6 (CR 613.1f): its own static abilities apply no more, from the point the loss
     /// applied, and none of the rules its card prints (`Query::lost_all_abilities`). Abilities granted after keep it.
     pub lost_all: bool,
@@ -162,12 +162,25 @@ pub fn exception_words(q: &dyn LayerQuery, id: ObjectId, text: &'static CardDef)
 
 /// `exception_words` for a reader that has the object's own words (`words`) from somewhere else than a `LayerQuery`.
 pub fn exception_words_after(cards: &CardTable, state: &GameState, id: ObjectId, text: &'static CardDef, words: Words) -> Words {
-    let given = state.obj(id).copy.as_ref().map_or(Words::NONE, |copy| words_given_in(state, copy, |card| std::ptr::eq(cards.get(card), text)));
-    after(given, words)
+    let obj = state.obj(id);
+    let given = obj.copy.as_ref().map_or(Words::NONE, |copy| words_given_in(state, copy, |card| std::ptr::eq(cards.get(card), text)));
+    // An exchange of its text box left it the exception's text (`Copiable::rules_text`), in the words it had.
+    after(given, if obj.text == 0 { words } else { own_words(cards, state, id) })
 }
 
 /// Current words for projected characteristics, separate from a phased-out source's expected-zone information.
 pub fn current_words(cards: &CardTable, state: &GameState, id: ObjectId) -> Words {
+    let obj = state.obj(id);
+    let copy = if obj.face_down_values().is_some() { obj.face_down_copy() } else { obj.copy.as_ref() };
+    // A text box it got in an exchange says what it said then (CR 701.12h), under the changes made to this object since.
+    if let Some((values, _)) = state.held_text(obj) {
+        return after(values.words, exchanged_changes(cards, state, id, cards.current(obj), copy).1);
+    }
+    own_words(cards, state, id)
+}
+
+/// `current_words` of the text its own copiable values give `id`, whatever text box it got in an exchange.
+fn own_words(cards: &CardTable, state: &GameState, id: ObjectId) -> Words {
     let obj = state.obj(id);
     let copy = if obj.face_down_values().is_some() { obj.face_down_copy() } else { obj.copy.as_ref() };
     let base = copy.map_or(Words::NONE, |c| c.words);
@@ -175,6 +188,19 @@ pub fn current_words(cards: &CardTable, state: &GameState, id: ObjectId) -> Word
         return base;
     }
     after(base, text_changes(cards, state, id, cards.current(obj), copy))
+}
+
+/// The text changes of an object whose text box was exchanged (`GameState::held_text`): what they make of its type line, which is no
+/// part of the text box, and of the text box it got. An exchange and a change of its text are both applied in layer 3 in timestamp order
+/// (CR 613.1c, 613.7): one made before the exchange changed the text that is gone, and none of what took its place (CR 612.5).
+pub fn exchanged_changes(cards: &CardTable, state: &GameState, id: ObjectId, card: CardId, copy: Option<&Copiable>) -> (Words, Words) {
+    if !state.text_changed {
+        return (Words::NONE, Words::NONE);
+    }
+    let since = state.text_held(id).map_or(0, |e| e.timestamp);
+    let before = changes_of(state, id, |t| t < since, || cards.text_words(state, state.obj(id), card, copy, None));
+    let later = changes_of(state, id, |t| t >= since, || cards.text_words(state, state.obj(id), card, copy, state.held_text(state.obj(id))));
+    (after(before, later), later)
 }
 
 /// `changes` after the copiable values' words `base`.
@@ -201,11 +227,17 @@ pub fn text_changes(cards: &CardTable, state: &GameState, id: ObjectId, card: Ca
     if !state.text_changed {
         return Words::NONE;
     }
+    changes_of(state, id, |_| true, || cards.text_words(state, state.obj(id), card, copy, None))
+}
+
+/// The text changes on `id` with a timestamp `when` takes, in the order they apply to the text of the words `text` reads.
+fn changes_of(state: &GameState, id: ObjectId, when: impl Fn(u32) -> bool, text: impl FnOnce() -> WordSet) -> Words {
     let mut first = None;
     let mut changes: Vec<(u32, Word, Word)> = Vec::new();
     for e in &state.effects {
         if let EffectKind::ChangeText { from, to } = e.kind
             && e.affected == id
+            && when(e.timestamp)
         {
             match first {
                 None => first = Some((e.timestamp, from, to)),
@@ -230,8 +262,43 @@ pub fn text_changes(cards: &CardTable, state: &GameState, id: ObjectId, card: Ca
     if !could_wait {
         return pairs.iter().fold(Words::NONE, |words, &(from, to)| words.changed(from, to));
     }
+    Words::NONE.ordered(text(), &pairs)
+}
+
+/// The text box `id` has now, as an exchange gives it to another object (CR 612.5, 701.12h: "the previous rules text"): the values whose
+/// rules text it is and those of a merged permanent's other components, for `GameState::text_box_push`. The text its copiable values
+/// give it - the face, the flipped half and the unlocked doors it has - or the one it got in an earlier exchange, in the words its text
+/// changes made it say (CR 612.1). What an effect gave it is no part of it, an exception of a copy included (`Copiable::rules_text`),
+/// nor is what the rules let a face-down permanent do (`cantrip_rules::layers`).
+pub fn text_box_of(cards: &CardTable, state: &GameState, id: ObjectId) -> (Copiable, Vec<Copiable>) {
     let obj = state.obj(id);
-    Words::NONE.ordered(cards.text_words(state, obj, card, copy), &pairs)
+    let copy = if obj.face_down_values().is_some() { obj.face_down_copy() } else { obj.copy.as_ref() };
+    let card = cards.current(obj);
+    if let Some((values, others)) = state.held_text(obj) {
+        return in_words(*values, others.to_vec(), exchanged_changes(cards, state, id, card, copy).1);
+    }
+    let sources = copy.map_or(&[][..], |c| state.merged_sources(c));
+    let others = sources.iter().map(|v| Copiable { card: cards.half_up(v.card, obj.flipped), ..v.rules_text() }).collect();
+    let mut values = Copiable { card, ..copy.map_or(Copiable::of(card), Copiable::rules_text) };
+    for door in cards.unlocked_door_ids(obj, card).into_iter().flatten() {
+        values = values.with_text(door);
+    }
+    in_words(values, others, text_changes(cards, state, id, card, copy))
+}
+
+/// `text_box_of` the permanent `entering` would be, before it is one; `card` is the definition it enters with.
+pub fn text_box_entering(cards: &CardTable, state: &GameState, entering: &crate::Entering, card: CardId) -> (Copiable, Vec<Copiable>) {
+    let copy = entering.copy.or(state.obj(entering.object).copy);
+    let changes = if enters_as_spell(state, entering.object) { text_changes(cards, state, entering.object, card, copy.as_ref()) } else { Words::NONE };
+    let sources = copy.as_ref().map_or(&[][..], |c| state.merged_sources(c));
+    let others = sources.iter().map(|v| Copiable { card: cards.half_up(v.card, entering.flipped), ..v.rules_text() }).collect();
+    in_words(Copiable { card, ..copy.as_ref().map_or(Copiable::of(card), Copiable::rules_text) }, others, changes)
+}
+
+/// A text box with `changes` made to its words, over those it was in.
+fn in_words(values: Copiable, others: Vec<Copiable>, changes: Words) -> (Copiable, Vec<Copiable>) {
+    let changed = |v: Copiable| Copiable { words: after(v.words, changes), ..v };
+    (changed(values), others.into_iter().map(changed).collect())
 }
 
 /// The card types an object of `def` has with copiable values `copy` (CR 707.2): the card's, or those a copy effect's
@@ -351,6 +418,10 @@ pub fn resolving_item(state: &GameState) -> Option<&StackItem> {
 pub fn words_for_entry(cards: &CardTable, state: &GameState, entering: &crate::Entering) -> Words {
     let obj = state.obj(entering.object);
     let copy = if obj.face_down_values().is_some() { obj.face_down_copy().copied() } else { entering.copy.or(obj.copy) };
+    // A text box it has got as it enters is later than every change made to the spell (`exchanged_changes`).
+    if let Some((values, _)) = state.text_box(entering.text) {
+        return values.words;
+    }
     let base = copy.map_or(Words::NONE, |c| c.words);
     if !state.text_changed || state.effects.is_empty() || !enters_as_spell(state, entering.object) {
         return base;
@@ -409,6 +480,7 @@ impl Chars {
     /// `PlayerProtectionRule::apply`). Only its protection is ever read.
     pub const PLAYER: Chars = Chars {
         card: CardId(0),
+        text: CardId(0),
         name: "",
         types: TypeSet::NONE,
         supertypes: Supertypes { basic: false, legendary: false, snow: false, world: false },
@@ -445,8 +517,7 @@ impl Chars {
         toxic: 0,
         riot: 0,
         abilities: [None; MAX_ABILITIES],
-        no_cost: true,
-        name_set: false,
+        name_and_cost: NameAndCost::PRINTED.with_no_cost(true),
         lost_all: false,
         text_lost: false,
     };
@@ -471,10 +542,10 @@ impl Chars {
     /// became cast (601.2i) and a permanent just before phasing out (702.26b).
     pub fn as_known(mut self, last: &LastKnown) -> Chars {
         self.card = last.card;
+        self.text = last.text;
         self.name = last.name;
-        self.name_set = last.name_set;
+        self.name_and_cost = last.name_and_cost;
         self.supertypes = last.supertypes;
-        self.no_cost = last.no_cost;
         self.types = last.types;
         self.subtypes = last.subtypes;
         self.colors = last.colors;
@@ -521,7 +592,26 @@ impl Chars {
     /// battlefield those of its unlocked doors, which `name` already says (CR 709.5), and an object whose name an effect set only
     /// that one (CR 612.8). One with no name, face down (CR 708.2a), is named nothing.
     pub fn is_named(&self, name: &str) -> bool {
-        !self.name.is_empty() && (self.name == name || (!self.name_set && self.name.split(" // ").any(|one| one == name)))
+        !self.name.is_empty() && (self.name == name || (!self.name_set() && self.name.split(" // ").any(|one| one == name)))
+    }
+
+    /// Whether it has no mana cost (CR 118.6, 707.9b): a copy that says so, whatever the card it copies prints. Its mana value is 0.
+    #[inline]
+    pub fn no_cost(&self) -> bool {
+        self.name_and_cost.no_cost()
+    }
+
+    /// Whether a continuous effect set its name (`set_name`).
+    #[inline]
+    pub fn name_set(&self) -> bool {
+        self.name_and_cost.name_set()
+    }
+
+    /// "Named [name]" (CR 612.8, layer 3): an effect sets its name, and it has none of the names it had (a split card's halves, a Room's
+    /// doors).
+    pub fn set_name(&mut self, name: &'static str) {
+        self.name = name;
+        self.name_and_cost = self.name_and_cost.with_name_set(true);
     }
 
     /// "With power greater than its base power": Kutzil, Malamet Exemplar, Ms. Marvel, Elastic Ally and Baird, Argivian

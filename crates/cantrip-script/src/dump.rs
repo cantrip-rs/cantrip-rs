@@ -1001,6 +1001,10 @@ impl StateDump {
                     {
                         d.set(format!("{key}.ChosenObject"), game.known_name(chosen));
                     }
+                    // Whose text box it got in an exchange (CR 612.5), by the name of the card that prints it.
+                    if let Some((values, _)) = s.held_text(obj) {
+                        d.set(format!("{key}.TextBox"), game.cards.get(values.card).name);
+                    }
                     // The modes its modal abilities have chosen, from the history (`Event::ModesChosen`), numbered from 1.
                     let chosen = game.history().all().iter().fold(0u32, |acc, r| match r.event {
                         Event::ModesChosen { source, modes, .. } if source == id => acc | modes,
@@ -1361,7 +1365,7 @@ const PLAYER_KEYS: &[&str] = &[
 const PERMANENT_KEYS: &[&str] = &[
     "Flipped",
     "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
-    "Solved", "Renowned", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "CantBlockAttacker", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "FirstChosenPlayer", "SecondChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject",
+    "Solved", "Renowned", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "CantBlockAttacker", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "FirstChosenPlayer", "SecondChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject", "TextBox",
     "ProtectionFromMulticolored",
     "ProtectionFromSnow",
     "ProtectionFromCorrupted",

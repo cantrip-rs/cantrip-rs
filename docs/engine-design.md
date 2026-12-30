@@ -581,6 +581,17 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   effect that sets a name (612.8, "named Everflame, Heroes' Legacy") is `EffectKind::SetName`, in layer 3: the object
   has that name alone (`Chars::name_set`), for the legend rule and every "same name" or chosen-name question
   (`library::object_names`).
+- **An exchanged text box (612.5, 701.12h, layer 3)** is `EffectKind::HoldText`, an effect without a duration on each of
+  the two permanents, whose text is the other's as it was: journaled `Copiable` values in `GameState::text_box`, stored
+  beside a merged permanent's components (`merged_sources`), with its changed words, its unlocked doors and components.
+  `Obj::text` names the one an object holds, zero for its own, and is all an object without one is asked. So
+  *which text* and *which characteristics* are two questions: `CardTable::text_card`, `texts_of` and `Chars::text` answer
+  the first (abilities, keywords, the ability that defines a size), `current` and `Chars::card` the second (name, cost,
+  types, printed power and toughness). A reader of a card asks the one it means. It is no copiable value (707.2) and
+  covers copy effects, which are of layer 1. What an exception of a copy added is granted, no part of the text box (612.3):
+  it stays with the copy (`Copiable::rules_text`). "As this enters, exchange its text box ..." is
+  `Game::exchange_text_as_enters` in a `CardDef::enters` marked `enters_exchanging_text`: the text it gets is then asked
+  how the permanent enters (616.1f; `ops::exchanged_text_enters`), and both effects begin as it arrives.
 - **Choice captions in changed text (612).** Labels that quote the source's text capture its words as
   `Label::WordedCard` or `WordedOption`; their printed card and option index stay fixed. `choose::one_of` captures the
   source text read by the resolving instruction. An entry choice instead reads `Query::words_as_enters`: prospective

@@ -9,7 +9,7 @@ fn enchanted_mana_cost(q: &dyn Query, aura: ObjectId) -> Option<ManaCost> {
     let creature = q.obj(aura).attached_to?;
     let chars = q.chars(creature);
     let def = q.card(chars.card);
-    let none = chars.no_cost || !def.has_cost || (def.is_room() && q.obj(creature).marks.doors == 0);
+    let none = chars.no_cost() || !def.has_cost || (def.is_room() && q.obj(creature).marks.doors == 0);
     (!none).then(|| q.mana_cost(creature))
 }
 

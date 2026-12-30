@@ -1544,7 +1544,8 @@ impl<'a> Projector<'a> {
         let source = game.state.obj(item.object);
         let def = game.cards.get(game.chars(item.object).card);
         // The words it kept as it was put on the stack, whatever has changed its source's text since (CR 113.7a, 612.1).
-        let text = crate::text::changed_text(game.cards.ability(item.ability).text(), def, game.cards, item.words);
+        let printed_on = game.cards.get(game.chars(item.object).text);
+        let text = crate::text::changed_text(game.cards.ability(item.ability).text(), printed_on, game.cards, item.words);
         let mut view = ObjectView {
             handle,
             zone: Some(ZoneKindView::Stack),
@@ -1582,10 +1583,11 @@ impl<'a> Projector<'a> {
     /// What the layers gave an object's abilities and took from them (CR 613.1f), against the abilities it started with: the
     /// card's own, or a copy's. A keyword or ability it has that it did not start with is granted, and one it started with
     /// and has not is lost. The abilities a land has from its basic land types are the rules' and are neither. Nothing is
-    /// allocated for an object the layers left alone, which is nearly every one.
+    /// allocated for an object the layers left alone, which is nearly every one. One whose text box was exchanged started with the
+    /// abilities of the text box it got (CR 612.5) and those of its own exceptions.
     fn ability_changes(&self, view: &mut ObjectView, id: ObjectId, c: &Chars, copy: Option<Copiable>) {
         let cards = self.game.cards;
-        let def = cards.get(c.card);
+        let def = cards.get(c.text);
         let base = Keywords(def.printed_keywords().0 | copy.map_or(0, |copy| copy.extra_keywords.0));
         if c.keywords != base {
             for (keyword, words) in KEYWORD_WORDS {
@@ -1678,9 +1680,9 @@ impl<'a> Projector<'a> {
             }
         }
         let printed = |ability: AbilityRef| {
-            (ability.card == c.card && usize::from(ability.index) < def.abilities.len())
+            (ability.card == c.text && usize::from(ability.index) < def.abilities.len())
                 // A Room's abilities are its doors' (CR 709.5): the layers give the unlocked ones.
-                || cards.halves[c.card.0 as usize].is_some_and(|(left, right)| ability.card == left || ability.card == right)
+                || cards.halves[c.text.0 as usize].is_some_and(|(left, right)| ability.card == left || ability.card == right)
                 || copy.is_some_and(|copy| copy.adds_ability(ability))
         };
         for (nth, ability) in c.abilities.iter().flatten().copied().enumerate() {
@@ -1697,7 +1699,7 @@ impl<'a> Projector<'a> {
             }
         }
         for index in 0..def.abilities.len().min(c.abilities.len()) {
-            let ability = AbilityRef { card: c.card, index: index as u8 };
+            let ability = AbilityRef { card: c.text, index: index as u8 };
             if !c.abilities.contains(&Some(ability)) {
                 view.lost_abilities.push(def.abilities[index].text().to_string());
             }
@@ -1708,7 +1710,7 @@ impl<'a> Projector<'a> {
         // ...", is lost. With all its abilities, the walk below names it.
         if !lost_all
             && def.enchant.is_some()
-            && !c.abilities().any(|a| a == AbilityRef::enchant(c.card))
+            && !c.abilities().any(|a| a == AbilityRef::enchant(c.text))
             && let Some(line) = view.oracle_text.split('\n').find(|line| line.starts_with("Enchant "))
         {
             view.lost_abilities.push(line.to_string());
@@ -2129,11 +2131,21 @@ impl<'a> Projector<'a> {
                 .collect();
         }
         // A name an effect set (CR 612.8) or a copy effect states (CR 707.9b) is the name it has.
-        if c.name_set || obj.copiable().is_some_and(|copy| copy.name.is_some()) {
+        if c.name_set() || obj.copiable().is_some_and(|copy| copy.name.is_some()) {
             view.name = c.name.to_string();
         }
         // A text a copy effect's exception adds (CR 707.9b) is the copy's own, after the copied card's: Firion, Wild Rose
         // Warrior's token's "This Equipment's equip abilities cost {2} less to activate."
+        // One whose text box was exchanged reads as the text box it got, every text of it (CR 612.5), under its own name and art.
+        let held = s.held_text(obj).filter(|_| on_battlefield);
+        if let Some((values, others)) = held {
+            let texts = CardTable::box_texts(values, others).filter_map(|(card, _, _)| {
+                let given = game.cards.get(card);
+                // A Room's text is its unlocked doors', which are texts of their own here (CR 709.5).
+                (!given.is_room() && !given.text.is_empty()).then(|| crate::text::changed_text(given.text, given, game.cards, Query::words(game, id)))
+            });
+            view.oracle_text = texts.collect::<Vec<_>>().join("\n");
+        }
         if let Some(copy) = obj.copiable() {
             for card in copy.extra_texts() {
                 let given = self.game.cards.get(card);
@@ -2141,7 +2153,7 @@ impl<'a> Projector<'a> {
                 view.oracle_text = if view.oracle_text.is_empty() { text } else { format!("{}\n{text}", view.oracle_text) };
             }
         }
-        if def.is_room() && on_battlefield && !c.name_set {
+        if def.is_room() && on_battlefield && !c.name_set() {
             // A Room on the battlefield (CR 709.5) is its unlocked doors: their names, costs and text; a locked door is
             // one the client can show as locked.
             let doors = obj.marks.doors;
@@ -2149,9 +2161,10 @@ impl<'a> Projector<'a> {
             // With neither door unlocked there is no mana cost at all (CR 709.5), not {0}.
             view.mana_cost = if doors & (DOOR_LEFT | DOOR_RIGHT) == 0 { String::new() } else { def.room_cost(doors).to_string() };
             // The doors' text, read through the words it has now (CR 612).
-            let text = def.unlocked_doors(doors).map(|half| half.text).collect::<Vec<_>>().join("
-");
-            view.oracle_text = crate::text::changed_text(&text, def, game.cards, Query::words(game, id));
+            if held.is_none() {
+                let text = def.unlocked_doors(doors).map(|half| half.text).collect::<Vec<_>>().join("\n");
+                view.oracle_text = crate::text::changed_text(&text, def, game.cards, Query::words(game, id));
+            }
             view.unlocked_doors = vec![doors & DOOR_LEFT != 0, doors & DOOR_RIGHT != 0];
         }
 

@@ -1860,6 +1860,32 @@ pub struct Supertypes {
     pub world: bool,
 }
 
+/// Whether an object has no mana cost (CR 118.6, 707.9b: a copy that says so, whatever the card it copies prints; its mana value is 0),
+/// and whether an effect set its name (CR 612.8: it has that name alone, none of a split card's halves' or a Room's doors'). In one
+/// byte, which the characteristics of every object are copied and kept with.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Default, Debug)]
+pub struct NameAndCost(u8);
+
+impl NameAndCost {
+    /// It has a mana cost, if its card prints one, and its own names.
+    pub const PRINTED: NameAndCost = NameAndCost(0);
+
+    #[inline]
+    pub const fn no_cost(self) -> bool {
+        self.0 & 1 != 0
+    }
+    #[inline]
+    pub const fn name_set(self) -> bool {
+        self.0 & 2 != 0
+    }
+    pub const fn with_no_cost(self, no_cost: bool) -> NameAndCost {
+        NameAndCost(self.0 & !1 | no_cost as u8)
+    }
+    pub const fn with_name_set(self, set: bool) -> NameAndCost {
+        NameAndCost(self.0 & !2 | (set as u8) << 1)
+    }
+}
+
 pub use crate::subtypes::{SUBTYPE_WORDS, Subtype};
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]

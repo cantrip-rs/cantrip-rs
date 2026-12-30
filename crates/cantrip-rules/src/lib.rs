@@ -71,6 +71,8 @@ mod flip_tests;
 #[cfg(test)]
 mod copied_subtypes_tests;
 #[cfg(test)]
+mod text_box_tests;
+#[cfg(test)]
 mod intrinsic_counters_tests;
 #[cfg(test)]
 mod attack_effect_tests;
@@ -688,6 +690,10 @@ pub struct Game {
     /// object whose entry is worked out: they are used up once it arrives (`ops::next_copies_used`), so that they apply to all
     /// that enter with it, and are not where it doesn't enter after all. Bookkeeping of a call, not of the game.
     pub(crate) next_copies: Vec<(ObjectId, u32)>,
+    /// The text boxes chosen to be exchanged as an object enters whose entry is worked out: that object, the creature chosen, and
+    /// the text box that creature gets (`EffectKind::HoldText`), once the object arrives (`ops::texts_exchanged`). Bookkeeping of a call, as
+    /// `next_copies` is.
+    pub(crate) next_texts: Vec<(ObjectId, ObjectId, u32)>,
     /// The current mana activation's X, scoped across nested activations and reset before suspension returns.
     pub(crate) mana_activation_x: Option<u32>,
     /// The "when that mana is spent" delayed ability the mana ability being activated gives the mana it produces
@@ -906,7 +912,7 @@ impl Clone for Game {
             history_end: self.history_end,
             check: StateCheck::NONE,
             spells_as_cast: Default::default(),
-            own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
+            own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
             effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: self.cast_for.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
@@ -930,7 +936,7 @@ impl Game {
             check: StateCheck::NONE,
             spells_as_cast: Default::default(),
             own_text: self.own_text.clone(), producible_path: Default::default(), hypothetical_chance: None,
-            effect_words: self.effect_words.clone(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
+            effect_words: self.effect_words.clone(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
             effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: self.cast_for.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
@@ -951,6 +957,7 @@ impl Game {
         self.afterward = None;
         self.devouring = None;
         self.next_copies.clear();
+        self.next_texts.clear();
         self.mana_activation_x = None;
         self.mana_rider = 0;
         self.mana_interval = None;
@@ -1154,7 +1161,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
+        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -1668,7 +1675,7 @@ impl Game {
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
         let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
+        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll
@@ -1734,12 +1741,12 @@ impl Game {
                     id,
                     commander_ids: self.state.obj(id).commander_id.map_or([ObjectId::NONE; 8], |id| [id, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE, ObjectId::NONE]),
                     card: c.card,
+                    text: c.text,
                     controller: self.state.obj(id).controller,
                     token: self.state.obj(id).token,
                     name: c.name,
-                    name_set: false,
+                    name_and_cost: NameAndCost::PRINTED,
                     supertypes: c.supertypes,
-                    no_cost: false,
                     types: c.types,
                     subtypes: c.subtypes,
                     colors: c.colors,
@@ -4489,6 +4496,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn chars_as_enters(&mut self, entering: &Entering) -> Chars {
         ops::as_it_would_exist(self, entering).chars
+    }
+
+    fn exchange_text_as_enters(&mut self, entering: &mut Entering, other: ObjectId) {
+        ops::exchange_text_as_enters(self, entering, other);
     }
 
     fn sacrifice_each(&mut self, sacrifices: &[(PlayerId, ObjectId)]) -> LeftBattlefield {

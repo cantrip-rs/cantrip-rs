@@ -9,8 +9,7 @@ use cantrip_oracle as oracle;
 
 /// "... named Humble Merchant" (CR 612.8, layer 3): a text-changing effect that sets the name; the creature has no other name.
 fn humble_merchant(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.name = "Humble Merchant";
-    chars.name_set = true;
+    chars.set_name("Humble Merchant");
 }
 
 /// "When this Aura enters, tap enchanted creature and remove all counters from it." The permanent the Aura is attached to when

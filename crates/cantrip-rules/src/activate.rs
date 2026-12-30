@@ -40,7 +40,7 @@ pub(crate) fn activated(cx: &Cx, ability: AbilityRef) -> Option<&'static Activat
 /// turn, by anyone, as many times as it may be (an `ActivationAllowance` may allow more). Counted for the object (a new
 /// object is a new count) and for each instance of an identically worded ability on its own.
 pub(crate) fn limit_reached(cx: &Cx, id: ObjectId, chars: &Chars, index: usize, def: &ActivatedDef) -> bool {
-    if !def.once && !def.once_each_turn && def.times_each_turn == 0 && cx.card(chars.card).granted_once_each_turn.is_none() {
+    if !def.once && !def.once_each_turn && def.times_each_turn == 0 && cx.card(chars.text).granted_once_each_turn.is_none() {
         return false;
     }
     let Some(ability) = chars.abilities().nth(index) else { return false };
@@ -108,7 +108,7 @@ fn activated_this_turn(cx: &Cx, id: ObjectId, chars: &Chars, index: usize) -> u3
 /// Whether the `index`th ability of `id` is one its own static ability gave it to be activated only once each turn
 /// (`granted_limit_reached`).
 fn granted_limited(cx: &Cx, id: ObjectId, chars: &Chars, index: usize) -> bool {
-    let Some(limited) = cx.card(chars.card).granted_once_each_turn else { return false };
+    let Some(limited) = cx.card(chars.text).granted_once_each_turn else { return false };
     let Some(ability) = chars.abilities().nth(index) else { return false };
     if limited(cx, id, ability) == 0 {
         return false;
@@ -392,7 +392,9 @@ pub(crate) fn granted_by(
     givers: &std::cell::OnceCell<[layers::Giver; cantrip_state::MAX_ABILITIES]>,
 ) -> Option<Grant> {
     let obj = cx.s().obj(id);
-    if ability.card == cx.cards().intrinsic || ability.card == obj.card || ability.card == cx.cards().current(obj) || obj.copy.is_some_and(|c| c.card == ability.card) {
+    // One whose text box was exchanged has none of its own text (CR 612.5): what is of its card, something gave it.
+    let of_its_card = || ability.card == obj.card || ability.card == cx.cards().current(obj) || obj.copy.is_some_and(|c| c.card == ability.card);
+    if ability.card == cx.cards().intrinsic || (obj.text == 0 && of_its_card()) {
         return None;
     }
     let worked_out;
@@ -403,7 +405,7 @@ pub(crate) fn granted_by(
             &worked_out
         }
     };
-    if ability.card == chars.card {
+    if ability.card == chars.text {
         return None;
     }
     let slot = chars.abilities.iter().enumerate().filter(|(_, a)| a.is_some()).nth(index)?.0;

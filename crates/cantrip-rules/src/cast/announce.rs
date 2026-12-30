@@ -791,7 +791,7 @@ pub(super) fn announce_cast_option(cx: &mut Cx, player: PlayerId, spell: ObjectI
     // CR 118.6: a spell with no mana cost has an unpayable one, which can't be paid even once.
     if optional.spells_mana_cost {
         let chars = cx.chars(spell);
-        if chars.no_cost || !cx.card(chars.card).has_cost {
+        if chars.no_cost() || !cx.card(chars.card).has_cost {
             return Ok(0);
         }
     }

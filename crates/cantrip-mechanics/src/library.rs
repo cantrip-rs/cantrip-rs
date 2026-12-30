@@ -2257,7 +2257,7 @@ pub fn object_names_in_layers(q: &dyn LayerQuery, id: ObjectId) -> Vec<&'static 
 }
 
 fn names_of(state: &GameState, id: ObjectId, c: Chars, def: &'static CardDef, obj: &Obj) -> Vec<&'static str> {
-    if c.name_set || (obj.face_down_values().is_none() && obj.copy.as_ref().is_some_and(|copy| copy.name.is_some())) {
+    if c.name_set() || (obj.face_down_values().is_none() && obj.copy.as_ref().is_some_and(|copy| copy.name.is_some())) {
         return vec![c.name];
     }
     if def.is_room() && obj.zone.is(ZoneKind::Battlefield) {

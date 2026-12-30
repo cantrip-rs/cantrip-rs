@@ -372,7 +372,7 @@ fn gone_since_searched(q: &dyn Query, searcher: PlayerId, library: PlayerId) -> 
 /// copies, none for a copy that has none (CR 707.9b) or a face-down permanent (CR 708.2a), and a Room's unlocked doors on
 /// the battlefield (CR 709.5).
 pub fn mana_cost_of(card: &dyn Fn(CardId) -> &'static CardDef, obj: &Obj, c: &Chars) -> ManaCost {
-    if c.no_cost {
+    if c.no_cost() {
         return ManaCost::ZERO;
     }
     let def = card(c.card);
@@ -427,7 +427,7 @@ pub fn mana_value_with_x(card: &dyn Fn(CardId) -> &'static CardDef, state: &Game
     // one among them (CR 707.8a, 707.10g), has its front face's mana cost for its mana value; one that a copy effect makes a copy of
     // a back face has 0, whichever double-faced card it is.
     let cost = match front.back {
-        Some(back) if obj.transformed && obj.copied_card().is_none() && !back.has_cost && !front.back_land && !c.no_cost => {
+        Some(back) if obj.transformed && obj.copied_card().is_none() && !back.has_cost && !front.back_land && !c.no_cost() => {
             front.cost
         }
         _ => mana_cost_of(card, obj, c),
@@ -780,7 +780,9 @@ pub trait Query {
     /// it would have that keyword face up (`chars_if_face_up`: an effect that took its abilities leaves it none).
     fn turn_up_way(&self, id: ObjectId, by: TurnUp) -> Option<&'static WayDef> {
         let obj = self.obj(id);
-        let face_up = obj.copy.as_ref().filter(|c| !obj.own_faces(c)).map_or(obj.card, |c| c.card);
+        let own = || obj.copy.as_ref().filter(|c| !obj.own_faces(c)).map_or(obj.card, |c| c.card);
+        // Face up it would have the text box an exchange gave it still, and no other text (CR 612.5).
+        let face_up = self.state().held_text(obj).map_or_else(own, |(values, _)| values.card);
         let way = self.card(face_up).ways.iter().find(|w| by.is(w.kind))?;
         let keyword = if by == TurnUp::Disguise { Keyword::Disguise } else { Keyword::Morph };
         self.chars_if_face_up(id).has(keyword).then_some(way)
@@ -1111,10 +1113,10 @@ pub trait Query {
         Asker::asking(item.object, controller, asks, (by != self.text_linked(item.object)).then_some(by))
     }
 
-    /// The `index`th printed ability of the card `source` is now (`CardTable::current`), asking with `controller` as its "you",
-    /// as `source` has it (`CardTable::instance_of`).
+    /// The `index`th printed ability of the card whose text `source` has now (`CardTable::text_card`), asking with `controller` as its
+    /// "you", as `source` has it (`CardTable::instance_of`).
     fn ability_asker(&self, source: ObjectId, controller: PlayerId, index: u8) -> Asker {
-        let card = self.card_table().current(self.obj(source));
+        let card = self.card_table().text_card(self.state(), self.obj(source));
         let instance = self.card_table().instance_of(self.state(), source, None, AbilityRef { card, index });
         Asker::ability(source, controller, instance, None)
     }
@@ -1135,7 +1137,7 @@ pub trait Query {
             found = found.or(Some((card, by)));
         }
         debug_assert!(found.is_some(), "{}: a hook is asked of an object with its text", def.name);
-        let (card, by) = found.unwrap_or_else(|| (cards.current(self.obj(source)), None));
+        let (card, by) = found.unwrap_or_else(|| (cards.text_card(self.state(), self.obj(source)), None));
         Asker::rule(cards, self.state(), source, controller, by, card, kind, k)
     }
 
@@ -1774,6 +1776,10 @@ pub trait Game: Query {
     /// exception of a copy effect that changes its characteristics only if it is something (CR 707.9f: Moritte of the Frost's "if
     /// it's a creature") asks it of the record with the copy effect applied without that exception.
     fn chars_as_enters(&mut self, entering: &Entering) -> Chars;
+    /// Exchanges the text box of the permanent entering and that of `other`, a creature on the battlefield (CR 612.5, 701.12h), as it
+    /// enters: each has the rules text the other one had, for as long as it is that object. The text it gets applies to its own entry
+    /// from here on (CR 614.12, 616.1f). For a `CardDef::enters` that is marked `CardDef::enters_exchanging_text`: Deadpool, Trading Card.
+    fn exchange_text_as_enters(&mut self, entering: &mut Entering, other: ObjectId);
     /// Several players sacrifice at once (CR 701.21a, 101.4): "each player sacrifices", each pair who sacrifices and what,
     /// each judged as `sacrifice` judges it. What was sacrificed, as `sacrifice` returns it.
     fn sacrifice_each(&mut self, sacrifices: &[(PlayerId, ObjectId)]) -> LeftBattlefield;

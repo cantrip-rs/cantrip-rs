@@ -109,7 +109,7 @@ impl Giver {
 /// Whether `ability` is of the text an object whose characteristics are `chars` has (CR 607.1, 607.1a-b): the card's it is
 /// now, its face's or a copy effect's, read as a whole card (`CardTable::linked_card`).
 fn own_text(cards: &CardTable, chars: &Chars, ability: AbilityRef) -> bool {
-    cards.linked_card(ability.card) == cards.linked_card(chars.card)
+    cards.linked_card(ability.card) == cards.linked_card(chars.text)
 }
 
 /// `ability`, an ability `giver` gave `holder`, as linked abilities know it (CR 607.1, 607.5): of its card's text, acquired
@@ -214,7 +214,7 @@ pub fn acquisition_possible(cards: &CardTable, state: &GameState) -> bool {
     // entered as a copy of, covered by another copy effect for a while, it has anew (`GameState::given`).
     !state.merges.is_empty()
         || !state.given.is_empty()
-        || state.effects.iter().any(|e| matches!(e.kind, EffectKind::RestoreCopy { .. } | EffectKind::AddAbility(_)))
+        || state.effects.iter().any(|e| matches!(e.kind, EffectKind::RestoreCopy { .. } | EffectKind::HoldText { .. } | EffectKind::AddAbility(_)))
         || ability_granting_present(cards, state)
 }
 
@@ -230,15 +230,15 @@ pub(crate) fn surely_its_text(cards: &CardTable, chars: &Chars, slot: usize) -> 
     if ability.is_delayed() {
         return false;
     }
-    let of_face_up = ability.card == chars.card
-        || cards.halves.get(chars.card.0 as usize).copied().flatten().is_some_and(|(left, right)| ability.card == left || ability.card == right);
+    let of_face_up = ability.card == chars.text
+        || cards.halves.get(chars.text.0 as usize).copied().flatten().is_some_and(|(left, right)| ability.card == left || ability.card == right);
     ability.card == cards.intrinsic
         || (of_face_up && !chars.lost_all && !chars.text_lost && chars.abilities.iter().filter(|a| **a == Some(ability)).count() == 1)
 }
 
 /// How `id` has the ability in `slot` of `chars`, its characteristics now, if it is of its text (`GameState::copy_acquired`).
 fn text_acquired(cards: &CardTable, state: &GameState, id: ObjectId, chars: &Chars, slot: usize) -> Acquired {
-    let card = chars.abilities.get(slot).copied().flatten().map_or(chars.card, |ability| ability.card);
+    let card = chars.abilities.get(slot).copied().flatten().map_or(chars.text, |ability| ability.card);
     state.copy_acquired(id, cards.linked_card(card))
 }
 
@@ -718,7 +718,7 @@ impl LayerQuery for View<'_> {
     fn text_of(&self, source: ObjectId) -> CardId {
         match (self.asking, self.text) {
             (Some(by), Some(card)) if by.object == source => card,
-            _ => self.cards.current(self.state.obj(source)),
+            _ => self.cards.text_card(self.state, self.state.obj(source)),
         }
     }
 
@@ -1005,6 +1005,12 @@ struct ObjCtx<'a> {
 }
 
 impl ObjCtx<'_> {
+    /// The text box it got in an exchange, on the battlefield, where it has one (`GameState::held_text`).
+    #[inline]
+    fn held<'s>(&self, state: &'s GameState) -> Option<(&'s Copiable, &'s [Copiable])> {
+        if self.obj.text == 0 || !self.on_battlefield { None } else { state.held_text(self.obj) }
+    }
+
     /// The copiable values (CR 707.2), with the Room's doors (CR 709.5).
     fn start(&self, cards: &CardTable) -> Chars {
         let mut chars = match self.copy {
@@ -1506,10 +1512,20 @@ fn apply_steps(cx: &Ctx, o: &ObjCtx, stage: &Stage, from: usize, snap: &mut Snap
 fn starting(cx: &Ctx, o: &ObjCtx, li: usize, snap: &mut Snap) {
     let layer = LAYERS[li];
     let chars = &mut snap.chars;
+    // CR 612.5: the text box it got in an exchange. A change made to its text before that has changed its type line alone, a later one
+    // the text box it got too (CR 613.7, `cantrip_api::exchanged_changes`).
+    let held = if layer == Layer::Text { o.held(cx.state) } else { None };
+    if let Some((values, others)) = held {
+        exchange_text(cx.cards, o, values, others, chars);
+        let (line, text) = cantrip_api::exchanged_changes(cx.cards, cx.state, o.id, o.card, o.copy);
+        change_type_line(&line, chars);
+        change_rules_text(&text, chars);
+        keep_exceptions(cx, o, &line, chars);
+    }
     // CR 612.1, 613.1c, 613.8: the text-changing effects on a permanent or a spell, all together in the order they apply to
     // its text - the one order its words are read in (`cantrip_api::text_changes`). They depend on one another alone, and
     // nothing else in layer 3 on them.
-    if layer == Layer::Text && cx.state.text_changed && (o.on_battlefield || o.spell) {
+    if layer == Layer::Text && cx.state.text_changed && held.is_none() && (o.on_battlefield || o.spell) {
         let words = cantrip_api::text_changes(cx.cards, cx.state, o.id, o.card, o.copy);
         if !words.is_printed() {
             change_text(&words, chars);
@@ -1554,6 +1570,64 @@ fn starting(cx: &Ctx, o: &ObjCtx, li: usize, snap: &mut Snap) {
     }
 }
 
+/// Gives an object the text box it got in an exchange (CR 612.5, 701.12h; `GameState::held_text`) in place of the rules text its
+/// copiable values gave it: every ability and keyword, and what its characteristic-defining abilities defined - its creature
+/// types by changeling, its colorlessness by devoid, and a power and toughness of "*" (CR 208.2a). Its name, types, colors, mana cost
+/// and printed power and toughness are no rules text, and stay, as do the abilities exceptions of a copy gave it (`keep_exceptions`).
+/// The other defining abilities of the text it gets apply in their layers (`own_statics`).
+fn exchange_text(cards: &CardTable, o: &ObjCtx, values: &Copiable, others: &[Copiable], chars: &mut Chars) {
+    let mut text = initial(cards, values.card, Some(&values.rules_text()));
+    // A Room's rules text is its unlocked doors' (CR 709.5).
+    let doors: Vec<Copiable> = values.extra_texts().map(|door| Copiable { words: values.words, ..Copiable::of(door) }).collect();
+    merged_abilities(cards, &doors, false, CdaExclusions::NONE, false, &mut text);
+    if !others.is_empty() {
+        merged_abilities(cards, others, false, values.merged_excluded_cdas(), values.has_no_soulbond(), &mut text);
+    }
+    let excludes = |values: Option<&Copiable>, what: CdaExclusions| values.is_some_and(|c| c.excluded_cdas().contains(what));
+    if chars.keywords.has(Keyword::Changeling) {
+        chars.subtypes = cantrip_api::copiable_subtypes(o.def, o.copy);
+    }
+    // Devoid, a card's `colors` over those of its mana cost (`cantrip_mechanics::devoid`).
+    let devoid = |def: &CardDef| def.oracle && def.colors == Some(ColorSet::NONE) && def.cost.colors() != ColorSet::NONE;
+    if devoid(o.def) && o.copy.is_none_or(|c| c.colors.is_none()) && o.kept_colors.is_none() {
+        chars.colors = o.def.cost.colors();
+    }
+    if devoid(cards.get(values.card)) && !excludes(Some(values), CdaExclusions::COLOR) {
+        chars.colors = ColorSet::NONE;
+    }
+    if !excludes(o.copy, CdaExclusions::PT)
+        && let Some((power, toughness)) = o.def.statics.iter().filter(|s| s.own && s.layer == Layer::PtDefine).find_map(|s| s.lost_pt)
+    {
+        (chars.power, chars.toughness) = (Some(power), Some(toughness));
+        (chars.base_power, chars.base_toughness) = (chars.power, chars.toughness);
+    }
+    chars.text = text.text;
+    chars.keywords = text.keywords;
+    chars.protection = text.protection;
+    chars.hexproof_from = text.hexproof_from;
+    chars.toxic = text.toxic;
+    chars.riot = text.riot;
+    // Turning a face-down permanent face up is no ability of it (`turn_face_up_actions`), so no part of the text box it gave.
+    let mut abilities = text.abilities().filter(|&a| !cards.turns_face_up(a));
+    chars.abilities = std::array::from_fn(|_| abilities.next());
+}
+
+/// What the exceptions of its own copiable values give an object whose text box was exchanged, which are granted abilities and no part of
+/// the text box (`Copiable::rules_text`), in the words `words` its text changes made of them; and the creature types of the changeling it
+/// has with them.
+fn keep_exceptions(cx: &Ctx, o: &ObjCtx, words: &Words, chars: &mut Chars) {
+    let mut n = chars.abilities.iter().take_while(|a| a.is_some()).count();
+    for values in o.sources.iter().chain(o.copy) {
+        chars.keywords = Keywords(chars.keywords.0 | words.keywords(values.extra_keywords).0);
+        chars.toxic += values.extra_texts().map(|text| cx.cards.get(text).toxic).sum::<u16>();
+        for ability in values.extra_instances().take(MAX_ABILITIES - n) {
+            chars.abilities[n] = Some(ability);
+            n += 1;
+        }
+    }
+    changeling(chars);
+}
+
 thread_local! {
     /// The objects whose own characteristic-defining abilities of layer 7a are being applied (`View::chars_with_defined_pt`).
     static DEFINING: std::cell::RefCell<Vec<ObjectId>> = const { std::cell::RefCell::new(Vec::new()) };
@@ -1564,7 +1638,11 @@ thread_local! {
 fn own_statics(cx: &Ctx, o: &ObjCtx, layer: Layer, chars: &mut Chars) {
     // Exception text is the object's own too (CR 604.3a, 707.9a); a merged component's text, including its exceptions,
     // keeps its component link (CR 702.140e). Only state with extra texts needs the additional walk.
-    let others: Vec<_> = if o.sources.is_empty() && o.copy.is_none_or(|c| c.extra_abilities[0].instances == 0) {
+    // From layer 4 on, the text of one whose text box was exchanged is the one it got (CR 612.5, 613.1c), and none of its own.
+    let held = o.held(cx.state).is_some() && layer > Layer::Text;
+    let others: Vec<_> = if held {
+        cx.cards.held_texts_linked(cx.state, o.id).into_iter().flatten().collect()
+    } else if o.sources.is_empty() && o.copy.is_none_or(|c| c.extra_abilities[0].instances == 0) {
         Vec::new()
     } else {
         cx.cards.texts_linked_with_exclusions_of(cx.state, o.id, o.card, o.copy).skip(1).collect()
@@ -1575,7 +1653,7 @@ fn own_statics(cx: &Ctx, o: &ObjCtx, layer: Layer, chars: &mut Chars) {
         Layer::PtDefine => CdaExclusions::PT,
         _ => CdaExclusions::NONE,
     };
-    let primary_excluded = o.copy.is_some_and(|c| c.excluded_cdas().contains(excluded));
+    let primary_excluded = held || o.copy.is_some_and(|c| c.excluded_cdas().contains(excluded));
     let mut own = o.def.statics.iter().filter(|_| !primary_excluded).map(|st| (st, None, true))
         .chain(others.iter().filter(|(_, _, e)| !e.contains(excluded)).flat_map(|&(card, link, _)| {
             cx.cards.get(card).statics.iter().map(move |st| (st, link.map(|l| (l, card)), false))
@@ -1969,6 +2047,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
     }
     let mut chars = Chars {
         card,
+        text: card,
         // A token's name is its definition's, or the one the changed text that made it gave it (`CardDef::token_name_under`).
         name: copy_name.unwrap_or(def.name),
         types,
@@ -2015,8 +2094,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         // Printed riot (CR 702.136a): one instance, the card's or the one it copies.
         riot: u16::from(def.riot),
         abilities,
-        no_cost,
-        name_set: false,
+        name_and_cost: NameAndCost::PRINTED.with_no_cost(no_cost),
         lost_all: false,
         text_lost: false,
     };
@@ -2406,7 +2484,7 @@ impl GEntry {
         let grant = |source: ObjectId, stamp: u32, part: usize| Acquired { by: AcquiredBy::Grant, stamp, part: u8::try_from(part).unwrap_or(u8::MAX), source, donor: ObjectId::NONE };
         let part_of = |source: ObjectId, st: &'static StaticDef| {
             let obj = state.obj(source);
-            match cards.halves.get(cards.current(obj).0 as usize).copied().flatten() {
+            match cards.halves.get(cards.text_card(state, obj).0 as usize).copied().flatten() {
                 // A Room's doors count alike whichever is locked (CR 709.5).
                 Some((left, right)) => [left, right].into_iter().flat_map(|door| cards.get(door).statics).position(|s| std::ptr::eq(s, st)),
                 None => statics_of(cards, state, source).position(|s| std::ptr::eq(s, st)),
@@ -2546,7 +2624,7 @@ fn layers_with_entries(cx: &Ctx) -> u16 {
 fn asked_as(cards: &CardTable, state: &GameState, source: ObjectId, text: CardId, link: Option<Linked>) -> Option<(Linked, CardId)> {
     match link {
         Some(link) => Some((link, text)),
-        None if text != cards.current(state.obj(source)) => Some((cards.linked_to(state, source), text)),
+        None if text != cards.text_card(state, state.obj(source)) => Some((cards.linked_to(state, source), text)),
         None => None,
     }
 }
@@ -3476,8 +3554,8 @@ fn fields(c: &Chars) -> [(&'static str, Field); 25] {
         // Its instances of riot (CR 702.136b), a count as `must_attack` is.
         ("riot", Field::Number(Some(i32::from(c.riot)))),
         ("losses", bits(u64::from(c.lost_all) | u64::from(c.text_lost) << 1)),
-        ("marks", bits(u64::from(c.spell) | u64::from(c.no_cost) << 1 | u64::from(c.name_set) << 2 | u64::from(c.corrupted) << 3 | u64::from(c.ring_bearer) << 4)),
-        ("card", plain(&|h| c.card.hash(h))),
+        ("marks", bits(u64::from(c.spell) | u64::from(c.no_cost()) << 1 | u64::from(c.name_set()) << 2 | u64::from(c.corrupted) << 3 | u64::from(c.ring_bearer) << 4)),
+        ("card", plain(&|h| (c.card, c.text).hash(h))),
     ]
 }
 
@@ -3643,8 +3721,8 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.spell = !c.spell);
     vary(&|c| c.corrupted = !c.corrupted);
     vary(&|c| c.ring_bearer = !c.ring_bearer);
-    vary(&|c| c.no_cost = !c.no_cost);
-    vary(&|c| c.name_set = !c.name_set);
+    vary(&|c| c.name_and_cost = c.name_and_cost.with_no_cost(!c.no_cost()));
+    vary(&|c| c.name_and_cost = c.name_and_cost.with_name_set(!c.name_set()));
     pairs
 }
 
@@ -4240,10 +4318,11 @@ pub fn control_order_waiting(
 /// The layer a resolved effect of this kind is an entry of, ordered and applied one by one (`collect_entries`,
 /// `apply_effect`): its layer (`effect_layer`), but for a text change, which is none. An object's text changes are applied
 /// together as layer 3 begins (`starting`), in the order they apply to its text (CR 613.8, `cantrip_api::text_changes`):
-/// they depend only on one another, as the text of one object they change, and on nothing else in the layer.
+/// they depend only on one another, as the text of one object they change, and on nothing else in the layer. The text box it got in
+/// an exchange is given it there too, before them.
 fn entry_layer(kind: EffectKind) -> Option<Layer> {
     match kind {
-        EffectKind::ChangeText { .. } => None,
+        EffectKind::ChangeText { .. } | EffectKind::HoldText { .. } => None,
         _ => effect_layer(kind),
     }
 }
@@ -4255,7 +4334,7 @@ fn entry_layer(kind: EffectKind) -> Option<Layer> {
 /// `EffectKind` that changes a characteristic must be listed here, or a spell's would be lost as it resolves.
 pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
     Some(match kind {
-        EffectKind::ChangeText { .. } | EffectKind::SetName(_) => Layer::Text,
+        EffectKind::ChangeText { .. } | EffectKind::HoldText { .. } | EffectKind::SetName(_) => Layer::Text,
         EffectKind::AddTypes(_)
         | EffectKind::AddSupertypes(_)
         | EffectKind::LoseSupertypes(_)
@@ -4386,11 +4465,21 @@ fn lose_prevention(cards: &CardTable, card: CardId, index: u8, chars: &mut Chars
 /// landwalk, "forestwalk" to "islandwalk"; "protection from [color]"; "hexproof from [color]"): only the printed abilities
 /// are there yet, as what layer 6 grants comes after and no text change reaches it (CR 612.3).
 fn change_text(words: &Words, chars: &mut Chars) {
+    change_type_line(words, chars);
+    change_rules_text(words, chars);
+}
+
+/// What `change_text` does to the type line.
+fn change_type_line(words: &Words, chars: &mut Chars) {
     let changeling = chars.keywords.has(Keyword::Changeling);
     chars.subtypes = chars
         .subtypes
         .iter()
         .fold(SubtypeSet::NONE, |set, s| set.with(if changeling && s.is_creature_type() { s } else { words.subtype(s) }));
+}
+
+/// What `change_text` does to the printed keyword abilities.
+fn change_rules_text(words: &Words, chars: &mut Chars) {
     chars.keywords = words.keywords(chars.keywords);
     chars.hexproof_from = chars.hexproof_from.with_colors(words.colors(chars.hexproof_from.colors()));
     chars.protection = words.colors(chars.protection);
@@ -4402,8 +4491,7 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
         match (layer, effect.kind) {
             // CR 612.8: an effect that sets the name is a text-changing effect; the object loses every name it had.
             (Layer::Text, EffectKind::SetName(name)) => {
-                chars.name = name;
-                chars.name_set = true;
+                chars.set_name(name);
             }
             // CR 205.1b: added types are added; a land that becomes a creature is still a land.
             (Layer::Type, EffectKind::AddTypes(types)) => chars.types = TypeSet(chars.types.0 | types.0),
@@ -5263,6 +5351,7 @@ mod tests {
         abilities[0] = Some(ability);
         let chars = Chars {
             card,
+            text: card,
             name: "Holder",
             types: TypeSet::NONE,
             supertypes: Supertypes::default(),
@@ -5299,8 +5388,7 @@ mod tests {
             toxic: 0,
             riot: 0,
             abilities,
-            no_cost: false,
-            name_set: false,
+            name_and_cost: NameAndCost::PRINTED,
             lost_all: false,
             text_lost: false,
         };

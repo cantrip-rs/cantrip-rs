@@ -88,6 +88,7 @@ mod tests {
             };
             Chars {
                 card: CardId(0),
+                text: CardId(0),
                 name,
                 types: TypeSet::of(&[CardType::Land]),
                 supertypes: Supertypes::default(),
@@ -124,8 +125,7 @@ mod tests {
                 toxic: 0,
                 riot: 0,
                 abilities: [None; MAX_ABILITIES],
-                no_cost: false,
-                name_set: false,
+                name_and_cost: NameAndCost::PRINTED,
                 lost_all: false,
                 text_lost: false,
             }

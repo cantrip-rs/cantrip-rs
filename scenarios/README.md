@@ -926,6 +926,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   `ChosenSubtype` for a chosen creature or land type (Three Tree City, Phantasmal Terrain), `FirstChosenSubtype` and `SecondChosenSubtype` for an ordered pair (Illusionary Terrain), `ChosenObject` for the permanent chosen as it entered
   (Dauntless Bodyguard's creature), while that permanent is still on the battlefield (CR 400.7); and `ChosenModes`, the modes its modal abilities have
   chosen, numbered from 1 and read from the history (`1, 3` for Gollum's counter and draw)
+- `BotN.Battlefield.<Name>.TextBox`: the card whose rules text a permanent has since an exchange of text boxes (CR 612.5: Deadpool,
+  Trading Card), absent for one with its own
 - `BotN.Battlefield.<Name>.Exerted`, `true` for an exerted permanent (CR 701.43a) and absent otherwise
 - `BotN.Battlefield.<Name>.GoadedBy` (`Bot2`), the players who goaded a creature (CR 701.15a), absent otherwise
 - `BotN.Battlefield.<Name>.MustAttack` (`Bot2`, `Bot2; Bot3`, `Gideon, Battle-Forged`), the player or permanent each

@@ -30,7 +30,7 @@ fn mana_cost_zero_or_one(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     Verdict::each(choice, |card| {
         let chars = q.chars(card);
         let cost = mana_cost_of(&|c| q.card(c), q.obj(card), &chars);
-        !chars.no_cost && q.card(chars.card).has_cost && (cost == ZERO || cost == ONE)
+        !chars.no_cost() && q.card(chars.card).has_cost && (cost == ZERO || cost == ONE)
     })
 }
 

@@ -29,6 +29,12 @@ pub enum TokenFaces {
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Obj {
     row: ObjRow,
+    /// The rules text it has in place of its own (CR 612.5, 701.12h: the text box it got in an exchange), as `Copiable::merged` names
+    /// a run of `GameState::merged_sources`: the values whose rules text it is, and then those of the other components of a merged
+    /// permanent it was the text of. Zero for its own text, as nearly every object has. Of these values only what is rules text is
+    /// read (`cantrip_api::CardTable::texts`): the name, types, colors, cost and printed power and toughness stay its own. Kept as
+    /// the latest `EffectKind::HoldText` on it has it, and no copiable value (CR 707.2). Beside the row, where it takes no room.
+    pub text: u32,
     /// The counters on it (CR 122). Private: they are read through `counters` and `counter_kinds`, taken off through
     /// `remove_counters`, and put on only by the put path, `cantrip_rules::counters`, which names the player who puts them
     /// (CR 122.6a) and lets the replacement effects of counters being put apply (CR 614.1a).
@@ -1103,7 +1109,7 @@ impl Obj {
             face_down: false,
             seen_by: 0,
         };
-        Obj { row, counters: Counters::NONE }
+        Obj { row, text: 0, counters: Counters::NONE }
     }
     pub fn counters(&self, kind: CounterKind) -> i32 {
         self.counters.of(kind)
@@ -1483,6 +1489,21 @@ impl Copiable {
     /// Defining abilities excluded from all the already-merged components by a later copy effect (CR 707.9d).
     pub fn merged_excluded_cdas(&self) -> CdaExclusions {
         CdaExclusions(((self.cda_bits() >> 3) & 7) as u8)
+    }
+
+    /// The rules text of these values alone, as an exchange of text boxes moves it (CR 612.5, 701.12h): the card's, in the words it is in,
+    /// without what a copy effect said it does not copy (CR 707.9d) or loses. What the exceptions of a copy effect or an "as this enters"
+    /// ability gave is no part of it, and stays: "granted abilities aren't part of the rules text that get exchanged" (Exchange of Words'
+    /// ruling of 2022-10-07; CR 113.1a, 612.3).
+    pub fn rules_text(&self) -> Copiable {
+        let mut text = Copiable { words: self.words, stated: self.stated & Copiable::STATED_NO_EPIC, ..Copiable::of(self.card) };
+        text.set_cda_bits(self.cda_bits() & 0x3f);
+        text
+    }
+
+    /// Whether an exception adds an ability or a text of `card`.
+    pub fn adds_of(&self, card: CardId) -> bool {
+        self.extra_abilities.iter().any(|e| e.instances > 0 && e.card == card)
     }
 
     /// A characteristic-replacing exception excludes the existing texts' defining abilities, not later acquisitions.
@@ -2777,6 +2798,10 @@ pub enum EffectKind {
     /// `to` (Trait Doctoring, Artificial Evolution). Card code reads its words through `Query::words`; the layers change
     /// the type line.
     ChangeText { from: Word, to: Word },
+    /// The text box of another object, exchanged for the affected one's (CR 612.5, 701.12h; layer 3): its rules text is that of the values
+    /// `text` names (`Obj::text`), as the other object's was when they were exchanged, whatever becomes of that object. `entered`: it
+    /// entered with it (Deadpool, Trading Card), so what it chose or exiled as it entered is linked to that text (`GameState::copied_by`).
+    HoldText { text: u32, entered: bool },
     /// "[It] becomes ... named [name]" (CR 612.8): a text-changing effect (layer 3) that sets the object's name, so it
     /// loses any names it had and has only this one, for every rule and effect that asks its name (the legend rule,
     /// "with the same name", a chosen name). Its rules text is not changed: text that refers to the object by name still
@@ -3935,6 +3960,8 @@ pub const MAX_ABILITIES: usize = 32;
 /// afterwards. The controller is captured too: a same-identity phased-out object's live control may later change.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct LastKnown {
+    /// The definition whose rules text it last had (`Chars::text`).
+    pub text: CardId,
     pub id: ObjectId,
     /// Commander identities represented by the source when it dealt damage, captured for Commander damage history.
     pub commander_ids: [ObjectId; 8],
@@ -3945,11 +3972,9 @@ pub struct LastKnown {
     pub token: bool,
     /// Its name as it last had it (CR 201.2): a copy's, a face-down permanent's none, or one an effect set (CR 612.8).
     pub name: &'static str,
-    /// An effect set its name (`Chars::name_set`).
-    pub name_set: bool,
+    /// Whether an effect set its name, and whether it had no mana cost (`Chars::name_and_cost`).
+    pub name_and_cost: NameAndCost,
     pub supertypes: Supertypes,
-    /// It had no mana cost (`Chars::no_cost`).
-    pub no_cost: bool,
     pub types: TypeSet,
     pub subtypes: SubtypeSet,
     pub colors: ColorSet,

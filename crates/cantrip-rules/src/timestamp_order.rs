@@ -87,6 +87,7 @@ impl Receiving {
         row.copy = entering.copy;
         row.transformed = entering.transformed;
         row.flipped = entering.flipped;
+        row.text = entering.text;
         // Only what a bestowed spell becomes is bestowed (CR 702.103b, 400.7).
         row.bestowed &= cantrip_api::enters_as_spell(cx.s(), entering.object);
         let mut one = Receiving::of(cx, entering.object, entering.controller, &row, entering.attach, face_down);
@@ -131,7 +132,9 @@ impl Receiving {
                 one.changes_itself |= cards.becoming[text.0 as usize].itself;
             }
             // A Room's doors are unlocked later, and it keeps its timestamp (CR 709.5).
-            if let Some((left, right)) = cards.halves[cards.current(row).0 as usize] {
+            if row.text == 0
+                && let Some((left, right)) = cards.halves[cards.current(row).0 as usize]
+            {
                 one.does = one.does.union(footprint(cards, left)).union(footprint(cards, right));
             }
         }
