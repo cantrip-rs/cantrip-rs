@@ -1257,7 +1257,7 @@ impl<'a> Projector<'a> {
                 }
                 EffectKind::PlayFromLibraryTopOf { owner, any_color } if e.controller == p => {
                     let whose = if owner == self.viewer { "your".to_string() } else { format!("{}'s", self.names[owner.0 as usize]) };
-                    let mana = if any_color { ", spending mana as though it were mana of any color to cast it" } else { "" };
+                    let mana = if any_color { ", spending mana as though it were mana of any color to cast it," } else { "" };
                     format!("{you} may play the top card of {whose} library{mana}")
                 }
                 // "You may cast [sorcery] spells as though they had flash" (CR 702.8a, 611.2c): a permission about the player, on no

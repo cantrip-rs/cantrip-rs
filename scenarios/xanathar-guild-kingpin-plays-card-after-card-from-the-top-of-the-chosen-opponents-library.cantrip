@@ -1,0 +1,106 @@
+# Xanathar, Guild Kingpin with three players. In Bot1's upkeep of turn 4 Bot2 is chosen: Bot1 alone sees the top card of Bot2's library,
+# and nobody sees Bot3's. Bot1 plays Forest from it, which is Bot1's land for the turn, then casts Grizzly Bears, Lightning Bolt and Blaze with
+# X = 1 from it with blue and green mana (CR 609.4b); the next top, Clearwater Pathway, stays, as the land play is used. The Bears are Bot1's; the
+# Bolt and the Blaze go to Bot2's graveyard. That mana doesn't cast the Lightning Bolt in Bot1's own hand. Bot2 can't cast Mutagenic Growth
+# that turn and Bot3 can. On turn 5 it is over: the top is hidden from Bot1 and Bot2 casts Mutagenic Growth.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Xanathar, Guild Kingpin
+Lightning Bolt
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mutagenic Growth
+Wastes x7
+Forest
+Grizzly Bears
+Lightning Bolt
+Blaze
+Clearwater Pathway
+Swamp x10
+
+[Bot3 Deck]
+Mutagenic Growth
+Mutagenic Growth
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Xanathar, Guild Kingpin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T3 Bot3.Main1]
+? Bot1.Sees.Bot2.LibraryTop = (hidden)
+Bot1.Target(Bot2)
+[T4 Bot1.Main1]
+? Bot1.Sees.Bot2.LibraryTop = Forest
+? Bot2.Sees.Bot2.LibraryTop = (hidden)
+? Bot3.Sees.Bot2.LibraryTop = (hidden)
+? Bot1.Sees.Bot3.LibraryTop = (hidden)
+? Bot1.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Library.Forest.Play
+! Bot1.Hand.Island.Play
+? Bot1.Sees.Bot2.LibraryTop = Grizzly Bears
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Library.Grizzly Bears.Cast
+Bot1.Pass
+! Bot2.Hand.Mutagenic Growth.Cast
+Bot2.Pass
+Bot3.Hand.Mutagenic Growth.Cast(Xanathar, Guild Kingpin)
+Bot3.Modes(1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 18
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Island; Xanathar, Guild Kingpin; Forest; Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Lightning Bolt
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+Bot1.Library.Blaze.Cast(Bot3; X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 17
+? Bot2.Graveyard = Blaze; Lightning Bolt; Wastes
+? Bot1.Sees.Bot2.LibraryTop = Clearwater Pathway
+! Bot1.Library.Clearwater Pathway.Play
+[T5 Bot2.Main1]
+? Bot1.Sees.Bot2.LibraryTop = (hidden)
+Bot2.Hand.Mutagenic Growth.Cast(Xanathar, Guild Kingpin)
+Bot2.Modes(1)
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Graveyard = Black Lotus

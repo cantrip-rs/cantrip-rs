@@ -1,0 +1,68 @@
+# The top card of Bot2's library is cast by Xanathar, Guild Kingpin's permission as a card of Bot1's own hand could be (the ruling: "You
+# may also pay alternative costs"): on turn 3 Mulldrifter for its evoke cost {2}{U}, paid with red mana (CR 609.4b), so it is sacrificed to
+# its owner's graveyard and Bot1 draws two cards; on turn 5 Exalted Angel face down for {3} (CR 702.37c), and Bot2, whose card it is, does not see what it
+# is. On turn 7 Grafdigger's Cage stops Bot1 from casting Grizzly Bears from the library (CR 101.2) but not from playing Forest from it.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Xanathar, Guild Kingpin
+Grafdigger's Cage
+Island x20
+
+[Bot2 Deck]
+Wastes x8
+Mulldrifter
+Wastes
+Exalted Angel
+Wastes
+Forest
+Grizzly Bears
+Swamp x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Xanathar, Guild Kingpin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+? Bot1.Hand.Count = 3
+Bot1.Library.Mulldrifter.Cast(Ability: Evoke)
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 5
+? Bot2.Graveyard = Mulldrifter; Wastes
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Xanathar, Guild Kingpin
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Library.Exalted Angel.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Exalted Angel
+? Bot2.Sees.Bot1.FaceDown =
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Forest.Play
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+? Bot1.Sees.Bot2.LibraryTop = Grizzly Bears
+! Bot1.Library.Grizzly Bears.Cast
+
+[Expect]
+Turn = 7
+Bot2.Library.Top = Grizzly Bears

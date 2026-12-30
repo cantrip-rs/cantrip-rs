@@ -1228,6 +1228,41 @@ fn bolass_citadel_shows_its_controller_the_top_of_their_library_and_nobody_else(
     assert_eq!(tops, ["Lightning Bolt", "Mox Sapphire", "Island", "Tundra", "Swamp"], "the tops Bot1 was shown");
 }
 
+/// "You may look at the top card of their library any time" (CR 401.2, `EffectKind::LookAtLibraryTopOf`): for the turn Xanathar's
+/// ability chose Bot2, Bot1's view holds the top card of Bot2's library, named, and says so beside Bot1's life total; the views of
+/// Bot2, whose library it is, and of Bot3 hold no card of any library. While a card cast from there is being paid for, Bot1 isn't
+/// shown the next one (CR 401.5).
+#[test]
+fn xanathar_shows_its_controller_the_top_of_the_chosen_opponents_library_and_nobody_else() {
+    use cantrip_host::protocol::ZoneKindView;
+    let mut tops: Vec<String> = Vec::new();
+    let mut casting = false;
+    play_looking("xanathar-guild-kingpin-plays-card-after-card-from-the-top-of-the-chosen-opponents-library", |session, views, step| {
+        let third = session.view(3).map_err(|r| r.detail).unwrap();
+        for (seat, view) in [(2, &views[1]), (3, &third)] {
+            assert!(!view.objects.iter().any(|o| o.zone == Some(ZoneKindView::Library)), "Bot{seat} is shown a card of a library");
+        }
+        let seen: Vec<_> = views[0].objects.iter().filter(|o| o.zone == Some(ZoneKindView::Library)).collect();
+        if says(views, 0, 0, "You may look at the top card of Bot2's library any time this turn.") {
+            if step["Requests"].to_string().contains("PayCostsPrompt") {
+                assert!(seen.is_empty(), "Bot1 is shown the next card while the one above it is being cast");
+                casting = true;
+                return false;
+            }
+            assert_eq!(seen.len(), 1, "Bot1 is not shown exactly the top card of Bot2's library");
+            assert!(seen[0].zone_owner == 2 && seen[0].known && !seen[0].name.is_empty());
+            if tops.last() != Some(&seen[0].name) {
+                tops.push(seen[0].name.clone());
+            }
+        } else {
+            assert!(seen.is_empty(), "Bot1 is shown a card of a library with nothing that lets them look");
+        }
+        false
+    });
+    assert_eq!(tops, ["Forest", "Grizzly Bears", "Lightning Bolt", "Blaze", "Clearwater Pathway"], "the tops Bot1 was shown");
+    assert!(casting, "no cast from the library stopped at its payment");
+}
+
 /// The host's `CheckBlocks` (docs/host-protocol.md, "Checking a declaration of blockers") judges Bot1's declaration under
 /// Lure (CR 509.1c): no blocks is no declaration, with the issue naming the creature that must block; the scenario's own block
 /// is one; and the prompt's verdict on no blocks is the host's.
