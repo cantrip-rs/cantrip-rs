@@ -1,0 +1,55 @@
+# Dusk Feaster with four card types in Bot1's graveyard costs {3}{B}{B}: five lands pay it. Printed 4/5 with flying.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Swamp
+Swamp
+Dusk Feaster
+Swamp
+Swamp
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dusk Feaster.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dusk Feaster.Power = 4
+Bot1.Battlefield.Dusk Feaster.Toughness = 5
+Bot1.Battlefield.Dusk Feaster.Keywords = Flying
+Bot1.Graveyard.Count = 6
