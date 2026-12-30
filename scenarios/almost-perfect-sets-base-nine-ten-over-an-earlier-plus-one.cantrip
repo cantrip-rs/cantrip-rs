@@ -1,0 +1,49 @@
+# Almost Perfect ({4}{G}{W}, Enchant creature): "Enchanted creature has base power and toughness 9/10." Base P/T is set in layer 7b,
+# so the +1/+1 from Raffine's Guidance (cast first, on turn 3, for {W}) still applies on top: the Memnite is 10/11 after Almost
+# Perfect, not 9/10. The Memnite attacks on turn 3 and deals 10, taking Bot2 from 20 to 10.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Raffine's Guidance
+Almost Perfect
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raffine's Guidance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Almost Perfect.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 10
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 20

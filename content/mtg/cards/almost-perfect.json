@@ -1,0 +1,6 @@
+{
+  "name": "Almost Perfect",
+  "manaCost": "{4}{G}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has base power and toughness 9/10 and has indestructible."
+}

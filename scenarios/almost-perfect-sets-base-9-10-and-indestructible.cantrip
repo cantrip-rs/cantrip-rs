@@ -1,0 +1,42 @@
+# Almost Perfect ({4}{G}{W}, Enchant creature): "Enchanted creature has base power and toughness 9/10 and has indestructible." Bot1's
+# Memnite (base 1/1, cast turn 1) becomes 9/10 with indestructible. Cost paid on turn 3: Black Lotus (white, 3 mana), Mox Pearl,
+# Mox Sapphire and Mox Emerald (green), six mana in all.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Almost Perfect
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Almost Perfect.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 9
+? Bot1.Battlefield.Memnite.Toughness = 10
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 9
+Bot1.Battlefield.Memnite.Toughness = 10
+Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot1.Battlefield.Almost Perfect.AttachedTo = Memnite
