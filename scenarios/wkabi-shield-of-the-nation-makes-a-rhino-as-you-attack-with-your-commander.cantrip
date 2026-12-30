@@ -1,0 +1,61 @@
+# W'Kabi, Shield of the Nation: Bot1 attacks with its commander and controls a Hedron Archive, mana value 4: a 4/4 green Rhino with trample. An
+# attack with W'Kabi, who is no commander, makes none.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Gleemox x7
+W'Kabi, Shield of the Nation
+Hedron Archive
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Hand.W'Kabi, Shield of the Nation.Cast
+Bot1.Hand.Hedron Archive.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rhino Token.Power = 4
+? Bot1.Battlefield.Rhino Token.Toughness = 4
+? Bot1.Battlefield.Rhino Token.Colors = Green
+? Bot1.Battlefield.Rhino Token.Keywords = Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(W'Kabi, Shield of the Nation)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.W'Kabi, Shield of the Nation.Tapped = false
+? Turn = 3
+? Bot2.Life = 37
+? Bot1.Battlefield.Rhino Token#2 = (absent)
+
+[Expect]
+Turn = 3
+Bot2.Life = 37
+Bot1.Battlefield.Rhino Token#2 = (absent)
