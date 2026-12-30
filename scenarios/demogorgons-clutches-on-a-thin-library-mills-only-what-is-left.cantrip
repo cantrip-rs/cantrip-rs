@@ -1,0 +1,31 @@
+# "Mills two cards" with one card left: Demogorgon's Clutches, cast on turn 1 off Black Lotus with Bot2 as its target. Bot2 has
+# seven Islands and one card in its library. It discards two by its own choice, then mills the one card left and stops, since a
+# player mills as many cards as it can (CR 701.17a): its library is empty and its graveyard holds three cards, and it is still
+# at 18 life.
+
+[Bot1 Deck]
+Black Lotus
+Demogorgon's Clutches
+Swamp x5
+Forest
+Mountain
+Plains x2
+Swamp x10
+
+[Bot2 Deck]
+Island x8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demogorgon's Clutches.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island#1; Island#2)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 3
+Bot2.Hand.Count = 5
+Bot2.Library.Count = 0
