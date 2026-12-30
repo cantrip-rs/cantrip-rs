@@ -1,0 +1,82 @@
+# Leonardo, the Balance: two Soldiers enter and trigger twice. Bot1 declines the first and accepts the second, so each creature it controls gets
+# one counter; the next two tokens that turn trigger nothing (CR 603.2h). On turn 3 it works again. Bot2's Memnite gets none.
+
+[Variant]
+Bot1: hand 14; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Deck]
+Gleemox x10
+Leonardo, the Balance
+Raise the Alarm
+Raise the Alarm
+Raise the Alarm
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Leonardo, the Balance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Leonardo, the Balance.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Soldier Token#1.Power = 2
+? Bot1.Battlefield.Soldier Token#2.Power = 2
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Leonardo, the Balance.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+? Bot1.Battlefield.Leonardo, the Balance.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Leonardo, the Balance.Power = 5
+? Bot2.Battlefield.Memnite.Power = 1
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Leonardo, the Balance.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Leonardo, the Balance.Power = 5
+Bot2.Battlefield.Memnite.Power = 1
