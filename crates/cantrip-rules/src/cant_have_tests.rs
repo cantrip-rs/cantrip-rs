@@ -110,6 +110,31 @@ fn what_is_no_resolved_effect_of_the_meantime_comes_back() {
     }
 }
 
+/// A "hexproof from [quality]" counter (CR 122.1b, 702.11d) gives that ability and not hexproof: one kind adds to another, it is
+/// lost to "loses all abilities" from after it and kept over one from before (CR 613.7c), and a ban on hexproof covers it
+/// (CR 702.11e) for as long as it lasts.
+#[test]
+fn a_hexproof_from_counter_gives_that_variant() {
+    let mut g = game();
+    let [it, other, stripped_first] = [(); 3].map(|()| put(&mut g, &BEAR));
+    let counter = |g: &mut RulesGame, on, kind| crate::counters::put(&mut cx(g), on, kind, 1, YOU, crate::counters::How::Effect);
+    counter(&mut g, it, CounterKind::HexproofFromMonocolored);
+    assert_eq!((g.chars(it).hexproof_from, has(&g, it, Keyword::Hexproof)), (HexproofFrom::MONOCOLORED, false));
+    assert_eq!(g.chars(other).hexproof_from, HexproofFrom::NONE);
+    counter(&mut g, it, CounterKind::HexproofFromBlack);
+    let both = g.chars(it).hexproof_from;
+    assert_eq!(both, HexproofFrom::MONOCOLORED.and(CounterKind::HexproofFromBlack.hexproof_from().expect("a hexproof from")));
+    ban(&mut g, it);
+    assert_eq!(g.chars(it).hexproof_from, HexproofFrom::NONE);
+    turn_ends(&mut g);
+    assert_eq!(g.chars(it).hexproof_from, both);
+    for id in [it, stripped_first] {
+        effect(&mut g, id, EffectKind::LoseAllAbilities, Duration::Indefinite);
+    }
+    counter(&mut g, stripped_first, CounterKind::HexproofFromMonocolored);
+    assert_eq!((g.chars(it).hexproof_from, g.chars(stripped_first).hexproof_from), (HexproofFrom::NONE, HexproofFrom::MONOCOLORED));
+}
+
 /// The part of a resolving spell or ability's effect that would give it (CR 113.11): never had, though the effect would outlast the
 /// ban, while its other part is. One that began before the ban is had again once that ends.
 #[test]

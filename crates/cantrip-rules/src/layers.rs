@@ -1699,14 +1699,15 @@ fn own_statics(cx: &Ctx, o: &ObjCtx, layer: Layer, chars: &mut Chars) {
 }
 
 
-/// Each kind of keyword counter on the object (CR 122.1b) as the layer-6 effect it is, "gains [keyword]", at the timestamp
-/// of its counters (CR 613.7c), put among the effects in timestamp order. Exalted is a triggered ability (CR 702.83a), which each
-/// exalted counter gives: a permanent with two of them has two, and each triggers (CR 113.2c).
+/// Each kind of keyword counter on the object (CR 122.1b) as the layer-6 effect it is, "gains [keyword]" or "gains hexproof from
+/// [quality]", at the timestamp of its counters (CR 613.7c), put among the effects in timestamp order. Exalted is a triggered ability
+/// (CR 702.83a), which each exalted counter gives: a permanent with two of them has two, and each triggers (CR 113.2c).
 fn keyword_counters(cards: &CardTable, state: &GameState, id: ObjectId, obj: &Obj, fx: &mut Vec<ContinuousEffect>) {
     for kind in CounterKind::KEYWORDS {
-        let (times, given) = match kind.keyword() {
-            Some(k) => (obj.counters(kind).min(1), EffectKind::AddKeywords(Keywords::of(&[k]))),
-            None => {
+        let (times, given) = match (kind.keyword(), kind.hexproof_from()) {
+            (Some(k), _) => (obj.counters(kind).min(1), EffectKind::AddKeywords(Keywords::of(&[k]))),
+            (None, Some(quality)) => (obj.counters(kind).min(1), EffectKind::HexproofFrom(quality)),
+            (None, None) => {
                 let exalted = AbilityRef { card: cards.intrinsic, index: cantrip_api::intrinsic::EXALTED };
                 (obj.counters(kind).min(cantrip_state::MAX_ABILITIES as i32), EffectKind::AddAbility(exalted))
             }
