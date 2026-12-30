@@ -1,0 +1,6 @@
+{
+  "name": "Song of the Dryads",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant permanent\nEnchanted permanent is a colorless Forest land."
+}
