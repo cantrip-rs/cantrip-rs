@@ -1,0 +1,64 @@
+# "For each creature you control with no abilities, you may have that creature assign its combat damage as though it weren't blocked" (CR 510.1c): of Bot1's two blocked
+# 3/3 Grizzly Bears the first asked does and the second doesn't. Ruxa itself, blocked too, has abilities and is never asked.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x5
+Ruxa, Patient Professor
+Grizzly Bears
+Grizzly Bears
+Forest x12
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ruxa, Patient Professor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ruxa, Patient Professor; Grizzly Bears#1; Grizzly Bears#2)
+Bot2.Block(Ornithopter#1 > Ruxa, Patient Professor; Ornithopter#2 > Grizzly Bears#1; Ornithopter#3 > Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter#2 = (absent)
