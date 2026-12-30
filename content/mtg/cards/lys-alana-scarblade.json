@@ -1,0 +1,8 @@
+{
+  "name": "Lys Alana Scarblade",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Elf Assassin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Discard an Elf card: Target creature gets -X/-X until end of turn, where X is the number of Elves you control."
+}

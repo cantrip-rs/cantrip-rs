@@ -1,0 +1,57 @@
+# Bot2 kills Lys Alana Scarblade with her ability on the stack. X is counted as it resolves: only Llanowar Elves is left, so Hill
+# Giant (3/3) gets -1/-1.
+
+[Bot1 Deck]
+Black Lotus
+Lys Alana Scarblade
+Mox Emerald
+Llanowar Elves
+Elvish Mystic
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lys Alana Scarblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lys Alana Scarblade.Activate(Target: Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Lys Alana Scarblade)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lys Alana Scarblade = (absent)
+Bot2.Battlefield.Hill Giant.Power = 2
+Bot2.Battlefield.Hill Giant.Toughness = 2

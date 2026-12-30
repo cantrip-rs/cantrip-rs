@@ -1,0 +1,68 @@
+# X is the Elves Bot1 controls: Lys Alana Scarblade and Prowess of the Fair, a Kindred Enchantment; Bot2's Llanowar Elves doesn't
+# count. Hill Giant (3/3) is a 1/1 until end of turn and a 3/3 again on turn 4. Only an Elf card pays the cost: Grizzly Bears is
+# refused, Llanowar Elves discarded.
+
+[Bot1 Deck]
+Black Lotus
+Lys Alana Scarblade
+Mox Jet
+Swamp
+Prowess of the Fair
+Llanowar Elves
+Grizzly Bears
+Elvish Mystic
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lys Alana Scarblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prowess of the Fair.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lys Alana Scarblade.Activate(Target: Hill Giant)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 1
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+? Bot1.Battlefield.Lys Alana Scarblade.Tapped = true
+? Bot1.Graveyard = Llanowar Elves; Black Lotus
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant.Toughness = 3
