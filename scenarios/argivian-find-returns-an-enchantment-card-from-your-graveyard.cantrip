@@ -1,0 +1,70 @@
+# Argivian Find ({W}, CR 115.1, 400.3): an instant, "Return target artifact or enchantment card from your graveyard to your hand". Bot1's
+# Absolute Grace, an enchantment, is destroyed by Bot2's Dawn to Dusk on T4 and returns to Bot1's hand on T5, paid with one Plains. The
+# artifact-only filter of the mutant cannot take an enchantment.
+
+[Bot1 Deck]
+Gleemox
+Mox Emerald
+Absolute Grace
+Argivian Find
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Absolute Law
+Dawn to Dusk
+Plains
+Plains
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Absolute Grace.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Absolute Law.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Dawn to Dusk.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot1.Battlefield.Absolute Grace)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Absolute Grace
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Argivian Find.Cast(Bot1.Graveyard.Absolute Grace)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Absolute Grace = (absent)
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Argivian Find
+Bot1.Battlefield.Absolute Grace = (absent)
+Bot2.Graveyard = Dawn to Dusk
