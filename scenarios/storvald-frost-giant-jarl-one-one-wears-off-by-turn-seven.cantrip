@@ -1,0 +1,56 @@
+# Same turn 5 setup: Bot1 chooses mode 2 and Storvald becomes a base 1/1 until end of turn. The effect must not last: on turn 7 Storvald
+# is its printed 7/7 again.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Storvald, Frost Giant Jarl
+Island
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Storvald, Frost Giant Jarl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Storvald, Frost Giant Jarl.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Storvald, Frost Giant Jarl.Power = 7
+Bot1.Battlefield.Storvald, Frost Giant Jarl.Toughness = 7

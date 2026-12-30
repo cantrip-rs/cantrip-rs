@@ -1,0 +1,51 @@
+# Storvald is cast on turn 5 with Forest, Island, Plains, Sol Ring (2) and Black Lotus (three green): 8 mana, enough for {4}{G}{W}{U}.
+# Its enters trigger is "choose one or both" with the modes in order: mode 1 is base 7/7, mode 2 is base 1/1. Bot1 chooses mode 2 and
+# targets Storvald itself, so it becomes a base 1/1 until end of turn.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Storvald, Frost Giant Jarl
+Island
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Storvald, Frost Giant Jarl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Storvald, Frost Giant Jarl.Power = 1
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Storvald, Frost Giant Jarl.Power = 1
+Bot1.Battlefield.Storvald, Frost Giant Jarl.Toughness = 1
