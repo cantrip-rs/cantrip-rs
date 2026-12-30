@@ -1,0 +1,40 @@
+# Spreading Seas enchants an Island: neither the one on the battlefield nor the one in the hand may be chosen. Both "you may"s are
+# declined, and nothing moves.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bruna, Light of Alabaster
+Island
+Mox Sapphire
+Spreading Seas
+Spreading Seas
+Unholy Strength
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bruna, Light of Alabaster.Cast
+Bot1.Hand.Spreading Seas.Cast(Island)
+[T3 Bot1.Main1]
+Bot1.Attack(Bruna, Light of Alabaster > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Spreading Seas)
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bruna, Light of Alabaster.Power = 5
+Bot1.Battlefield.Spreading Seas.AttachedTo = Island
+Bot2.Life = 15
