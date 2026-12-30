@@ -13,7 +13,7 @@ use cantrip_state::{XCost, XCosted};
 use crate::{Cx, ops, R, static_rules, Stop};
 use crate::actions::stack_item;
 use crate::cast::announce::{
-    announce_cast_option, announce_hybrids_as, announce_life, announce_optional, announce_order, announce_reduction,
+    announce_any_number, announce_cast_option, announce_hybrids_as, announce_life, announce_optional, announce_order, announce_reduction,
     announce_symbol_life_as, announce_twobrids_for, announce_x, ask_optional, cast_modes, cast_options, choose_additional,
     choose_one_additional, least_x, most_x, multikick_most, on_announced, paid_options_now, share_within, spell_x_mana,
     x_bound, x_only_zero, x_spent_as_the_text_says,
@@ -482,6 +482,19 @@ pub(crate) fn cast(
     // life owed already is not asked about (CR 118.3, 119.4).
     let mut options_added: Vec<(CostOrigin, Cost, Option<Asker>)> = Vec::new();
     for (asker, worded, option) in cost_options(cx, &cost_change_sources(cx), cx, player, spell) {
+        // "You may pay any amount of mana": how much is announced as a number (CR 601.2b) and is in the total cost; what the
+        // payment does for the spell is a replacement effect about it, with that number (`CostOption::any_number`).
+        if let Some(index) = option.any_number {
+            let times = announce_any_number(cx, player, spell, option.cost.mana)?;
+            if times > 0 {
+                cost.mana = cost.mana.plus(&option.cost.mana.times(times).ok_or(Stop::Cancel)?);
+                let timestamp = cx.st().timestamp();
+                let kind = EffectKind::Replacement { card: worded, index, to: Target::None, into: Target::None, value: times };
+                cx.st().effect_push(ContinuousEffect { source: asker.source, controller: player, timestamp, affected: spell, kind, duration: Duration::Indefinite, words: Words::NONE });
+                cx.state_changed();
+            }
+            continue;
+        }
         let owed = option.cost.try_plus_life(cost.life() + extra.life() + u32::from(life));
         if !owed.is_some_and(|owed| can_pay_other(cx, spell, player, &owed)) || !ask_optional(cx, player, spell, worded, cx.card(worded).labels.len(), true)? {
             continue;

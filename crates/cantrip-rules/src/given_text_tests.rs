@@ -1218,7 +1218,7 @@ static RULES: CardDef = CardDef {
     activation_rules: &[|q, me, _, _, _| hear(q, me.source, "activation", true)],
     cost_changes: &[|q, source, _, _, _| hear(q, source, "cost change", CostDelta::NONE)],
     cost_additions: &[|q, source, _, _| hear(q, source, "cost addition", None)],
-    cost_options: &[CostOption { applies: |q, source, _, _| hear(q, source, "cost option", false), cost: Cost::NONE, change: CostDelta::NONE }],
+    cost_options: &[CostOption { applies: |q, source, _, _| hear(q, source, "cost option", false), cost: Cost::NONE, change: CostDelta::NONE, any_number: None }],
     grants_pay_with: &[|q, source, _, _| hear(q, source, "pay with", PayWith::NONE)],
     ability_alternatives: &[|q, me, _, _, _| hear(q, me.source, "ability alternative", None)],
     spend_any_mana: &[|q, me, _| hear(q, me.source, "spend any", AnyMana::No)],

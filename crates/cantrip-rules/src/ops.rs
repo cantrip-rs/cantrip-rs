@@ -5806,11 +5806,28 @@ fn put_spell_copy(cx: &mut Cx, mut item: StackItem, spell: ObjectId, copier: Pla
     item.since = cx.g.log.len() as u32;
     cx.st().zone_push(Zone::STACK, copy);
     cx.st().stack_push(item);
+    copy_amounts_paid(cx, spell, copy, copier);
     let item = *cx.s().stack.last().expect("the copy was just put on the stack");
     let targets = cx.s().targets(&item).to_vec();
     became_targets(cx, targets, &item);
     cx.emit(Event::Copied { copy, original: spell, player: copier });
     Ok(Some(copy))
+}
+
+/// What was paid for `spell` as an additional cost of any amount of mana a permanent offers (`CostOption::any_number`) counts as
+/// paid for its copy (CR 118.8, 707.10: a copy copies the decisions about additional costs), so the replacement effect that came
+/// of it applies to the copy too, with the same number.
+fn copy_amounts_paid(cx: &mut Cx, spell: ObjectId, copy: ObjectId, copier: PlayerId) {
+    let paid = |e: &&ContinuousEffect| match e.kind {
+        EffectKind::Replacement { card, index, .. } => e.affected == spell && cx.card(card).cost_options.iter().any(|option| option.any_number == Some(index)),
+        _ => false,
+    };
+    let amounts: Vec<ContinuousEffect> = cx.s().effects.iter().filter(paid).copied().collect();
+    for effect in amounts {
+        let timestamp = cx.st().timestamp();
+        cx.st().effect_push(ContinuousEffect { affected: copy, controller: copier, timestamp, ..effect });
+        cx.state_changed();
+    }
 }
 
 /// Copies the activated or triggered ability on the stack that `ability` names (`Target::Ability`, its serial) for

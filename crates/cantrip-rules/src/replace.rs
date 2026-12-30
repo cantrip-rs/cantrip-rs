@@ -701,6 +701,13 @@ fn granted_prevention_asker(cx: &Cx, e: &ContinuousEffect, card: CardId, index: 
     crate::static_rules::lasting_asker(cx, e, RuleList::GrantedPreventions, card, usize::from(index))
 }
 
+/// Whether a lasting replacement effect about `affected` has that object still: it is live (CR 400.7), or it is the token
+/// `proposal` puts onto the battlefield, which is in no zone until it has entered (CR 111.1). One that a copy of a permanent spell
+/// becomes has the effects of the spell (CR 608.3f, `ops::carry_effects`).
+fn still_about(state: &GameState, affected: ObjectId, proposal: &Proposal) -> bool {
+    live(state, affected) || matches!(proposal, Proposal::ZoneChange(z) if z.object == affected && z.to.is(ZoneKind::Battlefield))
+}
+
 /// Whether any effect could apply to an event about `subject`: a permanent with replacements, or the subject's own
 /// card, which has some that function from every zone. The guard that keeps the hot path free of replacement work.
 pub(crate) fn possible(cx: &Cx, subject: Option<ObjectId>) -> bool {
@@ -988,7 +995,7 @@ pub(crate) fn next_whose_control(cx: &mut Cx, proposal: &Proposal, own: Option<(
             let _others = cx.others_text();
             for (e, index, def) in whose_control_effects(cx, proposal.kind()) {
                 let origin = Origin::Granted(e.timestamp);
-                if (!e.kind.outlives_affected() && matches!(e.kind, EffectKind::Replacement { .. }) && !live(cx.s(), e.affected))
+                if (!e.kind.outlives_affected() && matches!(e.kind, EffectKind::Replacement { .. }) && !still_about(cx.s(), e.affected, proposal))
                     || applied.contains(&(e.source, index, origin))
                 {
                     continue;
@@ -1312,7 +1319,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
             }
             _ => continue,
         };
-        if !outlives && !live(cx.s(), e.affected) {
+        if !outlives && !still_about(cx.s(), e.affected, proposal) {
             continue;
         }
         let def = &cards.get(card).granted_replacements[index as usize];
