@@ -1,22 +1,11 @@
 use cantrip_api::*;
 use cantrip_mechanics::library::object_has_name;
-use cantrip_mechanics::{delayed, effects};
+use cantrip_mechanics::{copy, delayed, effects};
 use cantrip_oracle as oracle;
 
 /// I: "Surveil 3." (CR 701.25.)
 fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::surveil(g, item, 3)
-}
-
-/// The delayed ability's effect: "Copy it" (CR 707.10), the spell that was cast riding along as the trigger's subject. The copy is
-/// not cast, and "except it isn't legendary" is part of its copiable values (CR 707.9b, 707.2), so the permanent it becomes as it
-/// resolves is a token (CR 707.10a) that is not legendary. The text lets
-/// nobody choose new targets for it (CR 707.10c): a creature spell cast for its mutate cost keeps its target (CR 702.140a).
-fn copy_the_spell_nonlegendary(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(spell) = item.subject.object() else { return Ok(()) };
-    let values = g.copiable_values(spell).nonlegendary();
-    g.copy_spell_as(spell, item.controller, false, values)?;
-    Ok(())
 }
 
 /// III: "Choose a card name" (CR 201.4), any card name; then its "this turn" ability is set up (CR 603.7b), the card's delayed
@@ -60,7 +49,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             cantrip_mechanics::triggers::CREATURE_SPELL_YOU_CAST,
-            copy_the_spell_nonlegendary,
+            copy::copy_that_spell_nonlegendary,
             "When you next cast a creature spell this turn, copy it, except the copy isn't legendary.",
         ),
     ],
