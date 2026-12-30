@@ -1458,6 +1458,11 @@ impl GameState {
         self.obj(by.object).marks.choices.colors(by)
     }
 
+    /// The word each player chose as this object entered, by its linked text (CR 607.2f).
+    pub fn chosen_players_options(&self, by: Linked) -> Option<PlayersOptions> {
+        self.obj(by.object).marks.choices.players_options(by)
+    }
+
     /// The creature type chosen in secret for `by`'s object, to `by`, and who chose it: the only player who may reveal it.
     pub fn secret_subtype(&self, by: Linked) -> Option<(Subtype, PlayerId)> {
         self.obj(by.object).marks.choices.secret_subtype(by)

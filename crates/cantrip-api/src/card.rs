@@ -120,6 +120,9 @@ pub struct Entering {
     /// The different colors of "as this enters, choose two colors" (CR 614.12a, 607.2d), read with `GameState::chosen_colors`
     /// (`cantrip_mechanics::effects::enters_choosing_two_colors`).
     pub chosen_colors: Option<ColorSet>,
+    /// The word each player chose as it enters, of the two its text offers them (CR 614.12a, 607.2f): Archangel of Strife's war or
+    /// peace (`cantrip_mechanics::choose::each_player_chooses_option_as_enters`).
+    pub chosen_players_options: Option<PlayersOptions>,
     /// The player chosen as it enters (CR 614.12a): True-Name Nemesis.
     pub chosen_player: Option<PlayerId>,
     /// The player chosen in secret as it enters (CR 614.12a), by the player it enters under: Guardian Archon
@@ -237,6 +240,7 @@ impl Entering {
             chosen_subtype_pair: None,
             chosen_player_pair: None,
             chosen_colors: None,
+            chosen_players_options: None,
             chosen_player: None,
             secret_player: None,
             chosen_card: None,

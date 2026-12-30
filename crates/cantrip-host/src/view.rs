@@ -1965,6 +1965,13 @@ impl<'a> Projector<'a> {
         for (key, p) in s.chosen_player_pair(text).into_iter().flat_map(|[first, second]| [("first player", first), ("second player", second)]) {
             choices.push(ChoiceView { key: key.into(), value: seat(p).to_string(), ..Default::default() });
         }
+        // The word each player chose as it entered (CR 607.2f), as the one word chosen is below: "option of [player]".
+        if let Some(chosen) = s.chosen_players_options(text) {
+            for (p, index) in s.players.iter().enumerate().filter_map(|(at, _)| Some((PlayerId(at as u8), chosen.of(PlayerId(at as u8))?))) {
+                let label = Label::Option(chosen.card, index).with_words(Query::words(game, id));
+                choices.push(ChoiceView { key: format!("option of {}", seat(p)), value: label_text_in(game.cards, &label).into_owned(), ..Default::default() });
+            }
+        }
         // A type chosen in secret is shown only to the player who chose it, until it is revealed as a cost (CR 607.2d): then it is
         // the announced type of the ability on the stack, below.
         if let Some((sub, chooser)) = s.secret_subtype(text)
