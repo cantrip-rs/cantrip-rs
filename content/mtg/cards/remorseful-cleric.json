@@ -1,0 +1,11 @@
+{
+  "name": "Remorseful Cleric",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nSacrifice this creature: Exile target player's graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}
