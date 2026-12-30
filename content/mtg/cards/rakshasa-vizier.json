@@ -1,0 +1,8 @@
+{
+  "name": "Rakshasa Vizier",
+  "manaCost": "{2}{B}{G}{U}",
+  "type": "Creature — Demon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever one or more cards are put into exile from your graveyard, put that many +1/+1 counters on this creature."
+}

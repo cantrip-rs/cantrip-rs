@@ -1,0 +1,64 @@
+# Rakshasa Vizier: "one or more cards", and a token is not a card (CR 108.2b, 111.8). On turn 4 Bot2's Kaya's Guile makes Bot1 sacrifice a
+# Soldier token and then exiles Bot1's graveyard while the token is still in it. The two cards there, Black Lotus and Raise the Alarm, are
+# exiled: the Vizier gets two counters, not three.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Black Lotus
+Rakshasa Vizier
+Raise the Alarm
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Plains
+Mox Pearl
+Kaya's Guile
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rakshasa Vizier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Raise the Alarm.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+? Bot1.Graveyard.Count = 2
+Bot2.Hand.Kaya's Guile.Cast
+Bot2.Modes(Cast without)
+Bot2.Modes(1; 2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Soldier Token#1)
+? Bot1.Graveyard.Count = 0
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Rakshasa Vizier.Counters.PlusOnePlusOne = 2
