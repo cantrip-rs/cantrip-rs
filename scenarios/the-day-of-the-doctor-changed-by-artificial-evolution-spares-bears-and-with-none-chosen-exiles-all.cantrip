@@ -1,0 +1,45 @@
+# "Doctor" changed to Bear in The Day of the Doctor's text (CR 612.2): the Cult Healer can't be chosen, the Grizzly Bears can. Bot1 chooses none, and all creatures are exiled (its ruling).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Day of the Doctor
+Cult Healer
+Grizzly Bears
+Artificial Evolution
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Cult Healer.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.The Day of the Doctor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.The Day of the Doctor; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Doctor)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Cult Healer)
+Bot1.Choose()
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 7
+Exile = Cult Healer; Grizzly Bears
