@@ -1,0 +1,50 @@
+# Spirit of the Labyrinth: no player draws more than one card each turn. At Bot1's end step Bot1 has drawn already and is not asked. Bot2
+# has not and is: on turn 3 it declines, on turn 5 it draws a card, and on turn 6 its Memnite can't attack, with only Bot1 to attack.
+
+[Bot1 Deck]
+Gleemox x5
+The Second Doctor
+Spirit of the Labyrinth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Spirit of the Labyrinth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Second Doctor.Cast
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 1
+? Bot2.Hand.Count = 8
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot1.Hand.Count = 2
+? Bot2.Hand.Count = 9
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 20
