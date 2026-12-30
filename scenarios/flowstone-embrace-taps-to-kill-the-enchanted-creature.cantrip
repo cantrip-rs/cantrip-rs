@@ -1,0 +1,45 @@
+# Flowstone Embrace (aura, {1}{R}) enchants Memnite. Its {T} ability gives the enchanted creature +2/-2, so Memnite (1/1) has toughness -1 and dies on
+# turn 5. Memnite and the aura both go to the graveyard.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Flowstone Embrace
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Flowstone Embrace.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Flowstone Embrace.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 2
+
+[Expect]
+Bot1.Graveyard.Count = 2

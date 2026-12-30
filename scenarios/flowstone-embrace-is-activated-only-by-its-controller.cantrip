@@ -1,0 +1,40 @@
+# Flowstone Embrace's ability belongs to the Aura's controller. Bot1 enchants Bot2's Steel Wall (0/4): on turn 4 Bot2 is refused the ability, and
+# on turn 5 Bot1 activates it: the Wall is 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Flowstone Embrace
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Steel Wall
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flowstone Embrace.Cast(Bot2.Battlefield.Steel Wall)
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Flowstone Embrace.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Flowstone Embrace.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Steel Wall.Power = 2
+Bot2.Battlefield.Steel Wall.Toughness = 2

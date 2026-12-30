@@ -1,0 +1,39 @@
+# Flowstone Embrace enchants a creature. Bot1 first tries to cast it on its own Mountain: refused. It is then cast on Memnite, which stays alive
+# (toughness 1) because the aura's {T} ability is never used.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Flowstone Embrace
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Flowstone Embrace.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Flowstone Embrace.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard.Count = 0
