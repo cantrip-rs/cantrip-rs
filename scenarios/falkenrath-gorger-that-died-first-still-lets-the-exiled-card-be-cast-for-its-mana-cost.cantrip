@@ -1,0 +1,53 @@
+# Vampire Nighthawk is exiled with the madness Falkenrath Gorger gave it, and Shock kills the Gorger before the madness ability resolves. The Nighthawk can still be cast for
+# {1}{B}{B} (the ruling of 2016-04-08).
+
+[Bot1 Deck]
+Gleemox x5
+Falkenrath Gorger
+Faithless Looting
+Vampire Nighthawk
+Grizzly Bears
+Plains x15
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Falkenrath Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Vampire Nighthawk; Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Falkenrath Gorger)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Falkenrath Gorger; Faithless Looting; Grizzly Bears
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vampire Nighthawk.Toughness = 3

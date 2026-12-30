@@ -1,0 +1,30 @@
+# "Each Vampire creature card you own": Firdoch Core is a Vampire card through its changeling, but no creature card, so it has no madness: Faithless Looting puts it into the
+# graveyard.
+
+[Bot1 Deck]
+Gleemox x2
+Falkenrath Gorger
+Faithless Looting
+Firdoch Core
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Falkenrath Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Firdoch Core; Plains)
+
+[Expect]
+Exile.Count = 0
+Stack.Count = 0
+Bot1.Graveyard = Faithless Looting; Plains; Firdoch Core
