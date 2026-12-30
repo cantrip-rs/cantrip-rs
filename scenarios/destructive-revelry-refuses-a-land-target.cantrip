@@ -1,0 +1,31 @@
+# Destructive Revelry's target is an artifact or enchantment: Bot2's Forest is refused, and the Mox Pearl it could not target is destroyed (Oracle text, CR 115.1).
+[Bot1 Deck]
+Destructive Revelry
+Mountain
+Forest
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Mox Pearl
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Destructive Revelry.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Destructive Revelry.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot2.Life = 18
