@@ -1,0 +1,9 @@
+{
+  "name": "Shields of Velis Vel",
+  "manaCost": "{W}",
+  "type": "Kindred Instant — Shapeshifter",
+  "oracleText": "Changeling (This card is every creature type.)\nCreatures target player controls get +0/+1 and gain all creature types until end of turn.",
+  "keywords": [
+    "Changeling"
+  ]
+}
