@@ -1,0 +1,40 @@
+# Leyline of Combustion beside Nadu, Winged Wisdom: Bot2's Electrolyze naming Nadu and Bot1 triggers Nadu's own ability for
+# Nadu becoming a target and the Leyline's once for both (CR 603.2c, the ruling): 2 damage to Bot2, not 4.
+
+[Bot1 Deck]
+Leyline of Combustion
+Black Lotus
+Forest
+Nadu, Winged Wisdom
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Electrolyze
+Island
+Island x15
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nadu, Winged Wisdom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Electrolyze.Cast
+Bot2.Divide(Bot1.Battlefield.Nadu, Winged Wisdom: 1; Bot1: 1)
+Bot1.Triggers(Leyline of Combustion; Nadu, Winged Wisdom)
+? Stack.Count = 3
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 19

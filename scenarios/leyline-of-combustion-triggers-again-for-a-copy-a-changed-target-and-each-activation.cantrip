@@ -1,0 +1,77 @@
+# Leyline of Combustion: Bot2's Shock at Bot1 triggers it, and so do, each as a later event, Bot2's Fork copy of the Shock
+# (its targets become targets as it is put onto the stack, CR 707.10) and the Shock's target changed to Bot1's Memnite by
+# Bot1's Deflecting Swat (CR 115.7d): 2 damage each. On turn 4 Triskelion's ability, activated twice at Bot1, is two abilities
+# of one source: 2 damage for each.
+
+[Bot1 Deck]
+Leyline of Combustion
+Black Lotus
+Memnite
+Deflecting Swat
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Fork
+Black Lotus
+Black Lotus
+Triskelion
+Island x15
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Hand.Fork.Cast(Stack.Shock)
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Target()
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Deflecting Swat.Cast(Stack.Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 14
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Life = 18
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Triskelion.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Triskelion.Activate(Bot1)
+Bot2.Battlefield.Triskelion.Activate(Bot1)
+? Stack.Count = 4
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 16

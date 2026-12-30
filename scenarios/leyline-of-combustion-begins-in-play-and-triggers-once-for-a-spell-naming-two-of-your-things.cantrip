@@ -1,0 +1,58 @@
+# Leyline of Combustion begins the game on the battlefield. Bot2's Electrolyze naming Bot1 and Bot1's Memnite deals 2
+# damage to Bot2 once; a Shock of Bot1's own at Bot1 and a Shock of Bot2's at Bot2 do nothing.
+
+[Bot1 Deck]
+Leyline of Combustion
+Memnite
+Mountain
+Shock
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Electrolyze
+Island
+Shock
+Mox Ruby
+Island x15
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Electrolyze.Cast
+Bot2.Divide(Bot1: 1; Bot1.Battlefield.Memnite: 1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Life = 18
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Life = 17
+[T4 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 16
