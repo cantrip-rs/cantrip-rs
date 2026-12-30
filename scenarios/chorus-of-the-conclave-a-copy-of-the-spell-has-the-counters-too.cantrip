@@ -1,0 +1,72 @@
+# Bot1 pays {2} more for Grizzly Bears and copies the spell with Double Major: the copy copies the decision about the additional
+# cost (CR 118.8, 707.10), so the token enters with two counters as the Bears do. The copy of Memnite, for which nothing more was
+# paid, enters with none.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus x3
+Chorus of the Conclave
+Mox Sapphire
+Grizzly Bears
+Memnite
+Double Major x2
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chorus of the Conclave.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chorus of the Conclave.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Double Major.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memnite.Cast(Kicked: 0)
+Bot1.Hand.Double Major.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#1.Power = 4
+Bot1.Battlefield.Grizzly Bears#2.Power = 4
+Bot1.Battlefield.Grizzly Bears#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#2.Power = 1
