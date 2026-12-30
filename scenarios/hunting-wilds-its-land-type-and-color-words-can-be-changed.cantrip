@@ -1,0 +1,61 @@
+# Magical Hack makes Forest read Island and Sleight of Mind makes green read red (CR 612.2): the kicked spell finds
+# Island cards, and those it found become red 3/3 creatures.
+
+[Variant]
+Bot1: hand 13; maximum 13
+
+[Bot1 Deck]
+Hunting Wilds
+Magical Hack
+Sleight of Mind
+Gleemox x10
+Mountain x2
+Island x10
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Hand.Hunting Wilds.Cast(Kicked: 1)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(Stack.Hunting Wilds)
+Bot1.Hand.Sleight of Mind.Cast(Stack.Hunting Wilds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+Bot1.Search(Island#1; Island#2)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Island#1.Types = Land; Creature
+Bot1.Battlefield.Island#1.Colors = Red
+Bot1.Battlefield.Island#2.Power = 3
+Bot1.Battlefield.Island#2.Tapped = false

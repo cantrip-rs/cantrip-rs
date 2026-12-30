@@ -1,0 +1,6 @@
+{
+  "name": "Hunting Wilds",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {3}{G} (You may pay an additional {3}{G} as you cast this spell.)\nSearch your library for up to two Forest cards, put them onto the battlefield tapped, then shuffle.\nIf this spell was kicked, untap all Forests put onto the battlefield this way. They become 3/3 green creatures with haste that are still lands."
+}
