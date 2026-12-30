@@ -1,0 +1,31 @@
+# Brawn on the battlefield, with a Taiga (a Forest) its controller controls, has trample itself and gives the Memnite none
+# (CR 113.6b); Bolted, it gives the Memnite trample from the graveyard at once.
+
+[Bot1 Deck]
+Black Lotus
+Taiga
+Brawn
+Memnite
+Lightning Bolt
+Taiga
+Taiga x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Taiga.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Taiga.Activate(Ability: {G})
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Brawn.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Brawn.Keywords = Trample
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Taiga.Activate(Ability: {R})
+Bot1.Hand.Lightning Bolt.Cast(Brawn)
+
+[Expect]
+Bot1.Graveyard = Brawn; Lightning Bolt; Black Lotus
+Bot1.Battlefield.Memnite.Keywords = Trample

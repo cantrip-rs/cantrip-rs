@@ -1,0 +1,11 @@
+{
+  "name": "Brawn",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Incarnation",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nAs long as this card is in your graveyard and you control a Forest, creatures you control have trample.",
+  "keywords": [
+    "Trample"
+  ]
+}

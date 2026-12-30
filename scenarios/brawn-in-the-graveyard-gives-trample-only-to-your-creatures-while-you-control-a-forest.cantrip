@@ -1,0 +1,36 @@
+# Brawn: "Trample. As long as this card is in your graveyard and you control a Forest, creatures you control have trample."
+# Brawn is discarded to hand size on turn 5. Until Bot1 has a Forest the Memnite has no trample (Bot2's Forest is not
+# Bot1's); Bot1's Overgrown Tomb, a Swamp Forest no card name of which is Forest, gives it. Bot2's Memnite never has it.
+
+[Bot1 Deck]
+Brawn
+Memnite
+Overgrown Tomb
+Island x18
+
+[Bot2 Deck]
+Forest
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Discard(Brawn)
+[T6 Bot2.Main1]
+? Bot1.Graveyard = Brawn
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Overgrown Tomb.Play
+Bot1.Accept
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Brawn
+Bot1.Battlefield.Memnite.Keywords = Trample
+Bot2.Battlefield.Memnite.Keywords = (absent)
