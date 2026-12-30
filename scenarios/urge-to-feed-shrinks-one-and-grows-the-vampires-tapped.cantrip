@@ -1,0 +1,47 @@
+# Urge to Feed on Bot1's own Vampire Nighthawk: its toughness is 0 as the Vampires are tapped, and the counter it gets as one of them saves it (its ruling; CR 704.4).
+# The Vampire Interloper left untapped gets none; the Memnite, no Vampire, can't be chosen, nor can Bot2's Sengir Vampire.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Urge to Feed
+Vampire Nighthawk
+Vampire Interloper
+Memnite
+Island x16
+
+[Bot2 Deck]
+Sengir Vampire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Sengir Vampire)
+Bot1.Hand.Vampire Nighthawk.Cast(Ability: Without paying)
+Bot1.Hand.Vampire Interloper.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Urge to Feed.Cast(Bot1.Battlefield.Vampire Nighthawk; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Sengir Vampire)
+Bot1.Choose(Vampire Nighthawk)
+? Bot1.Battlefield.Vampire Nighthawk.Power = 0
+? Bot1.Battlefield.Vampire Nighthawk.Toughness = 1
+? Bot1.Battlefield.Vampire Nighthawk.Tapped = true
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Vampire Nighthawk.Power = 3
+Bot1.Battlefield.Vampire Nighthawk.Toughness = 4
+Bot1.Battlefield.Vampire Nighthawk.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vampire Interloper.Tapped = false
+Bot1.Battlefield.Vampire Interloper.Power = 2

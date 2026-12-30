@@ -1,0 +1,44 @@
+# "Vampire" is a word of the spell's text (CR 612.2): changed to Bear on the stack, Grizzly Bears may be tapped to grow and Vampire Nighthawk may not.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Urge to Feed
+Vampire Nighthawk
+Grizzly Bears
+Artificial Evolution
+Island x16
+
+[Bot2 Deck]
+Goliath Sphinx
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Goliath Sphinx)
+Bot1.Hand.Vampire Nighthawk.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Urge to Feed.Cast(Bot2.Battlefield.Goliath Sphinx; Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Urge to Feed; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Vampire Nighthawk)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot2.Battlefield.Goliath Sphinx.Power = 5
+Bot2.Battlefield.Goliath Sphinx.Toughness = 4
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Vampire Nighthawk.Tapped = false
