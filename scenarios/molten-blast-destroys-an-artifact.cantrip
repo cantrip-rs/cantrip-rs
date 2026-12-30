@@ -1,0 +1,50 @@
+# Molten Blast's second mode destroys Bot2's Mox Pearl, an artifact (Oracle text: choose one).
+[Bot1 Deck]
+Molten Blast
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Mox Pearl
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Blast.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot2.Battlefield.Ornithopter.Power = 0

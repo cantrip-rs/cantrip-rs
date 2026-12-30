@@ -1,0 +1,6 @@
+{
+  "name": "Molten Blast",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Molten Blast deals 2 damage to target creature or planeswalker.\n• Destroy target artifact."
+}
