@@ -1,0 +1,6 @@
+{
+  "name": "Scale the Heights",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Put a +1/+1 counter on up to one target creature. You gain 2 life. You may play an additional land this turn.\nDraw a card."
+}
