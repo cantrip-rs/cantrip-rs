@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Mentor",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}, {T}, Discard a card: Create a 1/1 green Elf Druid creature token named Llanowar Elves. It has \"{T}: Add {G}.\""
+}
