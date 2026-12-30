@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Mourning",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\nWhen this creature enters, exile a card from the top of your library face down for each opponent you have.\nCoven — At the beginning of your end step, if you control three or more creatures with different powers, put a card exiled with this creature into its owner's hand.",
+  "keywords": [
+    "Defender"
+  ]
+}
