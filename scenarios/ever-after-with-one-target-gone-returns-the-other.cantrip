@@ -1,0 +1,58 @@
+# In response to Ever After Bot2's Cremate exiles Memnite, one of its two targets: Ever After still returns Grizzly Bears as a Zombie and goes to the bottom of the library.
+
+[Bot1 Deck]
+Gleemox x4
+Buried Alive
+Ever After
+Black Lotus
+Plains x15
+Grizzly Bears
+Memnite
+Glory Seeker
+
+[Bot2 Deck]
+Gleemox
+Cremate
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Memnite; Glory Seeker)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ever After.Cast
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Cremate.Cast(Bot1.Graveyard.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Zombie
+Bot1.Graveyard = Black Lotus; Buried Alive; Glory Seeker
+Bot1.Library.Count = 15
