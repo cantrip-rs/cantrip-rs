@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Paper",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "As this Equipment becomes attached to a creature, choose a creature card name and a creature type.\nEquipped creature has ward {1}, it can't be blocked, and its name and creature type are the last chosen name and creature type.\nEquip {2}"
+}
