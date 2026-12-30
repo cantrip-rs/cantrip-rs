@@ -1,0 +1,76 @@
+# Two Lightbringers: the first exiles one Dune Beetle on turn seven and is sacrificed. On turn nine the second Lightbringer cannot target the Beetle now in exile (not on the battlefield), and exiles the other Beetle. Both Beetles end in exile.
+
+[Bot1 Deck]
+Lightbringer
+Lightbringer
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Dune Beetle
+Dune Beetle
+Swamp
+Swamp
+Swamp
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Dune Beetle.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Lightbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Dune Beetle.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Lightbringer.Activate(Bot2.Battlefield.Dune Beetle#1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Lightbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Lightbringer.Activate(Bot2.Exile.Dune Beetle)
+Bot1.Battlefield.Lightbringer.Activate(Bot2.Battlefield.Dune Beetle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dune Beetle; Dune Beetle
+Exile.Count = 2
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield = Swamp; Swamp; Swamp

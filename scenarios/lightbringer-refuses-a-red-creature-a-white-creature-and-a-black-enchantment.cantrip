@@ -1,0 +1,75 @@
+# Lightbringer cannot target Goblin Piker (a red creature), Savannah Lions (a white creature), Bad Moon (a black enchantment that is not a creature), or Lightbringer itself (a white creature). All four are refused on turn nine, so nothing is exiled.
+
+[Bot1 Deck]
+Lightbringer
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Goblin Piker
+Bad Moon
+Mountain
+Plains
+Swamp
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Bad Moon.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Lightbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Lightbringer.Activate(Bot2.Battlefield.Savannah Lions)
+! Bot1.Battlefield.Lightbringer.Activate(Bot2.Battlefield.Goblin Piker)
+! Bot1.Battlefield.Lightbringer.Activate(Bot2.Battlefield.Bad Moon)
+! Bot1.Battlefield.Lightbringer.Activate(Bot1.Battlefield.Lightbringer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Mountain; Plains; Swamp; Swamp; Bad Moon; Goblin Piker; Savannah Lions
+Bot1.Graveyard.Count = 0
