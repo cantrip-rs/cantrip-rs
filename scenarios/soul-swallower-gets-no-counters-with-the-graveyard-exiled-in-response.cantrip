@@ -1,0 +1,46 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). At Bot1's
+# upkeep on turn 3 Soul Swallower's ability triggers. In response Bot2 exiles Bot1's graveyard with Tormod's Crypt, and the
+# "if" is asked again as the ability resolves (CR 603.4): it gets no counters.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Soul Swallower
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x7
+Tormod's Crypt
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Soul Swallower.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Soul Swallower.Power = 3
+Bot1.Battlefield.Soul Swallower.Counters.PlusOnePlusOne = (absent)
