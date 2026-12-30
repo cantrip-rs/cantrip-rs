@@ -1,0 +1,45 @@
+# Boon of the Spirit Realm ({3}{W}{W}): its constellation trigger puts a blessing counter on it when it enters, and creatures you control
+# get +1/+1 for each blessing counter on it. Two Black Lotuses make WWWWWW: five pay for the Boon. Mox Emerald pays for Llanowar Elves,
+# which is a 1/1 with one counter's worth of pump, so it is a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Boon of the Spirit Realm
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Boon of the Spirit Realm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boon of the Spirit Realm.Counters.Blessing = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+
+[Expect]
+Bot1.Battlefield.Boon of the Spirit Realm.Counters.Blessing = 1
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2

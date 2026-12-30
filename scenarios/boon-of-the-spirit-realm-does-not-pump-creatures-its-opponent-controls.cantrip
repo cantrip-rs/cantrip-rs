@@ -1,0 +1,39 @@
+# Boon of the Spirit Realm ({3}{W}{W}) on Bot1's side with one blessing counter. "Creatures you control" means Bot1's creatures only: Bot2's
+# Llanowar Elves, cast on turn 2 with Bot2's Forest, stays a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Boon of the Spirit Realm
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Boon of the Spirit Realm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Boon of the Spirit Realm.Counters.Blessing = 1
