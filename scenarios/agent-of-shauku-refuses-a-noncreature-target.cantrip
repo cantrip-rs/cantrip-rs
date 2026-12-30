@@ -1,0 +1,51 @@
+# Agent of Shauku's ability targets a creature. On turn 5 Bot1 first aims it at its own Swamp: refused. Then it aims it at Bot2's Ornithopter
+# (power 0), which becomes power 2 while the sacrificed Swamp goes to the graveyard.
+
+[Bot1 Deck]
+Swamp
+Agent of Shauku
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Agent of Shauku.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Agent of Shauku.Activate(Bot1.Battlefield.Swamp)
+Bot1.Battlefield.Agent of Shauku.Activate(Bot2.Battlefield.Ornithopter; Sacrifice: Swamp#3)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 1
