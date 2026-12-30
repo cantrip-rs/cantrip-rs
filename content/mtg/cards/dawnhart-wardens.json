@@ -1,0 +1,11 @@
+{
+  "name": "Dawnhart Wardens",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Human Warlock",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\nCoven — At the beginning of combat on your turn, if you control three or more creatures with different powers, creatures you control get +1/+0 until end of turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
