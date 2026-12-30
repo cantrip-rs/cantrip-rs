@@ -1,0 +1,34 @@
+# Bot2 mills Darksteel Colossus, which is shuffled into its library instead of being put into its graveyard. It is the milled card all
+# the same (the owner's ruling, 2026-12-29), and its mana value is 11: Mindshrieker, a 1/1, gets +11/+11.
+
+[Bot1 Deck]
+Black Lotus
+Mindshrieker
+Mox Ruby
+Mox Jet
+Island x11
+
+[Bot2 Deck]
+Island x7
+Darksteel Colossus
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mindshrieker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mindshrieker.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mindshrieker.Power = 12
+Bot1.Battlefield.Mindshrieker.Toughness = 12
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 8

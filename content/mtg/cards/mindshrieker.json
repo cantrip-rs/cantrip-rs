@@ -1,0 +1,11 @@
+{
+  "name": "Mindshrieker",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Spirit Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{2}: Target player mills a card. This creature gets +X/+X until end of turn, where X is the milled card's mana value.",
+  "keywords": [
+    "Flying"
+  ]
+}

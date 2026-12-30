@@ -1,0 +1,38 @@
+# "This creature gets +X/+X until end of turn, where X is the milled card's mana value", with the milled card a land: Mindshrieker
+# is cast on turn 3 and on turn 5 its ability targets Bot1 itself. Bot1's top card is an Island, mana value 0, so the bonus is
+# +0/+0 and Mindshrieker stays 1/1 (CR 202.3, 611.2). Bot1 draws on turns 3 and 5, then mills one card.
+
+[Bot1 Deck]
+Mindshrieker
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mindshrieker.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mindshrieker.Activate(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 10
+Bot1.Battlefield.Mindshrieker.Power = 1

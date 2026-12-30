@@ -1,0 +1,48 @@
+# Bruvac the Grandiloquent makes the opponent's mill two cards. X is then the mana values of both milled cards
+# together (CR 701.17d): Grizzly Bears (2) and Hill Giant (4) make the 1/1 Mindshrieker 7/7 until end of turn. On turn
+# 2 it is 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Bruvac the Grandiloquent
+Mox Sapphire
+Mindshrieker
+Mox Ruby
+Mox Jet
+Island
+Island x8
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Hill Giant
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bruvac the Grandiloquent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mindshrieker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mindshrieker.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mindshrieker.Power = 7
+? Bot1.Battlefield.Mindshrieker.Toughness = 7
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mindshrieker.Power = 1
+Bot1.Battlefield.Mindshrieker.Toughness = 1
+Bot2.Graveyard = Hill Giant; Grizzly Bears
