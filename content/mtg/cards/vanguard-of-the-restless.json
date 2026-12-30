@@ -1,0 +1,11 @@
+{
+  "name": "Vanguard of the Restless",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nSpirits you control get +1/+1 for each time you've cast your commander from the command zone this game.\nWhenever a Spirit you control enters, you may pay {2}{W}. If you do, return this card from your graveyard to the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}
