@@ -1,0 +1,11 @@
+{
+  "name": "Haldir, Lórien Lieutenant",
+  "manaCost": "{X}{G}",
+  "type": "Legendary Creature — Elf Soldier",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Haldir enters with X +1/+1 counters on it.\nVigilance\n{5}{G}: Until end of turn, other Elves you control gain vigilance and get +1/+1 for each +1/+1 counter on Haldir.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
