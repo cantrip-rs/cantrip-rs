@@ -1,0 +1,61 @@
+# Bot2's Grizzly Bears is a creature Bot2 controls, not one Bot1 controls, so when it deals combat damage to Bot1 the Regent's
+# trigger does not happen. Bot1 declines to block with the Regent, which stays 6/5 with no counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain
+Mountain
+Necropolis Regent
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Necropolis Regent.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block()
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Necropolis Regent.Power = 6
+Bot1.Battlefield.Necropolis Regent.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)

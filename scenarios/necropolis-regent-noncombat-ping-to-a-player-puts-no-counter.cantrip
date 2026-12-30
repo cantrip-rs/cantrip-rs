@@ -1,0 +1,60 @@
+# Necropolis Regent counts only combat damage dealt by a creature you control to a player. Turn 1 Prodigal Sorcerer is cast with three
+# moxen, Black Lotus and Mox Jet are kept; Turn 3 the Regent is cast with Lotus (three black), Mox Jet, Mox Sapphire and Mox Ruby, and
+# the Sorcerer pings Bot2 for 1 (noncombat damage, CR 120.3). Bot2 takes 1. The Regent's trigger would put counters on the creature that
+# dealt the damage (the Sorcerer, the trigger's subject), so the Sorcerer is the one checked for no counters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Prodigal Sorcerer
+Necropolis Regent
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Necropolis Regent.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Necropolis Regent.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Necropolis Regent.Power = 6
+Bot1.Battlefield.Prodigal Sorcerer.Counters.PlusOnePlusOne = (absent)
