@@ -1,0 +1,62 @@
+# "if you control no Demons" is asked again as the ability resolves (CR 603.4): Mark of the Oni triggers at the end step of turn 3, and
+# with the ability on the stack Bot1 takes Bot2's Rot-Curse Rakshasa, a Demon, with Ray of Command. The Aura is not sacrificed.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Mark of the Oni
+Ray of Command
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Rot-Curse Rakshasa
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Hand.Rot-Curse Rakshasa.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Mark of the Oni.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Ray of Command.Cast(Bot2.Battlefield.Rot-Curse Rakshasa)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rot-Curse Rakshasa.Power = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mark of the Oni.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Ray of Command

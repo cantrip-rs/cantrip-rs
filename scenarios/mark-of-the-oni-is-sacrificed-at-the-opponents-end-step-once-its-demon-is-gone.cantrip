@@ -1,0 +1,83 @@
+# "At the beginning of the end step, if you control no Demons, sacrifice this Aura" (CR 603.4): on turn 3 Bot1 casts Bothersome Quasit, a Demon.
+# On turn 5 Mark of the Oni takes Bot2's Llanowar Elves while the Demon is still Bot1's, so the Aura stays through Bot1's end step. On turn 6
+# Bot2's Lightning Bolt kills the Demon, and at the beginning of Bot2's end step Bot1 controls no Demon, so the Aura is sacrificed there.
+
+[Bot1 Deck]
+Island
+Swamp
+Mox Ruby
+Mox Jet
+Bothersome Quasit
+Mark of the Oni
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest
+Llanowar Elves
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bothersome Quasit.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mark of the Oni.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bothersome Quasit)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Mark of the Oni; Bothersome Quasit
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves = (absent)
