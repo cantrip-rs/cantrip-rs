@@ -1,0 +1,49 @@
+# Arcade Gannon lets Bot1 cast Elite Vanguard from the graveyard, and Primal Prayers lets it pay {E} rather than the
+# mana cost (CR 118.9a). That was the one spell of the turn: Black Lotus can't be cast.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus x2
+Show and Tell
+Primal Prayers
+Arcade Gannon
+Elite Vanguard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Primal Prayers)
+Bot2.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcade Gannon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arcade Gannon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Elite Vanguard)
+Bot1.Graveyard.Elite Vanguard.Cast(Ability: Pay {E})
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Black Lotus.Cast(Ability: For Auld Lang Syne)
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Battlefield.Elite Vanguard.Power = 2

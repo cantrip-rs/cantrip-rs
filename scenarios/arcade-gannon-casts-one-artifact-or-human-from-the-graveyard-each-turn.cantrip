@@ -1,0 +1,59 @@
+# Arcade Gannon draws, discards Elite Vanguard and gets a quest counter. With none, only mana value 0 would do; with
+# one, Elite Vanguard, a Human with mana value 1, may be cast from the graveyard for {W}, once that turn: Black Lotus,
+# an artifact, must wait for the next of Bot1's turns, and Llanowar Elves, neither, can't be cast at all.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Arcade Gannon
+Elite Vanguard
+Llanowar Elves
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcade Gannon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Arcade Gannon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Elite Vanguard)
+? Bot1.Battlefield.Arcade Gannon.Counters.Quest = 1
+Bot1.Graveyard.Elite Vanguard.Cast(Ability: For Auld Lang Syne)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elite Vanguard.Power = 2
+! Bot1.Graveyard.Black Lotus.Cast(Ability: For Auld Lang Syne)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Arcade Gannon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+! Bot1.Graveyard.Llanowar Elves.Cast(Ability: For Auld Lang Syne)
+Bot1.Graveyard.Black Lotus.Cast(Ability: For Auld Lang Syne)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Black Lotus.Tapped = false
+Bot1.Battlefield.Arcade Gannon.Counters.Quest = 2
+Bot1.Graveyard = Llanowar Elves

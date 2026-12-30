@@ -1,0 +1,59 @@
+# Without a counter Arcade Gannon lets Bot1 cast Black Lotus, mana value 0, from the graveyard but not Sol Ring, mana
+# value 1, though mana for it is there; with one counter Sol Ring may be cast. On Bot2's turn nothing may be, even with
+# Vedalken Orrery; on Bot1's next, Black Lotus again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Arcade Gannon
+Entomb
+Vedalken Orrery
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Sol Ring)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcade Gannon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Sol Ring.Cast(Ability: For Auld Lang Syne)
+Bot1.Graveyard.Black Lotus.Cast(Ability: For Auld Lang Syne)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arcade Gannon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Sol Ring.Cast(Ability: For Auld Lang Syne)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Vedalken Orrery.Cast
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Graveyard.Black Lotus.Cast(Ability: For Auld Lang Syne)
+[T5 Bot1.Main1]
+Bot1.Graveyard.Black Lotus.Cast(Ability: For Auld Lang Syne)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arcade Gannon.Counters.Quest = 1
+Bot1.Battlefield.Black Lotus.Tapped = false
+Bot1.Battlefield.Sol Ring.Tapped = false

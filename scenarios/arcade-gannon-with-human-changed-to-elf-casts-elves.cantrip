@@ -1,0 +1,52 @@
+# Artificial Evolution changes Human to Elf in its text (CR 612.2): Llanowar Elves may be cast from the graveyard and
+# Elite Vanguard may not.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus x2
+Arcade Gannon
+Elite Vanguard
+Llanowar Elves
+Artificial Evolution
+Pyroclasm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcade Gannon.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Arcade Gannon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Arcade Gannon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Elite Vanguard)
+! Bot1.Graveyard.Elite Vanguard.Cast(Ability: For Auld Lang Syne)
+
+[Expect]
+Bot1.Battlefield.Arcade Gannon.Counters.Quest = 1
+Bot1.Graveyard = Elite Vanguard; Artificial Evolution; Black Lotus
