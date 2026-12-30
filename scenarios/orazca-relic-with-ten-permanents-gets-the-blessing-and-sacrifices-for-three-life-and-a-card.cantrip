@@ -1,0 +1,67 @@
+# Orazca Relic (ascend, CR 702.131): with ten or more permanents Bot1 has the city's blessing, so "{T}, Sacrifice this artifact: gain 3
+# life and draw a card" is available. Bot1 builds to ten permanents: four Moxes, Memnite (cost {0}), the Relic (paid with three Mox
+# mana), and one Island a turn on turns 1, 3, 5 and 7 (the turn 3, 5 and 7 Islands come from the draw step). On turn 7 the count is 10.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Orazca Relic
+Memnite
+Island
+Island x23
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Orazca Relic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Orazca Relic.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Library.Count = 19
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Orazca Relic
