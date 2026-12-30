@@ -1,0 +1,47 @@
+# "Up to X target cards" (CR 115.1d): X is 1, Bot2 having three poison counters, and Bot1 chooses no card; Murder stays in the
+# graveyard.
+
+[Bot1 Deck]
+Black Lotus x3
+Glissa's Retriever
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Glissa's Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Glissa's Retriever > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Poison = 3
+? Bot2.Life = 14
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Glissa's Retriever)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Glissa's Retriever
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard.Count = 4
+Bot3.Poison = 0
