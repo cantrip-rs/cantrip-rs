@@ -1,0 +1,63 @@
+# Soaring Hope: "{W}: Put this Aura on top of its owner's library." Bot1 enchants Ondu on turn 3 (gaining 3, 20 to 23), then pays {W} with
+# Mox Pearl, the one mana left over, to put the Aura on top of its library (CR 400.7). Ondu loses flying and stays on the battlefield. The
+# turn-5 draw takes the Aura back into hand (hand 3: one Plains, the turn-3 draw, and the Aura).
+
+[Bot1 Deck]
+Mox Pearl
+Ondu War Cleric
+Soaring Hope
+Black Lotus
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ondu War Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Soaring Hope.Cast(Bot1.Battlefield.Ondu War Cleric)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 23
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Soaring Hope.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soaring Hope = (absent)
+? Bot1.Battlefield.Ondu War Cleric.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Life = 23
+Bot1.Battlefield.Soaring Hope = (absent)
+Bot1.Battlefield.Ondu War Cleric.Keywords = (absent)
+Bot1.Hand.Count = 3
