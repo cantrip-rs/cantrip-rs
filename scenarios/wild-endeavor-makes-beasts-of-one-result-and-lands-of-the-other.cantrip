@@ -1,0 +1,43 @@
+# Wild Endeavor, two d4 of 3 and 1 (CR 706.2): Bot1 chooses the 1 for the Beasts, so one 3/3 green Beast, and up to three basic lands enter tapped. Karakas, no basic land, can't be found.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Wild Endeavor
+Memnite
+Memnite
+Memnite
+Karakas
+Forest
+Island
+Mountain
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Wild Endeavor.Cast(Ability: Without paying)
+Bot1.Modes(result 1)
+? Bot1.Battlefield.Beast Token.Power = 3
+! Bot1.Search(Karakas)
+Bot1.Search(Forest; Island; Mountain)
+
+[Expect]
+Bot1.Battlefield = Omniscience; Beast Token; Forest; Island; Mountain
+Bot1.Battlefield.Beast Token.Toughness = 3
+Bot1.Battlefield.Beast Token.Colors = Green
+Bot1.Battlefield.Beast Token.Subtypes = Beast
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.DiceRolled = d4: 3; d4: 1

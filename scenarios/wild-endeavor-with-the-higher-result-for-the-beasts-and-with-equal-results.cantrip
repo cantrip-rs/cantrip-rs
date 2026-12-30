@@ -1,0 +1,37 @@
+# Wild Endeavor, dice of 2 and 4: the 4 chosen for the Beasts makes four and leaves two lands, of which Bot1 finds one. The second one's equal results of 2 leave nothing to choose: two Beasts, and Bot1 finds nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Wild Endeavor
+Wild Endeavor
+Memnite
+Memnite
+Forest
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 4; 2; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Wild Endeavor.Cast(Ability: Without paying)
+Bot1.Modes(result 4)
+Bot1.Search(Forest)
+? Bot1.Battlefield = Omniscience; Beast Token; Beast Token; Beast Token; Beast Token; Forest
+Bot1.Hand.Wild Endeavor.Cast(Ability: Without paying)
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.DiceRolled = d4: 2; d4: 4; d4: 2; d4: 2
