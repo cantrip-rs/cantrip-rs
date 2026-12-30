@@ -1,0 +1,39 @@
+# Exhilarating Elocution: "Put two +1/+1 counters on target creature you control. Other creatures you control get +1/+1 until end of turn." (CR 122.1a,
+# 611.2c) Bot1 has a Memnite and Savannah Lions. On turn 3 the Elocution (Black Lotus for three white, the Swamp for black and the two generic) targets
+# the Lions: they get two counters (a 4/3), and the Memnite gets +1/+1 until end of turn (a 2/2). The Lions, the target, get no +1/+1: their power is 4.
+[Bot1 Deck]
+Plains
+Memnite
+Savannah Lions
+Black Lotus
+Swamp
+Exhilarating Elocution
+Plains
+Plains x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Exhilarating Elocution.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Savannah Lions.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
