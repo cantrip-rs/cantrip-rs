@@ -1,0 +1,50 @@
+# Artificial Evolution changes Dalek to Angel in Genesis of the Daleks (CR 612.2) after the first three chapters. Bot2 chooses to destroy all Angels: there are none and none died this turn, so it loses no life, and the six Daleks stay.
+
+[Bot1 Deck]
+Gleemox x6
+Genesis of the Daleks
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Genesis of the Daleks.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Genesis of the Daleks)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dalek)
+Bot1.Modes(Angel)
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Destroy all Angel creatures, and each opponent of the Saga's controller loses life equal to the total power of Angels that died this turn)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Dalek Token#6.Power = 3
