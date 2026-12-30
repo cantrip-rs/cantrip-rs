@@ -1,0 +1,27 @@
+# Bot1's Black Lotus is in the graveyard, but "up to three" allows none: with only Bot1 targeted, Bot1 still shuffles its library
+# (CR 701.24d) and draws a card. The Lotus stays in the graveyard, under Gaea's Blessing.
+
+[Bot1 Deck]
+Black Lotus
+Gaea's Blessing
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Blessing.Cast
+Bot1.Target(Bot1)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Shuffles = 1
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Gaea's Blessing; Black Lotus

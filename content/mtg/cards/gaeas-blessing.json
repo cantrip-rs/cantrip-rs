@@ -1,0 +1,6 @@
+{
+  "name": "Gaea's Blessing",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target player shuffles up to three target cards from their graveyard into their library.\nDraw a card.\nWhen this card is put into your graveyard from your library, shuffle your graveyard into your library."
+}

@@ -1,0 +1,34 @@
+# Three Black Lotus are sacrificed for mana, so three cards are in Bot1's graveyard. Gaea's Blessing targets Bot1 and all three of them:
+# Bot1 may choose three target cards (up to three), shuffles them into its library, and draws a card. Hand: 3 at the end.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Black Lotus
+Gaea's Blessing
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Blessing.Cast
+Bot1.Target(Bot1)
+Bot1.Target(Bot1.Graveyard.Black Lotus#1; Bot1.Graveyard.Black Lotus#2; Bot1.Graveyard.Black Lotus#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Gaea's Blessing
+Bot1.Hand.Count = 3

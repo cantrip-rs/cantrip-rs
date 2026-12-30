@@ -1,0 +1,46 @@
+# Bot2 exiles the milled Gaea's Blessing with Cremate while its trigger is on the stack. The trigger resolves all the same: the
+# rest of Bot1's graveyard is shuffled into the library.
+
+[Bot1 Deck]
+Mox Sapphire
+Tome Scour
+Island x5
+Forest
+Gaea's Blessing
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Swamp
+Cremate
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Cremate.Cast(Bot1.Graveyard.Gaea's Blessing)
+Bot2.Pass
+Bot1.Pass
+? Exile = Gaea's Blessing
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Gaea's Blessing
+Bot1.Graveyard.Count = 0
+Bot1.Shuffles = 1
