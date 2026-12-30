@@ -1,0 +1,39 @@
+# Defiant Ogre {5}{R} 3/5: "When this creature enters, choose one — Put a +1/+1 counter on this creature. / Destroy target artifact."
+# Turn 3 Bot1 casts it with six mana (Black Lotus for three red, Mox Ruby, two Mountains) and chooses the counter mode: Power 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Mountain
+Defiant Ogre
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Defiant Ogre.Cast
+Bot1.Pass
+Bot1.Modes(Put a +1/+1 counter on this creature.)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Defiant Ogre.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Defiant Ogre.Power = 4

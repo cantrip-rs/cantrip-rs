@@ -1,0 +1,29 @@
+# Defiant Ogre {5}{R} 3/5, official ruling: a mode that requires a target can't be chosen with no legal target. Bot1 pays with two Black Lotuses, which
+# are sacrificed, so no artifact is on the battlefield as the Ogre enters: only the counter mode is left, and the Ogre gets its counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Defiant Ogre
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Defiant Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Defiant Ogre.Counters.PlusOnePlusOne = 1

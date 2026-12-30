@@ -1,0 +1,8 @@
+{
+  "name": "Defiant Ogre",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "When this creature enters, choose one —\n• Put a +1/+1 counter on this creature.\n• Destroy target artifact."
+}
