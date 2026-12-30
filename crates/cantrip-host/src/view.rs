@@ -2071,7 +2071,10 @@ impl<'a> Projector<'a> {
                 let own_prototype = prototyped_face(game.cards.get(obj.card)).is_some_and(|f| std::ptr::eq(f, game.cards.get(c.card)))
                     || mutating_face(game.cards.get(obj.card)).is_some_and(|f| std::ptr::eq(f, game.cards.get(c.card)));
                 let values = Copiable { words: Words::NONE, name, ..c };
-                values != Copiable::of(obj.card) && !(own_prototype && values == Copiable::of(c.card))
+                // Nor is a spell cast as one face of its card - a split half or a Room's door (CR 709.3b), an Adventure (CR
+                // 716.3b), an Omen (CR 721.3b) - which has that face's values as they are printed.
+                let own_face = zone.is(ZoneKind::Stack) && game.cards.part_of[c.card.0 as usize] == Some(obj.card);
+                values != Copiable::of(obj.card) && !((own_prototype || own_face) && values == Copiable::of(c.card))
             }) } || obj.card_copy,
             // A copy's exception may state its loyalty (CR 707.9b: "has starting loyalty X").
             starting_counter: if on_battlefield { None } else { obj.copiable().and_then(|c| c.stated_loyalty()).or(def.loyalty).map(i32::from) },
@@ -3936,5 +3939,93 @@ mod tests {
             assert_eq!(shown[1].paired_with, shown[0].handle);
             assert_eq!(shown[2].paired_with, ViewHandle::NONE, "unpaired");
         }
+    }
+
+    /// The name and `is_copy` of every object shown in `zone` once Bot1 has played `actions` from a hand of `hand` and is
+    /// next asked for priority, sorted by name.
+    fn copy_tags(hand: &str, actions: &str, zone: ZoneKindView) -> Vec<(String, bool)> {
+        let text = format!(
+            "[Bot1 Deck]\n{hand}\nIsland x7\n[Bot2 Deck]\nIsland x20\n[Actions]\n{actions}\n[Handover Bot1.Pass]\n"
+        );
+        let script = cantrip_script::GameScript::parse(&text, "copy-tags").expect("the script parses");
+        let result = cantrip_script::run(&script).unwrap_or_else(|f| panic!("{}\n{}", f.message, f.report));
+        assert!(result.handed_over, "handed over at Bot1's priority");
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        let projector = Projector { game: &result.game, viewer: PlayerId(1), names: &names, conceded: &[false, false], faces: &faces };
+        let view = projector.build(&mut HandleSpace::new(), &HashSet::new(), &HashSet::new());
+        let mut shown: Vec<(String, bool)> =
+            view.objects.iter().filter(|o| o.zone == Some(zone)).map(|o| (o.name.clone(), o.is_copy)).collect();
+        shown.sort();
+        shown
+    }
+
+    /// The actions that cast a Black Lotus and tap it for three mana of `color`.
+    fn lotus(color: &str) -> String {
+        format!("Bot1.Hand.Black Lotus.Cast\nBot1.Pass\nBot2.Pass\nBot1.Battlefield.Black Lotus.Activate(Color: {color})\n")
+    }
+
+    fn tags(expected: &[(&str, bool)]) -> Vec<(String, bool)> {
+        expected.iter().map(|&(name, copy)| (name.to_string(), copy)).collect()
+    }
+
+    /// #4238: a spell cast as one face of its own card (CR 709.3b, 716.3b, 721.3b) has that face's values and is the card
+    /// itself, no copy; a copy of such a spell (CR 707.10) is one.
+    #[test]
+    fn a_spell_cast_as_a_face_of_its_card_is_no_copy_and_a_copy_of_it_is() {
+        let split = "Bot1.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)";
+        let adventure = "Bot1.Hand.Bonecrusher Giant.Cast(Bot2; Ability: Stomp)";
+        let omen = "Bot1.Hand.Dirgur Island Dragon.Cast(Ability: Skimming Strike)";
+        let fused = "Bot1.Hand.Turn // Burn.Cast(Ability: Fuse)\nBot1.Target(Bot2)";
+        let cases = [
+            ("Breaking // Entering", "Blue", "Black", split, "Breaking"),
+            ("Bonecrusher Giant", "Red", "Red", adventure, "Stomp"),
+            ("Dirgur Island Dragon", "Blue", "Blue", omen, "Skimming Strike"),
+            ("Turn // Burn\nMemnite", "Blue", "Red", fused, "Turn // Burn"),
+        ];
+        for (card, first, second, cast, name) in cases {
+            let memnite = if card.ends_with("Memnite") { "Bot1.Hand.Memnite.Cast\nBot1.Pass\nBot2.Pass\n" } else { "" };
+            let mana = format!("{memnite}{}{}", lotus(first), lotus(second));
+            let hand = format!("Black Lotus x3\n{card}\nTwincast");
+            assert_eq!(copy_tags(&hand, &format!("{mana}{cast}"), ZoneKindView::Stack), tags(&[(name, false)]), "{name}");
+            let copied = format!("{}{mana}{cast}\nBot1.Hand.Twincast.Cast(Stack.{name})\nBot1.Pass\nBot2.Pass", lotus("Blue"));
+            assert_eq!(copy_tags(&hand, &copied, ZoneKindView::Stack), tags(&[(name, false), (name, true)]), "a copy of {name}");
+        }
+    }
+
+    /// #4238 for a Room's door (CR 709.5b): the spell and the permanent it becomes are the card, and a copy of the spell
+    /// (Lithoform Engine's) is a copy.
+    #[test]
+    fn a_room_cast_by_one_door_is_no_copy_and_a_copy_of_it_is() {
+        let hand = "Black Lotus x3\nLithoform Engine\nBottomless Pool // Locker Room";
+        let engine = format!("{}{}Bot1.Hand.Lithoform Engine.Cast\nBot1.Pass\nBot2.Pass\n", lotus("Blue"), lotus("Blue"));
+        let cast = format!("{engine}{}Bot1.Hand.Bottomless Pool // Locker Room.Cast(Ability: Bottomless Pool)", lotus("Blue"));
+        assert_eq!(copy_tags(hand, &cast, ZoneKindView::Stack), tags(&[("Bottomless Pool", false)]));
+        let copied = format!("{cast}\nBot1.Battlefield.Lithoform Engine.Activate(Stack.Bottomless Pool; Ability: permanent spell)\nBot1.Pass\nBot2.Pass");
+        assert_eq!(copy_tags(hand, &copied, ZoneKindView::Stack), tags(&[("Bottomless Pool", false), ("Bottomless Pool", true)]));
+        let resolved = format!("{cast}\nBot1.Pass\nBot2.Pass");
+        let permanents = copy_tags(hand, &resolved, ZoneKindView::Battlefield);
+        assert!(permanents.iter().all(|(_, copy)| !copy), "{permanents:?}");
+    }
+
+    /// A permanent that is a copy of another card is one, though the card it copies has faces of its own; and a bestowed
+    /// Aura (CR 702.103b), a face of its own card, is none.
+    #[test]
+    fn a_permanent_that_copies_is_a_copy_and_a_bestowed_aura_is_not() {
+        let hand = "Black Lotus x3\nBonecrusher Giant\nClone";
+        let cloned = format!(
+            "{}{}{}Bot1.Hand.Bonecrusher Giant.Cast\nBot1.Pass\nBot2.Pass\nBot1.Hand.Clone.Cast\nBot1.Pass\nBot2.Pass\nBot1.Accept",
+            lotus("Red"), lotus("Blue"), lotus("Blue")
+        );
+        let creatures: Vec<_> = copy_tags(hand, &cloned, ZoneKindView::Battlefield).into_iter().filter(|(n, _)| n != "Black Lotus").collect();
+        assert_eq!(creatures, tags(&[("Bonecrusher Giant", false), ("Bonecrusher Giant", true)]));
+        let hand = "Black Lotus x3\nMemnite\nNighthowler";
+        let bestow = format!(
+            "Bot1.Hand.Memnite.Cast\nBot1.Pass\nBot2.Pass\n{}{}Bot1.Hand.Nighthowler.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)",
+            lotus("Black"), lotus("Black")
+        );
+        assert_eq!(copy_tags(hand, &bestow, ZoneKindView::Stack), tags(&[("Nighthowler", false)]));
+        let attached = copy_tags(hand, &format!("{bestow}\nBot1.Pass\nBot2.Pass"), ZoneKindView::Battlefield);
+        assert!(attached.contains(&("Nighthowler".to_string(), false)), "{attached:?}");
     }
 }
