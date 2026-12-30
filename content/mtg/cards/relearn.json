@@ -1,0 +1,6 @@
+{
+  "name": "Relearn",
+  "manaCost": "{1}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return target instant or sorcery card from your graveyard to your hand."
+}
