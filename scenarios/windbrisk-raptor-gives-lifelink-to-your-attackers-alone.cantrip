@@ -1,0 +1,65 @@
+# Windbrisk Raptor gives attacking creatures you control lifelink: Bot1's Memnite attacks alone and has it, while the
+# Raptor and Ornithopter at home don't. On turn 4 Bot2's attacking Memnite has none.
+
+[Variant]
+Bot1: hand 10; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Windbrisk Raptor
+Memnite
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Hand.Windbrisk Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+? Bot1.Battlefield.Windbrisk Raptor.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T3 Bot1.Main2]
+? Bot1.Life = 21
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 19
