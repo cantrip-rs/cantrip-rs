@@ -4606,6 +4606,10 @@ pub enum ManaRestriction {
     /// on the stack (CR 601.2a, 601.2g) - its colors the layers' (CR 105.3, 613.1e), a hybrid symbol's both (CR 202.2d) - never a
     /// colorless or monocolored one, nor an ability. Pillar of the Paruns.
     MulticoloredSpells,
+    /// "Spend this mana only to cast spells you don't own" (CR 106.6, 108.3, 112.2): only on casting a spell another player owns, from
+    /// whatever zone it is cast and by whatever lets the payer cast it - never a spell of their own, nor an ability, whoever owns its
+    /// source. Thieving Varmint.
+    SpellsYouDontOwn,
     /// "Spend this mana only to activate power-up abilities" (CR 106.6, 602.2b): only on activating an ability whose activation cost is
     /// introduced by "Power-up", of any source - no other ability, no spell and no special action. Quinjet Technician.
     PowerUpAbilities,
@@ -5144,7 +5148,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 59] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 60] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::Colorless, "ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts"),
@@ -5183,6 +5187,7 @@ impl ManaRestriction {
         (ManaRestriction::KickedSpells, "KickedSpells"),
         (ManaRestriction::DevoidSpells, "DevoidSpells"),
         (ManaRestriction::MulticoloredSpells, "MulticoloredSpells"),
+        (ManaRestriction::SpellsYouDontOwn, "SpellsYouDontOwn"),
         (ManaRestriction::PowerUpAbilities, "PowerUpAbilities"),
         (ManaRestriction::NotSpells, "NotSpells"),
         (ManaRestriction::NOT_SPELLS_FROM_HAND, "NotSpellsFromHand"),
@@ -5273,6 +5278,7 @@ impl ManaRestriction {
             | ManaRestriction::KickedSpells
             | ManaRestriction::DevoidSpells
             | ManaRestriction::MulticoloredSpells
+            | ManaRestriction::SpellsYouDontOwn
             | ManaRestriction::Card(_)
             | ManaRestriction::OnlySpellsGainsHaste
             | ManaRestriction::OnlySpellsGainsLastingHaste
@@ -5305,6 +5311,7 @@ impl ManaRestriction {
             | (ManaRestriction::KickedSpells, ManaRestriction::KickedSpells)
             | (ManaRestriction::DevoidSpells, ManaRestriction::DevoidSpells)
             | (ManaRestriction::MulticoloredSpells, ManaRestriction::MulticoloredSpells)
+            | (ManaRestriction::SpellsYouDontOwn, ManaRestriction::SpellsYouDontOwn)
             | (ManaRestriction::PowerUpAbilities, ManaRestriction::PowerUpAbilities)
             | (ManaRestriction::NotSpells, ManaRestriction::NotSpells)
             | (ManaRestriction::ClassLevels, ManaRestriction::ClassLevels)
@@ -5569,6 +5576,7 @@ impl ManaRestriction {
             (ManaRestriction::KickedSpells, ManaPayment::Spell { kicked, .. }) => kicked,
             (ManaRestriction::DevoidSpells, ManaPayment::Spell { devoid, .. }) => devoid,
             (ManaRestriction::MulticoloredSpells, ManaPayment::Spell { colors, .. }) => colors.iter().count() >= 2,
+            (ManaRestriction::SpellsYouDontOwn, ManaPayment::Spell { own_card, .. }) => !own_card,
             // "Can't be spent to cast spells": everything else.
             (ManaRestriction::NotSpells, payment) => !matches!(payment, ManaPayment::Spell { .. }),
             (ManaRestriction::FaceDownSpells, ManaPayment::Spell { face_down, .. }) => face_down,
@@ -7134,6 +7142,25 @@ mod tests {
             }
             assert_eq!(ManaRestriction::parse([restriction.name().as_str()].into_iter()), Some(restriction));
         }
+    }
+
+    /// "Only to cast spells you don't own" (Thieving Varmint; CR 106.6, 108.3) asks who owns the spell, not where it is cast from, and
+    /// pays for nothing but a spell.
+    #[test]
+    fn mana_for_spells_you_dont_own_asks_the_owner_alone() {
+        let restriction = ManaRestriction::SpellsYouDontOwn;
+        for from in [ZoneKind::Hand, ZoneKind::Exile, ZoneKind::Graveyard, ZoneKind::Library, ZoneKind::Stack] {
+            for own_card in [true, false] {
+                let spell = ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE, devoid: false, freerunning: false };
+                assert_eq!(restriction.may_pay(&spell), !own_card, "{from:?}");
+            }
+        }
+        for other in [ManaPayment::OTHER, ManaPayment::UnlockDoor, ManaPayment::CumulativeUpkeep, ManaPayment::PlayerAbility { symbols: CostSymbols::NONE }] {
+            assert!(!restriction.may_pay(&other), "{other:?}");
+        }
+        assert_eq!(ManaRestriction::parse([restriction.name().as_str()].into_iter()), Some(restriction));
+        assert!(restriction.is_known() && restriction.limits() && restriction.effects() == 0 && !restriction.reads_subtypes_or_colors());
+        assert_eq!(restriction.only_to_cast_spells(), restriction);
     }
 
     /// What "kicked spells", "a multicolored spell", "power-up abilities" and "can't be spent to cast spells" let mana pay for (CR 106.6),

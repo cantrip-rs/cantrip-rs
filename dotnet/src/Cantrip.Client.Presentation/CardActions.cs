@@ -802,6 +802,7 @@ public sealed class CardActions
         ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities =>
             $"{Subtypes(subtypes)} spells, spells with freerunning and abilities of {Subtypes(subtypes)} sources",
         ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells => $"{Subtypes(subtypes)} spells and spells with freerunning",
+        ManaSpendFilterView.SpellsYouDontOwn => "spells you don't own",
         ManaSpendFilterView.Nothing => "nothing",
         ManaSpendFilterView.NotGenericCosts => "anything but generic costs",
         ManaSpendFilterView.SpellsNotGenericCosts => "the symbols of spells' costs, never generic costs",
@@ -902,6 +903,7 @@ public sealed class CardActions
             (ManaSpendFilterView.ColorlessSpellsOrAnyAbility, _) => "colorless spells & abilities",
             (ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities, _) => $"{named} & freerunning spells, {named} abilities",
             (ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells, _) => $"{named} & freerunning spells",
+            (ManaSpendFilterView.SpellsYouDontOwn, _) => "spells you don't own",
             (ManaSpendFilterView.Nothing, _) => "nothing",
             (ManaSpendFilterView.NotGenericCosts, _) => "not generic costs",
             (ManaSpendFilterView.SpellsNotGenericCosts, _) => "spells, not generic costs",

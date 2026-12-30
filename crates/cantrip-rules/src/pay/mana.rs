@@ -2265,6 +2265,20 @@ mod tests {
         }
     }
 
+    /// "Spend this mana only to cast spells you don't own" (Thieving Varmint, CR 106.6, 108.3): cards in exile a player may cast are
+    /// offered for the {G}{G} so restricted only where another player owns them.
+    #[test]
+    fn mana_for_spells_you_dont_own_pays_for_another_players_card_alone() {
+        for owner in [ME, THEM] {
+            let (mut game, ids) = table(&[(&EXILER, Zone::BATTLEFIELD, ME), (&BEAR, Zone::exile(owner), owner)]);
+            let bear = ids[1];
+            game.state.add_mana(ME, Mana::G, 2, ids[0], Some(ManaRestriction::SpellsYouDontOwn), ManaLasts::Step, false);
+            let mut cx = cx(&mut game);
+            let offered = crate::actions::payable_options(&mut cx, ME).iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(bear));
+            assert_eq!(offered, owner == THEM, "{owner:?}");
+        }
+    }
+
     #[test]
     fn mana_of_any_type_pays_a_symbol_before_the_generic_mana() {
         // CR 609.4b: mana of any type pays {1}{U}{C} as {3}, and a unit pays its own symbol, then another, the generic

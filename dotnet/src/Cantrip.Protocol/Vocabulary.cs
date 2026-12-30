@@ -627,6 +627,8 @@ public enum ManaSpendFilterView
     SubtypeSpellsOrFreerunningSpells = 73,
     /// <summary>Only to cast spells with devoid, never another colorless one (CR 106.6, 702.114a): Corrupted Crossroads'.</summary>
     DevoidSpells = 74,
+    /// <summary>Only to cast spells another player owns (CR 106.6, 108.3): Thieving Varmint's.</summary>
+    SpellsYouDontOwn = 75,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

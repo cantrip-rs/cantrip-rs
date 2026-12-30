@@ -501,6 +501,8 @@ pub enum ManaSpendFilterView {
     SubtypeSpellsOrFreerunningSpells,
     /// Only to cast spells with devoid, never another colorless one (CR 106.6, 702.114a; Corrupted Crossroads).
     DevoidSpells,
+    /// Only to cast spells another player owns: "spend this mana only to cast spells you don't own" (CR 106.6, 108.3; Thieving Varmint).
+    SpellsYouDontOwn,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

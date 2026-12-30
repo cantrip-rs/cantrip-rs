@@ -866,6 +866,7 @@ public sealed partial class MainPage
                 + $"{CardActions.Subtypes(subtypes)} sources.",
             ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells =>
                 $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} spells or spells that have freerunning.",
+            ManaSpendFilterView.SpellsYouDontOwn => "Spend this mana only to cast spells you don't own.",
             ManaSpendFilterView.Nothing => "This mana can't be spent on anything: what restricts it leaves nothing it may pay for.",
             ManaSpendFilterView.NotGenericCosts => "This mana can't be spent to pay generic mana costs.",
             ManaSpendFilterView.SpellsNotGenericCosts => "Spend this mana only to cast spells, and never to pay generic mana costs.",

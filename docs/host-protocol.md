@@ -516,6 +516,9 @@ chips read "assassin & freerunning spells, assassin abilities" and "assassin & f
 **Mana for spells with devoid.** Corrupted Crossroads' "only to cast a spell with devoid" (CR 106.6, 702.114a) is `DevoidSpells` (74): a
 spell with the ability, not any colorless one (its ruling of 2016-01-22). The pool chip reads "devoid spells". Version 283.
 
+**Mana for spells you don't own** (CR 106.6, 108.3). `SpellsYouDontOwn` (75) is mana only for casting a spell another player owns, from
+whatever zone it is cast (Thieving Varmint). The pool chip reads "spells you don't own". Version 287.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -847,6 +850,9 @@ Protocol 283 adds the mana spend filters `SubtypeSpellsOrFreerunningSpellsOrAbil
 Protocol 286 adds the mana spend effect `GainsLastingHaste` (4; CR 106.6, 611.2a), for Hall of the Bandit Lord: a creature spell the
 mana is spent on gains haste with no duration, where `GainsHaste` (1) is until end of turn. It comes with no filter, or with `Spells` for
 Piracy's. The pool chip reads "lasting haste". Prior effect values are unchanged.
+
+Protocol 287 adds the mana spend filter `SpellsYouDontOwn` (75; CR 106.6, 108.3), for Thieving Varmint. Prior filter values are
+unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

@@ -260,6 +260,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         ManaRestriction::KickedSpells => ManaSpendFilterView::KickedSpells,
         ManaRestriction::DevoidSpells => ManaSpendFilterView::DevoidSpells,
         ManaRestriction::MulticoloredSpells => ManaSpendFilterView::MulticoloredSpells,
+        ManaRestriction::SpellsYouDontOwn => ManaSpendFilterView::SpellsYouDontOwn,
         ManaRestriction::PowerUpAbilities => ManaSpendFilterView::PowerUpAbilities,
         ManaRestriction::NotSpells => ManaSpendFilterView::NotSpells,
         r if r == ManaRestriction::INSTANT_OR_SORCERY_SPELLS_OR_KICKED_SPELLS => ManaSpendFilterView::InstantOrSorcerySpellsOrKickedSpells,
