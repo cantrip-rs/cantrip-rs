@@ -1,0 +1,97 @@
+# Groffskithur: "you may return target card named Groffskithur". The same board as the accept scenario: Bot1's first Groffskithur is Bolted
+# on turn 4, and its second one is blocked by Bot2's Memnite on turn 13. Bot1 declines the optional return, so the first Groffskithur stays
+# in Bot1's graveyard and Bot1's hand does not gain it.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Groffskithur
+Groffskithur
+Forest
+Island
+Forest x5
+Island x20
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Groffskithur.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Groffskithur)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Hand.Groffskithur.Cast
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.DeclareAttackers]
+Bot1.Attack(Groffskithur > Bot2)
+Bot2.Block(Memnite > Groffskithur)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T13 Bot1.Main2]
+
+[Expect]
+Turn = 13
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Groffskithur.Power = 3
+Bot2.Graveyard.Count = 2
