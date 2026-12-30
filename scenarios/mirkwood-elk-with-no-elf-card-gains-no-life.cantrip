@@ -1,0 +1,35 @@
+# With no Elf card in Bot1's graveyard, Mirkwood Elk's enters trigger has no target: nothing returns and Bot1 gains no life (stays at 20).
+# The Elk is a 6/6.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Sol Ring
+Black Lotus
+Mirkwood Elk
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mirkwood Elk.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Mirkwood Elk.Power = 6

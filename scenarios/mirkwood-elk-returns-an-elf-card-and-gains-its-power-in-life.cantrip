@@ -1,0 +1,52 @@
+# Bot2's Lightning Bolt kills Llanowar Elves on turn 2. On turn 3 Mirkwood Elk ({5}{G}, paid by Sol Ring, Mox Emerald and Black Lotus)
+# enters: its trigger returns Llanowar Elves from the graveyard to hand and Bot1 gains 1 life (20 to 21), since Llanowar Elves has power 1.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Emerald
+Sol Ring
+Black Lotus
+Mirkwood Elk
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mirkwood Elk.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot1.Battlefield.Mirkwood Elk.Keywords = Trample
+Bot1.Hand.Count = 3

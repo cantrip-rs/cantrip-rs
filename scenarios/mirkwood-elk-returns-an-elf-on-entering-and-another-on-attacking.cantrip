@@ -1,0 +1,59 @@
+# Both of Bot1's graveyard Elves may be the target as Mirkwood Elk enters; Grizzly Bears (no Elf) and the Priest of Titania in
+# Bot2's graveyard may not. Elvish Warrior returns for 2 life (its power, not its toughness 3). Attacking on turn 3, the Elk
+# returns Llanowar Elves for 1 more.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mirkwood Elk
+Mox Sapphire
+Mox Sapphire
+Tome Scour
+Tome Scour
+Llanowar Elves
+Elvish Warrior
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x7
+Priest of Titania
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mirkwood Elk.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot2.Graveyard.Priest of Titania)
+Bot1.Target(Bot1.Graveyard.Elvish Warrior)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Hand = Elvish Warrior
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mirkwood Elk > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Elvish Warrior; Island; Llanowar Elves
+Bot2.Life = 14
