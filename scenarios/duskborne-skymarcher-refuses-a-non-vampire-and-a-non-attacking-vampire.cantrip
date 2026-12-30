@@ -1,0 +1,51 @@
+# Duskborne Skymarcher's target is an attacking Vampire. On turn 5 Memnite (a Construct) attacks, so aiming at it is refused. Bloodthrone Vampire (a
+# Vampire) stays home, so aiming at it is refused too. Memnite deals 1 to Bot2 (20 to 19) and the Skymarcher stays untapped.
+
+[Bot1 Deck]
+Plains
+Duskborne Skymarcher
+Swamp
+Bloodthrone Vampire
+Memnite
+Plains x10
+Swamp x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Duskborne Skymarcher.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Bloodthrone Vampire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Duskborne Skymarcher.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Duskborne Skymarcher.Activate(Bot1.Battlefield.Bloodthrone Vampire)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Duskborne Skymarcher.Tapped = false
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Duskborne Skymarcher.Tapped = false
