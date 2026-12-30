@@ -1,0 +1,11 @@
+{
+  "name": "Windbrisk Raptor",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Bird",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Flying\nAttacking creatures you control have lifelink.",
+  "keywords": [
+    "Flying"
+  ]
+}
