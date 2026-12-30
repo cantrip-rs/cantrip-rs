@@ -1,0 +1,51 @@
+# Energy Refractor: "{2}: Add one mana of any color." Bot1 casts Energy Refractor on turn 3 with an Island and a Mountain; its enters trigger draws.
+# On turn 5 Bot1 pays the {2} with the Island and the Mountain, chooses red, and casts Lightning Bolt with that one red mana: Bot2 goes to 17.
+# The ability made one mana and the new Island makes blue, so a second Lightning Bolt in hand is refused (no red mana, Refractor's {2} is short).
+# Hand 5, library 10: opening 7, turn-3 draw, enters draw, turn-5 draw; no Mox, so no mana carries over from earlier turns.
+
+[Bot1 Deck]
+Energy Refractor
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Energy Refractor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Energy Refractor.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 10
