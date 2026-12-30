@@ -1,0 +1,11 @@
+{
+  "name": "Grey Knight Paragon",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Astartes Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flash\nRites of Banishment — When this creature enters, destroy target attacking creature. If that creature is a Demon, exile it instead.",
+  "keywords": [
+    "Flash"
+  ]
+}
