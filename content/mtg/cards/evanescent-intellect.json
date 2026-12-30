@@ -1,0 +1,6 @@
+{
+  "name": "Evanescent Intellect",
+  "manaCost": "{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has \"{1}{U}, {T}: Target player mills three cards.\""
+}

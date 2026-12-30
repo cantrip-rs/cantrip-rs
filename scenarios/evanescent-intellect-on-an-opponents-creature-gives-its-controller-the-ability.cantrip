@@ -1,0 +1,38 @@
+# "Enchanted creature has '{1}{U}, {T}: Target player mills three cards.'": Bot1 enchants Bot2's Memnite. The ability
+# is the creature's, so only its controller can activate it (CR 602.2): on turn 4 Bot2 taps Memnite to mill Bot1.
+
+[Bot1 Deck]
+Mox Sapphire
+Evanescent Intellect
+Mox Ruby
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Mox Ruby
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Evanescent Intellect.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Memnite.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield.Memnite.Tapped = true
