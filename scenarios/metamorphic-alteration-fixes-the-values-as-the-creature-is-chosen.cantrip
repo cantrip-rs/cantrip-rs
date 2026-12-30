@@ -1,0 +1,75 @@
+# Metamorphic Alteration on Memnite, Hill Giant chosen: Memnite is a 3/3 Hill Giant, without the +3/+3 Giant
+# Growth gave the chosen one, which is no copiable value (CR 707.2). The values are fixed then: Unsummon takes
+# the chosen Giant away and nothing changes. Disenchant destroys the Aura, and Memnite is itself again. A Gleemox can't be chosen.
+
+[Variant]
+Bot1: hand 16; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Memnite
+Hill Giant
+Giant Growth
+Metamorphic Alteration
+Unsummon
+Disenchant
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Metamorphic Alteration.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Gleemox#1)
+Bot1.Choose(Hill Giant)
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Hill Giant#1.Power = 3
+? Bot1.Battlefield.Hill Giant#1.Toughness = 3
+? Bot1.Battlefield.Hill Giant#1.Types = Creature
+? Bot1.Battlefield.Hill Giant#2.Power = 6
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Hill Giant#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant#2 = (absent)
+? Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Metamorphic Alteration)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Graveyard.Count = 4

@@ -1,0 +1,6 @@
+{
+  "name": "Metamorphic Alteration",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nAs this Aura enters, choose a creature.\nEnchanted creature is a copy of the chosen creature."
+}

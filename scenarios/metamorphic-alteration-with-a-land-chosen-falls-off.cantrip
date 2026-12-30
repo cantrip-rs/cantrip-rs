@@ -1,0 +1,73 @@
+# Treetop Village, a creature this turn, is chosen: Memnite becomes a copy of the land alone (CR 707.2), no
+# creature, so Metamorphic Alteration is illegally attached and goes to the graveyard (CR 704.5m), and Memnite
+# is itself again. The Aura may be cast on an opponent's creature too: on turn 5 Bot2's Memnite is a copy of a
+# Goblin token, and no token.
+
+[Variant]
+Bot1: hand 14; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Memnite
+Treetop Village
+Metamorphic Alteration
+Dragon Fodder
+Metamorphic Alteration
+Island x30
+
+[Bot2 Deck]
+Memnite
+Savannah Lions
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Treetop Village.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Treetop Village.Activate(Ability: {1}{G})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treetop Village.Power = 3
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Metamorphic Alteration.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Treetop Village)
+? Bot1.Graveyard = Metamorphic Alteration
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Treetop Village#2 = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Metamorphic Alteration.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1)
+? Bot2.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Token = true
+Bot2.Battlefield.Goblin Token.Token = (absent)
+Bot2.Battlefield.Goblin Token.Types = Creature
+Bot1.Battlefield.Metamorphic Alteration.AttachedTo = Goblin Token
