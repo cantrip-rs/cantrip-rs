@@ -1,0 +1,8 @@
+{
+  "name": "Razorjaw Oni",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Demon Spirit",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Black creatures can't block."
+}
