@@ -1,0 +1,6 @@
+{
+  "name": "Burning Earth",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player taps a nonbasic land for mana, this enchantment deals 1 damage to that player."
+}
