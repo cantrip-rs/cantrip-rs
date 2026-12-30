@@ -1,0 +1,31 @@
+# Sky Crier has lifelink (CR 702.15b): damage it deals gains its controller that much life. Bot2 has no creature, so Sky Crier's 1 damage
+# is unblocked: Bot2 goes from 20 to 19 and Bot1 gains 1, from 20 to 21. Bot1 casts Sky Crier on turn 1 with Plains and Mox Pearl.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Sky Crier
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sky Crier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sky Crier > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21

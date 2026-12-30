@@ -1,0 +1,12 @@
+{
+  "name": "Sky Crier",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Bird Citizen",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying, lifelink\n{3}{W}: You and target opponent each draw a card.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
