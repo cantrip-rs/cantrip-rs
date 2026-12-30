@@ -1,0 +1,8 @@
+{
+  "name": "Jori En, Ruin Diver",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you cast your second spell each turn, draw a card."
+}

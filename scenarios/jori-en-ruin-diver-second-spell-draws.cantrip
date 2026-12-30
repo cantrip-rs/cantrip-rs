@@ -1,0 +1,36 @@
+# Jori En, Ruin Diver: "Whenever you cast your second spell each turn, draw a card." The second spell of Bot1's turn 3 is Mox Emerald, so it draws one.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Jori En, Ruin Diver
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jori En, Ruin Diver.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+? Bot1.Library.Count = 4
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Library.Count = 3
