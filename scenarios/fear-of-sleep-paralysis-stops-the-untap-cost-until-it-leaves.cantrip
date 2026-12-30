@@ -1,0 +1,89 @@
+# An opponent can't pay {Q} with a permanent whose stun counter can't be removed (CR 118.3; the ruling): with {3} at hand Memnite's
+# Umbral Mantle ability is refused. Once Doom Blade has destroyed Fear of Sleep Paralysis, the untap is replaced by removing the
+# counter (CR 122.1d), which pays: Memnite stays tapped, without the counter, and is 3/3.
+
+[Bot1 Deck]
+Gleemox x6
+Fear of Sleep Paralysis
+Island x20
+
+[Bot2 Deck]
+Gleemox x5
+Memnite
+Umbral Mantle
+Doom Blade
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Umbral Mantle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Umbral Mantle.Activate(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Fear of Sleep Paralysis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+! Bot2.Battlefield.Memnite.Activate(Cost: short)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Fear of Sleep Paralysis)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Fear of Sleep Paralysis
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Memnite.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Counters.Stun = (absent)
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Power = 3
