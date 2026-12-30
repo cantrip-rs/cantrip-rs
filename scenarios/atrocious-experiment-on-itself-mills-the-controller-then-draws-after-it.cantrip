@@ -1,0 +1,29 @@
+# Atrocious Experiment targeting its own controller: Bot1 mills its top two cards (Forest, then Mountain), draws the next two
+# Plains, and loses 2 life to 18; the spell itself then goes to the graveyard as its final act (CR 608.2n), newest of all (CR 701.17a).
+
+[Bot1 Deck]
+Black Lotus
+Atrocious Experiment
+Swamp x5
+Forest
+Mountain
+Plains x2
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Atrocious Experiment.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Atrocious Experiment; Mountain; Forest; Black Lotus
+Bot1.Hand.Count = 7
