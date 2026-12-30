@@ -1,0 +1,8 @@
+{
+  "name": "X-23, Deadly Weapon",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Mutant Berserker Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever another Mutant you control enters, put a +1/+1 counter on that creature and a +1/+1 counter on X-23."
+}

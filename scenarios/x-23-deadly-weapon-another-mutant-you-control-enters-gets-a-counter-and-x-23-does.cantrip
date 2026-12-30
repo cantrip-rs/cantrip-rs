@@ -1,0 +1,42 @@
+# X-23, Deadly Weapon: "Whenever another Mutant you control enters, put a +1/+1 counter on that creature and a +1/+1 counter on X-23." (CR 603.6a,
+# 122.1) X-23 is out on turn 3. On turn 5 Bot1 casts Featherbrained Filcher (a 0/2 Bird Mutant) for {W}: the trigger puts a +1/+1 counter on
+# the Filcher (a 1/3) and one on X-23 (a 4/4).
+[Bot1 Deck]
+Plains
+Forest
+Mox Emerald
+Featherbrained Filcher
+X-23, Deadly Weapon
+Plains
+Forest
+Plains x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.X-23, Deadly Weapon.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Featherbrained Filcher.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Featherbrained Filcher.Power = 1
+Bot1.Battlefield.Featherbrained Filcher.Toughness = 3
+Bot1.Battlefield.Featherbrained Filcher.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.X-23, Deadly Weapon.Power = 4
+Bot1.Battlefield.X-23, Deadly Weapon.Toughness = 4
+Bot1.Battlefield.X-23, Deadly Weapon.Counters.PlusOnePlusOne = 1
