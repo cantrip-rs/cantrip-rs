@@ -1,0 +1,72 @@
+# Wargate with X = 0 (the ruling: cards with no mana cost and those costing {X} have mana value 0). Dowsing Dagger is not found:
+# a double-faced card in a library has its front face's mana value, 2, though its back face is a land (CR 712.6a). The first
+# Wargate takes Walking Ballista, which enters with no counters and dies. The second takes an Island. The third finds nothing,
+# though an Island is there (CR 701.23b), and shuffles all the same.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Black Lotus
+Wargate x3
+Walking Ballista
+Dowsing Dagger
+Island x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Wargate.Cast(X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Dowsing Dagger)
+Bot1.Search(Walking Ballista)
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Wargate.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wargate.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Walking Ballista = (absent)
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Graveyard.Count = 7
+Bot1.Library.Count = 2
+Bot1.Shuffles = 3
