@@ -1,0 +1,34 @@
+# Seedling Charm's regenerate mode names a green creature (CR 115.1), so with only Bot1's Memnite (colourless, 1/1) on the battlefield the Modes
+# line is refused. The positive control is the trample mode, which is still offered and gives the Memnite trample until end of turn (Keywords).
+[Bot1 Deck]
+Forest
+Memnite
+Seedling Charm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Seedling Charm.Cast
+! Bot1.Modes(Regenerate target green creature)
+Bot1.Modes(Target creature gains trample)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Seedling Charm
