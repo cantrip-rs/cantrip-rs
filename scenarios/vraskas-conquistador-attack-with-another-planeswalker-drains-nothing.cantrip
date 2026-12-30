@@ -1,0 +1,64 @@
+# Vraska's Conquistador (CR 603.4): the attack trigger needs a Vraska planeswalker on Bot1's side. Chandra, Bold Pyromancer is a
+# planeswalker that is not a Vraska, so the trigger does not go on the stack: only the 2 combat damage lands. Bot2 goes 20 to 18 and
+# Bot1 stays at 20. Bot1 casts Chandra on turn 3 with six mana: Mountain and Mox Ruby (R), Mox Jet, Mox Pearl, Mox Sapphire and Swamp.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Vraska's Conquistador
+Chandra, Bold Pyromancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vraska's Conquistador.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Chandra, Bold Pyromancer.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vraska's Conquistador > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
