@@ -1,0 +1,11 @@
+{
+  "name": "Soul Swallower",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Wurm",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nDelirium — At the beginning of your upkeep, if there are four or more card types among cards in your graveyard, put three +1/+1 counters on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
