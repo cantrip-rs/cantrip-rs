@@ -652,6 +652,23 @@ pub fn you_put_a_counter_on_a_creature_this_turn(q: &dyn Query, asker: &Asker) -
     })
 }
 
+/// The counters put on the permanent a trigger is about in the event that triggered it (CR 603.2c, 122.6), those put by a player
+/// `by` accepts: who put them, their kind and how many of it, in the order they were put. The game records each kind put as an event
+/// of its own, so the trigger is one that fires on each with `data` 1 and `History::head` (the events are recorded after the triggers
+/// are found) and is `AbilityDef::sums_per_subject`: one trigger, with the number of those events in `data[0]` and the place in the
+/// history where they begin in `data[1]`. Aragorn, Company Leader and Bold Plagiarist print it.
+pub fn counters_put_together(q: &dyn Query, item: &StackItem, by: impl Fn(PlayerId) -> bool) -> Vec<(PlayerId, CounterKind, i32)> {
+    let [events, first] = item.data;
+    let records = q.history().all().iter().skip(first as usize);
+    let put = records.filter_map(|r| match r.event {
+        Event::CountersPut { object, kind, amount, by: player, .. } if item.subject == Target::Object(object) && amount > 0 && by(player) => {
+            Some((player, kind, amount))
+        }
+        _ => None,
+    });
+    put.take(events as usize).collect()
+}
+
 /// The void condition: "a nonland permanent left the battlefield this turn or a spell was warped this turn". Void is an
 /// ability word (CR 207.2c) with no rules of its own; only its second clause has a rule, CR 702.185c: a spell was warped when
 /// it was cast for its warp cost. Any player's permanent counts, a token too, judged as it was as it left the battlefield (CR 608.2h). Elegy Acolyte, Plasma Bolt and

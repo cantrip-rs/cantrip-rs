@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, targets, the_ring};
+use cantrip_mechanics::{choose, history, targets, the_ring};
 use cantrip_oracle as oracle;
 
 const COUNTERS: [CounterKind; 4] = [CounterKind::FirstStrike, CounterKind::Vigilance, CounterKind::Deathtouch, CounterKind::Lifelink];
@@ -29,14 +29,8 @@ fn you_put_counters_on_this(q: &dyn Query, me: &Asker, event: &Event) -> Option<
 /// event that triggered this, one counter of each however many of it he got, put on together. They need not be on him any more.
 fn put_one_of_each_of_those_kinds_on_the_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    let [kinds_put, first] = item.data;
     let mut kinds: Vec<CounterKind> = Vec::new();
-    let records = g.history().all().iter().skip(first as usize);
-    let put_on_aragorn = records.filter_map(|r| match r.event {
-        Event::CountersPut { object, kind, by, .. } if item.subject == Target::Object(object) && by == item.controller => Some(kind),
-        _ => None,
-    });
-    for kind in put_on_aragorn.take(kinds_put as usize) {
+    for (_, kind, _) in history::counters_put_together(g, item, |by| by == item.controller) {
         if !kinds.contains(&kind) {
             kinds.push(kind);
         }
