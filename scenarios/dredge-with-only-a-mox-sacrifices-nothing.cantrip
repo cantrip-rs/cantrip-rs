@@ -1,0 +1,23 @@
+# Dredge: "Sacrifice a creature or land. Draw a card." Bot1's only permanent is Mox Jet, which is neither a creature nor a land, so nothing
+# can be sacrificed. The spell still draws one card, and Mox Jet stays on the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Dredge
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dredge.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet
+Bot1.Graveyard = Dredge
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 12
