@@ -1,0 +1,11 @@
+{
+  "name": "Sanguinary Priest",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Astartes Cleric",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Lifelink\nBlood Chalice — Whenever another creature you control dies, this creature deals 1 damage to any target.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

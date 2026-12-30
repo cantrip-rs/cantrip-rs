@@ -1,0 +1,61 @@
+# Blood Chalice: "Whenever another creature you control dies, this creature deals 1 damage to any target." Mold Folk
+# sacrifices the Memnite Bot1 controls, so the Priest deals 1 damage to Bot2, and its lifelink gains Bot1 1 life.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Sanguinary Priest
+Memnite
+Mold Folk
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sanguinary Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mold Folk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mold Folk.Activate(Sacrifice: Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Sanguinary Priest.Power = 2
+Bot1.Battlefield.Sanguinary Priest.Toughness = 4
+Bot1.Battlefield.Sanguinary Priest.Keywords = Lifelink
