@@ -1,0 +1,63 @@
+# Wilderness Hypnotist's ability taps it. On turn 5 it shrinks Bot2's Pack Mastiff (red) to 0/2; a second activation the same turn is refused
+# because the Hypnotist is already tapped. Pack Mastiff is 0/2 that turn and 2/2 again on turn 6.
+
+[Bot1 Deck]
+Black Lotus
+Wilderness Hypnotist
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Pack Mastiff
+Mountain
+Mountain
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Wilderness Hypnotist.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Pack Mastiff.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Wilderness Hypnotist.Activate(Bot2.Battlefield.Pack Mastiff)
+! Bot1.Battlefield.Wilderness Hypnotist.Activate(Bot2.Battlefield.Pack Mastiff; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Pack Mastiff.Power = 0
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Pack Mastiff.Power = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Pack Mastiff.Power = 2
+Bot1.Battlefield.Wilderness Hypnotist.Tapped = true
