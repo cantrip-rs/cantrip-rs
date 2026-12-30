@@ -544,6 +544,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect grants the activated abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show the abilities of one and of several exiled artifacts",
     ),
     (
+        "Mairsil, the Pretender",
+        "its effect grants the activated abilities of the exiled cards its controller owns with cage counters on them, and no synthetic board puts a cage counter on a card; its scenarios show the abilities of caged cards, none for a card without a cage counter or while another player controls it, and the limit of one activation each turn",
+    ),
+    (
         "Steward of the Harvest",
         "its effect grants the activated abilities of the land cards exiled with it, a link no synthetic state makes; its scenarios show a Forest's, a Strip Mine's and a Mountain's",
     ),
