@@ -1,0 +1,24 @@
+# Tournament Grounds' restricted {R} (spend only on a Knight or Equipment spell) pays for Agent of Stromgald, a Human Knight with cost {R}.
+# The mana is spent in the same main phase and the pool is empty afterwards; the Grounds is tapped.
+
+[Bot1 Deck]
+Tournament Grounds
+Agent of Stromgald
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Tournament Grounds.Play
+Bot1.Battlefield.Tournament Grounds.Activate(Color: Red; Ability: Spend)
+Bot1.Hand.Agent of Stromgald.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Tournament Grounds; Agent of Stromgald
+Bot1.Battlefield.Tournament Grounds.Tapped = true
+Bot1.Hand.Count = 5
+Bot1.Mana =

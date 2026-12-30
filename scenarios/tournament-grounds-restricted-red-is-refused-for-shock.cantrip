@@ -1,0 +1,22 @@
+# Tournament Grounds' restricted {R} may only pay for a Knight or Equipment spell, so it cannot cast Shock (an instant with cost {R}).
+# Bot1 has no other red source, so Shock is refused and stays in hand; Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Tournament Grounds
+Shock
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Tournament Grounds.Play
+Bot1.Battlefield.Tournament Grounds.Activate(Color: Red; Ability: Spend)
+! Bot1.Hand.Shock.Cast(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 20
+Bot1.Hand = Shock; Forest; Forest; Forest; Forest; Forest
