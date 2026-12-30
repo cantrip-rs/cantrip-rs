@@ -1,0 +1,48 @@
+# Sliver Gravemother: Bot1 keeps two Sliver Hivelords (CR 704.5j), and one of its two Isamarus goes. Bot2's two Sliver Hivelords, not "Slivers you control", are cut to one.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sliver Gravemother
+Sliver Hivelord
+Sliver Hivelord
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Island x25
+
+[Bot2 Deck]
+Omniscience
+Sliver Hivelord
+Sliver Hivelord
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Sliver Gravemother.Cast(Ability: Without paying)
+Bot1.Hand.Sliver Hivelord.Cast(Ability: Without paying)
+Bot1.Hand.Sliver Hivelord.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sliver Hivelord#2.Power = 5
+Bot1.Hand.Isamaru, Hound of Konda.Cast(Ability: Without paying)
+Bot1.Hand.Isamaru, Hound of Konda.Cast(Ability: Without paying)
+Bot1.Choose(Isamaru, Hound of Konda#1)
+[T2 Bot2.Main1]
+Bot2.Hand.Sliver Hivelord.Cast(Ability: Without paying)
+Bot2.Hand.Sliver Hivelord.Cast(Ability: Without paying)
+Bot2.Choose(Sliver Hivelord#1)
+
+[Expect]
+Bot1.Battlefield = Omniscience; Sliver Gravemother; Sliver Hivelord; Sliver Hivelord; Isamaru, Hound of Konda
+Bot2.Battlefield = Omniscience; Sliver Hivelord
