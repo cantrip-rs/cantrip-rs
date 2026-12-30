@@ -1,0 +1,53 @@
+# Buried Alive puts Hill Giant, Llanowar Elves and Serra Angel into Bot1's graveyard: all three return at once as 1/1
+# fliers, Spirits besides what they were (CR 205.1b), the Angel keeping vigilance. The artifacts and Buried Alive stay,
+# as does Bot2's Memnite; Storm of Souls is exiled.
+
+[Bot1 Deck]
+Black Lotus x4
+Buried Alive
+Storm of Souls
+Mox Ruby
+Hill Giant
+Llanowar Elves
+Serra Angel
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant; Llanowar Elves; Serra Angel)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Storm of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 1
+Bot1.Battlefield.Hill Giant.Toughness = 1
+Bot1.Battlefield.Hill Giant.Keywords = Flying
+Bot1.Battlefield.Hill Giant.Subtypes = Giant; Spirit
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = Flying
+Bot1.Battlefield.Serra Angel.Power = 1
+Bot1.Battlefield.Serra Angel.Keywords = Flying; Vigilance
+Bot1.Graveyard = Black Lotus; Black Lotus; Buried Alive; Black Lotus
+Bot2.Graveyard = Memnite; Lightning Bolt
+Exile = Storm of Souls
