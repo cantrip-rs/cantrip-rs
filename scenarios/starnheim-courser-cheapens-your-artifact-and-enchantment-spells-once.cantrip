@@ -1,0 +1,62 @@
+# CR 601.2f, 118.7a, the rulings. With Starnheim Courser Bot1's Howling Mine ({2}) costs {1} and Bident of Thassa, an
+# enchantment artifact ({2}{U}{U}), {1}{U}{U}: reduced once, coloured symbols left. Brave the Sands ({1}{W}), an enchantment
+# alone that gives the Courser vigilance, costs {W}. Grizzly Bears, a creature, is no cheaper, and Bot2's Howling Mine isn't either.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Starnheim Courser
+Howling Mine
+Bident of Thassa
+Black Lotus
+Grizzly Bears
+Mox Emerald
+Brave the Sands
+Island x13
+
+[Bot2 Deck]
+Island
+Howling Mine
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Starnheim Courser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Howling Mine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Hand.Howling Mine.Cast(Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bident of Thassa.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brave the Sands.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Starnheim Courser.Keywords = Flying; Vigilance
+Bot1.Battlefield.Bident of Thassa.Types = Artifact; Enchantment
+Bot1.Battlefield.Brave the Sands.Types = Enchantment

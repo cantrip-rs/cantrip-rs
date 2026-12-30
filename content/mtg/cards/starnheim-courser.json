@@ -1,0 +1,11 @@
+{
+  "name": "Starnheim Courser",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Pegasus",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nArtifact and enchantment spells you cast cost {1} less to cast.",
+  "keywords": [
+    "Flying"
+  ]
+}
