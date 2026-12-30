@@ -1,0 +1,61 @@
+# Dora Milaje Elite is on the battlefield from turn 3 (Plains, Sol Ring). On turn 5 Liesa, Shroud of Dusk is cast from the command zone for
+# {2}{W}{W}{B} (Plains, Plains, Mox Jet, Sol Ring) and resolves. Then Dora is sacrificed: "Legendary permanents you control gain
+# indestructible until end of turn", so Liesa has indestructible, the nonlegendary Memnite has not, and on turn 6 Liesa has lost it.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Sol Ring
+Plains
+Plains
+Dora Milaje Elite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Dora Milaje Elite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Command.Liesa, Shroud of Dusk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dora Milaje Elite.Activate
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Liesa, Shroud of Dusk.Keywords = Flying; Indestructible; Lifelink
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Turn = 5
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Liesa, Shroud of Dusk.Keywords = Flying; Lifelink
+Bot1.Battlefield.Dora Milaje Elite = (absent)
