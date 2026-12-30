@@ -1,0 +1,36 @@
+# This Is How It Ends: "Target creature's owner shuffles it into their library, then faces a villainous choice" (CR 701.55a).
+# Bot2, whose Memnite it was, chooses to lose 5 life and keeps Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+This Is How It Ends
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot2.Library.Count = 14
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.This Is How It Ends.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Lose 5 life)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot2.Battlefield = Ornithopter
+Bot2.Library.Count = 15
+Bot2.Graveyard.Count = 0
