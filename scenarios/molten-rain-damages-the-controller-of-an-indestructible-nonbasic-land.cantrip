@@ -1,0 +1,21 @@
+# Molten Rain ({1}{R}{R}) on Bot2's Darksteel Citadel: the land has indestructible and stays (CR 702.12b), but it was nonbasic, so Bot2 is dealt 2.
+[Bot1 Deck]
+Molten Rain
+Black Lotus
+Mountain x18
+[Bot2 Deck]
+Darksteel Citadel
+Island x19
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Molten Rain.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield = Darksteel Citadel
