@@ -1,0 +1,41 @@
+# "{6}: Transform this creature" with no tap cost (CR 701.27). The Gargoyle is cast on turn 3 and transformed the same
+# turn while it is summoning sick, so the ability must not need a tap. Six sources pay the {6}: Mountain#1 and five Moxen.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Thraben Gargoyle
+Mountain
+Mountain x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thraben Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Thraben Gargoyle.Activate
+[T5 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Stonewing Antagonizer.Power = 4
+Bot1.Battlefield.Stonewing Antagonizer.Toughness = 2
+Bot1.Battlefield.Stonewing Antagonizer.Keywords = Flying
+Bot1.Battlefield.Stonewing Antagonizer.Tapped = false
+Bot1.Battlefield.Thraben Gargoyle = (absent)
