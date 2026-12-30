@@ -1,0 +1,57 @@
+# Ironclad Slayer {2}{W} 3/2: "When this creature enters, you may return target Aura or Equipment card from your graveyard to your hand."
+# Bot1 Pacifism falls to the graveyard when its enchanted Memnite dies to Bot2 Lightning Bolt. Bot1 graveyard then holds an Aura
+# (Pacifism) and a creature card (Memnite). Only the Aura is a legal target, so it is chosen without a question and accepting returns it;
+# the Memnite stays in the graveyard. The twin that declines is "ironclad-slayer-declined-leaves-pacifism-in-the-graveyard".
+
+[Bot1 Deck]
+Ironclad Slayer
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Pacifism
+Plains
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pacifism.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ironclad Slayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot1.Graveyard = Memnite
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Ironclad Slayer.Power = 3
