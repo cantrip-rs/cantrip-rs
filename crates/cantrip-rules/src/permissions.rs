@@ -1387,7 +1387,7 @@ mod tests {
         let elf = put(&mut game, &ELF_SPELL);
         let mut cx = cx(&mut game);
         for _ in 0..2 {
-            cx.add_player_effect(YOU, bear, EffectKind::NextSpellAsThoughFlash(Subtype::Elf), Duration::EndOfTurn);
+            cx.add_player_effect(YOU, bear, EffectKind::NextSpellAsThoughFlash(SpellsNamed::WithSubtype(Subtype::Elf)), Duration::EndOfTurn);
         }
         let by = |cx: &Cx, player, spell| flash_permissions(cx, cx, &[], player, spell).len();
         assert_eq!((by(&cx, YOU, elf), by(&cx, YOU, bear), by(&cx, PlayerId(1), elf)), (2, 0, 0));
@@ -1396,6 +1396,23 @@ mod tests {
         assert_eq!(by(&cx, YOU, elf), 2);
         crate::cast::apply_next_spell_effects(&mut cx, YOU, elf);
         assert_eq!(by(&cx, YOU, elf), 0);
+    }
+
+    /// CR 601.3b, 611.2c: "the next creature card you play this turn can be played as though it had flash" (Scout's Warning) is of a
+    /// creature spell of any subtype. A sorcery, though an Elf, is none and leaves it; the first creature spell uses it up.
+    #[test]
+    fn the_next_spell_of_a_card_type_uses_up_the_permission_and_another_card_type_does_not() {
+        let mut game = game_with(&[&ELF_SPELL]);
+        let bear = put(&mut game, &BEAR);
+        let elf = put(&mut game, &ELF_SPELL);
+        let mut cx = cx(&mut game);
+        let creature = SpellsNamed::WithType(TypeSet::of(&[CardType::Creature]));
+        cx.add_player_effect(YOU, elf, EffectKind::NextSpellAsThoughFlash(creature), Duration::EndOfTurn);
+        let by = |cx: &Cx, spell| flash_permissions(cx, cx, &[], YOU, spell).len();
+        crate::cast::apply_next_spell_effects(&mut cx, YOU, elf);
+        assert_eq!((by(&cx, bear), by(&cx, elf)), (1, 0));
+        crate::cast::apply_next_spell_effects(&mut cx, YOU, bear);
+        assert_eq!(by(&cx, bear), 0);
     }
 
     /// CR 508.1a, 611.2: "during any turn you attacked with this creature" is asked of the turn's attack declarations: by
@@ -1416,6 +1433,24 @@ mod tests {
             let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithThis(this));
             assert_eq!(held, holds, "declared by {declared:?}, with this creature: {own}");
         }
+    }
+
+    /// CR 601.3b, 611.2c: "the next spell you cast this turn can be cast as though it had flash" (Ride the Avalanche) is of a spell of
+    /// any card type, and the first one its controller casts uses it up, whatever it is; an opponent's cast does not.
+    #[test]
+    fn the_next_spell_of_any_type_uses_up_the_permission_to_cast_it_as_though_it_had_flash() {
+        let mut game = game_with(&[&ELF_SPELL]);
+        let bear = put(&mut game, &BEAR);
+        let elf = put(&mut game, &ELF_SPELL);
+        let mut cx = cx(&mut game);
+        let any = SpellsNamed::WithType(TypeSet::of(&CardType::ALL));
+        cx.add_player_effect(YOU, bear, EffectKind::NextSpellAsThoughFlash(any), Duration::EndOfTurn);
+        let by = |cx: &Cx, player, spell| flash_permissions(cx, cx, &[], player, spell).len();
+        assert_eq!((by(&cx, YOU, elf), by(&cx, YOU, bear), by(&cx, PlayerId(1), elf)), (1, 1, 0));
+        crate::cast::apply_next_spell_effects(&mut cx, PlayerId(1), elf);
+        assert_eq!(by(&cx, YOU, elf), 1);
+        crate::cast::apply_next_spell_effects(&mut cx, YOU, bear);
+        assert_eq!(by(&cx, YOU, elf), 0);
     }
 
     /// CR 508.1a, 611.2: "during any turn you attacked with three or more creatures" counts the different creatures the
