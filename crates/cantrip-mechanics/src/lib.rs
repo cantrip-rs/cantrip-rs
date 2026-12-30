@@ -135,6 +135,7 @@ pub mod kicker;
 pub mod kinship;
 pub mod learn;
 pub mod level_up;
+pub mod licid;
 pub mod living_metal;
 pub mod lore;
 pub mod join_forces;

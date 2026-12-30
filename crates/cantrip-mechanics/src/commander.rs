@@ -92,6 +92,16 @@ pub fn return_your_commander_to_hand(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// "[This card] is the chosen color." (CR 604.3, 613.1e, layer 5), said after "If [this card] is your commander, choose a color before the
+/// game begins" (`CardDef::chooses_commander_color`), to which it is linked (CR 607.2p): the color chosen for the commander it is, in every
+/// zone. A card that is no commander, a copy of one among them, has no chosen color and stays the color it is. Clara Oswald,
+/// Faceless One and The Prismatic Piper print it.
+pub fn the_color_chosen_before_the_game(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    if let Some(color) = view.state().commanders_chosen_color(view.linked_to(source)) {
+        chars.colors = ColorSet::of(color);
+    }
+}
+
 pub const MANA: AbilityDef = mana_ability(
     TAP,
     add_any_color(1),
