@@ -1,0 +1,31 @@
+# Tournament Grounds' unrestricted {C} pays the generic part of Grizzly Bears ({1}{G}) together with a Forest's {G}, even though the
+# Grounds' colored mana would be restricted to Knights and Equipment. The pool is empty afterwards, and the Bears are on the battlefield.
+
+[Bot1 Deck]
+Forest
+Tournament Grounds
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Tournament Grounds.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Tournament Grounds.Activate(Ability: Add {C})
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Tournament Grounds; Grizzly Bears
+Bot1.Mana =

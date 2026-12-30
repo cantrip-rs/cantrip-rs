@@ -1,0 +1,26 @@
+# "Spend this mana only to cast a Knight or Equipment spell" (CR 106.6): the {R} that could cast Adventuring Gear cannot pay its equip {1}, which is an ability and
+# no spell. Green is not among the colors the ability offers.
+
+[Bot1 Deck]
+Tournament Grounds
+Adventuring Gear
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Tournament Grounds.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Tournament Grounds.Activate(Color: Red; Ability: Spend)
+Bot1.Hand.Adventuring Gear.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tournament Grounds.Activate(Color: Green; Ability: Spend)
+Bot1.Battlefield.Tournament Grounds.Activate(Color: Red; Ability: Spend)
+! Bot1.Battlefield.Adventuring Gear.Activate(Bot1.Battlefield.Memnite; Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Adventuring Gear.AttachedTo = (absent)
+Bot1.Battlefield.Tournament Grounds.Tapped = true

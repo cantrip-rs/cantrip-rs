@@ -1,0 +1,27 @@
+# Tournament Grounds' "{T}: Add {R}, {W}, or {B}" (CR 106.6, 205.3) offers white and black, not only red: Bot1 taps it for {W} on turn 1 and
+# for {B} on turn 3. Each pool holds exactly the chosen colour, and the Grounds is tapped on turn 3.
+
+[Bot1 Deck]
+Tournament Grounds
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Tournament Grounds.Play
+Bot1.Battlefield.Tournament Grounds.Activate(Color: White; Ability: Spend)
+? Bot1.Mana = {W} (EquipmentOrKnightSpells)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tournament Grounds.Activate(Color: Black; Ability: Spend)
+? Bot1.Mana = {B} (EquipmentOrKnightSpells)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Tournament Grounds.Tapped = true
+Bot1.Mana = {B} (EquipmentOrKnightSpells)

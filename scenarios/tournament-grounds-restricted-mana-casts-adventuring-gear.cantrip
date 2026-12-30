@@ -1,0 +1,23 @@
+# Tournament Grounds' restricted {R} (spend only on a Knight or Equipment spell, CR 106.6, 205.3) pays the {1} of Adventuring Gear, an Equipment
+# artifact that is not a Knight. The pool is empty afterwards and the Grounds is tapped.
+
+[Bot1 Deck]
+Tournament Grounds
+Adventuring Gear
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Tournament Grounds.Play
+Bot1.Battlefield.Tournament Grounds.Activate(Color: Red; Ability: Spend)
+Bot1.Hand.Adventuring Gear.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Tournament Grounds; Adventuring Gear
+Bot1.Battlefield.Tournament Grounds.Tapped = true
+Bot1.Mana =
