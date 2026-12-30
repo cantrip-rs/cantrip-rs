@@ -3046,6 +3046,9 @@ pub static BIRD: CardDef = CardDef {
     ..token!(Bird)
 };
 
+/// The 1/1 white and blue Bird creature token with flying (CR 111.4, 105.2). Dovescape and Pride of the Clouds make it.
+pub static WHITE_AND_BLUE_BIRD: CardDef = CardDef { colors: Some(ColorSet::of(Color::White).with(Color::Blue)), ..BIRD };
+
 /// "Create `COUNT` 1/1 white Bird creature tokens with flying" as an effect (CR 111.1): `BIRD`s under the controller of the resolving
 /// spell or ability. Jeskai Monument and Soul of Migration (two), Wingblade Disciple and Knight of Doves and Aether Channeler (one) print it.
 pub fn create_birds<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
