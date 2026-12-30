@@ -1,0 +1,49 @@
+# Three players: with two opponents three modes can't be chosen, since each needs a player of its own (its ruling). Bot1 chooses the
+# discard and the loss of life. The opponent chosen for the one is no target of the other.
+
+[Bot1 Deck]
+Gleemox x5
+Vindictive Lich
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vindictive Lich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Vindictive Lich)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Modes(1; 2; 3)
+Bot1.Modes(2; 3)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Island; Island)
+
+[Expect]
+Turn = 1
+Bot2.Life = 15
+Bot3.Life = 20
+Bot3.Hand.Count = 5
+Bot2.Hand.Count = 7
