@@ -1,0 +1,6 @@
+{
+  "name": "Deprive",
+  "manaCost": "{U}{U}",
+  "type": "Instant",
+  "oracleText": "As an additional cost to cast this spell, return a land you control to its owner's hand.\nCounter target spell."
+}
