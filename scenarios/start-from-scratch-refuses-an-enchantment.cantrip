@@ -1,0 +1,51 @@
+# Start from Scratch's second mode is refused for Bot2's Pacifism, an enchantment, so Bot2's Mox Pearl, an artifact, is the target and is destroyed (Oracle text: choose one).
+[Bot1 Deck]
+Start from Scratch
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Plains
+Pacifism
+Mox Pearl
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Start from Scratch.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Pacifism)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl

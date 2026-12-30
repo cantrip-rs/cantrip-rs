@@ -1,0 +1,30 @@
+# Start from Scratch's first mode deals 1 damage to Bot2, the target player (Oracle text: choose one).
+[Bot1 Deck]
+Start from Scratch
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Forest
+Forest
+Mountain x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Start from Scratch.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19

@@ -1,0 +1,6 @@
+{
+  "name": "Start from Scratch",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery — Lesson",
+  "oracleText": "Choose one —\n• Start from Scratch deals 1 damage to any target.\n• Destroy target artifact."
+}
