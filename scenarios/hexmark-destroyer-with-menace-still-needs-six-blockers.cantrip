@@ -1,0 +1,48 @@
+# Hexmark Destroyer with menace from Goblin War Drums: both restrictions hold (CR 509.1b), so two blockers satisfy menace and are still too few
+# for the Destroyer's own ability. Bot2 has two Ornithopters, may not block, and takes six.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Hexmark Destroyer
+Goblin War Drums
+Island x12
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Hexmark Destroyer.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goblin War Drums.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hexmark Destroyer.Keywords = CantBeBlockedExceptBySixOrMore; Menace
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hexmark Destroyer > Bot2)
+! Bot2.Block(Ornithopter#1 > Hexmark Destroyer; Ornithopter#2 > Hexmark Destroyer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
