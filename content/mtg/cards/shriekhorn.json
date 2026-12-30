@@ -1,0 +1,6 @@
+{
+  "name": "Shriekhorn",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with three charge counters on it.\n{T}, Remove a charge counter from this artifact: Target player mills two cards."
+}

@@ -1,0 +1,35 @@
+# "{T}, Remove a charge counter from this artifact": after three activations no counter is left, so the untapped
+# Shriekhorn can't be activated on turn 9.
+
+[Bot1 Deck]
+Shriekhorn
+Mox Sapphire
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shriekhorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Shriekhorn.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shriekhorn.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shriekhorn.Counters.Charge = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Shriekhorn.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Shriekhorn.Tapped = false
+! Bot1.Battlefield.Shriekhorn.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Shriekhorn.Counters.Charge = (absent)

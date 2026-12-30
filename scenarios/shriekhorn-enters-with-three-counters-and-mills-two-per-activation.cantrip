@@ -1,0 +1,43 @@
+# "This artifact enters with three charge counters on it" and "{T}, Remove a charge counter from this artifact: Target player mills
+# two cards": Shriekhorn is cast on turn 1 for one mana from an Island, then activated on turns 3, 5 and 7, each time targeting
+# Bot2. Its three counters pay for the three activations, so Bot2 mills six cards (CR 122.6, 614.1c, 701.17a). Bot2 plays a land on
+# each of its turns and draws on turns 2, 4 and 6, leaving 4 cards in its library.
+
+[Bot1 Deck]
+Shriekhorn
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Shriekhorn.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Shriekhorn.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Shriekhorn.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Shriekhorn.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 6
+Bot2.Library.Count = 4
+Bot2.Life = 20
+Bot1.Battlefield.Shriekhorn.Counters.Charge = (absent)
