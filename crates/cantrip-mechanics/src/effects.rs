@@ -1403,6 +1403,16 @@ pub fn counters_on_each(g: &mut dyn Game, objects: &[ObjectId], kind: CounterKin
     g.add_counters_together(&puts);
 }
 
+/// "Put a +1/+1 counter on each of those creatures and draw a card" (CR 608.2, 122.1), of a trigger about the creatures that dealt a
+/// player combat damage together (`Game::event_objects`): the counters all at once, then the card. Vulture, Feathered Fiend and Heroes
+/// in a Half Shell print it.
+pub fn counter_on_each_of_them_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let them = g.event_objects(item).to_vec();
+    counters_on_each(g, &them, CounterKind::PlusOne, 1);
+    draw(g, item, 1)?;
+    Ok(())
+}
+
 /// "Put `n` `kind` counters on each [subtype] you control": every permanent the ability's controller controls as it resolves
 /// that has the subtype (CR 608.2c, 205.3), the source among them, the subtype read through the words of the source's text
 /// (CR 612.2); all of them at once (CR 608.2, 101.4: one event, CR 603.2c). The permanents. Lyra, Archangel of Dawn

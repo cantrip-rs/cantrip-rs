@@ -14,19 +14,10 @@ fn flyer_you_control_deals_combat_damage_to_player(q: &dyn Query, me: &Asker, ev
     }
 }
 
-/// "Put a +1/+1 counter on each of those creatures and draw a card": the counters go on the batch's creatures all at once
-/// (CR 608.2, 101.4), then the card is drawn.
-fn counter_on_each_of_them_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let them = g.event_objects(item).to_vec();
-    effects::counters_on_each(g, &them, CounterKind::PlusOne, 1);
-    effects::draw(g, item, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask::DAMAGE, flyer_you_control_deals_combat_damage_to_player),
-        counter_on_each_of_them_and_draw,
+        effects::counter_on_each_of_them_and_draw,
         "Whenever one or more creatures you control with flying deal combat damage to a player, put a +1/+1 counter on each of those creatures and draw a card.",
     )
     .once_per_batch()
