@@ -1,0 +1,36 @@
+# Yavimaya Bloomsage: Colossal Dreadmaw, the target, is Murdered in response, so the ability doesn't resolve (CR 608.2b) and the Bloomsage isn't prepared.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Yavimaya Bloomsage
+Colossal Dreadmaw
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Yavimaya Bloomsage.Cast(Ability: Without paying)
+Bot1.Hand.Colossal Dreadmaw.Cast(Ability: Without paying)
+[T1 Bot1.End]
+Bot1.Target(Colossal Dreadmaw)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Colossal Dreadmaw; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Yavimaya Bloomsage.Prepared = (absent)
+Bot1.Battlefield.Yavimaya Bloomsage.Power = 2
