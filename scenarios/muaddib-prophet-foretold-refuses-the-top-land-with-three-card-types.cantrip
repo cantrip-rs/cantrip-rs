@@ -1,0 +1,57 @@
+# Muad'Dib, Prophet Foretold without delirium: the Wheel of Fortune turn discards Island (land), Plains (land) and Black Lotus
+# (artifact), and Wheel itself is a sorcery: three card types, so the top card of the library cannot be played (CR 305.1, 601.2a).
+# The Forest on top of the library is refused on turn 5; Muad'Dib is still cast on turn 3 with the three Moxes.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Wheel of Fortune
+Island
+Plains
+Black Lotus
+Island
+Muad'Dib, Prophet Foretold
+Island x6
+Plains
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Muad'Dib, Prophet Foretold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+! Bot1.Library.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Muad'Dib, Prophet Foretold.Power = 3
+Bot1.Graveyard.Count = 5

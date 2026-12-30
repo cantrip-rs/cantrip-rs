@@ -1,0 +1,60 @@
+# Muad'Dib, Prophet Foretold: "Delirium — As long as there are four or more card types among cards in your graveyard, you may play
+# the top card of your library." Turn 1 Wheel of Fortune (paid by two Moxes) discards Ornithopter (artifact creature), Plains
+# (land), Black Lotus (artifact) and Wheel (sorcery): four types. Turn 3 the three Moxes pay {G}{U}{R} for Muad'Dib, drawn by the
+# Wheel; Bot1 plays an Island and accepts Landfall's "may mill" (Plains). Turn 5 the top card is a Forest, played as the land
+# drop with delirium on (CR 305.1, 305.2a); the Landfall trigger is declined.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Wheel of Fortune
+Ornithopter
+Plains
+Black Lotus
+Island
+Muad'Dib, Prophet Foretold
+Island x6
+Plains
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Muad'Dib, Prophet Foretold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Library.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Muad'Dib, Prophet Foretold.Power = 3
+Bot1.Graveyard.Count = 5
