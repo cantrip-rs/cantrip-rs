@@ -1,0 +1,48 @@
+# Under Grafdigger's Cage a legendary creature card can't enter from the library: chosen or not, it isn't put onto the
+# battlefield, so it is one of "the rest" and goes to the graveyard. The Island beside it enters.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Isamaru, Hound of Konda
+Kamahl's Druidic Vow
+Grafdigger's Cage
+Island
+Jhoira, Weatherlight Captain
+Island
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Kamahl's Druidic Vow.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Jhoira, Weatherlight Captain)
+
+[Expect]
+Bot1.Graveyard = Kamahl's Druidic Vow; Island; Island; Jhoira, Weatherlight Captain; Black Lotus
+Bot1.Library.Count = 4
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Grafdigger's Cage; Isamaru, Hound of Konda; Island

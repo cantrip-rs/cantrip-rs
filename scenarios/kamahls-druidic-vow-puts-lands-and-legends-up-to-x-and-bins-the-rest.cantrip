@@ -1,0 +1,59 @@
+# Kamahl's Druidic Vow can't be cast without a legendary creature. With X = 5 it takes an Island and Tatyova (mana value
+# 5), not Jerrard (6), the nonlegendary Bears nor another Vow (a legendary sorcery is no permanent card), and bins them. Tatyova
+# sees the Island enter with her (the ruling): Bot1 gains 1 life and draws.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Mox Emerald
+Black Lotus
+Isamaru, Hound of Konda
+Kamahl's Druidic Vow
+Forest
+Island
+Island
+Tatyova, Benthic Druid
+Jerrard of the Closed Fist
+Grizzly Bears
+Kamahl's Druidic Vow
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Kamahl's Druidic Vow.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kamahl's Druidic Vow.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Choose(Jerrard of the Closed Fist)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Kamahl's Druidic Vow)
+Bot1.Choose(Island; Tatyova, Benthic Druid)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Gleemox; Gleemox; Isamaru, Hound of Konda; Island; Mox Emerald; Tatyova, Benthic Druid
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 5
+Bot1.Life = 21

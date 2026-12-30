@@ -1,0 +1,49 @@
+# X = 0 looks at nothing. Then X = 3 with only two cards left looks at those two, and Bot1 takes neither, though the Forest
+# could be taken: both go to the graveyard and nobody loses.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Mox Emerald
+Black Lotus
+Isamaru, Hound of Konda
+Kamahl's Druidic Vow
+Kamahl's Druidic Vow
+Grizzly Bears
+Forest
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kamahl's Druidic Vow.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 3
+? Bot1.Graveyard = Kamahl's Druidic Vow
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Kamahl's Druidic Vow.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Library.Count = 0
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield = Gleemox; Gleemox; Isamaru, Hound of Konda; Mox Emerald
