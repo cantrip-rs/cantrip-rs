@@ -1,0 +1,12 @@
+{
+  "name": "Thieving Varmint",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Varmint",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Deathtouch, lifelink\n{T}, Pay 1 life: Add two mana of any one color. Spend this mana only to cast spells you don't own.",
+  "keywords": [
+    "Deathtouch",
+    "Lifelink"
+  ]
+}

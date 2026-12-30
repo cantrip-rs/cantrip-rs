@@ -1,0 +1,55 @@
+# Thieving Varmint's {B}{B} is only for spells its controller doesn't own: with three {U} beside it Bot1's own Blood
+# Artist ({1}{B}) lacks its {B}, and once the {U} have paid for Assassin Initiate's {1} ability three times, a fourth is
+# refused. On turn 5 the same Blood Artist is cast with ordinary black mana, which leaves the Varmint's in the pool.
+
+[Variant]
+Bot1: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Thieving Varmint
+Assassin Initiate
+Blood Artist
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Thieving Varmint.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Assassin Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Thieving Varmint.Activate(Color: Black)
+? Bot1.Mana = {B}{B} (SpellsYouDontOwn)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+! Bot1.Hand.Blood Artist.Cast(Mana: short)
+Bot1.Battlefield.Assassin Initiate.Activate
+Bot1.Battlefield.Assassin Initiate.Activate
+Bot1.Battlefield.Assassin Initiate.Activate
+! Bot1.Battlefield.Assassin Initiate.Activate(Mana: short)
+? Bot1.Mana = {B}{B} (SpellsYouDontOwn)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Thieving Varmint.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B} (SpellsYouDontOwn)
+
+[Expect]
+Turn = 5
+Bot1.Life = 18
+Bot1.Battlefield.Blood Artist.Power = 0
