@@ -1,0 +1,11 @@
+{
+  "name": "Iraxxa, Empress of Mars",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — Alien Warrior",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nBattle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nParadox — Whenever you cast a spell from anywhere other than your hand, create a 2/2 red Alien Warrior creature token.",
+  "keywords": [
+    "Trample"
+  ]
+}
