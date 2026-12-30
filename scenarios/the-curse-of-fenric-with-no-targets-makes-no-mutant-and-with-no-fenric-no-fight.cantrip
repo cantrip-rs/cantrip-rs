@@ -1,0 +1,48 @@
+# "Up to one" for each player: Bot1 chooses none, so chapter I destroys nothing and makes no Mutant. Chapter II's Fenric is destroyed on turn 3, so on turn 5 chapter III
+# has no creature with that name to fight Bot2's Squirrelanoids, a Mutant, and goes away.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Curse of Fenric
+Murder
+Grizzly Bears
+Island x25
+
+[Bot2 Deck]
+Squirrelanoids
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Squirrelanoids)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.The Curse of Fenric.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Omniscience; Grizzly Bears; The Curse of Fenric
+? Bot2.Battlefield = Squirrelanoids
+[T3 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fenric.Colors = Green
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Fenric; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Squirrelanoids
+Bot1.Graveyard = The Curse of Fenric; Murder; Grizzly Bears; Show and Tell; Black Lotus

@@ -1,0 +1,52 @@
+# "Horror" changed to Mutant in The Curse of Fenric's text (CR 612.2): the Memnite becomes a Mutant named Fenric. The third chapter needs a Mutant and ANOTHER creature named
+# Fenric, so with only one Fenric it can't be the Mutant chosen; Bot2's Squirrelanoids fight it and both die.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Curse of Fenric
+Artificial Evolution
+Memnite
+Island x25
+
+[Bot2 Deck]
+Squirrelanoids
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Squirrelanoids)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.The Curse of Fenric.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target()
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.The Curse of Fenric; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Horror)
+Bot1.Modes(Mutant)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fenric.Subtypes = Mutant
+? Bot1.Battlefield.Fenric.Power = 6
+[T5 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Fenric)
+Bot1.Target(Bot2.Battlefield.Squirrelanoids)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Omniscience
+Bot2.Battlefield =
