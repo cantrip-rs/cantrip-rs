@@ -1,0 +1,61 @@
+# Glorious Protector exiles Bot2's Memnite, which Bot1 stole with Control Magic, and a Spirit-like token of Raise the Alarm. As the Protector leaves, Memnite returns under Bot2's control, its owner's (CR 610.3c), and the token
+# doesn't return (CR 111.8).
+
+[Bot1 Deck]
+Gleemox x6
+Raise the Alarm
+Control Magic
+Glorious Protector
+Swords to Plowshares
+Plains x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Glorious Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Soldier Token; Memnite)
+? Exile = Memnite
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Glorious Protector)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Glorious Protector
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Soldier Token#2 = (absent)
