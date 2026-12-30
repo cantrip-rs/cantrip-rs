@@ -1,0 +1,49 @@
+# Radiant Purge cannot target Authority of the Consuls (a monocolored enchantment), Savannah Lions (a monocolored creature), Ornithopter (a colorless creature), or Mox Pearl (a colorless artifact), and it cannot target Bot2 (a player). All five are refused on turn three, so nothing is exiled and Radiant Purge stays in Bot1's hand.
+
+[Bot1 Deck]
+Radiant Purge
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Authority of the Consuls
+Savannah Lions
+Azorius First-Wing
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Radiant Purge.Cast(Bot2.Battlefield.Authority of the Consuls)
+! Bot1.Hand.Radiant Purge.Cast(Bot2.Battlefield.Savannah Lions)
+! Bot1.Hand.Radiant Purge.Cast(Bot2.Battlefield.Ornithopter)
+! Bot1.Hand.Radiant Purge.Cast(Bot2.Battlefield.Mox Pearl)
+! Bot1.Hand.Radiant Purge.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Mox Pearl; Mox Sapphire; Plains; Authority of the Consuls; Savannah Lions; Ornithopter
+Bot1.Graveyard.Count = 0
