@@ -1,0 +1,39 @@
+# Timber Shredder has trample and Hinterland Logger does not (CR 702.19b). On turn 3 the 2/1 Logger is blocked by a 0/2
+# Ornithopter: no damage reaches Bot2. No spell is cast on turn 3, and on turn 5 the 4/2 Shredder, blocked by the second
+# Ornithopter, deals the 2 left over to Bot2.
+
+[Bot1 Deck]
+Gleemox x2
+Hinterland Logger
+Forest x4
+Forest x25
+
+[Bot2 Deck]
+Ornithopter x2
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hinterland Logger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hinterland Logger > Bot2)
+Bot2.Block(Ornithopter#1 > Hinterland Logger)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Graveyard = Ornithopter
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Timber Shredder > Bot2)
+Bot2.Block(Ornithopter > Timber Shredder)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter; Ornithopter
+Bot1.Battlefield.Timber Shredder.Keywords = Trample
