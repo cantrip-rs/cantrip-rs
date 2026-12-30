@@ -1,0 +1,40 @@
+# Living Lore with no instant or sorcery card in Bot1's graveyard: "as this creature enters, exile an instant or sorcery card" exiles
+# nothing, so it is 0/0 and is put into the graveyard by state-based actions (CR 704.5f, 614.12). Bot1 pays {3}{U} on turn 3 with
+# Mox Ruby, Mox Sapphire, Mountain and Island; nothing else is in the graveyard (no card is chosen, so no choice is asked).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mountain
+Living Lore
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Living Lore.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Living Lore = (absent)
+Bot1.Graveyard = Living Lore
+Exile.Count = 0

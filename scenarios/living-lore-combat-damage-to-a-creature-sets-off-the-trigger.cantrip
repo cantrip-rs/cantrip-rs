@@ -1,0 +1,63 @@
+# Living Lore (CR 603.2): "whenever this creature deals combat damage" includes combat damage dealt to a creature. Bot2 blocks Living Lore with
+# Birds of Paradise (0/1), which takes 1 and dies; Living Lore takes nothing and survives. The trigger still sets off: Bot1 accepts the
+# sacrifice and then the free cast, so the exiled Bolt hits Bot2 for 3 (17 to 14). Living Lore and Birds are gone.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Living Lore
+Mountain
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Forest
+Birds of Paradise
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Living Lore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+[T5 Bot1.Main1]
+Bot1.Attack(Living Lore > Bot2)
+Bot2.Block(Birds of Paradise > Living Lore)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Living Lore = (absent)
+Bot2.Battlefield.Birds of Paradise = (absent)
+Exile.Count = 0

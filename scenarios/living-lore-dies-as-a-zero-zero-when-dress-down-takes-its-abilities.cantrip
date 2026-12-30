@@ -1,0 +1,63 @@
+# Living Lore (CR 208.2a, 208.5, 613.1f): its power and toughness come from the exiled Duress' mana value (1/1), a characteristic-defining
+# ability. Turn 5 Dress Down ("Creatures lose all abilities"), cast by Bot1 itself, takes that ability away, so its power and toughness
+# are the lost values, 0 and 0 (CR 704.5f): it dies, and the exiled Duress stays exiled. A lost toughness of 1 would leave it alive as a 0/1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Lightning Bolt
+Duress
+Living Lore
+Island
+Island
+Dress Down
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Living Lore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Duress)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Living Lore = (absent)
+Bot1.Graveyard = Living Lore; Lightning Bolt
+Exile = Duress
