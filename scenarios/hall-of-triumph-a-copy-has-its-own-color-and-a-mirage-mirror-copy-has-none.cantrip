@@ -1,0 +1,70 @@
+# Bot1's Hall of Triumph has White chosen. Bot2's Mirage Mirror becomes a copy of it without entering as one: no color was
+# chosen (CR 607.5a, 707.6), and Bot2's Savannah Lions and Memnite get nothing. Bot2's Sculpting Steel, entering as a copy
+# on turn 4, chooses Red (CR 614.12): Goblin Piker is a 3/2 and the Lions still a 2/1.
+
+[Bot1 Deck]
+Black Lotus
+Hall of Triumph
+Plains x18
+
+[Bot2 Deck]
+Black Lotus x2
+Mirage Mirror
+Sculpting Steel
+Savannah Lions
+Memnite
+Mox Pearl
+Goblin Piker
+Mountain
+Mountain x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hall of Triumph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mirage Mirror.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Hall of Triumph)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hall of Triumph.ChosenColor = (absent)
+? Bot2.Battlefield.Savannah Lions.Power = 2
+? Bot2.Battlefield.Memnite.Power = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Sculpting Steel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot1.Battlefield.Hall of Triumph)
+Bot2.Colors(Red)
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Hall of Triumph.ChosenColor = Red
+Bot2.Battlefield.Goblin Piker.Power = 3
+Bot2.Battlefield.Goblin Piker.Toughness = 2
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Toughness = 1

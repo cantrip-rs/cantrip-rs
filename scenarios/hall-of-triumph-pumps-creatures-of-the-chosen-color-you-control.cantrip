@@ -1,0 +1,54 @@
+# Hall of Triumph, cast on turn 5 with three Plains and with White chosen: Bot1's Dwarven Provisioner, a white 2/2, becomes 3/3 (CR 613.4c).
+# Bot1's colourless Memnite stays 1/1, and Bot2's white Provisioner, which Bot1's Hall does not reach, stays 2/2 (CR 105.3, 109.4).
+
+[Bot1 Deck]
+Dwarven Provisioner
+Memnite
+Hall of Triumph
+Plains x16
+
+[Bot2 Deck]
+Dwarven Provisioner
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Dwarven Provisioner.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Dwarven Provisioner.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Hall of Triumph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+
+[Expect]
+Bot1.Battlefield.Hall of Triumph.ChosenColor = White
+Bot1.Battlefield.Dwarven Provisioner.Power = 3
+Bot1.Battlefield.Dwarven Provisioner.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Dwarven Provisioner.Power = 2
+Bot2.Battlefield.Dwarven Provisioner.Toughness = 2

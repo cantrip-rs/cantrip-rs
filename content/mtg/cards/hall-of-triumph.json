@@ -1,0 +1,6 @@
+{
+  "name": "Hall of Triumph",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact",
+  "oracleText": "As Hall of Triumph enters, choose a color.\nCreatures you control of the chosen color get +1/+1."
+}

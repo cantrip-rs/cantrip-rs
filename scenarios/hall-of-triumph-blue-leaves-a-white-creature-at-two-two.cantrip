@@ -1,0 +1,51 @@
+# Hall of Triumph with Blue chosen, cast on turn 5: Bot1's white Dwarven Provisioner is not of the chosen color, so it stays a 2/2 (CR 105.3, 613.4c).
+
+[Bot1 Deck]
+Dwarven Provisioner
+Memnite
+Hall of Triumph
+Plains x16
+
+[Bot2 Deck]
+Dwarven Provisioner
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Dwarven Provisioner.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Dwarven Provisioner.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Hall of Triumph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+
+[Expect]
+Bot1.Battlefield.Hall of Triumph.ChosenColor = Blue
+Bot1.Battlefield.Dwarven Provisioner.Power = 2
+Bot1.Battlefield.Dwarven Provisioner.Toughness = 2
+Bot2.Battlefield.Dwarven Provisioner.Power = 2
+Bot2.Battlefield.Dwarven Provisioner.Toughness = 2
