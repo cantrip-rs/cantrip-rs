@@ -1,0 +1,28 @@
+# Coral Atoll enters tapped (CR 614.13); Bot1 returns its untapped Island to its owner's hand (CR 118.12), so the Atoll
+# stays and on turn 5 one tap adds {C}{U}.
+
+[Bot1 Deck]
+Island
+Coral Atoll
+Mountain x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Coral Atoll.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Island)
+? Bot1.Battlefield = Coral Atoll
+? Bot1.Battlefield.Coral Atoll.Tapped = true
+? Bot1.Hand.Count = 7
+[T5 Bot1.Main1]
+Bot1.Battlefield.Coral Atoll.Activate
+? Bot1.Mana = {U}{C}
+
+[Expect]
+Turn = 5

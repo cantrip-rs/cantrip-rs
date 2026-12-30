@@ -1,0 +1,37 @@
+# The ability on the stack exists independently of Coral Atoll (CR 113.7a): Magical Hack changing "Island" to "Mountain"
+# in the land's text then doesn't change what the ability asks. The Mountain can't be returned, the Island is.
+
+[Bot1 Deck]
+Mountain
+Island
+Coral Atoll
+Magical Hack
+Mox Sapphire
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Coral Atoll.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Coral Atoll)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Mountain)
+Bot1.Choose(Island)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Coral Atoll; Mountain; Mox Sapphire

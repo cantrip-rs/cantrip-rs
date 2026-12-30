@@ -1,0 +1,22 @@
+# Returning an Island is a payment that may be declined (CR 118.12): with an untapped Island Bot1 declines, so Coral
+# Atoll is sacrificed and the Island stays.
+
+[Bot1 Deck]
+Island
+Coral Atoll
+Mountain x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Coral Atoll.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Graveyard = Coral Atoll
