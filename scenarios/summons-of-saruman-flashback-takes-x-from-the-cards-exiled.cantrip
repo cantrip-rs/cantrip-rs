@@ -1,0 +1,56 @@
+# Summons of Saruman: "Flashback - {3}{U}{R}, Exile X cards from your graveyard." Cast with X 0 first, it makes a 0/0 Army that
+# dies (CR 704.5f) and mills nothing. Cast from the graveyard for {3}{U}{R} and two Black Lotuses exiled, X is 2 (CR 107.3): the
+# Army gets two counters and two cards are milled, Lightning Bolt and Divination, whose mana value 3 is too much. Lightning
+# Bolt, an instant, is cast for nothing. The Summons is exiled (CR 702.34a).
+
+[Bot1 Deck]
+Summons of Saruman
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Black Lotus
+Island x2
+Island
+Lightning Bolt
+Divination
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Summons of Saruman.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mox Sapphire
+? Bot1.Graveyard = Summons of Saruman
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Summons of Saruman.Cast(X: 2; Ability: Flashback)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}{U}{U}
+Bot1.Pass
+? Exile = Black Lotus; Black Lotus
+Bot2.Pass
+! Bot1.Choose(Divination)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Black Lotus; Black Lotus; Summons of Saruman
+Bot1.Battlefield.Orc Army Token.Power = 2
+Bot1.Graveyard.Count = 2
+Bot1.Life = 20
+Bot2.Life = 17

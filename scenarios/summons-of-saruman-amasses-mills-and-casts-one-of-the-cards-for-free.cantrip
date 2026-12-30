@@ -1,0 +1,47 @@
+# Summons of Saruman: "Amass Orcs X. Mill X cards. You may cast an instant or sorcery spell with mana value X or less from among
+# them without paying its mana cost." With X 3 Bot1 has a 3/3 Orc Army and mills Night's Whisper, Concentrate and Memnite.
+# Concentrate, mana value 4, and the creature card Memnite may not be chosen; Night's Whisper is cast for nothing (CR 608.2g).
+
+[Bot1 Deck]
+Summons of Saruman
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Island x3
+Night's Whisper
+Concentrate
+Memnite
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Summons of Saruman.Cast(X: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Concentrate)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Night's Whisper)
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand = Island; Island; Island; Swamp; Swamp
+Bot1.Battlefield.Orc Army Token.Power = 3
+Bot1.Battlefield.Orc Army Token.Toughness = 3
+Bot1.Battlefield.Orc Army Token.Colors = Black
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+Bot1.Graveyard = Night's Whisper; Summons of Saruman; Memnite; Concentrate; Black Lotus
