@@ -1,0 +1,39 @@
+# "Francisco can't block": it is no legal blocker for Bot2's Memnite, while Siren Stormtamer is.
+
+[Bot1 Deck]
+Gleemox x3
+Francisco, Fowl Marauder
+Siren Stormtamer
+Plains x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Francisco, Fowl Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Francisco, Fowl Marauder > Memnite)
+Bot1.Block(Siren Stormtamer > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Siren Stormtamer
+Bot2.Graveyard = Memnite

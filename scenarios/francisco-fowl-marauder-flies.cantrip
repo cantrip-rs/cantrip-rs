@@ -1,0 +1,41 @@
+# Francisco has flying: as it attacks, Bot2's Memnite can't block it, and Bot2's Siren Stormtamer, a flier, does and kills it.
+
+[Bot1 Deck]
+Gleemox x2
+Francisco, Fowl Marauder
+Plains x15
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Siren Stormtamer
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Francisco, Fowl Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Francisco, Fowl Marauder.Keywords = CantBlock; Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Siren Stormtamer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Francisco, Fowl Marauder > Bot2)
+! Bot2.Block(Memnite > Francisco, Fowl Marauder)
+Bot2.Block(Siren Stormtamer > Francisco, Fowl Marauder)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Francisco, Fowl Marauder
+Bot2.Battlefield.Siren Stormtamer.Damage = 0
