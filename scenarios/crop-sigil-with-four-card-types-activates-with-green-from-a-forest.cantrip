@@ -1,0 +1,55 @@
+# Crop Sigil (CR 602.2, 602.5b, 701.21a) with four card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune;
+# creature: Ornithopter; land: discarded lands). Crop Sigil is cast on T3 with the Forest. On T7 its delirium ability is paid with
+# {G} from that Forest and {2} from two Islands, and it returns the Ornithopter and an Island. No Plains is ever in play, so a
+# {W} cost could not be paid.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Forest
+Crop Sigil
+Island
+Island
+Island
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Crop Sigil.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Upkeep]
+Bot1.Decline
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Crop Sigil.Activate
+Bot1.Target(Bot1.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Island)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+[Expect]
+Bot1.Battlefield.Crop Sigil = (absent)
+Bot1.Graveyard.Ornithopter = (absent)
