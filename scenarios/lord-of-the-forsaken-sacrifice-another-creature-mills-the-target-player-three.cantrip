@@ -1,0 +1,74 @@
+# Lord of the Forsaken: "{B}, Sacrifice another creature: Target player mills three cards" (CR 118.3, 701.21, 701.17a). Bot1 casts the Lord
+# on turn 1 with six Moxen. On turn 3, with {B} in the pool, the ability is refused while the Lord is the only creature: it isn't "another"
+# one. With Memnite out it is activated, and Bot2 mills the three cards on top of its library.
+
+[Bot1 Deck]
+Lord of the Forsaken
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x7
+Forest
+Plains
+Swamp
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lord of the Forsaken.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+! Bot1.Battlefield.Lord of the Forsaken.Activate(Ability: #1; Bot2; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lord of the Forsaken.Activate(Ability: #1; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Mountain; Swamp; Plains
+? Bot2.Library.Count = 20
+? Bot1.Battlefield.Lord of the Forsaken.Keywords = Flying; Trample
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Mountain; Swamp; Plains
+Bot2.Library.Count = 20
+Bot1.Battlefield.Lord of the Forsaken.Keywords = Flying; Trample
+Stack.Count = 0
