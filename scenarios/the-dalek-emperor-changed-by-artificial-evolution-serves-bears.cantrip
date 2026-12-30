@@ -1,0 +1,41 @@
+# "Dalek" changed to Bear in The Dalek Emperor's text (CR 612.2): the Grizzly Bears cast this turn have haste and attack, and the token the Emperor makes is a Bear.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Dalek Emperor
+Artificial Evolution
+Grizzly Bears
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.The Dalek Emperor.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.The Dalek Emperor; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dalek)
+Bot1.Modes(Bear)
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(The ability's controller creates a 3/3 token with menace)
+[T1 Bot1.Attackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Bear Token.Subtypes = Bear
+Bot1.Battlefield.Bear Token.Power = 3
