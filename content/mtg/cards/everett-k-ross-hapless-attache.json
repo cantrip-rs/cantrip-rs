@@ -1,0 +1,8 @@
+{
+  "name": "Everett K. Ross, Hapless Attaché",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Commander creatures you control get +1/+1 and have lifelink.\nWhenever an opponent attacks you with two or more creatures, draw a card."
+}

@@ -1,0 +1,39 @@
+# Everett K. Ross: "Whenever an opponent attacks you with two or more creatures, draw a card." Bot2 casts two Memnites on its turn 2
+# and attacks Bot1 with both on its turn 4. Bot1 has 5 Plains in hand after casting Everett on turn 1 and draws one on turn 3
+# (6 in hand); the two-creature attack draws one more (7). The one-creature case is the next scenario.
+
+[Bot1 Deck]
+Black Lotus
+Everett K. Ross, Hapless Attaché
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Everett K. Ross, Hapless Attaché.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 6
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 7
+
+[Expect]
+Bot1.Hand.Count = 7
