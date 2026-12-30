@@ -1,0 +1,11 @@
+{
+  "name": "Sneaky Snacker",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Faerie Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen you draw your third card in a turn, return this card from your graveyard to the battlefield tapped.",
+  "keywords": [
+    "Flying"
+  ]
+}
