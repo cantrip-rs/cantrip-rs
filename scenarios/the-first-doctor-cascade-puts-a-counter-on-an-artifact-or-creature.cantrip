@@ -1,0 +1,67 @@
+# Bot1 leaves its library unsearched and unshuffled. Casting Bloodbraid Elf, which has cascade, puts a +1/+1 counter on
+# the target, chosen before cascade finds anything (the ruling): Mox Pearl, an artifact, may be chosen, Bot2's Island
+# not. A spell without cascade gives none, nor does Bot2's Bloodbraid Elf.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Black Lotus x2
+The First Doctor
+Bloodbraid Elf
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Bloodbraid Elf
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The First Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Bloodbraid Elf.Cast
+? Stack.Count = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodbraid Elf.Cast
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Mox Pearl)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.The First Doctor.Power = 2
