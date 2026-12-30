@@ -1,0 +1,8 @@
+{
+  "name": "Grimdancer",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Nightmare",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature enters with your choice of two different counters on it from among menace, deathtouch, and lifelink."
+}
