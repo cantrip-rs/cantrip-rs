@@ -1,0 +1,87 @@
+# Emergency Weld ({1}{B}, CR 115.1, 400.3): a sorcery, "Return target artifact or creature card from your graveyard to your hand. Create a
+# 1/1 Soldier". Bot1's Memnites die to Bot2's Bolts on T2 and T4. On T5 Bot1 pays {4}{W} for Protomatter Powder, which returns Memnite#1 and
+# sacrifices itself, so Bot1's graveyard holds Memnite#2 and the Powder (a noncreature artifact card). On T7 Weld refuses Bot2's Bolt (an
+# opponent's instant) and returns the Powder to Bot1's hand; the Soldier token is made.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Protomatter Powder
+Memnite
+Memnite
+Plains
+Mountain
+Swamp
+Emergency Weld
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Protomatter Powder.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Protomatter Powder.Activate(Bot1.Graveyard.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Emergency Weld.Cast(Bot2.Graveyard.Lightning Bolt)
+Bot1.Hand.Emergency Weld.Cast(Bot1.Graveyard.Protomatter Powder)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token.Power = 1
+
+[Expect]
+Turn = 7
+Bot1.Hand = Protomatter Powder
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Emergency Weld; Memnite
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Types = Artifact; Creature
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Graveyard.Count = 2
