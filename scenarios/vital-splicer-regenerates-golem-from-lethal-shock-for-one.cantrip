@@ -1,0 +1,62 @@
+# Vital Splicer's "{1}: Regenerate target Golem you control." (CR 701.19a): on turn 4 Bot2 deals 2 with each of two Shocks to the Golem, and
+# the second Shock is lethal. Bot1 pays {1} with Mox Ruby in response, so the shield replaces the destruction: the Golem stays on the
+# battlefield, tapped, with its damage removed.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains
+Vital Splicer
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vital Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Golem Token)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Golem Token)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Vital Splicer.Activate(Bot1.Battlefield.Phyrexian Golem Token; Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Phyrexian Golem Token.Tapped = true
+Bot1.Battlefield.Phyrexian Golem Token.Damage = 0
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot1.Battlefield.Mox Ruby.Tapped = true

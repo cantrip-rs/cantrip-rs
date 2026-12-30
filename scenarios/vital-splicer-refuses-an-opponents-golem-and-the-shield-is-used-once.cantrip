@@ -1,0 +1,57 @@
+# Vital Splicer's "Regenerate target Golem you control" refuses Bot2's Universal Automaton, which is a Golem too. For the 3/3 Phyrexian Golem
+# token the shield (CR 701.19a) stops the first Lightning Bolt and not the second.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Vital Splicer
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Universal Automaton
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vital Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Golem Token.Subtypes = Golem; Phyrexian
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Golem Token)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Vital Splicer.Activate(Bot2.Battlefield.Universal Automaton)
+Bot1.Battlefield.Vital Splicer.Activate(Bot1.Battlefield.Phyrexian Golem Token)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Phyrexian Golem Token.Tapped = true
+? Bot1.Battlefield.Phyrexian Golem Token.Damage = 0
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Golem Token)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Phyrexian Golem Token = (absent)

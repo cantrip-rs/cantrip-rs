@@ -1,0 +1,47 @@
+# Vital Splicer's "{1}: Regenerate target Golem you control." (CR 115.1, 701.19a): on turn 3 Bot1 may not target Vital Splicer itself, a Human
+# Artificer, with the ability; the refused activation pays nothing, so Mox Ruby is still untapped. The positive control then pays {1} with Mox Ruby
+# and targets the Golem, which is the only legal target.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains
+Vital Splicer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vital Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vital Splicer.Activate(Bot1.Battlefield.Vital Splicer; Ability: Regenerate)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Vital Splicer.Activate(Bot1.Battlefield.Phyrexian Golem Token; Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Vital Splicer.Damage = 0
