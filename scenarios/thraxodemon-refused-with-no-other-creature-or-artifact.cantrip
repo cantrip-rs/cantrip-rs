@@ -1,0 +1,37 @@
+# Thraxodemon: "{3}, {T}, Sacrifice another creature or artifact: Draw a card." Bot1 has three lands and Thraxodemon, which is not summoning sick,
+# but no other creature or artifact to sacrifice, and Thraxodemon cannot sacrifice itself. The ability is refused: no card is drawn (Library 11, Hand 5).
+
+[Bot1 Deck]
+Thraxodemon
+Swamp x2
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Thraxodemon.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Thraxodemon.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 11

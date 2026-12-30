@@ -1,0 +1,8 @@
+{
+  "name": "Thraxodemon",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Demon",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{3}, {T}, Sacrifice another creature or artifact: Draw a card."
+}
