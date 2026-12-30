@@ -1,0 +1,74 @@
+# Iraxxa, cast from the command zone, isn't on the battlefield as she is cast, so she makes no token for herself (the
+# ruling). Firebolt from hand triggers nothing; with flashback from the graveyard it triggers paradox. Attacking, battle
+# cry gives Memnite, the other attacker, +1/+0 (CR 702.91a): Bot2's Memnite blocks Iraxxa, whose trample sends 4 of her
+# 5 damage through, and Bot1's deals 2.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Iraxxa, Empress of Mars
+
+[Bot1 Deck]
+Firebolt
+Memnite
+Gleemox x5
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Command.Iraxxa, Empress of Mars.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Firebolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alien Warrior Token = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Graveyard.Firebolt.Cast(Bot2; Ability: Flashback)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alien Warrior Token.Power = 2
+? Bot1.Battlefield.Alien Warrior Token.Toughness = 2
+? Bot1.Battlefield.Alien Warrior Token.Colors = Red
+? Bot1.Battlefield.Alien Warrior Token.Subtypes = Alien; Warrior
+? Stack.Count = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Iraxxa, Empress of Mars > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Iraxxa, Empress of Mars.Power = 5
+? Bot1.Battlefield.Memnite.Power = 2
+Bot2.Block(Memnite > Iraxxa, Empress of Mars)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 30
+Bot1.Battlefield.Alien Warrior Token#2 = (absent)

@@ -1,0 +1,97 @@
+# Twincast puts a copy of Shock onto the stack without casting it, so paradox doesn't trigger. Isochron Scepter's copy
+# is cast, from exile, and makes a token (the ruling). Bot2's flashed-back Firebolt makes none.
+
+[Variant]
+Bot1: hand 14; maximum 14
+Bot2: hand 7; maximum 7
+
+[Bot1 Deck]
+Iraxxa, Empress of Mars
+Isochron Scepter
+Shock
+Shock
+Twincast
+Gleemox x9
+Island x20
+
+[Bot2 Deck]
+Firebolt
+Gleemox x6
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Iraxxa, Empress of Mars.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Firebolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot2.Graveyard.Firebolt.Cast(Bot1; Ability: Flashback)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Twincast.Cast(Stack.Shock)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alien Warrior Token = (absent)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Alien Warrior Token.Power = 2
+Bot1.Battlefield.Alien Warrior Token#2 = (absent)
