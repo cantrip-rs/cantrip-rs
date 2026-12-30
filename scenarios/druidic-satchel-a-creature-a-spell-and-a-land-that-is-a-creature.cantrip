@@ -1,0 +1,54 @@
+# Druidic Satchel, three times. Turn 1 reveals Grizzly Bears: a Saproling, and the card stays on top of the library, so Bot1 draws it.
+# Turn 3 reveals Divination: 2 life, no token. Turn 5 reveals Dryad Arbor, a land and a creature card: both (its ruling).
+
+[Bot1 Deck]
+Gleemox x5
+Druidic Satchel
+Island
+Grizzly Bears
+Divination
+Dryad Arbor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Druidic Satchel.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Druidic Satchel.Activate
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Saproling Token.Power = 1
+? Bot1.Battlefield.Saproling Token.Colors = Green
+? Bot1.Life = 20
+? Bot1.Hand = Island
+[T3 Bot1.Main1]
+? Bot1.Hand = Grizzly Bears; Island
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Druidic Satchel.Activate
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+? Bot1.Battlefield.Saproling Token#2 = (absent)
+[T5 Bot1.Main1]
+? Bot1.Hand = Divination; Grizzly Bears; Island
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Druidic Satchel.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot1.Battlefield = Druidic Satchel; Dryad Arbor; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Saproling Token; Saproling Token
+Bot1.Battlefield.Dryad Arbor.Tapped = false
