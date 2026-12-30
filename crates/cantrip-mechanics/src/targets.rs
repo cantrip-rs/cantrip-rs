@@ -766,6 +766,14 @@ pub fn two_players_can_be_targeted(q: &dyn Query, asker: &Asker) -> bool {
 
 pub const OPPONENT: TargetSpec = target(opponent_filter);
 
+fn opponent_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    opponent_filter(q, asker, t) && !q.chosen_targets().contains(&t)
+}
+
+/// "Target opponent" of a mode after the first, where "each mode must target a different player" (CR 601.2c, 700.2):
+/// `PLAYER_OTHER_THAN_THOSE_CHOSEN` among the opponents. Balor and Vindictive Lich print it.
+pub const OPPONENT_OTHER_THAN_THOSE_CHOSEN: TargetSpec = target(opponent_other_than_those_chosen_filter);
+
 fn opponent_whose_turn_it_is_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Player(p) if p != asker.controller && p == q.state().turn.active)
 }
