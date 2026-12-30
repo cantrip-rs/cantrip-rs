@@ -1,0 +1,11 @@
+{
+  "name": "Dream Pillager",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, exile that many cards from the top of your library. Until end of turn, you may cast spells from among those exiled cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
