@@ -1,0 +1,36 @@
+# Wand of the Worldsoul enters tapped (CR 614.1d), so its {T} ability cannot be activated this turn (CR 107.5): the next spell gets no
+# convoke, and Llanowar Mentor stays untapped. The Wand is cast with Forest, Island and Mox Pearl on turn 3.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Island
+Llanowar Mentor
+Wand of the Worldsoul
+Shaman en-Kor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wand of the Worldsoul.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Wand of the Worldsoul.Activate(Ability: next spell; Cost: short)
+? Bot1.Battlefield.Llanowar Mentor.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Wand of the Worldsoul.Tapped = true
+Bot1.Battlefield.Llanowar Mentor.Tapped = false
