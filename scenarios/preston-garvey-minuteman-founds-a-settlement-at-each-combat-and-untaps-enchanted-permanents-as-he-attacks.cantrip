@@ -1,0 +1,79 @@
+# Cast from the command zone, Preston makes a green Aura token attached to Forest at the beginning of Bot1's combat, and
+# the enchanted Forest taps for a mana of any color. On turn 3 his attack untaps each enchanted permanent Bot1 controls:
+# the Forest tapped for mana and the attacking Memnite, which wears Holy Strength. Ornithopter and Preston, who have no
+# Aura, stay tapped. Bot2's Island is no legal target, two lands are one too many, and Bot1 chose none for that turn's
+# second Settlement.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Preston Garvey, Minuteman
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Bot1 Deck]
+Gleemox x6
+Forest
+Memnite
+Ornithopter
+Holy Strength
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Command.Preston Garvey, Minuteman.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Forest)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Settlement.AttachedTo = Forest
+? Bot1.Battlefield.Settlement.Token = true
+? Bot1.Battlefield.Settlement.Colors = Green
+? Bot1.Battlefield.Settlement.Subtypes = Aura
+Bot1.Battlefield.Forest.Activate(Ability: any color; Color: Black)
+? Bot1.Mana = {B}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate(Ability: any color; Color: Blue)
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot1.Battlefield.Forest; Bot1.Battlefield.Island)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target()
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Preston Garvey, Minuteman > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Preston Garvey, Minuteman.Tapped = true
+Bot1.Battlefield.Settlement#2 = (absent)

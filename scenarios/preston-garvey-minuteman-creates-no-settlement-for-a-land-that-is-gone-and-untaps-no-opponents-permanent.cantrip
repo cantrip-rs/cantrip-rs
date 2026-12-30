@@ -1,0 +1,64 @@
+# Bot2's Strip Mine destroys Forest in response to the first ability: its only target is illegal and no token is created
+# (the ruling). On turn 3 Bot1 puts Holy Strength on Bot2's tapped Memnite; Preston's attack leaves it tapped.
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Bot1 Deck]
+Preston Garvey, Minuteman
+Holy Strength
+Gleemox x5
+Forest
+Island x20
+
+[Bot2 Deck]
+Strip Mine
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Preston Garvey, Minuteman.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Forest; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Settlement = (absent)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Preston Garvey, Minuteman > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Graveyard = Forest
+Exile.Count = 0
