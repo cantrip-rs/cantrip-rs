@@ -1,0 +1,22 @@
+{
+  "name": "Bonded Herdbeast",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "{4}{R/P}: Transform this creature. Activate only as a sorcery. ({R/P} can be paid with either {R} or 2 life.)",
+  "backFace": {
+    "name": "Plated Kilnbeast",
+    "colorIndicator": [
+      "Green",
+      "Red"
+    ],
+    "type": "Creature — Phyrexian Beast",
+    "power": 7,
+    "toughness": 5,
+    "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)",
+    "keywords": [
+      "Menace"
+    ]
+  }
+}
