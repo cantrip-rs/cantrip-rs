@@ -1,0 +1,11 @@
+{
+  "name": "Rust Monster",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "First strike\nSacrifice an artifact: This creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

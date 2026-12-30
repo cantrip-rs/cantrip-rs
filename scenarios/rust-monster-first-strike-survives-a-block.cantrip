@@ -1,0 +1,59 @@
+# Rust Monster has first strike. Blocked by Bot2's Memnite (1/1), it deals 2 first and kills the Memnite before it strikes back, so the
+# Monster survives. Without first strike the 2/1 Monster would die to the Memnite's 1 damage. Cast on turn 5, attacks on turn 7.
+
+[Bot1 Deck]
+Mountain
+Rust Monster
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Rust Monster.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Rust Monster > Bot2)
+Bot2.Block(Memnite > Rust Monster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Rust Monster.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Rust Monster.Power = 2
+Bot2.Battlefield.Memnite = (absent)
