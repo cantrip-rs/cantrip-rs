@@ -1,0 +1,54 @@
+# Crewed by Hill Giant it deals 5 to Bot2, who chooses to sacrifice: a nontoken creature of its choice, so not the Servo token. Bot1 draws
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Damocles Base, Sword of Kang
+Hill Giant
+Island x2
+Island x12
+
+[Bot2 Deck]
+Grizzly Bears
+Memnite
+Servo Schematic
+Black Lotus
+Mox Emerald
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Damocles Base, Sword of Kang.Cast
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Servo Schematic.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Damocles Base, Sword of Kang.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Damocles Base, Sword of Kang > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Sacrifice a nontoken creature)
+! Bot2.Choose(Servo Token)
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield = Grizzly Bears; Mox Emerald; Servo Schematic; Servo Token
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Damocles Base, Sword of Kang.Keywords = Deathtouch; Flying
