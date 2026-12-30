@@ -1,0 +1,6 @@
+{
+  "name": "Roots of Life",
+  "manaCost": "{1}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose Island or Swamp.\nWhenever a land of the chosen type an opponent controls becomes tapped, you gain 1 life."
+}
