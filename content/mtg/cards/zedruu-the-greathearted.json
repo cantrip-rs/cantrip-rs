@@ -1,0 +1,8 @@
+{
+  "name": "Zedruu the Greathearted",
+  "manaCost": "{1}{U}{R}{W}",
+  "type": "Legendary Creature — Minotaur Monk",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, you gain X life and draw X cards, where X is the number of permanents you own that your opponents control.\n{U}{R}{W}: Target opponent gains control of target permanent you control."
+}
