@@ -1,0 +1,51 @@
+# Tribal Unity with X = 1 ({1}{2}{G}: Black Lotus's three green and a Forest) naming Construct: Memnite gets +1/+1 (1/1 to 2/2).
+# Bot1's Ornithopter, a Thopter, is not pumped and stays 0/2, and the spell's X sets the amount, so Memnite is exactly 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Ornithopter
+Memnite
+Tribal Unity
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Tribal Unity.Cast(X: 1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot1.Modes(Construct)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Toughness = 2
