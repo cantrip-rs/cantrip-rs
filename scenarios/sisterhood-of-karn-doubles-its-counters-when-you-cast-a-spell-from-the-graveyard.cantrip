@@ -1,0 +1,52 @@
+# Sisterhood of Karn: Paradox, double the +1/+1 counters when you cast a spell from anywhere other than your hand (CR 603.2). On turn 1
+# Sisterhood enters as a 1/1. On turn 3 Conflagrate is cast from hand for X 0 and lands in the graveyard. On turn 5 it is cast from
+# the graveyard with flashback for X 0, which is a cast from outside the hand: Sisterhood's counters double from one to two, a 2/2.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Sisterhood of Karn
+Conflagrate
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sisterhood of Karn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Conflagrate.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Conflagrate.Cast(X: 0; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Sisterhood of Karn.Power = 2
+Bot1.Battlefield.Sisterhood of Karn.Toughness = 2
+Bot1.Battlefield.Sisterhood of Karn.Counters.PlusOnePlusOne = 2

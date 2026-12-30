@@ -1,0 +1,42 @@
+# Sisterhood of Karn: a spell cast from the hand is not a cast from anywhere other than the hand, so Paradox does not trigger (CR 603.2).
+# Conflagrate is cast for X 0 from hand on turn 3, and Sisterhood stays a 1/1.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Sisterhood of Karn
+Conflagrate
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sisterhood of Karn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Conflagrate.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sisterhood of Karn.Power = 1
+Bot1.Battlefield.Sisterhood of Karn.Counters.PlusOnePlusOne = 1
