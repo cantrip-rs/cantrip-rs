@@ -1,0 +1,22 @@
+{
+  "name": "Tarkir Duneshaper",
+  "manaCost": "{W}",
+  "type": "Creature — Dog Warrior",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{4}{G/P}: Transform this creature. Activate only as a sorcery. ({G/P} can be paid with either {G} or 2 life.)",
+  "backFace": {
+    "name": "Burnished Dunestomper",
+    "colorIndicator": [
+      "Green",
+      "White"
+    ],
+    "type": "Creature — Phyrexian Dog Warrior",
+    "power": 4,
+    "toughness": 3,
+    "oracleText": "Trample",
+    "keywords": [
+      "Trample"
+    ]
+  }
+}
