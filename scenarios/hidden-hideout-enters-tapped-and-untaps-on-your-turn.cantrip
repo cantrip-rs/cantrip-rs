@@ -1,0 +1,26 @@
+# Hidden Hideout enters tapped on turn 1 (the land's own "This land enters tapped."), so it is tapped right after it is played.
+# It untaps in Bot1's untap step on turn 3, so it is untapped again then.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Hidden Hideout
+Island x6
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hidden Hideout.Play
+? Bot1.Battlefield.Hidden Hideout.Tapped = true
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Hidden Hideout.Tapped = false
