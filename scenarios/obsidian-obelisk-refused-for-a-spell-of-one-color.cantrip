@@ -1,0 +1,30 @@
+# Obsidian Obelisk's any-colour mana is spent only on a multicolored spell (CR 105.2b, 106.6). Savannah Lions ({W}) is white alone: the
+# Obelisk's restricted {W} is the only white mana, so it is refused. Mox Ruby's {R} and the Island's {U} can't pay {W}, so nothing else
+# in play can pay for it. The restricted {W} stays in the pool.
+
+[Bot1 Deck]
+Mox Ruby
+Obsidian Obelisk
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Obsidian Obelisk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Obsidian Obelisk.Activate(Ability: Add one mana of any color; Color: White)
+! Bot1.Hand.Savannah Lions.Cast(Mana: short)
+? Bot1.Mana = {W} (MulticoloredSpells)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Obsidian Obelisk.Tapped = True
