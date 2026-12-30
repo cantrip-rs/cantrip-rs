@@ -1,0 +1,53 @@
+# "Survivor" changed to Bear in Varchild, Betrayer of Kjeldor's text (CR 612.2): Bot2's Grizzly Bears can't block her on turn 3 and can't attack Bot1 on turn 4, when Bot1's own Grizzly Bears blocks Memnite; as she dies Bot1 gains control of it, and the tokens she made are Bears too.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Varchild, Betrayer of Kjeldor
+Artificial Evolution
+Murder
+Grizzly Bears
+Island x25
+
+[Bot2 Deck]
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.Varchild, Betrayer of Kjeldor.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Varchild, Betrayer of Kjeldor; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Survivor)
+Bot1.Modes(Bear)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Varchild, Betrayer of Kjeldor > Bot2)
+! Bot2.Block(Grizzly Bears > Varchild, Betrayer of Kjeldor)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Bear Token#1.Power = 1
+[T4 Bot2.Main1]
+! Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Grizzly Bears > Memnite)
+[T5 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Varchild, Betrayer of Kjeldor; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Omniscience; Grizzly Bears; Grizzly Bears; Bear Token; Bear Token; Bear Token
+Bot2.Battlefield =
+Bot2.Graveyard = Memnite
