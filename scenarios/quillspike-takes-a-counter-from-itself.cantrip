@@ -1,0 +1,50 @@
+# Quillspike can pay with its own counter: a 4/4 from Giant Growth gets a -1/-1 counter (3/3), and removing it for the
+# ability gives 4/4 plus +3/+3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Quillspike
+Giant Growth
+Contagion Clasp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quillspike.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Quillspike)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Contagion Clasp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quillspike.Power = 3
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Quillspike.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Quillspike.Power = 7
+Bot1.Battlefield.Quillspike.Toughness = 7
+Bot1.Battlefield.Quillspike.Types = Creature
+Bot1.Battlefield.Quillspike.Subtypes = Beast
+Bot1.Battlefield.Quillspike.Colors = Black; Green
