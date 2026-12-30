@@ -1,0 +1,42 @@
+# Mold Harvest ({1}, sacrifice another creature or an artifact: +1/+1 counter on this creature). Mold Folk is a 1/1 with Lifelink.
+# On turn 3 it sacrifices Mox Pearl, an artifact, and becomes a 2/2 with one +1/+1 counter that keeps Lifelink.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Memnite
+Mold Folk
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mold Folk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mold Folk.Activate(Sacrifice: Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mold Folk.Power = 2
+? Bot1.Battlefield.Mold Folk.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Mold Folk.Keywords = Lifelink
+
+[Expect]
+Bot1.Battlefield.Mold Folk.Power = 2
+Bot1.Battlefield.Mold Folk.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mold Folk.Keywords = Lifelink
+Bot1.Battlefield.Mox Pearl = (absent)

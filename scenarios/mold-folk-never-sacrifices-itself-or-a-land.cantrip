@@ -1,0 +1,50 @@
+# Mold Folk's Mold Harvest costs {1} and another creature or an artifact: Mold Folk itself, no artifact, and a Forest are refused, and
+# Ornithopter pays for one +1/+1 counter.
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Mold Folk
+Forest
+Ornithopter
+Sol Ring
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Mold Folk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Mold Folk.Activate
+! Bot1.Choose(Mold Folk)
+! Bot1.Choose(Forest)
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+? Bot1.Graveyard = Ornithopter
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mold Folk.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Mold Folk.Power = 2
+Bot1.Battlefield.Mold Folk.Toughness = 2
