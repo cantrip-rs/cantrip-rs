@@ -1,0 +1,46 @@
+# Living Lore: "As this creature enters, exile an instant or sorcery card from your graveyard." Bot1 casts Lightning Bolt at Bot2 on turn 1
+# (Mox Ruby pays), so Bolt is in the graveyard. On turn 3 Living Lore is cast for {3}{U} and Bot1 exiles Bolt as it enters (CR 614.12).
+# Its power and toughness are each the exiled card's mana value, 1, so it is a 1/1 (CR 604.3). Bot2 takes the 3 from Bolt (life 17).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Living Lore
+Mountain
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Living Lore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot1.Battlefield.Living Lore.Power = 1
+Bot1.Battlefield.Living Lore.Toughness = 1
+Exile = Lightning Bolt
+Bot2.Life = 17
