@@ -1,0 +1,79 @@
+# The last effect made that controls a player works (CR 724.1a, 613.10): Mindslaver's is made as its ability resolves (CR 613.7b), the Agent's is
+# as old as the Agent (CR 613.7a). Bot3's Agent was there before Bot1's Mindslaver was activated, so Bot1 controls Bot2 through Bot2's
+# search; Bot2's own Agent, cast in that turn, is newer than none that is about them, and Bot3's second Agent, flashed in later that
+# turn, controls the next search, after which Bot1 controls Bot2 again. Either way the card is exiled for Bot3, whose Agents both are.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mindslaver
+Black Lotus
+Black Lotus
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Demonic Tutor
+Demonic Tutor
+Island x9
+Memnite
+Ornithopter
+Island x10
+
+[Bot3 Deck]
+Black Lotus
+Opposition Agent
+Black Lotus
+Opposition Agent
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mindslaver.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+Bot3.Hand.Opposition Agent.Cast
+Bot3.Hand.Black Lotus.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mindslaver.Activate(Bot2)
+[T5 Bot2.Main1]
+? Bot2.ControlledBy = Bot1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.ControlledBy = Bot1
+Bot2.Search(Memnite)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+Bot3.Hand.Opposition Agent.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.ControlledBy = Bot3
+Bot2.Search(Ornithopter)
+? Bot2.ControlledBy = Bot1
+[T6 Bot3.Main1]
+Bot3.Exile.Memnite.Cast
+Bot3.Exile.Ornithopter.Cast
+
+[Expect]
+Bot3.Battlefield = Memnite; Opposition Agent; Opposition Agent; Ornithopter
+Bot2.ControlledBy = (absent)

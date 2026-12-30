@@ -1,0 +1,58 @@
+# A search of several zones with the library: its controller decides what is found in all of them, and all of it is exiled (Opposition
+# Agent's rulings, CR 701.23a). Bot2's Delivery Moogle searches the library and the graveyard, where the Sol Ring is found, which Bot1
+# casts. For the second Moogle Bot2 chooses not to search the library: nothing they do then is a search of it, so Bot2 decides, and the
+# Memnite comes back from the graveyard to their hand.
+
+[Bot1 Deck]
+Black Lotus
+Opposition Agent
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Sol Ring
+Delivery Moogle
+Mox Pearl
+Faithless Looting
+Delivery Moogle
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Sol Ring; Memnite)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Delivery Moogle.Cast
+Bot2.Accept
+Bot2.Search(Sol Ring)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Exile.Sol Ring.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Delivery Moogle.Cast
+Bot2.Decline
+? Bot2.ControlledBy = (absent)
+Bot2.Choose(Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Opposition Agent; Sol Ring; Swamp
+Bot2.Hand.Memnite.Power = 1
+Bot2.Searches = 1
+Bot2.Shuffles = 1
+Exile.Count = 0

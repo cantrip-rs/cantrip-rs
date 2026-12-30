@@ -1,0 +1,36 @@
+# What Opposition Agent does to a search leaves it a search of the opponent's library: Bot1's Archivist of Oghma ("Whenever an opponent searches
+# their library, you gain 1 life and draw a card") triggers once, though every card found is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Opposition Agent
+Archivist of Oghma
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Cultivate
+Island x8
+Forest
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Archivist of Oghma.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Cultivate.Cast
+Bot2.Search(Forest; Plains)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Hand.Count = 4
+Exile = Forest; Plains

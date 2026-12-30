@@ -1,0 +1,39 @@
+# Two Opposition Agents of Bot1: whichever exiles the card found, Bot1 may play it, so nothing is asked, and the one card is exiled once and
+# played once.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Opposition Agent
+Opposition Agent
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Demonic Tutor
+Island x8
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Memnite)
+! Bot2.Replace
+[T3 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Memnite; Opposition Agent; Opposition Agent
+Exile.Count = 0

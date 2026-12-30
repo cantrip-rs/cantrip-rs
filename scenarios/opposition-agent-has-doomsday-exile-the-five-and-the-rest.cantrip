@@ -1,0 +1,46 @@
+# Doomsday: "Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order."
+# Bot1 has Bot2 find five, the Ornithopter of the graveyard among them, all of them exiled for Bot1 to play; the rest are exiled as Doomsday
+# says and are nobody's to play, no card is left to put on top, and Bot2 loses half their life.
+
+[Bot1 Deck]
+Black Lotus
+Opposition Agent
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Doomsday
+Ornithopter
+Faithless Looting
+Mox Ruby
+Island x2
+Memnite
+Island x3
+Mox Jet
+Mox Pearl
+Sol Ring
+Island x4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Ornithopter; Memnite)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Doomsday.Cast
+Bot2.Choose(Ornithopter; Mox Jet; Mox Pearl; Sol Ring; Island)
+[T3 Bot1.Main1]
+Bot1.Exile.Ornithopter.Cast
+Bot1.Exile.Mox Jet.Cast
+! Bot1.Exile.Memnite.Cast
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Opposition Agent; Ornithopter
+Bot2.Library.Count = 0
+Bot2.Life = 10
+Bot2.Searches = 1

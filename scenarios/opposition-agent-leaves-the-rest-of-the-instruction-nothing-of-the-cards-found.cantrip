@@ -1,0 +1,69 @@
+# "They exile each card they find": in place of whatever the instruction does with it, and the rest of the instruction can't see it
+# (Opposition Agent's rulings). Bot2's Cultivate finds two lands, of which none enters or comes to the hand, nor is one chosen of
+# them; Gifts Ungiven's four cards are not chosen from; Vampiric Tutor's card isn't on top of the library, and the 2 life are lost all the
+# same; Entomb's isn't in the graveyard. All eight are Bot1's to play.
+
+[Bot1 Deck]
+Black Lotus
+Opposition Agent
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Sapphire
+Cultivate
+Gifts Ungiven
+Vampiric Tutor
+Entomb
+Black Lotus
+Forest
+Plains
+Memnite
+Ornithopter
+Lightning Bolt
+Shock
+Mountain
+Swamp
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Cultivate.Cast
+Bot1.Pass
+Bot2.Search(Forest; Plains)
+! Bot2.Choose
+? Exile = Forest; Plains
+? Bot2.Battlefield.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Gifts Ungiven.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Memnite; Ornithopter; Lightning Bolt; Shock)
+! Bot1.Choose
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampiric Tutor.Cast
+Bot2.Search(Mountain)
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Swamp)
+[T3 Bot1.Main1]
+Bot1.Exile.Mountain.Play
+Bot1.Exile.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Shock.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 16
+Bot2.Shuffles = 4
+Bot2.Battlefield = Mox Sapphire
+Bot2.Graveyard = Shock; Entomb; Vampiric Tutor; Black Lotus; Gifts Ungiven; Black Lotus; Cultivate; Black Lotus
+Bot2.Hand.Count = 0
+Exile = Forest; Lightning Bolt; Memnite; Plains; Swamp

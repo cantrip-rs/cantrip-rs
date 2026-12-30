@@ -1,0 +1,41 @@
+# Bot1 leaves the game while deciding what Bot3's Cultivate finds (CR 800.4a): their Agent leaves with them, so Bot3 decides from then on,
+# and the lands found go where Cultivate says.
+
+[Bot1 Deck]
+Black Lotus
+Opposition Agent
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Cultivate
+Island x8
+Forest
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Cultivate.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.ControlledBy = Bot1
+Bot1.Concede
+? Bot3.ControlledBy = (absent)
+Bot3.Search(Forest; Plains)
+Bot3.Choose(Plains)
+[T3 Bot3.Main2]
+
+[Expect]
+Bot3.Battlefield = Plains
+Bot3.Hand.Forest.Colors.Count = 0
+Exile.Count = 0

@@ -1,0 +1,53 @@
+# "You may search your library" is decided before the search begins (CR 608.2d, 701.23a), so by the player who may: Bot2, whose Memnite
+# Bot1's Path to Exile exiled, says yes, and only then does Bot1 control them. The Mountain found is exiled instead of entering, and
+# Bot1 plays it as their land for the turn - the next Path's search is Bot2's too, and Bot1 has them find nothing: a basic land card
+# is a stated quality (CR 701.23b). Bot2 shuffles both times.
+
+[Bot1 Deck]
+Black Lotus
+Opposition Agent
+Path to Exile
+Path to Exile
+Mox Pearl
+Mox Pearl
+Swamp x18
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x6
+Mountain
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Path to Exile.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.ControlledBy = (absent)
+Bot2.Accept
+? Bot2.ControlledBy = Bot1
+Bot2.Search(Mountain)
+? Bot2.ControlledBy = (absent)
+Bot1.Exile.Mountain.Play
+! Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Path to Exile.Cast(Bot2.Battlefield.Memnite)
+Bot2.Accept
+Bot2.Search()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Pearl; Mox Pearl; Opposition Agent
+Bot2.Battlefield.Count = 0
+Bot2.Shuffles = 2
+Exile = Memnite; Memnite

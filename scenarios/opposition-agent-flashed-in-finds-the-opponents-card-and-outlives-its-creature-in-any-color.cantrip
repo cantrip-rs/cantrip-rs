@@ -1,0 +1,60 @@
+# Opposition Agent: "Flash", "You control your opponents while they're searching their libraries. While an opponent is searching their
+# library, they exile each card they find. You may play those cards for as long as they remain exiled, and you may spend mana as
+# though it were mana of any color to cast them" (CR 701.23, 724.2). Flashed in over Bot2's Demonic Tutor: Bot1 makes Bot2's choice of
+# a card - some card, as the Tutor names no quality (CR 701.23d) - and the Lightning Bolt found is exiled, not put into Bot2's hand;
+# Bot2 still shuffles. Bot2 is their own again as the search is done. With the Agent gone Bot1 still casts the Bolt, for black mana.
+
+[Bot1 Deck]
+Black Lotus
+Opposition Agent
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Demonic Tutor
+Mox Pearl
+Swords to Plowshares
+Island x8
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Opposition Agent.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.ControlledBy = (absent)
+? Bot1.Battlefield.Opposition Agent.Types = Creature
+? Bot1.Battlefield.Opposition Agent.Subtypes = Human; Rogue
+? Bot1.Battlefield.Opposition Agent.Power = 3
+? Bot1.Battlefield.Opposition Agent.Toughness = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.ControlledBy = Bot1
+! Bot2.Search()
+Bot2.Search(Lightning Bolt)
+? Bot2.ControlledBy = (absent)
+? Exile = Lightning Bolt
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Opposition Agent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Swamp
+Bot1.Battlefield.Swamp.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Count = 4
+Bot2.Graveyard.Count = 4
+Bot2.Shuffles = 1
+Bot2.Searches = 1
+Exile = Opposition Agent

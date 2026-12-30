@@ -1,0 +1,40 @@
+# Turtles Forever searches the library and outside the game together. While Bot1 controls Bot2, Bot2's cards outside the game are not
+# Bot1's to see or to choose (CR 724.4, Mindslaver's rulings), so the Lurrus there isn't among what may be found; the Lutri found in the
+# library is exiled for Bot1, no opponent chooses among nothing, and Bot2 shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Opposition Agent
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Turtles Forever
+Island x7
+Lutri, the Spellchaser
+Isamaru, Hound of Konda
+Island x10
+
+[Bot2 Sideboard]
+Lurrus of the Dream-Den
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Turtles Forever.Cast
+Bot2.Search(Lutri, the Spellchaser)
+! Bot1.Choose
+[T2 Bot2.Main2]
+
+[Expect]
+Exile = Lutri, the Spellchaser
+Bot2.Sideboard = Lurrus of the Dream-Den
+Bot2.Hand.Count = 5
+Bot2.Shuffles = 1

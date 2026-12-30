@@ -1,0 +1,56 @@
+# Bot1 and Bot2 each control an Opposition Agent as Bot3's Cultivate searches. The one that entered last controls Bot3 (CR 613.7a, 724.1a): Bot2,
+# who has them find a Forest and a Plains. Each card is exiled by one of the two effects, its owner choosing which for each (CR 616.1) -
+# Bot3, whose choices Bot2 makes: the Forest goes to Bot1's Agent and the Plains to Bot2's own (Opposition Agent's rulings), and
+# each plays theirs alone.
+
+[Bot1 Deck]
+Black Lotus
+Opposition Agent
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Opposition Agent
+Island x18
+
+[Bot3 Deck]
+Black Lotus
+Cultivate
+Island x8
+Forest
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Opposition Agent.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Cultivate.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.ControlledBy = Bot2
+Bot3.Search(Forest; Plains)
+? Bot3.ControlledBy = Bot2
+Bot3.Replace(Bot1.Battlefield.Opposition Agent)
+Bot3.Replace(Bot2.Battlefield.Opposition Agent)
+[T4 Bot1.Main1]
+? Bot3.ControlledBy = (absent)
+? Exile = Forest; Plains
+! Bot1.Exile.Plains.Play
+Bot1.Exile.Forest.Play
+[T5 Bot2.Main1]
+Bot2.Exile.Plains.Play
+
+[Expect]
+Bot1.Battlefield = Forest; Opposition Agent
+Bot2.Battlefield = Opposition Agent; Plains
+Bot3.Battlefield.Count = 0
+Bot3.Shuffles = 1

@@ -2216,6 +2216,104 @@ Bot1.Battlefield.Ornithopter.Power = 0
         assert_eq!(session.game.state.player_controller(south), south);
     }
 
+    /// North casts three Mox Jets and Opposition Agent, a fourth and Scheming Symmetry at South and East, at a table once the Symmetry is on
+    /// the stack; the Memnite in South's library and the Ornithopter in East's.
+    fn two_opponents_about_to_search() -> (Session, [ObjectId; 2]) {
+        let table = cards();
+        let names = |list: &[&str]| -> Vec<CardId> { list.iter().map(|n| table.find(n).unwrap_or_else(|| panic!("no card {n}"))).collect() };
+        let deck = |top: &[&str], last: &str| names(&top.iter().copied().chain(["Island"; 14]).chain([last]).collect::<Vec<_>>());
+        let casts = ["Mox Jet", "Mox Jet", "Mox Jet", "Mox Jet", "Opposition Agent", "Scheming Symmetry"];
+        let decks = vec![deck(&casts, "Island"), deck(&[], "Memnite"), deck(&[], "Ornithopter")];
+        let mut game = Game::new(table, &Setup { decks, seed: 1, shuffle: false, opening_chooser: None, ..Default::default() });
+        let mut casts = casts.iter().peekable();
+        for _ in 0..200 {
+            game.run();
+            let to_resolve = matches!(game.pending(), Some(Request { kind: RequestKind::Priority { .. }, .. }));
+            if to_resolve && game.state.stack.last().is_some_and(|item| game.name(item.object) == "Scheming Symmetry") {
+                let last = |p: u8| *game.state.zone(Zone::library(PlayerId(p))).last().unwrap();
+                let found = [last(1), last(2)];
+                return (Session::of_game(game), found);
+            }
+            let request = game.pending().cloned().expect("the game goes on");
+            let answer = match &request.kind {
+                RequestKind::Priority { options } if request.player == PlayerId(0) && game.state.stack.is_empty() => {
+                    let next = casts.peek().and_then(|name| options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source.is_some_and(|s| game.name(s) == **name)));
+                    match next {
+                        Some(option) => {
+                            casts.next();
+                            Answer::Act(Action::of(option))
+                        }
+                        None => Answer::Pass,
+                    }
+                }
+                RequestKind::PayCosts { options, .. } => {
+                    let mox = options.iter().find(|o| o.kind == ActionKind::ActivateAbility);
+                    let confirm = options.iter().find(|o| o.kind == ActionKind::ConfirmCasting);
+                    Answer::Act(Action::of(mox.or(confirm).expect("a Mox to pay with, or the payment to confirm")))
+                }
+                RequestKind::ChooseTarget { count: 2, .. } => Answer::Targets(vec![Target::Player(PlayerId(1)), Target::Player(PlayerId(2))]),
+                RequestKind::ChooseCostPayment { .. } => Answer::CostPayment(0),
+                RequestKind::Priority { .. } => Answer::Pass,
+                other => panic!("unexpected question {other:?}"),
+            };
+            game.answer(request.id, request.player, answer).unwrap();
+        }
+        panic!("Scheming Symmetry was never cast");
+    }
+
+    /// CR 701.23i, 724.2, 724.4-5: South and East search their libraries at once under North's Opposition Agent. Each search goes to
+    /// seat 1 for its player, saying that what is found is exiled; seat 1 sees both libraries before it answers for either, and both hands,
+    /// until both searches are done; East is shown nothing of South's, and nobody but seat 1 may answer. Afterwards the libraries
+    /// and hands are hidden from seat 1 again, and every seat sees the two cards in exile.
+    #[test]
+    fn searches_under_opposition_agent_go_to_its_controller_who_sees_the_libraries_until_they_are_done() {
+        let (mut session, [memnite, ornithopter]) = two_opponents_about_to_search();
+        let mut step = session.step();
+        while !matches!(session.pending_request().expect("a question").kind, RequestKind::SearchLibrary { .. }) {
+            let request = session.pending_request().unwrap();
+            assert_eq!(step["Requests"][0]["Seat"], seat(request.player), "everyone decides for themselves");
+            let (payload, _) = session.payload(&Answer::Pass, &request);
+            step = session.answer(request.id, seat(request.player), &payload).unwrap_or_else(|r| panic!("{} {}: {payload:?} to {request:?}", r.code, r.detail));
+        }
+        // Which of these objects a seat's view has.
+        let sees = |session: &Session, step: &Value, viewer: i32, id: ObjectId| {
+            let handle = json!(session.handles[viewer as usize - 1].existing(id));
+            step["Views"][viewer.to_string()]["Objects"].as_array().unwrap().iter().any(|o| o["Handle"] == handle && o["Name"] != "")
+        };
+        let in_hand = |session: &Session, p: u8| session.game.state.zone(Zone::hand(PlayerId(p)))[0];
+        for (player, found) in [(2, memnite), (3, ornithopter)] {
+            let r = step["Requests"][0].clone();
+            assert_eq!((r["Seat"].as_i64(), r["ForSeat"].as_i64()), (Some(1), Some(player)), "{r}");
+            let request = session.pending_request().unwrap();
+            assert!(matches!(request.kind, RequestKind::SearchLibrary { destination: SearchDestination::Exile, .. }), "{:?}", request.kind);
+            assert_eq!(session.game.state.zone(Zone::exile(PlayerId(1))).len(), 0, "nothing is exiled until both have found their card");
+            for searcher in [1, 2] {
+                assert_eq!(step["Views"]["1"]["Players"][searcher]["ControlledBy"], 1);
+                assert!(sees(&session, &step, 1, in_hand(&session, searcher as u8)), "North sees the hand of player {searcher}");
+            }
+            let told = step["Views"][player.to_string()]["Players"][player as usize - 1]["PendingEffects"].to_string();
+            assert!(told.contains("while you search your library"), "{told}");
+            if player == 2 {
+                assert!(sees(&session, &step, 1, memnite) && sees(&session, &step, 1, ornithopter), "North looks at both libraries at once");
+            }
+            assert!(sees(&session, &step, 1, found) && sees(&session, &step, player as i32, found));
+            assert!(!sees(&session, &step, 5 - player as i32, found), "the other searcher sees nothing of this library");
+            let (payload, _) = session.payload(&Answer::Cards(vec![found]), &request);
+            assert!(session.answer(request.id, player as i32, &payload).is_err_and(|r| r.code == "NotYourTurnToAnswer"));
+            let scratch = payload_of(&Answer::Cards(vec![found]), &request, &mut session.handles[0].clone(), &session.game);
+            step = session.answer(request.id, 1, &scratch).ok().unwrap();
+        }
+        for (searcher, found) in [(1_usize, memnite), (2, ornithopter)] {
+            let exiled = session.game.state.obj(found).became.expect("it was exiled");
+            assert_eq!(session.game.state.obj(exiled).zone.kind(), ZoneKind::Exile);
+            assert_eq!(step["Views"]["1"]["Players"][searcher]["ControlledBy"], 0);
+            assert!((1..=3).all(|viewer| sees(&session, &step, viewer, exiled)), "everyone sees it in exile");
+            let library = session.game.state.zone(Zone::library(PlayerId(searcher as u8))).to_vec();
+            assert!(library.iter().all(|&id| !sees(&session, &step, 1, id)), "the library is hidden again");
+            assert!(!sees(&session, &step, 1, in_hand(&session, searcher as u8)), "and the hand");
+        }
+    }
+
     /// CR 724.6: a controlled player may concede, and the controller can't concede for them: seat 2 concedes during its
     /// controlled turn and loses.
     #[test]

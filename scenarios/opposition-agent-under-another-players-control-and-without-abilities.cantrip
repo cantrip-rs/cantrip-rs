@@ -1,0 +1,73 @@
+# "You" is whoever controls the Agent (CR 109.5). Under Bot2's Control Magic, Bot1 is the opponent: Bot2's own Demonic Tutor puts its card into
+# their hand, and Bot1's is Bot2's to decide and to play. Under Bot2's Humility the Agent has no abilities (CR 613.1f), and Bot1's next
+# Tutor is their own again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Opposition Agent
+Demonic Tutor
+Demonic Tutor
+Swamp x4
+Memnite
+Ornithopter x4
+Swamp x8
+
+[Bot2 Deck]
+Black Lotus x3
+Mox Sapphire
+Control Magic
+Demonic Tutor
+Humility
+Island x4
+Phyrexian Walker
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Opposition Agent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.ControlledBy = (absent)
+Bot2.Search(Phyrexian Walker)
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demonic Tutor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.ControlledBy = Bot2
+Bot1.Search(Memnite)
+[T4 Bot2.Main1]
+Bot2.Exile.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Humility.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demonic Tutor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.ControlledBy = (absent)
+Bot1.Search(Ornithopter)
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Ornithopter
+Bot2.Battlefield = Control Magic; Humility; Memnite; Mox Sapphire; Opposition Agent; Phyrexian Walker
+Exile.Count = 0

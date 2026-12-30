@@ -1,0 +1,51 @@
+# Bot1's Aven Mindcensor has Bot2 search the top four cards of their library instead (CR 701.23f), which is a search of it: Bot1 decides,
+# of those four, and the Memnite found is exiled. Under Bot1's Ashiok, Dream Render Bot2's spells can't make them search at all (CR
+# 101.2): no search, nothing found, and no control; the Tutor still has them shuffle.
+
+[Bot1 Deck]
+Black Lotus x4
+Opposition Agent
+Aven Mindcensor
+Ashiok, Dream Render
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Demonic Tutor
+Black Lotus
+Demonic Tutor
+Island x4
+Memnite
+Island x4
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Mindcensor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+! Bot2.Search(Ornithopter)
+Bot2.Search(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashiok, Dream Render.Cast
+[T4 Bot2.Main1]
+? Bot2.Shuffles = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+! Bot2.Search
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Memnite
+Bot2.Searches = 1
+Bot2.Shuffles = 2

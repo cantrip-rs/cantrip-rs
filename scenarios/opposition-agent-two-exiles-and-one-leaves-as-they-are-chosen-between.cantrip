@@ -1,0 +1,46 @@
+# Bot3's Cultivate finds two lands under the Agents of Bot1 and Bot2. Bot2, choosing for Bot3 which effect exiles the first (CR 616.1), leaves
+# the game: Bot1's Agent alone is left (CR 800.4a), so nothing more is asked, and both cards are exiled for Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Opposition Agent
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Opposition Agent
+Island x18
+
+[Bot3 Deck]
+Black Lotus
+Cultivate
+Island x8
+Forest
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Opposition Agent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Opposition Agent.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Cultivate.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Search(Forest; Plains)
+Bot2.Concede
+! Bot3.Replace
+[T4 Bot1.Main1]
+Bot1.Exile.Forest.Play
+
+[Expect]
+Bot1.Battlefield = Forest; Opposition Agent
+Exile = Plains
+Bot3.Battlefield.Count = 0
