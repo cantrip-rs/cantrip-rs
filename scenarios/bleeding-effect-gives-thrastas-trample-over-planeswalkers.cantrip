@@ -1,0 +1,79 @@
+# Creatures gain the specific variants of the listed keywords (the ruling): Thrasta, Tempest's Roar in Bot1's graveyard has trample and
+# trample over planeswalkers (CR 702.19c), so Colossal Dreadmaw, 6/6, has both. Attacking Bot2's Jace Beleren, loyalty 5 after its
+# first ability, it deals the 1 damage past that to Bot2, who controls it.
+
+[Variant]
+Bot1: hand 16; maximum 16
+
+[Bot1 Deck]
+Bleeding Effect
+Colossal Dreadmaw
+Entomb
+Gleemox x13
+Swamp x18
+Thrasta, Tempest's Roar
+
+[Bot2 Deck]
+Jace Beleren
+Gleemox x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Thrasta, Tempest's Roar)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Black)
+Bot1.Hand.Bleeding Effect.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Jace Beleren.Activate(Ability: Each player draws)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 5
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Colossal Dreadmaw.Keywords = Trample; TrampleOverPlaneswalkers
+Bot1.Attack(Colossal Dreadmaw > Jace Beleren)
+Bot1.Number(1)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot2.Battlefield.Jace Beleren = (absent)

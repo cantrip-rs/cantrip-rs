@@ -18,7 +18,7 @@ pub fn is_modified(q: &dyn Query, id: ObjectId) -> bool {
 
 /// `is_modified` for a layer-6 static ability's condition ("has flying as long as it's modified", CR 604.1, 613.1f), where
 /// the Equipment and Auras are judged on what the layers before the one being applied made them and the controller is as the
-/// layers stand (`LayerQuery::chars`, `LayerQuery::controller`). Skyward Spider asks it.
+/// layers stand (`LayerQuery::chars`, `LayerQuery::controller`). `itself_while_modified` asks it.
 pub fn is_modified_in_layers(view: &dyn LayerQuery, id: ObjectId) -> bool {
     let state = view.state();
     state.obj(id).has_counters()
@@ -26,6 +26,13 @@ pub fn is_modified_in_layers(view: &dyn LayerQuery, id: ObjectId) -> bool {
             .battlefield()
             .iter()
             .any(|&a| state.obj(a).attached_to == Some(id) && modifies(&view.chars(a), view.controller(a), view.controller(id)))
+}
+
+/// "This creature ... as long as it's modified" (CR 700.9, 604.1, 613.1f): the source while a counter, an Equipment or an Aura its
+/// controller controls is on it, asked again on every pass, so it has the ability from the moment it is modified and loses it with
+/// the last modification. Obstinate Gargoyle, Orochi Merge-Keeper and Skyward Spider print it.
+pub fn itself_while_modified(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    source == affected && is_modified_in_layers(q, source)
 }
 
 fn modified_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
