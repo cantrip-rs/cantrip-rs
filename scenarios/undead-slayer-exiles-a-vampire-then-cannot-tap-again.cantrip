@@ -1,0 +1,62 @@
+# Undead Slayer exiles one of two Blood Artists (Vampires) on Bot2's side on turn seven, then its {T} is spent, so a second activation at the other Blood Artist is refused.
+
+[Bot1 Deck]
+Undead Slayer
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Blood Artist
+Blood Artist
+Swamp
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Blood Artist.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Undead Slayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Blood Artist.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Undead Slayer.Activate(Bot2.Battlefield.Blood Artist)
+! Bot1.Battlefield.Undead Slayer.Activate(Bot2.Battlefield.Blood Artist; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Blood Artist
+Exile.Count = 1
+Bot2.Graveyard.Count = 0
