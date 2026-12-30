@@ -1,0 +1,39 @@
+# "Whenever you cast a historic spell, target player mills two cards": Diligent Excavator is cast on turn 3 for {1}{U}. On turn 5
+# Bot1 casts Shriekhorn, an artifact and so historic, and the trigger targets Bot2, which mills two cards (CR 603.2, 603.3d,
+# 701.17a). Bot2 draws on turns 2 and 4, leaving 9 cards in its library.
+
+[Bot1 Deck]
+Diligent Excavator
+Shriekhorn
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Diligent Excavator.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Shriekhorn.Cast
+Bot1.Battlefield.Island#3.Activate
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Library.Count = 9
+Bot2.Life = 20

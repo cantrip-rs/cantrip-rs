@@ -1,0 +1,35 @@
+# "Whenever you cast a historic spell": a legendary spell is historic (CR 700.6). Bot1's Isamaru, Hound of Konda,
+# triggers it, and Bot1 has itself mill two. Bot2's Mox Pearl, an artifact, is not cast by Bot1 and is alone on the
+# stack.
+
+[Bot1 Deck]
+Black Lotus
+Diligent Excavator
+Mox Pearl
+Isamaru, Hound of Konda
+Island x11
+
+[Bot2 Deck]
+Mox Pearl
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Diligent Excavator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Diligent Excavator",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Artificer",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a historic spell, target player mills two cards. (Artifacts, legendaries, and Sagas are historic.)"
+}
