@@ -1,0 +1,8 @@
+{
+  "name": "Whisperer of the Wilds",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Shaman",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "{T}: Add {G}.\nFerocious — {T}: Add {G}{G}. Activate only if you control a creature with power 4 or greater."
+}

@@ -1,0 +1,48 @@
+# Ferocious (Whisperer of the Wilds): {T}: Add {G}{G} is offered only while you control a creature with power 4 or greater (CR 602.5).
+# Whisperer (power 0) and Grizzly Bears (power 2) are refused on turn 3; Surrak, Elusive Hunter (power 4) is cast on turn 5, and then the ability adds {G}{G}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Whisperer of the Wilds
+Grizzly Bears
+Surrak, Elusive Hunter
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Whisperer of the Wilds.Cast
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Whisperer of the Wilds.Activate(Ability: Ferocious)
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Surrak, Elusive Hunter.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Whisperer of the Wilds.Activate(Ability: Ferocious)
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Whisperer of the Wilds.Tapped = true
+Bot1.Battlefield.Whisperer of the Wilds.Power = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Surrak, Elusive Hunter.Power = 4
+Bot1.Mana = {G}{G}
