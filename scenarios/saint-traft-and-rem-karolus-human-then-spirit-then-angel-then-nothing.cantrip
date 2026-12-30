@@ -1,0 +1,79 @@
+# Attacking taps it for a 1/1 red Human. Each Sprout Swarm, which has convoke, untaps it whether or not it was tapped
+# for the spell; tapped for the next three it makes a 1/1 blue Spirit, a 4/4 white Angel, both fliers, and the fourth
+# time nothing.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus x2
+Saint Traft and Rem Karolus
+Sprout Swarm x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Saint Traft and Rem Karolus.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Saint Traft and Rem Karolus > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Human Token.Colors = Red
+? Bot1.Battlefield.Human Token.Power = 1
+? Bot1.Battlefield.Saint Traft and Rem Karolus.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sprout Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saint Traft and Rem Karolus.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sprout Swarm.Cast(Convoke: Saint Traft and Rem Karolus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saint Traft and Rem Karolus.Tapped = false
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+? Bot1.Battlefield.Spirit Token.Colors = Blue
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Hand.Sprout Swarm.Cast(Convoke: Saint Traft and Rem Karolus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel Token.Power = 4
+? Bot1.Battlefield.Angel Token.Colors = White
+? Bot1.Battlefield.Angel Token.Keywords = Flying
+Bot1.Hand.Sprout Swarm.Cast(Convoke: Saint Traft and Rem Karolus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Token#2 = (absent)
+Bot1.Battlefield.Spirit Token#2 = (absent)
+Bot1.Battlefield.Angel Token#2 = (absent)
+Bot1.Battlefield.Saproling Token#4.Power = 1
+Bot1.Battlefield.Saint Traft and Rem Karolus.Tapped = false
