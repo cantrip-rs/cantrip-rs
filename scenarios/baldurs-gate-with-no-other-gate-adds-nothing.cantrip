@@ -1,0 +1,32 @@
+# "X is the number of other Gates you control": Bot2's Gond Gate is not Bot1's and Baldur's Gate is not another Gate, so X is zero. With one Mox the {2} cannot be
+# paid; with two the ability is paid for and adds no mana (CR 106.5).
+
+[Bot1 Deck]
+Baldur's Gate
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Gond Gate
+Island x20
+
+[Actions]
+Bot1.Hand.Baldur's Gate.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gond Gate.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Baldur's Gate.Activate(Ability: X mana of any one color; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {U}{B}
+Bot1.Battlefield.Baldur's Gate.Activate(Ability: X mana of any one color; Color: Red)
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Baldur's Gate.Tapped = true
+Bot2.Battlefield = Gond Gate
+Bot1.Mana =
