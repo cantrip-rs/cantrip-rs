@@ -1,0 +1,75 @@
+# Fear of Sleep Paralysis entering taps Bot2's Memnite and puts one stun counter on it (a Mox is no target). In Bot2's untap steps
+# it neither untaps nor loses the counter (CR 101.2, 122.1d; the ruling). Another enchantment, Glorious Anthem, stuns Bot1's own
+# Ornithopter: in Bot1's untap step its counter is removed instead, for the second ability is about opponents' permanents.
+
+[Bot1 Deck]
+Gleemox x6
+Fear of Sleep Paralysis
+Ornithopter
+Glorious Anthem
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Fear of Sleep Paralysis.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Ornithopter.Counters.Stun = 1
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Ornithopter.Counters.Stun = (absent)
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Counters.Stun = 1

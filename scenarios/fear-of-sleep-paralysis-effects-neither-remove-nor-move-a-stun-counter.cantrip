@@ -1,0 +1,88 @@
+# Nothing takes the stun counter off Bot2's Memnite while Bot1 has Fear of Sleep Paralysis (CR 101.2, 122.1d): Twiddle untaps
+# nothing, Hex Parasite and Clockspinning remove nothing, and Fate Transfer moves nothing (CR 122.5), so Ornithopter gets none.
+
+[Bot1 Deck]
+Gleemox x6
+Fear of Sleep Paralysis
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Ornithopter
+Hex Parasite
+Clockspinning
+Twiddle
+Fate Transfer
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Hex Parasite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Fear of Sleep Paralysis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Twiddle.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Untap)
+? Bot2.Graveyard = Twiddle
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Hex Parasite.Activate(Bot2.Battlefield.Memnite; X: 1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Hex Parasite.Power = 1
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Clockspinning.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Remove that counter)
+? Bot2.Graveyard = Clockspinning; Twiddle
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Fate Transfer.Cast
+Bot2.Target(Bot2.Battlefield.Memnite)
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Fate Transfer; Clockspinning; Twiddle
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Counters.Stun = 1
+Bot2.Battlefield.Ornithopter.Counters.Stun = (absent)
