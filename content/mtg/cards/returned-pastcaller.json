@@ -1,0 +1,11 @@
+{
+  "name": "Returned Pastcaller",
+  "manaCost": "{3}{R}{R/W}{W}",
+  "type": "Creature — Spirit Cleric",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, return target Spirit, instant, or sorcery card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
