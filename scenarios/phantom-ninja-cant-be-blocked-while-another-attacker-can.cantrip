@@ -1,0 +1,40 @@
+# Phantom Ninja is cast for {1}{U}{U} and attacks beside a Memnite: Bot2's Grizzly Bears may block the Memnite, not the Ninja.
+
+[Bot1 Deck]
+Black Lotus
+Phantom Ninja
+Memnite
+Island x17
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phantom Ninja.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phantom Ninja > Bot2; Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Phantom Ninja)
+Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Phantom Ninja.Power = 2
+Bot1.Battlefield.Phantom Ninja.Toughness = 2
+Bot1.Battlefield.Phantom Ninja.Types = Creature
+Bot1.Battlefield.Phantom Ninja.Subtypes = Illusion; Ninja
+Bot1.Graveyard = Memnite; Black Lotus

@@ -1,0 +1,11 @@
+{
+  "name": "Phantom Ninja",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Illusion Ninja",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This creature can't be blocked.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
