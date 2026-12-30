@@ -1,0 +1,54 @@
+# Haakon can't be cast from the hand with the mana there. From the graveyard he can; before that Black Knight can't be
+# cast from there, and once he is on the battlefield it can, for its {B}{B}, while Elite Vanguard, no Knight, can't.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Entomb x3
+Haakon, Stromgald Scourge
+Haakon, Stromgald Scourge
+Black Knight
+Elite Vanguard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Haakon, Stromgald Scourge.Cast
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Black Knight)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elite Vanguard)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Haakon, Stromgald Scourge)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Graveyard.Black Knight.Cast(Ability: As long as Haakon)
+Bot1.Graveyard.Haakon, Stromgald Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Haakon, Stromgald Scourge.Power = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Graveyard.Elite Vanguard.Cast(Ability: As long as Haakon)
+Bot1.Graveyard.Black Knight.Cast(Ability: As long as Haakon)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Black Knight.Power = 2
+Bot1.Graveyard.Elite Vanguard.Power = 2
+Bot1.Hand = Haakon, Stromgald Scourge
