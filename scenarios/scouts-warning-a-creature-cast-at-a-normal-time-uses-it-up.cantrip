@@ -1,0 +1,33 @@
+# Bot1 casts Scout's Warning in its own main phase and then Memnite, at a time it could cast it anyway. Memnite was "the next creature
+# card" all the same (ruling of 2013-04-15): in the end step Raging Goblin can't be cast.
+
+[Bot1 Deck]
+Gleemox x4
+Scout's Warning
+Memnite
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Scout's Warning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+! Bot1.Hand.Raging Goblin.Cast
+? Turn = 3
+? Step = End
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1

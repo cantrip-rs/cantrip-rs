@@ -1048,12 +1048,12 @@ fn an_additional_land_play_is_shown_to_both_seats_and_gone_after_the_turn() {
     assert_eq!(seen, [0, 1, 0, 1, 2], "the extra plays were shown, in order: none, one (turn 1), none (turn 2), one then two (turn 3)");
 }
 
-/// Each seat's view of what it says beside the life total of `about` (0 or 1) of a "cast as though they had flash" permission
-/// (`EffectKind::CastAsThoughFlash`), as the scenario `name` plays at a table: each change of `viewer` 0's and 1's line in turn,
+/// Each seat's view of what it says beside the life total of `about` (0 or 1) of a "cast as though it (they) had flash" permission
+/// (`EffectKind::CastAsThoughFlash`, `NextSpellAsThoughFlash`), as the scenario `name` plays at a table: each change of `viewer` 0's and 1's line in turn,
 /// with nothing ever said of the other player.
 fn flash_permission_lines(name: &str) -> Vec<(Option<String>, Option<String>)> {
     let line = |views: &[cantrip_host::protocol::PlayerView; 2], viewer: usize, about: usize| {
-        views[viewer].players[about].pending_effects.iter().find(|f| f.contains("as though they had flash")).cloned()
+        views[viewer].players[about].pending_effects.iter().find(|f| f.contains(" had flash")).cloned()
     };
     let mut seen: Vec<(Option<String>, Option<String>)> = Vec::new();
     play_looking(name, |_, views, _| {
@@ -1095,6 +1095,21 @@ fn borne_upon_a_winds_flash_permission_is_shown_to_both_seats_for_the_turn() {
         flash_permission_lines("borne-upon-a-wind-gives-spells-only-and-ends-with-the-turn"),
         [(None, None), both, (None, None)],
         "the permission was shown from Borne's resolution to the turn's end"
+    );
+}
+
+/// Scout's Warning's "the next creature card you play this turn" permission is said beside Bot1's life total to both seats, with
+/// its card type, from its resolution until the creature spell it was for is cast.
+#[test]
+fn scouts_warnings_permission_is_shown_to_both_seats_until_a_creature_spell_uses_it() {
+    let both = (
+        Some("The next creature spell you cast this turn can be cast as though it had flash.".to_string()),
+        Some("The next creature spell they cast this turn can be cast as though it had flash.".to_string()),
+    );
+    assert_eq!(
+        flash_permission_lines("scouts-warning-one-creature-spell-on-an-opponents-turn"),
+        [(None, None), both, (None, None)],
+        "the permission was shown from Scout's Warning's resolution to the creature spell"
     );
 }
 
