@@ -103,6 +103,19 @@ static SLEEPER: CardDef = CardDef {
 };
 static PLAIN: CardDef = CardDef { name: "Judged Plain", replacements: &[], ..SLEEPER };
 
+/// "As an artifact you control enters, it becomes a 7/7 Dinosaur creature in addition to its other types."
+fn artifact_you_control_enters(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Battlefield) && z.controller == asker.controller && q.chars(z.object).is(CardType::Artifact))
+}
+static HERD: CardDef = CardDef {
+    name: "Judged Herd",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[enters_as_replacement(artifact_you_control_enters, SEVEN, "becomes a 7/7 Dinosaur creature in addition to its other types")],
+    ..CardDef::BLANK
+};
+const SEVEN: AlsoBecomes =
+    AlsoBecomes { types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::of(&[Subtype::Dinosaur]), power_toughness: Some((7, 7)) };
+
 const P0: PlayerId = PlayerId(0);
 const P1: PlayerId = PlayerId(1);
 
@@ -119,6 +132,7 @@ fn game() -> (Game, &'static CardTable) {
         &PLAIN,
         &BESTOWED,
         &BESTOWER,
+        &HERD,
     ])));
     (Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() }), table)
 }
@@ -268,6 +282,7 @@ fn it_is_judged_again_after_a_replacement_changes_how_it_enters() {
         counters: [0; CounterKind::COUNT],
         counters_by: controller,
         subtypes: SubtypeSet::NONE,
+        becomes: AlsoBecomes::NONE,
         reveal: false,
         shuffle: false,
         is_card: true,
@@ -832,5 +847,26 @@ fn a_permanent_judged_as_it_enters_does_not_count_its_own_mana_symbols_toward_de
         assert_eq!(cx.s().obj(new).tapped, others == 2, "{others} beside it");
         assert!(cx.chars(new).is(CardType::Creature), "its own symbol counts once it is there");
         assert_eq!(cx.s().judged_entering.get(), None);
+    }
+}
+
+/// "As it enters, it becomes a 7/7 creature" (CR 614.1c): the Relic enters as one, so the Ban, which reaches creatures, already keeps
+/// the -1/-1 counter off it (CR 614.12); it stays one with the Herd gone, as an artifact of another player's never was.
+#[test]
+fn a_permanent_another_ones_replacement_makes_a_creature_enters_as_one() {
+    for (player, creature) in [(P0, true), (P1, false)] {
+        let (mut game, table) = game();
+        put(&mut game, table, &BAN, Zone::BATTLEFIELD, player);
+        let herd = put(&mut game, table, &HERD, Zone::BATTLEFIELD, P0);
+        let relic = put(&mut game, table, &RELIC, Zone::graveyard(player), player);
+        let mut cx = cx(&mut game);
+        let new = ops::put_onto_battlefield_along(&mut cx, Vec::new(), &[(relic, player, false)], ZoneReason::Other, &[(CounterKind::MinusOne, 1)], None)
+            .expect("nothing is asked");
+        let new = *new.last().expect("the Relic entered");
+        ops::cease_to_exist(&mut cx, Zone::BATTLEFIELD, herd);
+        assert_eq!(cx.s().obj(new).counters(CounterKind::MinusOne), i32::from(!creature));
+        let chars = Query::chars(&game, new);
+        assert_eq!((chars.is(CardType::Creature), chars.is(CardType::Artifact), chars.has_subtype(Subtype::Dinosaur)), (creature, true, creature));
+        assert_eq!((chars.power, chars.toughness), if creature { (Some(7), Some(7)) } else { (None, None) });
     }
 }

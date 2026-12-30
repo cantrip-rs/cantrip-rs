@@ -1813,7 +1813,7 @@ pub const fn fixed_mana_replacement(minimum: u32, source: crate::ManaReplacement
 
 /// "As [a permanent] enters, it becomes ..." (CR 614.1c): a replacement effect on the entry `applies` says, which has the permanent enter
 /// as `what` says (`ReplacementDef::enters_as`).
-pub const fn enters_as_replacement(applies: ReplacementApplies, what: &'static crate::EntersAs, hint: &'static str) -> ReplacementDef {
+pub const fn enters_as_replacement(applies: ReplacementApplies, what: crate::AlsoBecomes, hint: &'static str) -> ReplacementDef {
     ReplacementDef { hint, kind: ReplacementKind::ZoneChange, applies, enters_as: Some(what), ..ReplacementDef::BLANK }
 }
 

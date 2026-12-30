@@ -420,6 +420,7 @@ fn moving_proposal(cx: &Cx, mut m: Moving, reason: ZoneReason) -> (Moving, ZoneC
         counters: [0; CounterKind::COUNT],
         counters_by: entry.map_or(old.controller, |e| e.controller),
         subtypes: SubtypeSet::NONE,
+        becomes: AlsoBecomes::NONE,
         reveal: false,
         shuffle: false,
         is_card: !old.token && !old.card_copy,
@@ -2655,6 +2656,14 @@ fn enter_with_subtypes(cx: &mut Cx, id: ObjectId, subtypes: SubtypeSet) {
     enter_with(cx, id, subtypes.iter().map(EffectKind::AddSubtype), Duration::Indefinite);
 }
 
+/// "As [it] enters, it becomes a 7/7 Dinosaur creature in addition to its other types" (CR 614.1c, `ReplacementDef::enters_as`): the
+/// types (layer 4) and the base power and toughness (layer 7b) it has from its arrival, for as long as it is that object (CR 611.2a).
+fn enter_as_also(cx: &mut Cx, id: ObjectId, also: AlsoBecomes) {
+    let types = (also.types != TypeSet::NONE).then_some(EffectKind::AddTypes(also.types));
+    let base = also.power_toughness.map(|(power, toughness)| EffectKind::SetPt(power, toughness));
+    enter_with(cx, id, types.into_iter().chain(also.subtypes.iter().map(EffectKind::AddSubtype)).chain(base), Duration::Indefinite);
+}
+
 /// The continuous effects `kinds` on the permanent `id` as it arrives, at one timestamp.
 fn enter_with(cx: &mut Cx, id: ObjectId, kinds: impl IntoIterator<Item = EffectKind>, duration: Duration) {
     let timestamp = cx.st().timestamp();
@@ -2875,6 +2884,7 @@ fn keep_chosen(cx: &Cx, entering: &Entering) -> Choices {
         subtype_pair: entering.chosen_subtype_pair,
         player_pair: entering.chosen_player_pair,
         colors: entering.chosen_colors,
+        players_options: entering.chosen_players_options,
         player: entering.chosen_player,
         secret_player: entering.secret_player.map(|chosen| (chosen, entering.controller)),
         card: entering.chosen_card,
@@ -3154,6 +3164,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         subtypes,
         haste_this_turn,
         becomes,
+        also_becomes,
         melded,
         // `keep_chosen`'s.
         chosen_color: _,
@@ -3161,6 +3172,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         chosen_subtype_pair: _,
         chosen_player_pair: _,
         chosen_colors: _,
+        chosen_players_options: _,
         chosen_player: _,
         secret_player: _,
         chosen_card: _,
@@ -3250,9 +3262,13 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     if let Some(card) = melded {
         told.push(crate::merge::meld_with(cx, id, card));
     }
-    // What the effect putting it there says it is, it is as it arrives (CR 614.12).
+    // What the effect putting it there says it is, it is as it arrives (CR 614.12), then what replacement effects say it becomes as
+    // it enters (CR 614.1c).
     if let Some(b) = becomes {
         enter_as(cx, id, b);
+    }
+    if also_becomes != AlsoBecomes::NONE {
+        enter_as_also(cx, id, also_becomes);
     }
     if keywords.0 != 0 {
         enter_with_keywords(cx, id, keywords, Duration::Indefinite);
@@ -3313,7 +3329,8 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
 /// 122.6a, `Entering::counters_by_another`). So the replacements that change how many are put apply to them, one about who
 /// puts them to that player's, the permanent judged as it would exist on the battlefield.
 fn as_replaced(cx: &mut Cx, mut entering: Entering, change: &ZoneChange) -> Entering {
-    (entering.controller, entering.tapped, entering.subtypes) = (change.controller, change.tapped, change.subtypes);
+    (entering.controller, entering.tapped, entering.subtypes, entering.also_becomes) =
+        (change.controller, change.tapped, change.subtypes, change.becomes);
     add_counters(&mut entering, &change.counters);
     let Entering { object, controller, counters, .. } = entering;
     let own = controllers_own(&entering);
@@ -3518,7 +3535,7 @@ fn judged_entering<T>(cx: &mut Cx, entering: &Entering, counters: bool, f: impl 
 
 /// Whether the permanent `entering` would be on the battlefield (CR 614.12) could be other than the object it is now where it
 /// is: the guard of judging it as it would exist there. A static ability that could apply to it there (its own or another's), a
-/// copy effect or a face it enters with, "it's a ...", a subtype it enters with besides, an effect on it, a Room,
+/// copy effect or a face it enters with, "it's a ...", a subtype it enters with besides, what a replacement says it becomes, an effect on it, a Room,
 /// a bestowed spell (no Aura where it isn't that spell's permanent) or an X it has as a spell.
 pub(crate) fn may_differ_there(cx: &Cx, entering: &Entering) -> bool {
     let id = entering.object;
@@ -3532,6 +3549,7 @@ pub(crate) fn may_differ_there(cx: &Cx, entering: &Entering) -> bool {
         || entering.text != 0
         || entering.becomes.is_some()
         || !entering.subtypes.is_empty()
+        || entering.also_becomes != AlsoBecomes::NONE
         || obj.copy.is_some()
         || obj.bestowed
         || entering.transformed != obj.transformed
@@ -3598,13 +3616,13 @@ pub(crate) fn judged_entry_forbidden(cx: &Cx, object: ObjectId) -> bool {
 
 /// After a replacement has modified how a permanent enters (CR 614.12: "taking into account replacement effects that have
 /// already modified how it enters"), the ones after it judge it as it would exist now: under the player it now enters
-/// under, tapped or not, with the subtypes they add and with the counters they give it; and one that sends it elsewhere
-/// (Containment Priest) leaves it no permanent to judge, so the rest see the card it is. Called by `replace::apply` after each
-/// replacement of a zone change.
+/// under, tapped or not, with the subtypes they add, as what they say it becomes and with the counters they give it; and one that
+/// sends it elsewhere (Containment Priest) leaves it no permanent to judge, so the rest see the card it is. Called by
+/// `replace::apply` after each replacement of a zone change.
 ///
 /// One that isn't judged yet, as nothing could make it other than the object it is where it is (`may_differ_there`), is from the
-/// moment a replacement adds a subtype to it: as `enters_as`, how it was about to enter. What put it in `cx.entering` first is left to the
-/// caller to take back (`replace::zone_change_of`).
+/// moment a replacement adds a subtype to it or says what it becomes: as `enters_as`, how it was about to enter. What put it in
+/// `cx.entering` first is left to the caller to take back (`replace::zone_change_of`).
 pub(crate) fn rejudge_entering(cx: &mut Cx, change: &ZoneChange, enters_as: Option<&Entering>) {
     let arrives = change.to.is(ZoneKind::Battlefield);
     let (as_judged, given) = match cx.entering.as_ref().filter(|w| w.object == change.object) {
@@ -3614,12 +3632,23 @@ pub(crate) fn rejudge_entering(cx: &mut Cx, change: &ZoneChange, enters_as: Opti
         }
         Some(would) => (would.entering, would.given),
         None => match enters_as {
-            Some(&before) if arrives && !change.subtypes.is_empty() => (before, [0; CounterKind::COUNT]),
+            Some(&before) if arrives && (!change.subtypes.is_empty() || change.becomes != AlsoBecomes::NONE) => (before, [0; CounterKind::COUNT]),
             _ => return,
         },
     };
-    if change.controller != as_judged.controller || change.tapped != as_judged.tapped || change.subtypes != as_judged.subtypes || change.counters != given {
-        let mut entering = Entering { controller: change.controller, tapped: change.tapped, subtypes: change.subtypes, ..as_judged };
+    if change.controller != as_judged.controller
+        || change.tapped != as_judged.tapped
+        || change.subtypes != as_judged.subtypes
+        || change.becomes != as_judged.also_becomes
+        || change.counters != given
+    {
+        let mut entering = Entering {
+            controller: change.controller,
+            tapped: change.tapped,
+            subtypes: change.subtypes,
+            also_becomes: change.becomes,
+            ..as_judged
+        };
         for (kind, n) in entering.counters.iter_mut().enumerate() {
             *n += change.counters[kind] - given[kind];
         }

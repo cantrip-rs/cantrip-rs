@@ -58,6 +58,9 @@ pub struct ZoneChange {
     /// it judge what enters as having them (CR 614.12). On the battlefield they are an effect on it from its arrival
     /// (`Entering::subtypes`). An effect that sends it elsewhere replaces them with that arrival (CR 614.6), as `counters`.
     pub subtypes: SubtypeSet,
+    /// What the effects applied so far say the permanent becomes as it enters (CR 614.1c, `ReplacementDef::enters_as`), together. That
+    /// arrival's, as `counters` are.
+    pub becomes: crate::card::AlsoBecomes,
     /// It is revealed as it moves (CR 701.20a).
     pub reveal: bool,
     /// The library it arrives in is shuffled afterwards (CR 701.24a).
@@ -815,6 +818,11 @@ pub struct ReplacementDef {
     /// replaces while the win can't happen changes nothing (`cantrip_rules::replace::draws_only_repeat_an_attempt_from_an_empty_library`).
     /// Laboratory Maniac's, Jace, Wielder of Mysteries'.
     pub wins: bool,
+    /// "As [a permanent] enters, it becomes ..." (CR 614.1c, 614.12): what the entering permanent becomes, in the words of the
+    /// text that says so (CR 612.1), for as long as it is that object (CR 611.2a). It enters as that: whatever sees it enter, and
+    /// every effect that has yet to modify how it enters, judges it so. Said here rather than in `apply`, so the engine knows
+    /// to judge the entry again. Displaced Dinosaurs prints it.
+    pub enters_as: Option<crate::card::AlsoBecomes>,
     /// Additional components of a damage event; see [`ReplacementDamage`].
     pub damage: Option<ReplacementDamage>,
     /// Tokens added to a token creation; see [`ReplacementPlus`].
@@ -1089,6 +1097,7 @@ impl ReplacementDef {
         draws: 0,
         proliferates: 0,
         wins: false,
+        enters_as: None,
         damage: None,
         plus: None,
         chosen: None,
@@ -1129,6 +1138,10 @@ impl ReplacementDef {
             }
         } else {
             (self.apply)(q, asker, proposal);
+        }
+        if let (Some(what), Proposal::ZoneChange(z)) = (self.enters_as, proposal) {
+            let words = q.words(asker.source);
+            z.becomes = z.becomes.and(crate::card::AlsoBecomes { subtypes: words.subtypes(what.subtypes), ..what });
         }
     }
 }

@@ -243,6 +243,7 @@ pub(crate) fn sent_instead(cx: &Cx, mut change: ZoneChange, instead: Zone) -> Zo
     change.put_by = None;
     change.tapped = false;
     change.subtypes = SubtypeSet::NONE;
+    change.becomes = AlsoBecomes::NONE;
     change.controller = cx.s().obj(change.object).controller;
     change.counters_by = change.controller;
     change
@@ -516,6 +517,7 @@ static NO_REPLACEMENT: ReplacementDef = ReplacementDef {
     draws: 0,
     proliferates: 0,
     wins: false,
+    enters_as: None,
     damage: None,
     plus: None,
     chosen: None,
@@ -1837,7 +1839,8 @@ type Entry = (ZoneChange, Entering);
 fn judge(cx: &mut Cx, (z, e): &Entry) {
     cx.entering = None;
     if z.to.is(ZoneKind::Battlefield) {
-        let mut entering = Entering { controller: z.controller, tapped: z.tapped, subtypes: z.subtypes, ..*e };
+        let mut entering =
+            Entering { controller: z.controller, tapped: z.tapped, subtypes: z.subtypes, also_becomes: z.becomes, ..*e };
         crate::ops::add_counters(&mut entering, &z.counters);
         cx.entering = Some(crate::ops::WouldExist { given: z.counters, ..crate::ops::as_it_would_exist(cx, &entering) });
     }
@@ -1955,7 +1958,7 @@ fn own_decides_what_it_is(cx: &mut Cx, (z, e): (&ZoneChange, &Entering)) -> bool
         return false;
     }
     let mut counts = |tapped: bool, more: i32| {
-        let mut entering = Entering { controller: z.controller, tapped, subtypes: z.subtypes, ..*e };
+        let mut entering = Entering { controller: z.controller, tapped, subtypes: z.subtypes, also_becomes: z.becomes, ..*e };
         crate::ops::add_counters(&mut entering, &z.counters.map(|n| n + more));
         let would = crate::ops::as_it_would_exist(cx, &entering);
         crate::ops::intrinsic_counters(cx, &entering, Some(&would.chars))
@@ -3695,6 +3698,9 @@ fn drop_replaced_arrival(before: &Proposal, after: &mut Proposal) {
         for (n, replaced) in a.counters.iter_mut().zip(b.counters) {
             *n -= replaced;
         }
+        if a.becomes == b.becomes {
+            a.becomes = AlsoBecomes::NONE;
+        }
     }
 }
 
@@ -4132,7 +4138,7 @@ pub(crate) fn zone_change_of(cx: &mut Cx, change: ZoneChange, enters_as: Option<
         return change;
     }
     let mut proposal = Proposal::ZoneChange(change);
-    // One a replacement gives a subtype is judged from then on (`ops::rejudge_entering`), and no longer once its entry is settled.
+    // One a replacement gives a subtype, or makes something more, is judged from then on (`ops::rejudge_entering`), and no longer once its entry is settled.
     let unjudged = (!cx.entering.as_ref().is_some_and(|w| w.object == change.object)).then(|| cx.entering.clone());
     apply_to_observed(cx, &mut proposal, None, enters_as, None);
     if let Some(outer) = unjudged {
@@ -6754,6 +6760,7 @@ mod tests {
             counters: with(2, 0),
             counters_by: ME,
             subtypes: SubtypeSet::NONE,
+            becomes: AlsoBecomes::NONE,
             reveal: false,
             shuffle: false,
             is_card: true,

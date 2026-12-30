@@ -193,10 +193,10 @@ pub struct Entering {
     pub instead: Option<Zone>,
     /// What the effect putting it onto the battlefield says it is as it enters (CR 614.12, 613.1): `Game::put_onto_battlefield_as`.
     pub becomes: Option<Becomes>,
-    /// What a replacement effect says it becomes as it enters (CR 614.1c, 614.12, `ReplacementDef::enters_as`), over what
-    /// `becomes` says it is: Displaced Dinosaurs' "it becomes a 7/7 Dinosaur creature". Set by the engine as it applies that; a card
+    /// What replacement effects say it becomes as it enters (CR 614.1c, 614.12, `ReplacementDef::enters_as`), over what
+    /// `becomes` says it is: Displaced Dinosaurs' "it becomes a 7/7 Dinosaur creature". Set by the engine as it applies them; a card
     /// never reads or sets it.
-    pub also_becomes: Option<Becomes>,
+    pub also_becomes: AlsoBecomes,
     /// Its own "enters tapped / enters with / as it enters" replacements still to apply (`CardDef::enters` of the text it
     /// enters with: its face's, or that of what it enters as a copy of, CR 707.9a - one text, never both - with those of the texts
     /// that copy's exceptions add, `Copiable::with_text`: Flesh Duplicate's vanishing 3), set by the engine
@@ -263,7 +263,7 @@ impl Entering {
             haste_this_turn: false,
             instead: None,
             becomes: None,
-            also_becomes: None,
+            also_becomes: AlsoBecomes::NONE,
             own: None,
             melded: None,
             counters_if: None,
@@ -461,6 +461,34 @@ pub struct Becomes {
     /// The text of the ability putting it onto the battlefield, as it has it now (CR 612.1): a subtype or color it gives is read through it,
     /// so "a 1/1 Spirit" is an Elf once Spirit was changed to Elf.
     pub words: Words,
+}
+
+/// "It becomes a [power]/[toughness] [subtype] [type] in addition to its other types" (CR 205.1b, 614.1c): what a replacement effect says
+/// a permanent becomes as it enters (`ReplacementDef::enters_as`), and, of a permanent entering, what all those applied so far say
+/// together (`and`). Nothing it was is lost.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct AlsoBecomes {
+    /// The card types it gains (CR 613.1d, `EffectKind::AddTypes`).
+    pub types: TypeSet,
+    /// The subtypes it gains (CR 613.1d, `EffectKind::AddSubtype`).
+    pub subtypes: SubtypeSet,
+    /// Its base power and toughness (CR 613.4b, `EffectKind::SetPt`).
+    pub power_toughness: Option<(i32, i32)>,
+}
+
+impl AlsoBecomes {
+    /// Nothing says it becomes anything.
+    pub const NONE: AlsoBecomes = AlsoBecomes { types: TypeSet::NONE, subtypes: SubtypeSet::NONE, power_toughness: None };
+
+    /// This, then what an effect applied after it says: the types of both are gained, and the later power and toughness is
+    /// the one it has (CR 613.7).
+    pub fn and(self, later: AlsoBecomes) -> AlsoBecomes {
+        AlsoBecomes {
+            types: TypeSet(self.types.0 | later.types.0),
+            subtypes: self.subtypes.union(later.subtypes),
+            power_toughness: later.power_toughness.or(self.power_toughness),
+        }
+    }
 }
 
 /// Where a spell countered by `Game::counter_to` goes instead of its owner's graveyard.
