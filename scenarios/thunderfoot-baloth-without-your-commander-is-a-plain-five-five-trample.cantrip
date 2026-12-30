@@ -1,0 +1,51 @@
+# Thunderfoot Baloth: with no commander on the battlefield (Raging Goblin stays in the command zone) the Lieutenant bonus does not apply, so
+# Baloth is its printed 5/5 with trample. The same six mana as the other scenario pays for it.
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Thunderfoot Baloth
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Forest x20
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thunderfoot Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thunderfoot Baloth.Power = 5
+? Bot1.Battlefield.Thunderfoot Baloth.Toughness = 5
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Jet; Mox Ruby; Thunderfoot Baloth
+Bot1.Graveyard = Black Lotus
+Bot1.Command = Raging Goblin
