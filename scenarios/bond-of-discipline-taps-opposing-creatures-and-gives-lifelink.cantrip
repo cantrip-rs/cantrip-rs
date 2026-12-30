@@ -1,0 +1,89 @@
+# Bond of Discipline taps every creature Bot2 controls (Memnite and Hill Giant) and not its Sol Ring; Bot1's creatures
+# stay untapped and gain lifelink until end of turn, Bot2's do not. Savannah Lions cast afterwards gains none (CR
+# 611.2c). Memnite attacks: 1 damage, 1 life. On turn 5 the lifelink is gone.
+
+[Variant]
+Bot1: hand 10; maximum 40
+Bot2: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Memnite
+Ornithopter
+Bond of Discipline
+Savannah Lions
+Island x30
+
+[Bot2 Deck]
+Gleemox x5
+Memnite
+Hill Giant
+Sol Ring
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Bond of Discipline.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Hill Giant.Tapped = true
+? Bot2.Battlefield.Sol Ring.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Lifelink
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 21
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ornithopter.Keywords = Flying
