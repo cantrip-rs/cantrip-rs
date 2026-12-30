@@ -1,0 +1,20 @@
+# Choking Sands ({1}{B}{B}) destroys Bot2's Island. A basic land was not nonbasic, so Bot2 is dealt no damage.
+[Bot1 Deck]
+Choking Sands
+Black Lotus
+Swamp x18
+[Bot2 Deck]
+Island x20
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Choking Sands.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Graveyard = Island
+Bot2.Life = 20

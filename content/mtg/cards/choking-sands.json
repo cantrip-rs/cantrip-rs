@@ -1,0 +1,6 @@
+{
+  "name": "Choking Sands",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target non-Swamp land. If that land was nonbasic, Choking Sands deals 2 damage to the land's controller."
+}
