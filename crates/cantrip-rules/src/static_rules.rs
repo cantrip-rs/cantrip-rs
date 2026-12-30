@@ -1266,8 +1266,8 @@ pub fn tapped_power(cx: &Cx, creature: ObjectId, power: i32, permanent: ObjectId
 pub enum FlashSpells {
     /// Those with one of these card types (`EffectKind::CastAsThoughFlash`).
     OfTypes(TypeSet),
-    /// The next one with this subtype (`EffectKind::NextSpellAsThoughFlash`): the effect is gone once it has been cast.
-    NextOf(Subtype),
+    /// The next one of these (`EffectKind::NextSpellAsThoughFlash`): the effect is gone once it has been cast.
+    NextOf(SpellsNamed),
 }
 
 impl FlashSpells {
@@ -1275,7 +1275,8 @@ impl FlashSpells {
     pub fn has(self, spell: &Chars) -> bool {
         match self {
             FlashSpells::OfTypes(types) => spell.types.0 & types.0 != 0,
-            FlashSpells::NextOf(subtype) => spell.has_subtype(subtype),
+            FlashSpells::NextOf(SpellsNamed::WithType(types)) => spell.types.0 & types.0 != 0,
+            FlashSpells::NextOf(SpellsNamed::WithSubtype(subtype)) => spell.has_subtype(subtype),
         }
     }
 }
@@ -1285,7 +1286,7 @@ impl FlashSpells {
 pub fn flash_effects<'a>(cx: &'a Cx, player: PlayerId) -> impl Iterator<Item = (ObjectId, FlashSpells)> + 'a {
     cx.s().effects.iter().filter(move |e| e.controller == player).filter_map(|e| match e.kind {
         EffectKind::CastAsThoughFlash(t) => Some((e.source, FlashSpells::OfTypes(t))),
-        EffectKind::NextSpellAsThoughFlash(t) => Some((e.source, FlashSpells::NextOf(t))),
+        EffectKind::NextSpellAsThoughFlash(spells) => Some((e.source, FlashSpells::NextOf(spells))),
         _ => None,
     })
 }

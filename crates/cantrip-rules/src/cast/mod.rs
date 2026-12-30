@@ -57,11 +57,11 @@ use crate::targets::{
 /// (CR 601.2f), and they end with the cast (Don & Raph, Hard Science). So is each alternative cost a resolved spell or ability
 /// gave the next spell (`EffectKind::SpellAlternative`) this spell is one of, offered to it while it was cast (World War Hulk). So is
 /// each permission to cast the next spell of a type as though it had flash (`EffectKind::NextSpellAsThoughFlash`), whether or not
-/// the cast needed it (Progenitor's Icon).
+/// the cast needed it (Progenitor's Icon, Scout's Warning).
 pub(crate) fn apply_next_spell_effects(cx: &mut Cx, player: PlayerId, spell: ObjectId) {
     let uncounterable = |e: &cantrip_state::ContinuousEffect| e.kind == EffectKind::NextSpellCantBeCountered && e.controller == player;
     let used_up = |e: &cantrip_state::ContinuousEffect| match e.kind {
-        EffectKind::NextSpellAsThoughFlash(subtype) => e.controller == player && cx.chars(spell).has_subtype(subtype),
+        EffectKind::NextSpellAsThoughFlash(spells) => e.controller == player && static_rules::FlashSpells::NextOf(spells).has(&cx.chars(spell)),
         EffectKind::SpellCostChange { card, index, player: whose, .. } => {
             whose == player && cx.card(card).lasting_cost_changes[index as usize].next.is_some_and(|next| next(&*cx, spell))
         }

@@ -426,14 +426,18 @@ fn flash_spells_text(types: TypeSet) -> String {
     if types == TypeSet::of(&CardType::ALL) {
         return "spells".to_string();
     }
+    format!("{} spells", type_words(types))
+}
+
+/// The words of these card types as a list ("sorcery", "instant and sorcery", "artifact, creature, and sorcery").
+fn type_words(types: TypeSet) -> String {
     let words: Vec<String> = types.iter().map(|t| t.name().to_lowercase()).collect();
-    let list = match words.as_slice() {
+    match words.as_slice() {
         [] => "no".to_string(),
         [one] => one.clone(),
         [a, b] => format!("{a} and {b}"),
         [rest @ .., last] => format!("{}, and {last}", rest.join(", ")),
-    };
-    format!("{list} spells")
+    }
 }
 
 pub fn supertypes_view(s: Supertypes) -> Vec<SupertypeView> {
@@ -1270,9 +1274,13 @@ impl<'a> Projector<'a> {
                 // object (Borne Upon a Wind, Teferi, Time Raveler's +1).
                 EffectKind::CastAsThoughFlash(types) if e.controller == p => format!("{you} may cast {} as though they had flash", flash_spells_text(types)),
                 // "The next spell of the chosen type you cast this turn can be cast as though it had flash": used up by that spell, so
-                // two of them are two lines (Progenitor's Icon).
-                EffectKind::NextSpellAsThoughFlash(subtype) if e.controller == p => {
-                    summary.pending_effects.push(format!("The next {} spell {} cast this turn can be cast as though it had flash.", subtype.name(), you.to_lowercase()));
+                // two of them are two lines (Progenitor's Icon, Scout's Warning).
+                EffectKind::NextSpellAsThoughFlash(spells) if e.controller == p => {
+                    let spell = match spells {
+                        SpellsNamed::WithType(types) => type_words(types),
+                        SpellsNamed::WithSubtype(subtype) => subtype.name().to_string(),
+                    };
+                    summary.pending_effects.push(format!("The next {spell} spell {} cast this turn can be cast as though it had flash.", you.to_lowercase()));
                     continue;
                 }
                 _ => continue,
