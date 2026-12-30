@@ -1,0 +1,52 @@
+# Oblivion Stone: "all fate counters from all permanents" takes in a land's, though no land would be destroyed. Darksteel Relic,
+# without a counter, is indestructible (CR 702.12b) and stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Oblivion Stone
+Island
+Darksteel Relic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Oblivion Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Oblivion Stone.Activate(Bot1.Battlefield.Island; Ability: Put a fate)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Counters.Fate = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Darksteel Relic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Oblivion Stone.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Darksteel Relic; Island
+Bot1.Battlefield.Island.Counters.Fate = (absent)
