@@ -1,0 +1,46 @@
+# Silhana Ledgewalker (1/1, hexproof, "can't be blocked except by creatures with flying"): cast on turn 1 for {1}{G} (Mox Emerald and a
+# Forest). On turn 3 Bot2's Grizzly Bears (no flying) is refused as a blocker, so the Ledgewalker deals its 1 damage (life 19).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Silhana Ledgewalker
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Silhana Ledgewalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Silhana Ledgewalker > Bot2)
+! Bot2.Block(Grizzly Bears > Silhana Ledgewalker)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
