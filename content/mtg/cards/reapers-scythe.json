@@ -1,0 +1,6 @@
+{
+  "name": "Reaper's Scythe",
+  "manaCost": "{2}{B}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Job select\nAt the beginning of your end step, put a soul counter on this Equipment for each player who lost life this turn.\nEquipped creature gets +1/+1 for each soul counter on this Equipment and is an Assassin in addition to its other types.\nDeath Sickle — Equip {2}"
+}
