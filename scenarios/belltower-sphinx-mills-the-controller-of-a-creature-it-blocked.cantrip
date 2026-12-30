@@ -1,0 +1,48 @@
+# "Whenever a source deals damage to this creature, that source's controller mills that many cards": Belltower Sphinx
+# blocks Hill Giant. The Giant deals 3 combat damage to it and Bot2 mills three cards; the Sphinx's own 2 damage to
+# the Giant mills nobody.
+
+[Bot1 Deck]
+Black Lotus
+Belltower Sphinx
+Island
+Mox Sapphire
+Island x11
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Island x6
+Forest
+Plains
+Swamp
+Island x4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Belltower Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Belltower Sphinx > Hill Giant)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Swamp; Plains; Forest; Black Lotus
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 20
