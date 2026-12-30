@@ -1,0 +1,39 @@
+# Gore Vassal's "Sacrifice this creature: Put a -1/-1 counter on target creature. Then if that creature's toughness is 1 or greater, regenerate it."
+# (CR 701.21a, 122.1a, 701.19a): on turn 3 Bot1 sacrifices the Vassal against Bot2's 1/1 Memnite. The counter makes it 0/0, so it dies to state-based
+# actions and no regeneration shield is made: Bot2's Memnite goes to its graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Gore Vassal
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gore Vassal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gore Vassal.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Gore Vassal

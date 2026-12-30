@@ -1,0 +1,43 @@
+# Gore Vassal is sacrificed for Bot1's own Ornithopter: with the -1/-1 counter it is 0/1, so it is regenerated (CR 701.19a). The shield saves
+# it from the first Shock and not from the second.
+
+[Bot1 Deck]
+Black Lotus
+Gore Vassal
+Ornithopter
+Mox Ruby
+Shock
+Mountain
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gore Vassal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gore Vassal.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Ornithopter = (absent)
