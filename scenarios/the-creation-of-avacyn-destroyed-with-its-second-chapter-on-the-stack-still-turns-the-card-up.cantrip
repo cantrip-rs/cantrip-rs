@@ -1,0 +1,46 @@
+# The Creation of Avacyn Disenchanted with chapter II on the stack: the ability still finds the card the Saga exiled (CR 607.2a,
+# 113.7a), turns it up and costs 6 life. No chapter III comes, and the card stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+The Creation of Avacyn
+Swamp x5
+Swamp
+Craw Wurm
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Creation of Avacyn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(The Creation of Avacyn)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The Creation of Avacyn = (absent)
+? Stack.Count = 1
+? Exile = (face down)
+Bot1.Pass
+Bot2.Pass
+? Exile = Craw Wurm
+? Bot1.Life = 14
+[T5 Bot1.Main1]
+? Stack.Count = 0
+
+[Expect]
+Exile = Craw Wurm
+Bot1.Life = 14

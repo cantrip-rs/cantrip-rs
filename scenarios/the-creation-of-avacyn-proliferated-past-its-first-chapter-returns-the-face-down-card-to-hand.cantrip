@@ -1,0 +1,53 @@
+# The Creation of Avacyn proliferated by Steady Progress with chapter I on the stack: chapter II resolves first, with no card
+# exiled, and costs nothing. Chapter I then exiles Craw Wurm face down, and on turn 3 chapter III finds it still face down: it
+# has no characteristics (CR 406.3a), so it is no creature card, nothing is asked, and it goes to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+The Creation of Avacyn
+Black Lotus
+Steady Progress
+Swamp x3
+Swamp
+Swamp
+Craw Wurm
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.The Creation of Avacyn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Steady Progress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(The Creation of Avacyn)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Exile =
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+? Exile = (face down)
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.The Creation of Avacyn = (absent)
+
+[Expect]
+Bot1.Hand.Craw Wurm.Power = 6
+Exile =
+Bot1.Life = 20

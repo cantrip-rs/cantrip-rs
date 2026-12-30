@@ -1,0 +1,51 @@
+# The Creation of Avacyn: a creature card declined at III goes to hand (the first Saga, its II costing 6), and a noncreature
+# card (Black Lotus) costs no life and goes to hand with nothing asked (the second).
+
+[Bot1 Deck]
+Black Lotus
+The Creation of Avacyn
+Black Lotus
+The Creation of Avacyn
+Swamp x3
+Swamp
+Craw Wurm
+Black Lotus
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Creation of Avacyn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+[T5 Bot1.Main1]
+Bot1.Decline
+? Exile.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Creation of Avacyn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Black Lotus)
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile = Black Lotus
+? Bot1.Life = 14
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Life = 14
+
+[Expect]
+Bot1.Hand.Black Lotus.Colors.Count = 0
+Exile =

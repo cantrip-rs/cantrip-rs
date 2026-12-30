@@ -1,0 +1,36 @@
+# The Creation of Avacyn: chapter I searches a card out face down; II turns it face up, and Craw Wurm (mana value 6) costs
+# 6 life; III puts it onto the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+The Creation of Avacyn
+Swamp x5
+Swamp
+Craw Wurm
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Creation of Avacyn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+? Exile = (face down)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile = Craw Wurm
+? Bot1.Life = 14
+[T5 Bot1.Main1]
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Craw Wurm.Power = 6
+Bot1.Life = 14
+Exile =
