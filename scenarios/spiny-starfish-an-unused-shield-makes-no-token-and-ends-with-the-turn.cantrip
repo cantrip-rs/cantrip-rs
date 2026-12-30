@@ -1,0 +1,36 @@
+# A shield that is made but not used is no regeneration (CR 701.19a): nothing triggers in the end step (CR 603.4). The shield is gone on turn
+# 2, when Shock destroys the Starfish.
+
+[Bot1 Deck]
+Black Lotus
+Spiny Starfish
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spiny Starfish.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Spiny Starfish.Activate
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Spiny Starfish)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Spiny Starfish = (absent)
+Bot1.Battlefield.Count = 1
