@@ -1,0 +1,98 @@
+# Flickerform ({2}{W}{W}) exiles Bot1's Memnite with every Aura on it: Flickerform itself, Bot1's Holy Strength and Bot2's Pacifism; Flight on
+# Ornithopter stays. At the beginning of the end step Memnite returns, then the Auras attached to it, each under its owner's control. One white source too
+# few is refused. The ability can be activated again: Memnite is flickered a second time.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Flickerform
+Holy Strength
+Ornithopter
+Flight
+Plains x12
+
+[Bot2 Deck]
+Gleemox
+Black Lotus
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Flickerform.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Flickerform.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Flight.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Flickerform.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 4
+? Bot1.Battlefield.Flight.AttachedTo = Ornithopter
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Pacifism = (absent)
+[T7 Bot1.End]
+? Exile.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Exile =
+? Bot1.Battlefield.Flickerform.AttachedTo = Memnite
+? Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+? Bot2.Battlefield.Pacifism.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Flickerform.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 4
+[T10 Bot2.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield.Flickerform.AttachedTo = Memnite
+Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+Bot2.Battlefield.Pacifism.AttachedTo = Memnite
+Bot1.Battlefield.Flight.AttachedTo = Ornithopter

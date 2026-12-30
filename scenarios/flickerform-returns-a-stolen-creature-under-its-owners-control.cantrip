@@ -1,0 +1,59 @@
+# Bot1 takes Bot2's Memnite with Threaten, attacks with it and flickers it: it returns untapped under Bot2's control, and Flickerform under Bot1's, attached to it.
+# Bot1 may activate Flickerform though the creature is Bot2's.
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Flickerform
+Threaten
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Flickerform.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Threaten.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Flickerform.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite.AttachedTo = (absent)
+Bot1.Battlefield.Flickerform.AttachedTo = Memnite
+Exile =

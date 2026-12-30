@@ -1,0 +1,71 @@
+# Copy Enchantment enters as a copy of Flickerform, attached to Memnite. The copy's own ability exiles Memnite with both of them. Copy Enchantment returns attached to
+# Memnite, copying an enchantment on the battlefield: it can't copy Flickerform, which returns at the same time (the ruling), only Flight on Ornithopter.
+
+[Bot1 Deck]
+Gleemox x5
+Ornithopter
+Flickerform
+Flight
+Memnite
+Copy Enchantment
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Flickerform.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Flight.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Copy Enchantment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Flickerform)
+Bot1.Target(Memnite)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Flickerform#2.AttachedTo = Memnite
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Flickerform#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = Copy Enchantment; Memnite
+? Bot1.Battlefield.Flickerform.AttachedTo = Ornithopter
+[T9 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Flight)
+[T10 Bot2.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield.Flight#1.AttachedTo = Ornithopter
+Bot1.Battlefield.Flight#2.AttachedTo = Memnite
+Bot1.Battlefield.Flickerform.AttachedTo = Ornithopter
