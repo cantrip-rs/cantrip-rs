@@ -1,0 +1,8 @@
+{
+  "name": "Darien, King of Kjeldor",
+  "manaCost": "{4}{W}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you're dealt damage, you may create that many 1/1 white Soldier creature tokens."
+}
