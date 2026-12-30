@@ -1,0 +1,54 @@
+# Sequestered Stash: the same mill-five deck as the other Stash scenario, but on turn 9 Bot1 declines the "may" and puts no artifact on top.
+# Mox Jet stays in the graveyard: library 2, graveyard 6 (the Stash, four Islands and Mox Jet).
+
+[Bot1 Deck]
+Sequestered Stash
+Island x12
+Mox Jet
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sequestered Stash.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Sequestered Stash.Activate(Ability: Mill five cards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Library.Count = 2
+Bot1.Graveyard.Count = 6
