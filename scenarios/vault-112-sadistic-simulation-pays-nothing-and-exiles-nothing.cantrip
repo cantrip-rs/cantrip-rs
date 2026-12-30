@@ -1,0 +1,34 @@
+# III with none of the four energy paid: no shuffle, nothing exiled, nothing played.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vault 112: Sadistic Simulation
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vault 112: Sadistic Simulation.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+
+[Expect]
+Bot1.Energy = 4
+Exile =
+Bot1.Library.Count = 20

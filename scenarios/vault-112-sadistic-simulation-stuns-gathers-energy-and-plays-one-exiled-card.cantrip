@@ -1,0 +1,60 @@
+# Vault 112: Sadistic Simulation. I taps Bot2's Grizzly Bears, chosen over Bot1's own Memnite, with a stun counter, and Bot1 gets two energy. II, with no target chosen, still gives two. III, on turn 5: Bot1 pays three of the four,
+# shuffles (the reversed library puts Shivan Dragon on top), exiles three cards and casts the Dragon without paying; the other two stay in exile.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vault 112: Sadistic Simulation
+Memnite
+Island x20
+Ornithopter
+Sol Ring
+Shivan Dragon
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Vault 112: Sadistic Simulation.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.Counters.Stun = 1
+? Bot1.Energy = 2
+[T3 Bot1.Main1]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+? Bot1.Battlefield.Memnite.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number(5)
+Bot1.Number(3)
+? Bot1.Energy = 1
+! Bot1.Choose(Island)
+Bot1.Choose(Shivan Dragon)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Omniscience; Memnite; Shivan Dragon
+Exile = Ornithopter; Sol Ring
