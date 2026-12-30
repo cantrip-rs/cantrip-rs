@@ -1,0 +1,8 @@
+{
+  "name": "Tuskguard Captain",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Outlast {G} ({G}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nEach creature you control with a +1/+1 counter on it has trample."
+}
