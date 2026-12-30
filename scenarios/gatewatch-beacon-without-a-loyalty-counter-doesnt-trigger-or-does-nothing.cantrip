@@ -1,0 +1,71 @@
+# "If this artifact has loyalty counters on it" is asked twice (CR 603.4): Vampire Hexmage empties the Beacon while the
+# ability for Jace Beleren is on the stack, so nothing is asked and Jace keeps three. For Liliana Vess the empty Beacon
+# doesn't trigger.
+
+[Variant]
+Bot1: hand 18; maximum 18
+
+[Bot1 Deck]
+Gatewatch Beacon
+Vampire Hexmage
+Jace Beleren
+Liliana Vess
+Gleemox x13
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Gatewatch Beacon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Gatewatch Beacon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gatewatch Beacon.Counters.Loyalty = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Black)
+Bot1.Hand.Liliana Vess.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Liliana Vess.Counters.Loyalty = 5
