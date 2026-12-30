@@ -1,0 +1,89 @@
+# Catapult Master (3/3, {3}{W}{W}) has four other Soldiers: Elite Vanguard, Akrasan Squire, Benalish Hero and Ardent Recruit. On turn 9 Elite
+# Vanguard attacks Bot2, which has no creature, so it is tapped; the other three plus the Master are untapped, only four in all, and the
+# ability is refused even with a legal target, Bot1's own Akrasan Squire (CR 118.3). On turn 10 Bot2 casts Savannah Lions. On turn 11 all
+# five untap; a Plains is refused as the target (not a creature), then Savannah Lions is exiled after all five untapped Soldiers are
+# tapped (CR 115.1, 608.2c).
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Elite Vanguard
+Akrasan Squire
+Benalish Hero
+Ardent Recruit
+Catapult Master
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Benalish Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ardent Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Catapult Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard > Bot2)
+! Bot1.Battlefield.Catapult Master.Activate(Bot1.Battlefield.Akrasan Squire; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+! Bot1.Battlefield.Catapult Master.Activate(Bot2.Battlefield.Plains)
+Bot1.Battlefield.Catapult Master.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Choose(Catapult Master; Elite Vanguard; Akrasan Squire; Benalish Hero; Ardent Recruit)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Savannah Lions
+Exile.Count = 1
+Bot2.Life = 17
+Bot2.Battlefield = Plains
+Bot1.Battlefield.Catapult Master.Tapped = true
+Bot1.Battlefield.Elite Vanguard.Tapped = true
+Bot1.Battlefield.Akrasan Squire.Tapped = true
+Bot1.Battlefield.Benalish Hero.Tapped = true
+Bot1.Battlefield.Ardent Recruit.Tapped = true
+Stack.Count = 0

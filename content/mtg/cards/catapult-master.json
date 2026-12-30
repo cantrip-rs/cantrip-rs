@@ -1,0 +1,8 @@
+{
+  "name": "Catapult Master",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Tap five untapped Soldiers you control: Exile target creature."
+}

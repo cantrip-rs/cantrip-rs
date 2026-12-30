@@ -1,0 +1,77 @@
+# Catapult Master with Elite Vanguard, Akrasan Squire, Ardent Recruit and itself: four Soldiers. Anointed Chorister, a Human Cleric, is the
+# fifth creature and does not count, so the ability needing five untapped Soldiers (CR 118.3) is refused even with a legal target,
+# Savannah Lions. Nothing is tapped and no creature is exiled.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Elite Vanguard
+Akrasan Squire
+Anointed Chorister
+Ardent Recruit
+Catapult Master
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Anointed Chorister.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ardent Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Catapult Master.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Catapult Master.Activate(Bot2.Battlefield.Savannah Lions; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Savannah Lions.Tapped = false
+Bot1.Battlefield.Catapult Master.Tapped = false
+Bot1.Battlefield.Anointed Chorister.Tapped = false
+Bot1.Battlefield.Akrasan Squire.Tapped = false
+Bot1.Battlefield.Elite Vanguard.Tapped = false
+Stack.Count = 0
