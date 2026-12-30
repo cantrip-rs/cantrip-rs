@@ -1,0 +1,33 @@
+# CR 608.2d, 118.12, 701.21a, the ruling. Enchanter's Bane is the only enchantment, so it is the target: declining the sacrifice,
+# Bot1 takes its mana value, 2; on the next turn's end step Bot1 sacrifices it and takes nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Enchanter's Bane
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Enchanter's Bane.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Life = 18
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Graveyard = Enchanter's Bane

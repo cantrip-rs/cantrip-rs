@@ -1,0 +1,52 @@
+# CR 608.2d, 118.12. Bot2's Control Magic (mana value 4) holds Bot1's Memnite. Bot1's Enchanter's Bane targets it at Bot1's end
+# step, not Memnite; its controller, Bot2, is asked, declines and takes 4. The next time Bot2 sacrifices it, and Memnite comes
+# back to Bot1.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Memnite
+Enchanter's Bane
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Enchanter's Bane.Cast
+[T3 Bot1.End]
+! Bot1.Target(Memnite)
+Bot1.Target(Control Magic)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Life = 16
+[T5 Bot1.End]
+Bot1.Target(Control Magic)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard.Control Magic.Colors = Blue
