@@ -1,0 +1,35 @@
+# Myr Enforcer has mana value 7 (Bot1 pays {2} for it with five artifacts), but is no Eldrazi: Bot1 draws nothing. Hand: Myr
+# Enforcer and the turn 3 draw, minus Myr Enforcer = 1.
+
+[Bot1 Deck]
+Gleemox x5
+Emrakul's Influence
+Myr Enforcer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Emrakul's Influence.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Myr Enforcer.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Myr Enforcer.Power = 4
+Bot1.Hand.Count = 1
