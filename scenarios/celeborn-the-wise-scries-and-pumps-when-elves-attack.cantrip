@@ -1,0 +1,44 @@
+# Llanowar Elves attacks on turn 3 with Celeborn on the battlefield. The attack triggers Celeborn's scry 1 (the top card is an Island),
+# and that scry pumps Celeborn +1/+1 until end of turn, so Celeborn is a 4/4 in the second main phase.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Celeborn the Wise
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Celeborn the Wise.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Celeborn the Wise.Power = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Celeborn the Wise.Power = 4
+Bot2.Life = 19
