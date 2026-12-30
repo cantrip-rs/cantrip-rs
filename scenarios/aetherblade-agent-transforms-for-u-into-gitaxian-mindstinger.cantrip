@@ -1,0 +1,42 @@
+# Aetherblade Agent: "{4}{U/P}: Transform this creature. Activate only as a sorcery." Turn 1 Bot1 casts the 1/1 Deathtouch from Mox Jet and Mox Sapphire
+# ({1}{B}). On turn 3 the five Moxen pay {4}{U/P} with the U from Mox Sapphire and four generic, so Bot1.Life stays 20. The back face,
+# Gitaxian Mindstinger, is 3/3 with Deathtouch.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Aetherblade Agent
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aetherblade Agent.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Aetherblade Agent.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Gitaxian Mindstinger.Power = 3
+Bot1.Battlefield.Gitaxian Mindstinger.Toughness = 3
+Bot1.Battlefield.Gitaxian Mindstinger.Keywords = Deathtouch
+Bot1.Battlefield.Aetherblade Agent = (absent)
+Bot1.Life = 20
