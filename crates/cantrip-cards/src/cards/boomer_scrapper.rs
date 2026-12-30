@@ -5,8 +5,7 @@ use cantrip_oracle as oracle;
 /// "You lose 1 life and create a Junk token." (CR 119.3, 111.10t)
 fn lose_and_create_junk(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.lose_life(item.controller, 1);
-    tokens::create_by_rule(g, item.controller, &tokens::JUNK, 1, false)?;
-    Ok(())
+    tokens::create_a_junk_token(g, item)
 }
 
 pub static CARD: CardDef = CardDef {
