@@ -1,0 +1,12 @@
+{
+  "name": "Tecton, Malignant Ruin",
+  "manaCost": "{6}{B}{B}",
+  "type": "Legendary Creature — Elemental Kraken",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Fathomless descent — This spell costs {1} less to cast for each permanent card in your graveyard.\nMenace, deathtouch\nWhenever you sacrifice another permanent, draw a card.",
+  "keywords": [
+    "Menace",
+    "Deathtouch"
+  ]
+}
