@@ -1,0 +1,46 @@
+# Fungal Reaches (CR 605.1a, 106.1b, 107.3): two storage counters are stored, each for {1} and {T}. Its mana ability has no {T}, so while the land
+# is tapped from storing the second counter, {1} from Mox Emerald removes both and adds {R}{G}, never black or blue. Its {C} ability is used next turn.
+
+[Bot1 Deck]
+Fungal Reaches
+Mox Ruby
+Mox Emerald
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Fungal Reaches.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fungal Reaches.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fungal Reaches.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fungal Reaches.Counters.Storage = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Fungal Reaches.Activate(Ability: Remove; X: 2)
+Bot1.Choose(Confirm X)
+! Bot1.Colors(Black)
+! Bot1.Colors(Blue)
+Bot1.Colors(Red; Green)
+? Bot1.Mana = {R}{G}
+? Bot1.Battlefield.Fungal Reaches.Counters.Storage = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Fungal Reaches.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Fungal Reaches.Tapped = true
