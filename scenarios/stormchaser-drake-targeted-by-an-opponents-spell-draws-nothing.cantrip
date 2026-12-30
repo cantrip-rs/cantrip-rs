@@ -1,0 +1,44 @@
+# Stormchaser Drake: a spell an opponent controls that targets it does not set the trigger off (CR 115.1). Turn 1: Island, Mox Jet, then
+# the Drake off Jet and Island. Turn 2: Bot2's Lightning Bolt (off its Mountain) kills the 2/1. Bot1 draws nothing: hand 7 - Island - Jet
+# - Drake = 4 and stays 4.
+
+[Bot1 Deck]
+Stormchaser Drake
+Mox Jet
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stormchaser Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Stormchaser Drake)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Stormchaser Drake = (absent)
+Bot1.Hand.Count = 4
