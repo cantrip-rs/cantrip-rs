@@ -1,0 +1,42 @@
+# Drumhunter's trigger is "at the beginning of YOUR end step": with Ammit Eternal (power 5) on Bot1's battlefield it triggers in Bot1's end
+# step on turn 3, where Bot1 declines the draw, and Bot2's end step on turn 4 puts nothing on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mox Emerald
+Mox Jet
+Mox Pearl
+Ammit Eternal
+Drumhunter
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ammit Eternal.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drumhunter.Cast
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Decline
+[T4 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Ammit Eternal.Power = 5
+Bot1.Hand = Forest

@@ -1,0 +1,37 @@
+# Drumhunter's "{T}: Add {C}." is a creature's mana ability: it is offered only once the creature has been under Bot1's control since
+# the start of the turn (CR 302.6). Black Lotus and a Forest pay for Drumhunter ({3}{G}) on turn 1; on turn 3 its {C} and a Forest's {G}
+# pay Grizzly Bears ({1}{G}) exactly, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Drumhunter
+Grizzly Bears
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Drumhunter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Drumhunter.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Battlefield.Forest#1.Activate
+? Bot1.Mana = {G}{C}
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Drumhunter.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Black Lotus
+Bot1.Mana =

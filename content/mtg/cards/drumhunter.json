@@ -1,0 +1,8 @@
+{
+  "name": "Drumhunter",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Druid Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your end step, if you control a creature with power 5 or greater, you may draw a card.\n{T}: Add {C}."
+}

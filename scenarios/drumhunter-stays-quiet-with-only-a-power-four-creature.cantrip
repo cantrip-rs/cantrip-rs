@@ -1,0 +1,41 @@
+# Drumhunter needs a creature with power 5 or greater: Surrak, Elusive Hunter has power 4, so at Bot1's end step there is no trigger and
+# Stack.Count stays 0. The hand keeps the three cards it held, with nothing drawn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Island
+Surrak, Elusive Hunter
+Drumhunter
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Surrak, Elusive Hunter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drumhunter.Cast
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Surrak, Elusive Hunter.Power = 4
+Bot1.Battlefield.Drumhunter.Power = 2
+Bot1.Hand = Forest; Forest
+Bot1.Mana =

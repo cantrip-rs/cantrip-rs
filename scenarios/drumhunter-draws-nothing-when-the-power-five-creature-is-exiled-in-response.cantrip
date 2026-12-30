@@ -1,0 +1,54 @@
+# "If you control a creature with power 5 or greater" is asked again as the trigger resolves (CR 603.4). Bot2 answers it with Swords to Plowshares on
+# Ammit Eternal, Bot1's only such creature (Ammit's own trigger resolves first): Bot1 is asked nothing and draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mox Emerald
+Mox Jet
+Mox Pearl
+Ammit Eternal
+Drumhunter
+Forest x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ammit Eternal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drumhunter.Cast
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Ammit Eternal)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ammit Eternal = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Hand = Forest
+Exile = Ammit Eternal
