@@ -1,0 +1,50 @@
+# Selesnya Keyrune: {T} adds {G} (CR 605.1a) and {G}{W} makes it a 3/3 green and white Wolf artifact creature until end of turn
+# (CR 611.2a, 613.1d). Pearl pays the {W} and the Keyrune's own floated {G} pays the {G}, so the pool is empty afterwards. On turn 5 it
+# is no longer a creature and still taps for mana.
+
+[Bot1 Deck]
+Selesnya Keyrune
+Mox Pearl
+Mox Emerald
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selesnya Keyrune.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Selesnya Keyrune.Types = Artifact
+? Bot1.Battlefield.Selesnya Keyrune.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: Add; Color: Green)
+? Bot1.Mana = {W}{G}
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: becomes)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Selesnya Keyrune.Power = 3
+? Bot1.Battlefield.Selesnya Keyrune.Toughness = 3
+? Bot1.Battlefield.Selesnya Keyrune.Colors = Green; White
+? Bot1.Battlefield.Selesnya Keyrune.Subtypes = Wolf
+? Bot1.Battlefield.Selesnya Keyrune.Types = Artifact; Creature
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Selesnya Keyrune.Types = Artifact
+? Bot1.Battlefield.Selesnya Keyrune.Colors = (absent)
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: Add; Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 5

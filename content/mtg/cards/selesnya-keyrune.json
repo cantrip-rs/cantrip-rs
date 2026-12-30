@@ -1,0 +1,6 @@
+{
+  "name": "Selesnya Keyrune",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {G} or {W}.\n{G}{W}: This artifact becomes a 3/3 green and white Wolf artifact creature until end of turn."
+}
