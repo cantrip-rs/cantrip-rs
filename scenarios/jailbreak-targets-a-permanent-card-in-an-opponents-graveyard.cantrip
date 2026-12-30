@@ -1,0 +1,43 @@
+# Neither Lightning Bolt, no permanent card, nor Giant Spider in Bot1's own graveyard can be the first target. Bot2's Island can: it is
+# a permanent card with mana value 0, and Bot1 may then return its Black Lotus, mana value 0, but not the Spider.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Jailbreak
+Mox Sapphire
+Tome Scour
+Island
+Giant Spider
+Island x12
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Forest
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Giant Spider)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Jailbreak.Cast(Bot2.Graveyard.Lightning Bolt)
+! Bot1.Hand.Jailbreak.Cast(Bot1.Graveyard.Giant Spider)
+Bot1.Hand.Jailbreak.Cast(Bot2.Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Giant Spider)
+Bot1.Target(Black Lotus#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Forest
+Bot1.Battlefield = Black Lotus; Mox Sapphire
