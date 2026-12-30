@@ -1,0 +1,8 @@
+{
+  "name": "Trench Stalker",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Beast Horror",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "As long as you've drawn two or more cards this turn, this creature has deathtouch and lifelink."
+}
