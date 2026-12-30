@@ -1798,7 +1798,7 @@ fn choose_among(cx: &mut Cx, proposal: &Proposal, found: &[Candidate], parts: &[
     };
     let player = affected(cx, proposal);
     // Known to who chooses after them for the same event (CR 101.4b).
-    let publishes = cx.publishes_choices_of(player).then(|| crate::Publishes {
+    let publishes = cx.publishes_choices().then(|| crate::Publishes {
         source: subject_of(proposal).unwrap_or(match proposal {
             Proposal::Damage(d) => d.source,
             _ => ObjectId::NONE,
@@ -1860,10 +1860,10 @@ fn takes(cx: &mut Cx, you: PlayerId, source: ObjectId, question: &'static Questi
     // what is chosen is known, the card is not (CR 101.4a-b). A hidden card's own effect (a commander's) would say it.
     let publishes = match about {
         Some(Proposal::ZoneChange(z)) if may_stay_hidden(cx, z) => {
-            (cx.publishes_choices_of(you) && !cx.s().obj(source).zone.kind().is_hidden())
+            (cx.publishes_choices() && !cx.s().obj(source).zone.kind().is_hidden())
                 .then_some(crate::Publishes { source, to: ChosenTo::Choose, shape: crate::Shape::May(Target::Object(z.object)) })
         }
-        _ if cx.publishes_choices_of(you) => crate::publishes(cx.s(), &ask),
+        _ if cx.publishes_choices() => crate::publishes(cx.s(), &ask),
         _ => None,
     };
     !matches!(cx.ask_publishing(you, ask, publishes), Ok(Answer::No))
@@ -3228,7 +3228,7 @@ fn chosen_for(cx: &mut Cx, c: Candidate, part: &Proposal) -> Option<(Asker, cant
         count: 1,
         any_number: false,
     };
-    let publishes = if cx.publishes_choices_of(you) { crate::publishes(cx.s(), &ask) } else { None };
+    let publishes = if cx.publishes_choices() { crate::publishes(cx.s(), &ask) } else { None };
     let object = match cx.ask_publishing(you, ask, publishes) {
         Ok(Answer::Targets(t)) => t.first().and_then(|t| t.object()).unwrap_or(first),
         _ => first,

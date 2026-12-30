@@ -2310,7 +2310,7 @@ fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<O
         mana: false,
     };
     let player = entering.controller;
-    let publishes = cx.publishes_choices_of(player).then(|| crate::Publishes {
+    let publishes = cx.publishes_choices().then(|| crate::Publishes {
         source: entering.object,
         to: ChosenTo::ApplyFirst,
         shape: crate::Shape::Effects(

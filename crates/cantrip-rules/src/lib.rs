@@ -2653,17 +2653,16 @@ impl<'a> Cx<'a> {
         }
     }
 
-    /// Whether a choice `player` is asked now is published (`Event::Chose`, CR 101.4b): one an effect asks as a spell or
-    /// ability resolves (CR 608.2d) of several players in turn before acting on their choices together (CR 101.4: inside
+    /// Whether a choice asked now is published (`Event::Chose`, CR 101.4b): one an effect asks as a spell or ability resolves
+    /// (CR 608.2d) of several players in turn before acting on their choices together (CR 101.4: inside
     /// `Game::choosing_in_turn`, announced), or one asked for an event before it happens (`for_an_event`); outside a mana
-    /// ability's (whose choices are its own), of a player still in the game - a choice made for one who left is another
-    /// player's (CR 800.4g).
-    pub(crate) fn publishes_choices_of(&self, player: PlayerId) -> bool {
+    /// ability's (whose choices are its own). One asked of a player who has left the game is too, as the choice of the player who
+    /// makes it (CR 800.4g, `ask_publishing`).
+    pub(crate) fn publishes_choices(&self) -> bool {
         (match self.telling() {
             Some(told) => told != ChoicesTold::Never && self.g.state.agenda.get(self.frame).is_some_and(|f| matches!(f.kind, FrameKind::Resolve { .. })),
             None => self.for_an_event(),
         }) && self.mana_source.is_none()
-            && !self.g.state.player(player).lost
     }
 
     /// How what is asked now is told, inside `Game::choosing_in_turn`. An event that happens among choices made in secret - what a
@@ -2678,27 +2677,30 @@ impl<'a> Cx<'a> {
     }
 
     /// `ask_core`, the choice published where the players asked after this one are to know it (CR 101.4b,
-    /// `publishes_choices_of`): every question a card asks, and every one the rules ask for what several players' things do at
+    /// `publishes_choices`): every question a card asks, and every one the rules ask for what several players' things do at
     /// one time. Only an answer the player gave (the cursor moves past it), not one the rules gave for them.
     pub(crate) fn ask_told(&mut self, player: PlayerId, kind: RequestKind) -> R<Answer> {
-        let publishes = if self.publishes_choices_of(player) { publishes(&self.g.state, &kind) } else { None };
+        let publishes = if self.publishes_choices() { publishes(&self.g.state, &kind) } else { None };
         self.ask_publishing(player, kind, publishes)
     }
 
-    /// `ask_told` of a question published as `publishes` says.
+    /// `ask_told` of a question published as `publishes` says: as the choice of the player who made it, who is another than
+    /// `player` once `player` has left the game (CR 800.4g).
     pub(crate) fn ask_publishing(&mut self, player: PlayerId, kind: RequestKind, publishes: Option<Publishes>) -> R<Answer> {
         let before = self.cursor;
         let possible = (self.telling() == Some(ChoicesTold::Together)).then(|| possible_answers(&self.g.state, &kind));
         let answer = self.ask_core(player, kind, false)?;
+        if self.cursor == before {
+            return Ok(answer);
+        }
+        let at = self.cursor - 1;
+        let player = self.g.state.agenda[self.frame].answers[at].0.unwrap_or(player);
         if let Some(possible) = possible
-            && self.cursor > before
             && let Some(telling) = &mut self.g.choices_announced
         {
-            telling.secret.push(SecretChoice { at: self.cursor as u32 - 1, player, possible });
+            telling.secret.push(SecretChoice { at: at as u32, player, possible });
         }
-        if let Some(publishes) = publishes
-            && self.cursor > before
-        {
+        if let Some(publishes) = publishes {
             self.publish_choice(player, &publishes, &answer);
         }
         Ok(answer)

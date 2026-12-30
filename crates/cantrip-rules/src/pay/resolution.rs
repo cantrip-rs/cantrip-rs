@@ -141,12 +141,13 @@ fn pay_during_resolution(
 /// A payment a resolution asked of `payer` as one of several players in turn (`Game::choosing_in_turn`), made or declined,
 /// published as the choice it was (`Event::Chose`, CR 101.4b): a player asked after them ("for each player ... unless they
 /// pay", Lim-Dûl's Hex) knows whether they did. Only where `payer` was asked (an answer was taken since `before`): one who
-/// could not pay chose nothing.
+/// could not pay, or has left the game since, chose nothing.
 fn published_payment(cx: &mut Cx, asker: Asker, before: usize, result: &R<Option<u32>>) {
     let (payer, source) = (asker.controller, asker.source);
     if let Ok(paid) = result
         && cx.cursor > before
-        && cx.publishes_choices_of(payer)
+        && cx.publishes_choices()
+        && cx.s().in_game(payer)
     {
         cx.tell_choice(Event::Chose { player: payer, source, choice: ChoiceMade::Paid(paid.is_some()), to: ChosenTo::Choose });
     }

@@ -258,7 +258,7 @@ pub(crate) fn choose_mana_lost_becomes(cx: &mut Cx, player: PlayerId, becomes: &
         mana: true,
     };
     // The answer is checked against the offer (`validate`): it is one of them.
-    let publishes = cx.publishes_choices_of(player).then(|| crate::Publishes {
+    let publishes = cx.publishes_choices().then(|| crate::Publishes {
         source: ObjectId::NONE,
         to: ChosenTo::ApplyFirst,
         shape: crate::Shape::Effects(theirs.iter().map(|&(m, of)| Some((ChoiceMade::Effect { of, hint: becomes_hint(m), card: CardId(0), words: WordsKey::PRINTED }, None))).collect()),

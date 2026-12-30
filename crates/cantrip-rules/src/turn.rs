@@ -2904,7 +2904,7 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
             divisions.iter().filter(|(by, d)| *by == player && !divided.contains(&d.source)).map(|(_, d)| d.clone()).collect();
         divided.extend(mine.iter().map(|d| d.source));
         if let Some(Answer::Shares(shares)) = cx.ask_rule(player, RequestKind::AssignCombatDamage { divisions: mine })? {
-            if cx.publishes_choices_of(player) {
+            if cx.publishes_choices() {
                 for &(source, to, amount) in shares.iter().filter(|share| share.2 > 0) {
                     let to = to.map_or_else(|| attackers.iter().find(|a| a.id == source).map_or(Target::None, |a| a.target), Target::Object);
                     let assigned = match to {
