@@ -1,0 +1,57 @@
+# Kresh the Bloodbraided: "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power."
+# Ornithopter is a 0/2, so X is 0 and there is nothing to choose: no "you may" question is asked when it dies (CR 603.5, 608.2h).
+# Bot1 refuses the Accept; a question wrongly asked would still be pending and the refusal would fail.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Kresh the Bloodbraided
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Plains
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kresh the Bloodbraided.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Kresh the Bloodbraided.Power = 3
+Bot1.Battlefield.Kresh the Bloodbraided.Toughness = 3
+Bot1.Battlefield.Kresh the Bloodbraided.Counters.PlusOnePlusOne = (absent)

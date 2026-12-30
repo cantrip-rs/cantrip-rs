@@ -1,0 +1,54 @@
+# Kresh the Bloodbraided: "Whenever another creature dies, you may put counters equal to its power on Kresh" (CR 603.5, 122.1). Bot1's own
+# Memnite (power 1) dies to Bot1's Lightning Bolt on turn 3. Bot1 accepts: Kresh gets one counter, 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Kresh the Bloodbraided
+Memnite
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kresh the Bloodbraided.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Kresh the Bloodbraided.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kresh the Bloodbraided.Power = 4
+Bot1.Battlefield.Kresh the Bloodbraided.Toughness = 4
