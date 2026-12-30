@@ -1,0 +1,44 @@
+# Artificial Evolution changes Rogue to Construct in Anowon's text (CR 612.2): Memnite is 2/2, and its 2 damage counts, and so does Anowon's own, itself a Construct now: Bot2 mills four cards.
+# The other two Islands in its graveyard were discarded.
+
+[Bot1 Deck]
+Gleemox x5
+Anowon, the Ruin Thief
+Artificial Evolution
+Memnite
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Anowon, the Ruin Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Anowon, the Ruin Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rogue)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Anowon, the Ruin Thief > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Island; Island; Island; Island; Island; Island
+Bot1.Battlefield.Memnite.Toughness = 2

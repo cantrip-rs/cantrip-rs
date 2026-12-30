@@ -1,0 +1,54 @@
+# Anowon, the Ruin Thief: "Other Rogues you control get +1/+1", so Changeling Outcast is 2/2 and Anowon stays 2/4. On turn 5 they and Memnite, no Rogue, deal 5
+# to Bot2: it mills 4, one card for each 1 damage the Rogues dealt; two Memnites are among them, and Bot1 draws one card. The two Islands at the bottom
+# of its graveyard were discarded on turns 2 and 4.
+
+[Bot1 Deck]
+Gleemox x4
+Anowon, the Ruin Thief
+Changeling Outcast
+Memnite
+Swamp x15
+
+[Bot2 Deck]
+Island x9
+Memnite x2
+Island x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Anowon, the Ruin Thief.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Changeling Outcast.Power = 2
+? Bot1.Battlefield.Changeling Outcast.Toughness = 2
+? Bot1.Battlefield.Anowon, the Ruin Thief.Power = 2
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Anowon, the Ruin Thief > Bot2; Changeling Outcast > Bot2; Memnite > Bot2)
+? Bot1.Library.Count = 13
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 15
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Island; Island; Memnite; Memnite; Island; Island
+Bot1.Library.Count = 12
