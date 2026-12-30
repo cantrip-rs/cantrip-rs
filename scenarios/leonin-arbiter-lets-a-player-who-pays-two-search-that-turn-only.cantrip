@@ -1,0 +1,71 @@
+# Leonin Arbiter: Bot2's Demonic Tutor finds nothing and still shuffles (CR 101.2, 701.23; the rulings), and the one mana Bot2 has
+# left doesn't pay {2}. On turn 4 Bot2 pays with the next Tutor on the stack: a special action (CR 116.2d), nothing to respond to.
+# It may pay again though it ignores the effect already, with the mana for it. That Tutor finds an Island. On turn 6 Bot2 can't search
+# again, and pays again.
+
+[Bot1 Deck]
+Gleemox x2
+Leonin Arbiter
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Demonic Tutor x3
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Leonin Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Search
+? Bot2.Searches = 0
+? Bot2.Shuffles = 1
+? Bot2.Hand.Count = 4
+! Bot2.Leonin Arbiter.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Hand.Count = 4
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Leonin Arbiter.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+? Bot2.Mana =
+? Stack.Count = 1
+! Bot2.Leonin Arbiter.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Island)
+? Bot2.Searches = 1
+? Bot2.Hand.Count = 4
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Search
+? Bot2.Hand.Count = 4
+Bot2.Leonin Arbiter.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+? Bot2.Mana =
+
+[Expect]
+Bot2.Searches = 1
+Bot2.Shuffles = 3

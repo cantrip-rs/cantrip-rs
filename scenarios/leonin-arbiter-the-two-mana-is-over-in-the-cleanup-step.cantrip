@@ -1,0 +1,68 @@
+# "Until end of turn" is over once the cleanup step's discard is done (CR 514.2). Bot2 pays {2} in its main phase; discarding to hand size
+# triggers Bot1's Megrim, so players get priority in that cleanup step (CR 514.3a), and Evolving Wilds, sacrificed then, finds nothing.
+
+[Bot1 Deck]
+Gleemox x5
+Leonin Arbiter
+Megrim
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Black Lotus
+Ancestral Recall x2
+Evolving Wilds
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Leonin Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Megrim.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Leonin Arbiter.Activate
+? Bot2.Mana = {U}
+? Bot2.Hand.Count = 8
+[T2 Bot2.End]
+Bot2.Pass
+Bot2.Discard(Island)
+? Step = Cleanup
+? Stack = Megrim
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot2.Search
+? Step = Cleanup
+? Bot2.Shuffles = 1
+
+[Expect]
+Turn = 2
+Bot2.Searches = 0
+Bot2.Battlefield.Island = (absent)

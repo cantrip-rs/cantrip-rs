@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Arbiter",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Players can't search libraries. Any player may pay {2} for that player to ignore this effect until end of turn."
+}
