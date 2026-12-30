@@ -1,0 +1,60 @@
+# Technomancer ({5}{B}{B}): "When this creature enters, mill three cards, then return any number of artifact creature cards with total mana
+# value 6 or less from your graveyard to the battlefield." The three milled cards are Juggernaut (4), Aegis Automaton (2) and Aerial Doombot (1),
+# total 7: choosing all three is refused, then Juggernaut and Aegis Automaton (6) return (CR 603.6a, 608.2c, 202.3). Graveyard: Black Lotus and
+# Aerial Doombot (2). Library: 12 - 3 draws - 3 milled = 6.
+
+[Bot1 Deck]
+Technomancer
+Black Lotus
+Swamp x4
+Island x4
+Juggernaut
+Aegis Automaton
+Aerial Doombot
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Technomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Juggernaut; Aegis Automaton; Aerial Doombot)
+Bot1.Choose(Juggernaut; Aegis Automaton)
+
+[Expect]
+Bot1.Library.Count = 6
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Juggernaut.Tapped = false
+Bot1.Battlefield.Aegis Automaton.Tapped = false

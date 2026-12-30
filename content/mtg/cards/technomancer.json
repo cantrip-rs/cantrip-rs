@@ -1,0 +1,8 @@
+{
+  "name": "Technomancer",
+  "manaCost": "{5}{B}{B}",
+  "type": "Artifact Creature — Necron Wizard",
+  "power": 5,
+  "toughness": 1,
+  "oracleText": "When this creature enters, mill three cards, then return any number of artifact creature cards with total mana value 6 or less from your graveyard to the battlefield."
+}
