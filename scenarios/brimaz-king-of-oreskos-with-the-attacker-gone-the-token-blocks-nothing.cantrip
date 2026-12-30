@@ -1,0 +1,47 @@
+# Brimaz, King of Oreskos: Bot1 destroys the attacking Hill Giant with Lightning Bolt while the ability waits. The token is
+# still created, and blocks nothing (CR 506.3e).
+
+[Bot1 Deck]
+Black Lotus
+Brimaz, King of Oreskos
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Brimaz, King of Oreskos.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Brimaz, King of Oreskos > Hill Giant)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant = (absent)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Combat.Blocks.Count = 0
+? Combat.Blockers = Brimaz, King of Oreskos
+? Bot1.Battlefield.Cat Soldier Token.Token = true
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Cat Soldier Token.Power = 1
+Bot1.Battlefield.Cat Soldier Token.Toughness = 1
