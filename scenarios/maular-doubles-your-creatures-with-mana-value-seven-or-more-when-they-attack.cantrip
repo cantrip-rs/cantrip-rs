@@ -1,0 +1,88 @@
+# Maular: it attacks as a 20/20 and Bot1's Enormous Baloth (mana value 7) as a 14/14, while its Craw Wurm (six) stays 6/4.
+# Bot2's own Enormous Baloth attacking is not doubled, and on Bot2's turn Maular is 10/10 again.
+
+[Life]
+Bot2: 100
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Gleemox
+Maular, the Next Evolution
+Enormous Baloth
+Craw Wurm
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Enormous Baloth
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Enormous Baloth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Maular, the Next Evolution.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Enormous Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Attack(Enormous Baloth > Bot1)
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Attack(Maular, the Next Evolution > Bot2; Enormous Baloth > Bot2; Craw Wurm > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maular, the Next Evolution.Power = 20
+? Bot1.Battlefield.Maular, the Next Evolution.Toughness = 20
+? Bot1.Battlefield.Enormous Baloth.Power = 14
+? Bot1.Battlefield.Craw Wurm.Power = 6
+[T10 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 60
+Bot1.Life = 13
+Bot1.Battlefield.Maular, the Next Evolution.Power = 10
+Bot1.Battlefield.Maular, the Next Evolution.Toughness = 10

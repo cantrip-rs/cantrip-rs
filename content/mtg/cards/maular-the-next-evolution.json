@@ -1,0 +1,8 @@
+{
+  "name": "Maular, the Next Evolution",
+  "manaCost": "{5}{G}{G}",
+  "type": "Legendary Creature — Dinosaur Mutant",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "Rulebreaker — A deck with this commander can have creature cards with mana value 7 or greater of any color identity and any basic land cards.\nWhenever a creature you control with mana value 7 or greater attacks, double its power and toughness until end of turn."
+}
