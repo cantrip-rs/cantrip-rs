@@ -1,0 +1,42 @@
+# Tribal Unity with X = 1 naming Construct makes Memnite 2/2. The creatures are fixed as it resolves (CR 611.2c): a second Memnite, cast after it
+# in the same turn, stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Memnite
+Memnite
+Tribal Unity
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tribal Unity.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 2
+Bot1.Battlefield.Memnite#1.Toughness = 2
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Memnite#2.Toughness = 1
