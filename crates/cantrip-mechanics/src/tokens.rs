@@ -2119,6 +2119,15 @@ pub static ELDRAZI_HORROR: CardDef = CardDef {
     ..token!(Eldrazi Horror)
 };
 
+/// The 0/3 blue Crab creature token (CR 111.4). Hard Evidence, Scuttletide and Specimen Collector make it.
+pub static CRAB_0_3: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(3),
+    ..token!(Crab)
+};
+
 /// The 10/10 colorless Eldrazi creature token. Idol of Oblivion, Desolation Twin and Ulamog's Dreadsire make it.
 pub static ELDRAZI_10_10: CardDef = CardDef {
     colors: Some(ColorSet::NONE),

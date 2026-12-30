@@ -76,8 +76,9 @@ pub fn first_target_gains_it(g: &mut dyn Game, item: &StackItem, given: u8) {
 
 /// "Exile any number of other cards from your graveyard with N or more card types among them" (CR 702.138a, 205.2a), N its
 /// number: as many of the payer's graveyard, the source apart, as they choose as the cost is paid (CR 601.2h), each card's types
-/// read there; a choice with fewer types among it pays nothing, and the cast is taken back (CR 734.1). Card types, not
-/// supertypes or subtypes (Nethergoyf's rulings).
+/// read there; a choice with fewer types among it pays nothing, and the cast is taken back or, as an ability resolves, the payer
+/// is asked again (CR 734.1). Card types, not supertypes or subtypes (Nethergoyf's rulings). Nethergoyf's escape
+/// (`way_by_types`) and Winter, Cynical Opportunist's end step (`exile_cards_with_types_among`) take it.
 static EXILE_BY_TYPES: pay::PayRule = pay::PayRule {
     does: pay::Does::new(pay::Act::Remove, pay::Zones::GRAVEYARD, pay::Zones::EXILE),
     takes: |q, p| {
@@ -102,6 +103,13 @@ static EXILE_BY_TYPES: pay::PayRule = pay::PayRule {
 /// prints it.
 pub const fn way_by_types(mana: ManaCost, types: u8, text: &'static str) -> WayDef {
     cantrip_api::way(Cost { mana, ..part(&EXILE_BY_TYPES, types as u32) }, ZoneKind::Graveyard, text).kind(WayKind::Escape)
+}
+
+/// "Exile any number of cards from your graveyard with `types` or more card types among them" as a cost paid while an ability
+/// resolves (CR 118.12, `EXILE_BY_TYPES`), for `Game::may_pay_counted`: with fewer types in the whole graveyard it can't be paid.
+/// Winter, Cynical Opportunist prints it.
+pub const fn exile_cards_with_types_among(types: u8) -> Cost {
+    part(&EXILE_BY_TYPES, types as u32)
 }
 
 /// Whether `id` escaped (CR 702.138b): it is a spell, or the permanent a spell became as it resolved (CR 400.7, 608.3), that
