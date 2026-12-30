@@ -1,0 +1,34 @@
+# "You may pay {1}. If you do": Bot1 has no mana for the ability of its own Ancestral Recall's trigger, so it can only
+# decline, and nobody mills.
+
+[Bot1 Deck]
+Mox Sapphire
+Drowner Initiate
+Island
+Ancestral Recall
+Island x11
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Drowner Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Hand.Count = 6

@@ -1,0 +1,44 @@
+# Drowner Initiate ({U} 1/1): "Whenever a player casts a blue spell, you may pay {1}. If you do, target player mills two cards" (CR 603.5, 118.12).
+# Bot1 casts Drowner on turn 3 with Island#1. On turn 4 Bot2 casts Ancestral Recall (blue); Bot1 targets Bot2, taps Island#2 for {1} before
+# passing (the paid {1} comes from the pool), and pays on resolution. Bot2 mills two (library 12 -> 10), then Ancestral draws three (10 -> 7);
+# the graveyard holds two milled cards and Ancestral.
+
+[Bot1 Deck]
+Drowner Initiate
+Island x20
+
+[Bot2 Deck]
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Drowner Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 7
+Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Drowner Initiate.Power = 1
+Bot1.Battlefield.Drowner Initiate.Toughness = 1

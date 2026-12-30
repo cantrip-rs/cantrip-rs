@@ -1,0 +1,62 @@
+# "Whenever a player casts a blue spell": Sleight of Mind, a blue spell itself, triggers the Initiate, and Bot1
+# declines to pay. It changes blue to red in the Initiate's text (CR 612.2). Shock then triggers it, Bot1 pays {1} and
+# Bot2 mills two cards; Ancestral Recall, a blue spell, no longer does.
+
+[Bot1 Deck]
+Mox Sapphire
+Drowner Initiate
+Island
+Sleight of Mind
+Mox Ruby
+Shock
+Mox Jet
+Ancestral Recall
+Island x9
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Drowner Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Drowner Initiate)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot2.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Life = 18
