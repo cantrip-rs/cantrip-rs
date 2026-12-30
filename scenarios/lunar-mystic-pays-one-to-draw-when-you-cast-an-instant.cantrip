@@ -1,0 +1,43 @@
+# Lunar Mystic: "Whenever you cast an instant spell, you may pay {1}. If you do, draw a card." Bot1 casts Lunar Mystic on turn 1 (Black Lotus
+# for blue, plus an Island). On turn 3 it casts Lightning Bolt with a Mountain, pays {1} with the Island and draws: hand 4, library 11.
+# Bolt deals 3, so Bot2 goes to 17.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Lunar Mystic
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lunar Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11

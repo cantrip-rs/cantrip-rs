@@ -1,0 +1,49 @@
+# Lunar Mystic's ability is independent of the Mystic once it has triggered (CR 113.7a). Bot1 casts Lightning Bolt; with the
+# trigger on the stack Bot2 kills the Mystic with its own Bolt. Bot1 may still pay {1} as the ability resolves, before its Bolt
+# does, and draws. Library 13, 12 after the turn's draw, 11 after the ability; Bot2 is still at 20
+# then, and at 17 once the Bolt resolves.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Lunar Mystic
+Lightning Bolt
+Mountain
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lunar Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lunar Mystic)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Lunar Mystic.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+? Stack = Lightning Bolt
+? Bot2.Life = 20
+? Bot1.Library.Count = 11
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 11
