@@ -1,0 +1,73 @@
+# Soul Seizer hits Bot2, one of two opponents: Bot3's Ornithopter is no creature "that player controls". Bot2 takes the Seizer with
+# Ray of Command while the ability is on the stack. The ability is still Bot1's (CR 603.3a), and Bot1 transforms the Seizer and attaches
+# it: neither instruction asks for control of it. "You" of Ghastly Haunting is its controller, Bot2, until the end of the turn, and
+# then Bot1, who has the Memnite from then on.
+
+[Bot1 Deck]
+Gleemox x5
+Soul Seizer
+Island
+Island x25
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Ray of Command
+Ornithopter
+Island x25
+
+[Bot3 Deck]
+Ornithopter
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Soul Seizer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Soul Seizer > Bot2)
+[T4 Bot1.CombatDamage]
+! Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Soul Seizer)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Soul Seizer.Power = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+[T4 Bot1.Main2]
+? Bot2.Battlefield.Ghastly Haunting.AttachedTo = Memnite
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ghastly Haunting.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)

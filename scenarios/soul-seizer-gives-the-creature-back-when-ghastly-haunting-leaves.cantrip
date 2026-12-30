@@ -1,0 +1,60 @@
+# Ghastly Haunting: "You control enchanted creature." Bot1 controls Bot2's Memnite, which can attack on turn 5. On turn 6 Bot2
+# destroys the Aura with Disenchant and has the Memnite back.
+
+[Bot1 Deck]
+Gleemox x5
+Soul Seizer
+Island
+Island x25
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Ornithopter
+Disenchant
+Island x2
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Soul Seizer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soul Seizer > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot1.Battlefield.Soul Seizer)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ghastly Haunting.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T6 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Ghastly Haunting)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Soul Seizer
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite = (absent)

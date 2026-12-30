@@ -1,0 +1,65 @@
+# Strionic Resonator copies Soul Seizer's ability. The copy transforms it and attaches it to the Memnite. The first ability can't transform
+# it any more (CR 701.27g), so Bot1 doesn't "do" and nothing is attached to its target (CR 608.2d, 118.12): Ghastly Haunting stays on the
+# Memnite, and Bot2 keeps the Ornithopter.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Soul Seizer
+Strionic Resonator
+Island x25
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Strionic Resonator.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Soul Seizer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soul Seizer > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Soul Seizer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Ghastly Haunting.AttachedTo = Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ghastly Haunting.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 2

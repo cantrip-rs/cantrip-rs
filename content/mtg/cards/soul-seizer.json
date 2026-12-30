@@ -1,0 +1,19 @@
+{
+  "name": "Soul Seizer",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature deals combat damage to a player, you may transform it. If you do, attach it to target creature that player controls.",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Ghastly Haunting",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Enchantment — Aura",
+    "oracleText": "Enchant creature\nYou control enchanted creature."
+  }
+}

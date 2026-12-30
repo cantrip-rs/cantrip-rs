@@ -1,0 +1,47 @@
+# "When this creature deals combat damage to a player": Soul Seizer attacks Jace Beleren and its damage is dealt to the
+# planeswalker, so nothing triggers.
+
+[Bot1 Deck]
+Gleemox x5
+Soul Seizer
+Island
+Island x25
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Jace Beleren
+Island x2
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Soul Seizer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soul Seizer > Bot2.Battlefield.Jace Beleren)
+[T3 Bot1.CombatDamage]
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 2
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Soul Seizer.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
