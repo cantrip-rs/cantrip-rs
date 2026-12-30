@@ -1,0 +1,46 @@
+# Avacynian Missionaries: "At the beginning of your end step, if this creature is equipped, transform it." Turn 1 Bot1 casts the 3/3
+# Missionaries with three Moxen and a Plains. Turn 3 Bot1 casts Bonesplitter and equips it to the Missionaries; at Bot1's end step the
+# Missionaries is equipped, so it transforms into Lunarch Inquisitors (4/4), which is 6/4 with the +2/+0 Equipment still attached.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Avacynian Missionaries
+Bonesplitter
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Avacynian Missionaries.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Avacynian Missionaries)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Avacynian Missionaries = (absent)
+Bot1.Battlefield.Lunarch Inquisitors.Power = 6
+Bot1.Battlefield.Lunarch Inquisitors.Toughness = 4
+Bot1.Battlefield.Bonesplitter.AttachedTo = Lunarch Inquisitors

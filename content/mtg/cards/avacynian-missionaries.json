@@ -1,0 +1,18 @@
+{
+  "name": "Avacynian Missionaries",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of your end step, if this creature is equipped, transform it.",
+  "backFace": {
+    "name": "Lunarch Inquisitors",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Creature — Human Cleric",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "When this creature transforms into Lunarch Inquisitors, you may exile another target creature until this creature leaves the battlefield."
+  }
+}

@@ -1,0 +1,61 @@
+# Lunarch Inquisitors exile Bot2's Memnite on turn 3. On turn 4 Bot2's Day of Judgment destroys the Inquisitors and the Memnite
+# returns under Bot2's control at once (CR 610.3); it was in exile as the creatures were destroyed, unlike the Ornithopter.
+
+[Bot1 Deck]
+Gleemox x5
+Avacynian Missionaries
+Bonesplitter
+Mountain x25
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Ornithopter
+Day of Judgment
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Hand.Avacynian Missionaries.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Bonesplitter.Activate(Avacynian Missionaries)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Main1]
+? Exile = Memnite
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Day of Judgment.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile =
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Day of Judgment; Ornithopter
+Bot1.Graveyard = Avacynian Missionaries

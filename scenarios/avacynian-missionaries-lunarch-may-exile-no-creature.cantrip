@@ -1,0 +1,55 @@
+# Lunarch Inquisitors: "you may exile another target creature until this creature leaves the battlefield." Another creature is
+# targeted as the ability triggers; whether to exile it is decided as it resolves (CR 603.5). The Inquisitors cannot be their own
+# target, and "no target" is refused. Bot1 declines, and both of Bot2's creatures stay.
+
+[Bot1 Deck]
+Gleemox x5
+Avacynian Missionaries
+Bonesplitter
+Mountain x25
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Ornithopter
+Island
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Hand.Avacynian Missionaries.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Bonesplitter.Activate(Avacynian Missionaries)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Lunarch Inquisitors)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T4 Bot2.Main1]
+
+[Expect]
+Exile =
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Lunarch Inquisitors.Power = 6

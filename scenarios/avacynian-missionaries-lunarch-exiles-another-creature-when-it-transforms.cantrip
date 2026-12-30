@@ -1,0 +1,63 @@
+# Avacynian Missionaries transforms at Bot1's turn-3 end step (equipped by Bonesplitter). Its back face's "When this creature transforms
+# into Lunarch Inquisitors, you may exile another target creature until this creature leaves the battlefield" triggers, and Bot1 targets
+# Bot2's Elite Vanguard (Human Soldier), which is exiled. The exile lasts while Lunarch Inquisitors stays on the battlefield.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Avacynian Missionaries
+Bonesplitter
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Memnite
+Island x5
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Avacynian Missionaries.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Avacynian Missionaries)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Elite Vanguard; Bot2.Battlefield.Memnite)
+Bot1.Target(Elite Vanguard)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lunarch Inquisitors.Power = 6
+Bot1.Battlefield.Lunarch Inquisitors.Toughness = 4
+Bot2.Battlefield.Elite Vanguard = (absent)
+Exile.Count = 1

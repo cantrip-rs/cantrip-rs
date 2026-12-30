@@ -1,0 +1,49 @@
+# Bot1 counters its own Missionaries' trigger on turn 3 with Stifle, so they are still the front face and equipped at Bot2's end
+# step on turn 4. "Your end step" is not that one: nothing triggers. On turn 5 they transform.
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Avacynian Missionaries
+Bonesplitter
+Stifle
+Mountain x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Hand.Avacynian Missionaries.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Bonesplitter.Activate(Avacynian Missionaries)
+[T3 Bot1.End]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Stifle.Cast(Stack.Avacynian Missionaries)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.End]
+? Stack.Count = 0
+? Bot1.Battlefield.Avacynian Missionaries.Power = 5
+[T5 Bot1.End]
+? Stack.Count = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Lunarch Inquisitors.Power = 6
+Bot1.Battlefield.Lunarch Inquisitors.Toughness = 4

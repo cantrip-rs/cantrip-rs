@@ -1,0 +1,40 @@
+# Avacynian Missionaries: "if this creature is equipped" is false at Bot1's turn-3 end step (nothing equips it), so the trigger does
+# nothing and the Missionaries stays on the front face as a 3/3 Avacynian Missionaries; no Lunarch Inquisitors appears.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Avacynian Missionaries
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Avacynian Missionaries.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Avacynian Missionaries.Power = 3
+Bot1.Battlefield.Avacynian Missionaries.Toughness = 3
+Bot1.Battlefield.Lunarch Inquisitors = (absent)
