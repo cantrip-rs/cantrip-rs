@@ -1,0 +1,47 @@
+# And They Shall Know No Fear with Construct chosen gives Bot1's Memnite indestructible until end of turn (CR 702.12b, 611.2a). On the same turn,
+# Bot1's own Lightning Bolt deals 3 to the Memnite, which survives (a 2/1 Construct with indestructible).
+
+[Bot1 Deck]
+And They Shall Know No Fear
+Memnite
+Lightning Bolt
+Mountain
+Plains x16
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.And They Shall Know No Fear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Life = 20

@@ -1,0 +1,43 @@
+# And They Shall Know No Fear with Construct chosen, the same board as the Dwarf scenario: Bot1's Memnite, a Construct, gets +1/+0 (2/1), and
+# the Dwarven Provisioner, not of the chosen type, stays 2/2 (CR 608.2d, 205.3m, 613.4c). The chosen type picks the creatures.
+
+[Bot1 Deck]
+And They Shall Know No Fear
+Dwarven Provisioner
+Memnite
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Dwarven Provisioner.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.And They Shall Know No Fear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Dwarven Provisioner.Power = 2
+Bot1.Battlefield.Dwarven Provisioner.Toughness = 2

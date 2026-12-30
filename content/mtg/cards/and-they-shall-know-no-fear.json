@@ -1,0 +1,6 @@
+{
+  "name": "And They Shall Know No Fear",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Choose a creature type. Creatures you control of the chosen type get +1/+0 and gain indestructible until end of turn."
+}
