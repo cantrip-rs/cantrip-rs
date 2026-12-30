@@ -1,0 +1,38 @@
+# Artificial Evolution changes Knight to Elf in the Circle's text: its ability makes an Elf token (CR 612.2a).
+
+[Bot1 Deck]
+Black Lotus x3
+The Circle of Loyalty
+Artificial Evolution
+Mox Sapphire
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Circle of Loyalty.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.The Circle of Loyalty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.The Circle of Loyalty.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elf Token.Power = 3
+Bot1.Battlefield.Elf Token.Keywords = Vigilance
+Bot1.Battlefield.Knight Token = (absent)
