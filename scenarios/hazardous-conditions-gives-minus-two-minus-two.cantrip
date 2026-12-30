@@ -1,0 +1,56 @@
+# Hazardous Conditions gives creatures with no counters -2/-2. Bot2's Ornithopter (0/2) and Memnite (1/1) have no counters and both die.
+# The -2/-2 is what kills the 0/2 Ornithopter, so a -1/-1 version would leave it alive as 0/1.
+
+[Bot1 Deck]
+Swamp
+Forest
+Mountain
+Plains
+Hazardous Conditions
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Hazardous Conditions.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot2.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Memnite = (absent)

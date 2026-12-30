@@ -1,0 +1,51 @@
+# Hazardous Conditions gives Steel Wall (0/4, no counters) -2/-2. The creatures are fixed as it resolves (CR 611.2c): Memnite, cast after it,
+# stays 1/1, and Steel Wall keeps the -2/-2 when Free from Flesh then gives it oil counters and +2/+2 (0/4).
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Black Lotus
+Steel Wall
+Hazardous Conditions
+Memnite
+Free from Flesh
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hazardous Conditions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steel Wall.Power = -2
+? Bot1.Battlefield.Steel Wall.Toughness = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Free from Flesh.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Steel Wall.Counters.Oil = 2
+? Bot1.Battlefield.Steel Wall.Power = 0
+? Bot1.Battlefield.Steel Wall.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Steel Wall.Power = 0
+Bot1.Battlefield.Steel Wall.Toughness = 4
+Bot1.Battlefield.Memnite.Toughness = 1
