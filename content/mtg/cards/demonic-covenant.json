@@ -1,0 +1,6 @@
+{
+  "name": "Demonic Covenant",
+  "manaCost": "{4}{B}{B}",
+  "type": "Kindred Enchantment — Demon",
+  "oracleText": "Whenever one or more Demons you control attack a player, you draw a card and lose 1 life.\nAt the beginning of your end step, create a 5/5 black Demon creature token with flying, then mill two cards. If two cards that share all their card types were milled this way, sacrifice this enchantment."
+}
