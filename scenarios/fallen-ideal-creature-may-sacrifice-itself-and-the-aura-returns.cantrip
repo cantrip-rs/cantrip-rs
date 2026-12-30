@@ -1,0 +1,51 @@
+# The enchanted creature is a creature, so it may pay its own cost (the ruling). Raging Goblin and Mox Emerald are there too: the
+# Mox is refused, no creature. Nothing is pumped, and Fallen Ideal, put into the graveyard for enchanting nothing, returns to
+# Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Fallen Ideal
+Mox Emerald
+Forest
+Grizzly Bears
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fallen Ideal.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Grizzly Bears.Activate
+! Bot1.Choose(Mox Emerald)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Fallen Ideal
+Bot1.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield.Raging Goblin.Power = 1

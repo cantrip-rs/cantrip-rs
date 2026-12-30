@@ -1,0 +1,45 @@
+# Fallen Ideal grants the enchanted creature "Sacrifice a creature: This creature gets +2/+1 until end of turn". On turn 3 Bot1 sacrifices
+# Llanowar Elves to the Grizzly Bears' granted ability, so the Bears become 4/3 (2/2 plus 2/1) and Llanowar Elves goes to the graveyard.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Fallen Ideal
+Swamp
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fallen Ideal.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Grizzly Bears.Activate(Sacrifice: Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Graveyard = Llanowar Elves

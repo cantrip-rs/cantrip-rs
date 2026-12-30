@@ -1,0 +1,53 @@
+# Bot1 enchants Bot2's Grizzly Bears. The Bears have the ability, so Bot2 activates it and sacrifices a creature of its own,
+# Memnite; Bot1, who controls only the Aura, can't sacrifice its Raging Goblin to it.
+
+[Bot1 Deck]
+Mox Ruby
+Raging Goblin
+Black Lotus
+Fallen Ideal
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fallen Ideal.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Grizzly Bears.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 4
+Bot2.Battlefield.Grizzly Bears.Toughness = 3
+Bot2.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Raging Goblin.Power = 1

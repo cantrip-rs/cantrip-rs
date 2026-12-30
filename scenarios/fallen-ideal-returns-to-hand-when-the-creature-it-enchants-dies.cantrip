@@ -1,0 +1,44 @@
+# Lightning Bolt kills the enchanted Grizzly Bears on turn 5. The Aura goes to the graveyard from the battlefield with it, and its
+# "when this dies" trigger returns it to Bot1's hand (the Aura is not a creature, so Bot1 keeps it). The hand is Island plus Fallen Ideal.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Fallen Ideal
+Swamp
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fallen Ideal.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Stack.Count = 0
