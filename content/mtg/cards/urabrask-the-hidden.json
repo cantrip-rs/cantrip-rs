@@ -1,0 +1,8 @@
+{
+  "name": "Urabrask the Hidden",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Phyrexian Praetor",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Creatures you control have haste.\nCreatures your opponents control enter tapped."
+}
