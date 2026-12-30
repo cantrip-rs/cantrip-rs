@@ -1,0 +1,47 @@
+# Stitcher Geralf: "Exile up to two creature cards put into graveyards this way." Bot1's Leyline of the Void exiles the cards Bot2
+# mills (CR 614.1a), so Serra Angel was never put into a graveyard and may not be chosen, and its power isn't counted. Bot1 exiles
+# its own Savannah Lions: a 2/2.
+
+[Bot1 Deck]
+Leyline of the Void
+Black Lotus
+Mox Sapphire
+Stitcher Geralf
+Island x3
+Island
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island x8
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stitcher Geralf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Stitcher Geralf.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Serra Angel)
+Bot1.Choose(Savannah Lions)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Serra Angel; Island; Island; Savannah Lions
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2

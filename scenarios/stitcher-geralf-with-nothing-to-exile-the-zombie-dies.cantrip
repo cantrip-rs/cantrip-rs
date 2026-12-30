@@ -1,0 +1,43 @@
+# Stitcher Geralf: no creature card is milled, so nothing is exiled and X is 0: the 0/0 Zombie is put into its owner's graveyard
+# as a state-based action (CR 704.5f) and ceases to exist. Each of the three players still mills three cards (Bot2 and Bot3 had
+# each discarded one at the end of their turn).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Stitcher Geralf
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stitcher Geralf.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Stitcher Geralf.Activate
+? Bot1.Battlefield.Stitcher Geralf.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Exile =
+Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Count = 4
+Bot3.Graveyard.Count = 4
