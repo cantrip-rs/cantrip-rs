@@ -33,7 +33,8 @@ fn search_land(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<b
 /// controller's search happens once for each opponent who searched, one land at a time (CR 701.23); the sentences are done in
 /// order (CR 608.2c), but the controller searches their library only once, the later finds being part of that search
 /// (CR 701.23h). The opponents' searches are simultaneous: they choose in APNAP order (CR 701.23i, 101.4); an opponent who
-/// has left the game by their turn to choose does not search and is not counted (CR 800.4a).
+/// accepted and leaves before the searches begin does not search and is not counted (CR 800.4a), and one who leaves during them
+/// has searched and is (CR 800.4i, `library::search_together`).
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let me = item.controller;
     let source = item.object;

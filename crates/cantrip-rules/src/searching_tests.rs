@@ -201,6 +201,7 @@ fn of_two_players_the_newest_controls_and_the_owner_chooses_the_exile() {
     let (mut g, put) = game(3, &[(&EXILER, C), (&CONTROLLER, C), (&CONTROLLER, B), (&EXILER, B)], &TUTOR);
     assert_eq!(g.state.player_controller(A), B);
     let (request, _, card) = asked(&g);
+    let before = g.checkpoint();
     g.answer(request.id, A, Answer::Cards(vec![card])).unwrap();
     g.run();
     let choice = g.pending().cloned().expect("which exile");
@@ -208,6 +209,8 @@ fn of_two_players_the_newest_controls_and_the_owner_chooses_the_exile() {
     assert_eq!((choice.player, subject, &sources[..]), (A, Some(card), &[put[0], put[3]][..]));
     assert_eq!(g.state.player_controller(A), B, "the search goes on until the cards found are dealt with");
     let here = g.checkpoint();
+    g.goto(before);
+    assert!(g.takeback.searching.is_empty(), "the run left is no part of the position gone to");
     for (index, player) in [(0, C), (1, B)] {
         g.goto(here);
         g.answer(choice.id, A, Answer::Index(index)).unwrap();

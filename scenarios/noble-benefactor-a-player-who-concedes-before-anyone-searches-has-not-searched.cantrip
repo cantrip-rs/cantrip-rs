@@ -1,0 +1,49 @@
+# Bot1's Noble Benefactor dies: "each player may search their library for a card and put that card into their hand". Bot2 says that they
+# will search, and concedes while Bot3 is still asked, before anyone has looked at a library (CR 608.2e, 701.23i): they never searched (CR
+# 800.4a), so Bot1's Archivist of Oghma ("Whenever an opponent searches their library, you gain 1 life and draw a card") triggers for
+# Bot3 alone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Archivist of Oghma
+Noble Benefactor
+Lightning Bolt
+Island
+Island
+Memnite
+Island x11
+
+[Bot2 Deck]
+Island x18
+
+[Bot3 Deck]
+Island x7
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Archivist of Oghma.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Noble Benefactor.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Noble Benefactor)
+Bot1.Accept
+Bot2.Accept
+Bot2.Concede
+Bot3.Accept
+Bot1.Search(Memnite)
+Bot3.Search(Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Searches = 1
+Bot2.Searches = 0
+Bot3.Searches = 1
+Bot3.Shuffles = 1

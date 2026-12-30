@@ -28,9 +28,12 @@ struct Exile {
 }
 
 /// `Game::searching`: `find` with each search the effect can cause under way, then what was found of each. A search the effect
-/// can't cause is none (`Game::may_search`): `find` is carried out without it, for the other zones searched with the library.
+/// can't cause is none (`Game::may_search`): `find` is carried out without it, for the other zones searched with the library. So is
+/// one of a player who has left the game before it, or of a library that left with its player (CR 800.4a): one who said that they would
+/// search, and conceded while another player was still asked, never looked.
 pub(crate) fn carry_out(cx: &mut Cx, searches: &[LibrarySearch], find: &mut dyn FnMut(&mut dyn cantrip_api::Game) -> Result<Vec<Vec<ObjectId>>, Suspend>) -> Result<Vec<Vec<ObjectId>>, Suspend> {
-    let made: Vec<bool> = searches.iter().map(|s| cantrip_api::Game::may_search(&*cx, s.searcher, s.library)).collect();
+    let can_be = |s: &LibrarySearch| cx.s().in_game(s.searcher) && cx.s().in_game(s.library) && cantrip_api::Game::may_search(&*cx, s.searcher, s.library);
+    let made: Vec<bool> = searches.iter().map(can_be).collect();
     let theirs = |(s, made): (&LibrarySearch, &bool)| (*made && s.searcher == s.library).then_some(s.searcher);
     let own: Vec<PlayerId> = searches.iter().zip(&made).filter_map(theirs).collect();
     debug_assert!(cx.g.takeback.searching.is_empty(), "a library searched while another search goes on");
@@ -127,11 +130,14 @@ pub(crate) fn told(cx: &Cx, player: PlayerId, kind: &mut RequestKind) {
 /// "They exile each card they find" (`CardDef::exiles_found`): every card found by a player searching their own library, in whatever
 /// zone the search found it, is exiled, all of them together, and the exile's controller may play it from now on; `found`
 /// keeps only the others, so that the rest of the instruction finds none of them (the ruling: it can't see where they went).
+///
+/// Which exile applies to each is chosen as a part of that one event (`Cx::one_event`): a player who leaves the game at one of those
+/// questions leaves before any card is exiled, their exile with them (CR 800.4a), and it is all chosen again of those left.
 fn exile_found(cx: &mut Cx, searches: &[LibrarySearch], found: &mut [Vec<ObjectId>]) -> R<()> {
     if cx.g.takeback.searching.is_empty() || crate::layers::rule_sources(cx.cards(), cx.s(), RuleList::set(&[RuleList::ExilesFound]), false).is_empty() {
         return Ok(());
     }
-    let exiled = cx.at_once(|cx| -> R<Vec<(ObjectId, Exile)>> {
+    let exiled = cx.one_event(|cx| -> R<Vec<(ObjectId, Exile)>> {
         let mut exiled = Vec::new();
         for (search, found) in searches.iter().zip(found.iter_mut()) {
             if search.searcher != search.library || !cx.g.takeback.searching.contains(&search.searcher) {
@@ -146,10 +152,10 @@ fn exile_found(cx: &mut Cx, searches: &[LibrarySearch], found: &mut [Vec<ObjectI
             }
             *found = kept;
         }
+        let cards: Vec<ObjectId> = exiled.iter().map(|&(card, _)| card).collect();
+        ops::exile_all(cx, &cards);
         Ok(exiled)
     })?;
-    let cards: Vec<ObjectId> = exiled.iter().map(|&(card, _)| card).collect();
-    ops::exile_all(cx, &cards);
     for (card, exile) in exiled {
         if let Some(card) = cx.s().obj(card).became
             && cx.s().obj(card).zone.is(ZoneKind::Exile)
@@ -164,10 +170,6 @@ fn exile_found(cx: &mut Cx, searches: &[LibrarySearch], found: &mut [Vec<ObjectI
 /// The exile that applies to `card`, which `player` found: with exiles of more than one player, the card's owner chooses (CR 616.1),
 /// each card for itself - which is the player controlling them (CR 724.5) - and none is left to replace anything once one has.
 fn which_exile(cx: &mut Cx, player: PlayerId, card: ObjectId) -> R<Option<Exile>> {
-    if exiles(cx, player).len() > 1 {
-        // A player who leaves the game as this is asked takes their exile with them (CR 800.4a).
-        cx.concessions_here();
-    }
     let exiles = exiles(cx, player);
     if exiles.len() < 2 {
         return Ok(exiles.first().copied());

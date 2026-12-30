@@ -1562,6 +1562,8 @@ impl Game {
             self.log.extend(events);
         }
         self.at = target;
+        // Searches that waited where the game was are none of the position it is at now.
+        self.takeback.searching.clear();
     }
 
     /// Lets go of the tree's nodes that are not on the way to one of `keep` or to where the game is (`tree::Tree::prune`):
