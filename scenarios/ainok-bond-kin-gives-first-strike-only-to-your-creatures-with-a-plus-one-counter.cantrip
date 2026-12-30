@@ -1,0 +1,54 @@
+# Ainok Bond-Kin: "Each creature you control with a +1/+1 counter on it has first strike" (CR 604.1). Bot1's Arcbound
+# Worker, which entered with a +1/+1 counter, has it; the Bond-Kin without a counter does not; Bot2's Arcbound Worker,
+# with a counter but not Bot1's, does not.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ainok Bond-Kin
+Arcbound Worker
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Arcbound Worker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arcbound Worker.Keywords = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ainok Bond-Kin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Arcbound Worker.Keywords = FirstStrike
+? Bot1.Battlefield.Ainok Bond-Kin.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Arcbound Worker.Keywords = (absent)
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Arcbound Worker.Keywords = FirstStrike

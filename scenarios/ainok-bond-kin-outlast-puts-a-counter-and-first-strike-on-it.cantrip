@@ -1,0 +1,47 @@
+# Ainok Bond-Kin ({1}{W} 2/1, outlast {1}{W}): on turn 3 Mox Pearl and Mox Ruby pay the outlast cost. The +1/+1 counter makes Ainok a
+# 3/2 with first strike (layer 6, "each creature you control with a +1/+1 counter"). Memnite, with no counter, has no first strike.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Memnite
+Ainok Bond-Kin
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ainok Bond-Kin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Battlefield.Ainok Bond-Kin.Keywords = (absent)
+Bot1.Battlefield.Ainok Bond-Kin.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ainok Bond-Kin.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ainok Bond-Kin.Power = 3
+? Bot1.Battlefield.Ainok Bond-Kin.Toughness = 2
+? Bot1.Battlefield.Ainok Bond-Kin.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ainok Bond-Kin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ainok Bond-Kin.Keywords = FirstStrike
+Bot1.Battlefield.Memnite.Keywords = (absent)
