@@ -42,12 +42,7 @@ fn spells_you_cast_cost_all_five_colors_less(q: &dyn Query, source: ObjectId, pl
 /// left (CR 400.7) or has transformed since the ability went on the stack (CR 701.27g). The damage to the opponents is dealt together.
 fn may_transform_and_wreck(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let aang = item.object;
-    if !ask_may(g, item.controller, aang, Purpose::Ask(&TRANSFORM))? {
-        return Ok(());
-    }
-    let before = g.obj(aang).transformed;
-    g.transform_by(aang, item)?;
-    if g.obj(aang).transformed == before {
+    if !ask_may(g, item.controller, aang, Purpose::Ask(&TRANSFORM))? || !effects::did_transform_self(g, item)? {
         return Ok(());
     }
     g.gain_life(item.controller, 4);

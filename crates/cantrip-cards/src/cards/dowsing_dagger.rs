@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::{attached_object, equip};
-use cantrip_mechanics::effects::ask_may;
+use cantrip_mechanics::effects::may_transform_this;
 use cantrip_mechanics::statics::plus_pt;
 use cantrip_mechanics::{targets, tokens, triggers};
 use cantrip_oracle as oracle;
@@ -15,20 +15,10 @@ static DEFENDING_PLANT: CardDef = CardDef {
     ..token!(Plant)
 };
 
-const TRANSFORM: Question = Question::new("TransformDowsingDagger", "transform Dowsing Dagger?", "It becomes Lost Vale", "Transform", "Don't transform");
-
 /// "When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender." (CR 111.2)
 fn opponent_creates_plants(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = targets::player(g, item, 0) else { return Ok(()) };
     tokens::create(g, opponent, &DEFENDING_PLANT, 2)?;
-    Ok(())
-}
-
-/// "You may transform this Equipment." (CR 701.27a, 701.27g): nothing if it has left or has transformed since.
-fn may_transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if ask_may(g, item.controller, item.object, Purpose::Ask(&TRANSFORM))? {
-        g.transform_by(item.object, item)?;
-    }
     Ok(())
 }
 
@@ -43,7 +33,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(triggers::THIS_ENTERS, opponent_creates_plants, "When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.")
             .targets(&[targets::OPPONENT]),
-        triggered(triggers::EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT, may_transform, "Whenever equipped creature deals combat damage to a player, you may transform this Equipment."),
+        triggered(triggers::EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT, may_transform_this,"Whenever equipped creature deals combat damage to a player, you may transform this Equipment."),
         equip(mana("{2}"), "Equip {2}"),
     ],
     back: Some(&BACK),

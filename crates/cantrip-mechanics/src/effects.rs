@@ -7802,6 +7802,27 @@ pub fn tap_subject(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+const MAY_TRANSFORM: Question = Question::new("Transform", "transform {source}?", "", "Transform", "Don't transform");
+
+/// "You may transform [this]" (CR 701.27, 608.2d): asked as the ability resolves, and it transforms only if it is still the
+/// permanent the ability is of (CR 400.7) and has not transformed since the ability was put onto the stack (CR 701.27g). Poppet
+/// Stitcher, Serah Farron and Search for Azcanta print it.
+pub fn may_transform_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_TRANSFORM))? {
+        g.transform_by(item.object, item)?;
+    }
+    Ok(())
+}
+
+/// "You may transform [this]. If you do, ..." once the player has said yes: whether they did (CR 118.12, 608.2d). They can't if it is no
+/// longer the permanent the ability is of (CR 400.7), is no double-faced card (CR 701.27d) or has transformed since the ability was put
+/// onto the stack (CR 701.27g), and then nothing after "if you do" happens. Aang, Master of Elements and Soul Seizer print it.
+pub fn did_transform_self(g: &mut dyn Game, item: &StackItem) -> Result<bool, Suspend> {
+    let before = g.obj(item.object).transformed;
+    g.transform_by(item.object, item)?;
+    Ok(g.obj(item.object).transformed != before)
+}
+
 const TRANSFORM: Question = Question::new("Transform", "pay {cost} to transform {subject}?", "", "Pay {cost}", "Don't transform");
 
 /// "You may pay [cost]. If you do, transform [this]." Asked as the ability resolves, wherever the permanent is: paying is

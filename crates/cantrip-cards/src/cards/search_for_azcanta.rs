@@ -2,15 +2,13 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, library, triggers};
 use cantrip_oracle as oracle;
 
-const TRANSFORM: Question = Question::new("TransformSearchForAzcanta", "transform Search for Azcanta?", "It becomes Azcanta, the Sunken Ruin", "Transform", "Don't transform");
-
 /// "Surveil 1. Then if you have seven or more cards in your graveyard, you may transform Search for Azcanta." (CR 701.25a, 608.2c):
 /// counted after the surveil, whether or not the card was put there. It transforms only if it hasn't since the
 /// ability went on the stack (CR 701.27g).
 fn surveil_then_may_transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::surveil(g, item, 1)?;
-    if g.graveyard_of(item.controller).len() >= 7 && effects::ask_may(g, item.controller, item.object, Purpose::Ask(&TRANSFORM))? {
-        g.transform_by(item.object, item)?;
+    if g.graveyard_of(item.controller).len() >= 7 {
+        effects::may_transform_this(g, item)?;
     }
     Ok(())
 }

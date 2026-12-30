@@ -24,17 +24,6 @@ fn counters_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
-const MAY_TRANSFORM: Question = Question::new("Transform", "transform {source}?", "", "Transform", "Don't transform");
-
-/// "You may transform it" (CR 701.27, 608.2d): asked as the ability resolves, and it transforms only if it is still the permanent the
-/// ability is of and has not transformed since the ability was put onto the stack (CR 701.27g).
-fn may_transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if effects::ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_TRANSFORM))? {
-        g.transform_by(item.object, item)?;
-    }
-    Ok(())
-}
-
 /// Galian Beast: "When Galian Beast dies, return it to the battlefield tapped (front face up)." (CR 110.2a, 400.7, 712.11a): the card as
 /// it is in the graveyard (each card of a merged permanent, together, CR 731.3c), front face up, as a new object under the control
 /// of the ability's controller: the text does not say "under its owner's control" (CR 603.3a), so a Beast that died under a thief's
@@ -59,7 +48,7 @@ pub static CARD: CardDef = CardDef {
             counters_equal_to_its_power,
             "Whenever a creature an opponent controls dies, put a number of +1/+1 counters on Vincent Valentine equal to that creature's power.",
         ),
-        triggered(THIS_ATTACKS, may_transform, "Whenever Vincent Valentine attacks, you may transform it."),
+        triggered(THIS_ATTACKS, effects::may_transform_this, "Whenever Vincent Valentine attacks, you may transform it."),
     ],
     back: Some(&BACK),
     ..oracle::VINCENT_VALENTINE
