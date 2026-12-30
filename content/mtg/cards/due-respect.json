@@ -1,0 +1,6 @@
+{
+  "name": "Due Respect",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Permanents enter tapped this turn.\nDraw a card."
+}
