@@ -1,0 +1,8 @@
+{
+  "name": "Denry Klin, Editor in Chief",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Cat Advisor",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Denry Klin enters with your choice of a +1/+1, first strike, or vigilance counter on it.\nWhenever a nontoken creature you control enters, if Denry Klin has counters on it, put the same number of each kind of counter on that creature."
+}
