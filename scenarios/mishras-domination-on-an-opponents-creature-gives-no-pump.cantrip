@@ -1,0 +1,39 @@
+# "As long as you control enchanted creature, it gets +2/+2" (CR 613.4c): on turn 3 Bot1 casts Mishra's Domination on Bot2's Llanowar Elves.
+# Bot1 does not control the Elves, so there is no +2/+2 and the Elves stay a 1/1. The "can't block" half is not exercised here.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mishra's Domination
+Ornithopter
+Mountain x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Plains x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Mishra's Domination.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Battlefield.Mishra's Domination.AttachedTo = Llanowar Elves

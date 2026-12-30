@@ -1,0 +1,36 @@
+# "As long as you control enchanted creature, it gets +2/+2" (CR 613.4c, 611.3a): on turn 3 Bot1 casts Mishra's Domination on its own
+# Ornithopter (0/2), which becomes 2/4. Only the "you control" half is checked here, not the "can't block" half.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mishra's Domination
+Ornithopter
+Mountain x10
+
+[Bot2 Deck]
+Forest
+Plains x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Mishra's Domination.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mishra's Domination.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4

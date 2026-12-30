@@ -1,0 +1,52 @@
+# "Otherwise, it can't block" (CR 509.1b) refuses only the enchanted creature: on turn 2 Bot2 casts Memnite, and on turn 3 Bot1 casts Mishra's
+# Domination on Bot2's Llanowar Elves. Bot1 attacks with its Memnite, and Bot2's own Memnite, which Mishra's does not touch, blocks it.
+# Both 1/1s die, so no damage goes through and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mishra's Domination
+Memnite
+Mountain x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Plains x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Mishra's Domination.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield.Mishra's Domination.AttachedTo = Llanowar Elves
+Bot2.Life = 20
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Memnite
