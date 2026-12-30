@@ -1,0 +1,55 @@
+# On turn 1 Bot2 loses 1 life, so on turn 3 there is one Blood token, and though the two Soldiers are tokens too Bot1 isn't asked. On turn 5, with two, Bot1 declines and keeps both. On turn 7, with three, Bot1 sacrifices two and puts no Vampire card there.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Strefan, Maurer Progenitor
+Gut Shot
+Vampire Neonate
+Raise the Alarm
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Strefan, Maurer Progenitor.Cast(Ability: Without paying)
+Bot1.Hand.Gut Shot.Cast(Bot2; Ability: Without paying)
+Bot1.Hand.Raise the Alarm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Omniscience; Strefan, Maurer Progenitor; Soldier Token; Soldier Token; Blood Token
+Bot1.Attack(Strefan, Maurer Progenitor > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+Bot1.Attack(Strefan, Maurer Progenitor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot1.Battlefield = Omniscience; Strefan, Maurer Progenitor; Soldier Token; Soldier Token; Blood Token; Blood Token
+[T7 Bot1.Main1]
+Bot1.Attack(Strefan, Maurer Progenitor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Blood Token#1; Blood Token#2)
+Bot1.Choose()
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield = Omniscience; Strefan, Maurer Progenitor; Soldier Token; Soldier Token; Blood Token
