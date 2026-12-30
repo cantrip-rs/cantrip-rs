@@ -1963,6 +1963,22 @@ pub const ANNIHILATOR: Trigger = when(EventMask::ATTACKS, this_attacks_defender)
 /// on the bottom of your library in a random order." Bloodbraid Challenger and Bloodbraid Elf print it.
 pub const CASCADE: AbilityDef = triggered(CAST_THIS_SPELL, cascade_resolves, "Cascade");
 
+/// Whether `spell` has cascade as it was cast (CR 702.85a): its own cascade ability, or one a static granted it (Imoti grants
+/// a delayed cascade). Cascade's ability text is "Cascade", so that is how it is recognized. Aurora Phoenix and The First Doctor
+/// ask it.
+fn has_cascade(q: &dyn Query, spell: ObjectId) -> bool {
+    q.history().cast_of(spell).is_some_and(|c| {
+        c.chars(q).abilities.iter().flatten().any(|&r| q.triggered_ability(r).is_some_and(|t| t.text == "Cascade"))
+    })
+}
+
+/// "Whenever you cast a spell with cascade" (CR 603.2, 601.2i, 702.85a): a spell the ability's controller cast, read as it was cast;
+/// in a graveyard that is the card's owner (CR 109.5). Aurora Phoenix and The First Doctor print it.
+pub fn you_cast_a_spell_with_cascade(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::SpellCast { spell, player, .. } = event else { return None };
+    if *player == me.controller && has_cascade(q, *spell) { Fired::PLAIN } else { None }
+}
+
 /// "When a spell or ability an opponent controls causes you to discard this card" (CR 701.9a, 609.1): the discard of this card,
 /// wherever it ends (`WHERE_A_DISCARD_ENDS`, the zones an ability with this condition functions in, CR 113.6k), by an effect of a
 /// spell or ability of an opponent of the player discarding it; a discard paid as a cost, or the cleanup step's, has no
