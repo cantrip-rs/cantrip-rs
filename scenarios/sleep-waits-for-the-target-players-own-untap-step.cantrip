@@ -1,0 +1,40 @@
+# Sleep: it is "that player's next untap step". Three players: Bot1 puts Bot3's Memnite to sleep on turn 4. Bot2's untap step on
+# turn 5 doesn't use the effect up, so on turn 6 it stays tapped; on turn 9 it untaps.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sleep
+Memnite
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Bot3 Deck]
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleep.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot3.Battlefield.Memnite.Tapped = true
+[T6 Bot3.Main1]
+? Bot3.Battlefield.Memnite.Tapped = true
+[T9 Bot3.Main1]
+
+[Expect]
+Bot3.Battlefield.Memnite.Tapped = false
