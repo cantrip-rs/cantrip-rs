@@ -1,0 +1,56 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune: artifact, land, sorcery, and instant, which only
+# Scour the Laboratory gives it. On turn 3 Snapcaster Mage gives Scour flashback. As it is cast it is on the stack before its
+# cost is determined (CR 601.2a, 601.2f, the ruling): three types are left, so it costs {4}{U}{U} and takes all six mana in the
+# pool, not four.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Scour the Laboratory
+Island x4
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Snapcaster Mage
+Island
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Snapcaster Mage.Cast
+Bot1.Target(Scour the Laboratory)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+? Bot1.Mana = {W}{U}{U}{U}{U}{R}
+Bot1.Graveyard.Scour the Laboratory.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Snapcaster Mage.Power = 2
+Exile = Scour the Laboratory
+Bot1.Hand.Count = 3

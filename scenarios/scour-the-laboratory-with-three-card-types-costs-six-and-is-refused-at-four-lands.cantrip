@@ -1,0 +1,46 @@
+# Scour the Laboratory with three card types and four lands: no delirium, so it costs six and is refused; Bot1 draws nothing.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Island
+Island
+Island
+Island
+Island
+Island
+Scour the Laboratory
+Island
+Island x5
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Scour the Laboratory.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 6
