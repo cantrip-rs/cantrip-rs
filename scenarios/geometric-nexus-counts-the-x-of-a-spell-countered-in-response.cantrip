@@ -1,0 +1,72 @@
+# Geometric Nexus: the counters are "equal to that spell's mana value", and on the stack X is the number announced (CR
+# 202.3e). Sol Ring, an artifact spell, adds none. On turn 3 Bot1 casts Blaze with X = 2 (mana value 3); with the
+# Nexus's trigger on the stack Bot2 answers with Counterspell. Its trigger resolves first (2 counters), then the
+# Counterspell, and then the trigger for the countered Blaze still uses the mana value it last had (CR 608.2h): 5
+# counters in all.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Geometric Nexus
+Sol Ring
+Black Lotus
+Blaze
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Geometric Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geometric Nexus.Counters.Charge = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blaze.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Blaze)
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Geometric Nexus.Counters.Charge = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Blaze; Black Lotus
+? Bot1.Battlefield.Geometric Nexus.Counters.Charge = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Geometric Nexus.Counters.Charge = 5
+Bot2.Life = 20

@@ -1,0 +1,53 @@
+# Geometric Nexus: "whenever a player casts an instant or sorcery spell" includes the opponent. Turn 1, Bot1's Moxen pay for the Nexus.
+# Turn 2, Bot2 plays a Mountain and casts Lightning Bolt at Bot1 (mana value 1): the Nexus gets one charge counter, and Bot1 goes to 17.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Geometric Nexus
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Geometric Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Target: Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Geometric Nexus.Counters.Charge = 1
+? Bot1.Life = 17
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Geometric Nexus.Counters.Charge = 1
+Bot1.Life = 17
+Bot2.Life = 20

@@ -1,0 +1,86 @@
+# Geometric Nexus ({2} artifact): "Whenever a player casts an instant or sorcery spell, put charge counters equal to its mana value
+# on this artifact. {6}, {T}, remove all charge counters: create a 0/0 Fractal and put X +1/+1 counters on it" (CR 122.1, 111.1).
+# Turn 1: Moxen Emerald and Pearl pay for the Nexus; Mox Ruby pays for a Lightning Bolt at the opponent: one charge counter.
+# Turn 3: the Bolt drawn that turn is cast (Black Lotus red, three mana, one spent): a second counter, so two. Then all four Moxen
+# and the Lotus's two spare red mana pay {6}; the Nexus taps and its two counters make a 2/2 Fractal.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Geometric Nexus
+Lightning Bolt
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Geometric Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geometric Nexus.Counters.Charge = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geometric Nexus.Counters.Charge = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Geometric Nexus.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Fractal Token.Power = 2
+? Bot1.Battlefield.Fractal Token.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Geometric Nexus.Tapped = true
+? Bot1.Life = 20
+? Bot2.Life = 14
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Geometric Nexus.Tapped = true
+Bot1.Battlefield.Geometric Nexus.Counters.Charge = (absent)
+Bot1.Battlefield.Fractal Token.Power = 2
+Bot1.Battlefield.Fractal Token.Counters.PlusOnePlusOne = 2
+Bot1.Life = 20
+Bot2.Life = 14
