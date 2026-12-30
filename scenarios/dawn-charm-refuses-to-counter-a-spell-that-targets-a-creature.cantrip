@@ -1,0 +1,40 @@
+# Dawn Charm's counter mode ("Counter target spell that targets you") is refused for Bot2's Shock aimed at Bot1's Llanowar Elves, which targets
+# the Elves and not Bot1. The positive control is the Charm's prevention mode, which is still offered, and the Shock resolves and kills the Elves.
+[Bot1 Deck]
+Forest
+Plains
+Plains
+Llanowar Elves
+Dawn Charm
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Dawn Charm.Cast
+! Bot1.Modes(Counter target spell that targets you)
+Bot1.Modes(Prevent all combat damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Shock
+Bot1.Graveyard.Count = 2
