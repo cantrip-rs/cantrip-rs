@@ -7,7 +7,7 @@ Working in a group saves the reading, the builds and the search for prior art; i
 
 ## Author
 
-1. The issue is the claim: no `card-issues.py claim`. Confirm that no card of the group is on origin/main already.
+1. The coordinator has claimed the list (`card-issues.py claim --list N`): claim no card of it. Confirm that no card of the group is on origin/main already.
 2. Read all the cards first (`scryfall.py`, rulings included) and sort them by what they share. Find the prior art and the shared
    function for each piece once. Start with the plainest card, and the others follow it.
 3. **A card that would hold up the rest is left out:** it needs a core change, or two honest attempts didn't make it exact. Commit

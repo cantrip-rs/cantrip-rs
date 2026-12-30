@@ -26,6 +26,14 @@ card. `python tools/maintenance/card-issues.py` does all of it (`--help` for the
    (`card-issues.py release "Card Name"`) with its gap reported on the issue.
 5. **Landing it closes the issue:** the commit message (and a pull request description) ends with `Closes #N`.
 
+## Lists of cards
+
+An issue that lists a group of cards can be opened at any time, and says only that the cards are wanted. **Opening one
+claims nothing:** `card-issues.py claim --list N` marks it claimed, right before the work starts and never earlier, and
+only as many lists are claimed as are being built. A list nobody has claimed is free for anyone. "Claimed by" in a
+list's own text counts as a claim made when the issue was opened. Every claim runs out the same way, 24 hours after the
+last sign of work; whoever then takes some of its cards says so on the list.
+
 ## The progress log
 
 Every card's issue carries a log of where its work stands, so how long cards take is measured, not guessed: each point

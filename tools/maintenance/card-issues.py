@@ -608,8 +608,41 @@ def claimant(args):
     return identity(gh("api", "user")["login"], re.sub(r"[^\w.-]", "-", tag))
 
 
+def take_list(repo, number, me):
+    """Claim an issue that lists a group of cards: True when it is now ours. Opening a list claims nothing."""
+    data = gh("api", f"repos/{repo}/issues/{number}/comments?per_page=100", "--paginate")
+    issue = {"number": number, "events": []}
+
+    def held_by(comments):
+        issue["events"] = []
+        for comment in comments:
+            kind = "claim" if CLAIM in comment["body"] else "release" if RELEASE in comment["body"] else \
+                "ping" if PROGRESS_RE.search(comment["body"]) else None
+            if kind:
+                tag = CLAIMANT_RE.search(comment["body"])
+                issue["events"].append((when(comment["created_at"]), kind,
+                                        identity(comment["user"]["login"], tag and tag[1])))
+        return holder(issue)
+
+    held = held_by(data)
+    if held and held[0] != me:
+        print(f"#{number} is held by {named(held[0])} until {(held[2] + HOLD).strftime('%Y-%m-%d %H:%M')} UTC")
+        return False
+    gh("api", "-X", "POST", f"repos/{repo}/issues/{number}/comments", "--input", "-",
+       body={"body": f"{CLAIM}\n{CLAIMANT.format(me.partition('/')[2])}\nClaimed by {named(me)}: work on this list "
+                     f"starts now. Held 24 hours from the last sign of work; claim again to renew."})
+    held = held_by(gh("api", f"repos/{repo}/issues/{number}/comments?per_page=100", "--paginate"))
+    if held and held[0] != me:
+        print(f"#{number}: {named(held[0])} claimed it first")
+        return False
+    print(f"#{number} is yours")
+    return True
+
+
 def claim(args, repo):
     me = claimant(args)
+    if args.list:
+        sys.exit(0 if take_list(repo, args.list, me) else 3)
     issues = read_state(repo)
     if args.names:
         sys.exit(0 if all([take(repo, issues, me, name, args.pr) for name in args.names]) else 3)
@@ -745,6 +778,7 @@ def main():
     one.add_argument("names", nargs="*")
     one.add_argument("--format", help="with no names, claim this format's next free cards")
     one.add_argument("-n", type=int, default=0, help=f"how many (default {BATCH})")
+    one.add_argument("--list", type=int, metavar="N", help="claim issue N, which lists a group of cards, as work on it starts")
     one.add_argument("--pr", action="store_true",
                      help="the named cards are a pull request's under review: claim them though a local branch has them")
     one = commands.add_parser("release")
