@@ -1,0 +1,99 @@
+# Three players. Bot1's Watchwolf before the Chronicler came used up Bot1's first multicolored spell of turn 1, so the second
+# one after it draws nothing. Bot2's Lightning Helix on turn 2 is Bot2's first: Bot1 and Bot3 draw, and Bot2 none. On turn 4
+# Bot1's white Isamaru is no multicolored spell and uses nothing up; the Watchwolf after it is Bot1's first: Bot2 and Bot3 draw.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Gleemox
+Gleemox
+Watchwolf
+Watchwolf
+Zenith Chronicler
+Isamaru, Hound of Konda
+Island
+Watchwolf
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Helix
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Zenith Chronicler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Watchwolf.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot3)
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 4
+? Bot3.Hand.Count = 8
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Watchwolf.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Zenith Chronicler.Types = Artifact; Creature
+Bot1.Battlefield.Zenith Chronicler.Subtypes = Construct; Phyrexian
+Bot1.Battlefield.Zenith Chronicler.Power = 3
+Bot1.Battlefield.Zenith Chronicler.Toughness = 1
+Bot1.Hand.Count = 1
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 8
+Bot3.Life = 17

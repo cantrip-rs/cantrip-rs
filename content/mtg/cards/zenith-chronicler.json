@@ -1,0 +1,8 @@
+{
+  "name": "Zenith Chronicler",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Phyrexian Construct",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever a player casts their first multicolored spell each turn, each other player draws a card."
+}
