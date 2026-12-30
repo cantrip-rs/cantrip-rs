@@ -1,0 +1,6 @@
+{
+  "name": "Benefactor's Draught",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Untap all creatures. Until end of turn, whenever a creature an opponent controls blocks, draw a card.\nDraw a card."
+}

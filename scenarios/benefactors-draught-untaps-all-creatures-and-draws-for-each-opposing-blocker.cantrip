@@ -1,0 +1,67 @@
+# Cast after attackers are declared on turn 3, Benefactor's Draught untaps every creature, Bot1's attackers and Bot2's tapped Grizzly
+# Bears among them (CR 701.26b), and draws a card. Then "whenever a creature an opponent controls blocks, draw a card": both of Bot2's
+# blockers block the same Memnite, two cards (CR 509.3a). On turn 5 the effect has ended and a block draws nothing.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Concordant Crossroads
+Memnite x3
+Benefactor's Draught
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T3 Bot1.DeclareAttackers]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot1.Hand.Count = 2
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+? Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Benefactor's Draught.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Tapped = false
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Hand.Count = 2
+Bot2.Block(Grizzly Bears > Memnite#1; Memnite > Memnite#1)
+Bot1.Triggers(Benefactor's Draught; Benefactor's Draught)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 4
+? Bot2.Life = 19
+[T5 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 5
+Bot1.Life = 18
