@@ -1,0 +1,11 @@
+{
+  "name": "Intet, the Dreamer",
+  "manaCost": "{3}{G}{U}{R}",
+  "type": "Legendary Creature — Dragon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nWhenever Intet deals combat damage to a player, you may pay {2}{U}. If you do, exile the top card of your library face down. You may look at that card for as long as it remains exiled. You may play that card without paying its mana cost for as long as Intet remains on the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}
