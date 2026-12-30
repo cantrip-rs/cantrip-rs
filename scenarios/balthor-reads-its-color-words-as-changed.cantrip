@@ -1,0 +1,62 @@
+# Sleight of Mind makes Balthor's "black" read "green" (CR 612.2): the Bears and the red Piker return, the black Rats don't,
+# though Balthor has been exiled as the ability's cost.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Gleemox
+Black Lotus
+Balthor the Defiled
+Glimpse the Unthinkable
+Sleight of Mind
+Typhoid Rats
+Goblin Piker
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balthor the Defiled.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Balthor the Defiled)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Balthor the Defiled.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Goblin Piker; Grizzly Bears; Mox Jet; Mox Sapphire; Swamp

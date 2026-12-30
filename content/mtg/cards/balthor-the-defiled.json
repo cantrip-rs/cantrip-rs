@@ -1,0 +1,8 @@
+{
+  "name": "Balthor the Defiled",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Zombie Dwarf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Minion creatures get +1/+1.\n{B}{B}{B}, Exile Balthor: Each player returns all black and all red creature cards from their graveyard to the battlefield."
+}

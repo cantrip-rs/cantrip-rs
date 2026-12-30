@@ -1,0 +1,91 @@
+# Balthor gives Bot2's Cabal Torturer, a Minion, +1/+1. Glimpse the Unthinkable fills both graveyards; Balthor's ability
+# exiles him as a cost and returns each player's black and red creature cards to their own control, the Acidic Sliver that is
+# both among them, not the green Bears, the artifact Memnite, the colorless devoid Vile Aggregate or Lightning Bolt.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Gleemox
+Black Lotus
+Balthor the Defiled
+Glimpse the Unthinkable
+Glimpse the Unthinkable
+Typhoid Rats
+Goblin Piker
+Grizzly Bears
+Memnite
+Vile Aggregate
+Lightning Bolt
+Acidic Sliver
+Island
+Island
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Gleemox
+Swamp
+Cabal Torturer
+Island
+Island
+Island
+Island
+Typhoid Rats
+Goblin Piker
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balthor the Defiled.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Cabal Torturer.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Cabal Torturer.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Balthor the Defiled.Activate
+? Stack.Count = 1
+? Exile = Balthor the Defiled
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Balthor the Defiled
+Bot1.Battlefield = Acidic Sliver; Gleemox; Goblin Piker; Mox Jet; Mox Sapphire; Swamp; Typhoid Rats
+Bot2.Battlefield = Cabal Torturer; Gleemox; Goblin Piker; Mox Jet; Swamp; Typhoid Rats
+Bot2.Battlefield.Cabal Torturer.Power = 1
