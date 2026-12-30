@@ -1,0 +1,20 @@
+{
+  "name": "Autumnal Gloom",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "{B}: Mill a card.\nDelirium — At the beginning of your end step, if there are four or more card types among cards in your graveyard, transform this enchantment.",
+  "backFace": {
+    "name": "Ancient of the Equinox",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Treefolk",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "Trample, hexproof",
+    "keywords": [
+      "Trample",
+      "Hexproof"
+    ]
+  }
+}

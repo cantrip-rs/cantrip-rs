@@ -1,0 +1,59 @@
+# Autumnal Gloom with four card types (artifact: Black Lotus; sorcery: Wheel of Fortune; creature: Ornithopter; land: discarded Plains and
+# Islands). Bot1 casts Gloom on T7 with Forest and two Islands and pays {B} with a Swamp for its ability: mill one card (graveyard 6 -> 7).
+# Gloom then transforms at the end step into Ancient of the Equinox (4/4).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Plains
+Island
+Island
+Autumnal Gloom
+Swamp
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Autumnal Gloom.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Autumnal Gloom.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Ancient of the Equinox.Power = 4
