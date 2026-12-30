@@ -1873,6 +1873,25 @@ pub fn doesnt_lose(q: &dyn Query, cards: &'static CardTable, player: PlayerId, r
         || any_given_game_end(q, cards, |end, q, asker| (end.loses)(q, asker, player, reason))
 }
 
+/// The actions permanents let `player` take any time they have priority, whoever controls them (CR 116.2c,
+/// `CardDef::any_player_actions`), in the battlefield's order: each permanent and the ability its text gives them. One that has
+/// lost its abilities gives none (CR 613.1f).
+pub fn any_player_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -> Vec<(ObjectId, AbilityRef)> {
+    let mut all = Vec::new();
+    for id in crate::layers::rule_sources(cards, q.state(), RuleList::AnyPlayerActions.bit(), false) {
+        for (card, by) in cards.texts_linked(q.state(), id) {
+            let actions = cards.get(card).any_player_actions;
+            if actions.is_empty() || q.lost_all_abilities(id) {
+                continue;
+            }
+            let t = RuleText::of(q, id, card, by);
+            let offered = actions.iter().enumerate().filter(|(k, action)| (action.offered)(q, &t.asker(q, RuleList::AnyPlayerActions, *k), player));
+            all.extend(offered.map(|(_, action)| (id, AbilityRef::delayed(card, action.ability))));
+        }
+    }
+    all
+}
+
 /// Every miracle ability a card in its owner's hand has (CR 702.94a): its own first, then those the permanents on the
 /// battlefield give it (`CardDef::granted_miracles`: Lorehold, the Historian), in the battlefield's order, each rules text of
 /// a merged permanent's included (CR 702.140e), each named by the card it is printed on.
@@ -2026,6 +2045,21 @@ pub fn colorless_as_damage_source(q: &dyn Query, cards: &CardTable, source: Obje
 pub fn counters_banned(q: &dyn Query, cards: &'static CardTable, object: ObjectId, controller: PlayerId, kind: CounterKind) -> bool {
     q.state().effects.iter().any(|e| e.affected == object && e.kind == EffectKind::CantHaveCounters)
         || any_static(q, cards, RuleList::CounterBans, |d| d.counter_bans, |rule, asker| rule(q, asker, object, controller, kind))
+}
+
+/// Whether `kind` counters can't be removed from the permanent `id` (CR 122.1, 101.2): Fear of Sleep Paralysis's "stun counters
+/// can't be removed from permanents your opponents control" (`CardDef::counter_removal_bans`).
+pub fn counter_removal_banned(q: &dyn Query, cards: &CardTable, id: ObjectId, kind: CounterKind) -> bool {
+    let obj = q.obj(id);
+    obj.zone.is(ZoneKind::Battlefield)
+        && any_static(q, cards, RuleList::CounterRemovalBans, |d| d.counter_removal_bans, |rule, asker| rule(q, asker, id, obj.controller, kind))
+}
+
+/// Whether `id` has a stun counter that can't be removed (CR 122.1d, 101.2). It then can't be untapped to pay a cost (CR 118.3):
+/// the untap would be replaced by removing that counter, which can't be done, so nothing would be paid (the ruling on Fear of
+/// Sleep Paralysis). An effect untapping it still has the replacement, and does nothing.
+pub fn stun_counter_stays(q: &dyn Query, cards: &CardTable, id: ObjectId) -> bool {
+    q.obj(id).counters(CounterKind::Stun) > 0 && counter_removal_banned(q, cards, id, CounterKind::Stun)
 }
 
 /// Whether a permanent on the battlefield has a rule about the counters a permanent can't have put on it

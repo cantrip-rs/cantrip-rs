@@ -536,6 +536,8 @@ mod crewed_tests;
 #[cfg(test)]
 mod cycled_tests;
 #[cfg(test)]
+mod any_player_action_tests;
+#[cfg(test)]
 mod control_look_back_tests;
 #[cfg(test)]
 mod hideaway_look_tests;
@@ -573,6 +575,8 @@ mod pt_counter_tests;
 mod toxic_tests;
 #[cfg(test)]
 mod remove_up_to_tests;
+#[cfg(test)]
+mod counter_removal_ban_tests;
 #[cfg(test)]
 mod counters_removed_tests;
 #[cfg(test)]
