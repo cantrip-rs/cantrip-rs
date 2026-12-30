@@ -1,0 +1,55 @@
+# "Domestication can target, and can enchant, a creature with power 4 or greater", and "the ability does nothing if the enchanted
+# creature's power is 3 or less by the time it resolves" (the rulings of 2010-06-15; CR 603.4): Bot1 takes the 5/5 Rot-Curse Rakshasa, and
+# at their end step casts Shrink on it in response to the ability.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Domestication
+Shrink
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Rot-Curse Rakshasa
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Hand.Rot-Curse Rakshasa.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Domestication.Cast(Bot2.Battlefield.Rot-Curse Rakshasa)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Rot-Curse Rakshasa.Power = 5
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Shrink.Cast(Bot1.Battlefield.Rot-Curse Rakshasa)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rot-Curse Rakshasa.Power = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Domestication.AttachedTo = Rot-Curse Rakshasa
+Bot1.Battlefield.Rot-Curse Rakshasa.Power = 0
