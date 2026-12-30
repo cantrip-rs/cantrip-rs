@@ -1,0 +1,43 @@
+# Pendelhaven Elder pumps only 1/1 creatures, both numbers. Bot1's Savannah Lions is 2/1, so the Elder's {T} leaves it at 2/1 while the Elder
+# itself (1/1) becomes 2/3.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Emerald
+Savannah Lions
+Pendelhaven Elder
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pendelhaven Elder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Pendelhaven Elder.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Pendelhaven Elder.Power = 2
+Bot1.Battlefield.Pendelhaven Elder.Toughness = 3

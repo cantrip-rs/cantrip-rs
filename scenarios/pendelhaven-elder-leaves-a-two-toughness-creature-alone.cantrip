@@ -1,0 +1,54 @@
+# Pendelhaven Elder pumps only creatures that are 1/1. Bot1's Cathedral Acolyte is 1/2, so the Elder's {T} leaves it at 1/2 while the
+# Elder itself (1/1) becomes 2/3 on turn 5.
+
+[Bot1 Deck]
+Forest
+Pendelhaven Elder
+Forest
+Cathedral Acolyte
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Pendelhaven Elder.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Cathedral Acolyte.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Pendelhaven Elder.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Cathedral Acolyte.Power = 1
+? Bot1.Battlefield.Cathedral Acolyte.Toughness = 2
+? Bot1.Battlefield.Pendelhaven Elder.Toughness = 3
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Pendelhaven Elder.Power = 1
+
+[Expect]
+Bot1.Battlefield.Cathedral Acolyte.Toughness = 2
+Bot1.Battlefield.Pendelhaven Elder.Power = 1
