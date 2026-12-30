@@ -5326,6 +5326,9 @@ pub struct CardDef {
     /// Madness (CR 702.35): the cost it may be cast for when discarded. A discard puts it into exile instead of the
     /// graveyard, and a triggered ability then lets its owner cast it for this or puts it into the graveyard.
     pub madness: Option<ManaCost>,
+    /// The life its madness cost has beside that mana (CR 702.35b, 119.4): "Madness—{2}{B}, Pay 8 life", 0 for none. A cast
+    /// its owner has too little life for is not made. Shadowgrange Archfiend prints it.
+    pub madness_life: u8,
     /// Miracle (CR 702.94): the cost it may be cast for when revealed as the first card drawn in a turn.
     pub miracle: Option<ManaCost>,
     /// "You may cast this card from your graveyard using its bestow ability" (CR 702.103): the bestowed Aura is cast from
@@ -5996,6 +5999,7 @@ impl CardDef {
         delayed: &[],
         prepare: None,
         madness: None,
+        madness_life: 0,
         miracle: None,
         bestow_from_graveyard: false,
         cast_only_if: None,
@@ -8695,7 +8699,9 @@ fn madness_resolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         && g.could_cast_during_resolution(card)
         && matches!(g.ask(item.controller, RequestKind::May { source: card, purpose: Purpose::CastForMadness })?, Answer::Yes)
     {
-        g.cast_during_resolution(card, Some(cost))?;
+        // The life a printed madness cost has beside its mana is part of that cost (`CardDef::madness_life`, CR 119.4).
+        let life = g.card(g.obj(card).card).madness_life;
+        g.cast_during_resolution_as(card, CastTerms { instead: Some(cost), life, ..CastTerms::default() })?;
     }
     // "If that player doesn't, they put this card into their graveyard": still in exile means it was not cast.
     if in_exile(g) {
