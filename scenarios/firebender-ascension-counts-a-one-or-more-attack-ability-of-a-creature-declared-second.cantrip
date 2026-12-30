@@ -1,0 +1,45 @@
+# Firebender Ascension: Universal Automaton, a Halfling, and Meriadoc Brandybuck attack together. "Whenever one or more Halflings you
+# control attack a player" is caused by both (CR 603.2c), Meriadoc's own attack among them, though it was declared after the
+# Automaton's: the Ascension's ability goes on the stack above it and puts on one quest counter.
+
+[Bot1 Deck]
+Mox Ruby x2
+Black Lotus
+Firebender Ascension
+Universal Automaton
+Meriadoc Brandybuck
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Firebender Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Meriadoc Brandybuck.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Universal Automaton > Bot2; Meriadoc Brandybuck > Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firebender Ascension.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Food Token.Token = true
+Bot1.Battlefield.Firebender Ascension.Counters.Quest = 1

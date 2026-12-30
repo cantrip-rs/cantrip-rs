@@ -2617,6 +2617,11 @@ fn all_triggered(cx: &mut Cx, found: Found, delayed_found: &[(usize, cantrip_sta
             {
                 existing.2.push(member);
             }
+            // All of the batch's events caused it (CR 603.2c): one about its own source is the cause told, where there is one.
+            let about_source = |t: &PendingTrigger| t.cause.is_some_and(|c| c.about_source);
+            if about_source(&trigger) && !about_source(&existing.0) {
+                existing.0.cause = trigger.cause;
+            }
             add_again(&mut existing.3, again);
             continue;
         }
