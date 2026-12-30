@@ -1,0 +1,38 @@
+# Cabal Trainee, "Sacrifice this creature: Target creature gets -2/-0 until end of turn." Turn 1 Bot1 plays Swamp and casts Cabal Trainee
+# for {B}. On turn 3 Bot1 sacrifices it to give Bot2's Ornithopter (0/2) -2/-0: power -2, toughness still 2. Trainee is in the graveyard.
+# On turn 4 the Ornithopter is back to power 0 because the bonus ended at cleanup.
+
+[Bot1 Deck]
+Swamp
+Cabal Trainee
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cabal Trainee.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cabal Trainee.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Power = -2
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard.Count = 1
