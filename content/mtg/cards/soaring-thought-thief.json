@@ -1,0 +1,12 @@
+{
+  "name": "Soaring Thought-Thief",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flash\nFlying\nAs long as an opponent has eight or more cards in their graveyard, Rogues you control get +1/+0.\nWhenever one or more Rogues you control attack, each opponent mills two cards.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
