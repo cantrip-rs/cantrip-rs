@@ -1,0 +1,44 @@
+# Quirion Elves: "As this creature enters, choose a color. {T}: Add {G}. {T}: Add one mana of the chosen color" (CR 614.12a,
+# 605.1a, 106.5, 607.2d). Bot1 casts it on turn 3 with a Forest and an Island; blue is chosen as it enters. On turn 5 its {G}
+# ability makes green and its chosen-color ability makes blue, one ability each turn: red is refused for the chosen color.
+
+[Bot1 Deck]
+Quirion Elves
+Forest
+Island
+Forest x10
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Quirion Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Quirion Elves.ChosenColor = Blue
+? Bot1.Battlefield.Quirion Elves.Types = Creature
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Quirion Elves.Activate(Ability: Add {G})
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Quirion Elves.Activate(Ability: one mana of the chosen color; Color: Red)
+Bot1.Battlefield.Quirion Elves.Activate(Ability: one mana of the chosen color; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Quirion Elves.ChosenColor = Blue
