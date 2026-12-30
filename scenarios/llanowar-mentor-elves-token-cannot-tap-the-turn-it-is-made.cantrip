@@ -1,0 +1,35 @@
+# The Llanowar Elves token made on turn 3 is summoning sick, so its {T} mana ability is refused that turn (CR 302.6); on turn 5 it taps
+# for {G}.
+
+[Bot1 Deck]
+Forest
+Llanowar Mentor
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Llanowar Mentor.Activate(Ability: Create)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = true
