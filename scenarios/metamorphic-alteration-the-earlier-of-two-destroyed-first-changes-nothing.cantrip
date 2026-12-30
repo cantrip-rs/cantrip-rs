@@ -1,0 +1,76 @@
+# Two Metamorphic Alterations on Memnite, the later one making it Grizzly Bears (CR 613.7). Destroying the earlier
+# one changes nothing, and once the later one goes too it is Memnite, not the Hill Giant the earlier one had made it.
+
+[Variant]
+Bot1: hand 21; maximum 40
+
+[Bot1 Deck]
+Gleemox x14
+Memnite
+Hill Giant
+Grizzly Bears
+Metamorphic Alteration x2
+Disenchant x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Metamorphic Alteration.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Metamorphic Alteration.Cast(Bot1.Battlefield.Hill Giant#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Metamorphic Alteration#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#2.Power = 2
+Bot1.Battlefield.Gleemox#13.Activate(Color: White)
+Bot1.Battlefield.Gleemox#14.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Metamorphic Alteration)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Grizzly Bears#2 = (absent)
+Bot1.Battlefield.Hill Giant#2 = (absent)

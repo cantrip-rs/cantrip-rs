@@ -1,0 +1,70 @@
+# Metamorphic Alteration makes Memnite a Typhoid Rats, and Vulpikeet mutates onto it: a Vulpikeet with the Rats' deathtouch (CR
+# 702.140e, 731.2a). Clever Concealment phases out the Aura alone, and the creature below is a Memnite, which gives no ability.
+# The Aura phases in on turn 3 with the timestamp it had, before the merge's (CR 613.2a, 613.7a): deathtouch again, on a Vulpikeet
+# still.
+
+[Variant]
+Bot1: hand 15; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Memnite
+Typhoid Rats
+Metamorphic Alteration
+Vulpikeet
+Clever Concealment
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Metamorphic Alteration.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Typhoid Rats)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Vulpikeet.Cast(Bot1.Battlefield.Typhoid Rats#1; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vulpikeet.Keywords = Deathtouch; Flying; Mutate
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Hand.Clever Concealment.Cast
+Bot1.Target(Metamorphic Alteration)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Metamorphic Alteration
+? Bot1.Battlefield.Vulpikeet.Keywords = Flying; Mutate
+[T3 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+
+[Expect]
+Bot1.Battlefield.Vulpikeet.Keywords = Deathtouch; Flying; Mutate
+Bot1.Battlefield.Metamorphic Alteration.AttachedTo = Vulpikeet

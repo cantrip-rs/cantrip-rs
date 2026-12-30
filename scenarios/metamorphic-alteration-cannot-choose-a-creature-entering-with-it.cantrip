@@ -1,0 +1,49 @@
+# Show and Tell puts Metamorphic Alteration and Bot2's Hill Giant onto the battlefield at once: only a creature
+# already there can be chosen, or enchanted (CR 614.12a, 303.4f). Memnite is enchanted and becomes Grizzly Bears.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Grizzly Bears
+Metamorphic Alteration
+Show and Tell
+Island x30
+
+[Bot2 Deck]
+Hill Giant
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Metamorphic Alteration)
+Bot2.Choose(Hill Giant)
+! Bot1.Target(Hill Giant)
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Choose(Hill Giant)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot2.Battlefield = Hill Giant
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Grizzly Bears#2.Power = 2
