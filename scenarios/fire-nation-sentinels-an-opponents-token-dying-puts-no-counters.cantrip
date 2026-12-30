@@ -1,0 +1,44 @@
+# Fire Nation Sentinels: "nontoken". On turn 3 Bot1 bolts one of the two Soldier tokens Bot2 made on turn 2: it dies, nothing triggers, and the
+# Sentinels have no counter.
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Ruby
+Fire Nation Sentinels
+Lightning Bolt
+Swamp x18
+[Bot2 Deck]
+Plains
+Mox Pearl
+Raise the Alarm
+Plains x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fire Nation Sentinels.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Raise the Alarm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot2.Battlefield.Soldier Token.Power = 1
+Bot2.Battlefield.Soldier Token#2 = (absent)
+Bot1.Battlefield.Fire Nation Sentinels.Counters.PlusOnePlusOne = (absent)
