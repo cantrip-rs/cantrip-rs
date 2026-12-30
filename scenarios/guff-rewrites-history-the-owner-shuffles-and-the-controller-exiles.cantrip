@@ -1,0 +1,70 @@
+# Bot1 controls Bot2's Grizzly Bears with Control Magic and chooses it as its own target: Bot2, the owner, shuffles both
+# creatures into its library, while Bot1, who controlled the Bears, and Bot2, who controlled Memnite, each exile down to
+# a nonland card. Both leave it in exile.
+
+[Shuffles]
+Reverse
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Bot1 Deck]
+Guff Rewrites History
+Control Magic
+Gleemox x7
+Island x2
+Wind Drake
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Memnite
+Mox Emerald
+Mox Jet
+Forest x20
+Hill Giant
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Guff Rewrites History.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+
+[Expect]
+Turn = 3
+Exile = Hill Giant; Wind Drake
+Bot2.Battlefield = Mox Emerald; Mox Jet
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0

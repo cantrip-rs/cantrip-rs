@@ -1,0 +1,86 @@
+# With three players Bot1 needs a target for each: its Memnite, Bot2's Ornithopter and Bot3's Mox Pearl. Not an
+# enchantment, a land, nor a second one of Bot2's, and the first has to be Bot1's own. The owners shuffle them in, then
+# each player who controlled one exiles down to a nonland card: Bot1 finds Shock below a Forest and casts it free, Bot2
+# leaves its Shock in exile and Bot3 casts Serra Angel. The Forest goes to the bottom (CR 608.2g).
+
+[Shuffles]
+Reverse
+Reverse
+Reverse
+
+[Bot1 Deck]
+Guff Rewrites History
+Memnite
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Swamp x20
+Shock
+Forest
+
+[Bot2 Deck]
+Ornithopter
+Bonesplitter
+Holy Strength
+Mox Pearl
+Plains x20
+Shock
+
+[Bot3 Deck]
+Mox Pearl
+Island x20
+Serra Angel
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Guff Rewrites History.Cast
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Holy Strength)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot3.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Serra Angel; Shock; Shock
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot2.Decline
+Bot3.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield.Serra Angel.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Mox Pearl; Plains
+Bot3.Battlefield = Serra Angel
+Exile = Shock
+Bot1.Graveyard = Shock; Guff Rewrites History
+Bot1.Library.Count = 18
