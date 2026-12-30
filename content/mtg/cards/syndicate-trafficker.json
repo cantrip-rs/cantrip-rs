@@ -1,0 +1,8 @@
+{
+  "name": "Syndicate Trafficker",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Aetherborn Rogue",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{1}, Sacrifice an artifact: Put a +1/+1 counter on this creature. It gains indestructible until end of turn."
+}
