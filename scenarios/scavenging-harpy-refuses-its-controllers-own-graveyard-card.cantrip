@@ -1,0 +1,58 @@
+# Scavenging Harpy: its enter trigger exiles target card from an opponent's graveyard. Bot1's own Lightning Bolt in its graveyard is
+# refused, and the Bolt in Bot2's graveyard is the one exiled. Bot2 has two cards in its graveyard (Lightning Bolt on turn 2, Shock
+# on turn 4), so the trigger offers a choice. Mox Ruby's Bolt on turn 1 puts Bot1's own card in its graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Mox Jet
+Scavenging Harpy
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Shock
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Scavenging Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Graveyard = Shock
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Scavenging Harpy.Power = 2
