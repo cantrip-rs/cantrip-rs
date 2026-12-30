@@ -1,0 +1,6 @@
+{
+  "name": "Unnatural Selection",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "{1}: Choose a creature type other than Wall. Target creature becomes that type until end of turn."
+}
