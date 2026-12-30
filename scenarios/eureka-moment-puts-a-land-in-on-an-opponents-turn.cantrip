@@ -1,0 +1,37 @@
+# Eureka Moment puts a land onto the battlefield; Bot1 does not play it. Bot1 has played an Island on turn 1 and casts the spell
+# on Bot2's turn, when it could play no land: the Forest enters. Library 13, 11 after the two cards.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Eureka Moment
+Island
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eureka Moment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Library.Count = 11
+Bot1.Hand = Island; Island

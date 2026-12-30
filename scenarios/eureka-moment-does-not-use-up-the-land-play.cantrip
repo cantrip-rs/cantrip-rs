@@ -1,0 +1,35 @@
+# The land Eureka Moment puts onto the battlefield is not the land played for the turn. Bot1 plays an Island, puts the Forest in
+# with the spell, and after that a second land play is refused; the Forest came in all the same.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Eureka Moment
+Island
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eureka Moment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Mox Jet; Mox Ruby; Forest; Island
+Bot1.Library.Count = 11
