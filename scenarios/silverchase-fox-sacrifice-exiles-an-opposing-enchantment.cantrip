@@ -1,0 +1,46 @@
+# Silverchase Fox's ability costs {1}{W} plus the sacrifice. Moxen cast the Fox on turn one; on turn three Bot1 taps two Plains and sacrifices the Fox to exile Bot2's Authority of the Consuls (an enchantment). The Fox goes to Bot1's graveyard with no persist.
+
+[Bot1 Deck]
+Silverchase Fox
+Mox Pearl
+Mox Sapphire
+Plains x2
+Island x20
+
+[Bot2 Deck]
+Authority of the Consuls
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Silverchase Fox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Silverchase Fox.Activate(Bot2.Battlefield.Authority of the Consuls)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Authority of the Consuls
+Bot2.Battlefield.Authority of the Consuls = (absent)
+Bot1.Battlefield.Silverchase Fox = (absent)
+Bot1.Graveyard = Silverchase Fox
