@@ -1,0 +1,67 @@
+# Enraging Licid: "{R}, {T}: ... becomes an Aura enchantment with enchant creature. Attach it to target creature. You
+# may pay {R} to end this effect." and "Enchanted creature has haste." {W} pays for neither. On turn 3 the Memnite
+# cast that turn attacks; the Ornithopter cast after it can't (CR 302.6, 702.10b). Once {R} is paid in the second
+# main phase Memnite has no haste.
+
+[Bot1 Deck]
+Black Lotus
+Enraging Licid
+Mox Pearl
+Mountain
+Mox Ruby
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Enraging Licid.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Enraging Licid.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Enraging Licid.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Enraging Licid.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Enraging Licid.Types = Enchantment
+? Bot1.Battlefield.Enraging Licid.Subtypes = Aura
+? Bot1.Battlefield.Enraging Licid.AttachedTo = Memnite
+! Bot1.Enraging Licid.Activate(Mana: short)
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Ornithopter > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Enraging Licid.Activate
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.Enraging Licid.Types = Creature
+? Bot1.Battlefield.Enraging Licid.Subtypes = Licid
+? Bot1.Battlefield.Enraging Licid.AttachedTo = (absent)
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Enraging Licid.Tapped = true
+Bot1.Battlefield.Memnite.Keywords = (absent)
