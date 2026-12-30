@@ -1,0 +1,33 @@
+# "Up to one": Bot1 returns none, loses no life, and the Experiment is exiled all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Revival Experiment
+Island x2
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Revival Experiment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Life = 20
+Exile = Revival Experiment
