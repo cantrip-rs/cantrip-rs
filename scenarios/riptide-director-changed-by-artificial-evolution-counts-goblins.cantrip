@@ -1,0 +1,62 @@
+# Artificial Evolution changes "Wizard" to "Goblin" in Riptide Director's text (CR 612.1), its type line included. It counts
+# itself and Goblin Piker, but no longer Apprentice Wizard: two cards. With one Island and Sol Ring on turn 5 its {2}{U}{U}
+# can't be paid; on turn 7 a second Island pays it. Library 13, 10 after the draws of turns 3, 5 and 7, 8 after the ability.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Artificial Evolution
+Riptide Director
+Goblin Piker
+Apprentice Wizard
+Island
+Sol Ring
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Goblin Piker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Apprentice Wizard.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Riptide Director.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Riptide Director; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wizard)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Riptide Director.Activate(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Riptide Director.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 8

@@ -1,0 +1,8 @@
+{
+  "name": "Riptide Director",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{2}{U}{U}, {T}: Draw a card for each Wizard you control."
+}
