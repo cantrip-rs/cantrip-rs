@@ -1,0 +1,39 @@
+# "Whenever this creature deals combat damage to a player": Crosstown Courier attacks on turn 3 and Bot2's Grizzly Bears blocks
+# it, so no combat damage reaches a player and nothing is milled (CR 510.2, 603.2). Both creatures die: the Courier
+# (2/1) and the Bears (2/2) trade, and Bot2's life and library are unchanged.
+
+[Bot1 Deck]
+Black Lotus
+Crosstown Courier
+Island x5
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crosstown Courier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Crosstown Courier > Bot2)
+Bot2.Block(Grizzly Bears > Crosstown Courier)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Graveyard = Crosstown Courier; Black Lotus
