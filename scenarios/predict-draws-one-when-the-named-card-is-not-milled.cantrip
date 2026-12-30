@@ -1,0 +1,48 @@
+# Predict ({1}{U}) is cast on turn 7 at Bot2 and Bot1 names Grizzly Bears, but the card milled from Bot2's library is an Island, so
+# no card with the chosen name is milled and Bot1 draws only one card (CR 201.4, 701.17a). Bot2's graveyard holds four cards: three
+# cleanup discards on turns 2, 4 and 6 (hand eight, down to seven) and the milled Island.
+
+[Bot1 Deck]
+Predict
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Predict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Grizzly Bears)
+
+? Stack.Count = 0
+? Bot2.Graveyard.Count = 4
+? Bot1.Hand.Count = 6
+[Expect]
+Bot2.Graveyard.Count = 4
+Bot1.Hand.Count = 6
+Bot2.Library.Count = 19
