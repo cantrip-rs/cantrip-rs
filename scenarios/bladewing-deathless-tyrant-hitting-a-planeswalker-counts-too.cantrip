@@ -1,0 +1,54 @@
+# Bladewing, Deathless Tyrant: combat damage to a planeswalker sets the ability off as well (CR 120.3c). Bladewing attacks
+# Bot2's Jace Beleren on turn 3 with one creature card in Bot1's graveyard and one in Bot2's, which doesn't count: one token.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Tome Scour
+Bladewing, Deathless Tyrant
+Island
+Memnite
+Island x4
+Tome Scour
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x6
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Island; Island; Island; Island; Grizzly Bears; Black Lotus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bladewing, Deathless Tyrant.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bladewing, Deathless Tyrant > Bot2.Battlefield.Jace Beleren)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot1.Battlefield.Zombie Knight Token.Power = 2
+Bot1.Battlefield.Zombie Knight Token#2 = (absent)
