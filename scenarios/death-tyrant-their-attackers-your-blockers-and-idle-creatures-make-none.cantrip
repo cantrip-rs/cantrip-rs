@@ -1,0 +1,41 @@
+# On Bot2's turn its attacking Memnite and Bot1's blocking Memnite kill each other, and later Bot2's Ornithopter dies
+# outside combat: none is an attacking creature Bot1 controls or a blocking one an opponent does.
+
+[Bot1 Deck]
+Black Lotus x2
+Death Tyrant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Death Tyrant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Memnite > Memnite)
+[T4 Bot2.Main2]
+? Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 4
+Stack.Count = 0
+Bot1.Battlefield.Zombie Token = (absent)
