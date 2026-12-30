@@ -1,0 +1,37 @@
+# Anvil of Bogardan: "Players have no maximum hand size. At the beginning of each player's draw step, that player draws an
+# additional card, then discards a card." Bot2 draws a card more and discards it on turn 2, holds eight cards past the
+# cleanup step, and Bot1 does the same on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Anvil of Bogardan
+Island x5
+Island
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x7
+Swamp
+Mountain
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anvil of Bogardan.Cast
+[T2 Bot2.Draw]
+Bot2.Choose(Mountain)
+[T3 Bot1.Upkeep]
+? Bot2.Hand.Count = 8
+? Bot2.Graveyard = Mountain
+[T3 Bot1.Draw]
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot2.Hand.Swamp.Colors.Count = 0
+Bot1.Graveyard = Swamp; Black Lotus
+Bot1.Hand.Count = 6

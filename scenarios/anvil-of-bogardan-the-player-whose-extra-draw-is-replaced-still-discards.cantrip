@@ -1,0 +1,35 @@
+# Anvil of Bogardan with Notion Thief: Bot2's additional card on turn 2 is drawn by Bot1 instead, and Bot2 discards a card all
+# the same (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Anvil of Bogardan
+Notion Thief
+Island x15
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Anvil of Bogardan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Notion Thief.Cast
+[T2 Bot2.Draw]
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 8
+Bot2.Choose(Mountain)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Mountain

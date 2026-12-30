@@ -1,0 +1,6 @@
+{
+  "name": "Anvil of Bogardan",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Players have no maximum hand size.\nAt the beginning of each player's draw step, that player draws an additional card, then discards a card."
+}
