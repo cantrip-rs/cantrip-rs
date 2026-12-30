@@ -1,0 +1,53 @@
+# Stormtide Leviathan under Turn to Frog loses its abilities in layer 6, but its "all lands are Islands" already applies in layer 4 (CR 613.1, the ruling):
+# Bot2's Forest is still an Island. The attack restriction is gone, so Memnite attacks.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox x2
+Stormtide Leviathan
+Forest
+Forest x12
+
+[Bot2 Deck]
+Gleemox x2
+Forest
+Memnite
+Memnite
+Turn to Frog
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Stormtide Leviathan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Stormtide Leviathan)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Stormtide Leviathan.Keywords = (absent)
+? Bot2.Battlefield.Forest.Subtypes = Forest; Island
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19

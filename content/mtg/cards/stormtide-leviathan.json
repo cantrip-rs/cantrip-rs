@@ -1,0 +1,11 @@
+{
+  "name": "Stormtide Leviathan",
+  "manaCost": "{5}{U}{U}{U}",
+  "type": "Creature — Leviathan",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nAll lands are Islands in addition to their other types.\nCreatures without flying or islandwalk can't attack.",
+  "keywords": [
+    "Islandwalk"
+  ]
+}
