@@ -682,6 +682,20 @@ pub fn attack_limits(cx: &Cx, targets: &[Target]) -> Vec<(Target, u32)> {
         .collect()
 }
 
+/// The choices of a type `player` makes of what they untap in their untap step (CR 502.3, `CardDef::untap_choices`), one for each
+/// such rule of a permanent or an emblem that applies to them, in battlefield order, with the text whose rule each is.
+pub fn untap_choices(cx: &Cx, player: PlayerId) -> Vec<(RuleText, &'static UntapChoice)> {
+    let mut choices = Vec::new();
+    for t in sources_and_emblems(cx, &[RuleList::UntapChoices]) {
+        for (k, choice) in t.def.untap_choices.iter().enumerate() {
+            if (choice.applies)(cx, &t.asker(cx, RuleList::UntapChoices, k), player) {
+                choices.push((t, choice));
+            }
+        }
+    }
+    choices
+}
+
 /// Whether a static ability of a permanent on the battlefield says the "legend rule" doesn't apply to `legend` (CR 704.5j,
 /// `CardDef::legend_rule_exempt`: Mirror Gallery), while that permanent has its abilities (CR 613.1f): once it leaves, the
 /// rule applies the next time state-based actions are checked (Mirror Gallery's ruling). Asked only of a legendary

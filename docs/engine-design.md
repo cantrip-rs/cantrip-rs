@@ -468,6 +468,10 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   another permanent gives (Urban Burgeoning's "enchanted land has ...") `Keyword::UntapsInOthersUntapSteps`, a layer-6 grant.
   "Can't become untapped" is `CardDef::cant_become_untapped` (Frozen in Ice): the same kind of rule, but it holds in every untap, an
   effect's and a stun counter's too (`ops::untap`, CR 101.2, 122.1d).
+  "Each player chooses [types] during their untap step. That player can untap only permanents of the chosen type this step" is
+  `CardDef::untap_choices` (Storage Matrix): `untap_limits::chosen_types` asks the active player once for each such rule before
+  it is determined what untaps (CR 502.3), and a permanent without each type chosen is then no permanent that could untap: it is not
+  asked about ("you may choose not to untap"), and no limit on how many untap counts it. A player with nothing tapped is not asked.
   Untapping is one planned simultaneous instruction (`Game::untap_together`, CR 502.3, 701.26b, 603.2c): every
   prohibition and replacement is decided before anything changes; all status/counter changes happen before
   durations and control settle. Each permanent's untap is a `Proposal::Untap` (`ReplacementKind::Untap`), naming the

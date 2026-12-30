@@ -4578,6 +4578,19 @@ pub struct UntapLimit {
     pub amount: u32,
 }
 
+/// "Each player chooses [one of `types`] during their untap step. That player can untap only permanents of the chosen type this
+/// step" (CR 502.3): the active player `applies` holds for chooses as they determine what will untap, before anything does, and a
+/// permanent of theirs that hasn't the type is not among it - nor is a stun counter of it removed, for it would not become
+/// untapped. One rule of the same determination as `UntapLimit` and `UntapBan`, so both hold beside it; several such rules are a
+/// choice each, and a permanent has to be of every type chosen. Another player's permanents, which an effect untaps in this step
+/// (`CardDef::untap_in_others_untap_steps`), are not that player's to untap. The first of the card's `labels` name `types`, in
+/// their order. Storage Matrix prints it.
+#[derive(Clone, Copy, Debug)]
+pub struct UntapChoice {
+    pub applies: fn(&dyn Query, &Asker, PlayerId) -> bool,
+    pub types: &'static [CardType],
+}
+
 /// A static ability that skips a step for the players it names (CR 500.11, 614.10):
 /// Stasis skips every untap step; Necropotence skips its controller's draw step.
 /// The supported steps are Untap, Upkeep and Draw. No step begins, so neither
@@ -5653,6 +5666,8 @@ pub struct CardDef {
     pub untap_bans: &'static [UntapBan],
     /// Simultaneous untap limits while this permanent has its abilities. See `UntapLimit`.
     pub untap_limits: &'static [UntapLimit],
+    /// Choices of what kind of permanent a player untaps, while this permanent has its abilities. See `UntapChoice`.
+    pub untap_choices: &'static [UntapChoice],
     /// Steps skipped while this permanent has its abilities. See `SkipStep`.
     pub skip_steps: &'static [SkipStep],
     /// Its static abilities that say permanents can't phase in (CR 702.26a, 101.2), while it is on the battlefield with
@@ -5978,6 +5993,7 @@ impl CardDef {
         transform_bans: &[],
         untap_bans: &[],
         untap_limits: &[],
+        untap_choices: &[],
         skip_steps: &[],
         phase_in_bans: &[],
         cant_become_untapped: &[],
@@ -6457,6 +6473,7 @@ rule_lists! {
         SpellAlternatives => |d| d.spell_alternatives.len(),
         ExhaustAsThoughUnactivated => |d| usize::from(d.exhaust_as_though_unactivated),
         CastLimit => |d| usize::from(d.cast_limit > 0),
+        UntapChoices => |d| d.untap_choices.len(),
     }
     asked {
         CauseRules => |d| d.cause_rules.len(),

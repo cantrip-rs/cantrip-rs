@@ -1201,6 +1201,9 @@ type UntapsInOthers = crate::static_rules::RuleText;
 /// What `active` has untap in their untap step (`untap_step`), and the permanents with a rule that untaps other players' permanents then.
 fn untapping_now(cx: &mut Cx, active: PlayerId) -> R<(Vec<ObjectId>, Vec<UntapsInOthers>)> {
     let mut untapping = Vec::new();
+    // "Can untap only permanents of the chosen type" (`UntapChoice`): chosen first, so that nothing else is asked of a permanent
+    // that stays tapped.
+    let types = crate::untap_limits::chosen_types(cx, active)?;
     // The permanents with an ability that untaps permanents during this untap step, the active player's too (what the rule is
     // true of is asked only of the other players' permanents, in `untap_all`): a table lookup per permanent, and nothing more in a game without one.
     let mut others: Vec<UntapsInOthers> = Vec::new();
@@ -1220,6 +1223,7 @@ fn untapping_now(cx: &mut Cx, active: PlayerId) -> R<(Vec<ObjectId>, Vec<UntapsI
             || cx.chars(id).has(Keyword::DoesNotUntap)
             || crate::static_rules::untap_banned(cx, cx.cards(), id)
             || crate::static_rules::untap_step_skips(cx, cx.cards(), id, active)
+            || !types.is_empty() && !types.iter().all(|&t| cx.chars(id).is(t))
         {
             continue;
         }
@@ -1267,7 +1271,8 @@ fn draws_with_the_step(cx: &mut Cx, active: PlayerId) {
 
 /// CR 502.3: the active player's permanents untap, all at once. Except an exerted one, for the untap step it sits out
 /// (CR 701.43a), and one that doesn't untap during its controller's untap step (CR 502.3: its own `Keyword::DoesNotUntap`,
-/// another permanent's `CardDef::untap_bans`, or a resolved effect's, `static_rules::untap_step_skips`); and an effect that
+/// another permanent's `CardDef::untap_bans`, or a resolved effect's, `static_rules::untap_step_skips`), nor one of another type
+/// than the player chose where a rule has them choose one (`CardDef::untap_choices`); and an effect that
 /// replaces the untap of one that would untap does what it says instead - a stun counter's (CR 122.1d), Freyalise's Winds'
 /// (CR 614.1a) - in the untap step's own untap (`ops::untap_together_in`). With them, the other players' permanents that a static ability of
 /// a permanent untaps "during each other player's untap step" (`CardDef::untap_in_others_untap_steps`), or that were given that

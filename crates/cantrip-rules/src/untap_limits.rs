@@ -1,4 +1,4 @@
-//! Limits on the one simultaneous untap of the active player (CR 502.3).
+//! Limits on the one simultaneous untap of the active player, and the types that player chooses for it (CR 502.3).
 use cantrip_api::*;
 use crate::{Cx, R};
 
@@ -48,6 +48,27 @@ fn allowed(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     result
 }
 const LIMITS: &[Part] = &[cantrip_api::select::part(&(allowed as SelectFn), 0, "within each active untap limit")];
+
+/// The types `player` chooses to untap by the rules that have them choose one (`UntapChoice`), asked before anything is
+/// determined to untap: only a permanent of every one of them does. Not asked of a player with nothing tapped, whose choice
+/// could make no difference.
+pub(crate) fn chosen_types(cx: &mut Cx, player: PlayerId) -> R<Vec<CardType>> {
+    let choices = crate::static_rules::untap_choices(cx, player);
+    if choices.is_empty() || !cx.s().battlefield().iter().any(|&id| cx.s().obj(id).tapped && cx.s().obj(id).controller == player) {
+        return Ok(Vec::new());
+    }
+    let mut chosen = Vec::with_capacity(choices.len());
+    for (text, choice) in choices {
+        let eligible: Vec<u8> = (0..choice.types.len() as u8).collect();
+        let modes = eligible.iter().map(|&i| Label::Option(text.card, i)).collect();
+        let ask = RequestKind::ChooseModes { source: text.id, modes, eligible, count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
+        match cx.ask_rule(player, ask)? {
+            Some(Answer::Modes(picked)) => chosen.extend(picked.first().map(|&i| choice.types[usize::from(i)])),
+            _ => break,
+        }
+    }
+    Ok(chosen)
+}
 
 /// `untapping` cut to what the limits allow, as `player` chooses.
 pub(crate) fn restrict(cx: &mut Cx, player: PlayerId, untapping: &mut Vec<ObjectId>) -> R<()> {
