@@ -1,0 +1,55 @@
+# Bot1 turns Memnite from itself to its own Gideon of the Trials, which loses a loyalty counter.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Concordant Crossroads
+Gleemox x7
+Portal Mage
+Gideon of the Trials
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Gideon of the Trials.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Portal Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Gideon of the Trials)
+? Combat.Attackers = Memnite > Gideon of the Trials
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 2

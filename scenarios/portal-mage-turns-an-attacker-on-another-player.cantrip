@@ -1,0 +1,49 @@
+# In the declare attackers step Portal Mage's trigger sends Memnite, which attacks Bot1, at Bot3. Bot2 itself is no choice.
+
+[Bot1 Deck]
+Concordant Crossroads
+Gleemox x4
+Portal Mage
+Island
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Portal Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Bot3)
+? Combat.Attackers = Memnite > Bot3
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot3.Life = 19
