@@ -1,0 +1,48 @@
+# Pendelhaven Elder pumps only 1/1 creatures. Bot1's own Ornithopter (0/2) is not a 1/1, so it stays 0/2 after the Elder's {T}.
+# Bot2's Memnite (1/1) is not Bot1's creature ("you control"), so it stays 1/1. The Elder itself (1/1) becomes 2/3.
+
+[Bot1 Deck]
+Pendelhaven Elder
+Ornithopter
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Pendelhaven Elder.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Pendelhaven Elder.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Pendelhaven Elder.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Pendelhaven Elder.Power = 2

@@ -1,0 +1,57 @@
+# Pendelhaven Elder's {T} gives +1/+2 to each 1/1 creature its controller has: Child of Thorns, Memnite and the Elder itself are 1/1s and
+# become 2/3. Bot1's Ornithopter (0/2) is not a 1/1 and is untouched. Everything returns to 1/1 on the next turn.
+
+[Bot1 Deck]
+Child of Thorns
+Pendelhaven Elder
+Memnite
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Child of Thorns.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Pendelhaven Elder.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Pendelhaven Elder.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Child of Thorns.Power = 2
+? Bot1.Battlefield.Child of Thorns.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Child of Thorns.Power = 1
+
+[Expect]
+Bot1.Battlefield.Child of Thorns.Power = 1
+Bot1.Battlefield.Pendelhaven Elder.Toughness = 1
+Bot1.Battlefield.Memnite.Toughness = 1
