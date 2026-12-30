@@ -1,0 +1,42 @@
+# Tokens are permanents their creator owns: Servo Schematic and its Servo are two, so two cards are revealed and both enter. The token
+# itself ceases to exist in the library. (Reverse keeps the Schematic at the bottom.)
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Warp World
+Servo Schematic
+Island
+Grizzly Bears x14
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Servo Schematic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Warp World.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 13
+Bot1.Battlefield = Grizzly Bears; Grizzly Bears
