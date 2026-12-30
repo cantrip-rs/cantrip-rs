@@ -1,0 +1,41 @@
+# Mossdog's trigger puts its counter on Mossdog only. Bot1 also controls a Memnite (0-mana artifact creature) that gets no counter
+# when Bot2's Giant Growth targets Mossdog on Bot2's turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mossdog
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mossdog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Mossdog)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mossdog.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Power = 1

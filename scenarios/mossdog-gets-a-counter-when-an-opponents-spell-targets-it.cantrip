@@ -1,0 +1,37 @@
+# Mossdog {G} 1/1: "Whenever this creature becomes the target of a spell or ability an opponent controls, put a +1/+1 counter on this
+# creature." Turn 1: Bot1 casts Mossdog with its Mox Emerald. Turn 2: Bot2's own Giant Growth targets it, so the trigger puts one counter
+# on it, and then Giant Growth makes it 2/2 + 3/3 = 5/5 until end of turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mossdog
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mossdog.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Mossdog)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mossdog.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mossdog.Power = 5
