@@ -1,0 +1,42 @@
+# Forestwalk asks for a Forest of the defending player: Bot2 controls only a Mountain (the Forest is Bot1's), so Raging Goblin may
+# block Llanowar Elves, and the two 1/1s trade.
+
+[Bot1 Deck]
+Black Lotus
+Eladamri, Lord of Leaves
+Llanowar Elves
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Eladamri, Lord of Leaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot2.Block(Raging Goblin > Llanowar Elves)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot2.Graveyard = Raging Goblin

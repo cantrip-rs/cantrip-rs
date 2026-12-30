@@ -1,0 +1,37 @@
+# Shroud is not hexproof: Bot1's own Lightning Bolt can't target Bot1's Llanowar Elves. Eladamri is not an "other" Elf, so the
+# Bolt may target Eladamri; once Eladamri is dead, Llanowar Elves has neither keyword.
+
+[Bot1 Deck]
+Black Lotus
+Eladamri, Lord of Leaves
+Llanowar Elves
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Eladamri, Lord of Leaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot1.Hand.Lightning Bolt.Cast(Eladamri, Lord of Leaves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Graveyard.Count = 3
