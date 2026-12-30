@@ -8156,12 +8156,13 @@ pub fn may_put_a_plus_one_counter_on_target(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
-/// "Destroy each nonland permanent with mana value equal to the number of charge counters on this [permanent]" (CR 608.2h,
+/// "Destroy each nonland permanent with mana value equal to the number of [kind] counters on this [permanent]" (CR 608.2h,
 /// 701.8a, 202.3): the counters are those the source has, or had as it last existed when it was sacrificed as a cost; every
 /// nonland permanent with that mana value (a token that copies nothing has 0, CR 202.3b) is destroyed together, and a land is
-/// none even if it is a creature. Engineered Explosives and Blast Zone print it.
-pub fn destroy_each_nonland_permanent_with_mana_value_of_charge_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let counters = g.obj(item.object).counters(CounterKind::Charge).max(0) as u32;
+/// none even if it is a creature. `KIND` is the counter's place in `CounterKind::ALL`. Engineered Explosives and Blast Zone
+/// (charge) and The Filigree Sylex (oil) print it.
+pub fn destroy_each_nonland_permanent_with_mana_value_of_counters<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::ALL[KIND]).max(0) as u32;
     let doomed: Vec<ObjectId> = g
         .state()
         .battlefield()
