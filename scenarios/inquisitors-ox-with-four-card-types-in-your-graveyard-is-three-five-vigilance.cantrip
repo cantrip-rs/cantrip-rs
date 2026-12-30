@@ -1,0 +1,50 @@
+# Inquisitor's Ox's delirium (CR 207.2c): Black Lotus pays for a Wheel of Fortune; Bot1's graveyard gets artifact, sorcery and land cards (Ornithopter is an artifact creature), four types. The Ox is cast on turn 7 for {3}{W}: 2/5 printed, +1/+0 and vigilance: 3/5 vigilance.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Forest
+Plains
+Inquisitor's Ox
+Forest
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Inquisitor's Ox.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Inquisitor's Ox.Power = 3
+Bot1.Battlefield.Inquisitor's Ox.Toughness = 5
+Bot1.Battlefield.Inquisitor's Ox.Keywords = Vigilance
+Bot1.Graveyard.Count = 6
