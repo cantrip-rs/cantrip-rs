@@ -1,0 +1,52 @@
+# Loyal Guardian: "Lieutenant — At the beginning of combat on your turn, if you control your commander, put a +1/+1 counter on
+# each creature you control." Turn 1 Bot1 plays a Forest and casts its commander Llanowar Elves from the command zone. Turn 3
+# Bot1 casts Loyal Guardian for five (Black Lotus in green, Mox Emerald, a Forest). As combat begins the commander is on the
+# battlefield, so the ability puts a counter on each creature Bot1 controls: the Guardian and Llanowar Elves each get one
+# (CR 603.4, 903.3d, 122.1).
+
+[Format]
+Commander
+[Bot1 Commander]
+Llanowar Elves
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Forest
+Loyal Guardian
+Forest
+Forest
+Forest
+Island x36
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Command.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Loyal Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Loyal Guardian.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Loyal Guardian.Keywords = Trample
