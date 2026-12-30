@@ -1,0 +1,60 @@
+# On turn 3 Bot1 draws Divination, pays {1} and taps Bot2's Memnite. Divination draws two cards: two triggers, each paid for on its own.
+# With the first Bot1 untaps Memnite, with the second it targets Memnite and does nothing ("may").
+
+[Bot1 Deck]
+Gleemox x6
+Tolarian Kraken
+Divination
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Tolarian Kraken.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Draw]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.PayCost
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Memnite.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Tolarian Kraken; Tolarian Kraken)
+? Stack.Count = 2
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.PayCost
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Modes(Untap)
+? Bot2.Battlefield.Memnite.Tapped = false
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.PayCost
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Modes(Do nothing)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Hand.Count = 2
