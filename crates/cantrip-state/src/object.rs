@@ -2745,6 +2745,12 @@ pub enum EffectKind {
     /// entered under, by its own "enter as a copy of [...] until end of turn" (CR 614.1c, Cursed Mirror), so the abilities it
     /// has by it are those it entered with (`GameState::copied_by`).
     RestoreCopy { prior: Option<Copiable>, entered: bool },
+    /// "Enchanted creature is a copy of the chosen creature" (CR 613.2a, 707.2; Metamorphic Alteration), kept on the Aura, the `affected`
+    /// object: whatever it is attached to has the copiable values `values`, fixed as the choice was made, from the moment it is
+    /// attached for as long as `lasts` holds of the copy effect (`RestoreCopy`) that gives them. The core makes that effect wherever
+    /// `lasts` holds and there is none (`ops::attached_copies`): as the Aura enters, is moved, or phases in. It itself lasts as long
+    /// as the Aura is the object it is.
+    AttachedIsCopy { values: Copiable, lasts: Duration },
     /// A text-changing effect (CR 612, layer 3): every instance of `from` in the object's rules text and type line is
     /// `to` (Trait Doctoring, Artificial Evolution). Card code reads its words through `Query::words`; the layers change
     /// the type line.

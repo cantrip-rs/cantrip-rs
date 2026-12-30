@@ -2,7 +2,7 @@
 //! procedure, each writes through the journal, and each announces what it did.
 
 use cantrip_api::*;
-use cantrip_state::{ChoiceRecord, Choices, Entered, Kept, PendingTrigger, TokenFaces};
+use cantrip_state::{ChoiceRecord, Choices, ContinuousEffect, Entered, Kept, PendingTrigger, TokenFaces};
 
 use crate::layers::{self, live};
 use crate::takeback::{self, Rule};
@@ -2840,6 +2840,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         emblem: _,
         becomes_day: _,
         copied: _,
+        attached_is_copy,
         // What "enters with X counters" read, and the X a spell's permanent keeps.
         x,
         // Parts of its entry that have had their effect by now, on `counters` or on where it goes, or are still to have it.
@@ -2924,6 +2925,12 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     }
     if let Some(made) = entering.copied.filter(|made| made.also.until_end_of_turn) {
         entered_as_copy_this_turn(cx, id, made.beneath);
+    }
+    // What it is attached to is a copy from here on: the effect that says so begins as the board is settled (`attached_copies`).
+    if let Some((values, lasts)) = attached_is_copy {
+        let timestamp = cx.st().timestamp();
+        let kind = EffectKind::AttachedIsCopy { values, lasts };
+        cx.st().effect_push(ContinuousEffect { source: id, controller, timestamp, affected: id, kind, duration: Duration::Indefinite, words: Words::NONE });
     }
     // The counters it enters with are put on it by its controller, or by the player the effect giving them names (CR 122.6a,
     // 614.1c), announced after its move.
@@ -8806,6 +8813,7 @@ pub fn settle_lasting_and_control(cx: &mut Cx) -> bool {
 /// leaving's record-only `settle_control_recorded`, `leave_game`).
 fn lasting_and_control_rounds(cx: &mut Cx, mut control: impl FnMut(&mut Cx) -> bool) -> bool {
     let mut changed = end_departed_sources(cx);
+    changed |= attached_copies(cx);
     // Each round that goes on ended an effect; there are no more rounds than effects, and one to see nothing more changes.
     for _ in 0..=cx.s().effects.len() {
         let lasting = cx.s().effects.iter().any(|e| conditional(e.duration));
@@ -8822,6 +8830,25 @@ fn lasting_and_control_rounds(cx: &mut Cx, mut control: impl FnMut(&mut Cx) -> b
     crate::world::sync(cx);
     crate::given::sync(cx);
     changed
+}
+
+/// "Enchanted creature is a copy of the chosen creature" (CR 613.2a, `EffectKind::AttachedIsCopy`): begins the copy effect on what each
+/// such Aura is attached to, wherever it should be a copy and is not one by that Aura already. The effect ends as any other "for as
+/// long as" effect does (`end_lapsed_conditions`). Whether any began.
+fn attached_copies(cx: &mut Cx) -> bool {
+    let mut began = false;
+    for at in 0..cx.s().effects.len() {
+        let kept = cx.s().effects[at];
+        let EffectKind::AttachedIsCopy { values, lasts } = kept.kind else { continue };
+        let Some(host) = cx.attached_to(kept.affected) else { continue };
+        let copies = |e: &ContinuousEffect| e.source == kept.affected && e.affected == host && matches!(e.kind, EffectKind::RestoreCopy { .. });
+        if !cx.s().effects.iter().any(copies) {
+            let effects_before = cx.s().effects.len();
+            become_copy(cx, kept.affected, host, values, lasts);
+            began |= cx.s().effects.len() > effects_before;
+        }
+    }
+    began
 }
 
 /// Runs `f` as one instruction (CR 608.2c): what continuous effects say of control and "for as long as" durations is

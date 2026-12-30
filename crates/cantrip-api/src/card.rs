@@ -140,6 +140,10 @@ pub struct Entering {
     /// The object chosen as it enters (CR 614.12a, 607.2d): Dauntless Bodyguard's "another creature you control"
     /// (`cantrip_mechanics::choose::object_as_enters`).
     pub chosen_object: Option<ObjectId>,
+    /// "As this Aura enters, choose a creature. Enchanted creature is a copy of the chosen creature" (CR 614.12a, 613.2a): the copiable
+    /// values of what was chosen, fixed as it is chosen, and for how long what the Aura is attached to has them
+    /// (`EffectKind::AttachedIsCopy`, which the permanent keeps). Metamorphic Alteration.
+    pub attached_is_copy: Option<(Copiable, Duration)>,
     /// "As this permanent enters, you get an emblem with ..." (CR 614.12, 114.2): the emblem its controller gets as it arrives
     /// (`cantrip_mechanics::tokens::emblem_as_enters`), under the player it enters under, naming the permanent as the new
     /// object it is by then (CR 400.7; `Query::made_by`). Made by the engine as it arrives, so an entry sent elsewhere makes
@@ -229,6 +233,7 @@ impl Entering {
             chosen_option: None,
             chosen_number: None,
             chosen_object: None,
+            attached_is_copy: None,
             emblem: None,
             becomes_day: false,
             attach: None,
