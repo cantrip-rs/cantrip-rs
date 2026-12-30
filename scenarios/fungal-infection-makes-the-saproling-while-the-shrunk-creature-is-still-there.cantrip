@@ -1,0 +1,59 @@
+# Fungal Infection: "Target creature gets -1/-1 until end of turn. Create a 1/1 green Saproling creature token." Aimed at Bot1's own
+# Essence Warden (1/1), the Warden is still there as the Saproling enters, so Bot1 gains 1 life, and then dies (the ruling, CR
+# 704.3). Aimed at Grizzly Bears on turn 3, it makes it 1/1 until that turn ends.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Essence Warden
+Fungal Infection x2
+Swamp x2
+Swamp x10
+
+[Bot2 Deck]
+Mox Emerald x2
+Grizzly Bears
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Essence Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fungal Infection.Cast(Bot1.Battlefield.Essence Warden)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot1.Battlefield.Essence Warden = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fungal Infection.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Saproling Token#1.Colors = Green
+Bot1.Battlefield.Saproling Token#2.Power = 1
