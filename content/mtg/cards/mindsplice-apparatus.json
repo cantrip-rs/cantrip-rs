@@ -1,0 +1,9 @@
+{
+  "name": "Mindsplice Apparatus",
+  "manaCost": "{3}{U}",
+  "type": "Artifact",
+  "oracleText": "Flash\nAt the beginning of your upkeep, put an oil counter on this artifact.\nInstant and sorcery spells you cast cost {1} less to cast for each oil counter on this artifact.",
+  "keywords": [
+    "Flash"
+  ]
+}

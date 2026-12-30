@@ -1,0 +1,69 @@
+# CR 702.8a, 601.2f, 118.7a. Mindsplice Apparatus is cast at instant speed on Bot2's turn and gets an oil counter in each of
+# Bot1's upkeeps. With one counter Divination ({2}{U}) costs {1}{U}, with two it costs {U}, and with three it still needs {U}.
+# Howling Mine ({2}) is no instant or sorcery and costs as printed, and so does Bot2's Divination.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Mindsplice Apparatus
+Divination
+Divination
+Divination
+Howling Mine
+Island
+Island
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Island
+Divination
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mindsplice Apparatus.Cast
+? Turn = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mindsplice Apparatus.Counters.Oil = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mindsplice Apparatus.Counters.Oil = 1
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Hand.Divination.Cast(Mana: short)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mindsplice Apparatus.Counters.Oil = 2
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot1.Battlefield.Island#2.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Mindsplice Apparatus.Counters.Oil = 3
+! Bot1.Hand.Howling Mine.Cast(Mana: short)
+! Bot1.Hand.Divination.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Mindsplice Apparatus.Counters.Oil = 3
