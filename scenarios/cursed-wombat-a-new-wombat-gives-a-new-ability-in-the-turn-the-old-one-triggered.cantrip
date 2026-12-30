@@ -1,0 +1,64 @@
+# Cursed Wombat: the ability a new Wombat gives is not the one the old Wombat gave (the 2024-06-07 ruling), so "only once each turn" starts anew.
+# Memnite gets an extra counter from the first Wombat's ability (two), Murder kills that Wombat, and with the second Wombat out
+# Battlegrowth triggers the new ability (four). A third Battlegrowth in the same turn gives no extra counter (five).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Cursed Wombat x2
+Memnite
+Battlegrowth x3
+Murder
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Cursed Wombat.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Cursed Wombat; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cursed Wombat.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 4
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 5

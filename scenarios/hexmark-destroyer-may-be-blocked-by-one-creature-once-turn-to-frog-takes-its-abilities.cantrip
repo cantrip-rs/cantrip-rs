@@ -1,0 +1,45 @@
+# Hexmark Destroyer: the restriction is an ability of the Destroyer, so it is gone once Turn to Frog has it lose all abilities (CR 613.1f).
+# On turn 3 Bot2's one Ornithopter blocks it (CR 509.1b), and no damage reaches Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Hexmark Destroyer
+Turn to Frog
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Hexmark Destroyer.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Turn to Frog.Cast(Bot1.Battlefield.Hexmark Destroyer; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hexmark Destroyer.Keywords = (absent)
+Bot1.Attack(Hexmark Destroyer > Bot2)
+Bot2.Block(Ornithopter > Hexmark Destroyer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1
