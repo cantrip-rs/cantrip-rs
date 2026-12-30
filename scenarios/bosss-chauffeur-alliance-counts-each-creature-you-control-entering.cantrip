@@ -1,0 +1,67 @@
+# Boss's Chauffeur has alliance (CR 603.2): each other creature you control that enters puts a +1/+1 counter on it. It enters as a 2/2
+# (one Memnite of Bot1's). On turn 3 Bot1 casts a second Memnite: Chauffeur becomes a 3/3. On turn 4 Bot2's Memnite enters: Bot2's
+# creature is not one of yours, so Chauffeur stays 3/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Memnite
+Plains
+Boss's Chauffeur
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boss's Chauffeur.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boss's Chauffeur.Power = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boss's Chauffeur.Power = 3
+? Bot1.Battlefield.Boss's Chauffeur.Counters.PlusOnePlusOne = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Boss's Chauffeur.Power = 3
+? Bot1.Battlefield.Boss's Chauffeur.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Boss's Chauffeur.Counters.PlusOnePlusOne = 3

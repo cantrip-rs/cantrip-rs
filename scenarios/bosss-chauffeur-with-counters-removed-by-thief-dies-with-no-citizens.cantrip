@@ -1,0 +1,67 @@
+# Boss's Chauffeur (0/0 with a counter it enters with: one plus no other creatures) has zero +1/+1 counters after Thief of Blood enters on
+# turn 3: Thief removes all counters from all permanents as it enters (CR 614.1c), so the Chauffeur is a 0/0 and dies (CR 704.5f). It had no
+# counters as it last was on the battlefield (CR 603.10a), so its death trigger makes no Citizen: the battlefield holds the four Moxen, two
+# Swamps and Thief of Blood, seven permanents, and Thief enters as a 2/2 (one +1/+1 counter, taken from the Chauffeur).
+# Turn 1: four Moxen and Swamp pay {4}{W} for the Chauffeur. Turn 3: Thief of Blood is drawn; Swamp and the Moxen pay {4}{B}{B}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Boss's Chauffeur
+Swamp
+Swamp
+Thief of Blood
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Boss's Chauffeur.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boss's Chauffeur.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Thief of Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thief of Blood.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Boss's Chauffeur
+Bot1.Battlefield.Thief of Blood.Power = 2
+Bot1.Battlefield.Thief of Blood.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Count = 7
