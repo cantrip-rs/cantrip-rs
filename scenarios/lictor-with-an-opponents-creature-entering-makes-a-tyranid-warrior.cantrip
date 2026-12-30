@@ -1,0 +1,47 @@
+# Lictor: "When this creature enters, if a creature entered the battlefield under an opponent's control this turn, create a 3/3
+# green Tyranid Warrior creature token with trample." Bot2's Memnite entered this turn and has been destroyed since, which
+# changes nothing (CR 603.4). Lictor has flash.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Lictor
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lictor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+
+[Expect]
+Bot1.Battlefield.Tyranid Warrior Token.Power = 3
+Bot1.Battlefield.Tyranid Warrior Token.Toughness = 3
+Bot1.Battlefield.Tyranid Warrior Token.Colors = Green
+Bot1.Battlefield.Tyranid Warrior Token.Keywords = Trample
+Bot1.Battlefield.Tyranid Warrior Token.Subtypes = Tyranid; Warrior

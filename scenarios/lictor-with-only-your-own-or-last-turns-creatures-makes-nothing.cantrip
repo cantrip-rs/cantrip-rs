@@ -1,0 +1,31 @@
+# Lictor: Bot2's Memnite entered on turn 2, and on turn 3 only Bot1's own Ornithopter has, so the intervening "if" is false as
+# Lictor enters and nothing triggers (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ornithopter
+Lictor
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lictor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lictor.Power = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Lictor; Mox Emerald; Ornithopter
