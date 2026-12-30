@@ -1,0 +1,6 @@
+{
+  "name": "Rolling Spoil",
+  "manaCost": "{2}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. If {B} was spent to cast this spell, all creatures get -1/-1 until end of turn."
+}

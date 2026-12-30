@@ -1,0 +1,51 @@
+# Rolling Spoil, paid with Mox Jet's black mana, destroys Bot2's Forest and gives every creature -1/-1 until end of turn, so Bot1's Llanowar Elves dies and Bot2's Ornithopter becomes -1 power (Oracle text, CR 608.2b).
+[Bot1 Deck]
+Rolling Spoil
+Llanowar Elves
+Mox Jet
+Mox Ruby
+Forest
+Forest
+Swamp
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Forest
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rolling Spoil.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Forest
+Bot2.Battlefield.Ornithopter.Power = -1
+Bot1.Graveyard.Count = 2
