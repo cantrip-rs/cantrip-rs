@@ -1,0 +1,55 @@
+# "At the beginning of your end step, if this creature is equipped, transform it." Bonesplitter is attached as the ability
+# triggers, and Bot2 destroys it with Disenchant in response. The condition is checked again as the ability resolves (CR 603.4),
+# so the Missionaries stay as they are. With no Equipment on turn 1 nothing triggers.
+
+[Bot1 Deck]
+Gleemox x5
+Avacynian Missionaries
+Bonesplitter
+Mountain x25
+
+[Bot2 Deck]
+Gleemox x2
+Disenchant
+Island x4
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Hand.Avacynian Missionaries.Cast
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Bonesplitter.Activate(Avacynian Missionaries)
+[T3 Bot1.End]
+? Bot1.Battlefield.Avacynian Missionaries.Power = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Bonesplitter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Avacynian Missionaries.Power = 3
+Bot1.Graveyard = Bonesplitter

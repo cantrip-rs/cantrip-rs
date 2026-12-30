@@ -1,0 +1,55 @@
+# Bot2 exiles Lunarch Inquisitors with Swords to Plowshares while their ability is on the stack. "Until this creature leaves the
+# battlefield" is already over, so the Memnite is not exiled (CR 610.3b).
+
+[Bot1 Deck]
+Gleemox x5
+Avacynian Missionaries
+Bonesplitter
+Mountain x25
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Ornithopter
+Swords to Plowshares
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Hand.Avacynian Missionaries.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Bonesplitter.Activate(Avacynian Missionaries)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Lunarch Inquisitors)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 26
+? Stack.Count = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Exile = Avacynian Missionaries
+Bot2.Battlefield.Memnite.Power = 1
