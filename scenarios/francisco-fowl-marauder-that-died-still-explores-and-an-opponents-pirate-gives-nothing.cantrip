@@ -1,0 +1,61 @@
+# Bot2's Siren Stormtamer damages Bot1 on turn 4 and triggers nothing. On turn 5 Bot1's Stormtamer damages Bot2, and Shock kills Francisco in response to its trigger: it still explores
+# (CR 701.44c), so the Island revealed goes to Bot1's hand.
+
+[Bot1 Deck]
+Gleemox x3
+Francisco, Fowl Marauder
+Siren Stormtamer
+Plains
+Plains
+Plains
+Plains
+Island
+Plains x15
+
+[Bot2 Deck]
+Gleemox x2
+Siren Stormtamer
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Francisco, Fowl Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Siren Stormtamer.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Siren Stormtamer > Bot1)
+[T4 Bot2.CombatDamage]
+? Bot1.Life = 19
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Siren Stormtamer > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Francisco, Fowl Marauder)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Francisco, Fowl Marauder
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Plains; Plains; Plains; Plains

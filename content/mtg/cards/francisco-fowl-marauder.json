@@ -1,0 +1,11 @@
+{
+  "name": "Francisco, Fowl Marauder",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Creature — Bird Pirate",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\nFrancisco can't block.\nWhenever one or more Pirates you control deal damage to a player, Francisco explores.\nPartner (You can have two commanders if both have partner.)",
+  "keywords": [
+    "Flying"
+  ]
+}
