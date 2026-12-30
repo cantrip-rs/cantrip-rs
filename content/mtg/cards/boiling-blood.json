@@ -1,0 +1,6 @@
+{
+  "name": "Boiling Blood",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature attacks this turn if able.\nDraw a card."
+}
