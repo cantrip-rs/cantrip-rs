@@ -1,0 +1,8 @@
+{
+  "name": "Sydri, Galvanic Genius",
+  "manaCost": "{W}{U}{B}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{U}: Target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value until end of turn.\n{W}{B}: Target artifact creature gains deathtouch and lifelink until end of turn."
+}

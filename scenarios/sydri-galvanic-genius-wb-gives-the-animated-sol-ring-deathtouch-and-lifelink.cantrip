@@ -1,0 +1,72 @@
+# Sydri's second ability: "{W}{B}: Target artifact creature gains deathtouch and lifelink until end of turn." On turn 7 Sydri's {U} first
+# makes Sol Ring a 1/1 artifact creature, then {W}{B} from Plains and Swamp gives it deathtouch and lifelink until end of turn.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Island
+Swamp
+Sydri, Galvanic Genius
+Island
+Island
+Plains
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sydri, Galvanic Genius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sydri, Galvanic Genius.Activate(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sydri, Galvanic Genius.Activate(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Keywords = Deathtouch; Lifelink
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Keywords = Deathtouch; Lifelink
+Bot1.Battlefield.Sol Ring.Power = 1

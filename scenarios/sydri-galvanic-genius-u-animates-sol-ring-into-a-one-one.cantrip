@@ -1,0 +1,67 @@
+# Sydri, Galvanic Genius ({W}{U}{B} 2/2): "{U}: Target noncreature artifact becomes an artifact creature with power and toughness each
+# equal to its mana value until end of turn." Bot1 casts Sol Ring on turn 1 and Sydri on turn 5. On turn 7, Sydri's {U} makes Sol Ring
+# (mana value 1) an artifact creature with power and toughness 1/1 until end of turn.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Island
+Swamp
+Sydri, Galvanic Genius
+Island
+Island
+Plains
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sydri, Galvanic Genius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sydri, Galvanic Genius.Activate(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Power = 1
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Types = Artifact; Creature
+Bot1.Battlefield.Sol Ring.Power = 1
+Bot1.Battlefield.Sol Ring.Toughness = 1
