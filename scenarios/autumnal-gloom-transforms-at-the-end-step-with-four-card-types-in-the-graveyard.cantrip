@@ -1,0 +1,51 @@
+# Autumnal Gloom: "Delirium — At the beginning of your end step, if there are four or more card types among cards in your
+# graveyard, transform this enchantment." Turn 1 Wheel of Fortune discards Bot1's hand: Black Lotus (artifact), Wheel (sorcery),
+# Ornithopter (artifact creature), Plains and Islands (land): four card types. Turn 5 Bot1 casts the Gloom with Forest, Island
+# and Island ({2}{G}); at its end step it transforms into Ancient of the Equinox, a 4/4 (CR 701.27a). Bot2 is all Memnites.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Plains
+Island
+Island
+Autumnal Gloom
+Island x6
+Island x20
+
+[Bot2 Deck]
+Memnite x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Autumnal Gloom.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Autumnal Gloom.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Ancient of the Equinox.Power = 4
+
+[Expect]
+Bot1.Battlefield.Ancient of the Equinox.Power = 4
+Bot1.Battlefield.Ancient of the Equinox.Toughness = 4
+Bot1.Battlefield.Ancient of the Equinox.Tapped = false
+Bot1.Graveyard.Count = 6

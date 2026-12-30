@@ -1,0 +1,47 @@
+# Autumnal Gloom needs four card types: the same Wheel of Fortune turn, but Bot1's hand holds no Ornithopter, so the graveyard
+# holds three types only (Black Lotus: artifact; Wheel: sorcery; Plains and Islands: land). The end-step trigger's condition is
+# false (CR 603.4), so the Gloom stays an enchantment on turn 6 (the transform of CR 701.27a does not happen).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Wheel of Fortune
+Island
+Plains
+Island
+Island
+Autumnal Gloom
+Island x6
+Island x20
+
+[Bot2 Deck]
+Memnite x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Autumnal Gloom.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Autumnal Gloom.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Autumnal Gloom.Tapped = false
+Bot1.Graveyard.Count = 6

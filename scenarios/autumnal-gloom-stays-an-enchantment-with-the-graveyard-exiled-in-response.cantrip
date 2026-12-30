@@ -1,0 +1,45 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). On turn 3
+# Autumnal Gloom's end step ability triggers. In response Bot2 exiles Bot1's graveyard with Tormod's Crypt, and the "if" is
+# asked again as the ability resolves (CR 603.4): the Gloom does not transform.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Emerald
+Mox Jet
+Forest x4
+Mox Pearl
+Autumnal Gloom
+Island x20
+
+[Bot2 Deck]
+Island x7
+Tormod's Crypt
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Autumnal Gloom.Cast
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Autumnal Gloom.Tapped = false
+Bot1.Battlefield.Ancient of the Equinox = (absent)
+Bot1.Graveyard.Count = 0
