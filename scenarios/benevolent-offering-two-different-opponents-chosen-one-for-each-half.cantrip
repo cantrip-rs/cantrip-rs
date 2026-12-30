@@ -1,0 +1,44 @@
+# Three players: Bot2 is chosen for the Spirits and Bot3 for the life (CR 608.2d). Bot1's four creatures, the new
+# Spirits counted, give it 8 life; Bot3's two Memnites give it 4; Bot2 gains nothing though it has three Spirits.
+
+[Bot1 Deck]
+Black Lotus x2
+Benevolent Offering
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benevolent Offering.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.ChoosePlayer(Bot3)
+
+[Expect]
+Bot1.Life = 28
+Bot2.Life = 20
+Bot3.Life = 24
+Bot1.Battlefield.Spirit Token#3.Keywords = Flying
+Bot2.Battlefield.Spirit Token#3.Power = 1
+Bot2.Battlefield.Spirit Token#3.Colors = White
+Bot3.Battlefield.Spirit Token = (absent)
