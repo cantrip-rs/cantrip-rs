@@ -1,0 +1,55 @@
+# Cloakwood Swarmkeeper {G} 1/1: "Gathered Swarm — Whenever one or more tokens you control enter, put a +1/+1 counter on this creature."
+# Turn 1 Bot1 casts Cloakwood Swarmkeeper with a Forest. Turn 3 Bot1 casts Within Range with four Moxes; its enters trigger makes two 1/1
+# Warrior tokens together, one batch, so Swarmkeeper gets one counter, not two: Power 2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Cloakwood Swarmkeeper
+Within Range
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cloakwood Swarmkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Within Range.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Cloakwood Swarmkeeper.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Cloakwood Swarmkeeper.Power = 2
