@@ -1,0 +1,112 @@
+# Cultist of the Absolute: Bot1's commander Isamaru is 5/5 with flying, deathtouch and ward, not Bot2's commander Memnite.
+# Bot1 sacrifices a creature in its upkeep. Bot2 declines to pay 3 life for its Bolt, pays for Control Magic, and then,
+# controlling the commander Bot1 owns, it is Bot2 that sacrifices in Bot2's upkeep while Isamaru stays 5/5, and Bot1's own
+# Swords to Plowshares that ward counters.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Cultist of the Absolute
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Memnite
+Swords to Plowshares
+Plains x16
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Island
+Control Magic
+Black Lotus
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Command.Cultist of the Absolute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Deathtouch; Flying
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Command.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot2.Life = 40
+? Bot2.Graveyard = Lightning Bolt
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Cultist of the Absolute; Isamaru, Hound of Konda; Mox Jet; Mox Pearl
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 37
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 5
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Life = 40
+[T6 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Isamaru, Hound of Konda.Toughness = 5
+Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = Deathtouch; Flying
+Bot2.Graveyard = Ornithopter; Black Lotus; Lightning Bolt
