@@ -1,0 +1,6 @@
+{
+  "name": "Twitch",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "You may tap or untap target artifact, creature, or land.\nDraw a card."
+}
