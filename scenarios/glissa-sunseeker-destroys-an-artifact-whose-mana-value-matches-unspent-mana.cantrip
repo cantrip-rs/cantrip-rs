@@ -1,0 +1,53 @@
+# Glissa Sunseeker's ability destroys Bot2's Mox Pearl, mana value 0, while Bot1 has no unspent mana (Oracle text, CR 608.2b, 605.1).
+[Bot1 Deck]
+Glissa Sunseeker
+Mox Emerald
+Forest
+Forest
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Mox Pearl
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glissa Sunseeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Glissa Sunseeker.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl
