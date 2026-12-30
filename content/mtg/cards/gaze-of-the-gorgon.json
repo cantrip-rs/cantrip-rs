@@ -1,0 +1,6 @@
+{
+  "name": "Gaze of the Gorgon",
+  "manaCost": "{3}{B/G}",
+  "type": "Instant",
+  "oracleText": "({B/G} can be paid with either {B} or {G}.)\nRegenerate target creature. At this turn's next end of combat, destroy all creatures that blocked or were blocked by it this turn."
+}

@@ -1,0 +1,52 @@
+# Gaze of the Gorgon regenerates its target once (CR 701.19a): Memnite is saved from the first Shock and destroyed by the second. Out of
+# combat its delayed trigger has nothing to destroy, and Bot2's Ornithopter stays.
+
+[Bot1 Deck]
+Memnite
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Gaze of the Gorgon
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gaze of the Gorgon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Tapped = false
