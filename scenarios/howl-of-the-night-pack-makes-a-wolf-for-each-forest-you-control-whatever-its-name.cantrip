@@ -1,0 +1,54 @@
+# Howl of the Night Pack, {6}{G}: "Create a 2/2 green Wolf creature token for each Forest you control." (CR 205.3i, the rulings:
+# any land with the subtype, counted on resolution.) Bot1 controls a Forest and a Tropical Island, so it gets two 2/2 green Wolves.
+# Bot2's Forest doesn't count, and Bot1's Island isn't a Forest.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Forest
+Tropical Island
+Howl of the Night Pack
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Tropical Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Howl of the Night Pack.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Wolf Token#1.Power = 2
+Bot1.Battlefield.Wolf Token#2.Toughness = 2
+Bot1.Battlefield.Wolf Token#1.Colors = Green
+Bot1.Battlefield.Wolf Token#3 = (absent)
+Bot2.Battlefield.Wolf Token = (absent)

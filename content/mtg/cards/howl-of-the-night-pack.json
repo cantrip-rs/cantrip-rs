@@ -1,0 +1,6 @@
+{
+  "name": "Howl of the Night Pack",
+  "manaCost": "{6}{G}",
+  "type": "Sorcery",
+  "oracleText": "Create a 2/2 green Wolf creature token for each Forest you control."
+}

@@ -1,0 +1,63 @@
+# Howl of the Night Pack under Magical Hack (CR 612.2): its "Forest" becomes "Island" while it is on the stack, so it counts
+# Bot1's two Islands and not its Forest.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Forest
+Island
+Island
+Howl of the Night Pack
+Magical Hack
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Howl of the Night Pack.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Howl of the Night Pack)
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wolf Token#2.Power = 2
+? Bot1.Battlefield.Wolf Token#3 = (absent)
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Wolf Token#1.Power = 2
