@@ -1,0 +1,42 @@
+# Amoeboid Changeling, a 1/1 for {1}{U}, taps on turn 5 (cast on turn 3, so no summoning sickness) to make Bot1's Memnite lose all creature
+# types until end of turn (CR 613.1d, 514.2): the Memnite has no subtypes on turn 5, and it is a Construct again on Bot2's turn 6.
+# Bot2 has no creature to block it and no way to respond.
+
+[Bot1 Deck]
+Island
+Memnite
+Amoeboid Changeling
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Amoeboid Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Amoeboid Changeling.Activate(Bot1.Battlefield.Memnite; Ability: loses)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Subtypes = (absent)
+? Bot1.Battlefield.Memnite.Types = Artifact; Creature
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Subtypes = Construct
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Construct
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Amoeboid Changeling.Tapped = true
