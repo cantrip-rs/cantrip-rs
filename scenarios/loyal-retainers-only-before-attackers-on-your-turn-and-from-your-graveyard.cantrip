@@ -1,0 +1,58 @@
+# Loyal Retainers: "Activate only during your turn, before attackers are declared" (CR 602.5b). On turn 3 Headliner Scarlett in Bot2's graveyard is
+# refused as the target. Once Memnite attacks, and again on Bot2's turn 4, returning Bot1's own Isamaru is refused; on turn 5 it goes through.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Entomb
+Memnite
+Plains
+Loyal Retainers
+Island x4
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Swamp
+Entomb
+Island x10
+Headliner Scarlett
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Isamaru, Hound of Konda)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Headliner Scarlett)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Loyal Retainers.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Loyal Retainers.Activate(Bot2.Graveyard.Headliner Scarlett)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Loyal Retainers.Activate(Bot1.Graveyard.Isamaru, Hound of Konda)
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Loyal Retainers.Activate(Bot1.Graveyard.Isamaru, Hound of Konda)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Loyal Retainers.Activate(Bot1.Graveyard.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Graveyard = Loyal Retainers; Entomb
+Bot2.Graveyard = Entomb; Headliner Scarlett
