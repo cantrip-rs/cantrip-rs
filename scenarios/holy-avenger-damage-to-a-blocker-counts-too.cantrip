@@ -1,0 +1,37 @@
+# "Deals combat damage", to anything: Memnite damages the blocking Phyrexian Walker, and Pacifism goes onto Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Holy Avenger
+Pacifism
+Island x2
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Holy Avenger.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Holy Avenger.Activate(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pacifism)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Pacifism.AttachedTo = Memnite
+Bot2.Life = 20
