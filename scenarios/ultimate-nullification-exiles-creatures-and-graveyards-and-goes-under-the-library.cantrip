@@ -1,0 +1,88 @@
+# Ultimate Nullification: Bot1 sacrifices its commander Isamaru, who goes to the command zone before the spell resolves. Every creature, the
+# indestructible Darksteel Myr too, and both graveyards are exiled; the spell goes into Bot1's library.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 13; maximum 20
+Bot2: hand 6; maximum 20
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Gleemox x10
+Ultimate Nullification
+Memnite
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Gleemox x4
+Darksteel Myr
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Ultimate Nullification.Cast(Cost: short)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ultimate Nullification.Cast(Sacrifice: Isamaru, Hound of Konda)
+Bot1.Accept
+? Bot1.Command = Isamaru, Hound of Konda
+? Bot1.Library.Count = 9
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Graveyard.Count = 0
+? Bot2.Graveyard.Count = 0
+? Exile = Darksteel Myr; Lightning Bolt; Lightning Bolt; Memnite
+? Bot1.Library.Count = 10
+? Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
+Exile = Darksteel Myr; Lightning Bolt; Lightning Bolt; Memnite
+Bot1.Library.Count = 10
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox

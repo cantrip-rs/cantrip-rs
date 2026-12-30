@@ -1,0 +1,6 @@
+{
+  "name": "Ultimate Nullification",
+  "manaCost": "{4}{W}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, sacrifice a legendary creature.\nExile all creatures and graveyards. Put Ultimate Nullification on the bottom of its owner's library."
+}
