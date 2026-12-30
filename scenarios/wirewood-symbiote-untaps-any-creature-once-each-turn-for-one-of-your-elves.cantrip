@@ -1,0 +1,63 @@
+# On Bot2's turn 4 Bot1 untaps Bot2's Llanowar Elves, tapped for mana. The cost is an Elf Bot1 controls: Bot2's Elves and the
+# Symbiote, an Insect, are refused, and Elvish Mystic returns. A second activation on turn 4 is refused with Llanowar Elves there
+# to return; on turn 5 it is allowed again.
+
+[Bot1 Deck]
+Forest
+Wirewood Symbiote
+Mox Emerald
+Llanowar Elves
+Elvish Mystic
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wirewood Symbiote.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Battlefield.Wirewood Symbiote.Activate(Target: Bot2.Battlefield.Llanowar Elves)
+! Bot1.Choose(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Choose(Wirewood Symbiote)
+Bot1.Choose(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Hand = Elvish Mystic; Island; Island
+Bot2.Pass
+! Bot1.Battlefield.Wirewood Symbiote.Activate(Target: Wirewood Symbiote)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Wirewood Symbiote.Activate(Target: Wirewood Symbiote)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Hand = Elvish Mystic; Island; Island; Island; Llanowar Elves
