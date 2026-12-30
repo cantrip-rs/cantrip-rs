@@ -1,0 +1,8 @@
+{
+  "name": "The Red Terror",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Tyranid",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Advanced Species — Whenever a red source you control deals damage to one or more permanents and/or players, put a +1/+1 counter on The Red Terror."
+}
