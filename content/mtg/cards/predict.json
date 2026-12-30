@@ -1,0 +1,6 @@
+{
+  "name": "Predict",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Choose a card name, then target player mills a card. If a card with the chosen name was milled this way, you draw two cards. Otherwise, you draw a card."
+}
