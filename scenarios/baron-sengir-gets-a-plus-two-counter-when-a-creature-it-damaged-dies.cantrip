@@ -1,0 +1,79 @@
+# Baron Sengir's trigger ("Whenever a creature dealt damage by Baron Sengir this turn dies, put a +2/+2 counter on Baron Sengir", CR 603.2,
+# 122.1): Bot2's Wind Drake blocks the 5/5 flying Baron on turn 7, takes 5 damage and dies, so Baron becomes 7/7. Grizzly Bears
+# cannot block the flying Baron (CR 702.9b), so that block is refused.
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Black Lotus
+Mox Jet
+Mox Jet
+Baron Sengir
+Island x20
+
+[Bot2 Deck]
+Island
+Forest
+Grizzly Bears
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Baron Sengir.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baron Sengir.Power = 5
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Baron Sengir > Bot2)
+! Bot2.Block(Grizzly Bears > Baron Sengir)
+Bot2.Block(Wind Drake > Baron Sengir)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Baron Sengir.Power = 7
+? Bot1.Battlefield.Baron Sengir.Toughness = 7
+
+[Expect]
+Turn = 7
+Bot2.Graveyard = Wind Drake
+Bot1.Battlefield.Baron Sengir.Power = 7
+Bot1.Battlefield.Baron Sengir.Toughness = 7
