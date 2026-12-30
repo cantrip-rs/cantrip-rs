@@ -1,0 +1,8 @@
+{
+  "name": "Rhys the Exiled",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Elf Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever Rhys attacks, you gain 1 life for each Elf you control.\n{B}, Sacrifice an Elf: Regenerate Rhys."
+}
