@@ -1,0 +1,21 @@
+{
+  "name": "Heir of Falkenrath",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Discard a card: Transform this creature. Activate only once each turn.",
+  "backFace": {
+    "name": "Heir to the Night",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Vampire Berserker",
+    "power": 3,
+    "toughness": 2,
+    "oracleText": "Flying",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

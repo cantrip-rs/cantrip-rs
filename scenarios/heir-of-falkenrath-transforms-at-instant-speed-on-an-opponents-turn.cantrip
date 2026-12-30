@@ -1,0 +1,34 @@
+# Heir of Falkenrath's transform has no timing restriction (unlike the sorcery-speed transforms): on Bot2's turn 2 Bot1 discards the
+# spare Island in Bot2's main phase and the Heir becomes Heir to the Night, which is still a Flying 3/2 on Bot1's turn 3.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Heir of Falkenrath
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Heir of Falkenrath.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Heir of Falkenrath.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Heir to the Night.Power = 3
+Bot1.Battlefield.Heir to the Night.Keywords = Flying
+Bot1.Battlefield.Heir of Falkenrath = (absent)
+Bot1.Graveyard = Island
