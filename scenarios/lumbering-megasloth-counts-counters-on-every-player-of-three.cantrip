@@ -1,0 +1,54 @@
+# Lumbering Megasloth in a three-player game: "each counter among PLAYERS" (CR 122.1). Prologue to Phyresis gives Bot2 and Bot3 a poison counter each
+# and Attune with Aether gives Bot1 two energy counters: four counters, so {10}{G}{G} is {6}{G}{G}. Four Moxen, a Forest and Black Lotus pay exactly that.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Prologue to Phyresis
+Attune with Aether
+Lumbering Megasloth
+Black Lotus
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Attune with Aether.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Forest)
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lumbering Megasloth.Cast
+? Bot1.Mana =
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Lumbering Megasloth.Tapped = true
