@@ -1,0 +1,37 @@
+# Bruvac the Grandiloquent makes Bot2 mill two cards, both Grizzly Bears, the chosen name. Bot1 gains the mana values
+# of the two together (CR 701.17d), 4 life, and draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Bruvac the Grandiloquent
+Mox Emerald
+Forest
+Lammastide Weave
+Island x2
+Plains
+Island x8
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears x2
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bruvac the Grandiloquent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lammastide Weave.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Grizzly Bears)
+
+[Expect]
+Bot1.Life = 24
+Bot2.Graveyard = Grizzly Bears; Grizzly Bears
+Bot1.Hand = Island; Island; Plains
