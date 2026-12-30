@@ -1,0 +1,56 @@
+# Abyssal Persecutor (6/6, flying and trample) attacks Bot2 on turn 5. Bot2's Grizzly Bears (no flying) may not block it (the refusal), and
+# an Ornithopter (0/2 flier) may: trample sends 6 - 2 = 4 over, so Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Abyssal Persecutor
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Abyssal Persecutor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Abyssal Persecutor > Bot2)
+! Bot2.Block(Grizzly Bears > Abyssal Persecutor)
+Bot2.Block(Ornithopter > Abyssal Persecutor)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
