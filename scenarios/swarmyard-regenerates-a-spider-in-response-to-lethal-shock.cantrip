@@ -1,0 +1,49 @@
+# Swarmyard's regeneration ability (CR 701.19a) on a Spider: Giant Spider (2/4) takes 4 from two Shocks on turn 4. Bot1 answers
+# the second Shock with Swarmyard, paid by tapping it: the shield replaces the destruction, taps the Spider and removes the damage.
+[Bot1 Deck]
+Black Lotus
+Giant Spider
+Swarmyard
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Spider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swarmyard.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Giant Spider)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Giant Spider)
+Bot2.Pass
+Bot1.Battlefield.Swarmyard.Activate(Bot1.Battlefield.Giant Spider; Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Giant Spider.Tapped = true
+Bot1.Battlefield.Giant Spider.Damage = 0
