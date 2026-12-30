@@ -1,0 +1,45 @@
+# Vow of Lightning ({2}{R}, Enchant creature): "Enchanted creature gets +2/+2, has first strike, and can't attack you or
+# planeswalkers you control." On turn 3 Bot1's Memnite (1/1, cast turn 1) becomes a 3/3 with first strike and attacks Bot2 for 3.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Vow of Lightning
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vow of Lightning.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Vow of Lightning.AttachedTo = Memnite
