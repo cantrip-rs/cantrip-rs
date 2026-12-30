@@ -1,0 +1,59 @@
+# Boros Reckoner's "{R/W}: This creature gains first strike until end of turn." Bot2's Grizzly Bears attack on turn 4 and the Reckoner
+# blocks. Bot1 pays {R/W} with its untapped Plains after blocks: the Reckoner has first strike, deals its 3 to the Bears first, and the
+# Bears die before they deal damage. The Reckoner takes no damage, so its trigger never happens and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Plains
+Plains
+Boros Reckoner
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boros Reckoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Boros Reckoner > Grizzly Bears)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Boros Reckoner.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boros Reckoner.Keywords = FirstStrike
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Boros Reckoner.Keywords = FirstStrike
