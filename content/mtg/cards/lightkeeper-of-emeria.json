@@ -1,0 +1,11 @@
+{
+  "name": "Lightkeeper of Emeria",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Angel",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Multikicker {W} (You may pay an additional {W} any number of times as you cast this spell.)\nFlying\nWhen this creature enters, you gain 2 life for each time it was kicked.",
+  "keywords": [
+    "Flying"
+  ]
+}
