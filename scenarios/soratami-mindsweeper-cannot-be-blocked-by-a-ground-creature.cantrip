@@ -1,0 +1,42 @@
+# Soratami Mindsweeper ({3}{U}, 1/4 flying) is cast on turn 1 off a Black Lotus and an Island (four mana). On turn 3 it attacks, and
+# Bot2's Memnite has no flying, so it cannot block (CR 702.9b): the block is refused and the Mindsweeper's 1 damage takes Bot2 from 20 to 19.
+
+[Bot1 Deck]
+Soratami Mindsweeper
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Soratami Mindsweeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soratami Mindsweeper > Bot2)
+! Bot2.Block(Memnite > Soratami Mindsweeper)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

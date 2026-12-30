@@ -1,0 +1,45 @@
+# Soratami Mindsweeper's {2} is paid from untapped lands: cast on turn 7 with all four Islands tapped, it cannot be activated at once,
+# so nothing is milled. Bot1 has drawn three times (turns 3, 5 and 7): its library holds 11 cards.
+
+[Bot1 Deck]
+Soratami Mindsweeper
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Soratami Mindsweeper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Soratami Mindsweeper.Activate(Bot1; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 11
