@@ -1,0 +1,43 @@
+# Two of Bot1's Memnites die in the same combat and Bereaved Survivor triggers for each. The first to resolve transforms it. The
+# second does not turn it back: it has transformed since that ability was put on the stack (CR 701.27g, ruling).
+
+[Bot1 Deck]
+Gleemox x3
+Bereaved Survivor
+Memnite x2
+Mountain
+Mountain x25
+
+[Bot2 Deck]
+Memnite x3
+Island x4
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Bereaved Survivor.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1; Memnite#2 > Bot2)
+Bot2.Block(Memnite#1 > Memnite#1; Memnite#2 > Memnite#2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Memnite; Memnite
+? Bot1.Battlefield.Dauntless Avenger.Power = 3
+
+[Expect]
+Bot1.Battlefield.Dauntless Avenger.Power = 3
+Bot2.Life = 20

@@ -1,0 +1,57 @@
+# Dauntless Avenger: "Whenever this creature attacks, return target creature card with mana value 2 or less from your graveyard to
+# the battlefield tapped and attacking." Conduit of Storms (mana value 3) cannot be the target; Grizzly Bears (2) can, and Bot2's
+# Memnite in Bot2's graveyard cannot. The Bears enter tapped and attacking and deal 2 beside the Avenger's 3.
+
+[Variant]
+Bot1: hand 10; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Bereaved Survivor
+Memnite
+Shock x2
+Faithless Looting
+Conduit of Storms
+Grizzly Bears
+Mountain x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Bereaved Survivor.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Conduit of Storms; Grizzly Bears)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dauntless Avenger > Bot2)
+! Bot1.Target(Bot1.Graveyard.Conduit of Storms)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Dauntless Avenger.Toughness = 2

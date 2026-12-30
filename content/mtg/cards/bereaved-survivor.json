@@ -1,0 +1,18 @@
+{
+  "name": "Bereaved Survivor",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Peasant",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When another creature you control dies, transform this creature.",
+  "backFace": {
+    "name": "Dauntless Avenger",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Creature — Human Soldier",
+    "power": 3,
+    "toughness": 2,
+    "oracleText": "Whenever this creature attacks, return target creature card with mana value 2 or less from your graveyard to the battlefield tapped and attacking."
+  }
+}
