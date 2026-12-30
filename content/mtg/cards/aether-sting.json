@@ -1,0 +1,6 @@
+{
+  "name": "Aether Sting",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent casts a creature spell, this enchantment deals 1 damage to that player."
+}
