@@ -1,0 +1,56 @@
+# Sleight of Mind makes Deathbringer Liege read "red" for "white" (CR 612.2): Savannah Lions no longer gets +1/+1, while Raging
+# Goblin does, and casting it, a red spell, lets Bot1 tap Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Deathbringer Liege
+Sleight of Mind
+Savannah Lions
+Mox Sapphire
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Deathbringer Liege.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Deathbringer Liege)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Red)
+? Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Savannah Lions.Power = 2

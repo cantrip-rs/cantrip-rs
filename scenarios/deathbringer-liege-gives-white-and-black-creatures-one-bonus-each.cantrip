@@ -1,0 +1,46 @@
+# Deathbringer Liege: "Other white creatures you control get +1/+1." and "Other black creatures you control get +1/+1."
+# Nip-Gwyllion, a white and black 1/1, gets both (CR 613.4c); the Liege itself, the colorless Memnite and Bot2's Savannah Lions
+# get nothing. Nip-Gwyllion, white and black, set off both triggered abilities as it was cast; Bot1 declines to tap Bot2's
+# Lions, so nothing may be destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Deathbringer Liege
+Nip Gwyllion
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deathbringer Liege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nip Gwyllion.Cast
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+? Stack.Count = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Nip Gwyllion.Power = 3
+Bot1.Battlefield.Nip Gwyllion.Toughness = 3
+Bot1.Battlefield.Deathbringer Liege.Power = 3
+Bot1.Battlefield.Deathbringer Liege.Toughness = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Tapped = false
