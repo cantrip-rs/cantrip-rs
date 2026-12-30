@@ -1,0 +1,6 @@
+{
+  "name": "Call to the Feast",
+  "manaCost": "{2}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Create three 1/1 white Vampire creature tokens with lifelink."
+}
