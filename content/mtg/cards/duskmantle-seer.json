@@ -1,0 +1,11 @@
+{
+  "name": "Duskmantle Seer",
+  "manaCost": "{2}{U}{B}",
+  "type": "Creature — Vampire Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your upkeep, each player reveals the top card of their library, loses life equal to that card's mana value, then puts it into their hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
