@@ -1,0 +1,56 @@
+# Smoldering Werewolf: "{4}{R}{R}: Transform this creature." (no sorcery restriction) and the back face, Erupting Dreadwolf, "Whenever this
+# creature attacks, it deals 2 damage to any target." Bot1 casts the 3/2 on turn 1 with Black Lotus's red and Mox Pearl, with no creature on
+# Bot2 to target. On turn 3 it pays {4}{R}{R} from four Moxen and two Mountains (Mox Pearl untaps on turn 3) and transforms. Turn 5: it attacks Bot2, the trigger deals 2
+# to Bot2, and the unblocked 6 combat damage follows, so Bot2 goes from 20 to 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Smoldering Werewolf
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Smoldering Werewolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Smoldering Werewolf.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Erupting Dreadwolf > Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Erupting Dreadwolf.Power = 6
+Bot1.Battlefield.Smoldering Werewolf = (absent)
+Bot2.Life = 12

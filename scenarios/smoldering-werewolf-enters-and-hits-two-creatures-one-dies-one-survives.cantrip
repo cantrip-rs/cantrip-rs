@@ -1,0 +1,43 @@
+# Smoldering Werewolf: "When this creature enters, it deals 1 damage to each of up to two target creatures." Bot1 casts it on turn 3 with
+# Black Lotus (three red) and Mox Pearl, and the trigger targets Bot2's Memnite (1/1, dies) and Ornithopter (0/2, survives with 1 damage).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Smoldering Werewolf
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Smoldering Werewolf.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot1.Battlefield.Smoldering Werewolf)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Smoldering Werewolf.Power = 3
+Bot1.Battlefield.Smoldering Werewolf.Toughness = 2
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Graveyard = Memnite

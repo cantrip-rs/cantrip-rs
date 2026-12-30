@@ -1,0 +1,45 @@
+# Smoldering Werewolf enters and targets Bot2's Memnite and Ornithopter. In response Bot2 kills the Memnite with Shock: that
+# target is illegal, and the ability still deals 1 damage to the Ornithopter (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox x4
+Smoldering Werewolf
+Mountain x2
+Mountain x25
+
+[Bot2 Deck]
+Gleemox
+Shock
+Memnite
+Ornithopter
+Island x3
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Smoldering Werewolf.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Shock
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Damage = 1
