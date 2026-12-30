@@ -1,0 +1,57 @@
+# Unforge destroys Bot2's Bonesplitter while it is attached to Bot2's Seacoast Drake (1/3, 3/3 equipped); the Drake takes 2 damage and survives as a 1/3 (Oracle text: deals 2 damage to that creature).
+[Bot1 Deck]
+Unforge
+Mountain
+Forest
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Seacoast Drake
+Bonesplitter
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Seacoast Drake.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Seacoast Drake)
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Unforge.Cast(Bot2.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Bonesplitter
+Bot2.Battlefield.Seacoast Drake.Power = 1
+Bot2.Battlefield.Seacoast Drake.Damage = 2
