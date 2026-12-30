@@ -1,0 +1,33 @@
+# From Under the Floorboards ({3}{B}{B}): three tapped 2/2 black Zombies and 3 life.
+
+[Bot1 Deck]
+Gleemox x5
+From Under the Floorboards
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.From Under the Floorboards.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Zombie Token#1.Tapped = true
+Bot1.Battlefield.Zombie Token#1.Colors = Black
+Bot1.Battlefield.Zombie Token#3.Tapped = true
+Bot1.Battlefield.Zombie Token#3.Power = 2
+Bot1.Battlefield.Zombie Token#4 = (absent)
