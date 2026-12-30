@@ -1,0 +1,11 @@
+{
+  "name": "Szarekh, the Silent King",
+  "manaCost": "{1}{B}{B}{B}",
+  "type": "Legendary Artifact Creature — Necron",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nMy Will Be Done — Whenever Szarekh attacks, mill three cards. You may put an artifact creature card or Vehicle card from among the cards milled this way into your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

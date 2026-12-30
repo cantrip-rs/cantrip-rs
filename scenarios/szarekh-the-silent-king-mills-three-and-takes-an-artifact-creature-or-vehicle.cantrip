@@ -1,0 +1,35 @@
+# Attacking, it mills Memnite, Smuggler's Copter and Sol Ring. Either of the first two may be taken, one of them only; Sol Ring is neither.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Szarekh, the Silent King
+Island x4
+Island
+Memnite
+Smuggler's Copter
+Sol Ring
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Szarekh, the Silent King.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Szarekh, the Silent King > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Sol Ring)
+! Bot1.Choose(Memnite; Smuggler's Copter)
+Bot1.Choose(Smuggler's Copter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Smuggler's Copter
+Bot1.Graveyard.Count = 3
+Bot2.Life = 17
