@@ -2663,6 +2663,10 @@ pub trait Game: Query {
     /// The votes `player` has while voting beyond their first: what each permanent they control says, added up (the rulings of
     /// Brago's Representative and Tivit, Seller of Secrets).
     fn additional_votes(&self, player: PlayerId) -> VotesBeyondFirst;
+    /// How many additional times `player` faces a villainous choice they would face
+    /// (`PlayRule::OpponentsAdditionalVillainousChoices`): what each permanent their opponents control says, added up, as each of
+    /// those replacement effects applies once (CR 614.5).
+    fn additional_villainous_choices(&self, player: PlayerId) -> u32;
     /// Records that `player` paid the cumulative upkeep of `permanent`, or did not (CR 702.24a): `cantrip_mechanics::cumulative_upkeep`
     /// calls it as the ability resolves, before the permanent of a cost not paid is sacrificed.
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool);
