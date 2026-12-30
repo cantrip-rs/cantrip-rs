@@ -1,0 +1,39 @@
+# Witch's Vengeance costs {1}{B}{B}. On turn 5 Bot1 has only one black source (one Swamp), so the cast is refused and nothing is put in the
+# graveyard.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Witch's Vengeance
+Swamp
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Witch's Vengeance.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 0

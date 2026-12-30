@@ -1,0 +1,44 @@
+# Witch's Vengeance naming Wall gives Steel Wall (0/4) -3/-3. The creatures are fixed as it resolves (CR 611.2c): a second Steel Wall, cast
+# after it in the same turn, stays 0/4.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Swamp
+Steel Wall
+Steel Wall
+Witch's Vengeance
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Witch's Vengeance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wall)
+? Stack.Count = 0
+? Bot1.Battlefield.Steel Wall.Power = -3
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Steel Wall#1.Toughness = 1
+Bot1.Battlefield.Steel Wall#2.Power = 0
+Bot1.Battlefield.Steel Wall#2.Toughness = 4
