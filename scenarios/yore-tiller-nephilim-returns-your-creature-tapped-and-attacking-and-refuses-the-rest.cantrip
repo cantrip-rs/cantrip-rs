@@ -1,0 +1,82 @@
+# Yore-Tiller Nephilim (2/2, WUBR): cast on T1 with four moxen. Bot2's Bolts kill both of Bot1's Memnites (T2 and T4); Bot1's Bolt kills
+# Bot2's Memnite on T3. On T5 Yore-Tiller attacks; the trigger's targets are Bot1's two Memnites and Bot1's Bolt (refused) and Bot2's Memnite
+# (refused, it is not in your graveyard). The first Memnite returns tapped and attacking Bot2, so Bot2 takes 2 + 1 and goes to 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Gleemox
+Memnite
+Memnite
+Yore-Tiller Nephilim
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yore-Tiller Nephilim.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Yore-Tiller Nephilim > Bot2)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Life = 17
+? Bot1.Graveyard.Count = 2
+? Bot2.Graveyard.Count = 3
+? Bot1.Graveyard = Lightning Bolt; Memnite
+? Bot1.Battlefield.Yore-Tiller Nephilim.Power = 2
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Yore-Tiller Nephilim.Power = 2
+Bot1.Graveyard = Lightning Bolt; Memnite
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 3

@@ -1,0 +1,60 @@
+# Yore-Tiller Nephilim: Bot2's Memnite is in Bot2's graveyard (Bot1 bolts it on T3), and Bot1's only card there is a Bolt. On T5 the attack
+# trigger has no legal target, so nothing returns: Bot2's Memnite stays in Bot2's graveyard, and Yore-Tiller's 2 damage goes through.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Gleemox
+Yore-Tiller Nephilim
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yore-Tiller Nephilim.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Yore-Tiller Nephilim > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Lightning Bolt
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard = Memnite
+Bot2.Graveyard.Count = 1
