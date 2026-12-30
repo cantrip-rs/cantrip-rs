@@ -1,0 +1,48 @@
+# Aphetto Runecaster: "Whenever a permanent is turned face up", whoever controls it. On turn 2 Bot2 casts Willbender face down
+# and turns it up for its morph cost {1}{U}. Bot1 accepts the draw. Library 13, 12 after it.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Aphetto Runecaster
+Island x17
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Willbender
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aphetto Runecaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Willbender.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Battlefield.Willbender.Power = 1
+Bot1.Library.Count = 12
