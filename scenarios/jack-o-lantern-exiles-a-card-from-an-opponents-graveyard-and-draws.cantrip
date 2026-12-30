@@ -1,0 +1,40 @@
+# "{1}, {T}, Sacrifice this artifact: Exile up to one target card from a graveyard. Draw a card." On turn 1 the only Mox has paid
+# for the Lantern, so the ability is refused for want of {1}. On turn 3 it is paid: the Lightning Bolt in Bot2's graveyard is
+# exiled and Bot1 draws (hand 7). Bot2's Mox Ruby, on the battlefield, is refused as the target.
+
+[Bot1 Deck]
+Mox Jet
+Jack-o'-Lantern
+Forest x30
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jack-o'-Lantern.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jack-o'-Lantern.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Jack-o'-Lantern.Activate(Mox Ruby)
+Bot1.Battlefield.Jack-o'-Lantern.Activate(Lightning Bolt)
+? Bot1.Graveyard = Jack-o'-Lantern
+[Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Exile = Lightning Bolt
+Bot1.Graveyard = Jack-o'-Lantern
+Bot1.Battlefield = Mox Jet
+Bot1.Hand.Count = 7
