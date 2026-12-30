@@ -1,0 +1,30 @@
+# "{T}, Tap an untapped creature you control: Transform this creature" (CR 602.2b): with Town Gossipmonger as Bot1's only
+# creature, the {T} symbol taps the Gossipmonger itself, so there is no other untapped creature to tap for the cost. The
+# activation is refused and the Gossipmonger stays a 1/1 on the battlefield.
+
+[Bot1 Deck]
+Plains
+Town Gossipmonger
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Town Gossipmonger.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Town Gossipmonger.Activate(Cost: short)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Town Gossipmonger.Power = 1
+Bot1.Battlefield.Incited Rabble = (absent)
