@@ -1,0 +1,12 @@
+{
+  "name": "Sadistic Skymarcher",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "As an additional cost to cast this spell, reveal a Vampire card from your hand or pay {1}.\nFlying, lifelink",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
