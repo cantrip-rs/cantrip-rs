@@ -1,0 +1,49 @@
+# Wall Off (CR 601.2f, 118.7): with one creature on Bot2's side (Savannah Lions, not an artifact) it costs {2}{W}. On turn 3 Bot1 has only
+# two Plains, so the cast is refused (a cost one less than that would be payable). On turn 5 Bot1 has three Plains, casts it, and gains 4
+# life (20 to 24). Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains x3
+Wall Off
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Wall Off.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Wall Off.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Count = 4
+Bot2.Life = 20
