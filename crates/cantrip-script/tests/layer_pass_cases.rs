@@ -520,6 +520,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives the listed keywords of the creature cards its delve exiled, a link no synthetic state makes; its scenarios show the keywords of one and of several exiled cards, a card that leaves exile, and none for a noncreature card or a permanent that was not cast",
     ),
     (
+        "Rayami, First of the Fallen",
+        "its effect gives the listed keywords of the exiled creature cards with a blood counter, and no synthetic card has one; its scenarios show the keywords of several exiled cards, and none from a card without a counter or a Vehicle card",
+    ),
+    (
         "Takeno, Samurai General",
         "its effect counts the bushido of the creature it applies to, and no creature the check tries has any; its scenarios show +2/+2 for a Samurai with bushido 2 and +1/+1 for one with bushido 1",
     ),
@@ -564,8 +568,16 @@ const INERT: &[(&str, &str)] = &[
         "the jump-start it gives a card changes no characteristic: the cast it allows looks for it on the card; its scenarios show the cast, the discard, the exile after, and none once the turn has ended",
     ),
     (
+        "Vanguard of the Restless",
+        "its effect counts the times its controller has cast their commander from the command zone, and the synthetic boards have no commander; its scenarios show +1/+1 for each of two casts, for Spirits its controller controls only",
+    ),
+    (
         "Outcaster Greenblade",
         "its effect counts the Deserts its controller controls, and the synthetic boards hold none; its scenarios show +1/+1 for a Desert it controls, and none for an opponent's Desert or a land that is no Desert",
+    ),
+    (
+        "Mycosynth Fiend",
+        "its effect adds the poison counters its controller's opponents have, and no synthetic player has any; its scenario shows +1/+1 for each counter of two opponents together and none for its controller's own",
     ),
     (
         "Tempest Djinn",
@@ -694,6 +706,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Heroes' Podium",
         "its effect counts the other legendary creatures its controller controls, and the synthetic boards hold none; its scenario shows nothing for one legendary creature alone and +1/+1 each for two",
+    ),
+    (
+        "Greven, Predator Captain",
+        "its effect counts the life its controller has lost this turn, and no synthetic player has lost any; a scenario of the card shows +3/+0 for 3 life lost, 1 life gained not taken off, and the bonus gone the next turn",
     ),
     (
         "Dollhouse of Horrors (copy exception)",
