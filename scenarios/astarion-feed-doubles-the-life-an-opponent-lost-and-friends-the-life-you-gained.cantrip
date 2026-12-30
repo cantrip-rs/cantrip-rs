@@ -1,0 +1,71 @@
+# Astarion, the Decadent: at your end step, choose one. Turn 1: Friends with no life gained gains none. Turn 3: Bot2 has lost
+# 2 from a Shock and gained 3 from a Healing Salve; Feed takes the 2 lost, not the net. Turn 5: Astarion connected for 4 with
+# lifelink, so Friends gains 4 more. Turn 7: Bot2 has paid 2 life to cycle Street Wraith, which is life lost (CR 119.4), and
+# Feed takes that 2, not the losses of earlier turns. Turn 9: Bot2 has lost none, and Feed takes none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plateau
+Astarion, the Decadent
+Shock
+Scrubland x14
+
+[Bot2 Deck]
+Black Lotus
+Healing Salve
+Street Wraith
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Astarion, the Decadent.Cast
+Bot1.Hand.Plateau.Play
+[T1 Bot1.End]
+Bot1.Modes(Friends)
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 21
+[T3 Bot1.End]
+Bot1.Modes(Feed)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Attack(Astarion, the Decadent > Bot2)
+[T5 Bot1.End]
+Bot1.Modes(Friends)
+[T7 Bot1.Main1]
+? Bot2.Life = 15
+? Bot1.Life = 28
+Bot1.Pass
+Bot2.Hand.Street Wraith.Activate
+[T7 Bot1.End]
+? Bot2.Life = 13
+Bot1.Modes(Feed)
+[T9 Bot1.Main1]
+? Bot2.Life = 11
+[T9 Bot1.End]
+Bot1.Modes(Feed)
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 28

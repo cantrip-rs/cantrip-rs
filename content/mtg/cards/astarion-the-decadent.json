@@ -1,0 +1,12 @@
+{
+  "name": "Astarion, the Decadent",
+  "manaCost": "{4}{W}{B}",
+  "type": "Legendary Creature — Vampire Elf Rogue",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Deathtouch, lifelink\nAt the beginning of your end step, choose one —\n• Feed — Target opponent loses life equal to the amount of life they lost this turn.\n• Friends — You gain life equal to the amount of life you gained this turn.",
+  "keywords": [
+    "Deathtouch",
+    "Lifelink"
+  ]
+}
