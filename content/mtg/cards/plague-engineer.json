@@ -1,0 +1,11 @@
+{
+  "name": "Plague Engineer",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Phyrexian Carrier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nAs this creature enters, choose a creature type.\nCreatures of the chosen type your opponents control get -1/-1.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

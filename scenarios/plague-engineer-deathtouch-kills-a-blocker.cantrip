@@ -1,0 +1,51 @@
+# Plague Engineer has deathtouch (CR 702.2b): on turn 7 its 2 damage destroys Bot2's Fortified Rampart, a 0/6 Wall that blocks it, even
+# though 2 damage would not kill a 0/6 (CR 120.3, 702.2b). Dwarf is chosen; Bot2 stays at 20.
+
+[Bot1 Deck]
+Plague Engineer
+Swamp
+Plains x19
+
+[Bot2 Deck]
+Fortified Rampart
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Fortified Rampart.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Plague Engineer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Attackers]
+Bot1.Attack(Plague Engineer > Bot2)
+Bot2.Block(Fortified Rampart > Plague Engineer)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot2.Life = 20
+Bot1.Life = 20
