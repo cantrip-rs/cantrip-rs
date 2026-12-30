@@ -1,0 +1,11 @@
+{
+  "name": "Grimclaw Bats",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Bat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{B}, Pay 1 life: This creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

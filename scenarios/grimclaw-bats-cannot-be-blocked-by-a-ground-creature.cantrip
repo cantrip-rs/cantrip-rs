@@ -1,0 +1,50 @@
+# Grimclaw Bats has flying, so Bot2's Memnite (no flying, no reach) cannot block it: the block is refused and the Bats deal 1 (20 to 19).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Grimclaw Bats
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Grimclaw Bats.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grimclaw Bats > Bot2)
+! Bot2.Block(Memnite > Grimclaw Bats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,43 @@
+# Grimclaw Bats' ability costs {B}. On turn 5 Bot1 casts nothing else and has only an untapped Island (blue mana) after the Bats
+# is paid for with a Swamp and an Island. The activation is refused (CR 107.4a): no life is paid and the Bats stays a 1/1.
+
+[Bot1 Deck]
+Swamp
+Island
+Island
+Grimclaw Bats
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Grimclaw Bats.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Grimclaw Bats.Activate(Cost: short)
+? Bot1.Battlefield.Grimclaw Bats.Power = 1
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Battlefield.Grimclaw Bats.Power = 1
+Bot1.Life = 20
