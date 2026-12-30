@@ -1,0 +1,50 @@
+# Moldgraf Millipede: "a +1/+1 counter on this creature for each creature card in your graveyard", not only for those it
+# milled. Bot1's Memnite died to its own Lightning Bolt before; the Millipede mills Memnite and two Plains, so two
+# creature cards are there, and it is a 4/4.
+
+[Bot1 Deck]
+Moldgraf Millipede
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mountain
+Lightning Bolt
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Moldgraf Millipede.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Plains; Plains; Memnite; Black Lotus; Memnite; Lightning Bolt
+Bot1.Battlefield.Moldgraf Millipede.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Moldgraf Millipede.Power = 4
