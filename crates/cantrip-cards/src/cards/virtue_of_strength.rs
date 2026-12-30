@@ -19,7 +19,7 @@ pub static CARD: CardDef = CardDef {
     replacements: &[replacement(
         ReplacementKind::ManaProduction,
         basic_land_tapped_by_you,
-        mana::produce_three_times_as_much,
+        mana::produce_times_as_much::<3>,
         "If you tap a basic land for mana, it produces three times as much of that mana instead.",
     )],
     adventure: Some(&GARENBRIG_GROWTH),
