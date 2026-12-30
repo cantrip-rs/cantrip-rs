@@ -730,6 +730,10 @@ impl LayerQuery for View<'_> {
         History::with_receipts(self.log, self.state.turn.number, &self.state.cost_receipts)
     }
 
+    fn exiled_to_cast(&self, by: Linked) -> Vec<ObjectId> {
+        cantrip_api::history::exiled_to_cast(self.state, by, self.log)
+    }
+
     fn chars(&self, id: ObjectId) -> Chars {
         if let Some(reads) = self.reads {
             reads.borrow_mut().push(id);

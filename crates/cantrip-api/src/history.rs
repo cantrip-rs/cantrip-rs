@@ -394,17 +394,43 @@ pub fn exiled_with<'a>(s: &GameState, by: Linked, history: impl FnOnce() -> Hist
         return cards;
     }
     let history = history();
-    // The copy names its token before the token's entry is worked out, so a token entering finds them too.
-    let copied = history.records.iter().rev().find_map(|r| match r.event {
-        Event::Copied { copy, original, .. } if copy == by.object || obj.token && s.obj(copy).became == Some(by.object) => Some(original),
-        _ => None,
-    });
-    let original = copied.map(|spell| Linked { object: history.original_spell(spell), ..by });
+    let original = copied_from(s, by.object, &history).map(|spell| Linked { object: spell, ..by });
     let paid_for = |spell: ObjectId, card: ObjectId| {
         history.records.iter().any(|r| matches!(r.event, Event::CostObjectPaid { spell: paid, object, .. } if paid == spell && s.obj(object).became == Some(card)))
     };
     cards.retain(|&id| own(id) || original.is_some_and(|o| s.obj(id).exiled.is_some_and(|l| l.is_by(o)) && paid_for(o.object, id)));
     cards
+}
+
+/// The spell cast that `object`, a copy of a spell or the token one became, is a copy of, through a copy of a copy (CR 707.10). The copy
+/// names its token before the token's entry is worked out, so a token entering finds it too.
+fn copied_from(s: &GameState, object: ObjectId, history: &History) -> Option<ObjectId> {
+    let copied = history.records.iter().rev().find_map(|r| match r.event {
+        Event::Copied { copy, original, .. } if copy == object || s.obj(object).token && s.obj(copy).became == Some(object) => Some(original),
+        _ => None,
+    })?;
+    Some(history.original_spell(copied))
+}
+
+/// The cards exiled with `by` to pay for the spell its object is or was (CR 607.2q: delve's), in the order they were paid, each as the
+/// object it was in exile, whether or not it is still there: "if a card was exiled with this" is about the past, where
+/// `exiled_with` is what is in exile now. The characteristics of one that has left are those it last had in exile (CR 608.2h). A copy
+/// of the spell, and the token it becomes, has the original's (CR 707.10).
+///
+/// No later event changes what was paid for a spell that has been cast, so asking it is no read that ends the search for a
+/// loop (`note_read`, as `cantrip_rules::loops` has it of a settled answer): `records` are the history's, not a `History` made for it.
+pub fn exiled_to_cast(s: &GameState, by: Linked, records: &[Record]) -> Vec<ObjectId> {
+    let history = History { records, turn: s.turn.number, receipts: &s.cost_receipts };
+    let copied = if s.obj(by.object).token || s.obj(by.object).card_copy { copied_from(s, by.object, &history) } else { None };
+    let spell_was = |spell: ObjectId| match copied {
+        Some(original) => spell == original,
+        None => spell == by.object || s.obj(spell).became == Some(by.object),
+    };
+    let paid = records.iter().filter_map(|r| match r.event {
+        Event::CostObjectPaid { spell, object, .. } if spell_was(spell) => s.obj(object).became.map(|card| (spell, card)),
+        _ => None,
+    });
+    paid.filter(|&(spell, card)| s.obj(card).exiled.is_some_and(|l| l.is_by(Linked { object: spell, ..by }))).map(|(_, card)| card).collect()
 }
 
 /// The history as card code reads it: every record, and this turn's. Made by `History::new`, which notes the read.

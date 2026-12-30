@@ -3781,7 +3781,8 @@ alternative cost it has (Solitude's evoke), at the speed its type gives (a flash
 additional cost joins `extra` in `cast::cast`, read from the permission the action names as the cast begins (`CastBy`), so the
 permanent need not stay while the spell is paid for (Dawnhand Dissident's ruling). A permanent that has lost its abilities gives
 none, and "cards exiled with this" are those an ability of its own text linked (`Query::exiled_with`, CR 607.2a), so a
-flickered one finds none (CR 400.7). A card that a play permission of its own lets be cast, or a card on an Adventure, is cast by that instead; two
+flickered one finds none (CR 400.7). What "was exiled with this creature's delve ability" (Soulflayer) is about the past: the cards
+its spell's costs exiled, still in exile or not, read from the history (`LayerQuery::exiled_to_cast`). A card that a play permission of its own lets be cast, or a card on an Adventure, is cast by that instead; two
 such permissions on one card are not offered as a choice, since no card in content can have both. The host shows the
 permission's text on the card while it would allow the cast (`exile_cast_texts`). Rona, Disciple of Gix and Kheru Mind-Eater
 print the same kind of ability with no additional cost.

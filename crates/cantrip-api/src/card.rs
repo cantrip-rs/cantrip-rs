@@ -527,6 +527,9 @@ pub trait LayerQuery {
     fn exiled_with(&self, by: Linked) -> Vec<ObjectId> {
         crate::history::exiled_with(self.state(), by, || self.history())
     }
+    /// The cards exiled with `by` to pay for the spell its object was, still in exile or not (`history::exiled_to_cast`): "if a card was
+    /// exiled with this". `chars` of one that has left exile are as it last was there.
+    fn exiled_to_cast(&self, by: Linked) -> Vec<ObjectId>;
     /// Another object's characteristics, through the layers before the one being applied.
     fn chars(&self, id: ObjectId) -> Chars;
     /// Another object's characteristics with its own characteristic-defining abilities of power and toughness applied too
