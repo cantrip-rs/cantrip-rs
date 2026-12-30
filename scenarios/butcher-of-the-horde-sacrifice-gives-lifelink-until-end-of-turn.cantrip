@@ -1,0 +1,44 @@
+# Butcher of the Horde ({1}{R}{W}{B}, Flying): sacrificing another creature gives it your choice of vigilance, lifelink or haste until end
+# of turn. Sacrificing the Memnite and choosing lifelink leaves Butcher with Flying and Lifelink this turn, and the Memnite is gone.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Butcher of the Horde
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Butcher of the Horde.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Butcher of the Horde.Activate(Sacrifice: Memnite)
+Bot1.Modes(Lifelink)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Butcher of the Horde.Keywords = Flying; Lifelink
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Butcher of the Horde.Keywords = Flying; Lifelink
