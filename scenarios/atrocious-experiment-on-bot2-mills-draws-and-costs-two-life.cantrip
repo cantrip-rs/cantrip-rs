@@ -1,0 +1,31 @@
+# "Target player mills two cards, draws two cards, and loses 2 life": Atrocious Experiment, cast on turn 1 off Black Lotus with
+# Bot2 as its target. Bot2's top two Islands go to its graveyard, then it draws two Islands and loses 2 life (CR 701.17a, 121.1,
+# 119.3): Bot2 is at 18 with 9 cards in hand and 9 in its library.
+
+[Bot1 Deck]
+Black Lotus
+Atrocious Experiment
+Swamp x5
+Forest
+Mountain
+Plains x2
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Atrocious Experiment.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Island; Island
+Bot2.Hand.Count = 9
+Bot2.Library.Count = 9
