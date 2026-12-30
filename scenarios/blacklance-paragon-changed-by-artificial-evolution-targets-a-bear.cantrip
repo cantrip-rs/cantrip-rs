@@ -1,0 +1,60 @@
+# Artificial Evolution changes "Knight" to "Bear" in Blacklance Paragon's text while it is a spell (CR 612.2, 400.7a),
+# so the trigger of the permanent it becomes targets a Bear: Black Knight is refused and Grizzly Bears gains deathtouch
+# and lifelink until end of turn.
+
+[Variant]
+Bot1: hand 11; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Black Knight
+Grizzly Bears
+Blacklance Paragon
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Black Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Blacklance Paragon.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Blacklance Paragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blacklance Paragon.Subtypes = Bear; Human
+! Bot1.Target(Bot1.Battlefield.Black Knight)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Deathtouch; Lifelink
+? Bot1.Battlefield.Black Knight.Keywords = FirstStrike
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Blacklance Paragon.Keywords = Flash
