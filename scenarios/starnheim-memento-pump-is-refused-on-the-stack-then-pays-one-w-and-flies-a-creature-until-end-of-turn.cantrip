@@ -1,0 +1,65 @@
+# Starnheim Memento's "{1}{W}, {T}" pump is sorcery speed (CR 307.1): with Bot1's Grizzly Bears on the stack it is refused, though Pearl's
+# {W} and Jet's {B} are in the pool. Once Bears resolves the same pool pays {1}{W} exactly (pool empty after), and
+# Bot2's Memnite - an opponent's creature - gets +1/+1 and flying: 2/2 flying on turn 3, back to 1/1 without flying on turn 4.
+
+[Bot1 Deck]
+Starnheim Memento
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Starnheim Memento.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate(Ability: {U})
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Starnheim Memento.Activate(Ability: {1}{W}, {T}; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Starnheim Memento.Activate(Ability: {1}{W}, {T}; Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Starnheim Memento.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
