@@ -1,0 +1,32 @@
+# See Beyond: "Draw two cards, then shuffle a card from your hand into your library." On turn 3 Bot1 plays its second Island, pays {1}{U}, draws
+# two (Library 12 to 10), then chooses Memnite from its hand to shuffle into the library (Library 11, Hand 6).
+
+[Bot1 Deck]
+Island x2
+See Beyond
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.See Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Graveyard = See Beyond
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 11

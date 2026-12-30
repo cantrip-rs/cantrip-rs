@@ -1,0 +1,51 @@
+# Ruling on See Beyond: "If your hand is empty, you don't shuffle your library." Bot2's Spirit of the Labyrinth allows one card a
+# turn, which Bot1 drew on turn 3, so See Beyond draws nothing and leaves Bot1 no card. Library 13, 12 after turn 3's draw.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Ornithopter
+See Beyond
+Memnite
+Island x12
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Spirit of the Labyrinth
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Spirit of the Labyrinth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.See Beyond.Cast
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = See Beyond
+Bot1.Shuffles = 0
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 12
