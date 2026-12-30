@@ -1,0 +1,76 @@
+# Reaper of Flight Moonsilver (CR 602.2, 611.2a) with four card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune;
+# creature: Ornithopter; land: a discarded Island). Bot1 casts the Reaper on T9 with five Plains (3/3). Its delirium ability, sacrificing
+# another creature (a Memnite), gives +2/+1 each time: after two sacrifices it is 7/5. Sacrificing the Reaper itself is refused.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Memnite
+Memnite
+Plains
+Plains
+Plains
+Plains
+Reaper of Flight Moonsilver
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Reaper of Flight Moonsilver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reaper of Flight Moonsilver.Power = 3
+Bot1.Battlefield.Reaper of Flight Moonsilver.Activate
+! Bot1.Choose(Reaper of Flight Moonsilver)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reaper of Flight Moonsilver.Power = 5
+Bot1.Battlefield.Reaper of Flight Moonsilver.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Reaper of Flight Moonsilver.Power = 7
+Bot1.Battlefield.Reaper of Flight Moonsilver.Toughness = 5
+Bot1.Battlefield.Reaper of Flight Moonsilver.Keywords = Flying
