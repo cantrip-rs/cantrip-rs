@@ -1,0 +1,75 @@
+# Three players. Heidegger and Soldier of the Pantheon: X is 2 on a Memnite. On Bot1's next end step Bot2 has four creatures,
+# Bot3 three (equal, not more): one Soldier token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Soldier of the Pantheon
+Heidegger, Shinra Executive
+Memnite
+Island x14
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Island x14
+
+[Bot3 Deck]
+Memnite
+Memnite
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soldier of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Heidegger, Shinra Executive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Soldier Token.Power = 1
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Battlefield = Heidegger, Shinra Executive; Memnite; Mox Pearl; Mox Ruby; Soldier Token; Soldier of the Pantheon
+Bot1.Battlefield.Heidegger, Shinra Executive.Types = Creature
+Bot1.Battlefield.Heidegger, Shinra Executive.Supertypes = Legendary
+Bot1.Battlefield.Heidegger, Shinra Executive.Subtypes = Human; Soldier
+Bot1.Battlefield.Heidegger, Shinra Executive.Colors = White
+Bot1.Battlefield.Heidegger, Shinra Executive.Power = 3
+Bot1.Battlefield.Heidegger, Shinra Executive.Toughness = 3
