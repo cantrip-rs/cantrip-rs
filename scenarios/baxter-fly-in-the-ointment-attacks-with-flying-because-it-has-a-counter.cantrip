@@ -1,0 +1,47 @@
+# Baxter, Fly in the Ointment: on turn 3 Bot1 draws (Baxter gets a +1/+1 counter, making it 3/3), then attacks.
+# "Whenever Baxter enters or attacks", each creature Bot1 controls with a counter on it gains flying, so Baxter has
+# flying during combat. Bot2 has no creatures, so the 3 damage goes through and Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Baxter, Fly in the Ointment
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Baxter, Fly in the Ointment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Baxter, Fly in the Ointment > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baxter, Fly in the Ointment.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Baxter, Fly in the Ointment.Power = 3
