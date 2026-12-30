@@ -1,0 +1,6 @@
+{
+  "name": "Sunbond",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has \"Whenever you gain life, put that many +1/+1 counters on this creature.\""
+}
