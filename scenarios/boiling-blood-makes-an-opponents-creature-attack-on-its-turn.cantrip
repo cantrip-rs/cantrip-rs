@@ -1,0 +1,40 @@
+# Boiling Blood at Bot2's Memnite in Bot2's upkeep: "Target creature attacks this turn if able." Bot2 can't declare an attack
+# without it, so Memnite attacks and deals 1 to Bot1. Bot1 draws the card. Library 13, 12 after turn 3, 11 after the spell.
+# On turn 6 the requirement is over, and Bot2 declares no attack.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Boiling Blood
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Boiling Blood.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.EndCombat]
+? Bot1.Library.Count = 11
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack()
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
