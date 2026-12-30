@@ -1,0 +1,49 @@
+# Paladin of the Bloodstained (3/2, {3}{W}) has no lifelink itself. Cast on turn 1 and attacking alone on turn 3 for 3 (Bot2 20 to 17)
+# Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Paladin of the Bloodstained
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Paladin of the Bloodstained.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Paladin of the Bloodstained > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 20
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
