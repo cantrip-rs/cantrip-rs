@@ -1,0 +1,43 @@
+# Ironscale Hydra: "If a creature would deal combat damage to this creature, prevent that damage and put a +1/+1 counter on this creature."
+# (CR 510.2, 615.1, 615.5) Bot1 casts the Hydra on turn 3 (Black Lotus for three green and two Forests for the rest) and attacks with it on
+# turn 5. Bot2's Grizzly Bears block: the Bears' 2 combat damage to the Hydra is prevented and it gets one counter (a 6/6), while its own
+# 5 damage kills the Bears.
+[Bot1 Deck]
+Black Lotus
+Forest
+Ironscale Hydra
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x24
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ironscale Hydra.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Ironscale Hydra > Bot2)
+Bot2.Block(Grizzly Bears > Ironscale Hydra)
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Ironscale Hydra.Damage = 0
+Bot1.Battlefield.Ironscale Hydra.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ironscale Hydra.Power = 6
+Bot2.Battlefield.Grizzly Bears = (absent)
+Prevented = 2 Grizzly Bears > Ironscale Hydra by Ironscale Hydra

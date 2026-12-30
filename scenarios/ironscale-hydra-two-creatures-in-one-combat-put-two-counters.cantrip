@@ -1,0 +1,44 @@
+# Ironscale Hydra: "If a creature would deal combat damage to this creature, prevent that damage and put a +1/+1 counter on this creature."
+# Official ruling: if several creatures would deal combat damage to it at the same time, it gets that many counters. On turn 5 Bot2's Grizzly
+# Bears and Memnite both block it: the 3 damage is prevented and the Hydra gets two counters, one for each creature, so it is a 7/7.
+[Bot1 Deck]
+Black Lotus
+Forest
+Ironscale Hydra
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Memnite
+Forest x24
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ironscale Hydra.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Ironscale Hydra > Bot2)
+Bot2.Block(Grizzly Bears > Ironscale Hydra; Memnite > Ironscale Hydra)
+[T5 Bot1.Main2]
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ironscale Hydra.Damage = 0
+Bot1.Battlefield.Ironscale Hydra.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ironscale Hydra.Power = 7
+Bot1.Battlefield.Ironscale Hydra.Toughness = 7

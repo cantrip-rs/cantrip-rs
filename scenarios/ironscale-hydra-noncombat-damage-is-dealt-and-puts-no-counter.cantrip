@@ -1,0 +1,39 @@
+# Ironscale Hydra: "If a creature would deal combat damage to this creature, ..." (CR 615.1). Bot2's Lightning Bolt is noncombat damage from
+# a source that is not a creature, and nothing prevents it: the Hydra is dealt 3 and gets no counter.
+[Bot1 Deck]
+Black Lotus
+Forest
+Ironscale Hydra
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ironscale Hydra.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ironscale Hydra)
+Bot2.Battlefield.Mountain#1.Activate
+[Expect]
+Bot1.Battlefield.Ironscale Hydra.Damage = 3
+Bot1.Battlefield.Ironscale Hydra.Power = 5
+Bot1.Battlefield.Ironscale Hydra.Toughness = 5
+Bot1.Battlefield.Ironscale Hydra.Counters.PlusOnePlusOne = (absent)

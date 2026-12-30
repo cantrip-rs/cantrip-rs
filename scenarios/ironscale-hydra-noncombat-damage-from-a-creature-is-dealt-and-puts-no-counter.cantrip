@@ -1,0 +1,39 @@
+# Ironscale Hydra: "If a creature would deal combat damage to this creature, ..." (CR 615.1). Bot1's own Prodigal Sorcerer is a creature,
+# but its ping is noncombat damage (CR 120.3), so nothing is prevented: the Hydra is dealt 1 and gets no counter.
+# Turn 3 the Hydra is cast with Black Lotus (three green) and two Forests; turn 5 the Sorcerer is cast with Forest, Forest and Island;
+# turn 7 it taps to ping the Hydra.
+[Bot1 Deck]
+Black Lotus
+Forest
+Ironscale Hydra
+Forest
+Forest
+Prodigal Sorcerer
+Island
+Forest x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ironscale Hydra.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Ironscale Hydra)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Ironscale Hydra.Damage = 1
+Bot1.Battlefield.Ironscale Hydra.Power = 5
+Bot1.Battlefield.Ironscale Hydra.Toughness = 5
+Bot1.Battlefield.Ironscale Hydra.Counters.PlusOnePlusOne = (absent)

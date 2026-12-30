@@ -1,0 +1,8 @@
+{
+  "name": "Ironscale Hydra",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Hydra",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "If a creature would deal combat damage to this creature, prevent that damage and put a +1/+1 counter on this creature."
+}

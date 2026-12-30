@@ -1,0 +1,42 @@
+# Ironscale Hydra against damage that can't be prevented (CR 615.12, and an official ruling): Bot2's Frenzied Baloth (3/2) says "Combat
+# damage can't be prevented." It blocks the Hydra on turn 5: the Hydra is dealt 3, and it still gets its counter, a 6/6 with 3 damage.
+[Bot1 Deck]
+Black Lotus
+Forest
+Ironscale Hydra
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Bot2 Deck]
+Mox Emerald
+Forest
+Frenzied Baloth
+Forest x24
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Frenzied Baloth.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ironscale Hydra.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Ironscale Hydra > Bot2)
+Bot2.Block(Frenzied Baloth > Ironscale Hydra)
+[T5 Bot1.Main2]
+[Expect]
+Turn = 5
+Bot2.Battlefield.Frenzied Baloth = (absent)
+Bot1.Battlefield.Ironscale Hydra.Damage = 3
+Bot1.Battlefield.Ironscale Hydra.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ironscale Hydra.Power = 6
+Bot1.Battlefield.Ironscale Hydra.Toughness = 6
