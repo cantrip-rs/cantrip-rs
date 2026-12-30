@@ -1,0 +1,27 @@
+# Desperate Farmer's front face is a 2/2 with Lifelink. Nothing dies, so it stays on the front face.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Desperate Farmer
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Desperate Farmer.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Desperate Farmer.Keywords = Lifelink
+[Expect]
+Bot1.Battlefield.Desperate Farmer.Power = 2
+Bot1.Battlefield.Desperate Farmer.Toughness = 2
+Bot1.Battlefield.Desperate Farmer.Keywords = Lifelink

@@ -1,0 +1,24 @@
+{
+  "name": "Desperate Farmer",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Peasant",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Lifelink\nWhen another creature you control dies, transform this creature.",
+  "keywords": [
+    "Lifelink"
+  ],
+  "backFace": {
+    "name": "Depraved Harvester",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Human Knight",
+    "power": 4,
+    "toughness": 3,
+    "oracleText": "Lifelink",
+    "keywords": [
+      "Lifelink"
+    ]
+  }
+}
