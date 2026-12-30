@@ -1,0 +1,40 @@
+# Gates of Istfell's {2}{W}{U}{U}, {T}, sacrifice ability (CR 118.3, 602.2b) is paid from Mox Pearl (white), Mox Sapphire and an Island
+# (two blue), and Mox Emerald and Mox Ruby (generic): five mana with exactly two blue. The pool is empty afterwards, Bot1 gains 2, and the Gates is gone.
+
+[Bot1 Deck]
+Gates of Istfell
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gates of Istfell.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gates of Istfell.Activate(Ability: {2}{W}{U}{U})
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot1.Battlefield.Gates of Istfell = (absent)
+Bot1.Graveyard = Gates of Istfell

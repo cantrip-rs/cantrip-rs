@@ -1,0 +1,30 @@
+# Gates of Istfell's "{T}: Add {W}." pays the generic part of Grizzly Bears ({1}{G}) together with a Forest's {G}. The land enters tapped on
+# turn 1 and untaps on turn 3; the pool holds {W} then {W}{G}, and is empty after the Bears are cast.
+
+[Bot1 Deck]
+Gates of Istfell
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gates of Istfell.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gates of Istfell.Activate(Ability: Add {W})
+? Bot1.Mana = {W}
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {W}{G}
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Gates of Istfell.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Mana =

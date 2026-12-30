@@ -1,0 +1,51 @@
+# "{2}{W}{U}{U}" needs one white and two blue mana (CR 202.1a). On turn 3 five mana with one {U} is refused, and on turn 5 five mana with two {U}
+# and no {W}. The source of the missing color was tapped in the first main phase.
+
+[Bot1 Deck]
+Gates of Istfell
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Sol Ring
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Gates of Istfell.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{U}{R}{C}{C}
+! Bot1.Battlefield.Gates of Istfell.Activate(Ability: {2}{W}{U}{U}; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {U}{U}{R}{C}{C}
+! Bot1.Battlefield.Gates of Istfell.Activate(Ability: {2}{W}{U}{U}; Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Gates of Istfell.Tapped = false
