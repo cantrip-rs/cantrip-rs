@@ -1,0 +1,40 @@
+# Vital Splicer cast for {3}{G} (Emerald, Jet, Pearl, Plains): its enters trigger creates one 3/3 colorless Phyrexian Golem artifact creature
+# token for Bot1. The Golem is the only new permanent besides the Splicer, and Mox Ruby stays untapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains
+Vital Splicer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vital Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Vital Splicer.Power = 1
+Bot1.Battlefield.Vital Splicer.Toughness = 1
+Bot1.Battlefield.Phyrexian Golem Token.Types = Artifact; Creature
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot1.Battlefield.Phyrexian Golem Token.Colors = (absent)
+Bot1.Battlefield.Mox Ruby.Tapped = false

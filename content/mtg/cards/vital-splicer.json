@@ -1,0 +1,8 @@
+{
+  "name": "Vital Splicer",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Phyrexian Human Artificer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\n{1}: Regenerate target Golem you control."
+}
