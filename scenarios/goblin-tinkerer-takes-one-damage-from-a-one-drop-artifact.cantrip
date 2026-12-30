@@ -1,0 +1,44 @@
+# Goblin Tinkerer destroys Bot2's Bonesplitter, a mana value 1 artifact, and takes exactly 1 damage from it, so the 2-toughness Tinkerer survives (Oracle text: that artifact deals damage equal to its mana value to this creature).
+[Bot1 Deck]
+Goblin Tinkerer
+Mountain
+Forest
+Mox Ruby
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Bonesplitter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goblin Tinkerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Goblin Tinkerer.Activate(Bot2.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Tinkerer.Damage = 1
+[Expect]
+Bot2.Graveyard = Bonesplitter
+Bot1.Battlefield.Goblin Tinkerer.Power = 1
