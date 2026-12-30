@@ -1,0 +1,8 @@
+{
+  "name": "Arbaaz Mir",
+  "manaCost": "{R}{W}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever Arbaaz Mir or another nontoken historic permanent you control enters, Arbaaz Mir deals 1 damage to each opponent and you gain 1 life. (Artifacts, legendaries, and Sagas are historic.)"
+}

@@ -1,0 +1,84 @@
+# Arbaaz Mir entering, then a Mox and Isamaru, each deal 1 to each opponent and gain 1. A Thraben Inspector, its Clue token
+# and Bot2's Mox do not. Three players: both opponents lose.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Arbaaz Mir
+Mox Jet
+Plains
+Thraben Inspector
+Isamaru, Hound of Konda
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Island x14
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arbaaz Mir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Bot1.Life = 21
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 23
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Battlefield.Arbaaz Mir.Types = Creature
+Bot1.Battlefield.Arbaaz Mir.Supertypes = Legendary
+Bot1.Battlefield.Arbaaz Mir.Subtypes = Assassin; Human
+Bot1.Battlefield.Arbaaz Mir.Colors = Red; White
+Bot1.Battlefield.Arbaaz Mir.Power = 2
+Bot1.Battlefield.Arbaaz Mir.Toughness = 2
