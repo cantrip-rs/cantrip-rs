@@ -1,0 +1,62 @@
+# Stilt-Man, Towering Terror, three players. Memnite, no Villain, connecting alone on turn 4 triggers nothing. On turn 7 Stilt-Man himself hits Bot2: Bot3's Mox Pearl is no target, Bot2's Sol Ring is.
+# Stilt-Man dies that turn and the Sol Ring stays Bot1's (CR 611.2a) through turn 10, Bot1's next; on turn 11 it is Bot2's again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Stilt-Man, Towering Terror
+Memnite
+Murder
+Island x25
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Sol Ring)
+Bot3.Choose(Mox Pearl)
+Bot1.Hand.Stilt-Man, Towering Terror.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+? Bot2.Battlefield = Sol Ring; Mox Jet
+[T7 Bot1.Main1]
+Bot1.Attack(Stilt-Man, Towering Terror > Bot2)
+! Bot1.Target(Bot3.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Stilt-Man, Towering Terror; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Omniscience; Memnite; Sol Ring
+[T10 Bot1.Main2]
+? Bot1.Battlefield = Omniscience; Memnite; Sol Ring
+[T11 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Omniscience; Memnite
+Bot2.Battlefield = Mox Jet; Sol Ring
+Bot3.Battlefield = Mox Pearl

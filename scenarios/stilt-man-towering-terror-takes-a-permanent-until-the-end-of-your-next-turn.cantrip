@@ -1,0 +1,67 @@
+# Stilt-Man, Towering Terror connects with Doctor Doom, a Villain too, on turn 3: one trigger. Bot2's Sol Ring, chosen over Glorious Anthem, is Bot1's; Memnite and Island are no targets. Bot1's Krark-Clan Ironworks can sacrifice Memnite and not
+# the Sol Ring (CR 701.21a). It is still Bot1's on turn 5, taps for mana, and is Bot2's again on turn 6.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Stilt-Man, Towering Terror
+Doctor Doom
+Krark-Clan Ironworks
+Memnite
+Island x25
+
+[Bot2 Deck]
+Omniscience
+Sol Ring
+Glorious Anthem
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Stilt-Man, Towering Terror.Cast(Ability: Without paying)
+Bot1.Hand.Krark-Clan Ironworks.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Doctor Doom.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot2.Hand.Glorious Anthem.Cast(Ability: Without paying)
+Bot2.Hand.Memnite.Cast(Ability: Without paying)
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Stilt-Man, Towering Terror.Keywords = Reach
+Bot1.Attack(Stilt-Man, Towering Terror > Bot2; Doctor Doom > Bot2)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.Battlefield.Sol Ring.Tapped = false
+! Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Sol Ring)
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Memnite)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Sol Ring.Activate
+? Bot2.Battlefield.Sol Ring = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Omniscience; Sol Ring; Glorious Anthem; Memnite; Island
