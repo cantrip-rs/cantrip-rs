@@ -1,0 +1,84 @@
+# Myth Unbound: Rograkh, Son of Rohgahh was cast once, so his second cast costs {2} of tax less {1}, his third {4} less {2}. Each time he goes to
+# the command zone Bot1 draws a card; put into its hand he draws none.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 13; maximum 20
+
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Gleemox x9
+Myth Unbound
+Unsummon
+Unsummon
+Unsummon
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Myth Unbound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Turn = 1
+? Bot1.Hand.Count = 3
+? Bot1.Hand = Island; Island; Rograkh, Son of Rohgahh
+? Bot1.Commander.Rograkh, Son of Rohgahh.CastCount = 3
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 3
+Bot1.Hand = Island; Island; Rograkh, Son of Rohgahh
+Bot1.Commander.Rograkh, Son of Rohgahh.CastCount = 3
