@@ -1,0 +1,39 @@
+# With Rest in Peace the milled Lightning Bolt is exiled instead of going to the graveyard. It was still milled, and the ability
+# finds it in exile, a public zone (CR 701.17c), so the Researcher transforms.
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Aberrant Researcher
+Rest in Peace
+Lightning Bolt
+Island x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Hand.Aberrant Researcher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Lightning Bolt
+Bot1.Battlefield.Perfected Form.Power = 5

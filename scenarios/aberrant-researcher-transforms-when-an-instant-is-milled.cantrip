@@ -1,0 +1,36 @@
+# Aberrant Researcher: "At the beginning of your upkeep, mill a card. If an instant or sorcery card was milled this way, transform this creature."
+# Turn 1 Bot1 casts the 3/2 flyer ({3}{U}) from four Moxen. The top card of the library is Lightning Bolt, so the turn 3 upkeep mills an instant
+# and the creature transforms into Perfected Form, 5/4 with flying.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Aberrant Researcher
+Mountain
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aberrant Researcher.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Perfected Form.Power = 5
+Bot1.Battlefield.Perfected Form.Toughness = 4
+Bot1.Battlefield.Aberrant Researcher = (absent)
