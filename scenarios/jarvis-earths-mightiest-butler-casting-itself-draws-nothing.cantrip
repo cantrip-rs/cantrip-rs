@@ -1,0 +1,28 @@
+# Jarvis, Earth's Mightiest Butler: "Whenever you cast a Hero spell, draw a card." Jarvis is not a Hero, and it is not yet on the battlefield
+# when it is cast, so casting it on turn 1 draws nothing: hand 3 (Amateur Hero, Memnite, Island), library 13.
+
+[Bot1 Deck]
+Black Lotus
+Jarvis, Earth's Mightiest Butler
+Mox Sapphire
+Plains
+Amateur Hero
+Memnite
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jarvis, Earth's Mightiest Butler.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 13

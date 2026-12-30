@@ -1,0 +1,36 @@
+# Jarvis, Earth's Mightiest Butler: "Whenever you cast a Hero spell". Bot2 casts Amateur Hero, so nothing triggers and Bot1's
+# library stays at 13.
+
+[Bot1 Deck]
+Black Lotus
+Jarvis, Earth's Mightiest Butler
+Island x18
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Amateur Hero
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jarvis, Earth's Mightiest Butler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Amateur Hero.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Amateur Hero.Power = 3
+Bot1.Library.Count = 13
