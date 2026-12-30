@@ -1,0 +1,45 @@
+# Goblin Spymaster: "At the beginning of each opponent's end step, that player creates a 1/1 red Goblin creature token with
+# "Creatures you control attack each combat if able."" Three players. Bot2 and Bot3 each get a Goblin at their own end step (CR
+# 603.2b, 111.2), and Bot1 none at its own. The token's "you" is its controller (CR 109.5): on turn 4 Bot1's Spymaster may stay
+# home, and on turn 5 Bot2 may not keep the Goblin or Memnite from attacking (CR 508.1d), whichever player each attacks.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Spymaster
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Spymaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+? Bot2.Battlefield = Goblin Token; Memnite
+? Bot3.Battlefield.Count = 0
+[T4 Bot1.Main1]
+? Bot1.Battlefield = Goblin Spymaster
+? Bot3.Battlefield = Goblin Token
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Goblin Spymaster.Tapped = false
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Goblin Token > Bot1; Alone: yes)
+Bot2.Attack(Goblin Token > Bot1; Memnite > Bot3)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot3.Life = 19
+Bot2.Battlefield.Goblin Token.Power = 1
+Bot2.Battlefield.Goblin Token.Toughness = 1
+Bot2.Battlefield.Goblin Token.Colors = Red
+Bot2.Battlefield.Goblin Token.Subtypes = Goblin
+Bot1.Battlefield.Goblin Spymaster.Keywords = FirstStrike
