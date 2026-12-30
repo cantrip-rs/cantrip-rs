@@ -1,0 +1,12 @@
+{
+  "name": "Vexilus Praetor",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Custodes Warrior",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flash\nVigilance\nAegis of the Emperor — Commanders you control have protection from everything.",
+  "keywords": [
+    "Flash",
+    "Vigilance"
+  ]
+}

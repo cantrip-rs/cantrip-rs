@@ -1,0 +1,87 @@
+# Vexilus Praetor, cast in answer to Murder on Bot1's Isamaru, gives him protection from everything: Murder does nothing, Bonesplitter
+# can't stay on him (the 2022-10-07 ruling), and neither player can target him. The Praetor, no commander, can be: with it gone so is he.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 11; maximum 20
+Bot2: hand 6; maximum 20
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Gleemox x8
+Vexilus Praetor
+Bonesplitter
+Unsummon
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Murder
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bonesplitter.Activate(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Isamaru, Hound of Konda
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Vexilus Praetor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Murder
+? Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Unsummon.Cast(Isamaru, Hound of Konda)
+Bot1.Hand.Unsummon.Cast(Vexilus Praetor)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot1.Graveyard = Isamaru, Hound of Konda; Unsummon
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Isamaru, Hound of Konda; Unsummon
