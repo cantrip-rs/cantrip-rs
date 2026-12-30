@@ -1,0 +1,35 @@
+# Infested Thrinax has flash: Bot1 casts it in Bot2's main phase on turn 2.
+
+[Bot1 Deck]
+Gleemox x5
+Infested Thrinax
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Infested Thrinax.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Infested Thrinax.Power = 4

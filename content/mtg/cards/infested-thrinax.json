@@ -1,0 +1,11 @@
+{
+  "name": "Infested Thrinax",
+  "manaCost": "{3}{B}{G}",
+  "type": "Creature — Lizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flash\nWhen this creature enters, until end of turn, whenever a nontoken creature you control dies, create a number of 1/1 green Saproling creature tokens equal to that creature's power.",
+  "keywords": [
+    "Flash"
+  ]
+}
