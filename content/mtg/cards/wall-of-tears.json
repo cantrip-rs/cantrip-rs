@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Tears",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\nWhenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
+  "keywords": [
+    "Defender"
+  ]
+}

@@ -1,0 +1,56 @@
+# CR 509.3a, 603.7c, 400.3. Brave the Sands lets Wall of Tears block two attackers: Bot2's Grizzly Bears and the Memnite that
+# Act of Treason took from Bot1. Each goes to its owner's hand at end of combat.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wall of Tears
+Brave the Sands
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Act of Treason
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Wall of Tears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Brave the Sands.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Grizzly Bears > Bot1; Memnite > Bot1)
+Bot1.Block(Wall of Tears > Grizzly Bears; Wall of Tears > Memnite)
+? Bot1.Battlefield.Wall of Tears.Keywords = Defender; Vigilance
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot2.Hand.Grizzly Bears.Colors = Green
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Life = 20
+Bot1.Battlefield.Wall of Tears.Damage = 3

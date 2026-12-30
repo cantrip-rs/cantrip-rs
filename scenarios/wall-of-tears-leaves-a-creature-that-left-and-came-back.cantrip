@@ -1,0 +1,46 @@
+# CR 603.7c, 400.7. Wall of Tears blocks Bot2's Grizzly Bears, and Bot2 exiles and returns them with Cloudshift. They are a new object, so
+# at end of combat they stay on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Wall of Tears
+Island x24
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Pearl
+Cloudshift
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wall of Tears)
+Bot2.Choose(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Wall of Tears > Grizzly Bears)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Cloudshift.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Grizzly Bears; Mox Pearl
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Life = 20
