@@ -1,0 +1,34 @@
+# Grimdancer enters with two different counters from among menace, deathtouch and lifelink: here lifelink and menace, so
+# no deathtouch counter. Lifelink can't be chosen twice.
+
+[Variant]
+Bot1: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Grimdancer
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Grimdancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(lifelink counter)
+! Bot1.Modes(lifelink counter)
+Bot1.Modes(menace counter)
+? Bot1.Battlefield.Grimdancer.Keywords = Lifelink; Menace
+? Bot1.Battlefield.Grimdancer.Counters.Lifelink = 1
+? Bot1.Battlefield.Grimdancer.Counters.Menace = 1
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Grimdancer.Counters.Deathtouch = (absent)
