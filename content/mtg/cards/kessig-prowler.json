@@ -1,0 +1,15 @@
+{
+  "name": "Kessig Prowler",
+  "manaCost": "{G}",
+  "type": "Creature — Werewolf Horror",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{4}{G}: Transform this creature.",
+  "backFace": {
+    "name": "Sinuous Predator",
+    "type": "Creature — Eldrazi Werewolf",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "This creature can't be blocked by more than one creature."
+  }
+}

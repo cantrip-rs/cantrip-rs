@@ -1,0 +1,41 @@
+# "{4}{G}: Transform this creature" (CR 701.27): Kessig Prowler (2/1) is cast for {G} from Mox Emerald on turn 1, and the five
+# Moxen are on the battlefield by then. On turn 3 the transform is paid from exactly five mana, and the back face, Sinuous
+# Predator, is a 4/4 in place of the 2/1.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Kessig Prowler
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kessig Prowler.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Kessig Prowler.Power = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Kessig Prowler.Activate
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Sinuous Predator.Power = 4
+Bot1.Battlefield.Sinuous Predator.Toughness = 4
+Bot1.Battlefield.Kessig Prowler = (absent)
+Bot1.Mana =

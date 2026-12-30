@@ -1,0 +1,53 @@
+# "This creature can't be blocked by more than one creature" (CR 509.1b) on the back face, Sinuous Predator: Bot2 may not put
+# two creatures in front of the transformed Kessig Prowler, and one alone may block it. Bot1 transforms on turn 3 and attacks
+# on turn 5 with the Predator, which cast on turn 1 is no longer summoning sick.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Kessig Prowler
+Forest x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Curious Farm Animals
+Haywire Mite
+Ornithopter
+Plains x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kessig Prowler.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Curious Farm Animals.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Haywire Mite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Kessig Prowler.Activate
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Sinuous Predator.Power = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sinuous Predator > Bot2)
+! Bot2.Block(Curious Farm Animals > Sinuous Predator; Haywire Mite > Sinuous Predator)
+! Bot2.Block(Curious Farm Animals > Sinuous Predator; Ornithopter > Sinuous Predator)
+Bot2.Block(Curious Farm Animals > Sinuous Predator)
+? Combat.Blocks = Curious Farm Animals > Sinuous Predator
