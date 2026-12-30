@@ -1,0 +1,11 @@
+{
+  "name": "Soratami Mindsweeper",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Moonfolk Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flying\n{2}, Return a land you control to its owner's hand: Target player mills two cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
