@@ -1,0 +1,46 @@
+# Grimclaw Bats' {B}, pay 1 life ability: Bot1 taps a Swamp for {B} and pays 1 life, so the 1/1 Bats becomes 2/2 until end of turn
+# and Bot1 goes from 20 to 19. The pump is over on the next turn.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Grimclaw Bats
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Grimclaw Bats.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Grimclaw Bats.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grimclaw Bats.Power = 2
+? Bot1.Battlefield.Grimclaw Bats.Toughness = 2
+? Bot1.Life = 19
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Grimclaw Bats.Power = 1
+
+[Expect]
+Bot1.Battlefield.Grimclaw Bats.Power = 1
+Bot1.Life = 19
