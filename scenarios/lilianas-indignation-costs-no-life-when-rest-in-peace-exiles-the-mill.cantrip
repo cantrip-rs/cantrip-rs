@@ -1,0 +1,44 @@
+# "2 life for each creature card put into your graveyard this way": Bot2's Rest in Peace exiles the two milled Grizzly
+# Bears instead, so none was put into Bot1's graveyard and Bot2 loses no life (CR 614.6, 701.17c).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Liliana's Indignation
+Island x4
+Grizzly Bears x2
+Island x8
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Rest in Peace
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Rest in Peace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Liliana's Indignation.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 8
