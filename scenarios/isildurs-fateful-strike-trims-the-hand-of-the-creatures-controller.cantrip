@@ -1,0 +1,93 @@
+# Isildur's Fateful Strike. Turn 9: Bot1 has taken Bot2's Memnite with Act of Treason, so Bot1, its controller and not its owner,
+# holds six cards after the destruction and exiles two; Bot2 keeps all of theirs. Turn 10: Bot1 holds exactly four and exiles
+# nothing. Turn 12: Bot1's Darksteel Myr is indestructible, and Bot1 still exiles one of five. Turn 14: Bot1 returns the Myr with
+# Unsummon, so the spell has no legal target and nothing is exiled, though Bot1 then holds five.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Darksteel Myr
+Act of Treason
+Unsummon
+Island
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Isamaru, Hound of Konda
+Memnite
+Black Lotus
+Black Lotus
+Isildur's Fateful Strike
+Isildur's Fateful Strike
+Isildur's Fateful Strike
+Isildur's Fateful Strike
+Black Lotus
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Darksteel Myr.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Isildur's Fateful Strike.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Island; Island)
+? Exile.Count = 2
+[T10 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Isildur's Fateful Strike.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Exile.Count = 2
+[T12 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Isildur's Fateful Strike.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Island)
+? Exile.Count = 3
+[T14 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Isildur's Fateful Strike.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 14
+Stack.Count = 0
+Exile.Count = 3
+Bot1.Hand.Count = 5

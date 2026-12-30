@@ -1,0 +1,40 @@
+# Isildur's Fateful Strike counts the hand after the destruction (CR 608.2c): Bot1 holds four cards, and Firestorm Phoenix, which
+# returns to the hand instead of dying, is the fifth. Bot1 exiles one card.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Firestorm Phoenix
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Isamaru, Hound of Konda
+Isildur's Fateful Strike
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firestorm Phoenix.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+? Bot1.Hand.Count = 4
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Isildur's Fateful Strike.Cast(Bot1.Battlefield.Firestorm Phoenix)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Turn = 2
+Bot1.Hand = Firestorm Phoenix; Island; Island; Island
+Exile = Island
