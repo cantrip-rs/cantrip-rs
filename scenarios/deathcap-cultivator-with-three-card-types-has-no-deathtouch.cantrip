@@ -1,0 +1,53 @@
+# Deathcap Cultivator with three card types: a 2/1 without deathtouch.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Island
+Island
+Island
+Island
+Forest
+Forest
+Deathcap Cultivator
+Forest
+Island x5
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Deathcap Cultivator.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T9 Bot1.Main1]
+Bot1.Battlefield.Deathcap Cultivator.Activate(Color: Green)
+! Bot1.Battlefield.Deathcap Cultivator.Activate(Color: White)
+
+[Expect]
+Bot1.Battlefield.Deathcap Cultivator.Power = 2
+Bot1.Battlefield.Deathcap Cultivator.Keywords = (absent)
