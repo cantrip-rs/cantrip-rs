@@ -1,0 +1,43 @@
+# Illusion of Choice: "You choose how each player votes this turn. Draw a card." Plea for Power is cast after it in the same
+# turn. Bot1 chooses its own vote and then Bot2's, time both times, so Bot1 takes an extra turn. Left to itself Bot2 could have
+# tied the vote with knowledge. Library 13, 12 after the draw, 11 after the extra turn's own.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Illusion of Choice
+Plea for Power
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Illusion of Choice.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 12
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plea for Power.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(time)
+? Bot1.Chose = time
+Bot1.Modes(time)
+[T2 Bot1.Main1]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot2.Library.Count = 13
