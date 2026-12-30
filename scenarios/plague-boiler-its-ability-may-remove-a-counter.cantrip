@@ -1,0 +1,45 @@
+# Plague Boiler: with a counter on it Bot1 chooses, as the ability resolves (CR 608.2d), to remove it. Activated again with no
+# counter on it there is nothing to remove, and one is put on it without a question.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plague Boiler
+Mox Jet
+Mox Emerald
+Mox Ruby
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plague Boiler.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plague Boiler.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove a plague counter from it)
+? Bot1.Battlefield.Plague Boiler.Counters.Plague = (absent)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plague Boiler.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Plague Boiler.Counters.Plague = 1

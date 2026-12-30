@@ -1,0 +1,50 @@
+# Plague Boiler: Bot2 returns it to its owner's hand with Boomerang while its ability is on the stack. The ability still
+# resolves (CR 113.7a), with nothing to put a counter on or remove one from, and asks nothing.
+
+[Bot1 Deck]
+Black Lotus
+Plague Boiler
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Boomerang
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plague Boiler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plague Boiler.Activate
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Plague Boiler)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Plague Boiler = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Plague Boiler.Counters.Plague = (absent)
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby

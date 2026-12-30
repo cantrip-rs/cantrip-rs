@@ -1,0 +1,54 @@
+# Plague Boiler: with the third counter's trigger on the stack Bot2 returns the Boiler to its owner's hand. It isn't sacrificed,
+# so "if you do" is false and nothing is destroyed (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Plague Boiler
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Mox Sapphire
+Boomerang
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plague Boiler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plague Boiler.Activate
+Bot1.Modes(Put a plague counter on it)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Plague Boiler)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby
+Bot2.Battlefield = Memnite; Mox Sapphire; Mox Sapphire
