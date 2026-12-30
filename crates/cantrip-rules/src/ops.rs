@@ -45,7 +45,13 @@ pub(crate) fn commit_crime(cx: &mut Cx, player: PlayerId, by: ObjectId, targets:
 /// names it by its stack serial as well as its object, so "that spell or ability" is that very item (CR 702.21a), and says what
 /// permanent the target was and whose. The targets of one such procedure become targets together: a "one or more" ability
 /// triggers once for them (CR 603.2c, `AbilityDef::once_per_batch`), and one about each of them once for each.
+/// A player chose each of them; `became_targets_where` tells apart those no one did.
 pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Target>, item: &StackItem) {
+    became_targets_where(cx, targets, item, |_| true);
+}
+
+/// `became_targets`, `chosen` saying which of them a player chose as a target (`Event::BecameTarget::chosen`).
+fn became_targets_where(cx: &mut Cx, targets: impl IntoIterator<Item = Target>, item: &StackItem, chosen: impl Fn(Target) -> bool) {
     let (by, controller, ability, serial) = (item.object, item.controller, item.kind != StackKind::Spell, item.serial);
     let mut became: Vec<Event> = Vec::new();
     for target in targets {
@@ -56,7 +62,7 @@ pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Targ
             Target::Object(id) if cx.s().obj(id).zone.is(ZoneKind::Battlefield) => (cx.chars(id).types, Some(cx.controller(id))),
             _ => (TypeSet::NONE, None),
         };
-        became.push(Event::BecameTarget { target, by, controller, ability, serial, types, whose });
+        became.push(Event::BecameTarget { target, by, controller, ability, serial, types, whose, chosen: chosen(target) });
     }
     emit_together(cx, &became);
 }
@@ -5792,6 +5798,8 @@ fn spell_copy(cx: &mut Cx, spell: ObjectId, copier: PlayerId, values: Option<Cop
 /// (CR 707.10c).
 fn put_spell_copy(cx: &mut Cx, mut item: StackItem, spell: ObjectId, copier: PlayerId, new_targets: bool) -> R<Option<ObjectId>> {
     let copy = item.object;
+    // Those it keeps are the original's, which no one chose for it (CR 707.10).
+    let kept = cx.s().targets(&item).to_vec();
     if new_targets && cx.s().in_game(copier) {
         item.since = cx.g.log.len() as u32;
         item = retarget(cx, item, spell, copier)?;
@@ -5808,7 +5816,7 @@ fn put_spell_copy(cx: &mut Cx, mut item: StackItem, spell: ObjectId, copier: Pla
     cx.st().stack_push(item);
     let item = *cx.s().stack.last().expect("the copy was just put on the stack");
     let targets = cx.s().targets(&item).to_vec();
-    became_targets(cx, targets, &item);
+    became_targets_where(cx, targets, &item, |t| !kept.contains(&t));
     cx.emit(Event::Copied { copy, original: spell, player: copier });
     Ok(Some(copy))
 }
@@ -5856,6 +5864,9 @@ fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets
     // while choosing targets follow the original activation, and the original ability remains a distinct candidate.
     item.serial = cx.st().timestamp();
     cx.record(Event::AbilityCopied { copy: item.serial, original: serial });
+    // Those it keeps, and one the effect names, no one chose for it (CR 707.10).
+    let kept = cx.s().targets(&item).to_vec();
+    let chosen = matches!(new_targets, CopyTargets::MayChooseNew);
 
     match new_targets {
         CopyTargets::Same => {}
@@ -5874,7 +5885,7 @@ fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets
     let item = *cx.s().stack.last().expect("the ability copy was just put on the stack");
     // Each object or player it targets becomes a target once, however many of its slots name it (CR 115.2).
     let targets = cx.s().targets(&item).to_vec();
-    became_targets(cx, targets, &item);
+    became_targets_where(cx, targets, &item, |t| chosen && !kept.contains(&t));
     Ok(Some(item.serial))
 }
 
@@ -6134,7 +6145,9 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget)
     let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
     cx.st().set_item_targets(&mut item, &changed, &of, &shares);
     cx.st().stack_set(at, item);
-    became_targets(cx, changed, &item);
+    // One the effect names was the only choice there was, and no player's.
+    let named = matches!(new, NewTarget::This(_));
+    became_targets_where(cx, changed, &item, |_| !named);
     Ok(())
 }
 
@@ -6235,7 +6248,7 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
     };
     cx.st().set_item_target(&mut item, slot, new);
     cx.st().stack_set(at, item);
-    became_targets(cx, [new], &item);
+    became_targets_where(cx, [new], &item, |_| false);
     Ok(())
 }
 
@@ -6269,7 +6282,7 @@ pub fn reselect_targets_at_random(cx: &mut Cx, of: Target, allowed: &dyn Fn(&dyn
     cx.st().set_item_targets(&mut item, &changed, &spec_of, &shares);
     cx.st().stack_set(at, item);
     let new: Vec<Target> = all.iter().zip(changed).filter(|(old, new)| **old != *new).map(|(_, new)| new).collect();
-    became_targets(cx, new, &item);
+    became_targets_where(cx, new, &item, |_| false);
 }
 
 /// A spell changes controllers on the stack (CR 112.2): only who controls it moves, so it resolves for its new controller

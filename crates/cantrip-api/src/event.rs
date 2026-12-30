@@ -242,7 +242,9 @@ pub enum Event {
     /// `types` are the card types of the permanent it targets as it became the target, and `whose` that permanent's controller:
     /// "an ability that targets a creature you control" is asked of them of a targeting past, whatever the permanent is, and
     /// wherever it is, since (Professor Hojo). A target that is no permanent has no types and is nobody's.
-    BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool, serial: u32, types: TypeSet, whose: Option<PlayerId> },
+    /// `chosen`: a player chose it as a target (CR 601.2c, 603.3d, 115.7d), rather than it becoming one unchosen: a copy's target
+    /// kept from what it copies (CR 707.10), one an effect changed to the object it names, or one reselected at random.
+    BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool, serial: u32, types: TypeSet, whose: Option<PlayerId>, chosen: bool },
     /// An object moved between zones. A token's creation comes from no zone (`Zone::GONE`).
     ///
     /// `part`: `new` is one of the merged permanent `old`'s components other than its topmost, put into `to` as `old` left the

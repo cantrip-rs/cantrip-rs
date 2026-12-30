@@ -1002,3 +1002,39 @@ fn doubling_x_changes_the_spell_on_the_stack_and_what_copies_it() {
     ops::double_x(&mut cx(&mut g), elsewhere);
     assert_eq!(g.state.obj(elsewhere).x, 0);
 }
+
+/// Whether `target` was a newly chosen target each time it became one: "whenever a player chooses one or more targets" (CR 601.2c,
+/// 602.2b, 707.10c) looks for the choice.
+fn chosen_as_target(g: &Game, target: ObjectId) -> Vec<bool> {
+    g.log.iter().filter_map(|r| match r.event {
+        Event::BecameTarget { target: t, chosen, .. } if t == Target::Object(target) => Some(chosen),
+        _ => None,
+    }).collect()
+}
+
+/// A copy's target becomes a target (CR 707.10c), but its player chose it only if they chose it anew, and an effect that changes a target to
+/// one it names (CR 115.7) has no one choose it.
+#[test]
+fn a_target_kept_by_a_copy_or_set_by_an_effect_was_not_chosen() {
+    let mut g = game();
+    let kept = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let original = on_stack(&mut g, &SPELL, YOU, kept);
+    g.state.update_frame(0, |f| f.answers.push((Some(THEM), Answer::Targets(vec![]))));
+    ops::copy_spell(&mut cx(&mut g), original, THEM, true).unwrap();
+    assert_eq!(chosen_as_target(&g, kept), vec![false], "the copy kept it");
+
+    let mut g = game();
+    let kept = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let anew = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let original = on_stack(&mut g, &SPELL, YOU, kept);
+    g.state.update_frame(0, |f| f.answers.push((Some(THEM), Answer::Targets(vec![Target::Object(anew)]))));
+    ops::copy_spell(&mut cx(&mut g), original, THEM, true).unwrap();
+    assert_eq!(chosen_as_target(&g, anew), vec![true], "the copy's player chose it");
+
+    let mut g = game();
+    let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let named = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let spell = on_stack(&mut g, &SPELL, YOU, first);
+    ops::change_a_target_to(&mut cx(&mut g), Target::Object(spell), named, THEM).unwrap();
+    assert_eq!(chosen_as_target(&g, named), vec![false], "the effect named it");
+}
