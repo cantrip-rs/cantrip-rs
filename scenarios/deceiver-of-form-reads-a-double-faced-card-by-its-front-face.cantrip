@@ -1,0 +1,50 @@
+# A double-faced card in a library has only its front face's characteristics (CR 712.6a). On turn 1 Deceiver reveals Tribute to
+# Horobi, a Saga whose back face is a creature: not a creature card, so only the bottom is offered. On turn 3 it reveals
+# Concealing Curtains: Memnite becomes its front face, a 0/4 Wall with defender.
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Jet
+Mox Pearl
+Mox Ruby
+Deceiver of Form
+Memnite
+Tribute to Horobi
+Concealing Curtains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deceiver of Form.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Concealing Curtains.Power = 0
+Bot1.Battlefield.Concealing Curtains.Toughness = 4
+Bot1.Battlefield.Concealing Curtains.Subtypes = Wall
+Bot1.Battlefield.Concealing Curtains.Keywords = Defender
