@@ -1,0 +1,6 @@
+{
+  "name": "Induce Paranoia",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. If {B} was spent to cast this spell, that spell's controller mills X cards, where X is the spell's mana value."
+}
