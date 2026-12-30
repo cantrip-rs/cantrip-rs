@@ -1,0 +1,54 @@
+# "Any of your opponents can activate the last ability of Soul Ransom by discarding two cards" (the ruling of 2017-03-14; CR 602.2): Bot1
+# takes Bot2's Memnite, and Bot3, whose creature it never was, discards two cards. Bot1 sacrifices Soul Ransom and draws two, Bot3 draws
+# none, and Bot2 has their Memnite back.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 7; maximum 30
+Bot3: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Soul Ransom
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+? Bot1.Library.Count = 18
+? Bot3.Library.Count = 19
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Soul Ransom.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Soul Ransom.Activate
+Bot3.Choose(Island; Island)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 16
+Bot3.Library.Count = 19
+Bot3.Graveyard = Island; Island
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Soul Ransom

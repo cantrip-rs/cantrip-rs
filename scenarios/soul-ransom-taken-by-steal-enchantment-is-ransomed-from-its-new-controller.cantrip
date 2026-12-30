@@ -1,0 +1,58 @@
+# "Only your opponents may activate this ability" and "This Aura's controller sacrifices it, then draws two cards" ask who controls Soul
+# Ransom (CR 602.2): Bot2 takes it with Steal Enchantment, so their Memnite is theirs again, they may not activate it though they hold
+# cards to discard, and Bot1 may. Bot2 sacrifices it and draws two.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Soul Ransom
+Island x25
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Steal Enchantment
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Soul Ransom.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+? Bot2.Library.Count = 18
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Steal Enchantment.Cast(Bot1.Battlefield.Soul Ransom)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Soul Ransom.AttachedTo = Memnite
+! Bot2.Battlefield.Soul Ransom.Activate
+Bot2.Pass
+Bot1.Battlefield.Soul Ransom.Activate
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 16
+Bot2.Graveyard = Steal Enchantment
+Bot1.Graveyard = Soul Ransom; Island; Island
+Bot2.Battlefield.Memnite.Power = 1
