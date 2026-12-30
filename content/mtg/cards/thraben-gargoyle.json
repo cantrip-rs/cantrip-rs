@@ -1,0 +1,21 @@
+{
+  "name": "Thraben Gargoyle",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Gargoyle",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Defender\n{6}: Transform this creature.",
+  "keywords": [
+    "Defender"
+  ],
+  "backFace": {
+    "name": "Stonewing Antagonizer",
+    "type": "Artifact Creature — Gargoyle Horror",
+    "power": 4,
+    "toughness": 2,
+    "oracleText": "Flying",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

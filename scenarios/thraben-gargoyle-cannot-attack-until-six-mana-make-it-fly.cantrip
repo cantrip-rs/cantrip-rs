@@ -1,0 +1,55 @@
+# Thraben Gargoyle has defender: it cannot attack on turn 3, though Memnite can (CR 702.3b). Five mana do not pay {6}; the sixth
+# does. On turn 5 Stonewing Antagonizer, 4/2, attacks beside Memnite, and Bot2's Memnite cannot block the flying one (CR 702.9b).
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Thraben Gargoyle
+Memnite
+Mountain x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Thraben Gargoyle.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Thraben Gargoyle > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Thraben Gargoyle.Activate(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Thraben Gargoyle.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stonewing Antagonizer.Power = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Stonewing Antagonizer; Memnite > Bot2)
+! Bot2.Block(Memnite > Stonewing Antagonizer)
+Bot2.Block(Memnite > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Stonewing Antagonizer.Keywords = Flying
+Bot1.Battlefield.Stonewing Antagonizer.Toughness = 2
