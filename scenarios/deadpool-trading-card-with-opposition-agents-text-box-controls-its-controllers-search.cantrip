@@ -1,0 +1,60 @@
+# Deadpool gets the text box of Bot2's Opposition Agent (CR 612.5): the Agent no longer controls Bot1 as they search with Demonic
+# Tutor, and Deadpool controls Bot2 as they do. The card found is exiled, and Bot1 may play it. The Agent has Deadpool's upkeep
+# trigger, so Bot2 loses 3 life.
+
+[Bot1 Deck]
+Black Lotus x3
+Deadpool, Trading Card
+Demonic Tutor
+Swamp x10
+Ornithopter
+Swamp x5
+
+[Bot2 Deck]
+Black Lotus x2
+Opposition Agent
+Demonic Tutor
+Island x10
+Memnite
+Island x5
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Opposition Agent.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Deadpool, Trading Card.Cast
+Bot1.Choose(Opposition Agent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demonic Tutor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.ControlledBy = (absent)
+Bot1.Search(Ornithopter)
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.ControlledBy = Bot1
+Bot2.Search(Memnite)
+? Bot2.ControlledBy = (absent)
+? Exile = Memnite
+[T5 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield = Deadpool, Trading Card; Memnite; Ornithopter
+Bot2.Battlefield = Opposition Agent
+Bot2.Searches = 1
