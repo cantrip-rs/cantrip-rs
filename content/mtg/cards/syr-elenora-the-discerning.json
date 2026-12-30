@@ -1,0 +1,8 @@
+{
+  "name": "Syr Elenora, the Discerning",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — Human Knight",
+  "power": "*",
+  "toughness": 4,
+  "oracleText": "Syr Elenora's power is equal to the number of cards in your hand.\nWhen Syr Elenora enters, draw a card.\nSpells your opponents cast that target Syr Elenora cost {2} more to cast."
+}

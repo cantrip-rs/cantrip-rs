@@ -1,0 +1,52 @@
+# Syr Elenora's opponent's spell that targets her costs {2} more (CR 601.2f): Go for the Throat ({1}{B}) costs four mana, and Bot2's
+# four Swamps pay it on turn 10. Elenora is destroyed, so she is in Bot1's graveyard.
+
+[Bot1 Deck]
+Syr Elenora, the Discerning
+Island x20
+
+[Bot2 Deck]
+Swamp x4
+Go for the Throat
+Plains x15
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Syr Elenora, the Discerning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Syr Elenora, the Discerning)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Syr Elenora, the Discerning
+Bot2.Life = 20

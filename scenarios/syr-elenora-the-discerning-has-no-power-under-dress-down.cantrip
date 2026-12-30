@@ -1,0 +1,48 @@
+# Syr Elenora's power is */4 by an ability of hers. Dress Down takes it away, and the * is 0 (CR 208.2a): she is 0/4 while Bot1 holds
+# cards.
+
+[Bot1 Deck]
+Syr Elenora, the Discerning
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Dress Down
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Syr Elenora, the Discerning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Syr Elenora, the Discerning.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Syr Elenora, the Discerning.Power = 0
+Bot1.Battlefield.Syr Elenora, the Discerning.Toughness = 4
