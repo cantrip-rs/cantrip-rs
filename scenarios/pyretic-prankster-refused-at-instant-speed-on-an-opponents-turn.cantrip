@@ -1,0 +1,38 @@
+# Pyretic Prankster: "{3}{B/P}: Transform this creature. Activate only as a sorcery." On turn 2, Bot2's turn, Bot1 has three
+# untapped Moxen (Jet, Sapphire, Emerald), so the sorcery-speed activation is refused. The Prankster stays a 2/1 on turn 3 and
+# Bot1.Life is 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Pyretic Prankster
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyretic Prankster.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Pyretic Prankster.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Pyretic Prankster.Power = 2
+Bot1.Battlefield.Glistening Goremonger = (absent)
+Bot1.Life = 20

@@ -1,0 +1,54 @@
+# Glistening Goremonger: "When this creature dies, each opponent sacrifices an artifact or creature of their choice." Three
+# players. Bot1 kills its own Goremonger with Shock: Bot2 chooses Ornithopter over Memnite and cannot choose a land, Bot3 has only
+# an artifact, and Bot1, no opponent of itself, sacrifices nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Pyretic Prankster
+Shock
+Mountain
+Mountain x25
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x25
+
+[Bot3 Deck]
+Mox Ruby
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Pyretic Prankster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Pyretic Prankster.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Glistening Goremonger)
+! Bot2.Choose(Island)
+! Bot2.Choose()
+Bot2.Choose(Ornithopter)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Island; Memnite
+Bot3.Battlefield =
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox

@@ -1,0 +1,19 @@
+{
+  "name": "Pyretic Prankster",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Devil",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{3}{B/P}: Transform this creature. Activate only as a sorcery. ({B/P} can be paid with either {B} or 2 life.)",
+  "backFace": {
+    "name": "Glistening Goremonger",
+    "colorIndicator": [
+      "Black",
+      "Red"
+    ],
+    "type": "Creature — Phyrexian Devil",
+    "power": 3,
+    "toughness": 2,
+    "oracleText": "When this creature dies, each opponent sacrifices an artifact or creature of their choice."
+  }
+}

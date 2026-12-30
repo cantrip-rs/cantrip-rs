@@ -1,0 +1,40 @@
+# Pyretic Prankster: "{3}{B/P}: Transform this creature. Activate only as a sorcery." Turn 1 Bot1 taps Mox Ruby and Mox Pearl to cast the 2/1
+# from hand. On turn 3 it pays {B/P} with the B from Mox Jet plus three generic from the other Moxen, so Bot1.Life stays 20. The back face,
+# Glistening Goremonger, is 3/2 with no printed keywords.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Pyretic Prankster
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyretic Prankster.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Pyretic Prankster.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Glistening Goremonger.Power = 3
+Bot1.Battlefield.Glistening Goremonger.Toughness = 2
+Bot1.Battlefield.Pyretic Prankster = (absent)
+Bot1.Life = 20
