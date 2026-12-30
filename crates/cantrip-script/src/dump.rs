@@ -1198,6 +1198,14 @@ impl StateDump {
                         d.set(format!("{key}.FirstChosenPlayer"), bot(first));
                         d.set(format!("{key}.SecondChosenPlayer"), bot(second));
                     }
+                    // The word each player chose as it entered (CR 614.12a).
+                    if let Some(chosen) = s.chosen_players_options(own) {
+                        for player in s.players.iter().enumerate().map(|(at, _)| PlayerId(at as u8)) {
+                            if let Some(index) = chosen.of(player) {
+                                d.set(format!("{key}.ChosenBy.{}", bot(player)), game.cards.get(chosen.card).labels[usize::from(index)]);
+                            }
+                        }
+                    }
                     for (kind, n) in obj.counter_kinds() {
                         d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
                     }

@@ -381,6 +381,8 @@ pub enum Kept {
     PlayerPair([PlayerId; 2]),
     /// Two or more different colors chosen by one text as it entered (CR 607.2d), in no order.
     Colors(ColorSet),
+    /// The word each player chose as it entered, of the two its text offers them (CR 607.2f, 614.12a).
+    PlayersOptions(PlayersOptions),
     Color(Color),
     /// One of the words an ability offered as it resolved (CR 607.2f), not as the permanent entered (`Choices::option`).
     Option(ChosenOption),
@@ -400,6 +402,37 @@ pub enum Kept {
     /// 114.2, 400.7), that ability being the `Chosen`'s text and way of acquiring it. Read with `Choices::maker`, by any
     /// ability of the emblem, whatever has become of that object.
     Maker(ObjectId),
+}
+
+/// "As this creature enters, each player chooses war or peace" (CR 614.12a, 607.2f): which of the two words of `card`'s `labels`
+/// each player chose. A player who made no choice, one who has left the game as it was asked, chose neither. Archangel of
+/// Strife prints it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct PlayersOptions {
+    /// The card whose text offers the words.
+    pub card: CardId,
+    /// For each word, the players who chose it: a bit for each by seat.
+    chose: [u8; 2],
+}
+
+impl PlayersOptions {
+    /// Nobody has chosen yet.
+    pub fn none(card: CardId) -> PlayersOptions {
+        PlayersOptions { card, chose: [0; 2] }
+    }
+
+    /// `player` chooses the word `index`, the only one they choose.
+    pub fn choose(&mut self, player: PlayerId, index: u8) {
+        for (word, chose) in self.chose.iter_mut().enumerate() {
+            *chose &= !(1 << player.0);
+            *chose |= u8::from(word == usize::from(index)) << player.0;
+        }
+    }
+
+    /// The word `player` chose, by its index.
+    pub fn of(&self, player: PlayerId) -> Option<u8> {
+        (0..self.chose.len() as u8).find(|&word| self.chose[usize::from(word)] >> player.0 & 1 != 0)
+    }
 }
 
 impl Kept {
@@ -477,6 +510,8 @@ pub struct Entered {
     pub player_pair: Option<[PlayerId; 2]>,
     /// The different colors chosen together as it entered (`Kept::Colors`).
     pub colors: Option<ColorSet>,
+    /// The word each player chose as it entered (`Kept::PlayersOptions`).
+    pub players_options: Option<PlayersOptions>,
     pub player: Option<PlayerId>,
     /// The player chosen in secret, and the player who chose them (`Kept::SecretPlayer`).
     pub secret_player: Option<(PlayerId, PlayerId)>,
@@ -523,6 +558,7 @@ impl ChoiceRecord for Choices {
             made.subtype_pair.map(Kept::SubtypePair),
             made.player_pair.map(Kept::PlayerPair),
             made.colors.map(Kept::Colors),
+            made.players_options.map(Kept::PlayersOptions),
             made.secret_player.map(|(player, chooser)| Kept::SecretPlayer(player, chooser)),
         ];
         debug_assert!(values.iter().flatten().count() <= CHOSEN_KEPT, "one text chose more as it entered than is kept");
@@ -593,7 +629,11 @@ impl ChoiceRecord for Choices {
             Kept::Colors(colors) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some(colors),
             _ => None,
         });
-        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player_pair, colors, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
+        let players_options = self.kept.iter().flatten().find_map(|c| match c.value {
+            Kept::PlayersOptions(options) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some(options),
+            _ => None,
+        });
+        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player_pair, colors, players_options, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
     }
 
     fn objects_raw(&self) -> [Option<ObjectId>; 1 + CHOSEN_KEPT] {
@@ -657,6 +697,11 @@ impl Choices {
     /// The different colors chosen together by the linked text (CR 607.2d).
     pub fn colors(&self, by: Linked) -> Option<ColorSet> {
         self.kept_to(by, |k| match k { Kept::Colors(colors) => Some(colors), _ => None })
+    }
+
+    /// The word each player chose, to `by`, of the two its text offered them as it entered (CR 607.2f).
+    pub fn players_options(&self, by: Linked) -> Option<PlayersOptions> {
+        self.kept_to(by, |k| match k { Kept::PlayersOptions(options) => Some(options), _ => None })
     }
 
     /// The player chosen, to `by`: as the permanent entered, or by `by` as it resolved or as the permanent transformed.
@@ -6145,6 +6190,24 @@ mod tests {
         assert_eq!(choices.player_pair(Linked { text: CardId(5), ..own }), None);
         let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
         assert_eq!(choices.player_pair(Linked { acquired: copy, ..own }), None);
+    }
+
+    #[test]
+    fn the_word_each_player_chose_as_it_entered_is_linked_to_its_text() {
+        let text = CardId(4);
+        let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
+        let mut words = PlayersOptions::none(text);
+        for (player, word) in [(0, 1), (1, 0), (3, 1), (1, 1), (0, 0)] {
+            words.choose(PlayerId(player), word);
+        }
+        let choices = Choices::entered(text, Entered { players_options: Some(words), ..Default::default() });
+        let kept = choices.players_options(own).expect("it keeps them");
+        assert_eq!([0, 1, 2, 3].map(|p| kept.of(PlayerId(p))), [Some(0), Some(1), None, Some(1)], "each player's last word, and none for one never asked");
+        assert_eq!(choices.entered_raw().1.players_options, Some(words));
+        assert_eq!(choices.option(own), None, "no one word of the permanent's own");
+        assert_eq!(choices.players_options(Linked { text: CardId(5), ..own }), None);
+        let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
+        assert_eq!(choices.players_options(Linked { acquired: copy, ..own }), None);
     }
 
     #[test]

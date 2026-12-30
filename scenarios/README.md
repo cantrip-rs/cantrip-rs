@@ -934,7 +934,7 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   of something else, CR 607.5) is not dumped, and `ChosenPlayer` and `ChosenObject` are the player and the object chosen:
   `ChosenName` for a card name (chosen as it entered, or for it as its ability resolved: Petrified Hamlet), `ChosenOption` for the word chosen as it entered (CR 607.2f: Gollum's `Odd` or `Even`, a Siege's `Khans`), `ChosenNumber` for a chosen number (Nyota Uhura), `ChosenColor` for a chosen colour, `ChosenColors` for colours chosen together (`White; Blue`, in the order white, blue, black, red, green: Tablet of the Guilds),
   `ChosenSubtype` for a chosen creature or land type (Three Tree City, Phantasmal Terrain), `FirstChosenSubtype` and `SecondChosenSubtype` for an ordered pair (Illusionary Terrain), `ChosenObject` for the permanent chosen as it entered
-  (Dauntless Bodyguard's creature), while that permanent is still on the battlefield (CR 400.7); and `ChosenModes`, the modes its modal abilities have
+  (Dauntless Bodyguard's creature), while that permanent is still on the battlefield (CR 400.7); `ChosenBy.BotN` for the word each player chose as it entered (Archangel of Strife's `War` or `Peace`); and `ChosenModes`, the modes its modal abilities have
   chosen, numbered from 1 and read from the history (`1, 3` for Gollum's counter and draw)
 - `BotN.Battlefield.<Name>.TextBox`: the card whose rules text a permanent has since an exchange of text boxes (CR 612.5: Deadpool,
   Trading Card), absent for one with its own
