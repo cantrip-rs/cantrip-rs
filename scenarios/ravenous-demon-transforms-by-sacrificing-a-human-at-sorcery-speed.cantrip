@@ -1,0 +1,51 @@
+# Ravenous Demon: "Sacrifice a Human: Transform this creature. Activate only as a sorcery." Turn 1 Bot1 casts Elite Vanguard (Human Soldier)
+# with Mox Pearl's W. Turn 3 the Demon is cast with Swamp, Mox Jet, Mox Ruby, Mox Pearl and Plains. Turn 5 Bot1 sacrifices the Vanguard in
+# its main phase, so the Demon transforms into Archdemon of Greed (9/9 flying, trample).
+
+[Bot1 Deck]
+Swamp
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Elite Vanguard
+Ravenous Demon
+Elite Vanguard
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ravenous Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ravenous Demon.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Archdemon of Greed.Power = 9
+Bot1.Battlefield.Archdemon of Greed.Toughness = 9
+Bot1.Battlefield.Elite Vanguard = (absent)
+Bot1.Battlefield.Ravenous Demon = (absent)

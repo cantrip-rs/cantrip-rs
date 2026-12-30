@@ -1,0 +1,56 @@
+# Archdemon of Greed: "sacrifice a Human" at upkeep is one Human of its controller's choice. Bot1 transforms the Demon on turn 5 by
+# sacrificing an Elite Vanguard, then casts another one and Doomed Traveler. At the turn-7 upkeep it can choose neither both Humans
+# nor none; it sacrifices the Traveler and keeps the Vanguard.
+
+[Bot1 Deck]
+Swamp
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Elite Vanguard
+Ravenous Demon
+Elite Vanguard
+Doomed Traveler
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ravenous Demon.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ravenous Demon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doomed Traveler.Cast
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Elite Vanguard; Doomed Traveler)
+! Bot1.Choose()
+Bot1.Choose(Doomed Traveler)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Doomed Traveler; Elite Vanguard
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Archdemon of Greed.Tapped = false
+Bot1.Battlefield.Archdemon of Greed.Power = 9

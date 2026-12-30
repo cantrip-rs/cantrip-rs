@@ -1,0 +1,61 @@
+# Artificial Evolution changes "Human" to "Elf" in Ravenous Demon's text (CR 612.2). The Demon then transforms by sacrificing an
+# Elf, not Elite Vanguard, and Archdemon of Greed, whose text is changed too, takes the second Elf at the next upkeep and leaves
+# the Human.
+
+[Variant]
+Bot1: hand 11; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Ravenous Demon
+Artificial Evolution
+Llanowar Elves x2
+Elite Vanguard
+Swamp x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ravenous Demon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ravenous Demon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ravenous Demon.Activate(Cost: short)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ravenous Demon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Llanowar Elves; Artificial Evolution
+Bot1.Hand.Llanowar Elves.Cast
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Llanowar Elves; Llanowar Elves; Artificial Evolution
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Archdemon of Greed.Tapped = false
+Bot1.Life = 20
