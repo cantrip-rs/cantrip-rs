@@ -896,8 +896,9 @@ pub(crate) fn its_own_exile(cx: &Cx, item: &StackItem, moving: ops::Moving, reas
 
 pub fn resolve(cx: &mut Cx) -> R<Flow> {
     let flow = resolve_inner(cx, false);
-    // Only a run that made such a control has one to end (`Takeback::controls_until_resolved`).
-    if cx.g.takeback.controls_until_resolved && matches!(flow, Ok(Flow::Done)) {
+    // Only a run that made such a control has one to end (`Takeback::controls_until_resolved`), or one that goes on from an
+    // earlier stage, which may have made it (`Game::ask_then`).
+    if matches!(flow, Ok(Flow::Done)) && (cx.g.takeback.controls_until_resolved || cx.s().agenda.get(cx.frame).is_some_and(|f| f.staged)) {
         end_resolving_control(cx);
     }
     flow

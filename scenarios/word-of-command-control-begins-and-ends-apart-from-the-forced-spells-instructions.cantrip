@@ -1,7 +1,7 @@
 # The control Word of Command takes "while that spell is resolving" begins before the spell's first instruction and ends after its
 # last (CR 608.2c, 608.2n, 724.2): neither is part of what the spell does. Bot1 has Bot2 cast Full Bore, whose first sentence
-# changes the game with no event, on Bot2's Memnite (1/1, then 4/3), and two turns later Giant Growth, whose only sentence is the
-# last thing before the control ends (4/4).
+# changes the game with no event, on Bot2's Memnite (1/1, then 4/3), and two turns later Giant Growth, whose only sentence
+# is the last before it leaves the stack and the control ends (4/4).
 
 [Bot1 Deck]
 Swamp

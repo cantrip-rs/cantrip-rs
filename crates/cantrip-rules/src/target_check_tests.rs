@@ -116,6 +116,14 @@ fn exile_counters(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
+/// "Exile this spell. [Each target] gains shroud until end of turn", its last instruction, with no event after it.
+fn exile_itself_shroud(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.exile(item.object);
+    let Target::Object(id) = item.target(0) else { return Ok(()) };
+    g.add_effect(item.object, id, EffectKind::AddKeywords(Keywords::of(&[Keyword::Shroud])), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "Target player gains hexproof until end of turn. They lose 1 life", with a question between.
 fn hexproof_player(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Player(p) = item.target(0) else { return Ok(()) };
@@ -159,6 +167,7 @@ static LANDS: CardDef = sorcery("Checked Lands", &[target(creature)], land_damag
 static PHASES: CardDef = sorcery("Checked Phases", TWO, phase_counters);
 static EXILES: CardDef = sorcery("Checked Exiles", TWO, exile_counters);
 static PROTECTS: CardDef = sorcery("Checked Protects", &[target(player)], hexproof_player);
+static LEAVES: CardDef = sorcery("Checked Leaves", CREATURES, exile_itself_shroud);
 /// Two modes, each "Two target creatures gain shroud. All creatures lose all abilities. Put a +1/+1 counter on each of those two."
 static MODES: CardDef = CardDef {
     name: "Checked Modes",
@@ -180,7 +189,7 @@ static FUSED: CardDef = CardDef {
 
 fn game(players: usize) -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&BEAR, &SHROUDED, &LAND, &ASKS, &STAGED, &UNSHROUDS, &LANDS, &PHASES, &EXILES, &PROTECTS, &MODES, &LEFT, &RIGHT, &FUSED])));
+        Box::leak(Box::new(CardTable::new([&BEAR, &SHROUDED, &LAND, &ASKS, &STAGED, &UNSHROUDS, &LANDS, &PHASES, &EXILES, &PROTECTS, &MODES, &LEFT, &RIGHT, &FUSED, &LEAVES])));
     let mut g = Game::new(table, &Setup { decks: vec![vec![table.id_of(&LAND); 20]; players], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -322,5 +331,36 @@ fn a_target_player_given_hexproof_is_still_the_target_unless_they_leave() {
         }
         yes(&mut g);
         assert_eq!(g.state.player(YOU).life, if concedes { 20 } else { 27 });
+    }
+}
+
+/// "You control the player while that spell is resolving" (CR 724.2) begins before the spell's first instruction and ends after its
+/// last, each judged apart from what the spell does (CR 603.8, 608.2c; the game verifies it): with a question the run is redone
+/// for, with one it goes on from in stages, and with an instruction after the spell has left the stack.
+#[test]
+fn the_control_of_a_player_while_a_spell_resolves_ends_with_it() {
+    for spell in [&ASKS, &STAGED, &LEAVES] {
+        let mut g = game(2);
+        let bear = put(&mut g, &BEAR);
+        let card = g.cards.id_of(spell);
+        let id = g.state.push_obj(Obj::new(card, THEM, Zone::STACK));
+        g.state.zone_push(Zone::STACK, id);
+        let mut item = stack_item(StackKind::Spell, id, AbilityRef { card, index: 0 }, THEM, &[]);
+        g.state.set_item_targets(&mut item, &[Target::Object(bear)], &[0], &[]);
+        g.state.stack_push(item);
+        let serial = g.state.stack.last().unwrap().serial;
+        let timestamp = g.state.timestamp();
+        let kind = EffectKind::ControlNext { player: THEM, window: cantrip_state::ControlWindow::Resolution };
+        g.state.effect_push(ContinuousEffect { source: id, controller: YOU, timestamp, affected: id, kind, duration: Duration::Indefinite, words: Words::NONE });
+        g.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
+        g.run();
+        if !std::ptr::eq(spell, &LEAVES) {
+            assert_eq!(g.state.player_controller(THEM), YOU, "{} asks", spell.name);
+            yes(&mut g);
+        }
+        assert!(g.state.stack.is_empty());
+        assert_eq!(g.state.player_controller(THEM), THEM, "{} has resolved", spell.name);
+        let controlled: Vec<PlayerId> = g.log.iter().filter_map(|r| if let Event::PlayerControlled { controller, .. } = r.event { Some(controller) } else { None }).collect();
+        assert_eq!(controlled, [YOU, THEM], "{}", spell.name);
     }
 }
