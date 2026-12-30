@@ -1,0 +1,49 @@
+# Grim Flayer (2/2 trample, {B}{G}): "Whenever this creature deals combat damage to a player, surveil 3." Bot1 pays with Mox Jet and
+# Mox Emerald on turn 1 and casts the Flayer. On turn 3 it is unblocked and Bot2 takes 2. The top three cards are Lightning Bolt,
+# Counterspell and an Island (the turn 3 draw step takes the Island above them, as the deck lists one extra Island): Bot1 puts the Island in the graveyard, keeps Counterspell on top of Lightning Bolt, and the Flayer
+# stays 2/2 (its graveyard has no delirium).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Grim Flayer
+Island x5
+Lightning Bolt
+Counterspell
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grim Flayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grim Flayer > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Counterspell; Lightning Bolt | Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Island
+Bot1.Library = Counterspell; Lightning Bolt; Island; Island
+Bot1.Battlefield.Grim Flayer.Power = 2
+Bot1.Battlefield.Grim Flayer.Toughness = 2

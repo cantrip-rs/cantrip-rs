@@ -1,0 +1,49 @@
+# Grim Flayer (2/2 trample, {B}{G}): delirium needs four or more card types among cards in your graveyard. Bot1 pays with Mox Jet and
+# Mox Emerald on turn 1 and casts the Flayer. On turn 3 it is unblocked and Bot2 takes 2. The turn 3 draw takes an Island, so the top
+# three cards are Lightning Bolt (instant), Llanowar Elves (creature) and an Island (land). All three go to the graveyard: three card
+# types (instant, creature, land), one short of delirium, so the Flayer stays 2/2 (CR 207.2c, 613.4c).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Grim Flayer
+Island x5
+Lightning Bolt
+Llanowar Elves
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grim Flayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grim Flayer > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Lightning Bolt; Llanowar Elves; Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard.Count = 3
+Bot1.Library = Island; Island
+Bot1.Battlefield.Grim Flayer.Power = 2
+Bot1.Battlefield.Grim Flayer.Toughness = 2
