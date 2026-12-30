@@ -1,0 +1,72 @@
+# Death in Heaven ({3}{B}): chapter I mills Bot2 and exiles its graveyard (Grizzly Bears, Shock), chapter II does it to Bot1 (Exalted Angel, Plains). Chapter III puts
+# both creature cards onto the battlefield under Bot1's control as face-down 2/2 Cyberman artifact creatures; Shock and the Plains stay exiled. Exalted Angel can be
+# turned up for its morph cost and is no Cyberman or artifact then; Grizzly Bears can't be turned up. It dies into Bot2's graveyard,
+# above the Islands Bot2 discarded.
+
+[Bot1 Deck]
+Gleemox x4
+Death in Heaven
+Shock
+Plains
+Plains
+Exalted Angel
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Shock
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Death in Heaven.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard =
+? Exile = Grizzly Bears; Shock
+[T3 Bot1.Main1]
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard =
+? Exile = Exalted Angel; Grizzly Bears; Plains; Shock
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile = Plains; Shock
+? Bot1.Battlefield.#1.Power = 2
+? Bot1.Battlefield.#1.Toughness = 2
+? Bot1.Battlefield.#1.Subtypes = Cyberman
+? Bot1.Battlefield.#2.Subtypes = Cyberman
+? Bot1.Battlefield.#2.Tapped = false
+? Bot1.Graveyard = Death in Heaven
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Battlefield.#2.Activate
+Bot1.Battlefield.#1.Activate
+? Bot1.Battlefield.Exalted Angel.Power = 4
+? Bot1.Battlefield.Exalted Angel.Subtypes = Angel
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Island; Island; Island
+Bot1.Battlefield.Exalted Angel.Keywords = Flying; Morph
