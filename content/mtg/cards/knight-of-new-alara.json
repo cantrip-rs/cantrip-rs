@@ -1,0 +1,8 @@
+{
+  "name": "Knight of New Alara",
+  "manaCost": "{2}{G}{W}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Each other multicolored creature you control gets +1/+1 for each of its colors."
+}
