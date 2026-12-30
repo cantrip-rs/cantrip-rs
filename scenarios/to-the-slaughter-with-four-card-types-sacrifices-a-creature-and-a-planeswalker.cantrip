@@ -1,0 +1,84 @@
+# To the Slaughter with four card types (artifact: Black Lotus; sorcery: Wheel of Fortune; creature: Ornithopter; land: discarded Islands).
+# With delirium the target player sacrifices a creature and a planeswalker, each of their choice. Bot1 has two creatures (Zuran
+# Spellcaster and Memnite) and two planeswalkers with different names (Liliana of the Veil, Ashiok, Nightmare Weaver: the legend rule
+# does not apply), so one creature and one planeswalker are sacrificed: the graveyard gains two cards plus the spell, and the graveyard
+# reads 9. Sacrificing both creatures (a count of two) would leave it at 10.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Swamp
+Island
+Zuran Spellcaster
+Liliana of the Veil
+Ashiok, Nightmare Weaver
+Memnite
+Swamp
+To the Slaughter
+Swamp x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Zuran Spellcaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ashiok, Nightmare Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.To the Slaughter.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zuran Spellcaster = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 9
