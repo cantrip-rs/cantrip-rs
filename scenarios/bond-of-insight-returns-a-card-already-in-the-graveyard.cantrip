@@ -1,0 +1,35 @@
+# "From your graveyard": the card needn't have been milled by Bond of Insight. Shock was cast earlier in the turn, and
+# Bot1's four milled cards are Islands, so the Shock is the one card there is to return.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Shock
+Bond of Insight
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Shock
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bond of Insight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+
+[Expect]
+Exile = Bond of Insight
+Bot1.Hand = Island; Island; Shock
+Bot1.Graveyard = Island; Island; Island; Island; Black Lotus
+Bot2.Life = 18

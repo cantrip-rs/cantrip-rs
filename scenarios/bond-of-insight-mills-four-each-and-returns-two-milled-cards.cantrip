@@ -1,0 +1,43 @@
+# "Each player mills four cards. Return up to two instant and/or sorcery cards from your graveyard to your hand. Exile
+# Bond of Insight." The cards are chosen once the mill is done, with no targets, so cards just milled can be returned
+# (CR 608.2c, 701.17a). Bot1 mills Shock, Lava Spike, Divination and Grizzly Bears. Three cards, a creature card and
+# Bot2's milled Lightning Bolt are each refused; then Shock (an instant) and Divination (a sorcery) go to hand, and
+# Bond of Insight is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Bond of Insight
+Island x4
+Shock
+Lava Spike
+Divination
+Grizzly Bears
+Island x5
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Forest
+Swamp
+Plains
+Island x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bond of Insight.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shock; Lava Spike; Divination)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Shock; Divination)
+
+[Expect]
+Exile = Bond of Insight
+Bot1.Graveyard = Grizzly Bears; Lava Spike; Black Lotus
+Bot2.Graveyard = Plains; Swamp; Forest; Lightning Bolt
+Bot1.Hand = Divination; Island; Island; Island; Island; Shock
