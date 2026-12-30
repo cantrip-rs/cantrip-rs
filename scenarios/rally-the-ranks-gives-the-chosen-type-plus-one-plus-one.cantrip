@@ -1,0 +1,49 @@
+# Rally the Ranks, cast for two on turn 5, with Dwarf chosen: Bot1's Dwarven Provisioner, a Dwarf, becomes 3/3, and Bot2's
+# stays 2/2 (CR 205.3m, 613.4c).
+
+[Bot1 Deck]
+Dwarven Provisioner
+Rally the Ranks
+Plains x18
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Dwarven Provisioner
+Plains x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Dwarven Provisioner.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Dwarven Provisioner.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Rally the Ranks.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+
+[Expect]
+Bot1.Battlefield.Dwarven Provisioner.Power = 3
+Bot1.Battlefield.Dwarven Provisioner.Toughness = 3
+Bot2.Battlefield.Dwarven Provisioner.Power = 2
+Bot2.Battlefield.Dwarven Provisioner.Toughness = 2

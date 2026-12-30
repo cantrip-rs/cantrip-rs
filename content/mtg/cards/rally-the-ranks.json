@@ -1,0 +1,6 @@
+{
+  "name": "Rally the Ranks",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1."
+}
