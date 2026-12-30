@@ -91,6 +91,14 @@ pub fn controls_snow_land(q: &dyn Query, player: PlayerId) -> bool {
     q.state().battlefield().iter().any(|&id| q.controller(id) == player && q.chars(id).supertypes.snow && q.chars(id).is(CardType::Land))
 }
 
+/// Whether `player` controls three or more lands with the same name (CR 201.2a): the lands it controls, counted name by name
+/// (`most_with_the_same_name`). Endless Atlas's and Sceptre of Eternal Glory's "Activate only if you control three or more
+/// lands with the same name" ask it, asked as the ability is activated (CR 602.5b).
+pub fn controls_three_lands_with_the_same_name(q: &dyn Query, player: PlayerId) -> bool {
+    let lands: Vec<ObjectId> = q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Land)).collect();
+    crate::most_with_the_same_name(q, &lands) >= 3
+}
+
 /// "Put a flood counter on target land. It's an Island in addition to its other types for as long as it has a flood counter on it"
 /// (CR 122.1, 305.7, 611.2b), the land the ability's first target: the land type is added in layer 4 and keeps the land's others; an
 /// Island has "{T}: Add {U}" (CR 305.6). It lasts as long as the counter does, whatever becomes of the source (the rulings), and
