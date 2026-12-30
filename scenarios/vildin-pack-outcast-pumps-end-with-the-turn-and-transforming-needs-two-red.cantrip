@@ -1,0 +1,74 @@
+# Vildin-Pack Outcast: seven mana with one red do not pay {5}{R}{R}. That red pays {R}, which makes it 5/3, and it is 4/4 again on
+# turn 4. On turn 5 it transforms; on turn 7 two activations of "{1}: This creature gets +1/+0 until end of turn" make Dronepack
+# Kindred 7/7, and it is 5/7 again on turn 8.
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Vildin-Pack Outcast
+Mountain x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Vildin-Pack Outcast.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Vildin-Pack Outcast.Activate(Ability: Transform; Mana: short)
+Bot1.Battlefield.Vildin-Pack Outcast.Activate(Ability: {R}: This)
+? Bot1.Mana = {U}{U}{U}{U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vildin-Pack Outcast.Power = 5
+? Bot1.Battlefield.Vildin-Pack Outcast.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Vildin-Pack Outcast.Power = 4
+? Bot1.Battlefield.Vildin-Pack Outcast.Toughness = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Vildin-Pack Outcast.Activate(Ability: Transform)
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Dronepack Kindred.Activate
+Bot1.Battlefield.Dronepack Kindred.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dronepack Kindred.Power = 7
+? Bot1.Battlefield.Dronepack Kindred.Toughness = 7
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Dronepack Kindred.Power = 5
+Bot1.Battlefield.Dronepack Kindred.Toughness = 7

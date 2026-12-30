@@ -1,0 +1,21 @@
+{
+  "name": "Vildin-Pack Outcast",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Werewolf Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\n{R}: This creature gets +1/-1 until end of turn.\n{5}{R}{R}: Transform this creature.",
+  "keywords": [
+    "Trample"
+  ],
+  "backFace": {
+    "name": "Dronepack Kindred",
+    "type": "Creature — Eldrazi Werewolf",
+    "power": 5,
+    "toughness": 7,
+    "oracleText": "Trample\n{1}: This creature gets +1/+0 until end of turn.",
+    "keywords": [
+      "Trample"
+    ]
+  }
+}
