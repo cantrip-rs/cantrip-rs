@@ -1,0 +1,11 @@
+{
+  "name": "Master of the Feast",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment Creature — Demon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nAt the beginning of your upkeep, each opponent draws a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

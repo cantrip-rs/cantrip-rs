@@ -1,0 +1,33 @@
+# Master of the Feast has flying (CR 702.9b): Bot2's Memnite, a ground creature with no flying or reach, cannot block it (CR 509.1b). Master is cast on
+# turn 1 with Black Lotus (BBB pays {1}{B}{B}) and attacks on turn 3 as a 5/5: the block is refused and Bot2 goes from 20 to 15.
+
+[Bot1 Deck]
+Black Lotus
+Master of the Feast
+Swamp x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Master of the Feast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Master of the Feast > Bot2)
+! Bot2.Block(Memnite > Master of the Feast)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15

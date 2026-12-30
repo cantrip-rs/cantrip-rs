@@ -1,0 +1,30 @@
+# Master of the Feast: "At the beginning of your upkeep, each opponent draws a card." At Bot1's upkeep on turn 4 Bot2 and Bot3
+# each draw: libraries of 13, 12 after their own turns' draws, 11 after the ability. Bot1 drew only for turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Master of the Feast
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Master of the Feast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Library.Count = 11
+Bot3.Library.Count = 11
