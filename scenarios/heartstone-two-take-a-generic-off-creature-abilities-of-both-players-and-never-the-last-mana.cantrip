@@ -1,0 +1,117 @@
+# Heartstone: "Activated abilities of creatures cost {1} less to activate. This effect can't reduce the mana in that cost
+# to less than one mana." Bot1 and Bot2 each cast one. Bot2's Greenbelt Guardian exhausts ({3}{G}) for {1}{G}: both
+# Heartstones, on any player's creature. Bot1's Jayemdae Tome is no creature and still costs {4}, Krosan Tusker's cycling
+# in hand is no creature's ability and still costs {2}{G}, Cinder Elemental's {X}{R} with X 3 costs {1}{R}, and Adarkar
+# Sentinel's {1} stays {1} (refused with nothing left to pay it). Llanowar Elves' {T} alone gains no mana cost.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Heartstone
+Mountain
+Cinder Elemental
+Mountain
+Black Lotus
+Adarkar Sentinel
+Jayemdae Tome
+Krosan Tusker
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Heartstone
+Greenbelt Guardian
+Forest
+Llanowar Elves
+Island x3
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Heartstone.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Heartstone.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Cinder Elemental.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Greenbelt Guardian.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Adarkar Sentinel.Cast
+[T6 Bot2.Main1]
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Greenbelt Guardian.Activate(Ability: Exhaust)
+? Bot2.Mana =
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Jayemdae Tome.Cast
+[T8 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Mana = {G}
+[T9 Bot1.Upkeep]
+Bot1.Battlefield.Mountain#1.Activate
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Jayemdae Tome.Activate(Mana: short)
+[T11 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+[T11 Bot1.Main1]
+! Bot1.Hand.Krosan Tusker.Activate(Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Cinder Elemental.Activate(Bot2; X: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T13 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+[T13 Bot1.Main1]
+! Bot1.Battlefield.Adarkar Sentinel.Activate(Mana: short)
+[T15 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Adarkar Sentinel.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Adarkar Sentinel.Toughness = 4
+Bot2.Battlefield.Greenbelt Guardian.Power = 5
+Bot2.Life = 17
