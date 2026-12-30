@@ -1,0 +1,43 @@
+# Shifting Sky with Red chosen reaches every player's nonland permanents, not only its controller's (CR 110.1, 613.1e): Bot2's colourless
+# Memnite, cast on turn 2, is red on turn 5 once Bot1 casts Shifting Sky. Bot1's Memnite is red too, as in the other scenario.
+
+[Bot1 Deck]
+Shifting Sky
+Memnite
+Island x3
+Plains x17
+
+[Bot2 Deck]
+Memnite
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Shifting Sky.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+
+[Expect]
+Bot1.Battlefield.Shifting Sky.ChosenColor = Red
+Bot2.Battlefield.Memnite.Colors = Red
+Bot1.Battlefield.Memnite.Colors = Red
