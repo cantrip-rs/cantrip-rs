@@ -1,0 +1,85 @@
+# Memnite's encore costs {0}, its mana cost, and Walking Ballista's {X}{X} is {0} too, X being 0 (CR 107.3g): the 0/0 copy dies at once. Bot2's Memnite in its
+# own graveyard has no encore. Fear: Bot2's Wall of Air can't block Wire Surgeons (CR 702.36b), its artifact Ornithopter can.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Wire Surgeons
+Memnite
+Walking Ballista
+Faithless Looting
+Swamp x12
+
+[Bot2 Deck]
+Gleemox x3
+Wall of Air
+Memnite
+Ornithopter
+Faithless Looting
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wire Surgeons.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Wall of Air.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Walking Ballista)
+Bot1.Graveyard.Walking Ballista.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista = (absent)
+? Exile = Walking Ballista
+Bot1.Graveyard.Memnite.Activate(Ability: Encore)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Wire Surgeons > Bot2; Alone: yes)
+Bot1.Attack(Wire Surgeons; Memnite)
+! Bot2.Block(Wall of Air > Wire Surgeons)
+Bot2.Block(Wall of Air > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite = (absent)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Island)
+! Bot2.Graveyard.Memnite.Activate(Ability: Encore)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wire Surgeons)
+Bot2.Block(Ornithopter > Wire Surgeons)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot2.Battlefield.Ornithopter = (absent)
