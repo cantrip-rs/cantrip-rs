@@ -1,0 +1,42 @@
+# Bob, Reluctant HYDRA Agent: "Whenever Bob attacks alone, return him to his owner's hand. If you do, each opponent loses 2 life and you
+# gain 2 life." Bot1 casts Bob on turn 3 with two Swamps (Bob is 2/2). On turn 5 it attacks Bot2 alone: Bob goes back to Bot1's hand (it
+# is a card again, power 2), and Bot2 goes from 20 to 18 while Bot1 goes from 20 to 22. Bot2 has no creatures.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Bob, Reluctant HYDRA Agent
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Bob, Reluctant HYDRA Agent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bob, Reluctant HYDRA Agent > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Bob, Reluctant HYDRA Agent = (absent)
+Bot1.Hand.Bob, Reluctant HYDRA Agent.Power = 2
