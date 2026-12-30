@@ -1,0 +1,44 @@
+# Match the Odds: the token is created first and the creatures are counted then (CR 608.2c). With Match the Odds on the stack Bot2 casts Crafty
+# Cutpurse, whose effect has the Ally token created under Bot2's control. Bot1's opponent now controls the Cutpurse and the token: two
+# counters on the token, a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Match the Odds
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Crafty Cutpurse
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Match the Odds.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Crafty Cutpurse.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Ally Token.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Ally Token.Power = 3
+Bot2.Battlefield.Crafty Cutpurse.Counters.PlusOnePlusOne = (absent)

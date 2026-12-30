@@ -1,0 +1,34 @@
+# Match the Odds {2}{G} sorcery: "Create a 1/1 white Ally creature token. Put a +1/+1 counter on it for each creature your opponents
+# control." Bot2 has exactly one creature (Memnite), so the token is a 2/2 with one counter. A count of one must still put a counter on it.
+
+[Bot1 Deck]
+Black Lotus
+Match the Odds
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Match the Odds.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ally Token.Power = 2
+Bot1.Battlefield.Ally Token.Toughness = 2
+Bot1.Battlefield.Ally Token.Counters.PlusOnePlusOne = 1
