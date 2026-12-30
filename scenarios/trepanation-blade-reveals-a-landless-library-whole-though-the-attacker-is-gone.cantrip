@@ -1,0 +1,53 @@
+# Trepanation Blade when the attacker dies before the ability resolves (CR 608.2h) and the defending player's library holds no
+# land: Bot2 Shocks the Memnite in response, then reveals all three cards left and puts them into its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Trepanation Blade
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x6
+Divination
+Divination
+Memnite
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Trepanation Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Trepanation Blade.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Library.Count = 0
+Bot2.Graveyard = Memnite; Divination; Divination; Shock
+Bot2.Life = 20

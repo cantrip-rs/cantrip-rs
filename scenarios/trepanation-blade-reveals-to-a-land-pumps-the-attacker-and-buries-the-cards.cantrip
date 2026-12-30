@@ -1,0 +1,47 @@
+# Trepanation Blade, {3}: "Whenever equipped creature attacks, defending player reveals cards from the top of their library
+# until they reveal a land card. The creature gets +1/+0 until end of turn for each card revealed this way. That player puts
+# the revealed cards into their graveyard. Equip {2}." (CR 508.5, 701.20a.) Bot2 attacks nothing: it defends, and its library
+# holds Shock, Divination and a Mountain, three cards, the land counted: Memnite deals 4. Bot1's own library is untouched
+# (the Island under them in Bot2's graveyard is its discard to hand size).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Trepanation Blade
+Island x10
+
+[Bot2 Deck]
+Island x8
+Shock
+Divination
+Mountain
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Trepanation Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Trepanation Blade.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot2.Graveyard = Mountain; Divination; Shock; Island
+Bot1.Library.Count = 6

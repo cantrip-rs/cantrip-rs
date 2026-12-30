@@ -1,0 +1,53 @@
+# Trepanation Blade when a planeswalker is attacked (the ruling, CR 508.5): the defending player is its controller, so Bot2
+# reveals. Its library's top cards are Shock and a Mountain: the Memnite gets +2/+0 and takes all of Jace Beleren's loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Trepanation Blade
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x6
+Shock
+Mountain
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Trepanation Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Trepanation Blade.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot2.Graveyard.Count = 4
