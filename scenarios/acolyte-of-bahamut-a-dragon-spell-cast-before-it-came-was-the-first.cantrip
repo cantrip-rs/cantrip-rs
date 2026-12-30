@@ -1,0 +1,57 @@
+# Acolyte of Bahamut: Dragon Engine ({3}) is cast on turn 1 before the Acolyte and the commander Memnite are on the battlefield, and
+# is the first Dragon spell of that turn all the same: Dragon Hatchling ({1}{R}) can't be paid with {R} after it. On turn 3 it is.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x6
+Acolyte of Bahamut
+Dragon Engine
+Dragon Hatchling
+Island x20
+
+[Bot2 Commander]
+Juggernaut
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Acolyte of Bahamut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Command.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Dragon Hatchling.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Hatchling.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dragon Hatchling.Toughness = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Acolyte of Bahamut",
+  "manaCost": "{1}{G}",
+  "type": "Legendary Enchantment — Background",
+  "oracleText": "Commander creatures you own have \"The first Dragon spell you cast each turn costs {2} less to cast.\""
+}

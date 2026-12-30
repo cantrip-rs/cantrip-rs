@@ -1,0 +1,56 @@
+# Acolyte of Bahamut: "commander creatures" (the ruling): Bot1's commander Smuggler's Copter is no creature and has no ability, so
+# Dragon Hatchling ({1}{R}) can't be paid with {R}. Crewed by Memnite it is a creature, and {R} pays.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Commander]
+Smuggler's Copter
+
+[Bot1 Deck]
+Gleemox x5
+Acolyte of Bahamut
+Memnite
+Dragon Hatchling
+Island x20
+
+[Bot2 Commander]
+Juggernaut
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Command.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Acolyte of Bahamut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Dragon Hatchling.Cast(Mana: short)
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dragon Hatchling.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dragon Hatchling.Toughness = 1

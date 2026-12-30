@@ -1,0 +1,78 @@
+# Acolyte of Bahamut (CR 601.2f, 118.7): turn 1, with Bot1's commander Memnite still in the command zone, Dragon Hatchling ({1}{R})
+# can't be paid with {R}. With Memnite on the battlefield Grizzly Bears, no Dragon, costs its {1}{G}, and the Hatchling after it is
+# the first Dragon spell: {R}, the generic part alone taken off. The second, Dragon Egg ({2}{R}), can't be paid with {R}. Turn 2:
+# Bot2's Hatchling can't be paid with {R}. Turn 3: Chardalyn Dragon ({6}) takes four mana, all of the pool: {2} less and no more,
+# though Bot1 also controls two creatures that are not commanders.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x6
+Acolyte of Bahamut
+Grizzly Bears
+Dragon Hatchling
+Dragon Egg
+Chardalyn Dragon
+Island x20
+
+[Bot2 Commander]
+Juggernaut
+
+[Bot2 Deck]
+Gleemox
+Dragon Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Acolyte of Bahamut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Dragon Hatchling.Cast(Mana: short)
+Bot1.Command.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Hatchling.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Dragon Egg.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Dragon Hatchling.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Chardalyn Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dragon Hatchling.Toughness = 1
+Bot1.Battlefield.Chardalyn Dragon.Tapped = false

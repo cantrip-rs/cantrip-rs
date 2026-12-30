@@ -1,0 +1,54 @@
+# Acolyte of Bahamut (CR 612.2, 612.3): Artificial Evolution changes "Dragon" to "Goblin" in its text, and the ability it gives the
+# commander Memnite reads so: Dragon Hatchling ({1}{R}) can't be paid with {R}, and Goblin Piker ({1}{R}) is.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x4
+Acolyte of Bahamut
+Artificial Evolution
+Dragon Hatchling
+Goblin Piker
+Island x20
+
+[Bot2 Commander]
+Juggernaut
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Command.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Acolyte of Bahamut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Acolyte of Bahamut)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Dragon Hatchling.Cast(Mana: short)
+Bot1.Hand.Goblin Piker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Piker.Power = 2
