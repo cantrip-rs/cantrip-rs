@@ -1,0 +1,75 @@
+# Kathril puts a flying and a vigilance counter on Memnite for Serra Angel and gets two +1/+1 counters. Returned to hand
+# with Unsummon and cast again, it puts a second of each on Memnite and again gets two, not four: the counters already
+# there weren't put this way.
+
+[Variant]
+Bot1: hand 16; maximum 16
+
+[Bot1 Deck]
+Kathril, Aspect Warper
+Entomb
+Memnite
+Unsummon
+Gleemox x12
+Swamp x18
+Serra Angel
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Serra Angel)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Kathril, Aspect Warper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Kathril, Aspect Warper.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Kathril, Aspect Warper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Green)
+Bot1.Hand.Kathril, Aspect Warper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Choose(Memnite)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Counters.Flying = 2
+Bot1.Battlefield.Memnite.Counters.Vigilance = 2
+Bot1.Battlefield.Kathril, Aspect Warper.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,78 @@
+# Thrasta, Tempest's Roar in Bot1's graveyard has trample and trample over planeswalkers, a variant of it (CR 702.19c): a counter of
+# each variant kind is put (the ruling on hexproof, CR 122.1b), trample on Kathril and the other on Memnite, and two +1/+1 counters on
+# Kathril. Its haste isn't named, and it has no hexproof in a graveyard. Akroma, Vision of Ixidor then gives +1/+1 to each for trample:
+# the variant alone counts as the keyword (its ruling).
+
+[Variant]
+Bot1: hand 18; maximum 18
+
+[Bot1 Deck]
+Kathril, Aspect Warper
+Akroma, Vision of Ixidor
+Entomb
+Memnite
+Gleemox x14
+Swamp x18
+Thrasta, Tempest's Roar
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Thrasta, Tempest's Roar)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Kathril, Aspect Warper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kathril, Aspect Warper)
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Kathril, Aspect Warper.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Kathril, Aspect Warper.Counters.Trample = 1
+? Bot1.Battlefield.Kathril, Aspect Warper.Keywords = Trample
+? Bot1.Battlefield.Memnite.Counters.TrampleOverPlaneswalkers = 1
+? Bot1.Battlefield.Memnite.Keywords = TrampleOverPlaneswalkers
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Battlefield.Gleemox#13.Activate(Color: White)
+Bot1.Hand.Akroma, Vision of Ixidor.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Kathril, Aspect Warper.Power = 6
