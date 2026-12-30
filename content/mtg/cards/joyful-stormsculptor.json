@@ -1,0 +1,8 @@
+{
+  "name": "Joyful Stormsculptor",
+  "manaCost": "{3}{U}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, create two 1/1 blue and red Elemental creature tokens.\nWhenever you cast a spell that has convoke, this creature deals 1 damage to each opponent and each battle they protect."
+}

@@ -1,0 +1,46 @@
+# Joyful Stormsculptor: Eirdu, Carrier of Dawn gives Bot1's creature spells convoke, so Memnite is a spell that has convoke (CR
+# 702.51a, 611.3a); Bot2's Memnite isn't, and isn't Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Eirdu, Carrier of Dawn
+Black Lotus
+Black Lotus
+Joyful Stormsculptor
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eirdu, Carrier of Dawn.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Joyful Stormsculptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
