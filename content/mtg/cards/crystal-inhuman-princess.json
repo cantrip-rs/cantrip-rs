@@ -1,0 +1,11 @@
+{
+  "name": "Crystal, Inhuman Princess",
+  "manaCost": "{1}{R}{G}",
+  "type": "Legendary Creature — Inhuman Noble Hero",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast a noncreature spell, Crystal deals X damage to each opponent, where X is the number of colors that spell is.\n{T}: Add {R}, {G}, {W}, or {U}.",
+  "keywords": [
+    "Flying"
+  ]
+}

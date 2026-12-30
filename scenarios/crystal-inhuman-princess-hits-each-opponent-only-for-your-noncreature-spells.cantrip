@@ -1,0 +1,68 @@
+# Crystal in a three-player game: "Whenever you cast a noncreature spell, Crystal deals X damage to each opponent, where X is the number of
+# colors that spell is." Bot2's Lightning Bolt and Bot1's Llanowar Elves don't trigger it. Bot1's Lightning Helix at Bot2 is red and white:
+# Crystal deals 2 to Bot2 and to Bot3, then the Helix 3 to Bot2. Black is no color of Crystal's mana.
+
+[Bot1 Deck]
+Crystal, Inhuman Princess
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Llanowar Elves
+Lightning Helix
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Crystal, Inhuman Princess.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Crystal, Inhuman Princess.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 15
+Bot3.Life = 18
