@@ -1,0 +1,48 @@
+# Tooth Collector (CR 611.2a, 603.3d): its enters-the-battlefield ability gives one creature Bot2 controls -1/-1 until end of turn. Bot2
+# has a Memnite (cast on T2) and an Ornithopter (0/2, cast on T4), so Bot1 is refused its own Tooth Collector, then targets the
+# Ornithopter, which becomes -1/1 (the Memnite is untouched). Tooth Collector is a 3/2 with no delirium in this scenario.
+
+[Bot1 Deck]
+Swamp
+Tooth Collector
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tooth Collector.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Tooth Collector)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Ornithopter.Power = -1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot1.Battlefield.Tooth Collector.Power = 3
+Bot1.Battlefield.Tooth Collector.Toughness = 2
