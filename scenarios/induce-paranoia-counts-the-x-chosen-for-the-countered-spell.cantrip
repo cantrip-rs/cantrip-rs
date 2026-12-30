@@ -1,0 +1,46 @@
+# "X is the spell's mana value": on the stack the X of Stroke of Genius ({X}{2}{U}) is the number chosen for it (CR
+# 202.3e), 2, so its mana value is 5 and Bot2 mills five cards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Induce Paranoia
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Island
+Mox Pearl
+Stroke of Genius
+Island x4
+Forest x5
+Island x4
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Stroke of Genius.Cast(Bot2; X: 2)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Induce Paranoia.Cast(Stack.Stroke of Genius)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Library.Count = 4
+Bot2.Graveyard = Forest; Forest; Forest; Forest; Forest; Stroke of Genius; Black Lotus

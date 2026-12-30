@@ -1,0 +1,42 @@
+# Induce Paranoia ({2}{U}{U}): "Counter target spell. If {B} was spent to cast this spell, that spell's controller mills X cards, where X is the spell's
+# mana value" (CR 701.6, 202.3). The same board as the black scenario, but Bot1 pays {2}{U}{U} with Sapphire, Island, Pearl and Emerald and
+# leaves Mox Jet untapped, so no {B} is spent. Ancestral Recall is countered and Bot2 mills nothing: library 13 after the turn 2 draw; the
+# graveyard holds only the countered Ancestral.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Induce Paranoia
+Island x16
+
+[Bot2 Deck]
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Induce Paranoia.Cast(Stack.Ancestral Recall)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Mox Jet.Tapped = false
