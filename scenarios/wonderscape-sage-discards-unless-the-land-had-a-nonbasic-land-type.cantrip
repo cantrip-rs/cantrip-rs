@@ -1,0 +1,55 @@
+# Returning an Island: Bot1 draws and discards. On turn 3 it returns Azorius Guildgate, a Gate: it draws and keeps every card. On turn 5
+# Command Tower, a nonbasic land with no land type at all: Bot1 discards (CR 205.3i).
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Concordant Crossroads
+Wonderscape Sage
+Island
+Azorius Guildgate
+Command Tower
+Shock
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Wonderscape Sage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wonderscape Sage.Keywords = Flying; Haste
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wonderscape Sage.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+? Bot1.Hand = Azorius Guildgate; Command Tower; Island
+[T3 Bot1.Main1]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Battlefield.Wonderscape Sage.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Bot1.Hand = Azorius Guildgate; Command Tower; Forest; Forest; Island
+[T5 Bot1.Main1]
+Bot1.Hand.Command Tower.Play
+Bot1.Battlefield.Wonderscape Sage.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Command Tower)
+
+[Expect]
+Turn = 5
+Bot1.Hand = Azorius Guildgate; Forest; Forest; Forest; Forest; Island
+Bot1.Graveyard = Command Tower; Shock
