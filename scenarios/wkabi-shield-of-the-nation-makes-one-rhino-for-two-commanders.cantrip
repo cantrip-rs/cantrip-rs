@@ -1,0 +1,63 @@
+# W'Kabi, Shield of the Nation: Bot1 attacks with both of its commanders at once. The ability triggers once: one Rhino.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Commander]
+Raging Goblin
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Gleemox x8
+W'Kabi, Shield of the Nation
+Hedron Archive
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Hand.W'Kabi, Shield of the Nation.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hedron Archive.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin; Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Turn = 3
+? Bot2.Life = 37
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Hedron Archive; Isamaru, Hound of Konda; Raging Goblin; Rhino Token; W'Kabi, Shield of the Nation
+
+[Expect]
+Turn = 3
+Bot2.Life = 37
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Hedron Archive; Isamaru, Hound of Konda; Raging Goblin; Rhino Token; W'Kabi, Shield of the Nation

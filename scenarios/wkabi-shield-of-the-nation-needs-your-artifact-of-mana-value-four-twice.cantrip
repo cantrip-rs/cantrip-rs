@@ -1,0 +1,77 @@
+# W'Kabi, Shield of the Nation as Bot1's commander. On turn 3 Bot1 has a Worn Powerstone, mana value 3, and Bot2 a Hedron Archive: attacking
+# triggers nothing. On turn 5 Bot1 has an Archive too, but Shatter destroys it with the ability on the stack: no Rhino (CR 603.4).
+
+[Format]
+Commander
+
+[Variant]
+Bot2: hand 6; maximum 20
+
+[Bot1 Commander]
+W'Kabi, Shield of the Nation
+
+[Bot1 Deck]
+Gleemox x5
+Worn Powerstone
+Hedron Archive
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Hedron Archive
+Shatter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Command.W'Kabi, Shield of the Nation.Cast
+Bot1.Hand.Worn Powerstone.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Hedron Archive.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(W'Kabi, Shield of the Nation)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hedron Archive.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(W'Kabi, Shield of the Nation)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Hedron Archive)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Turn = 5
+? Bot2.Life = 36
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; W'Kabi, Shield of the Nation; Worn Powerstone
+
+[Expect]
+Turn = 5
+Bot2.Life = 36
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; W'Kabi, Shield of the Nation; Worn Powerstone
