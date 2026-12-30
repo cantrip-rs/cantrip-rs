@@ -1,0 +1,63 @@
+# Unholy Hunger with spell mastery: "Destroy target creature." then "Spell mastery — If there are two or more instant and/or sorcery cards in your
+# graveyard, you gain 2 life." Two Lightning Bolts are in Bot1's graveyard before Unholy Hunger is cast, so mastery holds: Bot2's Memnite dies,
+# Bot1 gains 2 (20 to 22). Bot2 takes 6 from the Bolts (20 to 14).
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mox Jet
+Swamp
+Unholy Hunger
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Unholy Hunger.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 14
+Bot2.Graveyard = Memnite
+Bot1.Graveyard.Count = 3
