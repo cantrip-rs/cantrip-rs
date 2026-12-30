@@ -1,0 +1,61 @@
+# The Vision and Scarlet Witch {2}{R}{R} 3/3 flying: cast on turn 3 with four Moxes (Ruby and Gleemox for red, Pearl and Sapphire for generic).
+# On turn 5 it attacks Bot2, whose Memnite (a ground creature) may not block it: the refusal holds only if the Vision has flying, so the
+# Vision's 3 damage goes through and Bot2 drops from 20 to 17.
+
+[Bot1 Deck]
+Mox Ruby
+Gleemox
+Mox Pearl
+Mox Sapphire
+The Vision and Scarlet Witch
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Vision and Scarlet Witch.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(The Vision and Scarlet Witch > Bot2)
+! Bot2.Block(Memnite > The Vision and Scarlet Witch)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.The Vision and Scarlet Witch.Power = 3
