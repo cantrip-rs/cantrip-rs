@@ -1,0 +1,12 @@
+{
+  "name": "Mindwrack Demon",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying, trample\nWhen this creature enters, mill four cards.\nDelirium — At the beginning of your upkeep, you lose 4 life unless there are four or more card types among cards in your graveyard.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
