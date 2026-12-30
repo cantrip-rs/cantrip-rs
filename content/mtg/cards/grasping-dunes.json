@@ -1,0 +1,5 @@
+{
+  "name": "Grasping Dunes",
+  "type": "Land — Desert",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Put a -1/-1 counter on target creature. Activate only as a sorcery."
+}

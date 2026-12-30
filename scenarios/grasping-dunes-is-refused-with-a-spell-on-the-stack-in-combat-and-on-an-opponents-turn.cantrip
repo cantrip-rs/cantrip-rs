@@ -1,0 +1,40 @@
+# "Activate only as a sorcery" (CR 602.5d): with Mox Jet untapped to pay {1}, Grasping Dunes is refused on turn 3 while Bot1's Memnite is on
+# the stack, then in Bot1's beginning of combat, and on turn 4 in Bot2's main phase. In Bot1's next main phase, with an empty stack, it
+# goes through and Bot2's Memnite dies of the -1/-1 counter.
+
+[Bot1 Deck]
+Grasping Dunes
+Mox Jet
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Grasping Dunes.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Grasping Dunes.Activate(Ability: {1}; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Grasping Dunes.Activate(Ability: {1}; Bot2.Battlefield.Memnite)
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Grasping Dunes.Activate(Ability: {1}; Bot2.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Grasping Dunes.Activate(Ability: {1}; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+? Bot2.Graveyard = Memnite; Island
+? Bot1.Graveyard = Grasping Dunes
+? Bot1.Battlefield = Memnite; Mox Jet
+
+[Expect]
+Turn = 5

@@ -1,0 +1,49 @@
+# Grasping Dunes' {1}, {T}, Sacrifice this land ability (CR 118.3, 602.2b) is paid exactly with a Forest's one mana: the Memnite under
+# Bot2's control gets a -1/-1 counter as a 1/1 and dies, and the Dunes is sacrificed. Activation is only as a sorcery (CR 602.5d), so at
+# Bot2's end step on turn 4 the same ability is refused while Bot1 has an untapped Forest that could pay its {1}.
+
+[Bot1 Deck]
+Forest
+Grasping Dunes
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T1 Bot1.End]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Grasping Dunes.Play
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.End]
+! Bot1.Battlefield.Grasping Dunes.Activate(Ability: {1}; Bot2.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Grasping Dunes.Activate(Ability: {1}; Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Grasping Dunes = (absent)
+Bot1.Graveyard = Grasping Dunes
