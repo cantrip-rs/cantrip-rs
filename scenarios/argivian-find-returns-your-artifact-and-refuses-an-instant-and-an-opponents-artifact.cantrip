@@ -1,0 +1,55 @@
+# Argivian Find ({W}, CR 115.1, 400.3): an instant, "Return target artifact or enchantment card from your graveyard to your hand".
+# Bot1's Ornithopter, killed by its own Lightning Bolt on turn 3, returns to hand; the Bolt is refused. Bot2's Ornithopter, killed by
+# Bot2's own Bolt on turn 2, is refused.
+
+[Bot1 Deck]
+Plains
+Mountain
+Ornithopter
+Lightning Bolt
+Argivian Find
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+! Bot1.Hand.Argivian Find.Cast(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Hand.Argivian Find.Cast(Bot2.Graveyard.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Argivian Find.Cast(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2

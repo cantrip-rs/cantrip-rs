@@ -1,0 +1,6 @@
+{
+  "name": "Argivian Find",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Return target artifact or enchantment card from your graveyard to your hand."
+}
