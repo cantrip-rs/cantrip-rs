@@ -1,0 +1,70 @@
+# Bond of Revival: "Return target creature card from your graveyard to the battlefield. It gains haste until your next turn." Bot2's Bolt
+# kills Bot1's Foulmire Knight on turn 2; on turn 3 Bot1 Bolts Bot2's Ornithopter (Bot1's Bolt is then in its graveyard) and casts Black
+# Lotus. On turn 5 Bot1 casts Bond of Revival ({4}{B}) paid by Black Lotus (three black) and two lands: its own Bolt (not a creature card)
+# and Bot2's Ornithopter (not "from your graveyard") are refused, and the Knight returns with haste. The Knight still has haste on Bot2's
+# turn 6 and loses it at the start of Bot1's turn 7.
+
+[Bot1 Deck]
+Swamp
+Foulmire Knight
+Lightning Bolt
+Bond of Revival
+Mountain
+Black Lotus
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Ornithopter
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Foulmire Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Foulmire Knight)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Bond of Revival.Cast(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Hand.Bond of Revival.Cast(Bot2.Graveyard.Ornithopter)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bond of Revival.Cast(Bot1.Graveyard.Foulmire Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Foulmire Knight.Keywords = Deathtouch; Haste
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Foulmire Knight.Keywords = Deathtouch; Haste
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Foulmire Knight.Keywords = Deathtouch
+
+[Expect]
+Bot1.Battlefield.Foulmire Knight.Keywords = Deathtouch
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 2
