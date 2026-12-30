@@ -1,0 +1,38 @@
+# Professor of Zoomancy: "When this creature enters, create a 1/1 black and green Pest creature token..." The Professor is a 4/3 Bear Druid
+# and its entry creates exactly one 1/1 Pest. Bot1 casts it on turn 1 with Black Lotus (green) and a Forest; the Pest is a 1/1 and there is
+# no second Pest.
+
+[Bot1 Deck]
+Black Lotus
+Professor of Zoomancy
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Professor of Zoomancy.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Professor of Zoomancy.Power = 4
+? Bot1.Battlefield.Professor of Zoomancy.Toughness = 3
+? Bot1.Battlefield.Pest Token.Power = 1
+? Bot1.Battlefield.Pest Token.Toughness = 1
+? Bot1.Battlefield.Pest Token#2 = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Professor of Zoomancy.Power = 4
+Bot1.Battlefield.Pest Token#2 = (absent)
