@@ -1,0 +1,66 @@
+# Bot1 chooses a card each time the Sphinx deals combat damage to Bot2, who guesses before it is shown. "Not greater" is
+# wrong for Serra Angel, mana value 5, and "greater" for Hill Giant, whose value is exactly 4: both are cast free. "Not
+# greater" is right for Wind Drake: Bot1 is asked all the same, with nothing to choose, and it stays in hand.
+
+[Variant]
+Bot1: hand 12; maximum 12
+
+[Bot1 Deck]
+Master of Predicaments
+Serra Angel
+Hill Giant
+Wind Drake
+Gleemox x5
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Master of Predicaments.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Predicaments > Bot2)
+! Bot2.Block(Memnite > Master of Predicaments)
+Bot1.Choose(Serra Angel)
+Bot2.Decline
+Bot1.Choose(Serra Angel)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Serra Angel.Power = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Predicaments > Bot2)
+Bot1.Choose(Hill Giant)
+Bot2.Accept
+Bot1.Choose(Hill Giant)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Predicaments > Bot2)
+Bot1.Choose(Wind Drake)
+Bot2.Decline
+! Bot1.Choose(Wind Drake)
+Bot1.Choose()
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 8
+Bot1.Battlefield.Wind Drake = (absent)
+Bot1.Hand = Island; Island; Island; Island; Island; Island; Wind Drake
