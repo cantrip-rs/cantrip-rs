@@ -1,0 +1,48 @@
+# Rhys the Exiled's "{B}, Sacrifice an Elf: Regenerate Rhys." (CR 701.19a, 118.3): Bot2's Shock (2 damage) kills the 3/2 Rhys on turn 4.
+# Bot1 answers with the Swamp's {B} and sacrifices Llanowar Elves; the shield replaces the destruction and taps Rhys.
+[Bot1 Deck]
+Black Lotus
+Rhys the Exiled
+Llanowar Elves
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rhys the Exiled.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Rhys the Exiled)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate(Ability: Add {B})
+Bot1.Battlefield.Rhys the Exiled.Activate(Sacrifice: Llanowar Elves; Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Rhys the Exiled.Tapped = true
+Bot1.Battlefield.Rhys the Exiled.Damage = 0
+Bot1.Graveyard.Count = 2
