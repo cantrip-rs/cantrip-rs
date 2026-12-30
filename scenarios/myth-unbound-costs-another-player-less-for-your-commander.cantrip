@@ -1,0 +1,75 @@
+# The 2018-12-07 ruling on Myth Unbound: another player casting your commander pays less as well. Bot1 cast Jocasta, Automaton Avenger ({3}) once
+# from the command zone; Bot2, who exiled her with Hostage Taker, casts her for {2}.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 7; maximum 20
+Bot2: hand 7; maximum 20
+
+[Bot1 Commander]
+Jocasta, Automaton Avenger
+
+[Bot1 Deck]
+Gleemox x6
+Myth Unbound
+Island x30
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot2 Deck]
+Gleemox x6
+Hostage Taker
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Jocasta, Automaton Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Myth Unbound.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Hostage Taker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Jocasta, Automaton Avenger)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Exile.Jocasta, Automaton Avenger.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Mana =
+Bot2.Battlefield.Jocasta, Automaton Avenger.Types = Artifact; Creature
+Bot1.Battlefield.Myth Unbound.Types = Enchantment

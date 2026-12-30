@@ -1,0 +1,59 @@
+# Upheaval would return Myth Unbound and Rograkh, Son of Rohgahh to hand at once, and Bot1 puts Rograkh into the command zone instead (CR
+# 903.9b). Myth Unbound leaves at the same time, so its ability doesn't trigger (the 2018-07-13 ruling).
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Gleemox x9
+Myth Unbound
+Upheaval
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Myth Unbound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Upheaval.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Turn = 1
+? Bot1.Command = Rograkh, Son of Rohgahh
+? Bot1.Hand.Count = 10
+? Bot1.Library.Count = 30
+
+[Expect]
+Turn = 1
+Bot1.Command = Rograkh, Son of Rohgahh
+Bot1.Hand.Count = 10
+Bot1.Library.Count = 30
