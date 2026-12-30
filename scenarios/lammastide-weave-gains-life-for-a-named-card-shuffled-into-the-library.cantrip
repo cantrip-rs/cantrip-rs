@@ -1,0 +1,26 @@
+# Bot2 mills Darksteel Colossus, the chosen name, which is shuffled into its library instead of being put into its graveyard. It was
+# milled this way all the same (the owner's ruling, 2026-12-29), so Bot1 gains 11 life, its mana value, and draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Lammastide Weave
+Island x13
+
+[Bot2 Deck]
+Island x7
+Darksteel Colossus
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lammastide Weave.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Darksteel Colossus)
+
+[Expect]
+Bot1.Life = 31
+Bot1.Hand.Count = 6
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 8

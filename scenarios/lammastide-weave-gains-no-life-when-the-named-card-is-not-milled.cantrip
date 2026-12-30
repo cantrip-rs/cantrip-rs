@@ -1,0 +1,52 @@
+# Lammastide Weave ({1}{G}) is cast on turn 7 at Bot2 and Bot1 names Grizzly Bears, but the card milled from Bot2's library is Hill
+# Giant (mana value 4), so no card with the chosen name is milled and Bot1 gains no life (CR 201.4, 701.17a). Bot1 still draws
+# a card. Bot2's graveyard holds four cards: three cleanup discards on turns 2, 4 and 6 and the milled Giant.
+
+[Bot1 Deck]
+Lammastide Weave
+Forest x20
+
+[Bot2 Deck]
+Island x10
+Hill Giant
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Lammastide Weave.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Grizzly Bears)
+
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot2.Graveyard.Count = 4
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard.Hill Giant.Power = 3
+Bot2.Graveyard.Count = 4
+Bot1.Hand.Count = 6
+Bot2.Library.Count = 19

@@ -1,0 +1,51 @@
+# Lammastide Weave ({1}{G}) is cast on turn 7 at Bot2 and Bot1 names Grizzly Bears (mana value 2). The card milled from Bot2's
+# library is Grizzly Bears, so Bot1 gains 2 life (20 to 22) and then draws a card (CR 201.4, 701.17a). Bot2's graveyard holds four
+# cards: three cleanup discards on turns 2, 4 and 6 and the milled Bears.
+
+[Bot1 Deck]
+Lammastide Weave
+Forest x20
+
+[Bot2 Deck]
+Island x10
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Lammastide Weave.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Grizzly Bears)
+
+? Stack.Count = 0
+? Bot1.Life = 22
+? Bot2.Graveyard.Count = 4
+[Expect]
+Bot1.Life = 22
+Bot2.Graveyard.Count = 4
+Bot1.Hand.Count = 6
+Bot2.Library.Count = 20

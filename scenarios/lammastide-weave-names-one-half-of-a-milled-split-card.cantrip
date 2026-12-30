@@ -1,0 +1,27 @@
+# A split card has both of its names (CR 709.4a), so Bot1 naming Ice finds Fire // Ice milled from its own library,
+# whose mana value off the stack is that of its halves together (CR 709.4b): 2 + 2. Bot1 gains 4 life and draws a
+# card.
+
+[Bot1 Deck]
+Black Lotus
+Lammastide Weave
+Island x5
+Fire // Ice
+Plains
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lammastide Weave.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Ice)
+
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard = Lammastide Weave; Fire // Ice; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Island; Plains
