@@ -485,7 +485,7 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
 }
 
 /// The keywords as a card's text words them, for the ones an effect gave an object or took from it.
-const KEYWORD_WORDS: [(Keyword, &str); 92] = [
+const KEYWORD_WORDS: [(Keyword, &str); 93] = [
     (Keyword::Flying, "Flying"),
     (Keyword::Haste, "Haste"),
     (Keyword::Vigilance, "Vigilance"),
@@ -522,6 +522,7 @@ const KEYWORD_WORDS: [(Keyword, &str); 92] = [
     (Keyword::CantBeAttacked, "This permanent can't be attacked."),
     (Keyword::CantBeBlockedByPowerTwoOrLess, "This creature can't be blocked by creatures with power 2 or less."),
     (Keyword::CantBeBlockedExceptByThreeOrMore, "This creature can't be blocked except by three or more creatures."),
+    (Keyword::CantBeBlockedExceptBySixOrMore, "This creature can't be blocked except by six or more creatures."),
     (Keyword::Changeling, "Changeling"),
     (Keyword::Decayed, "Decayed"),
     (Keyword::CantBeBlockedByMoreThanOne, "This creature can't be blocked by more than one creature."),
@@ -3026,6 +3027,7 @@ mod tests {
             (Keyword::Swampwalk, "Swampwalk"), (Keyword::Mountainwalk, "Mountainwalk"), (Keyword::Forestwalk, "Forestwalk"),
             (Keyword::NonbasicLandwalk, "Nonbasic landwalk"), (Keyword::LegendaryLandwalk, "Legendary landwalk"),
             (Keyword::ArtifactLandwalk, "Artifact landwalk"),
+            (Keyword::CantBeBlockedExceptBySixOrMore, "This creature can't be blocked except by six or more creatures."),
             (Keyword::SnowPlainswalk, "Snow plainswalk"), (Keyword::SnowIslandwalk, "Snow islandwalk"),
             (Keyword::SnowSwampwalk, "Snow swampwalk"), (Keyword::SnowMountainwalk, "Snow mountainwalk"),
             (Keyword::SnowForestwalk, "Snow forestwalk"), (Keyword::SnowLandwalk, "Snow landwalk"), (Keyword::Desertwalk, "Desertwalk"),
