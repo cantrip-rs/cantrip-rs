@@ -1,0 +1,62 @@
+# Gouged Zealot with three card types: no delirium, so its attack trigger does nothing; Bot2's Memnite survives and the
+# unblocked 4/3 Zealot hits Bot2 for 4 (20 to 16).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Island
+Island
+Island
+Island
+Mountain
+Mountain
+Gouged Zealot
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gouged Zealot.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Gouged Zealot > Bot2)
+? Stack.Count = 0
+Bot2.Block(Count: 0)
+
+[T9 Bot1.Main2]
+? Bot2.Life = 16
+? Bot2.Battlefield.Memnite.Toughness = 1
+[Expect]
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Life = 16
