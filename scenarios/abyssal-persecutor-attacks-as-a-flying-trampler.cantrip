@@ -1,0 +1,37 @@
+# Abyssal Persecutor ({2}{B}{B}, 6/6, flying and trample printed): cast on turn 1 for Swamp and Black Lotus, it attacks Bot2 on turn 3 for 6 and
+# Bot2 drops from 20 to 14.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Abyssal Persecutor
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Abyssal Persecutor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Abyssal Persecutor > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+
+[Expect]
+Bot2.Life = 14
