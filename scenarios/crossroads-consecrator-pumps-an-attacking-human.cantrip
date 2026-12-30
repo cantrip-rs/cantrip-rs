@@ -1,0 +1,54 @@
+# Crossroads Consecrator ({G}, {T}: target attacking Human gets +1/+1) pumps Shield Mate, a Human Soldier, while it attacks. Shield Mate is
+# 2/2 and deals 2 to Bot2 (20 to 18). The Consecrator was cast on turn 1, so it is untapped and able to pay {T} on turn 5.
+
+[Bot1 Deck]
+Forest
+Plains
+Crossroads Consecrator
+Shield Mate
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Crossroads Consecrator.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Shield Mate.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Shield Mate > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Crossroads Consecrator.Activate(Bot1.Battlefield.Shield Mate)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Shield Mate.Power = 2
+? Bot1.Battlefield.Shield Mate.Toughness = 2
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Shield Mate.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Shield Mate.Power = 1

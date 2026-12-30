@@ -1,0 +1,49 @@
+# Crossroads Consecrator's target is an attacking Human. On turn 5 Memnite (a Construct) attacks, so aiming at it is refused; Shield Mate (a Human)
+# stays home, so aiming at it is refused too. Both refusals spend nothing: Memnite still deals 1 to Bot2 (20 to 19).
+
+[Bot1 Deck]
+Forest
+Plains
+Crossroads Consecrator
+Shield Mate
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Crossroads Consecrator.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Shield Mate.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Crossroads Consecrator.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Crossroads Consecrator.Activate(Bot1.Battlefield.Shield Mate)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Power = 1
