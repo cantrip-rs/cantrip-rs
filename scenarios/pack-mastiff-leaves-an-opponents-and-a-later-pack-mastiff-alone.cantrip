@@ -1,0 +1,51 @@
+# Pack Mastiff's ability pumps creatures Bot1 controls: Bot2's Pack Mastiff stays 2/2. The creatures are fixed as it resolves (CR 611.2c), so a
+# second Pack Mastiff Bot1 casts after it in the same turn stays 2/2 as well.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Pack Mastiff
+Pack Mastiff
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Pack Mastiff
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pack Mastiff.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Pack Mastiff.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Pack Mastiff.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pack Mastiff.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Pack Mastiff#1.Power = 3
+Bot1.Battlefield.Pack Mastiff#2.Power = 2
+Bot2.Battlefield.Pack Mastiff.Power = 2
