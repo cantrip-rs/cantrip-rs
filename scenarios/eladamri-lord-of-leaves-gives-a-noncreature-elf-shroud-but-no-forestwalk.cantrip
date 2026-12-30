@@ -1,0 +1,41 @@
+# Prowess of the Fair is a Kindred Enchantment and an Elf. "Other Elves have shroud" reaches it; "other Elf creatures have
+# forestwalk" does not. Grizzly Bears, no Elf, gets neither.
+
+[Bot1 Deck]
+Black Lotus
+Eladamri, Lord of Leaves
+Forest
+Mox Emerald
+Grizzly Bears
+Prowess of the Fair
+Mox Jet
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eladamri, Lord of Leaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prowess of the Fair.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Prowess of the Fair.Keywords = Shroud
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)

@@ -1,0 +1,56 @@
+# Artificial Evolution makes Eladamri's Elves Goblins and Magical Hack makes its forestwalk islandwalk (CR 612.2): Raging Goblin
+# has haste, islandwalk and shroud, Llanowar Elves has nothing.
+
+[Bot1 Deck]
+Black Lotus
+Eladamri, Lord of Leaves
+Llanowar Elves
+Mox Ruby
+Raging Goblin
+Mox Sapphire
+Artificial Evolution
+Magical Hack
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Eladamri, Lord of Leaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Eladamri, Lord of Leaves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Keywords = Forestwalk; Haste; Shroud
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Eladamri, Lord of Leaves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Keywords = Haste; Islandwalk; Shroud
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
