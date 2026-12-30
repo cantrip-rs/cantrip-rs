@@ -1,0 +1,39 @@
+# Gomazoa blocks one of two attackers and is activated: it and Grizzly Bears go to their owners' libraries, and both players shuffle.
+# The unblocked Memnite is not touched and deals its damage.
+
+[Bot1 Deck]
+Black Lotus
+Gomazoa
+Island x5
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gomazoa.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears; Memnite > Bot1)
+Bot1.Block(Gomazoa > Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Gomazoa.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Memnite
+Bot1.Library.Count = 13
+Bot2.Library.Count = 12
+Bot1.Life = 19

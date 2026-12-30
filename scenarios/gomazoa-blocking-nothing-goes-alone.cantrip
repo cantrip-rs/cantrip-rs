@@ -1,0 +1,28 @@
+# Activated in Bot1's own turn, it is blocking nothing: only Gomazoa goes, into Bot1's library.
+
+[Bot1 Deck]
+Black Lotus
+Gomazoa
+Island x5
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gomazoa.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gomazoa.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Library.Count = 13
+Bot2.Battlefield = Memnite
+Bot2.Library.Count = 12
