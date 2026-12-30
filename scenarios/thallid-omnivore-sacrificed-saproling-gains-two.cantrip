@@ -1,0 +1,56 @@
+# Thallid Omnivore (CR 608.2h): Bot1 sacrifices a Saproling Token made by Saproling Migration for {1}. The Omnivore gets +2/+2 until end
+# of turn (3/3 to 5/5, back to 3/3 at the next turn) and, because a Saproling was sacrificed, Bot1 gains 2 life (20 to 22).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Forest
+Swamp
+Thallid Omnivore
+Saproling Migration
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Saproling Migration.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Thallid Omnivore.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Thallid Omnivore.Activate(Sacrifice: Saproling Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Thallid Omnivore.Power = 5
+? Bot1.Battlefield.Thallid Omnivore.Toughness = 5
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Thallid Omnivore.Power = 3
+? Bot1.Battlefield.Thallid Omnivore.Toughness = 3
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Thallid Omnivore.Power = 3
+Bot1.Battlefield.Thallid Omnivore.Toughness = 3
