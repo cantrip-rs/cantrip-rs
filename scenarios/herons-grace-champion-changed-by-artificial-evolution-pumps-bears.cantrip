@@ -1,0 +1,61 @@
+# Artificial Evolution changes "Human" to "Bear" in Heron's Grace Champion's text while it is a spell (CR 612.2,
+# 400.7a), so its trigger gives other Bears you control +1/+1 and lifelink: Grizzly Bears is a 3/3 with lifelink, and
+# Elite Vanguard, a Human, is unchanged.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Elite Vanguard
+Grizzly Bears
+Heron's Grace Champion
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Hand.Heron's Grace Champion.Cast
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Heron's Grace Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Lifelink
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Elite Vanguard.Keywords = (absent)
+Bot1.Battlefield.Heron's Grace Champion.Power = 3
