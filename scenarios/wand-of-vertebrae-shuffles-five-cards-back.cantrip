@@ -1,0 +1,76 @@
+# Wand of Vertebrae ({2}, {T}, exile this artifact: "Shuffle up to five target cards from your graveyard into your library."): Bot1 casts a
+# Black Lotus and sacrifices it for the Wand's cost on turn 1, then the Wand mills one card on turns 1, 3, 5 and 7 (Grizzly Bears, Shock,
+# Forest, Mountain). On turn 9 it is exiled for {2} and five different cards are targeted, the Lotus among them (CR 701.24a).
+# Bot1 has 5 cards in graveyard before and 0 after; library 13 minus 4 draws and 4 mills, plus 5 shuffled back: 10.
+
+[Bot1 Deck]
+Black Lotus
+Wand of Vertebrae
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island
+Shock
+Island
+Forest
+Island
+Mountain
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wand of Vertebrae.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Shuffle up to five)
+Bot1.Target(Grizzly Bears; Shock; Forest; Mountain; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 10
+Exile = Wand of Vertebrae

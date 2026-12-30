@@ -1,0 +1,6 @@
+{
+  "name": "Wand of Vertebrae",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{T}: Mill a card.\n{2}, {T}, Exile this artifact: Shuffle up to five target cards from your graveyard into your library."
+}

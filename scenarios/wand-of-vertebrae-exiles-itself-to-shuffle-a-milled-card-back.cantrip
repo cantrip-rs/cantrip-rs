@@ -1,0 +1,41 @@
+# Wand of Vertebrae ({2}, {T}, exile this artifact: "Shuffle up to five target cards from your graveyard into your library."): Bot1 mills
+# one Island with the Wand on turn 3, then on turn 5 pays {2} with two Islands, exiles the Wand and targets that Island. The Island goes back
+# into the library (library 11 after the turn-5 draw, +1 shuffled = 12; graveyard 0; the Wand is exiled).
+
+[Bot1 Deck]
+Wand of Vertebrae
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Wand of Vertebrae.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Shuffle up to five)
+Bot1.Target(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 12
+Exile = Wand of Vertebrae

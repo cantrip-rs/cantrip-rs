@@ -1,0 +1,40 @@
+# "Up to five target cards from your graveyard": Bot2's milled Forest is no legal target, while Bot1's Black Lotus is,
+# and it is shuffled into Bot1's library.
+
+[Bot1 Deck]
+Black Lotus
+Wand of Vertebrae
+Tome Scour
+Mox Jet
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x7
+Forest
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wand of Vertebrae.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Shuffle up to five)
+! Bot1.Target(Bot2.Graveyard.Forest)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Wand of Vertebrae
+Bot1.Graveyard = Tome Scour
+Bot1.Library.Count = 9
+Bot2.Graveyard.Count = 5

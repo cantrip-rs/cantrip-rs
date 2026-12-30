@@ -1,0 +1,45 @@
+# Wand of Vertebrae ({1} artifact; {T}: "Mill a card."): Bot1 casts it on turn 1 and taps it to mill on turns 3, 5 and 7 (it untaps each turn).
+# Three cards are milled (library 14 - 3 draws - 3 mills = 8; graveyard 3), and the Wand stays on the battlefield, tapped.
+
+[Bot1 Deck]
+Wand of Vertebrae
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Wand of Vertebrae.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 8
+Bot1.Battlefield.Wand of Vertebrae.Tapped = true
