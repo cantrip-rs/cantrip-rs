@@ -1,0 +1,45 @@
+# Khalni Gem with one land on the battlefield: "return two lands" returns the one there is (ruling 2009-10-01). Turn 1 the Island and
+# three Moxen pay the {4} for the Gem, and the trigger has a single legal land, so it is not asked. The Island goes to hand. On turn 2
+# Bot2 plays its own Island, which the trigger never touches.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Emerald
+Khalni Gem
+Forest
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T1 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Khalni Gem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Island)
+? Bot1.Battlefield = Khalni Gem; Mox Emerald; Mox Jet; Mox Ruby
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Khalni Gem; Mox Emerald; Mox Jet; Mox Ruby
+Bot1.Hand = Forest; Island; Mountain
+Bot2.Battlefield = Island
