@@ -1,0 +1,13 @@
+{
+  "name": "Archon of Valor's Reach",
+  "manaCost": "{4}{G}{W}",
+  "type": "Creature — Archon",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying, vigilance, trample\nAs this creature enters, choose artifact, enchantment, instant, sorcery, or planeswalker.\nPlayers can't cast spells of the chosen type.",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Trample"
+  ]
+}

@@ -1,0 +1,71 @@
+# Archon of Valor's Reach ({4}{G}{W}): "choose artifact, enchantment, instant, sorcery, or planeswalker. Players can't cast spells of the chosen type." With instant chosen neither player can cast Shock, while Divination, a sorcery, can be cast. When the Archon dies Shock can be cast again.
+
+[Bot1 Deck]
+Gleemox x6
+Archon of Valor's Reach
+Shock
+Plains x15
+
+[Bot2 Deck]
+Gleemox x3
+Shock
+Divination
+Damnation
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Archon of Valor's Reach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Instant)
+? Bot1.Battlefield.Archon of Valor's Reach.Keywords = Flying; Trample; Vigilance
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Divination = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Shock.Cast(Bot2)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Damnation.Cast
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot1.Life = 18
+Bot1.Graveyard = Archon of Valor's Reach
