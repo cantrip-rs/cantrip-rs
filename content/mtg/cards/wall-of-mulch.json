@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Mulch",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\n{G}, Sacrifice a Wall: Draw a card.",
+  "keywords": [
+    "Defender"
+  ]
+}

@@ -1,0 +1,58 @@
+# Artificial Evolution changes "Wall" to "Goblin" in Wall of Mulch's text (CR 612.1): its ability now reads "{G}, Sacrifice a
+# Goblin". Wall of Wood no longer qualifies and Goblin Piker does. Omniscience makes the spells free and Mox Emerald pays {G}.
+# Library 13, 12 after the draw.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Artificial Evolution
+Wall of Mulch
+Goblin Piker
+Wall of Wood
+Mox Emerald
+Island x13
+
+[Bot2 Deck]
+Mox Emerald
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Wall of Mulch.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goblin Piker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wall of Wood.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Wall of Mulch; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wall)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wall of Mulch.Activate
+! Bot1.Choose(Wall of Wood)
+Bot1.Choose(Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Goblin Piker; Artificial Evolution; Show and Tell; Black Lotus
+Bot1.Battlefield = Omniscience; Wall of Mulch; Wall of Wood; Mox Emerald
+Bot1.Library.Count = 12

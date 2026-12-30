@@ -1,0 +1,36 @@
+# Wall of Mulch: "{G}, Sacrifice a Wall: Draw a card." Any Wall Bot1 controls will do. Bot1 sacrifices Wall of Wood and keeps
+# Wall of Mulch; Memnite is no Wall and can't be chosen. Library 13, 12 after the draw.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Wall of Mulch
+Wall of Wood
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wall of Mulch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wall of Mulch.Activate
+! Bot1.Choose(Memnite)
+Bot1.Choose(Wall of Wood)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Memnite; Wall of Mulch
+Bot1.Graveyard = Wall of Wood; Black Lotus
+Bot1.Library.Count = 12

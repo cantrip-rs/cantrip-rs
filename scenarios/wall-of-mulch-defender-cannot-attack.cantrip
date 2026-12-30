@@ -1,0 +1,45 @@
+# Wall of Mulch has Defender (CR 702.3b): it cannot attack. Bot1 casts it on turn 3 with two Forests; on turn 5 it and a Memnite (not summoning sick) are both
+# able to attack. The Wall's attack is refused and Memnite's is allowed, so Bot2 goes 20 -> 19 and the refusal is not because nothing can attack.
+
+[Bot1 Deck]
+Wall of Mulch
+Memnite
+Forest x3
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Wall of Mulch.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Mulch > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Wall of Mulch.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = true
