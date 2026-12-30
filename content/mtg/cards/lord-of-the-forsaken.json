@@ -1,0 +1,12 @@
+{
+  "name": "Lord of the Forsaken",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying, trample\n{B}, Sacrifice another creature: Target player mills three cards.\nPay 1 life: Add {C}. Spend this mana only to cast a spell from your graveyard.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
