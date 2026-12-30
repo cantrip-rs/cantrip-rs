@@ -2731,3 +2731,40 @@ fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
         }
     }
 }
+
+/// "For each nonland card type, you may cast a spell of that type from among the exiled cards" (`SpellsAllowed::OneOfEachCardType`, CR
+/// 601.3): the spells cast by one permission and the next one must each have a card type of their own, whichever types they were cast as;
+/// what was cast by something else, or by another player, uses none up.
+#[test]
+fn one_spell_of_each_card_type_is_cast_by_one_permission() {
+    let (artifact, creature, instant) = (CardType::Artifact, CardType::Creature, CardType::Instant);
+    // Each case: the card types of the spells cast before by the permission, the card, and whether it may be cast too.
+    let cases: &[(&[&[CardType]], &str, bool)] = &[
+        (&[], "Route Bear", true),
+        (&[&[instant]], "Route Bear", true),
+        (&[&[creature]], "Route Bear", false),
+        (&[&[creature]], "Route Probe", true),
+        (&[&[artifact, creature]], "Route Bear", true),
+        (&[&[artifact, creature], &[artifact]], "Route Bear", false),
+        (&[&[artifact, creature], &[artifact, creature]], "Route Bear", false),
+        (&[&[artifact, creature], &[artifact, creature]], "Route Probe", true),
+        (&[&[CardType::Land, creature]], "Route Bear", false),
+    ];
+    for &(before, name, open) in cases {
+        for (player, same) in [(ME, true), (ME, false), (PlayerId(1), true)] {
+            let (mut game, spell) = game_with(name, Zone::exile, 0);
+            let source = put(&mut game, "Route Permission Source", ME);
+            let other = put(&mut game, "Route Permission Source", ME);
+            let by = Grant::new(if same { source } else { other }, AbilityRef::spell(CardId(0)));
+            for types in before {
+                let cast = Cast { spell: ObjectId::NONE, player, types: TypeSet::of(types), from: ZoneKind::Exile, way: 0, by, fact: 0 };
+                game.log.push(Record { serial: 0, turn: 1, step: Step::PrecombatMain, active: ME, cause: Cause::Turn, event: Event::Cast(cast) });
+            }
+            let grant = PlayGrant { spells: SpellsAllowed::OneOfEachCardType, ..PlayGrant::CAST };
+            game.state.permission_push(permission(spell, source, grant));
+            game.run();
+            let open = open || player != ME || !same;
+            assert_eq!(offered_way(&game, spell, 0, Some(source)).is_some(), open, "{name} after {before:?} by {player:?}, the same permission: {same}");
+        }
+    }
+}
