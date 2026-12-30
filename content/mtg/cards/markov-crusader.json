@@ -1,0 +1,11 @@
+{
+  "name": "Markov Crusader",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Vampire Knight",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Lifelink\nThis creature has haste as long as you control another Vampire.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
