@@ -1,0 +1,67 @@
+# Three creature cards are exiled from the graveyard for {6} less, and Buried Alive, no creature card, can't be. Gorex attacks and one of
+# them comes back at random; it dies and a second does.
+
+[Dice]
+1
+1
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Buried Alive
+Gorex, the Tombshell
+Terminate
+Grizzly Bears
+Hill Giant
+Storm Crow
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Hill Giant; Storm Crow)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Gorex, the Tombshell.Cast
+! Bot1.Choose(Buried Alive)
+Bot1.Choose(Grizzly Bears; Hill Giant; Storm Crow)
+? Bot1.Mana =
+? Exile = Grizzly Bears; Hill Giant; Storm Crow
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gorex, the Tombshell.Power = 4
+[T3 Bot1.Attackers]
+Bot1.Attack(Gorex, the Tombshell > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Terminate.Cast(Gorex, the Tombshell)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Exile.Count = 1
+Bot1.Hand.Count = 3
