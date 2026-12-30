@@ -1,0 +1,59 @@
+# Dirgur Focusmage: instants and sorceries cost {1} less, so Jace's Ingenuity ({3}{U}{U}, mana value 5) costs four; cast from hand it prepares the Focusmage, whose Braingeyser copy, {X}{U}{U} and
+# {1} less, draws two for three mana. Divination, mana value 3, doesn't prepare it (CR 723.3a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dirgur Focusmage
+Divination
+Jace's Ingenuity
+Gleemox
+Gleemox
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dirgur Focusmage.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Dirgur Focusmage.Prepared = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dirgur Focusmage.Prepared = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jace's Ingenuity.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dirgur Focusmage.Prepared = true
+? Exile = Braingeyser
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Hand.Count = 6
+Bot1.Exile.Braingeyser.Cast(Bot1; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Bot1.Battlefield.Dirgur Focusmage.Prepared = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 8
+Stack.Count = 0
