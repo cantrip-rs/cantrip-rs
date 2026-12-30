@@ -1,0 +1,69 @@
+# Descend upon the Sinful with four card types: it exiles all creatures (Bot1 has none) and then Bot1 gets a 4/4 flying Angel
+# token. Six lands by turn 11 pay for it.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Plains
+Island
+Island
+Island
+Island
+Descend Upon the Sinful
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Descend Upon the Sinful.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Angel Token.Power = 4
+[Expect]
+Bot1.Battlefield.Angel Token.Power = 4
+Bot1.Battlefield.Angel Token.Toughness = 4
+Bot1.Battlefield.Angel Token.Keywords = Flying
+Bot2.Battlefield.Count = 0
