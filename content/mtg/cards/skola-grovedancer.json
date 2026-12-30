@@ -1,0 +1,8 @@
+{
+  "name": "Skola Grovedancer",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment Creature — Satyr Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a land card is put into your graveyard from anywhere, you gain 1 life.\n{2}{G}: Mill a card. (Put the top card of your library into your graveyard.)"
+}

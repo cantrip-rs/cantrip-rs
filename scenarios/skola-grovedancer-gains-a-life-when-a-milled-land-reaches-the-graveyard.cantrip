@@ -1,0 +1,59 @@
+# Skola Grovedancer ({1}{G}, 2/2) is cast on turn 5. On turn 7 its {2}{G} ability mills the top card of Bot1's library, a Forest:
+# the land card is put into the graveyard from anywhere, so Bot1 gains 1 life (CR 603.2, 701.17a). Bot1's deck is ordered so the
+# card on top on turn 7 is that Forest; Bot1 draws Shock, Forest and Shock on turns 3, 5 and 7 (no shuffle), so the Forest is 10th.
+
+[Bot1 Deck]
+Skola Grovedancer
+Forest x4
+Island x2
+Shock
+Forest
+Shock
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Skola Grovedancer.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Skola Grovedancer.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Stack.Count = 0
+? Bot1.Graveyard = Forest
+? Bot1.Life = 21
+[Expect]
+Bot1.Graveyard = Forest
+Bot1.Life = 21
+Bot1.Battlefield.Skola Grovedancer.Power = 2
