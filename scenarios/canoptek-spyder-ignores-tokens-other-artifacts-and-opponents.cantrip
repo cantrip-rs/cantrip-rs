@@ -1,0 +1,48 @@
+# Servo Schematic is an artifact but no creature, its Servo is a token, Grizzly Bears is no artifact, and Bot2's Memnite isn't Bot1's: none of them
+# draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Canoptek Spyder
+Servo Schematic
+Grizzly Bears
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Canoptek Spyder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Servo Schematic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot2.Battlefield = Memnite

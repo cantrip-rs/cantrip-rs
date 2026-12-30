@@ -1,0 +1,11 @@
+{
+  "name": "Canoptek Spyder",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Spider",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nFabricator Claw Array — Whenever another nontoken artifact creature or Vehicle you control enters, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
