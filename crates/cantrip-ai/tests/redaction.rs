@@ -213,7 +213,8 @@ fn witness(game: &Game, seat: PlayerId) -> Vec<String> {
     let s = &game.state;
     let request = game.pending();
     let extra = match request {
-        Some(r) if cantrip_engine::visibility::answering(game, r) == seat => request_objects(r),
+        // Both the player asked and who controls them see what the question shows (CR 724.4).
+        Some(r) if s.sees_as(seat, r.player) => request_objects(r),
         _ => Default::default(),
     };
     let visible = observable(game, seat, &extra);
@@ -1902,4 +1903,41 @@ Turn = 1
         assert_eq!(kept(&world(&third, PlayerId(1), InfoMode::Full, seed)), PlayerId(2));
     }
     assert_eq!(dealt, BTreeSet::from([1, 2]), "Bot1 may have chosen either opponent");
+}
+
+/// What a question shows a controlled player "is visible to both that player and the controller of the player" (CR 724.4), whichever
+/// answers it: the library Bot2 searches under Bot1's Opposition Agent, and the hand of Bot3's Bot2 looks at for Word of Command under
+/// Bot1's Mindslaver, are in the observations and the worlds of both. Bot3 is shown nothing of the search, and its worlds don't
+/// hold the library as it is.
+#[test]
+fn what_a_controlled_player_is_asked_about_is_seen_by_them_and_their_controller_alone() {
+    let search = include_str!("../../../scenarios/opposition-agent-controls-each-opponent-only-during-their-own-search.cantrip");
+    let word = include_str!("../../../scenarios/word-of-command-cast-by-a-player-under-mindslaver-gives-their-controller-the-third-players-choices.cantrip");
+    let (bot1, bot2, bot3) = (PlayerId(0), PlayerId(1), PlayerId(2));
+    let (mut dealt_anew, seeds) = (0, 16);
+    for (text, stop, shown) in [(search, "Bot2.Search", Zone::library(bot2)), (word, "Bot2.Choose", Zone::hand(bot3))] {
+        let game = handed_over(&format!("{}[Handover {stop}]\n", text.split(&format!("{stop}(")).next().unwrap()));
+        assert_eq!((game.pending().expect("a question").player, game.state.player_controller(bot2)), (bot2, bot1));
+        let cards = game.state.zone(shown).to_vec();
+        let faces = |g: &Game| -> Vec<CardId> { cards.iter().map(|&id| g.state.obj(id).card).collect() };
+        for seat in [bot1, bot2, bot3] {
+            let sees = seat != bot3;
+            let knowledge = Knowledge::of(&game, seat);
+            let (observation, index) = observe_indexed(&game, &knowledge, seat, InfoMode::Hidden).expect("nothing is deferred");
+            let visible = |id: ObjectId| index.iter().position(|&i| i == id).is_some_and(|at| matches!(observation.objects[at], ObjectObs::Visible(_)));
+            // Bot3 sees their own hand of course.
+            let expected = if sees || shown.player == seat { cards.len() } else { 0 };
+            assert_eq!(cards.iter().filter(|&&id| visible(id)).count(), expected, "{stop}, seat {}", seat.0);
+            assert_eq!(observation.request.expect("the question").candidates.is_empty(), !sees, "{stop}, seat {}", seat.0);
+            for seed in 0..seeds {
+                let mut world = game.fork_for_search();
+                world.reseed(seed);
+                determinize(&mut world, &knowledge, seat, InfoMode::Decklist, prior(), &mut Rng::new(seed));
+                let same = game.state.zone(shown) == world.state.zone(shown) && faces(&world) == faces(&game);
+                assert!(same || expected == 0, "{stop}, seat {}, seed {seed}: a card it sees is another in its world", seat.0);
+                dealt_anew += usize::from(!same);
+            }
+        }
+    }
+    assert!(dealt_anew > 0, "Bot3's worlds hold Bot2's library as it is");
 }

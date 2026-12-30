@@ -391,6 +391,9 @@ fn scenarios_that_once_failed_factor() {
             // Looked-at cards where one place must take one, and only one card may go there (#5007): that card may go nowhere
             // else, however many cards are left.
             "trackers-instincts-flashback-refused-on-two-lands-then-exiles-it",
+            // Cards shown to a player another controls (CR 724.4): the library they search, the hand they look at.
+            "opposition-agent-controls-each-opponent-only-during-their-own-search",
+            "word-of-command-cast-by-a-player-under-mindslaver-gives-their-controller-the-third-players-choices",
         ]
         .iter()
         .map(|n| {

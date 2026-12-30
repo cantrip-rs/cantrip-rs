@@ -9,7 +9,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 
-use cantrip_engine::visibility::{knows_face, looks_into, observable, request_objects};
+use cantrip_engine::visibility::{knows_face, looks_into, observable, shown_by_question};
 use cantrip_engine::*;
 use cantrip_obs::InfoMode;
 
@@ -221,11 +221,7 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
     }
     let s = &game.state;
     let players = s.players.len();
-    let extra = match game.pending() {
-        Some(r) if cantrip_engine::visibility::answering(game, r) == seat => request_objects(r),
-        _ => HashSet::new(),
-    };
-    let visible = observable(game, seat, &extra);
+    let visible = observable(game, seat, &shown_by_question(game, seat));
     let sees = |id: ObjectId| visible.contains(&id) && knows_face(game, seat, id);
     // What each row became from, and the rows the seat was shown at some point.
     let (from, merged_parts) = physical_card_links(game);

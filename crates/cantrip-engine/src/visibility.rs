@@ -186,6 +186,15 @@ pub fn request_objects(request: &Request) -> HashSet<ObjectId> {
     out
 }
 
+/// What the question outstanding shows `seat`: the objects it names, to the player it is asked of and to the player controlling them, who
+/// both see what that player is shown (CR 724.4), whichever of them answers (`answering`, CR 724.5); nothing to any other seat.
+pub fn shown_by_question(game: &Game, seat: PlayerId) -> HashSet<ObjectId> {
+    match game.pending() {
+        Some(request) if game.state.sees_as(seat, request.player) => request_objects(request),
+        _ => HashSet::new(),
+    }
+}
+
 /// The log up to where it is told while a frame waits on an answer. A resolution's (CR 608.2) up to where it can no longer be
 /// cut back (`Frame::log_kept`): what it did before its question is the game's whatever is answered, but for an action still
 /// under way within it that may yet be given up or taken back (a cast or a payment the effect makes, CR 734.1), so the cards

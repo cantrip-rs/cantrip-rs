@@ -9,7 +9,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use cantrip_engine::visibility::{StackEntry, ability_key, deferred, is_ability_key, knows_face, looks_into, observable, request_objects, stack_entries};
+use cantrip_engine::visibility::{StackEntry, ability_key, deferred, is_ability_key, knows_face, looks_into, observable, shown_by_question, stack_entries};
 use cantrip_engine::*;
 use cantrip_obs::*;
 use cantrip_obs::Count;
@@ -35,10 +35,7 @@ pub fn observe_indexed(game: &Game, knowledge: &Knowledge, seat: PlayerId, mode:
     debug_assert_eq!(knowledge.seat(), seat, "an observation is made from the seat's own knowledge");
     let s = &game.state;
     let request = game.pending();
-    let extra = match request {
-        Some(r) if cantrip_engine::visibility::answering(game, r) == seat => request_objects(r),
-        _ => HashSet::new(),
-    };
+    let extra = shown_by_question(game, seat);
     let view = View { game, knowledge, seat, full: mode == InfoMode::Full, visible: observable(game, seat, &extra) };
 
     // Each place's objects in canonical order, built once with every ref left out to sort by.
@@ -117,13 +114,11 @@ pub fn observe_indexed(game: &Game, knowledge: &Knowledge, seat: PlayerId, mode:
         request: request.map(|r| RequestObs {
             player: r.player.0,
             kind: kind_name(&r.kind),
-            candidates: if cantrip_engine::visibility::answering(game, r) == seat {
-                let mut c: Vec<u32> = request_objects(r).iter().filter_map(|id| refs.get(id).copied()).collect();
+            candidates: {
+                let mut c: Vec<u32> = extra.iter().filter_map(|id| refs.get(id).copied()).collect();
                 c.sort_unstable();
                 c.dedup();
                 c
-            } else {
-                Vec::new()
             },
             ask: (r.player == seat).then(|| crate::ask::ask_of(game, r, &refs).0),
         }),

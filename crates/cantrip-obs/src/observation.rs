@@ -193,7 +193,7 @@ pub struct EventObs {
 pub struct RequestObs {
     pub player: u8,
     pub kind: String,
-    /// The objects it names, by canonical index: for the seat asked; empty for anyone else.
+    /// The objects it names, by canonical index: for the seat asked and one controlling its player (CR 724.4); empty for anyone else.
     pub candidates: Vec<u32>,
     /// Everything the question allows, in canonical terms, for the seat asked; `None` for anyone else. What the
     /// factoring (`crate::factor`) reads.
