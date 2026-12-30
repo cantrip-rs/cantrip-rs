@@ -1,0 +1,60 @@
+# Unbreakable Bond returns Memnite, a 1/1, from Bot1's graveyard with a lifelink counter. Memnite was entombed on turn 1 and returned on
+# turn 3; on turn 5 it attacks unblocked and the lifelink counter gains Bot1 one life, so Bot1 goes from 20 to 21 and Bot2 takes 1.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Pearl
+Mox Ruby
+Entomb
+Unbreakable Bond
+Island
+Memnite
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island x7
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Unbreakable Bond.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Life = 21
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
