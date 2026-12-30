@@ -1,0 +1,8 @@
+{
+  "name": "Calming Licid",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Licid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {W} to end this effect.\nEnchanted creature can't attack."
+}

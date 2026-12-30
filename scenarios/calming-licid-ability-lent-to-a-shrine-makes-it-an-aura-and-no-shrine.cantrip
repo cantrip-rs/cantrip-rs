@@ -1,0 +1,65 @@
+# "... becomes an Aura enchantment": Aura replaces every other enchantment type (CR 205.1a). Agatha's Soul Cauldron exiles Calming Licid
+# and lends its ability to Go-Shintai of Shared Purpose, an enchantment creature that is a Shrine. The Go-Shintai becomes an Aura and is
+# no Shrine and no creature; paying {W} ends the effect, and it is the Shrine creature it was.
+
+[Bot1 Deck]
+Gleemox x5
+Go-Shintai of Shared Purpose
+Faithless Looting
+Calming Licid
+Agatha's Soul Cauldron
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Go-Shintai of Shared Purpose.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Calming Licid; Island)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Agatha's Soul Cauldron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Agatha's Soul Cauldron.Activate(Bot1.Graveyard.Calming Licid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Go-Shintai of Shared Purpose.Subtypes = Shrine
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Go-Shintai of Shared Purpose.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Go-Shintai of Shared Purpose.Types = Enchantment
+? Bot1.Battlefield.Go-Shintai of Shared Purpose.Subtypes = Aura
+? Bot1.Battlefield.Go-Shintai of Shared Purpose.AttachedTo = Memnite
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Go-Shintai of Shared Purpose.Activate
+? Bot1.Battlefield.Go-Shintai of Shared Purpose.AttachedTo = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Go-Shintai of Shared Purpose.Types = Enchantment; Creature
+Bot1.Battlefield.Go-Shintai of Shared Purpose.Subtypes = Shrine
+Bot1.Battlefield.Go-Shintai of Shared Purpose.Counters.PlusOnePlusOne = 1
