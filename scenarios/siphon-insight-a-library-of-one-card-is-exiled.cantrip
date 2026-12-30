@@ -1,0 +1,31 @@
+# Bot3's library is one card: it is exiled, and nothing goes to the bottom. Bot2's is left alone.
+
+[Bot1 Deck]
+Gleemox x2
+Siphon Insight
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x7
+Lightning Bolt
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Siphon Insight.Cast(Bot1)
+Bot1.Hand.Siphon Insight.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Exile.FaceDown = Lightning Bolt
+Bot3.Library.Count = 0
+Bot2.Library.Count = 13
+Bot1.Sees.Bot3.FaceDownExile = Lightning Bolt
