@@ -1,0 +1,38 @@
+# Fallen Ideal enchants Grizzly Bears on Bot1's turn 3 and grants it flying (the Aura's static ability, CR 303.4, 613.1f).
+# Turn 1 casts the Bears with a Forest and Mox Emerald, turn 3 pays for the Aura with Swamp, Forest and Mox Jet.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Fallen Ideal
+Swamp
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fallen Ideal.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+Bot1.Battlefield.Fallen Ideal.AttachedTo = Grizzly Bears
