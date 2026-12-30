@@ -1,0 +1,40 @@
+# Cloistered Youth: "At the beginning of your upkeep, you may transform this creature." Unholy Fiend: "At the beginning of your
+# end step, you lose 1 life." Nothing triggers at Bot2's upkeep or end step, nor at Bot1's upkeep once it is the Fiend. Bot1 loses
+# 1 life on turn 3 and 1 on turn 5.
+
+[Bot1 Deck]
+Gleemox x2
+Cloistered Youth
+Plains x4
+Plains x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Cloistered Youth.Cast
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Unholy Fiend.Power = 3
+[T4 Bot2.End]
+? Stack.Count = 0
+? Bot1.Life = 19
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
