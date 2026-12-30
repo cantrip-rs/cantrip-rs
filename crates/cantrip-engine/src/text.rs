@@ -414,6 +414,7 @@ mod tests {
             "Blue Mage's Cane | Spirit of the Whalaqee | label",
             "Boggart Mob | Champion a Goblin | rules text",
             "Breeches, Eager Pillager | Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn | rules text",
+            "Butch DeLoria, Tunnel Snake | Tunnel Snakes Rule! | label",
             "Changeling Berserker | Champion a creature | rules text",
             "Changeling Hero | Champion a creature | rules text",
             "Changeling Titan | Champion a creature | rules text",

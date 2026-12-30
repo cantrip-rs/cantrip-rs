@@ -1,0 +1,11 @@
+{
+  "name": "Butch DeLoria, Tunnel Snake",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nTunnel Snakes Rule! — Whenever Butch DeLoria attacks, it gets +1/+1 until end of turn for each other Rogue and/or Snake you control.\n{1}{B}: Put a menace counter on another target creature. It becomes a Rogue in addition to its other types.",
+  "keywords": [
+    "Menace"
+  ]
+}
