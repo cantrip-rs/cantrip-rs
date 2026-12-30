@@ -1,0 +1,61 @@
+# Fearsome Awakening: "Return target creature card from your graveyard to the battlefield. If it's a Dragon, put two +1/+1 counters on it."
+# Bot1's Bhaal's Invoker (a 4/2 Dragon Shaman) is bolted by Bot2 on T2; on T5 Bot1 returns it with Fearsome Awakening. It is a Dragon,
+# so it comes back with two +1/+1 counters: 4/2 becomes 6/4 (counts exact: one more or one less would fail the Power or Toughness check).
+
+[Bot1 Deck]
+Gleemox
+Mox Emerald
+Mountain
+Swamp
+Bhaal's Invoker
+Fearsome Awakening
+Forest
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bhaal's Invoker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bhaal's Invoker)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fearsome Awakening.Cast(Bot1.Graveyard.Bhaal's Invoker)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Bhaal's Invoker.Power = 6
+Bot1.Battlefield.Bhaal's Invoker.Toughness = 4
+Bot1.Battlefield.Bhaal's Invoker.Tapped = false
+Bot1.Graveyard = Fearsome Awakening
+Bot2.Graveyard = Lightning Bolt
