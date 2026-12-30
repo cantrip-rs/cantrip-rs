@@ -1,0 +1,24 @@
+{
+  "name": "Lone Rider",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "First strike, lifelink\nAt the beginning of the end step, if you gained 3 or more life this turn, transform this creature.",
+  "keywords": [
+    "FirstStrike",
+    "Lifelink"
+  ],
+  "backFace": {
+    "name": "It That Rides as One",
+    "type": "Creature — Eldrazi Horror",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "First strike, trample, lifelink",
+    "keywords": [
+      "FirstStrike",
+      "Trample",
+      "Lifelink"
+    ]
+  }
+}

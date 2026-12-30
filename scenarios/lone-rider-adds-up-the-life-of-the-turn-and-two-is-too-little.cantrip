@@ -1,0 +1,61 @@
+# Lone Rider: "if you gained 3 or more life this turn." On turn 3 Kitchen Finks gives 2 life and nothing triggers at the end step,
+# nor on turn 4 as Bot2 gains 5 from Chaplain's Blessing. On turn 5 the Rider's lifelink gives 1 and the second Finks 2: that is
+# 3, and it transforms.
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Lone Rider
+Kitchen Finks x2
+Plains x25
+
+[Bot2 Deck]
+Gleemox
+Chaplain's Blessing
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Lone Rider.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kitchen Finks.Cast
+[T3 Bot1.End]
+? Bot1.Life = 22
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Chaplain's Blessing.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 25
+[T4 Bot2.End]
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Lone Rider > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Life = 23
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kitchen Finks.Cast
+[T5 Bot1.End]
+? Stack.Count = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 25
+Bot1.Battlefield.It That Rides as One.Power = 4
+Bot1.Battlefield.It That Rides as One.Toughness = 4

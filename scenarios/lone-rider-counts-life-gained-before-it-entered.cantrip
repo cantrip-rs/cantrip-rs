@@ -1,0 +1,31 @@
+# Bot1 gains 5 life from Chaplain's Blessing and then casts Lone Rider. "If you gained 3 or more life this turn" looks at the
+# whole turn (ruling), so the Rider transforms at that turn's end step.
+
+[Bot1 Deck]
+Gleemox x3
+Chaplain's Blessing
+Lone Rider
+Plains x2
+Plains x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Chaplain's Blessing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+Bot1.Hand.Lone Rider.Cast
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.It That Rides as One.Power = 4
+Bot1.Battlefield.Lone Rider = (absent)
