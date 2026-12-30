@@ -1569,6 +1569,10 @@ pub trait Query {
     /// What "with no abilities" asks besides the card's own text (`targets::has_no_abilities`).
     fn has_granted_way(&self, card: ObjectId) -> bool;
 
+    /// Whether `card` has madness where it is (CR 702.35a): its own (`CardDef::madness`), or one a permanent gives it
+    /// (`CardDef::granted_madness`: Falkenrath Gorger). "Whenever you discard a card, if it has madness" (Anje Falkenrath).
+    fn has_madness(&self, card: ObjectId) -> bool;
+
     /// Whether `card`, in a graveyard, has flashback an effect gives it there (CR 702.34a): a resolved spell's or ability's
     /// ("target instant or sorcery card in your graveyard gains flashback until end of turn", Snapcaster Mage;
     /// `PlayGrant::flashback`), or a permanent's ("each instant and sorcery card in your graveyard has flashback", Lier,

@@ -112,6 +112,10 @@ impl Query for Announcing<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.q.has_given_flashback(card)
     }
@@ -313,6 +317,11 @@ impl Query for Watch<'_> {
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.w.told.set(true);
         self.q.has_granted_way(card)
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.w.told.set(true);
+        self.q.has_madness(card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {

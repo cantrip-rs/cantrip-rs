@@ -271,7 +271,7 @@ fn it_is_judged_again_after_a_replacement_changes_how_it_enters() {
         reveal: false,
         shuffle: false,
         is_card: true,
-        madness: false,
+        madness: None,
         pays_characteristic: false,
         exiled_with: None,
         sent_by: ObjectId::NONE,

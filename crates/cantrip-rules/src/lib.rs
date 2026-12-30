@@ -3717,6 +3717,10 @@ impl Query for Game {
         permissions::has_granted_way(self, self.cards, card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        !static_rules::madness(self, self.cards, card).is_empty()
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         permissions::has_given_flashback(self, self.cards, card)
     }
@@ -3848,6 +3852,10 @@ impl Query for Cx<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         permissions::has_granted_way_as_cast(self, card, None).unwrap_or_else(|| permissions::has_granted_way(self, self.cards(), card))
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        !static_rules::madness(self, self.cards(), card).is_empty()
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
