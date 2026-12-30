@@ -1,0 +1,43 @@
+# Gargoyle Castle: {5}, {T}, sacrifice this land: create a 3/4 colorless Gargoyle artifact creature token with flying (CR 111.1, 111.4,
+# 602.1a). Five Moxen pay {5} exactly and the pool is empty afterwards. The Castle is gone and the token has no colors.
+
+[Bot1 Deck]
+Gargoyle Castle
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gargoyle Castle.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gargoyle Castle.Activate(Ability: {5})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gargoyle Token.Power = 3
+? Bot1.Battlefield.Gargoyle Token.Toughness = 4
+? Bot1.Battlefield.Gargoyle Token.Keywords = Flying
+? Bot1.Battlefield.Gargoyle Token.Colors = (absent)
+? Bot1.Battlefield.Gargoyle Token.Subtypes = Gargoyle
+? Bot1.Battlefield.Gargoyle Token.Types = Artifact; Creature
+? Bot1.Battlefield.Gargoyle Castle = (absent)
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Gargoyle Token.Power = 3
