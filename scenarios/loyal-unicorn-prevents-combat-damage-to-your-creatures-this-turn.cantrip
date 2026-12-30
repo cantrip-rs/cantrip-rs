@@ -1,0 +1,60 @@
+# Loyal Unicorn (3/4 vigilance): Lieutenant (CR 903.3d) at the beginning of combat on your turn prevents all combat damage that would be dealt
+# to creatures you control this turn. On turn 3 Bot1's commander Raging Goblin (1/1 haste) attacks Bot2 and Bot2's Memnite (1/1) blocks it.
+# Without prevention the Goblin takes 1 and dies too; with prevention the Goblin survives and the Memnite still dies to the Goblin's damage.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Loyal Unicorn
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains x20
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Loyal Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Memnite > Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Loyal Unicorn.Keywords = Vigilance

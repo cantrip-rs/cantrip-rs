@@ -1,0 +1,59 @@
+# Loyal Unicorn (3/4 vigilance): "Lieutenant — At the beginning of combat on your turn, if you control your commander, prevent all combat damage that would be
+# dealt to creatures you control this turn. Other creatures you control gain vigilance until end of turn." Turn 1: Bot1 casts its commander Raging Goblin
+# ({R} from Mox Ruby) and then Loyal Unicorn ({3}{W}: Black Lotus BBB and Mox Pearl W). At the beginning of combat the Goblin gains vigilance, so when it
+# attacks unblocked for 1 it stays untapped. Mox Pearl, a noncreature, gains no vigilance.
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Loyal Unicorn
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains x20
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Loyal Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Loyal Unicorn.Power = 3
+? Bot1.Battlefield.Loyal Unicorn.Toughness = 4
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+[T1 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste; Vigilance
+? Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+? Bot2.Life = 39
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot2.Life = 39
+Bot1.Battlefield.Loyal Unicorn.Keywords = Vigilance
+Bot1.Battlefield.Mox Pearl.Keywords = (absent)
