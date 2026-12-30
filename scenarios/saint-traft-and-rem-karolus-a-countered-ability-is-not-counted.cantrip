@@ -1,0 +1,62 @@
+# Bot2 counters the first ability with Stifle, so the second time it taps that turn is the first time the ability
+# resolves (CR 608.2n): a Human. A spell without convoke untaps nothing.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Saint Traft and Rem Karolus
+Sprout Swarm x2
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Stifle
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Saint Traft and Rem Karolus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Saint Traft and Rem Karolus > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Stifle.Cast(Stack.Saint Traft and Rem Karolus)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Human Token = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saint Traft and Rem Karolus.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sprout Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sprout Swarm.Cast(Convoke: Saint Traft and Rem Karolus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Token.Toughness = 1
+Bot1.Battlefield.Spirit Token = (absent)
