@@ -1,0 +1,70 @@
+# Hamletback Goliath {6}{R} 6/6: "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power."
+# Same board as the decline scenario. On turn 6 Bot2 casts Ornithopter (0 power): X is 0, so nothing is asked and Bot1 cannot accept.
+# On turn 8 Bot2 casts Memnite (1 power): Bot1 accepts and Goliath gets exactly one counter, so a power of one still counts.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mountain
+Forest
+Hamletback Goliath
+Mountain
+Questing Beast
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hamletback Goliath.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T8 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hamletback Goliath.Power = 7
+Bot1.Battlefield.Hamletback Goliath.Counters.PlusOnePlusOne = 1
