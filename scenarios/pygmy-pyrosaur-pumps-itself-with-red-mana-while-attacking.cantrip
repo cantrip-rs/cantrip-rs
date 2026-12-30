@@ -1,0 +1,51 @@
+# Pygmy Pyrosaur ({1}{R}, can't block) attacks on turn 5. Its {R} ability gives it +1/+0, so it is 2/1 and deals 2 to Bot2 (20 to 18). It is 1/1
+# again on the next turn.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Pygmy Pyrosaur
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Pygmy Pyrosaur.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Pygmy Pyrosaur > Bot2)
+Bot1.Battlefield.Pygmy Pyrosaur.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Pygmy Pyrosaur.Power = 2
+? Bot1.Battlefield.Pygmy Pyrosaur.Toughness = 1
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Pygmy Pyrosaur.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Pygmy Pyrosaur.Power = 1
