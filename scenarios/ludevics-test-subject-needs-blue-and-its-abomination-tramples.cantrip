@@ -1,0 +1,72 @@
+# Ludevic's Test Subject: "{1}{U}: Put a hatchling counter on this creature. Then if there are five or more hatchling counters on
+# it, remove all of them and transform it." Two red mana do not pay it. The fifth activation removes the counters and transforms
+# it, and on turn 5 the 13/13 tramples over a Memnite for 12.
+
+[Variant]
+Bot1: hand 11; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Ludevic's Test Subject
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ludevic's Test Subject.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Ludevic's Test Subject.Activate(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ludevic's Test Subject.Counters.Hatchling = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ludevic's Test Subject.Counters.Hatchling = 4
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ludevic's Abomination.Counters.Hatchling = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ludevic's Abomination > Bot2)
+Bot2.Block(Memnite > Ludevic's Abomination)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.Ludevic's Abomination.Power = 13

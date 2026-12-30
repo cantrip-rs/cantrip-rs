@@ -1,0 +1,24 @@
+{
+  "name": "Ludevic's Test Subject",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Lizard Egg",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender\n{1}{U}: Put a hatchling counter on this creature. Then if there are five or more hatchling counters on it, remove all of them and transform it.",
+  "keywords": [
+    "Defender"
+  ],
+  "backFace": {
+    "name": "Ludevic's Abomination",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Lizard Horror",
+    "power": 13,
+    "toughness": 13,
+    "oracleText": "Trample",
+    "keywords": [
+      "Trample"
+    ]
+  }
+}

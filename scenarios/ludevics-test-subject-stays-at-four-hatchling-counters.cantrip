@@ -1,0 +1,60 @@
+# Ludevic's Test Subject: four activations (turns 5 to 11) leave four hatchling counters, fewer than five, so it does not transform.
+# On turn 13 it is still Ludevic's Test Subject with four counters and no fifth activation has been made yet.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Ludevic's Test Subject
+Island x30
+
+[Bot2 Deck]
+Mountain x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ludevic's Test Subject.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ludevic's Test Subject.Counters.Hatchling = 4
+Bot1.Battlefield.Ludevic's Abomination = (absent)
