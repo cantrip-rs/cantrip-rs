@@ -73,12 +73,18 @@ impl GameState {
     }
 
     /// Whether the effect `by` could still give an ability: what makes it, and what it lends from, is there. One that has ended
-    /// never comes back (CR 400.7, 611.2a), and what it gave needs no name any more.
+    /// never comes back (CR 400.7, 611.2a), and what it gave needs no name any more - but the copy effect of an Aura's static ability,
+    /// which has the Aura's timestamp, does with an Aura that phases in (`EffectKind::AttachedIsCopy`).
     pub fn still_gives(&self, by: Acquired) -> bool {
         let there = |id: ObjectId| id == ObjectId::NONE || (self.obj(id).became.is_none() && !self.obj(id).zone.is(ZoneKind::Gone));
         there(by.source)
             && there(by.donor)
-            && (by.stamp == 0 || self.effects.iter().any(|e| e.timestamp == by.stamp && matches!(e.kind, EffectKind::AddAbility(_) | EffectKind::RestoreCopy { .. })))
+            && (by.stamp == 0
+                || self.effects.iter().any(|e| match e.kind {
+                    EffectKind::AddAbility(_) | EffectKind::RestoreCopy { .. } => e.timestamp == by.stamp,
+                    EffectKind::AttachedIsCopy { .. } => self.obj(e.affected).timestamp == by.stamp,
+                    _ => false,
+                }))
     }
 
     pub fn set_given(&mut self, given: Vec<GivenAbility>) {

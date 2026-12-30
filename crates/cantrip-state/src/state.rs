@@ -1314,6 +1314,39 @@ impl GameState {
         }
     }
 
+    /// Begins the copy effect `effect` (`EffectKind::RestoreCopy`, whose `prior` is found here) that gives its permanent the copiable
+    /// `values`, in its place in timestamp order (CR 613.2a, 613.7): `effect_remove` the other way round. One later than every copy
+    /// effect and merge on the permanent makes its values; an earlier one - a static ability's, which has its object's timestamp (CR
+    /// 613.7a), beginning to apply again as the object phases in - is applied under the next later one, which keeps the values it gives.
+    pub fn copy_effect_begin(&mut self, effect: ContinuousEffect, values: Copiable) {
+        let EffectKind::RestoreCopy { entered, .. } = effect.kind else { unreachable!("a copy effect") };
+        let above = self
+            .effects
+            .iter()
+            .enumerate()
+            .filter(|(_, l)| l.affected == effect.affected && l.timestamp > effect.timestamp && matches!(l.kind, EffectKind::RestoreCopy { .. }))
+            .min_by_key(|(_, l)| l.timestamp)
+            .map(|(at, l)| (at, l.timestamp));
+        let before = above.map_or(u32::MAX, |(_, timestamp)| timestamp);
+        let merged = self.merge_of(effect.affected).and_then(|m| m.parts.iter().position(|p| p.timestamp > effect.timestamp && p.timestamp < before));
+        let begun = |prior| ContinuousEffect { kind: EffectKind::RestoreCopy { prior, entered }, ..effect };
+        if let Some(part) = merged {
+            let mut merge = self.merge_of(effect.affected).expect("a part of it is later").clone();
+            let prior = merge.parts[part].prior.replace(values);
+            self.effect_push(begun(prior));
+            self.set_merge(effect.affected, merge);
+        } else if let Some((at, _)) = above {
+            let later = self.effects[at];
+            let EffectKind::RestoreCopy { prior, entered } = later.kind else { unreachable!("a copy effect") };
+            self.effect_set(at, ContinuousEffect { kind: EffectKind::RestoreCopy { prior: Some(values), entered }, ..later });
+            self.effect_push(begun(prior));
+        } else {
+            let prior = self.obj(effect.affected).copy;
+            self.update_obj(effect.affected, |o| o.copy = Some(values));
+            self.effect_push(begun(prior));
+        }
+    }
+
     /// The values beneath the copiable values `id` holds at `level` of its copy chain (`effect_remove`): those the copy
     /// effect latest in timestamp order before `level` was applied over, with that effect's timestamp, or `None` where no
     /// copy effect is before it - the values are the ones it entered with, over its own. `level` is a copy effect's
@@ -1977,7 +2010,8 @@ impl GameState {
     /// double-faced permanent that transforms or converts (CR 613.7g). The continuous effects of its static abilities read
     /// it, the later of it and their givers' where they were given (CR 613.7a, the layers' `collect_entries`); one such an
     /// ability put on a spell or a land, kept with the timestamp the permanent had (`permissions::way_timestamp`, CR 611.3d: what
-    /// Serra Paragon gives), gets the new one too. No other effect has a permanent's timestamp. Its counters
+    /// Serra Paragon gives), gets the new one too. A copy effect of an Aura's (`EffectKind::AttachedIsCopy`) keeps the one it began
+    /// with: it is about what the Aura was attached to, and another begins (`ops::attached_copies`). The permanent's counters
     /// keep theirs (CR 613.7c): keyword counters it entered with, which read the permanent's own timestamp
     /// (`counter_stamp`), are given that one as their own first. Journalled, and a layer input.
     ///
@@ -1996,7 +2030,7 @@ impl GameState {
         let timestamp = self.timestamp();
         for at in 0..self.effects.len() {
             let e = self.effects[at];
-            if e.source == id && e.timestamp == obj.timestamp {
+            if e.source == id && e.timestamp == obj.timestamp && !matches!(e.kind, EffectKind::RestoreCopy { .. }) {
                 self.effect_set(at, ContinuousEffect { timestamp, ..e });
             }
         }
