@@ -445,6 +445,7 @@ mod tests {
             "Mirrodin Besieged | Phyrexian | label",
             "Mirrodin Besieged | \u{2022} Phyrexian | label",
             "Mistbind Clique | Champion a Faerie | rules text",
+            "Monastery Siege | \u{2022} Dragons | label",
             "Nothic | Weird Insight | label",
             "Nova Chaser | Champion an Elemental | rules text",
             "Outpost Siege | Dragons | label",
