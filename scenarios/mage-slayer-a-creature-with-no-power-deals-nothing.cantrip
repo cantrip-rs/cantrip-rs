@@ -1,0 +1,31 @@
+# Ornithopter's power is 0: the ability deals no damage, nor does the attack.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Mage Slayer
+Island x3
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mage Slayer.Cast
+Bot1.Battlefield.Mage Slayer.Activate(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Mage Slayer.AttachedTo = Ornithopter
