@@ -1,0 +1,6 @@
+{
+  "name": "For the Emperor!",
+  "manaCost": "{3}{W}",
+  "type": "Sorcery",
+  "oracleText": "Creatures you control get +2/+2 and gain vigilance and lifelink until end of turn."
+}

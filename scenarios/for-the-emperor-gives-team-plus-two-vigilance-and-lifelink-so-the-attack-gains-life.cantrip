@@ -1,0 +1,69 @@
+# For the Emperor! (Sorcery, {3}{W}) gives each creature you control +2/+2, vigilance and lifelink until end of turn. Blood Artist (0/1) and
+# Asylum Visitor (3/1) attack on turn 7 as 2/3 and 5/3 lifelink: Bot2 20 to 13 (7 damage), Bot1 20 to 27 (7 lifelink).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Plains
+Plains
+Blood Artist
+Asylum Visitor
+For the Emperor!
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Asylum Visitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.For the Emperor!.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Blood Artist; Asylum Visitor > Bot2)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Blood Artist.Toughness = 3
+? Bot1.Battlefield.Asylum Visitor.Toughness = 3
+? Bot1.Life = 27
+? Bot2.Life = 13
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 13
