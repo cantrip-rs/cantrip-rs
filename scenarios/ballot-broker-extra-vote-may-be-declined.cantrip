@@ -1,0 +1,39 @@
+# Ballot Broker: in Bot1's Plea for Power, Bot1 must cast its first vote and declines the second, so the one knowledge vote
+# against Bot2's time vote ties and knowledge wins: Bot1 draws three.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ballot Broker
+Plea for Power
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Ballot Broker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Plea for Power.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(knowledge)
+Bot1.Decline
+Bot2.Modes(time)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 16
