@@ -1,0 +1,50 @@
+# Mistform Mutant, cast for six from Black Lotus, three Moxes and an Island, makes Bot2's Memnite an Elf until end of turn for {1}{U}
+# (CR 602.2, 611.2a): a land is refused as the target and Wall is refused as the type; the Memnite is a Construct on the next turn.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mistform Mutant
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mistform Mutant.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Mistform Mutant.Activate(Bot1.Battlefield.Island)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mistform Mutant.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+! Bot1.Modes(Wall)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Subtypes = Elf
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Subtypes = Construct
+
+[Expect]
+Bot2.Battlefield.Memnite.Subtypes = Construct
+Bot1.Battlefield.Mistform Mutant.Subtypes = Illusion; Mutant

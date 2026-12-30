@@ -1,0 +1,59 @@
+# Mistform Mutant's ability targets any creature, not only an artifact creature: on turn 5 Bot1 pays {1}{U} to make Bot2's Savannah Lions
+# (a white Cat, not an artifact) an Elf until end of turn (CR 115.1, 611.2a). The Lions is a Cat again on turn 6.
+
+[Bot1 Deck]
+Mistform Mutant
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Plains x16
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Mistform Mutant.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mistform Mutant.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Subtypes = Elf
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Subtypes = Cat
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Subtypes = Cat

@@ -1,0 +1,8 @@
+{
+  "name": "Mistform Mutant",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Illusion Mutant",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{1}{U}: Choose a creature type other than Wall. Target creature becomes that type until end of turn."
+}
