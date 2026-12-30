@@ -1,0 +1,51 @@
+# Study Hall's colored mana spent on a Raging Goblin that is no commander triggers nothing. On turn 3 its {C} pays part of Rograkh's tax,
+# and that ability has no such rider: Rograkh is alone on the stack.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 6; maximum 20
+
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Study Hall
+Gleemox x3
+Unsummon
+Raging Goblin
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Study Hall.Play
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Study Hall.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Study Hall.Activate(Ability: Add {C})
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+? Stack = Rograkh, Son of Rohgahh
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Power = 0

@@ -1,0 +1,58 @@
+# Bot1's Raging Goblin and Kytheon, Hero of Akros have each been cast once from the command zone. Raging Goblin, returned to hand and cast
+# from there with Study Hall's {R}, is still "your commander", so the ability triggers; X is its one cast from the command zone, not
+# Kytheon's and not the one from hand: scry 1.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 6; maximum 20
+
+[Bot1 Commander]
+Raging Goblin
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Study Hall
+Gleemox x4
+Unsummon
+Mountain
+Plains
+Forest
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Study Hall.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Study Hall.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot1.Arrange( | Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Kytheon, Hero of Akros; Raging Goblin; Study Hall
+Bot1.Library.Top = Plains
+Bot1.Commander.Raging Goblin.CastCount = 1

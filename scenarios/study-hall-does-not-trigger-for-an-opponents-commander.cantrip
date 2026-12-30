@@ -1,0 +1,62 @@
+# Bot1's Hostage Taker exiles Bot2's commander Raging Goblin, and Bot2 leaves it in exile. Bot1 casts it with Study Hall's {R}: it is a
+# commander but not Bot1's, so the ability does not trigger.
+
+[Format]
+Commander
+
+[Variant]
+Bot2: hand 1; maximum 20
+
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Study Hall
+Gleemox x5
+Hostage Taker
+Island x30
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot2 Deck]
+Gleemox
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Command.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Study Hall.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Hostage Taker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Exile.Raging Goblin.Power = 1
+Bot1.Battlefield.Study Hall.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Exile.Raging Goblin.Cast
+? Stack = Raging Goblin
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Raging Goblin.Power = 1
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Raging Goblin.Power = 1
