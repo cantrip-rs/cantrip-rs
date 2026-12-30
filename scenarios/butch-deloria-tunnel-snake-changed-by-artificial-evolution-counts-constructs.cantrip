@@ -1,0 +1,48 @@
+# Artificial Evolution changes Snake to Construct in Butch DeLoria's text (CR 612.2): Memnite counts and River Boa doesn't, so it attacks as a 3/3.
+
+[Bot1 Deck]
+Gleemox x5
+Butch DeLoria, Tunnel Snake
+Artificial Evolution
+River Boa
+Memnite
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Butch DeLoria, Tunnel Snake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Butch DeLoria, Tunnel Snake)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Snake)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.River Boa.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Butch DeLoria, Tunnel Snake > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Butch DeLoria, Tunnel Snake.Power = 3
+Bot1.Battlefield.Butch DeLoria, Tunnel Snake.Toughness = 3

@@ -1,0 +1,63 @@
+# Butch DeLoria, {1}{B}: "Put a menace counter on another target creature. It becomes a Rogue in addition to its other types." Without {B} it is refused, and so is
+# Butch itself. Memnite becomes a Construct Rogue with menace for good, so on turn 3 Butch attacks as a 3/3.
+
+[Bot1 Deck]
+Gleemox x5
+Butch DeLoria, Tunnel Snake
+Memnite
+Swamp x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Butch DeLoria, Tunnel Snake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Butch DeLoria, Tunnel Snake.Activate(Bot1.Battlefield.Memnite; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Battlefield.Butch DeLoria, Tunnel Snake.Activate(Bot1.Battlefield.Butch DeLoria, Tunnel Snake)
+Bot1.Battlefield.Butch DeLoria, Tunnel Snake.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Counters.Menace = 1
+? Bot1.Battlefield.Memnite.Keywords = Menace
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Rogue
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Butch DeLoria, Tunnel Snake > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Butch DeLoria, Tunnel Snake.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Butch DeLoria, Tunnel Snake.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Subtypes = Construct; Rogue
+Bot2.Battlefield.Memnite.Subtypes = Construct; Rogue
+Bot2.Battlefield.Memnite.Counters.Menace = 1
