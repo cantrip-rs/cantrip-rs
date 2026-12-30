@@ -1,0 +1,12 @@
+{
+  "name": "Winged Hive Tyrant",
+  "manaCost": "{3}{U}{R}",
+  "type": "Creature — Tyranid",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, haste\nThe Will of the Hive Mind — Other creatures you control with counters on them have flying and haste.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

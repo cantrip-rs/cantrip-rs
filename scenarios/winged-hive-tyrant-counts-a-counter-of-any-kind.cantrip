@@ -1,0 +1,41 @@
+# Harbinger of Night puts a -1/-1 counter on each creature at Bot1's upkeep: a counter of any kind gives Winged Hive Tyrant's other
+# creatures flying and haste, the Harbinger among them. The Tyrant has both of its own.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Winged Hive Tyrant
+Harbinger of Night
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Winged Hive Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harbinger of Night.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harbinger of Night.Keywords = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Harbinger of Night.Counters.MinusOneMinusOne = 1
+
+[Expect]
+Bot1.Battlefield.Harbinger of Night.Keywords = Flying; Haste
+Bot1.Battlefield.Winged Hive Tyrant.Power = 3
