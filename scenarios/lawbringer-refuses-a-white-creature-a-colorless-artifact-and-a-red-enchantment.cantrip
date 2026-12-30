@@ -1,0 +1,67 @@
+# Lawbringer cannot target Savannah Lions (a white creature), Mox Pearl (a colorless artifact), Fervor (a red enchantment that is not a creature), or Lawbringer itself (a white creature). All four are refused on turn seven, so nothing is exiled.
+
+[Bot1 Deck]
+Lawbringer
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Mox Pearl
+Fervor
+Mountain
+Mountain
+Mountain
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Lawbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Fervor.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Lawbringer.Activate(Bot2.Battlefield.Savannah Lions)
+! Bot1.Battlefield.Lawbringer.Activate(Bot2.Battlefield.Mox Pearl)
+! Bot1.Battlefield.Lawbringer.Activate(Bot2.Battlefield.Fervor)
+! Bot1.Battlefield.Lawbringer.Activate(Bot1.Battlefield.Lawbringer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Mountain; Mountain; Mountain; Fervor; Mox Pearl; Savannah Lions
+Bot1.Graveyard.Count = 0
