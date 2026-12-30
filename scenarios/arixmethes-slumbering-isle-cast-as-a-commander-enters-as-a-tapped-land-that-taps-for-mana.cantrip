@@ -1,0 +1,69 @@
+# Cast from the command zone, Arixmethes enters tapped with five slumber counters. It is a land and no creature as it
+# enters, so Steppe Lynx's landfall triggers (the ruling); it is still legendary, green and blue, with mana value 4.
+# Casting Twiddle triggers its ability, which resolves first; Bot1 declines. Untapped by Twiddle the turn it came, it
+# taps for {G}{U}.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Arixmethes, Slumbering Isle
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Bot1 Deck]
+Steppe Lynx
+Twiddle
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Steppe Lynx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Command.Arixmethes, Slumbering Isle.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Arixmethes, Slumbering Isle.Types = Land
+? Bot1.Battlefield.Arixmethes, Slumbering Isle.Supertypes = Legendary
+? Bot1.Battlefield.Arixmethes, Slumbering Isle.Colors = Blue; Green
+? Bot1.Battlefield.Arixmethes, Slumbering Isle.ManaValue = 4
+? Bot1.Battlefield.Arixmethes, Slumbering Isle.Power = (absent)
+? Bot1.Battlefield.Arixmethes, Slumbering Isle.Tapped = true
+? Bot1.Battlefield.Arixmethes, Slumbering Isle.Counters.Slumber = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steppe Lynx.Power = 2
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Arixmethes, Slumbering Isle)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+? Bot1.Battlefield.Arixmethes, Slumbering Isle.Counters.Slumber = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Battlefield.Arixmethes, Slumbering Isle.Activate
+? Bot1.Mana = {U}{G}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Arixmethes, Slumbering Isle.Tapped = true
