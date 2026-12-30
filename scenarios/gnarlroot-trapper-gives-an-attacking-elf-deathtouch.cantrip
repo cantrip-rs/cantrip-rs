@@ -1,0 +1,41 @@
+# On turn 5 Llanowar Elves attacks Bot2, and Gnarlroot Trapper's second ability ({T}: target attacking Elf gains deathtouch until end
+# of turn) gives it deathtouch. The unblocked Elf deals 1 combat damage, so Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Swamp
+Gnarlroot Trapper
+Llanowar Elves
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnarlroot Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Battlefield.Gnarlroot Trapper.Activate(Ability: #2; Target: Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Deathtouch
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

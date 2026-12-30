@@ -1,0 +1,47 @@
+# Artificial Evolution changes Elf to Goblin in the Trapper's text (CR 612.2): its {G} no longer pays for Llanowar Elves and pays
+# the generic mana of Goblin Piker ({1}{R}).
+
+[Bot1 Deck]
+Swamp
+Gnarlroot Trapper
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Llanowar Elves
+Goblin Piker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnarlroot Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Gnarlroot Trapper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gnarlroot Trapper.Activate(Ability: #1)
+? Bot1.Mana = {G} (GoblinCreatureSpells)
+! Bot1.Hand.Llanowar Elves.Cast(Mana: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Goblin Piker.Power = 2
+Bot1.Life = 19

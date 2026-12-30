@@ -1,0 +1,30 @@
+# Gnarlroot Trapper's mana is for Elf creature spells only. On turn 3 Bot1 has two Swamps (B, B) and the Trapper's G, and Gilt-Leaf Ambush
+# ({2}{G}, an Elf instant) is refused: the G can come only from the Trapper, and that G may not pay for a noncreature spell.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Gnarlroot Trapper
+Gilt-Leaf Ambush
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnarlroot Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Gnarlroot Trapper.Activate(Ability: #1)
+! Bot1.Hand.Gilt-Leaf Ambush.Cast(Mana: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19

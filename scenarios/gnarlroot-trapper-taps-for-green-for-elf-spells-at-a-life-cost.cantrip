@@ -1,0 +1,32 @@
+# Gnarlroot Trapper's first ability ({T}, pay 1 life: add {G}, only for Elf creature spells) pays for Llanowar Elves (an Elf) on turn 3,
+# so Bot1 goes from 20 to 19 life. The Trapper was cast on turn 1 and is no longer summoning sick.
+
+[Bot1 Deck]
+Swamp
+Gnarlroot Trapper
+Llanowar Elves
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnarlroot Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gnarlroot Trapper.Activate(Ability: #1)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Stack.Count = 0

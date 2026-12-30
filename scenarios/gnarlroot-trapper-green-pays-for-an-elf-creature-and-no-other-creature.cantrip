@@ -1,0 +1,32 @@
+# The Trapper's {G} costs 1 life and pays for an Elf creature spell only: Birds of Paradise ({G}, a Bird) can't be paid with it,
+# Llanowar Elves ({G}) can.
+
+[Bot1 Deck]
+Swamp
+Gnarlroot Trapper
+Birds of Paradise
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnarlroot Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gnarlroot Trapper.Activate(Ability: #1)
+? Bot1.Mana = {G} (ElfCreatureSpells)
+? Bot1.Life = 19
+! Bot1.Hand.Birds of Paradise.Cast(Mana: short)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Life = 19
