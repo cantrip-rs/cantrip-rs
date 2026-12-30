@@ -1,0 +1,60 @@
+# Dragonborn Champion's trigger needs 5 or more damage to a player (CR 603.2). Bot2 blocks with Llanowar Elves (1/1), so trample (CR
+# 702.19) assigns 1 damage to the Elves and 4 to Bot2: four is less than five, so the trigger does not fire and Bot1 draws nothing.
+
+[Bot1 Deck]
+Mountain
+Forest
+Island
+Island
+Dragonborn Champion
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Dragonborn Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Dragonborn Champion > Bot2)
+Bot2.Block(Llanowar Elves > Dragonborn Champion)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 6
