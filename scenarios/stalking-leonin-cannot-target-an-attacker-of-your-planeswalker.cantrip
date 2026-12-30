@@ -1,0 +1,43 @@
+# Stalking Leonin: "target creature that's attacking you". A creature attacking a planeswalker you control isn't attacking you (CR
+# 508.1b), so Bot2's Raging Goblin attacking Bot1's Jace Beleren can't be the target. Memnite, attacking Bot1, is, and is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Stalking Leonin
+Black Lotus
+Jace Beleren
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stalking Leonin.Cast
+Bot1.ChoosePlayer(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1.Battlefield.Jace Beleren; Memnite > Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Stalking Leonin.Activate(Bot2.Battlefield.Raging Goblin)
+Bot1.Battlefield.Stalking Leonin.Activate(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Memnite
+Bot1.Life = 20
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2
+Bot2.Battlefield.Raging Goblin.Power = 1

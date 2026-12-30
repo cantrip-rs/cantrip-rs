@@ -1,0 +1,8 @@
+{
+  "name": "Stalking Leonin",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Cat Archer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, secretly choose an opponent.\nReveal the player you chose: Exile target creature that's attacking you if it's controlled by the chosen player. Activate only once."
+}

@@ -1858,17 +1858,25 @@ Turn = 1
     assert_eq!(dealt, BTreeSet::from([Subtype::Human, Subtype::Merfolk, Subtype::Goblin]), "Bot1 may have chosen any of the three");
 }
 
-/// So is a player chosen in secret as a creature entered (Guardian Archon, CR 607.2d): each opponent of the one who chose is dealt,
-/// whichever was chosen, and a rollback keeps the world's; the chooser's own worlds keep theirs, and so does Full mode.
+/// So is a player chosen in secret as a creature entered (Guardian Archon, CR 607.2d) or as an ability of it resolved (Stalking
+/// Leonin): each opponent of the one who chose is dealt, whichever was chosen, and a rollback keeps the world's; the chooser's own
+/// worlds keep theirs, and so does Full mode.
 #[test]
 fn a_player_chosen_in_secret_is_not_in_the_opponents_worlds() {
+    for (card, resolved) in [("Guardian Archon", ""), ("Stalking Leonin", "Bot1.Pass\nBot2.Pass\nBot3.Pass\n")] {
+        a_secret_player_is_dealt_anew(card, resolved);
+    }
+}
+
+/// `resolved` is what is passed for an ability of `card` to resolve, once it has.
+fn a_secret_player_is_dealt_anew(card: &str, resolved: &str) {
     let chosen = |player: &str| {
         let text = "
 [Bot1 Deck]
 Mountain
 Black Lotus
 Black Lotus
-Guardian Archon
+CARD
 Mountain x20
 
 [Bot2 Deck]
@@ -1882,21 +1890,21 @@ Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Black Lotus.Cast
 Bot1.Battlefield.Black Lotus.Activate(Color: White)
 Bot1.Battlefield.Black Lotus.Activate(Color: White)
-Bot1.Hand.Guardian Archon.Cast
+Bot1.Hand.CARD.Cast
 Bot1.Pass
 Bot2.Pass
 Bot3.Pass
-Bot1.ChoosePlayer(PLAYER)
+RESOLVEDBot1.ChoosePlayer(PLAYER)
 Bot1.Pass
 [Handover Bot2.Pass]
 
 [Expect]
 Turn = 1
 ";
-        handed_over(&text.replace("PLAYER", player))
+        handed_over(&text.replace("RESOLVED", resolved).replace("CARD", card).replace("PLAYER", player))
     };
     let kept = |g: &Game| {
-        let holder = *g.state.battlefield().iter().find(|&&id| g.cards.get(g.state.obj(id).card).name == "Guardian Archon").expect("the Archon");
+        let holder = *g.state.battlefield().iter().find(|&&id| g.cards.get(g.state.obj(id).card).name == card).expect("the creature");
         g.state.secret_player(g.cards.linked_to(&g.state, holder)).expect("a player chosen").0
     };
     let world = |game: &Game, seat: PlayerId, mode: InfoMode, seed: u64| {
