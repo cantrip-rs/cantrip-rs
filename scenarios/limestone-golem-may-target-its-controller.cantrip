@@ -1,0 +1,38 @@
+# Limestone Golem: "Target player draws a card." Bot1 may target itself. The Golem comes in for free with Omniscience and Sol
+# Ring pays {2}. Library 14, 13 after the draw; Bot2 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Limestone Golem
+Sol Ring
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Limestone Golem.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Limestone Golem.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Limestone Golem; Show and Tell; Black Lotus
+Bot1.Library.Count = 13
+Bot2.Library.Count = 13
