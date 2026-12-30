@@ -1,0 +1,81 @@
+# Shard of the Void Dragon ({4}{B}{B}{B}, 7/7 flying), three players: as it attacks Bot2, Bot2 and Bot3 each sacrifice a nonland permanent. Bot2 can't choose its Island and chooses Glory Seeker over Memnite; Bot3 has only
+# a Memnite to give: an artifact put into a graveyard, so the Shard gets two +1/+1 counters.
+# It has two already for the Black Lotus Bot2 sacrificed.
+
+[Bot1 Deck]
+Gleemox x7
+Shard of the Void Dragon
+Plains x15
+
+[Bot2 Deck]
+Gleemox
+Black Lotus
+Memnite
+Glory Seeker
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Shard of the Void Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Glory Seeker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Shard of the Void Dragon > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Island)
+Bot2.Choose(Glory Seeker)
+? Bot3.Graveyard = Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 9
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Island.ManaValue = 0
+Bot1.Battlefield.Shard of the Void Dragon.Power = 11
+Bot1.Battlefield.Shard of the Void Dragon.Counters.PlusOnePlusOne = 4

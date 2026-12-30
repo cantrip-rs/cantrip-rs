@@ -464,6 +464,7 @@ mod tests {
             "Restoration Magic | {1} | rules text",
             "Restoration Magic | {3}{W} | rules text",
             "Rose Tyler | Bad Wolf | label",
+            "Shard of the Void Dragon | Spear of the Void Dragon | label",
             "Stegron the Dinosaur Man | Dinosaur Formula | label",
             "Supreme Exemplar | Champion an Elemental | rules text",
             "Sycorax Commander | When this creature enters, each opponent faces a villainous choice | rules text",

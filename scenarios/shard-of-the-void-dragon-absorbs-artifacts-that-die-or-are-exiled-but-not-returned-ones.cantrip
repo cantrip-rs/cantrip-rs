@@ -1,0 +1,95 @@
+# Bot2's Memnite put into the graveyard by Shock gives the Shard two +1/+1 counters, Bot1's Memnite exiled by Swords to Plowshares two more. Ornithopter returned to its owner's hand by Unsummon gives none, and
+# neither does Grizzly Bears, no artifact, dying. On turn 13 Faithless
+# Looting discards Memnite: an artifact card put into the graveyard from the hand gives none.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Shard of the Void Dragon
+Shock
+Memnite
+Ornithopter
+Swords to Plowshares
+Unsummon
+Shock
+Faithless Looting
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shard of the Void Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shard of the Void Dragon.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shard of the Void Dragon.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Plains)
+? Stack.Count = 0
+
+[Expect]
+Turn = 13
+Bot1.Hand.Ornithopter.Power = 0
+Bot2.Graveyard = Island; Grizzly Bears; Memnite; Island
+Bot1.Battlefield.Shard of the Void Dragon.Counters.PlusOnePlusOne = 4
