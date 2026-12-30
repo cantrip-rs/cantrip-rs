@@ -1,0 +1,68 @@
+# Challenger Troll ({4}{G} 6/5): "Each creature you control with power 4 or greater can't be blocked by more than one creature." Bot1
+# casts the Troll on turn 1 (Black Lotus, Mox Emerald and Mox Pearl: five mana). On turn 3 Bot1 plays a Forest and casts Alpine Grizzly
+# (power 4, toughness 2). On turn 5 the Grizzly attacks: Bot2's two Ornithopters may not both block it (the refusal), and one may: that
+# Ornithopter dies and the Grizzly takes no damage. A power-five threshold would let both block.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Challenger Troll
+Forest
+Forest
+Alpine Grizzly
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Challenger Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Challenger Troll.Power = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Alpine Grizzly > Bot2)
+! Bot2.Block(Ornithopter#1 > Alpine Grizzly; Ornithopter#2 > Alpine Grizzly)
+Bot2.Block(Ornithopter#1 > Alpine Grizzly)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Alpine Grizzly.Damage = 0
