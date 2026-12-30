@@ -1,0 +1,11 @@
+{
+  "name": "Loyal Drake",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nLieutenant — At the beginning of combat on your turn, if you control your commander, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
