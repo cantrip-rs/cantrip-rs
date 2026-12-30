@@ -1,0 +1,63 @@
+# Screeching Bat: "At the beginning of your upkeep, you may pay {2}{B}{B}. If you do, transform this creature." Nothing triggers
+# at Bot2's upkeeps, for either face. On turn 3 Bot2's Memnite cannot block the flying Bat, and {B}{B}{R} alone did not pay in
+# that upkeep.
+
+[Bot1 Deck]
+Gleemox x4
+Screeching Bat
+Memnite
+Swamp
+Swamp x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Screeching Bat.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Screeching Bat; Memnite > Bot2)
+! Bot2.Block(Memnite > Screeching Bat)
+Bot2.Block(Memnite > Memnite)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Stalking Vampire.Power = 5
+? Bot1.Battlefield.Stalking Vampire.Keywords = (absent)
+[T6 Bot2.Upkeep]
+? Stack.Count = 0
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Stalking Vampire.Power = 5
