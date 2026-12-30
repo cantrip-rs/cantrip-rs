@@ -23,7 +23,7 @@ fn from_each_opponent_apply(view: &dyn LayerQuery, source: ObjectId, chars: &mut
 /// "This has protection as long as [a card in exile] has protection": every protection `card` has, whatever it is from (CR 702.16a),
 /// added to `chars` in layer 6. Protection from anything but colors is printed as a static ability, which no layer applies to a card
 /// that is not on the battlefield, so the printed ones are applied here. A new kind of protection in `Chars` is added here, once.
-/// Death-Mask Duplicant and Wretched Bonemass (Altar of the Wretched) print it.
+/// Death-Mask Duplicant prints it, and `gain_its_keywords` has it among others.
 pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &mut Chars) {
     let mut theirs = view.chars(card);
     for printed in view.cards().get(view.text_of(card)).statics.iter().filter(|s| s.text.starts_with("Protection from")) {
@@ -44,6 +44,35 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_cast_this_turn |= theirs.protection_cast_this_turn;
     chars.protection_everything |= theirs.protection_everything;
     chars.protect_from_mana_values(theirs.protection_mana_values);
+}
+
+/// "This has flying as long as [a card in exile] has flying. The same is true for first strike, double strike, deathtouch, haste,
+/// hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance" (CR 613.1f): each of these `card` has, as it
+/// is in exile, added to `chars` in layer 6 - protection and hexproof with whatever they are from (CR 702.11e, 702.16a). Wretched
+/// Bonemass (Altar of the Wretched) and Rayami, First of the Fallen print it.
+pub fn gain_its_keywords(view: &dyn LayerQuery, card: ObjectId, chars: &mut Chars) {
+    const SHARED: [Keyword; 12] = [
+        Keyword::Flying,
+        Keyword::FirstStrike,
+        Keyword::DoubleStrike,
+        Keyword::Deathtouch,
+        Keyword::Haste,
+        Keyword::Hexproof,
+        Keyword::Indestructible,
+        Keyword::Lifelink,
+        Keyword::Menace,
+        Keyword::Reach,
+        Keyword::Trample,
+        Keyword::Vigilance,
+    ];
+    let theirs = view.chars(card);
+    for keyword in SHARED {
+        if theirs.keywords.has(keyword) {
+            chars.keywords = chars.keywords.with(keyword);
+        }
+    }
+    chars.hexproof_from = chars.hexproof_from.and(theirs.hexproof_from);
+    gain_every_protection_of(view, card, chars);
 }
 
 /// "You have protection from the chosen card type" (CR 702.16a, 607.2d) as a `CardDef::player_protection` entry: the

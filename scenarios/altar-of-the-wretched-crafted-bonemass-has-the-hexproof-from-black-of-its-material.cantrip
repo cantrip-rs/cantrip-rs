@@ -1,0 +1,54 @@
+# Altar of the Wretched is crafted with Knight of Grace: Wretched Bonemass has her first strike and, "the same is true for hexproof",
+# her hexproof from black (CR 702.11e): Bot2's Murder, a black spell, can't target it and Lightning Bolt can.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Altar of the Wretched
+Knight of Grace
+Mox Jet
+Swamp
+Swamp
+Swamp
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Murder
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Knight of Grace.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Altar of the Wretched.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Altar of the Wretched.Activate(Ability: Craft)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Choose(Knight of Grace)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Wretched Bonemass.Keywords = FirstStrike
+? Bot1.Battlefield.Wretched Bonemass.HexproofFrom = Black
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mox Ruby.Cast
+! Bot2.Hand.Murder.Cast(Bot1.Battlefield.Wretched Bonemass)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wretched Bonemass)
+
+[Expect]
+Bot2.Hand.Murder.Colors = Black
+Bot1.Battlefield.Wretched Bonemass = (absent)
