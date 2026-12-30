@@ -1,0 +1,11 @@
+{
+  "name": "Hazezon, Shaper of Sand",
+  "manaCost": "{R}{G}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Desertwalk (This creature can't be blocked as long as defending player controls a Desert.)\nYou may play Desert lands from your graveyard.\nWhenever a Desert you control enters, create two 1/1 red, green, and white Sand Warrior creature tokens.",
+  "keywords": [
+    "Desertwalk"
+  ]
+}
