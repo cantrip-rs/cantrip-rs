@@ -1,0 +1,46 @@
+# Settlement Blacksmith's "if" is checked again as the ability resolves (CR 603.4). Accorder's Shield is there as the Blacksmith
+# enters, so the ability triggers; Bot2 destroys the Shield with Shatter in response, and nothing is drawn. Library 13, 12 after
+# the turn's draw.
+
+[Bot1 Deck]
+Accorder's Shield
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Settlement Blacksmith
+Island x15
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island x17
+
+[Actions]
+Bot1.Hand.Accorder's Shield.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Settlement Blacksmith.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Accorder's Shield)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Accorder's Shield
+Bot1.Library.Count = 12

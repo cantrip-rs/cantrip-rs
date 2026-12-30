@@ -1,0 +1,39 @@
+# Settlement Blacksmith: "When this creature enters, if you control an Equipment, draw a card." Turn 1 Bot1 casts Accorder's Shield (an Equipment, {0}).
+# Turn 5 Bot1 casts Settlement Blacksmith with three Plains; the Equipment is still controlled, so the enters trigger draws (Library 11 to 10).
+
+[Bot1 Deck]
+Accorder's Shield
+Settlement Blacksmith
+Plains x3
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Accorder's Shield.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Settlement Blacksmith.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 10
