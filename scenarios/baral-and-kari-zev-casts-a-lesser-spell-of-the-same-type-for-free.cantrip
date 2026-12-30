@@ -1,0 +1,53 @@
+# Baral and Kari Zev: "Whenever you cast your first instant or sorcery spell each turn, you may cast a spell with lesser mana
+# value that shares a card type with it from your hand without paying its mana cost." Bot1's first is Divination, a sorcery with
+# mana value 3. Opt is an instant, and another Divination's mana value isn't lesser (CR 202.3, 205.2a), so neither may be
+# chosen; Night's Whisper is, and it resolves first (CR 608.2g). A spell was cast, so no First Mate Ragavan. Casting Night's
+# Whisper was not Bot1's first of the turn, so nothing more triggers.
+
+[Bot1 Deck]
+Baral and Kari Zev
+Mox Sapphire
+Mox Ruby
+Mountain
+Divination
+Night's Whisper
+Opt
+Divination
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Baral and Kari Zev.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Opt)
+! Bot1.Choose(Divination)
+Bot1.Choose(Night's Whisper)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.First Mate Ragavan = (absent)
+Bot1.Graveyard = Divination; Night's Whisper
+Bot1.Life = 18
+Bot1.Battlefield.Baral and Kari Zev.Keywords = FirstStrike; Menace
