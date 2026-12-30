@@ -1,0 +1,60 @@
+# Unnatural Selection makes Llanowar Elves, an Elf Druid, a Goblin and nothing else (CR 205.1a). Elvish Champion pumps other
+# Elves: the types change in layer 4 and the bonus is judged in layer 7c (CR 613.1), so the 2/2 is a 1/1 until end of turn.
+# Artificial Evolution then changes the word Wall to Goblin in its text: Goblin is refused, Wall is not (CR 612.2).
+
+[Bot1 Deck]
+Black Lotus x3
+Elvish Champion
+Llanowar Elves
+Unnatural Selection
+Artificial Evolution
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Champion.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Unnatural Selection.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Unnatural Selection.Activate(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Llanowar Elves.Subtypes = Goblin
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Subtypes = Druid; Elf
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Unnatural Selection)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wall)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Unnatural Selection.Activate(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(Goblin)
+Bot1.Modes(Wall)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Llanowar Elves.Subtypes = Wall

@@ -1,0 +1,44 @@
+# Unnatural Selection's target must be a creature: on turn 5 Bot1 cannot target its own untapped Island with the {1} ability (CR 115.1),
+# so the attempt is refused, and then it targets Bot2's Memnite, which becomes an Elf until end of turn (CR 611.2a).
+
+[Bot1 Deck]
+Island
+Unnatural Selection
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Unnatural Selection.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Battlefield.Unnatural Selection.Activate(Bot1.Battlefield.Island#2)
+Bot1.Battlefield.Unnatural Selection.Activate(Bot2.Battlefield.Memnite)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Subtypes = Elf
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Subtypes = Construct
+
+[Expect]
+Bot2.Battlefield.Memnite.Subtypes = Construct
