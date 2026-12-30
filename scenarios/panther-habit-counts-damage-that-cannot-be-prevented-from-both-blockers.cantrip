@@ -1,0 +1,52 @@
+# Panther Habit: "that many" is all the damage that would be dealt at once, whether or not it could be prevented (CR 615.12). On turn 5 Bot1's
+# equipped Memnite is blocked by Frenzied Baloth (3/2, "Combat damage can't be prevented") and Memnite: it is dealt 4 and gets four counters
+# before anything checks for lethal damage, so it survives as a 5/5.
+
+[Bot1 Deck]
+Memnite
+Panther Habit
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Frenzied Baloth
+Memnite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Panther Habit.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Frenzied Baloth.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Panther Habit.Activate(Ability: Equip; Bot1.Battlefield.Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Frenzied Baloth > Memnite; Memnite > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Damage = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Memnite.Power = 5

@@ -1,0 +1,45 @@
+# Panther Habit: "If equipped creature would be dealt damage..." (CR 615.1). Bot1 casts Panther Habit on turn 1 but never equips it. Bot2's
+# Lightning Bolt on turn 4 at the unequipped Memnite is not prevented: it takes 3 damage and dies, with no counters.
+[Bot1 Deck]
+Black Lotus
+Plains
+Panther Habit
+Memnite
+Plains
+Plains
+Plains
+Plains x16
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Panther Habit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite = (absent)
