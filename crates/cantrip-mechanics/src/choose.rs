@@ -410,7 +410,7 @@ pub fn counter_kind(g: &mut dyn Game, item: &StackItem, kinds: &[CounterKind]) -
 
 /// The labels already carry the text offering them. In particular an entry
 /// whose new text is printed must not recapture its underlying object's words.
-fn one_of_captured(g: &mut dyn Game, player: PlayerId, source: ObjectId, modes: Vec<Label>) -> Result<u8, Suspend> {
+pub fn one_of_captured(g: &mut dyn Game, player: PlayerId, source: ObjectId, modes: Vec<Label>) -> Result<u8, Suspend> {
     let eligible = (0..modes.len() as u8).collect();
     let ask = RequestKind::ChooseModes { source, modes, eligible, count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
     match g.ask(player, ask)? {

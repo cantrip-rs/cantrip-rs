@@ -4818,6 +4818,33 @@ pub fn you_attack_with_a_creature_of_subtype<const SUBTYPE: u16>(q: &dyn Query, 
     }
 }
 
+/// "Whenever your commander deals combat damage to a player" (CR 510.2, 903.3): a commander you own, whoever controls it, judged as it
+/// was when it dealt the damage. Archivist of Gondor and Jocasta, Automaton Avenger print it.
+pub fn your_commander_deals_combat_damage_to_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source, target: Target::Player(_), amount, kind, .. }
+            if kind.is_combat() && *amount > 0 && q.obj(*source).commander && q.obj(*source).owner == me.controller =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever you attack with your commander" (CR 508.1m, 903.3): an attacker you control and declared that is a commander you own.
+/// With `once_per_batch` it triggers once though two commanders (CR 702.124) attack together; each is the subject. W'Kabi, Shield of
+/// the Nation and Jocasta, Automaton Avenger print it.
+pub fn you_attack_with_your_commander(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, .. }
+            if q.controller(*attacker) == me.controller && q.obj(*attacker).commander && q.obj(*attacker).owner == me.controller =>
+        {
+            Fired::about(Target::Object(*attacker))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever an opponent loses life" (CR 119.3, 603.2): one event for each time life is lost, damage and paying life included,
 /// and none when none is (a loss of 0, or damage that was prevented). "An opponent" is read against the ability's controller
 /// (CR 603.7d-e), and a player who has left the game is no one's opponent (CR 800.4a). The player is the subject and the
@@ -4873,6 +4900,22 @@ pub fn creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, even
 pub fn creature_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { old, from, .. } if from.is(ZoneKind::Battlefield) && q.chars(*old).is(CardType::Creature) && q.obj(*old).controller == me.controller => {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever [this] or another nontoken creature you control leaves the battlefield" (CR 603.6c, 603.10a, 700.4, 700.7): a creature
+/// you control leaving the battlefield to any zone, dying included, looked back on as it last was. This permanent whatever it is;
+/// another creature only if it is not a token ("nontoken", CR 111.1). Rat King, Pale Piper and Splinter, the Mentor print it.
+pub fn this_or_another_nontoken_creature_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, .. }
+            if from.is(ZoneKind::Battlefield)
+                && Which::ThisOrAnother.admits(me.source, *old, || !q.obj(*old).token && q.chars(*old).is(CardType::Creature))
+                && q.controller(*old) == me.controller =>
+        {
             Fired::PLAIN
         }
         _ => None,

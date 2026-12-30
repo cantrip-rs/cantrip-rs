@@ -853,6 +853,16 @@ pub fn copy_target_spell_twice(g: &mut dyn Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
+/// "Copy it, except the copy isn't legendary", of the spell a triggered ability is about (CR 707.10): the exception is part of the
+/// copy's copiable values (CR 707.9b, 707.2), so the token a permanent spell's copy becomes as it resolves (CR 608.3f) is not legendary
+/// either. The text lets nobody choose new targets for it (CR 707.10c). The Clone Saga and The Sixth Doctor print it.
+pub fn copy_that_spell_nonlegendary(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = item.subject.object() else { return Ok(()) };
+    let values = g.copiable_values(spell).nonlegendary();
+    g.copy_spell_as(spell, item.controller, false, values)?;
+    Ok(())
+}
+
 /// "Copy that spell", of the spell a triggered ability is about. The text gives no new targets, so the copy keeps the spell's
 /// (CR 707.10). It is not cast, so it sets nothing off (CR 707.10), and a copy of a permanent spell becomes a token as it
 /// resolves (CR 608.3f). Double Down, Reflections of Littjara and Case of the Shifting Visage print it.

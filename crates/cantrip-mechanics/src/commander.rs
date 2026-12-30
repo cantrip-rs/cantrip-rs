@@ -100,6 +100,14 @@ pub const MANA: AbilityDef = mana_ability(
 )
 .colors_from(colors);
 
+/// "For each time [a player has] cast a commander from the command zone this game" (CR 903.8): every cast by `player`, from the
+/// command zone, of any commander, whoever owns it, a cast later countered included; a copy is not cast (CR 707.10). Jeska, Thrice Reborn
+/// ("you") and Commander's Insight ("they") print it.
+pub fn times_cast_a_commander_from_the_command_zone(q: &dyn Query, player: PlayerId) -> u32 {
+    let commander = |spell: ObjectId| q.state().obj(spell).commander_id.is_some();
+    q.history().all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && commander(c.spell))).count() as u32
+}
+
 /// "When you cast this spell, copy it for each time you've cast your commander from the command zone this game", with `NEW_TARGETS` "You
 /// may choose new targets for the copies" (CR 707.10, 707.10c, 903.8): counted as the ability resolves, so a commander cast in response
 /// counts, and one instruction to copy however many times. Fury Storm prints it with new targets; Empyrial Storm, Skull Storm and
