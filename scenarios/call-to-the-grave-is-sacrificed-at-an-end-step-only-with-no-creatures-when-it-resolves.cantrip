@@ -1,0 +1,47 @@
+# Call to the Grave: its end-step ability triggers on a board with no creature; Raise the Alarm in response stops it
+# sacrificing the enchantment (ruling 2011-09-22). Once both Soldiers have been sacrificed to it at upkeeps, the next end
+# step finds no creature and it is sacrificed.
+
+[Bot1 Deck]
+Mox Jet
+Gleemox
+Black Lotus
+Call to the Grave
+Black Lotus
+Raise the Alarm
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Call to the Grave.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Call to the Grave.Types = Enchantment
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Call to the Grave; Gleemox; Mox Jet; Soldier Token
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Call to the Grave; Raise the Alarm; Black Lotus; Black Lotus
+Bot1.Battlefield = Gleemox; Mox Jet

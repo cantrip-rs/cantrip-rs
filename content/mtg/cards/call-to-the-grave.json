@@ -1,0 +1,6 @@
+{
+  "name": "Call to the Grave",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each player's upkeep, that player sacrifices a non-Zombie creature of their choice.\nAt the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment."
+}

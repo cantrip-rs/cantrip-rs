@@ -1,0 +1,60 @@
+# Call to the Grave changed from "Zombie" to "Bear" by Artificial Evolution (CR 612.2): at Bot2's upkeep the Grizzly Bears
+# is spared, and the Gravecrawler, a non-Bear, is sacrificed.
+
+[Bot1 Deck]
+Mox Jet
+Gleemox
+Black Lotus
+Mox Sapphire
+Call to the Grave
+Artificial Evolution
+Memnite
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Gravecrawler
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Call to the Grave.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Call to the Grave)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Bear)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Gravecrawler; Black Lotus
+Bot2.Battlefield.Grizzly Bears.Power = 2
