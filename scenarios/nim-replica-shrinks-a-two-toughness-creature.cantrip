@@ -1,0 +1,64 @@
+# Nim Replica's {2}{B} ability sacrifices the Replica and gives Bot2's Pack Mastiff (2/2) -1/-1: it becomes 1/1 on turn 7. A -2/-2 or
+# -1/-2 version would leave a different power, so the Mastiff's power is checked as well as its toughness.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Nim Replica
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Pack Mastiff
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Pack Mastiff.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Nim Replica.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Nim Replica.Activate(Bot2.Battlefield.Pack Mastiff)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Pack Mastiff.Power = 1
+? Bot2.Battlefield.Pack Mastiff.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Pack Mastiff.Power = 1
+Bot1.Graveyard = Nim Replica

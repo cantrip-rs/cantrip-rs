@@ -1,0 +1,8 @@
+{
+  "name": "Nim Replica",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Zombie",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{2}{B}, Sacrifice this creature: Target creature gets -1/-1 until end of turn."
+}
