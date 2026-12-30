@@ -1,0 +1,66 @@
+# With Electric Seaweed's enters ability still on the stack Shock kills Memnite: "whenever another creature dies" doesn't apply yet, so nothing triggers. The Seaweed's
+# own death later in the turn triggers nothing either ("another").
+
+[Bot1 Deck]
+Gleemox x6
+Electric Seaweed
+Shock
+Swords to Plowshares
+Go for the Throat
+Plains x15
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Grizzly Bears
+Doom Blade
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Electric Seaweed.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Electric Seaweed)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Electric Seaweed; Shock
+Bot2.Battlefield.Grizzly Bears.Damage = 0

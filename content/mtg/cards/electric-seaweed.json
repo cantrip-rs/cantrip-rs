@@ -1,0 +1,12 @@
+{
+  "name": "Electric Seaweed",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Plant Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender, haste\nWhen this creature enters, until end of turn, whenever another creature dies, this creature deals 1 damage to each non-Wall creature.\n{T}: This creature deals 1 damage to any target.",
+  "keywords": [
+    "Defender",
+    "Haste"
+  ]
+}
