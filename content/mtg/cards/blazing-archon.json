@@ -1,0 +1,11 @@
+{
+  "name": "Blazing Archon",
+  "manaCost": "{6}{W}{W}{W}",
+  "type": "Creature — Archon",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying\nCreatures can't attack you.",
+  "keywords": [
+    "Flying"
+  ]
+}

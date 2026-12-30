@@ -1,0 +1,65 @@
+# Blazing Archon ({6}{W}{W}{W}, 5/6 flying, "Creatures can't attack you."): on turn 7 Bot1 has nine mana (three Plains, Mox Pearl, Sol Ring and
+# Black Lotus). On turn 8 Bot2's Grizzly Bears can't attack Bot1 (the refusal), and it attacks Bot3 instead, so Bot1 stays at 20 and Bot3 drops to 18.
+
+[Bot1 Deck]
+Plains x3
+Sol Ring
+Mox Pearl
+Black Lotus
+Blazing Archon
+Island x20
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x18
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blazing Archon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T8 Bot2.DeclareAttackers]
+! Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Attack(Grizzly Bears > Bot3)
+[T8 Bot2.Main2]
+? Bot1.Life = 20
+? Bot3.Life = 18
+
+[Expect]
+Bot1.Life = 20
+Bot3.Life = 18
