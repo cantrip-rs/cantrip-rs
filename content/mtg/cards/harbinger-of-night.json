@@ -1,0 +1,8 @@
+{
+  "name": "Harbinger of Night",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "At the beginning of your upkeep, put a -1/-1 counter on each creature."
+}
