@@ -1,0 +1,46 @@
+# Elven Palisade's ability (sacrifice a Forest) gives Memnite, while it attacks on turn 3, -3/-0: it deals no damage and Bot2 stays at 20. The
+# Forest goes to the graveyard. Memnite is 1/1 on the next turn.
+
+[Bot1 Deck]
+Forest
+Memnite
+Elven Palisade
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Elven Palisade.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Elven Palisade.Activate(Bot1.Battlefield.Memnite; Sacrifice: Forest)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = -2
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 1

@@ -1,0 +1,51 @@
+# Magical Hack changes "Forest" in the cost of Elven Palisade's ability to "Island" (CR 612.2): with Memnite attacking, a Forest is refused as
+# the sacrifice and an Island is sacrificed. Memnite gets -3/-0.
+
+[Bot1 Deck]
+Forest
+Elven Palisade
+Mox Sapphire
+Memnite
+Magical Hack
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elven Palisade.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Elven Palisade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Elven Palisade.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Choose(Forest)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = -2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Island = (absent)
