@@ -1,0 +1,55 @@
+# "Shamans you control" is every permanent of that type, not only creatures (CR 109.2). Firdoch Core is a noncreature artifact with changeling,
+# so Bot1's Core taps for {G}{G} beside Sachi. Bot2's Core is a Shaman too, but Sachi is not Bot2's: it has only its own mana ability.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Jet
+Sol Ring
+Firdoch Core
+Sachi, Daughter of Seshiro
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Jet
+Sol Ring
+Firdoch Core
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sachi, Daughter of Seshiro.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact
+Bot1.Battlefield.Firdoch Core.Activate(Ability: Add {G}{G})
+? Bot1.Mana = {G}{G}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Firdoch Core.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Firdoch Core.Activate(Ability: Add {G}{G})
+Bot2.Battlefield.Firdoch Core.Activate(Ability: any color; Color: Red)
+? Bot2.Mana = {R}
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Firdoch Core.Tapped = true
