@@ -1,0 +1,23 @@
+# Turntimber, Serpentine Wood: Bot1 doesn't pay 3 life as it enters, so it enters tapped and Bot1 stays at 20. On turn 3 it taps
+# for {G}.
+
+[Bot1 Deck]
+Turntimber Symbiosis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Turntimber Symbiosis.Play(Ability: back face)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Turntimber, Serpentine Wood.Tapped = true
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Battlefield.Turntimber, Serpentine Wood.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Life = 20

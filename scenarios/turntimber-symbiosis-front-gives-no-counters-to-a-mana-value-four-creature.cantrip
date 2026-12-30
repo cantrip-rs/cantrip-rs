@@ -1,0 +1,39 @@
+# Turntimber Symbiosis puts Arbor Adherent (mana value 4, a 2/4) from the seventh card onto the battlefield. Mana value 4 is more than 3, so it
+# enters with no extra counters: it stays a 2/4.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sol Ring
+Black Lotus
+Turntimber Symbiosis
+Island
+Island x5
+Arbor Adherent
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turntimber Symbiosis.Cast
+Bot1.Choose(Arbor Adherent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Arbor Adherent.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Arbor Adherent.Power = 2
+Bot1.Battlefield.Arbor Adherent.Toughness = 4

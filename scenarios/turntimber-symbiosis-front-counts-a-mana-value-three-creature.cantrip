@@ -1,0 +1,37 @@
+# Turntimber Symbiosis looks at the top seven cards; Numa, Joraga Chieftain (mana value 3) is the first of them and is put onto the battlefield.
+# A creature with mana value 3 or less enters with three +1/+1 counters, so Numa is a 5/5 (base 2/2).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sol Ring
+Black Lotus
+Turntimber Symbiosis
+Island
+Numa, Joraga Chieftain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turntimber Symbiosis.Cast
+Bot1.Choose(Numa, Joraga Chieftain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Numa, Joraga Chieftain.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Numa, Joraga Chieftain.Power = 5

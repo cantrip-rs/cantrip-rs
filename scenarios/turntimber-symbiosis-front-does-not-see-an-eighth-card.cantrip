@@ -1,0 +1,43 @@
+# Turntimber Symbiosis looks at the top seven cards only: Llanowar Elves, the seventh, may be chosen; Numa, Joraga Chieftain, the
+# eighth, may not. The Island in Bot1's top seven is no creature card and is refused too.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sol Ring
+Black Lotus
+Turntimber Symbiosis
+Island
+Island x6
+Llanowar Elves
+Numa, Joraga Chieftain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turntimber Symbiosis.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Numa, Joraga Chieftain)
+! Bot1.Choose(Island)
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 4
+Bot1.Library.Top = Numa, Joraga Chieftain
