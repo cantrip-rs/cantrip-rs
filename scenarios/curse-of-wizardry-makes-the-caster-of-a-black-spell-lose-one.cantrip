@@ -1,0 +1,55 @@
+# Curse of Wizardry with Black chosen, cast on turn 3 for {2}{B}{B} from a Swamp, a Plains and two Moxes: when Bot1 casts Pack's Disdain, a black spell,
+# that player, Bot1 itself, loses 1 life (CR 603.2, 601.2i, 205.2a, 119.3). Bot2's own Memnite is the Disdain's target.
+
+[Bot1 Deck]
+Curse of Wizardry
+Pack's Disdain
+Mox Jet
+Mox Pearl
+Swamp
+Plains x17
+
+[Bot2 Deck]
+Memnite
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Curse of Wizardry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Pack's Disdain.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+
+[Expect]
+Bot1.Battlefield.Curse of Wizardry.ChosenColor = Black
+Bot1.Life = 19
+Bot2.Life = 20

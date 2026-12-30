@@ -1,0 +1,64 @@
+# Curse of Wizardry in a game of three, with White chosen: Bot2 casts Watchwolf, green and white, and "that player" loses 1 life, then Bot3
+# loses 1 for its Savannah Lions. The ability goes on the stack on top of the spell, and Bot1 loses nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Curse of Wizardry
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Watchwolf
+Island x20
+
+[Bot3 Deck]
+Gleemox
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Curse of Wizardry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Colors(White)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Watchwolf.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack = Watchwolf
+? Bot2.Life = 19
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox#1.Activate(Color: White)
+Bot3.Hand.Savannah Lions.Cast
+? Stack.Count = 2
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
