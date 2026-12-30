@@ -1,0 +1,35 @@
+# Bequeathal enchants any creature: Bot2's Memnite dies to Bot1's Lightning Bolt and Bot1, who controls Bequeathal, draws two cards. Hand:
+# 6 with the turn 3 draw, minus two spells, plus two = 6.
+
+[Bot1 Deck]
+Gleemox x2
+Bequeathal
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Bequeathal.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+
+[Expect]
+Turn = 3
+Bot2.Hand.Count = 7
