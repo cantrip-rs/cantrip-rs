@@ -11,8 +11,7 @@ pub static CARD: CardDef = CardDef {
         text: "Pay {W}{U}{B}{R}{G}",
         applies: statics::spells_you_cast,
         cost: InsteadOfManaCost::Mana(mana("{W}{U}{B}{R}{G}")),
-        flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::FIST_OF_SUNS
 };
