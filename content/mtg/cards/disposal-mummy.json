@@ -1,0 +1,8 @@
+{
+  "name": "Disposal Mummy",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Zombie Jackal",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, exile target card from an opponent's graveyard."
+}
