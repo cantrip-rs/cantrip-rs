@@ -1,0 +1,43 @@
+# Kaza alone is one Wizard: on turn 3 Divination costs {1}{U} after its ability. On turn 5 the ability resolves and no spell is cast; on turn 7 Divination costs {2}{U}, refused with {U}{U}.
+
+[Bot1 Deck]
+Gleemox x2
+Kaza, Roil Chaser
+Divination
+Divination
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kaza, Roil Chaser.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaza, Roil Chaser.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kaza, Roil Chaser.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kaza, Roil Chaser.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Divination.Cast(Mana: short)
+
+[Expect]
+Turn = 7
+Bot1.Hand.Divination.Colors = Blue
