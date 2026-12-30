@@ -1,0 +1,91 @@
+# Sizzling Soloist: only "if this is the second time this ability has resolved this turn" does the target have to
+# attack, and only "during its controller's next combat phase" (CR 508.1d, 509.1b). On turn 3 three Memnites enter under
+# Bot1's control: the first ability targets Bot2's Memnite, the second Savannah Lions, the third the Memnite again.
+# Neither can block the Soloist (Bot2 goes to 17). On turn 4 an attack without the Lions is refused, one with the Lions
+# alone is accepted, so the Memnite owes nothing. On turn 6, the combat after that, the Lions may stay home.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Sizzling Soloist
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sizzling Soloist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sizzling Soloist > Bot2)
+! Bot2.Block(Memnite > Sizzling Soloist)
+! Bot2.Block(Savannah Lions > Sizzling Soloist)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Memnite > Bot1; Alone: yes)
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack()
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 18
+Bot2.Battlefield.Savannah Lions.Tapped = false
