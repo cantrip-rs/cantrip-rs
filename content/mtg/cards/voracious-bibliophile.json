@@ -1,0 +1,12 @@
+{
+  "name": "Voracious Bibliophile",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Dragon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, vigilance\nWhenever you cast a spell with one or more targets, draw that many cards.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
