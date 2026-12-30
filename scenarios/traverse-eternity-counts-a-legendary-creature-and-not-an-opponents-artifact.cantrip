@@ -1,0 +1,56 @@
+# Traverse Eternity counts historic permanents Bot1 controls: Isamaru, Hound of Konda (legendary, mana value 1) and Gleemoxen (mana value 0).
+# Grizzly Bears (mana value 2) is not historic and Bot2's Traxos (mana value 4) is not Bot1's, so Bot1 draws one card: Bot1's hand goes from
+# one Island to two.
+
+[Bot1 Deck]
+Gleemox x4
+Isamaru, Hound of Konda
+Grizzly Bears
+Traverse Eternity
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Traxos, Scourge of Kroog
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Traxos, Scourge of Kroog.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Traverse Eternity.Cast
+? Bot1.Hand = Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Island
+Bot2.Battlefield.Traxos, Scourge of Kroog.Power = 7
