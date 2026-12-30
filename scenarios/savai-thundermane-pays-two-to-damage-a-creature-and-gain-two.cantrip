@@ -1,0 +1,67 @@
+# Savai Thundermane ({R}{W}): "Whenever you cycle a card, you may pay {2}. When you do, this creature deals 2 damage to target creature and you gain 2 life."
+# Turn 1 Bot1 casts Savai with Mox Ruby and Mox Pearl. On turn 3 Bot1 draws Valiant Rescuer and cycles it ({2}, paid with Emerald and Jet); Savai's trigger asks
+# to pay {2} (Sapphire and Ruby), and Bot1 pays. The reflexive trigger deals 2 to Bot2's Memnite (1/1, dies) and Bot1 gains 2 (22). The cycle draws an Island.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Savai Thundermane
+Valiant Rescuer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savai Thundermane.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Valiant Rescuer.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 1

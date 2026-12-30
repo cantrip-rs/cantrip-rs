@@ -1,0 +1,75 @@
+# Savai Thundermane: "this creature deals 2 damage to target creature and you gain 2 life." Bot2's Blight Pile is a 3/3, so 2 damage marks
+# it (Damage = 2) and leaves it alive; 3 damage would kill it. Bot1 cycles Valiant Rescuer on turn 3 and pays {2} for Savai's trigger
+# (22 life). Same mana plan as the paying scenario: Emerald and Jet cycle, Sapphire and Ruby pay.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Savai Thundermane
+Valiant Rescuer
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Blight Pile
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savai Thundermane.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blight Pile.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Valiant Rescuer.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+Bot1.Target(Blight Pile)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Battlefield.Blight Pile.Damage = 2
+Bot2.Graveyard.Count = 0
