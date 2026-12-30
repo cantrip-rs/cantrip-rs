@@ -1,0 +1,6 @@
+{
+  "name": "Traverse Eternity",
+  "manaCost": "{2}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw cards equal to the greatest mana value among historic permanents you control. (Artifacts, legendaries, and Sagas are historic.)"
+}
