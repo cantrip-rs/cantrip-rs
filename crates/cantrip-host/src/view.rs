@@ -1786,6 +1786,7 @@ impl<'a> Projector<'a> {
                 let name = self.game.cards.get(self.game.chars(source).card).name;
                 format!("for as long as {} control {name}", if mine { "you" } else { "they" })
             }
+            Expiry::WhileOnBattlefield(source) => format!("for as long as {} remains on the battlefield", self.game.cards.get(self.game.chars(source).card).name),
             Expiry::UntilAnotherExiledWith(source) => {
                 let name = self.game.cards.get(self.game.chars(source).card).name;
                 format!("until {} exile another card with {name}", if mine { "you" } else { "they" })
