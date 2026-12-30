@@ -1,0 +1,62 @@
+# Basandra, Battle Seraph (turn 1, five mana from Black Lotus, Mox Ruby and Mox Pearl). On turn 3 Basandra attacks and, during the
+# combat step, Bot2's Lightning Bolt can't be cast ("Players can't cast spells during combat"). On turn 4, in Bot2's first main
+# phase, the same Bolt is cast and resolves: Bot1 takes 3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Black Lotus
+Basandra, Battle Seraph
+Plains
+Plains
+Plains
+Mountain
+Plains x14
+
+[Bot2 Deck]
+Lightning Bolt
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Basandra, Battle Seraph.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Basandra, Battle Seraph > Bot2)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17

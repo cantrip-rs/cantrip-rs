@@ -1,0 +1,73 @@
+# Basandra, Battle Seraph ("{R}: Target creature attacks this turn if able."): on turn 6, in Bot2's first main phase, Bot1 pays {R} from its
+# Mountain to target Bot2's Grizzly Bears (cast on turn 4). Bot2 may not declare no attackers, so the Bears attack Bot1 and deal 2: Bot1 goes 20 to 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Black Lotus
+Basandra, Battle Seraph
+Mountain
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Basandra, Battle Seraph.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Basandra, Battle Seraph.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
