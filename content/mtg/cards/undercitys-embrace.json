@@ -1,0 +1,6 @@
+{
+  "name": "Undercity's Embrace",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Target opponent sacrifices a creature of their choice. If you control a creature with power 4 or greater, you gain 4 life."
+}
