@@ -1,0 +1,85 @@
+# Lantern Scout's rally triggers for another Ally you control: not for Bot2's Affa Protector, nor for Bot1's Grizzly
+# Bears, but for its Cliffside Lookout, and the lifelink lasts until end of turn. Artificial Evolution then changes
+# "Ally" to "Bear" in the Scout's text (CR 612.2), and a second Grizzly Bears triggers it.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Lantern Scout
+Grizzly Bears
+Grizzly Bears
+Cliffside Lookout
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Affa Protector
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Lantern Scout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Affa Protector.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Lantern Scout.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Lantern Scout.Keywords = (absent)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Cliffside Lookout.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lantern Scout.Keywords = Lifelink
+? Bot1.Battlefield.Cliffside Lookout.Keywords = Lifelink
+? Bot1.Battlefield.Grizzly Bears.Keywords = Lifelink
+? Bot2.Battlefield.Affa Protector.Keywords = Vigilance
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Lantern Scout.Keywords = (absent)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Lantern Scout)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ally)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Cliffside Lookout.Keywords = Lifelink

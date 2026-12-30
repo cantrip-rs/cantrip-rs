@@ -1,0 +1,8 @@
+{
+  "name": "Lantern Scout",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Scout Ally",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain lifelink until end of turn."
+}
