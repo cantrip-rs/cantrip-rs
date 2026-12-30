@@ -1,0 +1,44 @@
+# Imposing Grandeur ({4}{R}) in Commander: Bot1's commander is Headliner Scarlett (mana value 4) in the command zone. Bot1 pays
+# with Black Lotus (three red), Mox Ruby, and a Mountain, then accepts: it discards its three Islands and draws 4. Bot2 has
+# no commander, so its draw is 0, and it declines, keeping its seven-card hand.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Headliner Scarlett
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Imposing Grandeur
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Imposing Grandeur.Cast
+Bot1.Accept
+Bot2.Decline
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7
