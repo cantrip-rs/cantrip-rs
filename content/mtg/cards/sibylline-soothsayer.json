@@ -1,0 +1,8 @@
+{
+  "name": "Sibylline Soothsayer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Warlock",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Temporal Foresight — When this creature enters, reveal cards from the top of your library until you reveal a nonland card with mana value 3 or greater. Exile that card with three time counters on it. If it doesn't have suspend, it gains suspend. Put the rest of the revealed cards on the bottom of your library in a random order."
+}

@@ -1,0 +1,53 @@
+# Sibylline Soothsayer (3/2, {2}{R}): "Temporal Foresight: when this creature enters, reveal cards from the top of your library until you
+# reveal a nonland card with mana value 3 or greater. Exile that card with three time counters on it. If it doesn't have suspend, it
+# gains suspend. Put the rest of the revealed cards on the bottom of your library in a random order" (CR 701.20, 702.62a).
+# Three Moxen pay for it on turn 1. The library reads Island and Grizzly Bears (both pass over: land, and mana value 2), then Clifftop
+# Lookout (mana value 3, nonland): it is exiled with three time counters and gains suspend (it has none of its own). The Island and
+# Grizzly Bears go back to the bottom in a random order, so the library loses only the Lookout (24 - 1 = 23).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Sibylline Soothsayer
+Llanowar Elves
+Black Lotus
+Counterspell
+Island
+Grizzly Bears
+Clifftop Lookout
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sibylline Soothsayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Clifftop Lookout.Counters.Time = 3
+? Bot1.Library.Count = 23
+? Bot1.Library.Top = Memnite
+? Bot1.Hand.Count = 3
+[Bot1.Main2]
+
+[Expect]
+Exile = Clifftop Lookout
+Bot1.Exile.Clifftop Lookout.Counters.Time = 3
+Bot1.Library.Count = 23
+Bot1.Hand.Count = 3
