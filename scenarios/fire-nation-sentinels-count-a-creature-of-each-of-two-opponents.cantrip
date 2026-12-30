@@ -1,0 +1,52 @@
+# Fire Nation Sentinels: "a nontoken creature an opponent controls" is any opponent's. In a game of three Bot1 bolts Bot2's Memnite and Bot3's
+# Memnite on turn 4: each death puts a counter on the Sentinels, a 6/6.
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Ruby
+Fire Nation Sentinels
+Lightning Bolt
+Lightning Bolt
+Swamp x16
+[Bot2 Deck]
+Memnite
+Forest x20
+[Bot3 Deck]
+Memnite
+Forest x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fire Nation Sentinels.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Fire Nation Sentinels.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3.Battlefield.Memnite)
+[T4 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Fire Nation Sentinels.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Fire Nation Sentinels.Power = 6
+Bot1.Battlefield.Fire Nation Sentinels.Toughness = 6

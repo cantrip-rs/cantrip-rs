@@ -1,0 +1,44 @@
+# Fire Nation Sentinels: "Whenever a nontoken creature an opponent controls dies, put a +1/+1 counter on each creature you control." (CR 700.4,
+# 603.10a, 122.1) Bot1's Sentinels (4/4) and Memnite are on the battlefield on turn 5. Sentinels attacks, and Bot2's Grizzly Bears block: the
+# Bears take 4 and die, a nontoken creature an opponent controls, so each creature Bot1 controls gets a counter: the Sentinels a 5/5 and the
+# Memnite a 2/2.
+[Bot1 Deck]
+Black Lotus
+Swamp
+Fire Nation Sentinels
+Memnite
+Swamp
+Swamp
+Swamp
+Swamp x16
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x24
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Fire Nation Sentinels.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Fire Nation Sentinels > Bot2)
+Bot2.Block(Grizzly Bears > Fire Nation Sentinels)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Fire Nation Sentinels.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fire Nation Sentinels.Power = 5
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
