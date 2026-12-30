@@ -1,0 +1,11 @@
+{
+  "name": "Balan, Wandering Knight",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — Cat Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike\nBalan has double strike as long as two or more Equipment are attached to it.\n{1}{W}: Attach all Equipment you control to Balan.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
