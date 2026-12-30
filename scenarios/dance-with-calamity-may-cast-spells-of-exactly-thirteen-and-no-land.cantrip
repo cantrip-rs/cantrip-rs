@@ -1,0 +1,61 @@
+# The library is shuffled first, so the cards at its bottom are on top. Baneslayer Angel, two Hill Giants and Forest come to 13. Forest is
+# no spell and can't be cast; all three creatures are.
+
+[Shuffles]
+Reverse
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Dance with Calamity
+Plains x20
+Baneslayer Angel
+Hill Giant
+Forest
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dance with Calamity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Decline
+! Bot1.Choose(Forest)
+Bot1.Choose(Hill Giant)
+Bot1.Choose(Hill Giant)
+Bot1.Choose(Baneslayer Angel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile = Forest
+Bot1.Battlefield.Count = 11
