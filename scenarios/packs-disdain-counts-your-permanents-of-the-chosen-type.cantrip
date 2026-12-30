@@ -1,0 +1,48 @@
+# Pack's Disdain, cast on turn 5 targeting Bot2's Dwarven Provisioner with Dwarf chosen: Bot1 controls one Dwarf, so the target gets -1/-1
+# (CR 608.2d, 205.3m). Bot2's own Dwarf is not counted, so the 2/2 is a 1/1, not a 0/0 that dies.
+
+[Bot1 Deck]
+Pack's Disdain
+Dwarven Provisioner
+Swamp
+Plains x18
+
+[Bot2 Deck]
+Dwarven Provisioner
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Dwarven Provisioner.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Dwarven Provisioner.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Pack's Disdain.Cast(Bot2.Battlefield.Dwarven Provisioner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+
+[Expect]
+Bot2.Battlefield.Dwarven Provisioner.Power = 1
+Bot2.Battlefield.Dwarven Provisioner.Toughness = 1
+Bot1.Battlefield.Dwarven Provisioner.Power = 2
+Bot1.Battlefield.Dwarven Provisioner.Toughness = 2
