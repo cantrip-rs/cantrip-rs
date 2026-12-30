@@ -1,0 +1,5 @@
+{
+  "name": "Sea Gate",
+  "type": "Land — Gate",
+  "oracleText": "This land enters tapped.\nAs this land enters, choose a color other than blue.\n{T}: Add {U} or one mana of the chosen color."
+}
