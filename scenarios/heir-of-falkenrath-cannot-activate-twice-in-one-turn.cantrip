@@ -1,0 +1,43 @@
+# Heir of Falkenrath: "Activate only once each turn." Bot2 counters the first activation of turn 3 with Stifle, and the ability can't
+# be activated again that turn (CR 602.5b), neither before it leaves the stack nor after, though Bot1 has a card to discard. On turn 5
+# it can.
+[Bot1 Deck]
+Mox Jet
+Swamp
+Heir of Falkenrath
+Island x2
+Swamp x20
+[Bot2 Deck]
+Island
+Stifle
+Island x30
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Heir of Falkenrath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Heir of Falkenrath.Activate
+Bot1.Choose(Island)
+! Bot1.Battlefield.Heir of Falkenrath.Activate
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Stifle.Cast(Stack.Heir of Falkenrath)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Heir of Falkenrath.Power = 2
+! Bot1.Battlefield.Heir of Falkenrath.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Heir of Falkenrath.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Heir to the Night.Power = 3
+Bot1.Battlefield.Heir to the Night.Toughness = 2
+Bot1.Battlefield.Heir of Falkenrath = (absent)
+Bot1.Graveyard = Island; Island

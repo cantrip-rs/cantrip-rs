@@ -1,0 +1,35 @@
+# Heir of Falkenrath: "Discard a card: Transform this creature. Activate only once each turn." (no mana, no tap, so it is not
+# sorcery-speed). Bot1 casts the 2/1 on turn 1 with Mox Jet and a Swamp, then on turn 3 discards the spare Island. The back face,
+# Heir to the Night, is 3/2 with Flying.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Heir of Falkenrath
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Heir of Falkenrath.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Heir of Falkenrath.Activate
+Bot1.Choose(Island)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Heir to the Night.Power = 3
+Bot1.Battlefield.Heir to the Night.Toughness = 2
+Bot1.Battlefield.Heir to the Night.Keywords = Flying
+Bot1.Battlefield.Heir of Falkenrath = (absent)
+Bot1.Graveyard = Island
