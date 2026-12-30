@@ -1,0 +1,37 @@
+# "Mill a card for each shred counter on this creature": under Solemnity no counter can be put on the Vandal, so at
+# Bot1's upkeep it has none and no card is milled. Bot1's library falls only by the draw of turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Solemnity
+Mox Sapphire
+Mox Pearl
+Cephalid Vandal
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cephalid Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 7
+Bot1.Battlefield.Cephalid Vandal.Power = 1

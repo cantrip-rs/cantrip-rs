@@ -1,0 +1,33 @@
+# "Mill a card for each shred counter on this creature": Battlegrowth's +1/+1 counter is not a shred counter, so the
+# first upkeep puts one shred counter on the Vandal and mills one card.
+
+[Bot1 Deck]
+Black Lotus
+Cephalid Vandal
+Mox Emerald
+Battlegrowth
+Island x3
+Forest
+Plains
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Cephalid Vandal)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Cephalid Vandal.Counters.Shred = 1
+Bot1.Battlefield.Cephalid Vandal.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Forest; Battlegrowth; Black Lotus
