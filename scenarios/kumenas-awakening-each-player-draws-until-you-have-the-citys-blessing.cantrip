@@ -1,0 +1,61 @@
+# Kumena's Awakening: "At the beginning of your upkeep, each player draws a card. If you have the city's blessing, instead
+# only you draw a card." With nine permanents at the turn 7 upkeep both draw. At the turn 9 upkeep there are still nine as it
+# triggers, and Raise the Alarm in response makes eleven: Bot1 has the blessing as it resolves (the ruling), and Bot2 draws none.
+
+[Bot1 Deck]
+Black Lotus
+Kumena's Awakening
+Memnite
+Memnite
+Memnite
+Memnite
+Island
+Memnite
+Plains
+Ornithopter
+Raise the Alarm
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kumena's Awakening.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Hand.Count = 8
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Count = 9
+? Bot2.Hand.Count = 8
+[T9 Bot1.Upkeep]
+? Bot1.Battlefield.Count = 9
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 11
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 7
+
+[Expect]
+Bot2.Hand.Count = 7
