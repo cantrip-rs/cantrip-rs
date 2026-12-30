@@ -3,6 +3,8 @@
 
 use cantrip_api::*;
 
+use crate::{targets, text_change};
+
 /// "As this enters, choose a creature type" (CR 614.12a): asked of the entering permanent's controller, any creature type,
 /// and kept on the permanent as `chosen_subtype`. The type chosen, if one was.
 pub fn choose_creature_type(g: &mut dyn Game, entering: &mut Entering) -> Result<Option<Subtype>, Suspend> {
@@ -43,6 +45,23 @@ pub fn creature_type_now(g: &mut dyn Game, player: PlayerId, source: ObjectId) -
     Ok(chosen)
 }
 
+/// "Choose a creature type other than Wall" as a spell or ability resolves (CR 608.2d, 205.3m): `creature_type_now` without Wall, a
+/// word of `source`'s text (CR 612.2). Standardize, Imagecrafter, Mistform Mutant and Unnatural Selection print it.
+pub fn creature_type_other_than_wall_now(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<Subtype, Suspend> {
+    let wall = g.words(source).subtype(Subtype::Wall);
+    let choices = Subtype::CREATURE_TYPES.iter().copied().filter(|&t| t != wall).collect();
+    text_change::one_subtype(g, player, source, choices, WordUse::Chosen)
+}
+
+/// "Choose a creature type other than Wall. Target creature becomes that type until end of turn" (CR 611.2a, 613.1d, 205.1a): the
+/// type chosen replaces every creature type of the first target. Imagecrafter, Mistform Mutant and Unnatural Selection print it.
+pub fn target_creature_becomes_type_other_than_wall_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
+    let chosen = creature_type_other_than_wall_now(g, item.controller, item.object)?;
+    g.add_effect(item.object, creature, EffectKind::SetCreatureType(chosen), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "Choose a planeswalker type" as a spell or ability resolves (CR 608.2d, 205.3j): `creature_type_now` for the planeswalker types, every
 /// one of them offered. Leori, Sparktouched Hunter asks it.
 pub fn planeswalker_type_now(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<Subtype, Suspend> {
@@ -67,6 +86,12 @@ pub fn creatures_you_control_of_chosen_type(q: &dyn LayerQuery, source: ObjectId
     let s = q.state();
     s.chosen_subtype(q.linked_to(source)).is_some_and(|t| so_far.is(CardType::Creature) && so_far.has_subtype(t))
         && s.obj(affected).controller == s.obj(source).controller
+}
+
+/// "Creatures of the chosen type" (CR 205.3m): as `StaticDef::affects`, every creature of the type, whoever controls it. Cover
+/// of Darkness, Engineered Plague and Shared Triumph print it, Plague Engineer of the creatures its opponents control.
+pub fn creatures_of_chosen_type(q: &dyn LayerQuery, source: ObjectId, _affected: ObjectId, so_far: &Chars) -> bool {
+    q.state().chosen_subtype(q.linked_to(source)).is_some_and(|t| so_far.is(CardType::Creature) && so_far.has_subtype(t))
 }
 
 /// "Each other creature you control of the chosen type" (CR 205.3m): `creatures_you_control_of_chosen_type` without the permanent
