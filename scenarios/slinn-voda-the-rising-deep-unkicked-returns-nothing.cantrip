@@ -1,0 +1,30 @@
+# Slinn Voda, the Rising Deep cast without kicker: the "if it was kicked" ability doesn't trigger (CR 603.4) and Memnite stays.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Slinn Voda, the Rising Deep
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Slinn Voda, the Rising Deep.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Slinn Voda, the Rising Deep.Power = 8
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Memnite; Omniscience; Slinn Voda, the Rising Deep
