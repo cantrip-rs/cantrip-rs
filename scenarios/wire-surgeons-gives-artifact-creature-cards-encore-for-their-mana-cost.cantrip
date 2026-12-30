@@ -1,0 +1,65 @@
+# Wire Surgeons: Baleful Strix in Bot1's graveyard has encore {U}{B}, its mana cost (CR 702.141a): not payable with two black mana, exiled as a cost, and a token
+# copy for each of the two opponents that must attack that one (CR 508.1d) and is sacrificed at the end step. Grizzly Bears beside it, no artifact, and Black Lotus, no creature, have none.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Wire Surgeons
+Baleful Strix
+Faithless Looting
+Grizzly Bears
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wire Surgeons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Baleful Strix; Grizzly Bears)
+! Bot1.Graveyard.Grizzly Bears.Activate(Ability: Encore)
+! Bot1.Graveyard.Black Lotus.Activate(Ability: Encore)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Graveyard.Baleful Strix.Activate(Ability: Encore; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Graveyard.Baleful Strix.Activate(Ability: Encore)
+? Bot1.Mana =
+? Exile = Baleful Strix
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Baleful Strix#2.Power = 1
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Baleful Strix#1 > Bot2; Baleful Strix#2 > Bot3)
+[T7 Bot1.Main2]
+? Bot2.Life = 19
+? Bot3.Life = 19
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Baleful Strix = (absent)
+Exile = Baleful Strix

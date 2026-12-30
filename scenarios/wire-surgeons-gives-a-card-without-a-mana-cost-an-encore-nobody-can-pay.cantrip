@@ -1,0 +1,56 @@
+# With Biotransference Bot1's creature cards in the graveyard are artifacts too, so they have encore: Grizzly Bears for {1}{G}. Dryad Arbor
+# has no mana cost, and a cost that is no mana cost can't be paid (CR 118.6).
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Wire Surgeons
+Faithless Looting
+Biotransference
+Dryad Arbor
+Grizzly Bears
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wire Surgeons.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dryad Arbor; Grizzly Bears)
+! Bot1.Graveyard.Grizzly Bears.Activate(Ability: Encore)
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Biotransference.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Graveyard.Dryad Arbor.Activate(Ability: Encore)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.Grizzly Bears.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Grizzly Bears.Token = true
+Exile = Grizzly Bears
