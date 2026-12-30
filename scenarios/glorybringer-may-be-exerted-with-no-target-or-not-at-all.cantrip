@@ -1,0 +1,44 @@
+# CR 508.1g, 603.3d, the ruling. Declining the first attack leaves Glorybringer to untap; on the next it may be exerted though
+# Bot2 has only a Dragon, and then stays tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Glorybringer
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Dragon Hatchling
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Glorybringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Glorybringer > Bot2)
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dragon Hatchling.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Glorybringer.Tapped = false
+Bot1.Attack(Glorybringer > Bot2)
+Bot1.Accept
+? Bot1.Battlefield.Glorybringer.Exerted = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Glorybringer.Tapped = true
+
+[Expect]
+Bot2.Life = 12

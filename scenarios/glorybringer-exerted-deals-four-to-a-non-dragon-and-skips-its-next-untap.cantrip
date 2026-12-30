@@ -1,0 +1,60 @@
+# CR 508.1g, 701.43a. Glorybringer attacks with haste, is exerted and deals 4 to Bot2's Leatherback Baloth (4/5): not to Bot2's
+# Dragon Hatchling, a Dragon, nor to Bot1's own Memnite. It does not untap in Bot1's next untap step, only in the one after.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Memnite
+Glorybringer
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Black Lotus
+Leatherback Baloth
+Dragon Hatchling
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dragon Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Glorybringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Glorybringer > Bot2)
+Bot1.Accept
+! Bot1.Target(Dragon Hatchling)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Leatherback Baloth)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth.Damage = 4
+? Bot1.Battlefield.Glorybringer.Keywords = Flying; Haste
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Glorybringer.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Glorybringer.Tapped = false
+
+[Expect]
+Bot2.Life = 16

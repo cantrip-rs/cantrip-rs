@@ -1,0 +1,46 @@
+# The ruling of 2017-04-18: Glorybringer, exerted on turn 1, is untapped by Twiddle the same turn, so exert's effect ends in Bot1's untap
+# step of turn 3 without having done anything. It attacks on turn 3, not exerted, and untaps on turn 5 as usual.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Glorybringer
+Twiddle
+Island x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Glorybringer.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Glorybringer > Bot2)
+Bot1.Accept
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Glorybringer.Tapped = true
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Glorybringer; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Glorybringer.Tapped = false
+Bot1.Attack(Glorybringer > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Glorybringer.Tapped = true
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Glorybringer.Tapped = false
+Bot2.Life = 12

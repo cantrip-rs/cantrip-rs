@@ -1,0 +1,60 @@
+# CR 612.2. Artificial Evolution changes Dragon to Goblin on Glorybringer: exerted, it may then deal its 4 damage to Bot2's
+# Dragon Hatchling, and not to Bot2's Raging Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Glorybringer
+Artificial Evolution
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Mountain
+Dragon Hatchling
+Raging Goblin
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Glorybringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Dragon Hatchling.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Glorybringer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+Bot1.Attack(Glorybringer > Bot2)
+Bot1.Accept
+! Bot1.Target(Raging Goblin)
+Bot1.Target(Dragon Hatchling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Dragon Hatchling.Colors = Red
+Bot2.Battlefield.Raging Goblin.Damage = 0

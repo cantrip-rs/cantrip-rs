@@ -1,0 +1,12 @@
+{
+  "name": "Glorybringer",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, haste\nYou may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon creature an opponent controls. (An exerted creature won't untap during your next untap step.)",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
