@@ -1,0 +1,30 @@
+# Three players: Bot1 and Bot2 decline, Bot3 has Browbeat deal 5 damage to it. One player did, so the target, Bot2, draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Browbeat
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Browbeat.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+Bot2.Decline
+Bot3.Accept
+? Turn = 1
+? Bot2.Hand.Count = 7
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 15
