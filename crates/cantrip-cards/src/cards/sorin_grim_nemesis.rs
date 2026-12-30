@@ -11,19 +11,9 @@ fn drain_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// (CR 608.2h): the life totals as it resolves.
 fn a_host_of_knights(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let highest = g.state().apnap().map(|p| g.state().player(p).life).max().unwrap_or(0).max(0);
-    tokens::create(g, item.controller, &VAMPIRE_KNIGHT, highest as u32)?;
+    tokens::create(g, item.controller, &tokens::VAMPIRE_KNIGHT, highest as u32)?;
     Ok(())
 }
-
-pub static VAMPIRE_KNIGHT: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    keywords: Keywords::of(&[Keyword::Lifelink]),
-    text: "Lifelink",
-    ..token!(Vampire Knight)
-};
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
@@ -43,4 +33,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::SORIN_GRIM_NEMESIS
 };
 
-pub static EXTRA: &[&CardDef] = &[&VAMPIRE_KNIGHT];
+pub static EXTRA: &[&CardDef] = &[&tokens::VAMPIRE_KNIGHT];

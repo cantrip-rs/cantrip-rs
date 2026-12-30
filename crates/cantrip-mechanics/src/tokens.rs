@@ -4127,3 +4127,15 @@ pub fn create_an_elemental_sized_by_creatures_you_control(g: &mut dyn Game, item
     create(g, item.controller, &ELEMENTAL_SIZED_BY_CREATURES_YOU_CONTROL, 1)?;
     Ok(())
 }
+
+/// The 1/1 black Vampire Knight creature token with lifelink (CR 111.1, 111.4, 702.15): the text "Lifelink" is printed on it.
+/// Sorin, Grim Nemesis and Elenda and Azor make it.
+pub static VAMPIRE_KNIGHT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Lifelink]),
+    text: "Lifelink",
+    ..token!(Vampire Knight)
+};
