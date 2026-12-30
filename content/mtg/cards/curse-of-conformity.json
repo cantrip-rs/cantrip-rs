@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Conformity",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nNonlegendary creatures enchanted player controls have base power and toughness 3/3 and lose all creature types."
+}
