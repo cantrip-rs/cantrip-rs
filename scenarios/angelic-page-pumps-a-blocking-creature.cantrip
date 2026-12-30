@@ -1,0 +1,58 @@
+# Angelic Page's {T} can target a blocking creature. On turn 6 Bot2's Memnite attacks, Bot1's Memnite blocks, and Page gives the blocker +1/+1
+# (2/2): it survives Bot2's 1 damage and Bot2's Memnite dies. The Page was cast on turn 3, so it is able to tap on turn 6.
+
+[Bot1 Deck]
+Plains
+Memnite
+Angelic Page
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Angelic Page.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Memnite > Memnite)
+Bot1.Battlefield.Angelic Page.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+? Bot2.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Memnite.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite.Power = 2

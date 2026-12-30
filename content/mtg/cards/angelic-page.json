@@ -1,0 +1,11 @@
+{
+  "name": "Angelic Page",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Angel Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{T}: Target attacking or blocking creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

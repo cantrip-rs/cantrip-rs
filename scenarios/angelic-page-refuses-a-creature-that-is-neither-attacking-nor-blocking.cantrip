@@ -1,0 +1,44 @@
+# Angelic Page's target is an attacking or blocking creature. On turn 5 Memnite stays home, neither attacking nor blocking, so aiming at it is refused. The
+# refusal spends nothing: Page stays untapped and Memnite stays 1/1 with Bot2 on 20.
+
+[Bot1 Deck]
+Plains
+Angelic Page
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Angelic Page.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Angelic Page.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Angelic Page.Tapped = false
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Angelic Page.Tapped = false
