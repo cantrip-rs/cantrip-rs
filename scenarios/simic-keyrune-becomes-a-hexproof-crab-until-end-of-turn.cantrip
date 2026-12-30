@@ -1,0 +1,79 @@
+# Simic Keyrune: {G}{U} makes it a 2/3 green and blue Crab artifact creature with hexproof (CR 205.1b, 702.11b): Bot2
+# can't target it with Shock, though Bot1 can. On turn 6, no Crab any more, it is a legal target for Bot2's Disenchant.
+# It attacks for 2; on turn 4 it is a colorless artifact again and on turn 5 taps for {G} or {U}.
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Bot1 Deck]
+Simic Keyrune
+Shock
+Gleemox x8
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Mox Pearl
+Disenchant
+Mox Jet
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Simic Keyrune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Simic Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Simic Keyrune.Power = 2
+? Bot1.Battlefield.Simic Keyrune.Toughness = 3
+? Bot1.Battlefield.Simic Keyrune.Colors = Blue; Green
+? Bot1.Battlefield.Simic Keyrune.Subtypes = Crab
+? Bot1.Battlefield.Simic Keyrune.Types = Artifact; Creature
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Simic Keyrune)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Simic Keyrune)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Simic Keyrune.Damage = 2
+Bot1.Attack(Simic Keyrune > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 18
+? Bot1.Battlefield.Simic Keyrune.Types = Artifact
+? Bot1.Battlefield.Simic Keyrune.Colors = (absent)
+? Bot1.Battlefield.Simic Keyrune.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Simic Keyrune.Activate(Ability: Add; Color: Green)
+? Bot1.Mana = {G}
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Simic Keyrune)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Graveyard = Simic Keyrune; Shock
