@@ -1,0 +1,52 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). Winter,
+# Cynical Opportunist triggers at each of Bot1's end steps, not at Bot2's, and Bot1 declines both times. On turn 3 Winter
+# attacks and Bot1 mills three cards. Nothing is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Emerald
+Mox Jet
+Mox Pearl
+Swamp
+Winter, Cynical Opportunist
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Winter, Cynical Opportunist.Cast
+[T1 Bot1.End]
+Bot1.Decline
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 19
+Bot1.Attack(Winter, Cynical Opportunist > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Library.Count = 16
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Decline
+[T4 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Library.Count = 16
+Bot1.Battlefield.Winter, Cynical Opportunist.Keywords = Deathtouch
