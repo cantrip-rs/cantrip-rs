@@ -1,0 +1,44 @@
+# CR 612.2, 601.3b. Artificial Evolution changes Dragon to Goblin on Renari: on Bot2's turn Raging Goblin can then be cast and
+# Dragon Hatchling can't. Nor can Seat of the Synod, an artifact but a land, be played then (CR 305.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Renari, Merchant of Marvels
+Black Lotus
+Artificial Evolution
+Raging Goblin
+Dragon Hatchling
+Seat of the Synod
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Renari, Merchant of Marvels.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Renari, Merchant of Marvels)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+[T4 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Dragon Hatchling.Cast
+! Bot1.Hand.Seat of the Synod.Play
+Bot1.Hand.Raging Goblin.Cast
+? Turn = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 1

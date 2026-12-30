@@ -1,0 +1,43 @@
+# CR 601.3b, 702.8a. With Renari on the battlefield Bot1 casts Dragon Hatchling and Ornithopter on Bot2's turn. Grizzly
+# Bears, neither a Dragon nor an artifact, can't be cast then, and Bot2's own Ornithopter gets no flash on Bot1's turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Renari, Merchant of Marvels
+Black Lotus
+Dragon Hatchling
+Ornithopter
+Grizzly Bears
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Renari, Merchant of Marvels.Cast
+[T2 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Hatchling.Cast
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot2.Hand.Ornithopter.Cast
+
+[Expect]
+Bot1.Battlefield.Dragon Hatchling.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

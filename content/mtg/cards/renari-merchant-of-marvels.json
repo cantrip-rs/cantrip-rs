@@ -1,0 +1,8 @@
+{
+  "name": "Renari, Merchant of Marvels",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Dragon Artificer",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "You may cast Dragon spells and artifact spells as though they had flash.\nChoose a Background (You can have a Background as a second commander.)"
+}
