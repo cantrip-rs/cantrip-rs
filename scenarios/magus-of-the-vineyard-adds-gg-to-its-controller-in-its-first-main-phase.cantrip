@@ -1,0 +1,40 @@
+# Magus of the Vineyard: the beginning of Bot1's own first main phase (turn 3) gives Bot1 {G}{G} too (CR 106.4, 505.1a). Bot1 casts its
+# Sol Ring from that mana, so one {G} is left in Bot1's pool, not in Bot2's.
+
+[Bot1 Deck]
+Mox Emerald
+Magus of the Vineyard
+Sol Ring
+Mountain x35
+
+[Bot2 Deck]
+Sol Ring
+Island x35
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magus of the Vineyard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Magus of the Vineyard; Sol Ring
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Magus of the Vineyard; Sol Ring
+Stack.Count = 0
