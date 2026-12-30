@@ -1,0 +1,48 @@
+# Maelstrom Archangel: "Whenever this creature deals combat damage to a player, you may cast a spell from your hand without paying its
+# mana cost." Bot1 taps the five Moxes for W, U, B, R and G to cast the five-colour Archangel on turn 1. On turn 3 it flies over for 5, and
+# Sol Ring (in hand, mana value 1) is cast for nothing and resolves onto the battlefield; the Plains drawn that turn is not offered.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Maelstrom Archangel
+Sol Ring
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Maelstrom Archangel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Maelstrom Archangel > Bot2)
+Bot1.Choose(Sol Ring)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Maelstrom Archangel.Power = 5
+Bot1.Battlefield.Maelstrom Archangel.Keywords = Flying
+Bot1.Hand.Count = 1
+Stack.Count = 0
