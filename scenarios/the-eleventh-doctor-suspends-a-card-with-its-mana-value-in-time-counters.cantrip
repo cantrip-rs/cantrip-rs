@@ -1,0 +1,42 @@
+# Combat damage: Bot1 exiles Grizzly Bears from its hand with two time counters and it gains suspend (CR 702.62a). One
+# comes off at each of Bot1's upkeeps, and when the last is gone Bot1 casts it for nothing, and with haste it attacks.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+The Eleventh Doctor
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Eleventh Doctor.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(The Eleventh Doctor > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears; Island)
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot1.Exile.Grizzly Bears.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Exile.Grizzly Bears.Counters.Time = 1
+[T7 Bot1.Upkeep]
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 15

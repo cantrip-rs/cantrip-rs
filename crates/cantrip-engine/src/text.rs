@@ -470,6 +470,7 @@ mod tests {
             "Tataru Taru | Scions' Secretary | label",
             "Tervigon | Spawn Termagants | label",
             "Test of Identity | \u{2022} I Am Klingon | label",
+            "The Eleventh Doctor | I. AM. TALKING! | rules text",
             "The Unbeatable Squirrel Girl | Do You Like Squirrels? | label",
             "The Unbeatable Squirrel Girl | I LOVE Squirrels! | label",
             "Thijarian Witness | Bear Witness | label",
