@@ -1,0 +1,77 @@
+# Two Lawbringers: the first exiles one Goblin Piker on turn seven and is sacrificed. On turn nine the second Lawbringer cannot target the Piker now in exile (not on the battlefield), and exiles the other Piker. Both Pikers end in exile.
+
+[Bot1 Deck]
+Lawbringer
+Lawbringer
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Goblin Piker
+Goblin Piker
+Savannah Lions
+Mountain
+Mountain
+Plains
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Lawbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Lawbringer.Activate(Bot2.Battlefield.Goblin Piker#1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Lawbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Lawbringer.Activate(Bot2.Exile.Goblin Piker)
+Bot1.Battlefield.Lawbringer.Activate(Bot2.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Goblin Piker; Goblin Piker
+Exile.Count = 2
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield = Mountain; Mountain; Mountain

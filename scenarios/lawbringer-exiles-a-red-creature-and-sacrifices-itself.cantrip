@@ -1,0 +1,64 @@
+# Lawbringer, cast on turn five, taps and sacrifices itself on turn seven to exile one of Bot2's two Goblin Pikers (red creatures). Lawbringer ends in Bot1's graveyard.
+
+[Bot1 Deck]
+Lawbringer
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Goblin Piker
+Goblin Piker
+Savannah Lions
+Mountain
+Mountain
+Plains
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Lawbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Lawbringer.Activate(Bot2.Battlefield.Goblin Piker#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Goblin Piker
+Exile.Count = 1
+Bot1.Graveyard = Lawbringer
+Bot2.Battlefield = Mountain; Mountain; Mountain; Goblin Piker
