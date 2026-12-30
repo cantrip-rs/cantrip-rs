@@ -1,0 +1,38 @@
+# Blighted Fen's {4}{B} ability is refused with only four mana in the pool (CR 118.3, 602.2b): one mana short, so the Fen is not
+# sacrificed and Bot2's Memnite is not made to be sacrificed. The Fen stays untapped (the cost is not paid at all).
+
+[Bot1 Deck]
+Blighted Fen
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Blighted Fen.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Blighted Fen.Activate(Ability: {4}{B}; Mana: short; Bot2)
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Blighted Fen.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Blighted Fen.Tapped = false

@@ -1,0 +1,5 @@
+{
+  "name": "Blighted Fen",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{4}{B}, {T}, Sacrifice this land: Target opponent sacrifices a creature of their choice."
+}
