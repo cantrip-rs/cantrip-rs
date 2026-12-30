@@ -1,0 +1,6 @@
+{
+  "name": "Urban Evolution",
+  "manaCost": "{3}{G}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw three cards. You may play an additional land this turn."
+}

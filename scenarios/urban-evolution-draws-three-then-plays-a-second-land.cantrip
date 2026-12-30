@@ -1,0 +1,29 @@
+# Urban Evolution on turn 1: Mox Sapphire (U), Black Lotus (GGG) and an Island (U) pay {3}{G}{U}. Bot1 draws three, 13 to 10, then
+# plays a second Island the same turn. Bot1 is on the play, so turn 1 has no draw step.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Urban Evolution
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Urban Evolution.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Graveyard = Urban Evolution; Black Lotus
+Bot1.Library.Count = 10
+Bot1.Hand.Count = 5
