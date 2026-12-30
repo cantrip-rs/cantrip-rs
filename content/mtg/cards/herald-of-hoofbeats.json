@@ -1,0 +1,11 @@
+{
+  "name": "Herald of Hoofbeats",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nOther Knights you control have horsemanship.",
+  "keywords": [
+    "Horsemanship"
+  ]
+}
