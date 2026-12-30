@@ -1,0 +1,48 @@
+# Join Forces takes up to two target creatures: naming three legal ones is refused, and Memnite and Bot2's Steel Wall are chosen. Bot1's Ornithopter,
+# tapped by its attack, stays tapped and 0/2.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Memnite
+Ornithopter
+Join Forces
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Steel Wall
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Join Forces.Cast
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Steel Wall; Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Steel Wall.Power = 2
+Bot2.Battlefield.Steel Wall.Toughness = 6
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Tapped = true
