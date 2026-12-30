@@ -1,0 +1,39 @@
+# "You may mill three cards. Then return a creature card from your graveyard to the battlefield": the return doesn't
+# depend on the mill. Grizzly Bears is in Bot1's graveyard from Tome Scour, Bot1 declines to mill, and the Bears
+# return.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Tome Scour
+Mox Jet
+Swamp
+Summon Undead
+Island
+Grizzly Bears
+Island x9
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Summon Undead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Library.Count = 5
+Bot1.Graveyard.Count = 7
