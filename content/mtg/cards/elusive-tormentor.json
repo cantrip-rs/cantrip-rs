@@ -1,0 +1,22 @@
+{
+  "name": "Elusive Tormentor",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Vampire Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{1}, Discard a card: Transform this creature.",
+  "backFace": {
+    "name": "Insidious Mist",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Elemental",
+    "power": 0,
+    "toughness": 1,
+    "oracleText": "Hexproof, indestructible\nThis creature can't block and can't be blocked.\nWhenever this creature attacks and isn't blocked, you may pay {2}{B}. If you do, transform it.",
+    "keywords": [
+      "Hexproof",
+      "Indestructible"
+    ]
+  }
+}

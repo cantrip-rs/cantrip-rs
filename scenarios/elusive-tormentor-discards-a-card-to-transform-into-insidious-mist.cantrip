@@ -1,0 +1,41 @@
+# "{1}, Discard a card: Transform this creature" (CR 602.2b, 701.27): Elusive Tormentor is cast on turn 1 for {2}{B}{B}
+# from Swamp, Mox Jet, Mox Pearl and Mox Ruby. On turn 3 Bot1 pays {1} from Mox Emerald and discards an Island. The back
+# face, Insidious Mist, is a 0/1 in place of the 4/4 Tormentor.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Swamp
+Elusive Tormentor
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elusive Tormentor.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Elusive Tormentor.Power = 4
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Elusive Tormentor.Activate
+Bot1.Choose(Island)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Insidious Mist.Power = 0
+Bot1.Battlefield.Insidious Mist.Toughness = 1
+Bot1.Battlefield.Elusive Tormentor = (absent)

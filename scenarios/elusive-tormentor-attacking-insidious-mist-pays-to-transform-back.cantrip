@@ -1,0 +1,50 @@
+# "Whenever this creature attacks and isn't blocked, you may pay {2}{B}. If you do, transform it" (CR 509.1h, 603.2): on turn 3
+# Bot1 transforms Elusive Tormentor into Insidious Mist and attacks with it. Bot2 has no creature, so the Mist is unblocked,
+# and Bot1 pays {2}{B} from Mox Jet, Mox Pearl and Mox Ruby, which transforms it back into the 4/4 Elusive Tormentor.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Swamp
+Elusive Tormentor
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elusive Tormentor.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Elusive Tormentor.Activate
+Bot1.Choose(Island)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Insidious Mist > Bot2)
+? Bot1.Battlefield.Insidious Mist.Keywords = CantBeBlocked; CantBlock; Hexproof; Indestructible
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.PayCost
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Elusive Tormentor.Power = 4
+Bot1.Battlefield.Elusive Tormentor.Toughness = 4
+Bot1.Battlefield.Insidious Mist = (absent)
