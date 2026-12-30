@@ -1,0 +1,73 @@
+# Righteous Authority on Bot2's Grizzly Bears: Bot2 casts the Bears on turn 4 and holds six cards, so on turn 5 Bot1 enchants them and the
+# Bears are 8/8.
+# Bot2 draws its normal card and the extra one on turn 6 (8 in hand in its main phase), then discards to seven at cleanup (maximum hand size).
+# Bot1 holds four cards on turn 7: three after casting Righteous Authority on turn 5, plus its turn 7 draw.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Righteous Authority
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Righteous Authority.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 8
+[T6 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7
