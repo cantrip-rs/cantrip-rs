@@ -1,0 +1,60 @@
+# Mystic Skull costs {1} for its mana and {5} to transform: with no mana and with four it is refused. Mystic Monstrosity: "Lands
+# you control have '{T}: Add one mana of any color.'" A land played afterwards has it too; Bot2's Island does not make green. When
+# the Monstrosity is destroyed, Bot1's Mountain makes only red.
+
+[Bot1 Deck]
+Gleemox x5
+Mystic Skull
+Disenchant
+Mountain x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mystic Skull.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mystic Skull.Activate(Ability: any color; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Mystic Skull.Activate(Ability: Transform; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mystic Skull.Activate(Ability: Transform)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate(Color: Green; Ability: any color)
+? Bot1.Mana = {G}
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Island.Activate(Ability: any color)
+Bot2.Battlefield.Island.Activate
+? Bot2.Mana = {U}
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mystic Monstrosity.Power = 5
+? Bot1.Battlefield.Mystic Monstrosity.Toughness = 6
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Mystic Monstrosity)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mountain.Activate(Ability: any color)
+Bot1.Battlefield.Mountain.Activate
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Graveyard = Disenchant; Mystic Skull

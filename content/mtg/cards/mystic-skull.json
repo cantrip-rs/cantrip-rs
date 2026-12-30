@@ -1,0 +1,13 @@
+{
+  "name": "Mystic Skull",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: Add one mana of any color.\n{5}, {T}: Transform this artifact.",
+  "backFace": {
+    "name": "Mystic Monstrosity",
+    "type": "Artifact Creature — Construct",
+    "power": 5,
+    "toughness": 6,
+    "oracleText": "Lands you control have \"{T}: Add one mana of any color.\""
+  }
+}

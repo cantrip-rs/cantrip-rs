@@ -1,0 +1,31 @@
+# Mystic Skull taps itself for mana. Once tapped, its {5} transform (which requires {T}) is refused even with five other
+# untapped sources; the Skull stays a tapped Mystic Skull.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mystic Skull
+Mountain
+Mountain x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mystic Skull.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mystic Skull.Activate(Ability: {1}; Color: Blue)
+! Bot1.Battlefield.Mystic Skull.Activate(Ability: Transform; Cost: short)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Mystic Skull.Tapped = true
