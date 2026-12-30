@@ -1,0 +1,61 @@
+# Lavabrink Floodgates (CR 603.2, 608.2): each player's upkeep may put or remove a doom counter. Removing is offered with exactly one doom counter
+# (turn 3, Bot1 upkeep), so the counter goes 1 -> 0. Puts on turns 4 and 5 leave two counters, and it is not sacrificed at two (it needs three).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Lavabrink Floodgates
+Mox Jet
+Bedrock Tortoise
+Catacomb Crocodile
+Swamp
+Forest
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lavabrink Floodgates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Put a doom counter)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove a doom counter)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Put a doom counter)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a doom counter)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Lavabrink Floodgates.Counters.Doom = 2
+Bot1.Battlefield.Lavabrink Floodgates.Tapped = false

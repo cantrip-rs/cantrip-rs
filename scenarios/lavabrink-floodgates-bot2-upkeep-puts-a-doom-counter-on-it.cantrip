@@ -1,0 +1,35 @@
+# Lavabrink Floodgates: "At the beginning of each player's upkeep, that player may put a doom counter on this artifact or remove a doom
+# counter from it." Bot1 casts it on turn 1 (Mox Ruby and Black Lotus, Color: Red, pay {3}{R}). On turn 2 Bot2, the active player, chooses
+# "Put a doom counter" in its upkeep, so the Floodgates has one doom counter and is not sacrificed (it needs three).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Lavabrink Floodgates
+Mountain x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lavabrink Floodgates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Put a doom counter)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Lavabrink Floodgates.Counters.Doom = 1
+Bot1.Battlefield.Lavabrink Floodgates.Tapped = false

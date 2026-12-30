@@ -1,0 +1,90 @@
+# Lavabrink Floodgates (CR 603.12): the doom counters go 0 -> 1 -> 2 -> 2 -> 2 -> 3 over the upkeeps. At three it is sacrificed, and the
+# damage is a second trigger that players can answer: the creatures live while it is on the stack. Then 6 damage goes to each creature: Bedrock Tortoise (0/6) dies, Catacomb Crocodile (3/7) survives. Mox Jet, a noncreature artifact, stays.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Lavabrink Floodgates
+Mox Jet
+Bedrock Tortoise
+Catacomb Crocodile
+Swamp
+Forest
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lavabrink Floodgates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Put a doom counter)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a doom counter)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bedrock Tortoise.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Neither)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Neither)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Catacomb Crocodile.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Put a doom counter)
+? Stack.Count = 1
+? Bot1.Battlefield.Lavabrink Floodgates = (absent)
+? Bot1.Battlefield.Bedrock Tortoise.Toughness = 6
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Lavabrink Floodgates = (absent)
+Bot1.Battlefield.Bedrock Tortoise = (absent)
+Bot1.Battlefield.Catacomb Crocodile.Power = 3
+Bot1.Battlefield.Mox Jet.Tapped = true
