@@ -1,0 +1,66 @@
+# The Valeyard under Bot2's control (Act of Treason): Bot2's opponent is now Bot1, who faces Bot2's Davros twice; "an opponent" is one of
+# its controller's. Bot2 itself lost 3 life too and is Davros's controller, so it faces nothing.
+
+[Variant]
+Bot1: hand 8; maximum 20
+Bot2: hand 12; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+The Valeyard
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Gleemox x9
+Davros, Dalek Creator
+Act of Treason
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Valeyard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(The Valeyard)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Davros, Dalek Creator.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(You discard a card)
+Bot1.Modes(You discard a card)
+[T3 Bot1.Upkeep]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.The Valeyard.Power = 4

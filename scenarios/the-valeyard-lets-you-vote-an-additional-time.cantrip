@@ -1,0 +1,50 @@
+# "While voting, you may vote an additional time": Bot2's Plea for Power has Bot2 vote once for time and Bot1, with The Valeyard, twice for
+# knowledge, so Bot2 draws three cards and takes no extra turn.
+
+[Variant]
+Bot1: hand 6; maximum 20
+Bot2: hand 5; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+The Valeyard
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Plea for Power
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Valeyard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Plea for Power.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(time)
+Bot1.Modes(knowledge)
+Bot1.Accept
+Bot1.Modes(knowledge)
+? Bot2.Hand.Count = 4
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
