@@ -1,0 +1,83 @@
+# Wand of Vertebrae: "Shuffle up to five target cards from your graveyard into your library." Bot1 casts the Wand on turn 1 with Black Lotus
+# (sacrificed for mana) and mills one card with it on turns 1, 3, 5, 7 and 9 (Grizzly Bears, Shock, Forest, Mountain, Lightning Bolt). On
+# turn 11 six cards are in the graveyard (Lotus included): six targets are refused, then five are chosen and shuffled back (CR 701.24a, 601.2c).
+# Graveyard: Lightning Bolt alone (1). Library: 10 cards, 5 drawn, 0 left, then 5 shuffled back: 5.
+
+[Bot1 Deck]
+Black Lotus
+Wand of Vertebrae
+Island x5
+Grizzly Bears
+Island
+Shock
+Island
+Forest
+Island
+Mountain
+Island
+Lightning Bolt
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wand of Vertebrae.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Wand of Vertebrae.Activate(Ability: Shuffle up to five)
+! Bot1.Target(Grizzly Bears; Shock; Forest; Mountain; Lightning Bolt; Black Lotus)
+Bot1.Target(Grizzly Bears; Shock; Forest; Mountain; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Count = 5
+Exile = Wand of Vertebrae
