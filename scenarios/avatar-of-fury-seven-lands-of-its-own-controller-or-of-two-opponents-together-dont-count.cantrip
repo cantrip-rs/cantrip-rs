@@ -1,0 +1,85 @@
+# One opponent has to control the seven lands: with three players Bot1 has seven itself, all Evolving Wilds, and Bot2
+# and Bot3 four each, and seven mana doesn't cast Avatar of Fury; with one more land the full {6}{R}{R} does.
+
+[Variant]
+Bot1: hand 20; maximum 20
+
+[Bot1 Deck]
+Avatar of Fury
+Fastbond
+Gleemox x7
+Evolving Wilds x7
+Wastes x20
+
+[Bot2 Deck]
+Fastbond
+Gleemox
+Wastes x20
+
+[Bot3 Deck]
+Fastbond
+Gleemox
+Wastes x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Fastbond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Hand.Evolving Wilds.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Wastes.Play
+Bot2.Hand.Wastes.Play
+Bot2.Hand.Wastes.Play
+Bot2.Hand.Wastes.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot3.Hand.Fastbond.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Wastes.Play
+Bot3.Hand.Wastes.Play
+Bot3.Hand.Wastes.Play
+Bot3.Hand.Wastes.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+! Bot1.Hand.Avatar of Fury.Cast(Mana: short)
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Avatar of Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Avatar of Fury.Tapped = false
