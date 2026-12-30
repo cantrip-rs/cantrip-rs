@@ -1,0 +1,38 @@
+# X is 1: Grizzly Bears in the same graveyard is a creature card but no outlaw, and can't be a target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Back in Town
+Mox Jet
+Mox Ruby
+Island
+Wily Goblin
+Zulaport Duelist
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Wily Goblin; Zulaport Duelist; Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Back in Town.Cast(X: 1)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Wily Goblin)
+? Stack = Back in Town
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wily Goblin.Power = 1
+Bot1.Graveyard.Zulaport Duelist.Power = 1
+Bot1.Graveyard.Grizzly Bears.Power = 2
