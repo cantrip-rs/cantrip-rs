@@ -1,0 +1,82 @@
+# Soul Manipulation: mode 2 "Return target creature card from your graveyard to your hand." Bot2's Lightning Bolts kill both Memnites
+# of Bot1 (T2 and T4), so Bot1's graveyard holds two Memnites. On T4 Bot1 counters Bot2's Memnite with its first Soul Manipulation (mode 1),
+# which leaves a Memnite of Bot2's in Bot2's graveyard. On T5 the second Soul Manipulation chooses mode 2 only: the target is refused
+# in Bot2's graveyard, and Bot1 returns its own Memnite #1.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Swamp
+Mox Sapphire
+Gleemox
+Soul Manipulation
+Soul Manipulation
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Soul Manipulation.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Soul Manipulation.Cast
+! Bot1.Modes(Count: 0)
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Soul Manipulation)
+Bot1.Target(Bot1.Graveyard.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+? Bot2.Graveyard.Memnite.Power = 1
+
+[Expect]
+Turn = 5
+Bot1.Hand = Memnite
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Soul Manipulation; Soul Manipulation; Memnite
+Bot2.Graveyard.Memnite.Power = 1
