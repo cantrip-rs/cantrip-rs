@@ -1,0 +1,46 @@
+# Mycosynth Fiend, three players: +1/+1 for each poison counter the opponents have, added together; Bot1's own counter,
+# from Bot2's Prologue, doesn't count.
+
+[Bot1 Deck]
+Black Lotus x2
+Mycosynth Fiend
+Prologue to Phyresis
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Prologue to Phyresis
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mycosynth Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Mycosynth Fiend.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Mycosynth Fiend.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prologue to Phyresis.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Poison = 1
+Bot2.Poison = 1
+Bot3.Poison = 2
+Bot1.Battlefield.Mycosynth Fiend.Power = 5
+Bot1.Battlefield.Mycosynth Fiend.Toughness = 5
