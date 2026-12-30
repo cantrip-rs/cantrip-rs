@@ -1997,6 +1997,12 @@ pub fn you_control_your_commander_in_layers(q: &dyn LayerQuery, source: ObjectId
     })
 }
 
+/// "Lieutenant — As long as you control your commander, this creature ..." (CR 903.3d, 613.1) as `StaticDef::affects`: `itself` while
+/// `you_control_your_commander_in_layers`. Angelic Field Marshal, Stormsurge Kraken and Tyrant's Familiar print it.
+pub fn itself_while_you_control_your_commander(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    itself(q, source, affected, so_far) && you_control_your_commander_in_layers(q, source)
+}
+
 /// "Commander creatures you own" (CR 903.3, 108.3, 613.1f) as `StaticDef::affects`: a commander that the earlier layers left a creature,
 /// whoever controls it. Popular Entertainer and Shameless Charlatan print it.
 pub fn commander_creatures_you_own(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {

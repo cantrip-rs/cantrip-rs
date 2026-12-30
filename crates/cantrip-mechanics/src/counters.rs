@@ -184,6 +184,45 @@ pub fn move_a_counter_from_first_target_onto_second(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// "Move any number of counters from [these permanents] onto [that one]" (CR 122.5, 608.2d): the controller chooses as the ability
+/// resolves which of the counters on each of `from`, of any kinds and how many of each, from none to all of them, and each is
+/// removed and put onto `onto`, together by one instruction (`Game::move_counters_together`): a kind `onto` can't have put on it stays
+/// where it was. Nothing is asked when none of them has a counter. Resourceful Defense and Slippery Bogbonder print it.
+pub fn move_any_number_onto(g: &mut dyn Game, item: &StackItem, from: &[ObjectId], onto: ObjectId) -> Result<(), Suspend> {
+    let mut pools: Vec<CounterPool> = Vec::new();
+    for &object in from {
+        pools.extend(g.obj(object).counter_kinds().map(|(kind, count)| CounterPool { object, kind, count: count as u32 }));
+    }
+    move_any_number_of(g, item, pools, onto)
+}
+
+/// `move_any_number_onto` of the counters in `pools` alone, each a kind there is on a permanent. Aetherborn Marauder moves only +1/+1
+/// counters.
+pub fn move_any_number_of(g: &mut dyn Game, item: &StackItem, pools: Vec<CounterPool>, onto: ObjectId) -> Result<(), Suspend> {
+    if pools.is_empty() {
+        return Ok(());
+    }
+    let total = pools.iter().map(|pool| pool.count).sum();
+    // The core has checked the answer against the question: it is the counters chosen, which are moved onto `onto` rather than removed.
+    let Answer::Counters(chosen) = g.ask(item.controller, RequestKind::RemoveCounters { source: item.object, pools, total, up_to: true, onto: Some(onto) })? else { return Ok(()) };
+    let moves: Vec<_> = chosen.into_iter().map(|(object, kind, n)| (object, onto, kind, n as i32)).collect();
+    g.move_counters_together(&moves);
+    Ok(())
+}
+
+/// The kinds of counters on permanents `player` controls (CR 122.1), each once, in the order found. Aven Courier and Bribe Taker ask it.
+pub fn kinds_on_permanents_of(q: &dyn Query, player: PlayerId) -> Vec<CounterKind> {
+    let mut kinds: Vec<CounterKind> = Vec::new();
+    for id in q.permanents_of(player) {
+        for (kind, _) in q.obj(id).counter_kinds() {
+            if !kinds.contains(&kind) {
+                kinds.push(kind);
+            }
+        }
+    }
+    kinds
+}
+
 /// "Remove a counter from target [permanent]" (CR 122.1, 608.2d): the kind is chosen as the ability resolves, among the kinds
 /// on the permanent; one with no counters, or an illegal target (CR 608.2b), has nothing removed. Which permanents the target
 /// may be is the card's own. Spinal Parasite and Thrull Parasite print it.

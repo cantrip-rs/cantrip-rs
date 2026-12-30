@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets, triggers};
+use cantrip_mechanics::{counters, effects, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "A second target permanent you control" (CR 115.1): a permanent you control that the first target did not choose - the two
@@ -10,29 +10,11 @@ fn second_permanent_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool
 }
 
 /// "Move any number of counters from target permanent you control onto a second target permanent you control" (CR 122.5,
-/// 608.2d): the controller chooses as the ability resolves which of the counters on the first, of any kinds and how many of
-/// each, from none to all of them, and each is removed from it and put onto the second, together by one instruction
-/// (`Game::move_counters_together`): a kind the second can't have put on it stays where it was. If either target is illegal by
-/// now, no counter is moved (CR 608.2b, 122.5), and nothing is asked of a permanent with no counters.
+/// 608.2d): `counters::move_any_number_onto` from the first alone. If either target is illegal by now, no counter is moved (CR 608.2b,
+/// 122.5).
 fn move_any_number_of_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (Some(from), Some(onto)) = (targets::object(g, item, 0), targets::object(g, item, 1)) else { return Ok(()) };
-    let pools: Vec<CounterPool> = CounterKind::ALL
-        .into_iter()
-        .filter_map(|kind| {
-            let count = g.obj(from).counters(kind);
-            (count > 0).then_some(CounterPool { object: from, kind, count: count as u32 })
-        })
-        .collect();
-    if pools.is_empty() {
-        return Ok(());
-    }
-    let total = pools.iter().map(|pool| pool.count).sum();
-    // The core has checked the answer against the question: it is the counters chosen, which are moved onto the second target
-    // rather than removed, as the question says (`onto`).
-    let Answer::Counters(chosen) = g.ask(item.controller, RequestKind::RemoveCounters { source: item.object, pools, total, up_to: true, onto: Some(onto) })? else { return Ok(()) };
-    let moves: Vec<_> = chosen.into_iter().map(|(object, kind, n)| (object, onto, kind, n as i32)).collect();
-    g.move_counters_together(&moves);
-    Ok(())
+    counters::move_any_number_onto(g, item, &[from], onto)
 }
 
 pub static CARD: CardDef = CardDef {

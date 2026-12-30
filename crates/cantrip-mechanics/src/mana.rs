@@ -51,13 +51,18 @@ pub fn your_unspent_red_mana(q: &dyn Query, asker: &Asker, player: PlayerId, man
 /// would add. The mana it adds is plain: no restriction or rider of a land's mana comes with it (the rulings). Reflecting
 /// Pool, Incubation Druid, Naga Vitalist, Cactus Preserve and Horizon of Progress print it.
 pub fn choose_a_type_a_land_you_control_could_produce(g: &mut dyn Game, asker: &Asker) -> Result<Option<Mana>, Suspend> {
+    let lands: Vec<ObjectId> = g.permanents_of(asker.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Land)).collect();
+    choose_a_type_these_could_produce(g, asker, &lands)
+}
+
+/// `choose_a_type_a_land_you_control_could_produce` among any `permanents` (CR 106.7). Plaza of Harmony asks it of the Gates its
+/// controller controls.
+pub fn choose_a_type_these_could_produce(g: &mut dyn Game, asker: &Asker, permanents: &[ObjectId]) -> Result<Option<Mana>, Suspend> {
     let (mut colors, mut colorless) = (ColorSet::NONE, false);
-    for land in g.permanents_of(asker.controller) {
-        if g.chars(land).is(CardType::Land) {
-            let (c, n) = g.producible_types(land);
-            colors = ColorSet(colors.0 | c.0);
-            colorless |= n;
-        }
+    for &permanent in permanents {
+        let (c, n) = g.producible_types(permanent);
+        colors = ColorSet(colors.0 | c.0);
+        colorless |= n;
     }
     let mut types: Vec<Mana> = colors.iter().map(Color::mana).collect();
     if colorless {
