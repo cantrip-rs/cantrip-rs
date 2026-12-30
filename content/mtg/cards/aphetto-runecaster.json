@@ -1,0 +1,8 @@
+{
+  "name": "Aphetto Runecaster",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever a permanent is turned face up, you may draw a card."
+}
