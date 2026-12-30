@@ -1,0 +1,6 @@
+{
+  "name": "Passionate Archaeologist",
+  "manaCost": "{1}{R}",
+  "type": "Legendary Enchantment — Background",
+  "oracleText": "Commander creatures you own have \"Whenever you cast a spell from exile, this creature deals damage equal to that spell's mana value to target opponent.\""
+}
