@@ -1,0 +1,56 @@
+# Sabertooth Mauler {3}{G} 3/3: "At the beginning of your end step, if a creature died this turn, put a +1/+1 counter on this creature and
+# untap it." Turn 5: Bot1's Lightning Bolt kills Bot2's Memnite, so a creature died this turn. Mauler attacks (tapped), and at Bot1's end
+# step it gets a counter and untaps: power 4, untapped on turn 6.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Sabertooth Mauler
+Lightning Bolt
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sabertooth Mauler.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sabertooth Mauler > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Sabertooth Mauler.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Sabertooth Mauler.Power = 4
+Bot1.Battlefield.Sabertooth Mauler.Tapped = false

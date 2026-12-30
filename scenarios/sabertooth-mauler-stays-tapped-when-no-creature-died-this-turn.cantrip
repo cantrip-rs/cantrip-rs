@@ -1,0 +1,45 @@
+# Sabertooth Mauler {3}{G} 3/3: "At the beginning of your end step, if a creature died this turn, put a +1/+1 counter on this creature and
+# untap it." Turn 5: no creature dies this turn (Bot2 has no creatures). Mauler attacks, and at Bot1's end step the intervening "if" is
+# false, so there is no counter and Mauler stays tapped into turn 6.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Sabertooth Mauler
+Lightning Bolt
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sabertooth Mauler.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sabertooth Mauler > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Sabertooth Mauler.Power = 3
+Bot1.Battlefield.Sabertooth Mauler.Tapped = true
