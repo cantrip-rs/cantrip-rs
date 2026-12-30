@@ -1,0 +1,8 @@
+{
+  "name": "Spiritmonger",
+  "manaCost": "{3}{B}{G}",
+  "type": "Creature — Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Whenever this creature deals damage to a creature, put a +1/+1 counter on this creature.\n{B}: Regenerate this creature.\n{G}: This creature becomes the color of your choice until end of turn."
+}
