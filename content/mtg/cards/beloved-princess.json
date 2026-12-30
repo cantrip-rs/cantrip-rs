@@ -1,0 +1,11 @@
+{
+  "name": "Beloved Princess",
+  "manaCost": "{W}",
+  "type": "Creature — Human Noble",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Lifelink\nThis creature can't be blocked by creatures with power 3 or greater.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
