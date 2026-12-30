@@ -1,0 +1,48 @@
+# Calculating Lich: "Whenever a creature attacks one of your opponents, that player loses 1 life." Three players. Bot1 attacks
+# Bot2 with the Lich and a Memnite and Bot3 with another Memnite: one trigger for each creature (CR 508.3a), so Bot2 loses 2
+# life and Bot3 1 before any damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Calculating Lich
+Memnite
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Calculating Lich.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Calculating Lich > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot3)
+Bot1.Pass
+? Stack.Count = 3
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+? Bot3.Life = 19
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot3.Life = 18
+Bot1.Battlefield.Calculating Lich.Keywords = Menace

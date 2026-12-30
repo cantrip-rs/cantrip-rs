@@ -1,0 +1,55 @@
+# Calculating Lich: any creature counts, whoever controls it. Bot2's Raging Goblin attacks Bot3, one of Bot1's opponents, who
+# loses 1 life besides the damage; on turn 5 it attacks Bot1, a second one attacks
+# Bot3's Jace Beleren, and nothing triggers (CR 508.3a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Calculating Lich
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Mox Ruby
+Raging Goblin
+Island x30
+
+[Bot3 Deck]
+Black Lotus
+Jace Beleren
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Calculating Lich.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot3)
+? Stack.Count = 1
+[T2 Bot2.Main2]
+? Bot3.Life = 18
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Jace Beleren.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot3.Battlefield.Jace Beleren)
+? Stack.Count = 0
+[T5 Bot2.Main2]
+? Bot3.Battlefield.Jace Beleren.Counters.Loyalty = 2
+
+[Expect]
+Bot1.Life = 19
+Bot3.Life = 18
+Bot2.Life = 20
