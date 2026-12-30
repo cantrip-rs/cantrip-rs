@@ -1,0 +1,43 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). Obsessive
+# Skinner puts a counter on itself as it enters and one more at Bot2's upkeep on turn 2. At the upkeep of turn 4 it triggers
+# again. In response Bot2 exiles Bot1's graveyard with Tormod's Crypt, and the "if" is asked again as the ability resolves
+# (CR 603.4): it stays at two counters.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Emerald
+Mox Jet
+Obsessive Skinner
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x7
+Tormod's Crypt
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Obsessive Skinner.Cast
+[T2 Bot2.Upkeep]
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Obsessive Skinner.Counters.PlusOnePlusOne = 2
+Bot2.Hand.Tormod's Crypt.Cast
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Obsessive Skinner.Counters.PlusOnePlusOne = 2
+Bot1.Graveyard.Count = 0
