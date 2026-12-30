@@ -1,0 +1,41 @@
+# "Target Skeleton, Vampire, or Zombie" is any permanent of the type (CR 109.2). Bot2's Firdoch Core, a kindred artifact with
+# changeling, is every creature type while it is no creature, and is exiled.
+
+[Bot1 Deck]
+Gleemox x4
+Undead Slayer
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Firdoch Core
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Undead Slayer.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Firdoch Core.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Firdoch Core.Types = Kindred; Artifact
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Undead Slayer.Activate(Bot2.Battlefield.Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Firdoch Core

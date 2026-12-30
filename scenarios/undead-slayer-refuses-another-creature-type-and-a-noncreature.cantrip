@@ -1,0 +1,59 @@
+# Undead Slayer cannot target Savannah Lions (a Cat), Mox Pearl (a colorless artifact), or Undead Slayer itself (a Human Cleric). All three are refused on turn seven, so nothing is exiled.
+
+[Bot1 Deck]
+Undead Slayer
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Mox Pearl
+Plains
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Undead Slayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+! Bot1.Battlefield.Undead Slayer.Activate(Bot2.Battlefield.Savannah Lions)
+! Bot1.Battlefield.Undead Slayer.Activate(Bot2.Battlefield.Mox Pearl)
+! Bot1.Battlefield.Undead Slayer.Activate(Bot1.Battlefield.Undead Slayer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Plains; Plains; Mox Pearl; Savannah Lions
+Bot1.Graveyard.Count = 0
