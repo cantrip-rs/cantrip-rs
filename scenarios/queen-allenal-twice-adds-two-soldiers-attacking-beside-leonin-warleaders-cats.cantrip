@@ -1,0 +1,61 @@
+# Two Queen Allenals (the second a Spark Double, not legendary) each add one Soldier. Leonin Warleader's attack makes two Cats tapped
+# and attacking: both Soldiers are tapped and attacking too (the ruling), and the Soldiers bring no more.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Gleemox
+Queen Allenal of Ruadach
+Mox Sapphire
+Island
+Spark Double
+Plains
+Leonin Warleader
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Queen Allenal of Ruadach.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spark Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Leonin Warleader.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Leonin Warleader > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Tapped = true
+Bot1.Battlefield.Soldier Token#2.Tapped = true
+Bot1.Battlefield.Cat Token#1.Tapped = true
+Bot1.Battlefield.Cat Token#2.Tapped = true
+Combat.Attackers = Leonin Warleader > Bot2; Cat Token > Bot2; Cat Token > Bot2; Soldier Token > Bot2; Soldier Token > Bot2

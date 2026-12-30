@@ -1,0 +1,8 @@
+{
+  "name": "Queen Allenal of Ruadach",
+  "manaCost": "{G}{W}{W}",
+  "type": "Legendary Creature — Elf Noble",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Queen Allenal of Ruadach's power and toughness are each equal to the number of creatures you control.\nIf one or more creature tokens would be created under your control, those tokens plus a 1/1 white Soldier creature token are created instead."
+}

@@ -1,0 +1,74 @@
+# Queen Allenal: Bot1's Dragon Fodder makes two Goblins and one Soldier (one for the event, not one each), Bot2's makes no
+# Soldier for anyone, and Bot1's Treasure brings none. Her power and toughness count Bot1's creatures, in hand and in the
+# graveyard too (CR 604.3).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Gleemox
+Queen Allenal of Ruadach
+Queen Allenal of Ruadach
+Dragon Fodder
+Strike It Rich
+Mox Ruby
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mox Ruby
+Dragon Fodder
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Queen Allenal of Ruadach.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Queen Allenal of Ruadach.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Goblin Token; Goblin Token; Mountain; Mox Ruby
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Queen Allenal of Ruadach.Power = 4
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Queen Allenal of Ruadach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Queen Allenal of Ruadach#1)
+
+[Expect]
+Bot1.Graveyard.Queen Allenal of Ruadach.Power = 4
+Bot1.Battlefield.Queen Allenal of Ruadach.Power = 4
+Bot1.Battlefield.Queen Allenal of Ruadach.Toughness = 4
+Bot1.Battlefield.Queen Allenal of Ruadach.Types = Creature
+Bot1.Battlefield.Queen Allenal of Ruadach.Subtypes = Elf; Noble
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Battlefield = Gleemox; Goblin Token; Goblin Token; Mox Emerald; Mox Pearl; Mox Ruby; Queen Allenal of Ruadach; Soldier Token; Treasure Token
