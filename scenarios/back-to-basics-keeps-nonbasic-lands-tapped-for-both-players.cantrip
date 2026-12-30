@@ -1,0 +1,55 @@
+# Back to Basics: a tapped Tundra and Dryad Arbor (a land creature) stay tapped in their controller's untap step while a
+# Snow-Covered Island (basic) untaps. Twiddle untaps Bot1's Tundra: only the untap step is affected.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Back to Basics
+Tundra
+Snow-Covered Island
+Twiddle
+Island x14
+
+[Bot2 Deck]
+Dryad Arbor
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Back to Basics.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Tundra.Activate(Ability: {U})
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tundra.Tapped = true
+? Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Tundra)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Tundra.Tapped = false
+Bot1.Battlefield.Tundra.Activate(Ability: {U})
+[T4 Bot2.Main1]
+Bot2.Battlefield.Dryad Arbor.Activate
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Snow-Covered Island.Tapped = false
+? Bot1.Battlefield.Tundra.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Dryad Arbor.Tapped = true
+Bot1.Battlefield.Back to Basics.Types = Enchantment
+Bot1.Battlefield.Back to Basics.Colors = Blue
