@@ -1,0 +1,6 @@
+{
+  "name": "Veteran's Reflexes",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +1/+1 until end of turn. Untap that creature."
+}
