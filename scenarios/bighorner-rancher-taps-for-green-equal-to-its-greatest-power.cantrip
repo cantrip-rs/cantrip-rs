@@ -1,0 +1,48 @@
+# Bighorner Rancher: "{T}: Add an amount of {G} equal to the greatest power among creatures you control."
+# Bighorner Rancher is cast on turn 9 with five Forests and is its own only creature (power 2) on turn 11, so its {T} ability adds {G}{G}.
+
+[Bot1 Deck]
+Bighorner Rancher
+Forest x6
+Memnite
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bighorner Rancher.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Bighorner Rancher.Activate(Ability: #1)
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Bighorner Rancher.Tapped = true
+Bot1.Battlefield.Bighorner Rancher.Keywords = Vigilance
