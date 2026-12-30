@@ -398,6 +398,11 @@ pub enum Event {
     /// A player exerted a permanent (CR 701.43a-c), independently of tapping or paying an attack cost.
     /// Each exertion is recorded even when the permanent was already untapped or exerted.
     Exerted { permanent: ObjectId, player: PlayerId },
+    /// A permanent regenerated (CR 701.19a-b): its destruction was replaced, its damage removed, it is tapped and out of combat.
+    /// Whatever regenerated it: a shield, or a static ability's "if this would be destroyed, regenerate it". Not recorded as a
+    /// shield is made, nor where it can't be regenerated (CR 701.19c). Spiny Starfish counts them. "When it regenerates this way"
+    /// is about one shield alone, and is that shield's own (`GrantedReplacementDef::then`).
+    Regenerated { permanent: ObjectId },
     /// A permanent was tapped for mana (CR 106.12, 605.1b): a mana ability with {T} in its cost was activated by `player` and
     /// resolved. `produced` is the mana that ability added (CR 106.12a), of any restriction - not what the triggered mana
     /// abilities it triggers add: "one mana of any type that land produced" reads it. Either kind of observer triggers only
@@ -1203,6 +1208,7 @@ impl Event {
             | Event::AttractionVisited { permanent, .. }
             | Event::PrizeClaimed { permanent, .. }
             | Event::Untapped { permanent }
+            | Event::Regenerated { permanent }
             | Event::Exerted { permanent, .. }
             | Event::TappedForMana { permanent, .. }
             | Event::Monstrous { permanent, .. }
@@ -1270,6 +1276,8 @@ impl EventMask {
     pub const MANA_ABILITY_RESOLVED: EventMask = EventMask(1 << 100);
     /// An ability caused a player to add mana (CR 106.4, `Event::ManaAdded`).
     pub const MANA_ADDED: EventMask = EventMask(1 << 103);
+    /// A permanent regenerated (CR 701.19a, `Event::Regenerated`). Bit 104 is left free: another open branch takes it.
+    pub const REGENERATED: EventMask = EventMask(1 << 105);
     /// Becoming untapped is distinct from tapping, including for mask-only history queries.
     pub const UNTAPPED: EventMask = EventMask(1 << 64);
     pub const LIFE_CHANGE: EventMask = EventMask(1 << 16);
@@ -1490,6 +1498,7 @@ impl EventMask {
             Event::Resolved { .. } => EventMask::RESOLVED,
             Event::PaidToAttack { .. } => EventMask::PAID_TO_ATTACK,
             Event::Exerted { .. } => EventMask::EXERTED,
+            Event::Regenerated { .. } => EventMask::REGENERATED,
             Event::PhasedOut { .. } => EventMask::PHASED_OUT,
             Event::PhasedIn { .. } => EventMask::PHASED_IN,
             Event::ClassLevel { .. } => EventMask::CLASS_LEVEL,

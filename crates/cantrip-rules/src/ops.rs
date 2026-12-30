@@ -8025,6 +8025,7 @@ pub fn regenerate_instead(cx: &mut Cx, ids: &[(ObjectId, bool)]) -> Vec<ObjectId
         if cx.s().attackers.iter().any(|a| a.id == id) || cx.s().blockers.contains(&id) {
             remove_from_combat(cx, &[id]);
         }
+        cx.emit(Event::Regenerated { permanent: id });
         saved.push(id);
     }
     saved
