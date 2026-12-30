@@ -1,0 +1,47 @@
+# Pol Jamaar, Illusionist counts only creatures its controller controls: Bot1 has no Construct, and Bot2's Memnite, a Construct, is not counted,
+# so Pol draws nothing (CR 603.6a, 121.1). The hand is two Islands at the end of turn 3.
+
+[Bot1 Deck]
+Pol Jamaar, Illusionist
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island x22
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Pol Jamaar, Illusionist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+
+[Expect]
+Bot1.Battlefield.Pol Jamaar, Illusionist.Power = 4
+Bot1.Hand.Count = 2
+Bot1.Life = 20

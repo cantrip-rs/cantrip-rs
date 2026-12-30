@@ -1,0 +1,55 @@
+# Pol Jamaar, Illusionist enters on turn 3 and Bot1 chooses Construct. Two Memnites are Constructs, so Pol draws two cards (CR 603.6a, 121.1).
+# The two draws are two Islands from the library.
+
+[Bot1 Deck]
+Pol Jamaar, Illusionist
+Memnite x2
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island x21
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Pol Jamaar, Illusionist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+
+[Expect]
+Bot1.Battlefield.Pol Jamaar, Illusionist.Power = 4
+Bot1.Battlefield.Pol Jamaar, Illusionist.Toughness = 5
+Bot1.Hand.Count = 2
+Bot1.Life = 20
