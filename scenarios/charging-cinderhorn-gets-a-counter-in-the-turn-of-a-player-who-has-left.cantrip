@@ -1,0 +1,31 @@
+# Charging Cinderhorn: Bot2 leaves the game in its own main phase, and its turn goes on without it. No creature attacked, so at that
+# turn's end step Cinderhorn gets a fury counter though it deals damage to nobody (the ruling, CR 800.4). Three players.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Charging Cinderhorn
+Mountain x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Charging Cinderhorn.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Charging Cinderhorn.Counters.Fury = 1
+Bot2.Concede
+[T3 Bot3.Main1]
+
+[Expect]
+Bot2.Status = Lost
+Bot1.Battlefield.Charging Cinderhorn.Counters.Fury = 2
+Bot1.Life = 19
+Bot3.Life = 20
