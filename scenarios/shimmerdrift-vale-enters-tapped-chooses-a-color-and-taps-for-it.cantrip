@@ -1,0 +1,28 @@
+# Shimmerdrift Vale: "This land enters tapped. As this land enters, choose a color. {T}: Add one mana of the chosen color"
+# (CR 614.1c-d, 614.12a, 605.1a, 106.5, 607.2d). Bot1 plays it on turn 1: it is tapped, green is chosen as it enters, and the
+# ability is refused while it is tapped. On turn 3 it makes {G} and nothing else: blue is refused, and the pool holds {G} only.
+
+[Bot1 Deck]
+Shimmerdrift Vale
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Shimmerdrift Vale.Play
+Bot1.Colors(Green)
+? Bot1.Battlefield.Shimmerdrift Vale.Tapped = true
+? Bot1.Battlefield.Shimmerdrift Vale.ChosenColor = Green
+? Bot1.Battlefield.Shimmerdrift Vale.Types = Land
+! Bot1.Battlefield.Shimmerdrift Vale.Activate(Color: Green)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Shimmerdrift Vale.Activate(Color: Blue)
+Bot1.Battlefield.Shimmerdrift Vale.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Shimmerdrift Vale.ChosenColor = Green
+Bot1.Battlefield.Shimmerdrift Vale.Tapped = true
