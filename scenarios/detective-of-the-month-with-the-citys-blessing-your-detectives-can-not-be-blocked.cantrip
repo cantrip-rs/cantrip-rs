@@ -1,0 +1,77 @@
+# Detective of the Month has ascend: with the token of the second card drawn on turn 1 Bot1 controls ten permanents and has the city's blessing. On turn 3 Grizzly Bears
+# can block neither the Detective nor its token, but it blocks Memnite. On turn 4 Bot1's Memnite
+# can block Bot2's Universal Automaton, a Detective as every creature type, which Bot1 doesn't control.
+
+[Bot1 Deck]
+Gleemox x4
+Detective of the Month
+Ancestral Recall
+Memnite
+Memnite x3
+Plains x15
+
+[Bot2 Deck]
+Gleemox x3
+Grizzly Bears
+Universal Automaton
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Detective of the Month.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.CitysBlessing = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.CitysBlessing = true
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Detective of the Month > Bot2; Detective Token > Bot2; Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Detective of the Month)
+! Bot2.Block(Grizzly Bears > Detective Token)
+Bot2.Block(Grizzly Bears > Memnite)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Universal Automaton > Bot1)
+Bot1.Block(Memnite > Universal Automaton)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot2.Graveyard = Universal Automaton
+Bot1.Graveyard = Memnite; Memnite; Ancestral Recall

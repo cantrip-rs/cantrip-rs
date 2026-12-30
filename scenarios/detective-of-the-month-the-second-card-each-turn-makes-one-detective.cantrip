@@ -1,0 +1,61 @@
+# Detective of the Month ({2}{U}, 2/3): "Whenever you draw your second card each turn, create a 2/2 white and blue Detective creature token." Ancestral Recall draws
+# three cards on turn 1: one token. On turn 2 Bot1's Opt draws the first card of that turn: none. On turn 3 the draw step and Opt make the second card: one more.
+
+[Bot1 Deck]
+Gleemox x5
+Detective of the Month
+Ancestral Recall
+Opt
+Opt
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Detective of the Month.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Detective Token.Power = 2
+? Bot1.Battlefield.Detective Token#2 = (absent)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | )
+? Turn = 2
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Detective Token#2 = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | )
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Detective Token#1.Colors = Blue; White
+Bot1.Battlefield.Detective Token#2.Toughness = 2
+Bot1.Battlefield.Detective Token#3 = (absent)
+Bot1.CitysBlessing = (absent)
