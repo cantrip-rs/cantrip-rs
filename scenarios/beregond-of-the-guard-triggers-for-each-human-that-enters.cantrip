@@ -1,0 +1,89 @@
+# Beregond of the Guard triggers for himself (Memnite gets +1/+1 and vigilance) and, on turn 3, once for each of the two Human tokens
+# Join the Dance makes together; Bot2's Elite Vanguard triggers nothing. The pumps end with the turn. On turn 7 Artificial Evolution
+# makes "Human" "Construct" in his text: Memnite entering triggers, Bot1's own Elite Vanguard does not.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Beregond of the Guard
+Mox Emerald
+Join the Dance
+Mox Sapphire
+Memnite
+Elite Vanguard
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Beregond of the Guard.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+? Bot1.Battlefield.Beregond of the Guard.Power = 4
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Join the Dance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Beregond of the Guard; Beregond of the Guard)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Human Token#1.Power = 3
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Beregond of the Guard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Construct)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Memnite#1.Power = 2
