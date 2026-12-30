@@ -24,7 +24,7 @@
 //! as something resolves, a special action's (CR 116.2) or a cost to attack or block, which the bans on costs leave alone.
 
 use cantrip_api::*;
-use cantrip_api::pay::{Act, Draws, PayRule, Payment, Take, Zones};
+use cantrip_api::pay::{Act, Does, Draws, PayRule, Payment, Take, Zones};
 
 use crate::{static_rules, Cx};
 
@@ -75,14 +75,20 @@ pub(crate) fn payable(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &P
     }
 }
 
-/// Whether a part could be forbidden something it takes: it takes from the battlefield or a hand to a graveyard, puts counters, is
-/// {T} or {Q}, or a ban on costs reads it as a keyword's act (`PayRule::banned_as`).
+/// Whether a part could be forbidden something it takes: it takes from the battlefield or a hand to a graveyard, exiles
+/// permanents, puts counters, is {T} or {Q}, or a ban on costs reads it as a keyword's act (`PayRule::banned_as`).
 fn judged(rule: &PayRule) -> bool {
     let does = &rule.does;
     does.act == Act::Remove && does.to == Zones::GRAVEYARD && does.from.meets(Zones::BATTLEFIELD.and(Zones::HAND))
+        || exiles_permanents(does)
         || does.act == Act::PutCounters
         || does.is_source_symbol()
         || rule.banned_as.is_some()
+}
+
+/// Whether a part exiles permanents (CR 701.13a).
+fn exiles_permanents(does: &Does) -> bool {
+    does.act == Act::Remove && does.to == Zones::EXILE && does.from.meets(Zones::BATTLEFIELD)
 }
 
 /// Whether the payer of `paying` may take `id` for `rule`'s part, of a cost paid for `paid`, as `takes` judges each one it lists.
@@ -103,6 +109,10 @@ fn may_take(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &PayRule, id
         return false;
     }
     let does = &rule.does;
+    // "You may exile ... If you do" as a triggered ability resolves (CR 118.12), which it may be unable to cause.
+    if exiles_permanents(does) {
+        return paid.is_some() || crate::ops::exilable(cx, id);
+    }
     if !(does.act == Act::Remove && does.to == Zones::GRAVEYARD && does.from.meets(Zones::BATTLEFIELD.and(Zones::HAND))
         || does.act == Act::PutCounters
         || does.is_source_symbol())
@@ -130,14 +140,14 @@ fn may_take(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &PayRule, id
 /// while a static ability says it can't be sacrificed for that (`CardDef::cost_bans`: Yasharn, Implacable Earth's nonland
 /// permanents, Angel of Jubilation's creatures), which leave a cost paid for anything else (`None`) alone; and, for a cost a
 /// resolving spell or ability has the player pay ("unless [they] sacrifice", "you may sacrifice ... If you do", CR 118.12),
-/// not when that spell or ability can't cause them to sacrifice (CR 101.2, Tamiyo, Collector of Tales's ruling: "something
-/// happens unless you sacrifice" can't be paid).
+/// not when that spell or ability can't cause them to sacrifice, or not that permanent (The Master, Multiplied) (CR 101.2,
+/// Tamiyo, Collector of Tales's ruling: "something happens unless you sacrifice" can't be paid).
 pub(crate) fn may_sacrifice_for(cx: &Cx, player: PlayerId, id: ObjectId, paid: Option<CostFor>) -> bool {
     cx.s().obj(id).controller == player
         && !static_rules::cant_be_sacrificed(cx, cx.cards(), id)
         && match paid {
             Some(f) => !banned(cx, player, f, CostPayment::Sacrifice(id)),
-            None => resolution_may_cause(cx, player, CauseKind::Sacrifice),
+            None => resolution_may_cause(cx, player, CauseKind::Sacrifice) && !crate::ops::own_triggered_ability_cant_take(cx, player, id),
         }
 }
 

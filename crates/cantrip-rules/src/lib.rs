@@ -20,6 +20,8 @@ mod computed_x_tests;
 #[cfg(test)]
 mod cant_have_tests;
 #[cfg(test)]
+mod triggered_cause_bans_tests;
+#[cfg(test)]
 mod loyalty_cost_tests;
 #[cfg(test)]
 mod loyalty_twice_tests;
@@ -3353,6 +3355,16 @@ impl<'a> Cx<'a> {
         }
     }
 
+    /// The controller of the triggered ability whose own instructions are being carried out (CR 603.1, 608.2c): what it does,
+    /// "a triggered ability [that player] controls" causes. None for a spell, an activated ability, and what a replacement
+    /// effect or a mana ability does in the middle of one (`Cx::doer`), as for `effect_controller`.
+    pub(crate) fn triggered_ability_controller(&self) -> Option<PlayerId> {
+        if self.doer.is_some() {
+            return None;
+        }
+        self.instructing().filter(|i| i.kind == StackKind::Triggered).map(|i| i.controller)
+    }
+
     /// The player doing what card code is doing now (CR 608.2, 609.1): the controller of the replacement effect or mana
     /// ability whose effect is being carried out (`Cx::doer`), else the player whose action the frame is, else the
     /// controller of the spell or ability resolving. What the rules themselves do names its player itself (the turn's lore
@@ -4555,6 +4567,9 @@ impl cantrip_api::Game for Cx<'_> {
         if self.g.state.obj(object).zone.is(ZoneKind::PhasedOut) {
             return object;
         }
+        if to.is(ZoneKind::Exile) && !ops::exilable(self, object) {
+            return object;
+        }
         ops::move_to(self, object, to)
     }
 
@@ -4674,7 +4689,8 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn move_together(&mut self, moves: &[(ObjectId, Zone)], reason: MoveReason) -> Vec<ObjectId> {
-        let moves: Vec<ops::Moving> = moves.iter().map(|&(id, to)| ops::Moving::to(id, to)).collect();
+        let moves: Vec<ops::Moving> =
+            moves.iter().filter(|&&(id, to)| !to.is(ZoneKind::Exile) || ops::exilable(self, id)).map(|&(id, to)| ops::Moving::to(id, to)).collect();
         ops::move_together(self, &moves, reason.into())
     }
 

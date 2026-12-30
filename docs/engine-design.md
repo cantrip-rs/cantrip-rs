@@ -3805,6 +3805,9 @@ state-based sacrifice (CR 715.4) leave it; and a choice of what to sacrifice ask
 permanent whose controller the resolving spell or ability can't make sacrifice (Sigarda) - taking as many as it can when fewer
 remain than it asks, and answered with nothing unasked when none does. Card code that takes what it sacrifices without asking,
 or offers a sacrifice as one option among others, asks `Game::can_sacrifice`.
+"Triggered abilities you control can't cause you to sacrifice or exile creature tokens you control" (The Master, Multiplied) is
+`CardDef::triggered_cause_bans`, asked only while a triggered ability resolves, of its controller (`Cx::triggered_ability_controller`):
+`ops::sacrificeable` and `may_sacrifice_for` ask it of a sacrifice, `ops::exilable` of every verb and cost that exiles a permanent.
 A sacrifice always names who sacrifices (CR 701.21a: a player can't sacrifice a permanent they don't control):
 `Game::sacrifice(player, ..)` and `can_sacrifice(player, ..)`, `sacrifice_each` for several players at once ("each player
 sacrifices"), and `ops::sacrificeable` checks the permanent is that player's, so a card can't forget it. Nor can it sacrifice by moving: `Game::move_together` takes a `MoveReason`, which has only the reasons no verb of its own carries out (no sacrifice, destruction, discard, draw or mill), so the type refuses it. The player is the one

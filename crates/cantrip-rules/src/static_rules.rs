@@ -2306,6 +2306,13 @@ pub fn cant_be_sacrificed(q: &dyn Query, cards: &'static CardTable, id: ObjectId
         || any_static(q, cards, RuleList::SacrificeBans, |d| d.sacrifice_bans, |rule, asker| rule(q, asker, id))
 }
 
+/// Whether a triggered ability `player` controls can't cause them to sacrifice or exile the permanent `id` (CR 101.2): a
+/// static ability of a permanent or of an emblem says so (`CardDef::triggered_cause_bans`: The Master, Multiplied). Asked
+/// only while such an ability resolves (`Cx::triggered_ability_controller`), of what it would have them sacrifice or exile.
+pub fn triggered_ability_cant_cause(q: &dyn Query, cards: &'static CardTable, player: PlayerId, id: ObjectId) -> bool {
+    any_static(q, cards, RuleList::TriggeredCauseBans, |d| d.triggered_cause_bans, |rule, asker| rule(q, asker, player, id))
+}
+
 /// Whether a continuous effect or a functioning static ability forbids
 /// regenerating `id` (CR 101.2, 701.19b-c). Asked when destruction would be
 /// replaced, not when a spell or ability creates a regeneration shield. A
