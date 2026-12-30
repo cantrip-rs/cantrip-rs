@@ -1,0 +1,46 @@
+# With only four Elves under Bot1's control on turn 5 (Voice of the Woods, Llanowar Elves x2, Elvish Mystic x1), the tap-five-Elves cost cannot
+# be paid, so the ability is refused and no Elemental token is created.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Llanowar Elves
+Llanowar Elves
+Black Lotus
+Voice of the Woods
+Elvish Mystic
+Elvish Mystic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Voice of the Woods.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Voice of the Woods.Activate(Cost: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Elemental Token = (absent)
