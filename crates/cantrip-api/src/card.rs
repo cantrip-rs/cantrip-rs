@@ -846,7 +846,8 @@ pub type CostAddition = fn(&dyn Query, ObjectId, PlayerId, Costed) -> Option<Cos
 /// less to cast if you paid life this way" (Defiler of Vigor and its cycle). Its caster announces whether they pay it with the
 /// spell's other optional costs, once for each such ability (CR 601.2b), however the spell is cast and whatever it is cast for
 /// (CR 118.9d); it is not asked about a cost they couldn't pay with what they owe already (CR 118.3). It is worded by the first
-/// two `CardDef::labels` of its card: without it, and paying it.
+/// two `CardDef::labels` of its card: without it, and paying it. One that may be paid any number of times (`any_number`) is
+/// announced as a number instead.
 #[derive(Clone, Copy)]
 pub struct CostOption {
     /// Whether it is offered to `player` casting `spell`, by the permanent `source` that has it: `(q, source, player, spell)`,
@@ -856,6 +857,12 @@ pub struct CostOption {
     pub cost: Cost,
     /// What the spell's cost is changed by if it was (CR 601.2f): one effect of its own beside the others.
     pub change: CostDelta,
+    /// "You may pay any amount of mana. If you do, that creature enters with that many ..." (Chorus of the Conclave): the cost, mana
+    /// alone, may be paid any number of times, and a spell it was paid for has the replacement effect at this index of its card's
+    /// `granted_replacements` (CR 614.1c) for as long as it is that object, with the number of times as its value
+    /// (`Query::replacement_value`), whatever becomes of the source meanwhile, and so has a copy of that spell (CR 707.10). `None` is a
+    /// cost paid once or not at all.
+    pub any_number: Option<u8>,
 }
 
 /// A cost change a resolving spell or ability makes for a duration (CR 611.2a/c, 601.2f): "artifact spells you cast this

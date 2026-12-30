@@ -198,7 +198,8 @@ pub(super) fn cost_options(cx: &Cx, sources: &[ObjectId], q: &dyn Query, player:
 
 /// Whether casting `card` as `face` looks payable (`looks`) with some of the optional additional costs static abilities let
 /// `player` pay (`cost_options`), each choice of them that `pays` says could be paid judged with what it takes off the total
-/// (`cast_change`). Only the largest choices are judged, since paying more of them never leaves more mana to pay. With more than
+/// (`cast_change`). Only the largest choices are judged, since paying more of them never leaves more mana to pay. One that asks for
+/// any amount of mana (`CostOption::any_number`) only ever adds to the total, so it is left out. With more than
 /// six options it is said to without judging: a guess (`advice::looks_payable`) that may offer too much, never too little, the cast
 /// itself asking about every one.
 pub(crate) fn looks_payable_by_options(cx: &Cx, sources: &[ObjectId], player: PlayerId, card: ObjectId, face: Option<CardId>, pays: &dyn Fn(&Cost) -> bool, looks: &dyn Fn() -> bool) -> bool {
@@ -219,7 +220,8 @@ pub(crate) fn looks_payable_by_options(cx: &Cx, sources: &[ObjectId], player: Pl
         Some(view) => view,
         None => as_face,
     };
-    let options = cost_options(cx, sources, q, player, card);
+    let mut options = cost_options(cx, sources, q, player, card);
+    options.retain(|(_, _, option)| option.any_number.is_none());
     if options.len() > 6 {
         return true;
     }

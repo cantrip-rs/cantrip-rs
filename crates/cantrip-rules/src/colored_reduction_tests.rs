@@ -79,11 +79,38 @@ static TITAN: CardDef = CardDef {
     ),
     ..SORCERY
 };
+static BEAST: CardDef = CardDef { name: "Beast", types: TypeSet::of(&[CardType::Creature]), has_cost: true, cost: mana("{1}"), power: Some(1), toughness: Some(1), ..CardDef::BLANK };
+/// "As an additional cost to cast creature spells, you may pay any amount of mana. If you do, that creature enters with that many
+/// additional +1/+1 counters on it" (Chorus of the Conclave): the first replacement is another's, so the index is read.
+static ANY_AMOUNT: CardDef = CardDef {
+    name: "Any amount",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    cost_options: &[CostOption {
+        applies: |q, source, player, spell| q.controller(source) == player && q.chars(spell).is(CardType::Creature),
+        cost: Cost::mana(mana("{1}")),
+        change: CostDelta::NONE,
+        any_number: Some(1),
+    }],
+    granted_replacements: &[
+        granted_replacement(ReplacementKind::ZoneChange, |_, _, _, _| panic!("not the replacement named"), |_, _, _, _| {}, "another"),
+        granted_replacement(
+            ReplacementKind::ZoneChange,
+            |_, _, affected, proposal| matches!(proposal, Proposal::ZoneChange(z) if z.object == affected && z.to.is(ZoneKind::Battlefield)),
+            |q, _, _, proposal| {
+                if let Proposal::ZoneChange(z) = proposal {
+                    z.counters[CounterKind::PlusOne as usize] += q.replacement_value() as i32;
+                }
+            },
+            "enters with that many additional +1/+1 counters",
+        ),
+    ],
+    ..CardDef::BLANK
+};
 static TRINKET: CardDef = CardDef { name: "Trinket", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
-static SPELLS: [&CardDef; 16] = [&WHITE, &FIVE, &HYBRID, &TWOBRID, &PHYREXIAN, &X_RED, &ADDITIONAL, &ALTERNATIVE, &BIG, &TRIPLE, &PROCESSION, &VIPER, &BIG_VIPER, &TITAN, &TRINKET, &SORCERY];
+static SPELLS: [&CardDef; 17] = [&WHITE, &FIVE, &HYBRID, &TWOBRID, &PHYREXIAN, &X_RED, &ADDITIONAL, &ALTERNATIVE, &BIG, &TRIPLE, &PROCESSION, &VIPER, &BIG_VIPER, &TITAN, &TRINKET, &SORCERY, &BEAST];
 
 fn runtime() -> Game {
-    let mut defs: Vec<&'static CardDef> = vec![&LAND, &COLORED, &SPILLING, &GENERIC, &TAX];
+    let mut defs: Vec<&'static CardDef> = vec![&LAND, &COLORED, &SPILLING, &GENERIC, &TAX, &ANY_AMOUNT];
     defs.extend(SPELLS);
     let cards = Box::leak(Box::new(CardTable::new(defs)));
     let deck = vec![cards.id_of(&LAND); 20];
@@ -425,4 +452,32 @@ fn announcement(def: &'static CardDef) -> (&'static str, Option<u8>) {
 fn a_reduction_for_each_counter_removed_is_not_announced_as_a_sacrifice() {
     assert_eq!(announcement(&TITAN), ("the number of counters you remove", None));
     assert_eq!(announcement(&VIPER), ("", Some(1)));
+}
+
+/// CR 601.2b, 601.2f, 614.1c: an optional cost of any amount of mana is announced as a number, asked of the spells it applies to
+/// alone and once for each permanent that has it, is part of the total cost, and gives the spell its replacement effect with that
+/// number. None paid gives nothing, and the spell is offered for its own cost.
+#[test]
+fn an_optional_cost_of_any_amount_of_mana_counts_what_was_paid() {
+    for (sources, amount, counters) in [(1, 3, 3), (2, 2, 4), (1, 0, 0), (0, 0, 0)] {
+        let mut g = runtime();
+        for _ in 0..sources {
+            put(&mut g, &ANY_AMOUNT, Zone::BATTLEFIELD);
+        }
+        let spell = put(&mut g, &BEAST, Zone::hand(YOU));
+        pool(&mut g, Mana::C, 1 + counters);
+        assert!(offered(&mut g, spell, 0));
+        cast(&mut g, spell, 0, amount);
+        assert_eq!(left(&g), 0, "{sources} sources, {amount} announced");
+        let on_stack = g.state.stack[0].object;
+        let replacements = g.state.effects.iter().filter(|e| e.affected == on_stack && matches!(e.kind, EffectKind::Replacement { value, index: 1, .. } if value == amount)).count();
+        assert_eq!(replacements, if amount == 0 { 0 } else { sources }, "{sources} sources, {amount} announced");
+    }
+    // A spell that isn't a creature is asked nothing: nothing more is paid.
+    let mut g = runtime();
+    put(&mut g, &ANY_AMOUNT, Zone::BATTLEFIELD);
+    let spell = put(&mut g, &SORCERY, Zone::hand(YOU));
+    pool(&mut g, Mana::C, 5);
+    cast(&mut g, spell, 0, 2);
+    assert_eq!(left(&g), 5);
 }

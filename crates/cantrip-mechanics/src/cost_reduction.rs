@@ -227,7 +227,7 @@ fn permanent_spells_of_color_you_cast<const COLOR: u8>(q: &dyn Query, source: Ob
 pub const fn may_pay_two_life_for_one_mana<const COLOR: u8>() -> CostOption {
     let mut less_colored = [0; 5];
     less_colored[COLOR as usize] = 1;
-    CostOption { applies: permanent_spells_of_color_you_cast::<COLOR>, cost: Cost::pay_life(2), change: CostDelta { less_colored, ..CostDelta::NONE } }
+    CostOption { applies: permanent_spells_of_color_you_cast::<COLOR>, cost: Cost::pay_life(2), change: CostDelta { less_colored, ..CostDelta::NONE }, any_number: None }
 }
 
 /// "Colorless spells you cast cost {`N`} less to cast" (CR 601.2f, 118.7a, 105.2c): a spell of the source's controller with no color as it

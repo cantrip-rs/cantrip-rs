@@ -796,9 +796,7 @@ pub(super) fn announce_cast_option(cx: &mut Cx, player: PlayerId, spell: ObjectI
         }
     }
     if optional.repeatable {
-        // CR 702.56a: a cost paid any number of times is announced as a number, as a multikicker's is.
-        let most = repeatable_payments(optional.cost.mana);
-        return announce_repeated(cx, player, spell, optional.cost.mana, most);
+        return announce_any_number(cx, player, spell, optional.cost.mana);
     }
     let payable = can_pay_other(cx, spell, player, &optional.cost);
     Ok(u32::from(ask_optional(cx, player, spell, card, cx.card(card).labels.len(), payable)?))
@@ -816,9 +814,10 @@ fn repeatable_payments(one: ManaCost) -> u32 {
     u32::MAX / (2 * MAX_ABILITIES as u32) / largest.max(1)
 }
 
-/// How many times a cost that may be paid any number of times is paid (CR 702.56a), announced before any target as a
+/// How many times a cost of mana that may be paid any number of times is paid (CR 702.56a, 601.2b), announced before any target as a
 /// multikicker's count is, the total growing by one payment as the count does.
-fn announce_repeated(cx: &mut Cx, player: PlayerId, spell: ObjectId, one: ManaCost, most: u32) -> R<u32> {
+pub(super) fn announce_any_number(cx: &mut Cx, player: PlayerId, spell: ObjectId, one: ManaCost) -> R<u32> {
+    let most = repeatable_payments(one);
     if most == 0 {
         return Ok(0);
     }
