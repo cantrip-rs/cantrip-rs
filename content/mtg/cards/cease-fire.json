@@ -1,0 +1,6 @@
+{
+  "name": "Cease-Fire",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Target player can't cast creature spells this turn.\nDraw a card."
+}

@@ -1,0 +1,39 @@
+# Cease-Fire at Bot2 in response to its Memnite: the Memnite is already cast and resolves. After that Bot2 can't cast
+# Ornithopter this turn, but it can cast Mox Jet, which is no creature spell. Bot1 draws the card. Library 13, 12 after it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Cease-Fire
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Jet
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cease-Fire.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite; Mox Jet
+Bot1.Library.Count = 12
