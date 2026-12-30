@@ -1,0 +1,37 @@
+# Traverse the Ulvenwald with three card types among cards in the graveyard (artifact Black Lotus, instant Entomb, land Forest):
+# delirium is off, so only a basic land may be found. Memnite, a creature card in the library, is refused, and Forest is taken
+# and revealed.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Entomb
+Traverse the Ulvenwald
+Forest
+Forest
+Forest
+Memnite
+Forest x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb#1.Cast
+Bot1.Search(Forest)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Forest)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Traverse the Ulvenwald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite)
+Bot1.Search(Forest)
+? Bot1.Revealed = Forest
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest
+Bot1.Revealed = Forest
