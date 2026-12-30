@@ -1,0 +1,66 @@
+# Bot2 returns Firdoch Core to its hand in response. Orim's Thunder still resolves, since Giant Spider is a legal
+# target, but it has no information about "that permanent" and deals no damage (the ruling, CR 608.2b).
+
+[Variant]
+Bot2: hand 10; maximum 10
+
+[Bot1 Deck]
+Orim's Thunder
+Gleemox x4
+Island x20
+
+[Bot2 Deck]
+Firdoch Core
+Giant Spider
+Boomerang
+Gleemox x7
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Firdoch Core.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Orim's Thunder.Cast(Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Firdoch Core)
+Bot1.Target(Bot2.Battlefield.Giant Spider)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Boomerang.Cast(Bot2.Battlefield.Firdoch Core)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Firdoch Core = (absent)
+Bot2.Battlefield.Giant Spider.Damage = 0
+Bot1.Graveyard = Orim's Thunder

@@ -1,0 +1,97 @@
+# The first Orim's Thunder can't destroy the indestructible Darksteel Ingot but still deals 3 damage to Giant Spider.
+# Bot2 returns the second one's creature target to its hand: Bonesplitter is still a legal target and is destroyed (CR
+# 608.2b).
+
+[Variant]
+Bot1: hand 10; maximum 10
+Bot2: hand 15; maximum 15
+
+[Bot1 Deck]
+Orim's Thunder
+Orim's Thunder
+Gleemox x8
+Island x20
+
+[Bot2 Deck]
+Darksteel Ingot
+Giant Spider
+Grizzly Bears
+Bonesplitter
+Unsummon
+Gleemox x10
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Darksteel Ingot.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#9.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#10.Activate(Color: Green)
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Orim's Thunder.Cast(Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Darksteel Ingot)
+Bot1.Target(Bot2.Battlefield.Giant Spider)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Darksteel Ingot.ManaValue = 3
+? Bot2.Battlefield.Giant Spider.Damage = 3
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Orim's Thunder.Cast(Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Bonesplitter)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Bonesplitter; Unsummon
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Giant Spider.Damage = 3
