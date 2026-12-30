@@ -1,0 +1,46 @@
+# "Its controller mills cards equal to that creature's power": the mill doesn't depend on the destruction. Bot2 regenerates River Boa
+# in response, so it stays on the battlefield, tapped, and Bot2 mills two cards, its power.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Grisly Spectacle
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Emerald
+River Boa
+Island x4
+Plains
+Swamp
+Island x6
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Hand.River Boa.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grisly Spectacle.Cast(Bot2.Battlefield.River Boa)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Battlefield.River Boa.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.River Boa.Tapped = true
+Bot2.Graveyard = Swamp; Plains

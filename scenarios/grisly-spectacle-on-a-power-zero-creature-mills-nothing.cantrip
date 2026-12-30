@@ -1,0 +1,47 @@
+# Doorkeeper has power 0, so its controller mills no cards when Grisly Spectacle destroys it (CR 701.8, 701.17a). Bot2 casts
+# Doorkeeper on turn 4 with two Islands; Bot2 draws on turns 2, 4 and 6, leaving 11 cards in its library.
+
+[Bot1 Deck]
+Grisly Spectacle
+Swamp x20
+
+[Bot2 Deck]
+Doorkeeper
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Doorkeeper.Cast
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Grisly Spectacle.Cast(Bot2.Battlefield.Doorkeeper)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Doorkeeper
+Bot2.Library.Count = 11
