@@ -1,0 +1,48 @@
+# Bot1 searches only its graveyard and takes The Ninth Doctor. The Tenth Doctor in its library isn't offered, and the
+# library, which wasn't searched, isn't shuffled.
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Bot1 Deck]
+The Five Doctors
+Entomb
+Gleemox x7
+The Ninth Doctor
+The Tenth Doctor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(The Ninth Doctor)
+? Bot1.Shuffles = 1
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Hand.The Five Doctors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Choose(Entomb)
+Bot1.Choose(The Ninth Doctor)
+
+[Expect]
+Turn = 1
+Bot1.Hand = The Ninth Doctor
+Bot1.Shuffles = 1
