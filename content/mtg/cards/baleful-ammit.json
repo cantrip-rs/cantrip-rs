@@ -1,0 +1,11 @@
+{
+  "name": "Baleful Ammit",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Crocodile Demon",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Lifelink\nWhen this creature enters, put a -1/-1 counter on target creature you control.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
