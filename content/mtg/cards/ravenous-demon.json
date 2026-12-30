@@ -1,0 +1,22 @@
+{
+  "name": "Ravenous Demon",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Sacrifice a Human: Transform this creature. Activate only as a sorcery.",
+  "backFace": {
+    "name": "Archdemon of Greed",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Demon",
+    "power": 9,
+    "toughness": 9,
+    "oracleText": "Flying, trample\nAt the beginning of your upkeep, sacrifice a Human. If you can't, tap this creature and it deals 9 damage to you.",
+    "keywords": [
+      "Flying",
+      "Trample"
+    ]
+  }
+}

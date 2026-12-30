@@ -1,0 +1,56 @@
+# Archdemon of Greed: with a Human to sacrifice at upkeep, the trigger sacrifices it and the Archdemon is not tapped, no damage is dealt.
+# Bot1 transforms the Demon on turn 5 by sacrificing the first Elite Vanguard, then casts the second one (drawn on turn 3). At turn-7
+# upkeep that Vanguard is the only Human and is sacrificed; Bot1 stays at 20 life and the Archdemon stays untapped.
+
+[Bot1 Deck]
+Swamp
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Elite Vanguard
+Ravenous Demon
+Elite Vanguard
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ravenous Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ravenous Demon.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Elite Vanguard = (absent)
+Bot1.Battlefield.Archdemon of Greed.Tapped = false
+Bot1.Battlefield.Archdemon of Greed.Power = 9

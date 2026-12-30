@@ -1,0 +1,53 @@
+# Archdemon of Greed: "At the beginning of your upkeep, sacrifice a Human. If you can't, tap this creature and it deals 9 damage to you."
+# Bot1 transforms the Demon on turn 5 by sacrificing its only Human (Elite Vanguard); the second Vanguard is never cast, so at turn-7
+# upkeep Bot1 controls no Human. The Archdemon taps and deals 9 damage to Bot1: 20 life goes to 11.
+
+[Bot1 Deck]
+Swamp
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Elite Vanguard
+Ravenous Demon
+Elite Vanguard
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ravenous Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ravenous Demon.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 11
+Bot1.Battlefield.Archdemon of Greed.Tapped = true
+Bot1.Battlefield.Archdemon of Greed.Power = 9
