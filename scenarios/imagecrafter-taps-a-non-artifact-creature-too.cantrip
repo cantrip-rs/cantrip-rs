@@ -1,0 +1,44 @@
+# Imagecrafter's tap ability targets any creature, not only an artifact creature: on turn 5 it taps to make Bot1's Savannah Lions (a white
+# Cat, not an artifact) an Elf until end of turn (CR 115.1, 611.2a). The Lions is a Cat again on turn 6.
+
+[Bot1 Deck]
+Island
+Imagecrafter
+Plains
+Savannah Lions
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Imagecrafter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Imagecrafter.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Subtypes = Elf
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.Subtypes = Cat
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Subtypes = Cat
+Bot1.Battlefield.Imagecrafter.Tapped = true

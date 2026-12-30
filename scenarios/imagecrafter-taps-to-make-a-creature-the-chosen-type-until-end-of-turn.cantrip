@@ -1,0 +1,35 @@
+# Imagecrafter refuses a land as its target, then taps to make Bot2's Memnite an Elf until end of turn (CR 115.1, 611.2a):
+# the type is asked as the ability resolves, Wall is refused, and the Memnite is a Construct again on the next turn.
+
+[Bot1 Deck]
+Island
+Imagecrafter
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Imagecrafter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Imagecrafter.Activate(Bot1.Battlefield.Island)
+Bot1.Battlefield.Imagecrafter.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Modes(Wall)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Subtypes = Elf
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Subtypes = Construct
+
+[Expect]
+Bot1.Battlefield.Imagecrafter.Tapped = true
+Bot2.Battlefield.Memnite.Subtypes = Construct
