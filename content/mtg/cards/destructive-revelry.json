@@ -1,0 +1,6 @@
+{
+  "name": "Destructive Revelry",
+  "manaCost": "{R}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment. Destructive Revelry deals 2 damage to that permanent's controller."
+}
