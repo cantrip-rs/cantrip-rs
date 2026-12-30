@@ -263,6 +263,18 @@ fn excess_damage_sums_a_simultaneous_event_and_preserves_predamage_loyalty() {
         assert_eq!(recorded(&g), [(Target::Object(ids[2]), 3, excess), (Target::Object(ids[2]), 4, excess)]);
     }
 }
+/// All records of an event but its first say they are together with the one before (CR 120.2), so two sources' damage at once is told from
+/// the same excess dealt by one and then by the other, whether or not another recipient's record stands between.
+#[test]
+fn damage_dealt_together_is_told_from_damage_dealt_right_after_it() {
+    let (mut g, ids) = game(&[&BEAR, &BEAR, &BEAR]);
+    let (a, b, hurt) = (ids[0], ids[1], ids[2]);
+    ops::damage_together(&mut cx(&mut g), &[(a, Target::Object(hurt), 2), (a, Target::Player(YOU), 1), (b, Target::Object(hurt), 3)]);
+    hit(&mut g, a, hurt, 1);
+    hit(&mut g, b, hurt, 1);
+    let dealt: Vec<_> = g.log.iter().filter_map(|r| DamageDealt::of(&r.event)).map(|d| (d.source, d.recipient_excess, d.together)).collect();
+    assert_eq!(dealt, [(a, 1, false), (a, 0, true), (b, 1, true), (a, 1, false), (b, 1, false)]);
+}
 #[test]
 fn excess_damage_uses_toughness_before_simultaneous_infect_counters() {
     let (mut g, ids) = game(&[&INFECT, &BEAR, &BEAR]);

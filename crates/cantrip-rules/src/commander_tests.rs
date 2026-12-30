@@ -55,6 +55,7 @@ fn commander_damage_counts_only_actual_combat_damage_by_that_commander() {
         controller: YOU,
         recipient_excess: 0,
         known,
+        together: false,
     };
     for (serial, event) in [damage(12, true), damage(50, false), damage(9, true)].into_iter().enumerate() {
         game.log.push(Record { serial: serial as u32, turn: 1, step: Step::CombatDamage, active: YOU, cause: Cause::Turn, event });
@@ -201,7 +202,7 @@ fn commander_identity_under_a_merged_top_is_snapshotted_for_damage_and_component
     game.log.push(Record {
         serial: 0, turn: 1, step: Step::CombatDamage, active: YOU, cause: Cause::Turn,
         event: Event::Damage { source: permanent, target: Target::Player(THEM), amount: 10,
-            kind: DamageKind::new(true, ColorSet::NONE), controller: YOU, recipient_excess: 0, known: before_index },
+            kind: DamageKind::new(true, ColorSet::NONE), controller: YOU, recipient_excess: 0, known: before_index, together: false },
     });
     let merge = cantrip_state::Merge {
         own_face: card,
@@ -221,7 +222,7 @@ fn commander_identity_under_a_merged_top_is_snapshotted_for_damage_and_component
     game.log.push(Record {
         serial: 1, turn: 1, step: Step::CombatDamage, active: YOU, cause: Cause::Turn,
         event: Event::Damage { source: permanent, target: Target::Player(THEM), amount: 5,
-            kind: DamageKind::new(true, ColorSet::NONE), controller: YOU, recipient_excess: 0, known: after_index },
+            kind: DamageKind::new(true, ColorSet::NONE), controller: YOU, recipient_excess: 0, known: after_index, together: false },
     });
     assert_eq!(game.commander_damage(commander, THEM), 5, "damage before the component became a commander does not count retroactively");
 }

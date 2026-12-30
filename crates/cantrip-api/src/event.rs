@@ -296,6 +296,10 @@ pub enum Event {
         /// "a creature that, at the time it dealt that damage, was an Assassin creature" (freerunning, CR 702.173a) asks
         /// what it was then, whatever it has become or wherever it has gone since.
         known: u32,
+        /// In one simultaneous damage event with the `Damage` before it in the history (CR 120.2, 510.2), as `Attached` says
+        /// it: the records from one that isn't up to the next one that isn't are one event's, so "the excess damage it was dealt
+        /// this turn" adds `recipient_excess` once for each event, however its sources and amounts repeat.
+        together: bool,
     },
     /// Damage that would have been dealt was prevented (CR 615.6, 615.13): `amount` of what `source` would have dealt to
     /// `target`, by the prevention effect of `by` - the permanent whose static ability it is, the source of a resolved

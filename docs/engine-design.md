@@ -1967,7 +1967,8 @@ Excess uses the greatest amount among its creature, planeswalker and battle type
 source with deathtouch, combat or noncombat, is excess (CR 120.4a). The batch finishes this calculation over all its sources before damage triggers are collected,
 including combat damage. All simultaneous recipients are read before any damage is dealt; when replacement
 effects are active on the current battlefield, all battlefield objects are read to cover redirected recipients. Each `Event::Damage::recipient_excess` repeats the recipient's total for that simultaneous
-event; it is never summed across source records or attributed to one source. Violent Echoes uses the direct result;
+event; it is never summed across source records or attributed to one source. `Event::Damage::together` says that a record is of one
+event with the one before it, so the excess of a whole turn is one amount for each event (Overclocked Electromancer). Violent Echoes uses the direct result;
 Toralf and Aegar can ask the event history without reconstructing pre-damage characteristics from later state.
 
 ### Preventing damage

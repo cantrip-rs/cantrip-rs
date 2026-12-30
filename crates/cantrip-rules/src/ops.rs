@@ -6854,7 +6854,8 @@ impl DamageBatch {
         self.apply_results(cx, results, events, damage_count, start);
     }
 
-    /// The damage events made final (CR 120.4b), each with its recipient's excess across the whole event (CR 120.10), and the
+    /// The damage events made final (CR 120.4b), each with its recipient's excess across the whole event (CR 120.10) and, on all
+    /// but the first, that it was dealt together with the one before it, and the
     /// gains of the prevention effects that gain the damage they prevented - a result of the event even where they prevented
     /// all of it (CR 120.4's Awe Strike example). None where the event has neither: nothing more to do. What was prevented is
     /// announced here, all of the event's at once (CR 615.13), before what is dealt.
@@ -6864,9 +6865,13 @@ impl DamageBatch {
         if events.is_empty() && prevention_gains.is_empty() {
             return None;
         }
+        let mut first = true;
         for event in events.iter_mut() {
-            if let Event::Damage { target: Target::Object(id), recipient_excess, .. } = event {
-                *recipient_excess = self.dealt.iter().find(|r| r.object == *id).map_or(0, DamageRecipient::excess);
+            if let Event::Damage { target, recipient_excess, together, .. } = event {
+                *together = !std::mem::take(&mut first);
+                if let Target::Object(id) = target {
+                    *recipient_excess = self.dealt.iter().find(|r| r.object == *id).map_or(0, DamageRecipient::excess);
+                }
             }
         }
         Some(prevention_gains)
@@ -7010,7 +7015,7 @@ fn apply_damage_with(cx: &mut Cx, event: DamageEvent, view: Option<DamageView>, 
                 });
             }
             lifelink(source, source_controller, &source_chars, amount, batch);
-            Some(Event::Damage { source, target, amount, kind: DamageKind::new(combat, source_chars.colors), controller: source_controller, recipient_excess: 0, known })
+            Some(Event::Damage { source, target, amount, kind: DamageKind::new(combat, source_chars.colors), controller: source_controller, recipient_excess: 0, known, together: false })
         }
         Target::Object(id) => {
             if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
@@ -7058,7 +7063,7 @@ fn apply_damage_with(cx: &mut Cx, event: DamageEvent, view: Option<DamageView>, 
             lifelink(source, source_controller, &source_chars, amount, batch);
             // What the recipient was as it was dealt the damage (CR 120.3d-e): "deals damage to a creature" asks it later.
             let kind = DamageKind::new(combat, source_chars.colors).to_creature(target_chars.is(CardType::Creature));
-            Some(Event::Damage { source, target, amount, kind, controller: source_controller, recipient_excess: 0, known })
+            Some(Event::Damage { source, target, amount, kind, controller: source_controller, recipient_excess: 0, known, together: false })
         }
     }
 }

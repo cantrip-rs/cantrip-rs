@@ -183,14 +183,16 @@ pub struct DamageDealt {
     /// The excess damage the recipient was dealt by every source of the same simultaneous event together (CR 120.10,
     /// `Event::Damage::recipient_excess`): the recipient's, never this source's alone.
     pub recipient_excess: u32,
+    /// Whether it was dealt in one event with the damage before it in the history (`Event::Damage::together`).
+    pub together: bool,
 }
 
 impl DamageDealt {
     /// The damage an `Event::Damage` is; None for any other event.
     pub fn of(event: &Event) -> Option<DamageDealt> {
         match *event {
-            Event::Damage { source, target, amount, kind, controller, known, recipient_excess } => {
-                Some(DamageDealt { source, target, amount, combat: kind.is_combat(), controller, known, recipient_excess })
+            Event::Damage { source, target, amount, kind, controller, known, recipient_excess, together } => {
+                Some(DamageDealt { source, target, amount, combat: kind.is_combat(), controller, known, recipient_excess, together })
             }
             _ => None,
         }

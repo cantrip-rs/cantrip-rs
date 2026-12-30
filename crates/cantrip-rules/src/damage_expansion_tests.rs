@@ -1914,7 +1914,7 @@ fn exact_damage_threshold_uses_the_matched_batch_sum() {
         let watcher = put(&mut g, &THRESHOLD_PROBE, YOU);
         let damage = |amount| Event::Damage {
             source, target: Target::Player(THEM), amount, kind: DamageKind::new(false, ColorSet::of(Color::Red)),
-            controller: YOU, recipient_excess: 0, known: u32::MAX,
+            controller: YOU, recipient_excess: 0, known: u32::MAX, together: false,
         };
         cx(&mut g, source).emit_batch(&[damage(amounts[0]), damage(amounts[1])], None);
         let seen: Vec<_> = g.state.triggers.iter().filter(|t| t.source == watcher).map(|t| t.event_amount).collect();
@@ -1945,7 +1945,7 @@ fn a_dealt_damage_condition_sums_simultaneous_sources_and_a_source_deals_conditi
         let hurt = put(&mut g, probe, YOU);
         let damage = |source, amount| Event::Damage {
             source, target: Target::Object(hurt), amount, kind: DamageKind::new(true, ColorSet::of(Color::Red)),
-            controller: YOU, recipient_excess: 0, known: u32::MAX,
+            controller: YOU, recipient_excess: 0, known: u32::MAX, together: false,
         };
         cx(&mut g, first).emit_batch(&[damage(first, 1), damage(second, 2)], None);
         let seen: Vec<_> = g.state.triggers.iter().filter(|t| t.source == hurt).map(|t| t.event_amount).collect();
@@ -1973,7 +1973,7 @@ fn enchanted_damage_trigger_keeps_legacy_and_exact_amounts() {
         let aura = put(&mut g, &ENCHANTED_DAMAGE_PROBE, YOU);
         g.state.update_obj(aura, |o| o.attached_to = Some(bear));
         let event = Event::Damage { source, target: Target::Object(bear), amount,
-            kind: DamageKind::new(false, ColorSet::of(Color::Red)), controller: YOU, recipient_excess: 0, known: u32::MAX };
+            kind: DamageKind::new(false, ColorSet::of(Color::Red)), controller: YOU, recipient_excess: 0, known: u32::MAX, together: false };
         cx(&mut g, source).emit_batch(&[event], None);
         let trigger = g.state.triggers.iter().find(|t| t.source == aura).expect("enchanted damage triggered");
         assert_eq!(trigger.event_amount, Some(amount));
@@ -1998,9 +1998,9 @@ fn shared_damage_matchers_preserve_legacy_payload_and_exact_channel() {
     g.state.update_obj(equipment, |o| o.attached_to = Some(source));
     for amount in [7_u32, u32::MAX] {
         let combat = Event::Damage { source, target: Target::Player(THEM), amount,
-            kind: DamageKind::new(true, ColorSet::of(Color::Red)), controller: YOU, recipient_excess: 0, known: u32::MAX };
+            kind: DamageKind::new(true, ColorSet::of(Color::Red)), controller: YOU, recipient_excess: 0, known: u32::MAX, together: false };
         let hurt = Event::Damage { source, target: Target::Object(source), amount,
-            kind: DamageKind::new(true, ColorSet::of(Color::Red)), controller: YOU, recipient_excess: 0, known: u32::MAX };
+            kind: DamageKind::new(true, ColorSet::of(Color::Red)), controller: YOU, recipient_excess: 0, known: u32::MAX, together: false };
         let view = cx(&mut g, source);
         let expected = amount;
         let fired = this_dealt_damage.fires(&view, &view.ability_asker(source, YOU, 0), &hurt).unwrap();
@@ -2024,7 +2024,7 @@ fn printed_metropolis_reformer_gains_life_from_large_damage() {
         let creature = put(&mut g, reformer, YOU);
         let source = creature;
         let event = Event::Damage { source, target: Target::Object(creature), amount,
-            kind: DamageKind::new(false, ColorSet::NONE), controller: YOU, recipient_excess: 0, known: u32::MAX };
+            kind: DamageKind::new(false, ColorSet::NONE), controller: YOU, recipient_excess: 0, known: u32::MAX, together: false };
         cx(&mut g, source).emit_batch(&[event], None);
         let trigger = *g.state.triggers.iter().find(|t| t.source == creature).unwrap();
         assert_eq!(trigger.event_amount, Some(amount));
