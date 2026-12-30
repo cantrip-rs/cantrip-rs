@@ -1,0 +1,71 @@
+# Tooth Collector with four card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune; creature: Ornithopter;
+# land: a discarded Island). Bot1's Wheel of Fortune makes Bot2 discard its opening hand and draw seven Memnites, so Bot2's Ornithopter
+# is its fifteenth deck card, drawn on T2. Bot2 has a Memnite (cast on T2), then a Memnite and an Ornithopter (0/2) on T4. Tooth Collector's enters
+# trigger (T5) kills the first Memnite. The delirium trigger at Bot2's upkeep (T6) gives the Ornithopter -1/-1 until end of turn, so
+# it is -1/1 during that turn (the second Memnite is untouched). Bot1 is refused its own Tooth Collector at each prompt.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Swamp
+Island
+Island
+Island
+Mountain
+Tooth Collector
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite x14
+Ornithopter
+Memnite x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tooth Collector.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Tooth Collector)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Tooth Collector)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Tooth Collector.Power = 3
