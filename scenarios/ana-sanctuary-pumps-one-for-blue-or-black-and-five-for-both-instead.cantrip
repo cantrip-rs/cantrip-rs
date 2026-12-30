@@ -1,0 +1,58 @@
+# Ana Sanctuary: at your upkeep, if you control a blue or black permanent, target creature gets +1/+1 until end of turn;
+# with both a blue and a black one, +5/+5 instead. Turn 3: Bot1 controls a blue creature only (Bot2's black one doesn't
+# count): +1/+1 on its Memnite. Turn 5: a blue-black creature alone is both: +5/+5, not +6/+6.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ana Sanctuary
+Memnite
+Merfolk of the Pearl Trident
+Black Lotus
+Black Lotus
+Baleful Strix
+Forest x15
+
+[Bot2 Deck]
+Black Lotus
+Typhoid Rats
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Ana Sanctuary.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Typhoid Rats.Cast
+[T3 Bot1.Upkeep]
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Baleful Strix.Cast
+[T5 Bot1.Upkeep]
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 6
+? Bot1.Battlefield.Memnite.Toughness = 6
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 6
