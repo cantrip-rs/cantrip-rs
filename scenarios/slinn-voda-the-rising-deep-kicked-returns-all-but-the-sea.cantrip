@@ -1,0 +1,56 @@
+# Slinn Voda, the Rising Deep, kicked ({6}{U}{U} and {1}{U}): as it enters every creature but Merfolk, Krakens, Leviathans, Octopuses and Serpents returns to its owner's hand at
+# once: both Memnites go, while Slinn Voda, a Merfolk, a Serpent, an Octopus and Bot2's Kraken stay.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Slinn Voda, the Rising Deep
+Memnite
+Manta Riders
+Sandbar Serpent
+Cephalid Looter
+Gleemox
+Gleemox
+Island x16
+
+[Bot2 Deck]
+Memnite
+Kraken Hatchling
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Kraken Hatchling)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Manta Riders.Cast(Ability: Without paying)
+Bot1.Hand.Sandbar Serpent.Cast(Ability: Without paying)
+Bot1.Hand.Cephalid Looter.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Slinn Voda, the Rising Deep.Cast(Kicked: 1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Cephalid Looter; Gleemox; Gleemox; Manta Riders; Omniscience; Sandbar Serpent; Slinn Voda, the Rising Deep
+Bot2.Battlefield = Kraken Hatchling
+Bot1.Hand.Memnite.Power = 1
+Bot2.Hand.Memnite.Power = 1
