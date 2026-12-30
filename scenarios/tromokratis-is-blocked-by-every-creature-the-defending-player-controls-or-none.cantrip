@@ -1,0 +1,78 @@
+# Tromokratis, 8/8, attacks Bot3, who has Memnite and Ornithopter: one of them alone can't block it, both can. Bot2's creatures don't count. It has hexproof until it
+# attacks: Bot2 can't target it in the main phase and can while it attacks.
+
+[Bot1 Deck]
+Gleemox x6
+Tromokratis
+Gleemox
+Island x12
+
+[Bot2 Deck]
+Memnite
+Gleemox
+Shock
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tromokratis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Shock.Cast(Tromokratis)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Tromokratis > Bot3)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Tromokratis)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot3.Block(Memnite > Tromokratis)
+! Bot3.Block(Ornithopter > Tromokratis)
+Bot3.Block(Memnite > Tromokratis; Ornithopter > Tromokratis)
+Bot1.AssignDamage(Tromokratis > Memnite: 1; Tromokratis > Ornithopter: 7)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot3.Life = 20
+Bot3.Graveyard = Ornithopter; Memnite
+Bot1.Battlefield.Tromokratis.Damage = 3
