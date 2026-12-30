@@ -1,16 +1,9 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects;
 use cantrip_mechanics::history::creatures_attacked_with;
-use cantrip_mechanics::replacements::tokens_under_your_control;
+use cantrip_mechanics::replacements::creature_tokens_under_your_control;
 use cantrip_mechanics::triggers::THIS_DIES;
 use cantrip_oracle as oracle;
-
-/// "If one or more creature tokens would be created under your control" (CR 111.1, 614.1a): tokens that are yours and, as they
-/// would be created, creatures (a copy exception that makes one a creature counts, CR 707.9b). `tokens_under_your_control`,
-/// narrowed to creatures.
-fn creature_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
-    tokens_under_your_control(q, asker, proposal) && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Creature))
-}
 
 /// "... three times that many of those tokens are created instead." Whatever the creation says of the tokens (tapped and
 /// attacking, counters) holds for all of them (the ruling).

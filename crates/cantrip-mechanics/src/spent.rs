@@ -87,6 +87,19 @@ pub fn five_or_more_mana_spent_on_the_spell(q: &dyn Query, item: &StackItem) -> 
     matches!(item.subject, Target::Object(spell) if q.obj(spell).spent.total() >= 5)
 }
 
+/// "Whenever an opponent casts a spell, if no mana was spent to cast it" (CR 603.2, 603.4, 601.2h), about the spell: mana spent on
+/// any of its costs counts, an additional or alternative cost's too, and a spell copied onto the stack was not cast. What was
+/// spent is settled as the spell is cast, so the "if" is asked here once. Boromir, Warden of the Tower and Lavinia, Azorius
+/// Renegade print it.
+pub fn an_opponent_casts_a_spell_without_spending_mana(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::SpellCast { spell, player, .. } if q.state().opponents(me.controller).any(|o| o == player) && q.obj(spell).spent.total() == 0 => {
+            Fired::about(Target::Object(spell))
+        }
+        _ => None,
+    }
+}
+
 /// "The amount of mana spent to cast [the spell] was less than its mana value" (CR 601.2h, 202.3): all of the payment, additional
 /// costs too, against the mana value with X as chosen (CR 202.3e), so a spell cast for an alternative cost, with a cost reduction
 /// or for free has had less spent than its value; a copy was not cast and has had nothing spent (CR 707.10). Read from the spell's own

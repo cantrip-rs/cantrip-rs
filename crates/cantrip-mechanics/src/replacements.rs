@@ -108,6 +108,14 @@ pub fn artifact_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Artifact))
 }
 
+/// "If one or more creature tokens would be created under your control" (CR 111.1, 614.1a): tokens that are yours and, as they
+/// would be created, creatures (a copy exception that makes one a creature counts, CR 707.9b). `tokens_under_your_control`,
+/// narrowed to creatures. Ojer Taq, Deepest Foundation and Queen Allenal of Ruadach print it.
+pub fn creature_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    tokens_under_your_control(q, asker, proposal)
+        && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Creature))
+}
+
 /// "If you would create one or more [subtype] tokens" (CR 111.2, 614.1a): tokens under your control that would have `subtype`, an artifact
 /// type, as created - a copy that has it counts (CR 707.2). For Food, Bilbo, Fellow Conspirator; for Treasures, the condition below.
 pub fn subtype_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal, subtype: Subtype) -> bool {
