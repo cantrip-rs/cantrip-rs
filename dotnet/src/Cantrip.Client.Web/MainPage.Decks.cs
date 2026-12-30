@@ -945,9 +945,11 @@ public sealed partial class MainPage
     private List<CatalogCard> SearchResults()
     {
         HashSet<ColorView>? identity = null;
+        List<CatalogCard> commanders = [];
         if (_editingFormat.IsCommander && _arrangement is { Command.Count: > 0 } arrangement)
         {
-            identity = DeckRules.IdentityOf(arrangement.Command.Select(place => _catalogByName.GetValueOrDefault(_editorCards[place].Name)).OfType<CatalogCard>());
+            commanders = [.. arrangement.Command.Select(place => _catalogByName.GetValueOrDefault(_editorCards[place].Name)).OfType<CatalogCard>()];
+            identity = DeckRules.IdentityOf(commanders);
         }
 
         string[] words = _searchText.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -959,7 +961,7 @@ public sealed partial class MainPage
         IEnumerable<CatalogCard> found = _catalogCards.Where(card =>
         {
             ObjectView face = card.Card;
-            if (!DeckRules.Fits(card, _editingFormat, identity))
+            if (!DeckRules.Fits(card, _editingFormat, identity, commanders))
             {
                 return false;
             }

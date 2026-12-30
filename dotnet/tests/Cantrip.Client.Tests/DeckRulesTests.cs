@@ -217,6 +217,43 @@ public sealed class DeckRulesTests
     }
 
     [Fact]
+    public void A_commander_that_says_so_lets_in_cards_of_any_color_identity_and_any_basic_land()
+    {
+        CatalogCard maular = Card("Maular", legendary: true, identity: [ColorView.Green],
+            text: "Rulebreaker — A deck with this commander can have creature cards with mana value 7 or greater of any color identity and any basic land cards.");
+        CatalogCard seven = Card("Big Red", identity: [ColorView.Red]);
+        seven.Card.ManaValue = 7;
+        CatalogCard six = Card("Red Six", identity: [ColorView.Red]);
+        six.Card.ManaValue = 6;
+        CatalogCard mountain = Card("Mountain", CardTypeView.Land, basic: true, identity: [ColorView.Red]);
+        Dictionary<string, CatalogCard> cards = Catalog(maular, seven, six, mountain, Bolt);
+
+        IReadOnlyList<string> problems = DeckRules.Problems(
+            Deck("commander", [new("Big Red", 1), new("Red Six", 1), new("Lightning Bolt", 1), new("Mountain", 96)], commanders: [new("Maular", 1)]), cards);
+
+        Assert.Equal(
+            ["Lightning Bolt is outside the commander's color identity.", "Red Six is outside the commander's color identity."],
+            problems.Where(problem => problem.Contains("color identity", StringComparison.Ordinal)));
+        HashSet<ColorView> identity = DeckRules.IdentityOf([maular]);
+        DeckFormat commander = DeckFormat.Find("commander")!;
+        Assert.True(DeckRules.Fits(seven, commander, identity, [maular]));
+        Assert.False(DeckRules.Fits(six, commander, identity, [maular]));
+        Assert.False(DeckRules.Fits(seven, commander, identity));
+        // Of two commanders, the one that says so is enough, whichever it is.
+        Assert.True(DeckRules.Fits(seven, commander, identity, [Omnath, maular]));
+        Assert.False(DeckRules.Fits(six, commander, identity, [Omnath, maular]));
+        Assert.False(DeckRules.Fits(seven, commander, identity, [Omnath]));
+
+        CatalogCard planeswalker = Card("Aura Keeper", legendary: true, identity: [ColorView.White],
+            text: "Rulebreaker — A deck with this commander can have Aura cards of any color identity and any basic land cards.");
+        CatalogCard aura = Card("Red Aura", CardTypeView.Enchantment, subtypes: ["Aura"], identity: [ColorView.Red]);
+        Assert.True(DeckRules.LetsIn(planeswalker, aura));
+        Assert.True(DeckRules.LetsIn(planeswalker, mountain));
+        Assert.False(DeckRules.LetsIn(planeswalker, Bolt));
+        Assert.False(DeckRules.LetsIn(planeswalker, seven));
+    }
+
+    [Fact]
     public void A_Commander_deck_has_a_legal_commander_including_legendary_Vehicles_and_Spacecraft_with_stats()
     {
         CatalogCard planeswalker = Card("Teferi, Temporal Archmage", CardTypeView.Planeswalker, "Teferi, Temporal Archmage can be your commander.", legendary: true);

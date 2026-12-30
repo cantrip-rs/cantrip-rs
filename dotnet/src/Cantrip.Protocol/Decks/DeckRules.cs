@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using Cantrip.Protocol;
 
@@ -262,14 +263,44 @@ public static partial class DeckRules
         return card.Identity.All(identity.Contains);
     }
 
+    /// <summary>
+    /// Whether a commander's own text lets a card into its deck whatever the card's color identity (it changes CR 903.5c):
+    /// "A deck with this commander can have creature cards with mana value 7 or greater of any color identity and any basic
+    /// land cards" (Maular), "... can have Aura cards of any color identity and any basic land cards" (The Unluckiest
+    /// Planeswalker).
+    /// </summary>
+    public static bool LetsIn(CatalogCard commander, CatalogCard card)
+    {
+        ArgumentNullException.ThrowIfNull(commander);
+        ArgumentNullException.ThrowIfNull(card);
+        Match allowed = OfAnyIdentity().Match(commander.Card.OracleText);
+        if (!allowed.Success)
+        {
+            return false;
+        }
+
+        if (card.Card.Supertypes.Contains(SupertypeView.Basic) && card.Card.CardTypes.Contains(CardTypeView.Land))
+        {
+            return true;
+        }
+
+        if (allowed.Groups[1].Value == "Aura")
+        {
+            return card.Card.Subtypes.Contains("Aura", StringComparer.Ordinal);
+        }
+
+        return card.Card.CardTypes.Contains(CardTypeView.Creature)
+            && (!allowed.Groups[2].Success || card.Card.ManaValue >= int.Parse(allowed.Groups[2].Value, CultureInfo.InvariantCulture));
+    }
+
     /// <summary>Whether a card may be put in a deck of a format, by its legality there and, for Commander with its commanders chosen, by their identity.</summary>
-    public static bool Fits(CatalogCard card, DeckFormat format, IReadOnlySet<ColorView>? identity)
+    public static bool Fits(CatalogCard card, DeckFormat format, IReadOnlySet<ColorView>? identity, IReadOnlyList<CatalogCard>? commanders = null)
     {
         ArgumentNullException.ThrowIfNull(card);
         ArgumentNullException.ThrowIfNull(format);
         // Freeform and Limited hold no card to a format's legality.
         return (format.IsFreeform || format.IsLimited || Legality.Allows(card.LegalityIn(format.Key)))
-            && (!format.IsCommander || identity is null || Within(card, identity));
+            && (!format.IsCommander || identity is null || Within(card, identity) || commanders?.Any(commander => LetsIn(commander, card)) == true);
     }
 
     private static IEnumerable<string> CommanderProblems(SavedDeck deck, IReadOnlyDictionary<string, CatalogCard> cards)
@@ -308,7 +339,7 @@ public static partial class DeckRules
 
         HashSet<ColorView> identity = IdentityOf(commanders);
         foreach (string outside in deck.Main.Concat(deck.Side).Select(entry => entry.Card).Distinct(StringComparer.Ordinal)
-            .Where(name => cards.TryGetValue(name, out CatalogCard? card) && !Within(card, identity)).Order(StringComparer.Ordinal))
+            .Where(name => cards.TryGetValue(name, out CatalogCard? card) && !Within(card, identity) && !commanders.Any(commander => LetsIn(commander, card))).Order(StringComparer.Ordinal))
         {
             yield return $"{outside} is outside the commander's color identity.";
         }
@@ -377,6 +408,9 @@ public static partial class DeckRules
 
     [GeneratedRegex(@"^Partner\s*[—-]\s*(.+)$", RegexOptions.CultureInvariant)]
     private static partial Regex PartnerKind();
+
+    [GeneratedRegex(@"A deck with this commander can have (Aura|creature) cards (?:with mana value (\d+) or greater )?of any color identity and any basic land cards", RegexOptions.CultureInvariant)]
+    private static partial Regex OfAnyIdentity();
 
     [GeneratedRegex(@"^Companion\s*[—-]", RegexOptions.CultureInvariant)]
     private static partial Regex CompanionLine();
