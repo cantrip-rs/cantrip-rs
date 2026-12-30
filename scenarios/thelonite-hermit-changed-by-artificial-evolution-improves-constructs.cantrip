@@ -1,0 +1,52 @@
+# Artificial Evolution changes Saproling to Construct in Thelonite Hermit's text (CR 612.2): "All Constructs get +1/+1". Memnite, a Construct, becomes 2/2
+# and Bot2's Saproling tokens are 1/1.
+
+[Bot1 Deck]
+Gleemox x5
+Thelonite Hermit
+Artificial Evolution
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Gleemox x2
+Saproling Migration
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Saproling Migration.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Thelonite Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Saproling Token#1.Power = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Thelonite Hermit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Saproling)
+Bot1.Modes(Construct)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Battlefield.Saproling Token#1.Power = 1
