@@ -1,0 +1,58 @@
+# Taigam, Ojutai Master: Lightning Bolt cast before the attack on turn 3 has no rebound and goes to the graveyard. After the attack Shock from the hand gains it (CR 702.88a): it is exiled as
+# it resolves and cast again on turn 5's upkeep for nothing, from exile, so without rebound: the second time it goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Taigam, Ojutai Master
+Lightning Bolt
+Shock
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Taigam, Ojutai Master.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Taigam, Ojutai Master > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock
+? Bot2.Life = 12
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 10
+Bot1.Graveyard = Shock; Lightning Bolt; Show and Tell; Black Lotus

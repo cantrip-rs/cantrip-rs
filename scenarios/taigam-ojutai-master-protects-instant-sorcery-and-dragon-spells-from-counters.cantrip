@@ -1,0 +1,78 @@
+# Taigam, Ojutai Master: Bot2 Counterspells four of Bot1's spells. Shock, Lava Axe and Shivan Dragon, an instant, a sorcery and a Dragon, still resolve (CR 101.2); Goliath Sphinx is countered.
+# Bot2's own Shock is no spell "you control": Bot1's Counterspell counters it.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Taigam, Ojutai Master
+Shock
+Lava Axe
+Shivan Dragon
+Goliath Sphinx
+Counterspell
+Island x16
+
+[Bot2 Deck]
+Omniscience
+Counterspell
+Counterspell
+Counterspell
+Counterspell
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Taigam, Ojutai Master.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Shock; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Hand.Lava Axe.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Lava Axe; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+Bot1.Hand.Shivan Dragon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Shivan Dragon; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goliath Sphinx.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Goliath Sphinx; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Goliath Sphinx; Lava Axe; Shock; Show and Tell; Black Lotus
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1; Ability: Without paying)
+Bot2.Pass
+Bot1.Hand.Counterspell.Cast(Stack.Shock; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Omniscience; Taigam, Ojutai Master; Shivan Dragon
