@@ -1,0 +1,55 @@
+# Angel of Flight Alabaster: "target Spirit card from YOUR graveyard". Bot1 never casts its Dawnhart Geist, so on turn 5 its graveyard holds only
+# Black Lotus and Lightning Bolt, neither a Spirit. Bot2's Geist (killed by Bot1's Bolt on turn 3) is in Bot2's graveyard and must stay there.
+# With no legal target the upkeep trigger does nothing: Bot1's hand gets no card back and Bot2's graveyard keeps its Spirit.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Plains
+Angel of Flight Alabaster
+Dawnhart Geist
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Dawnhart Geist
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Flight Alabaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Dawnhart Geist.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Dawnhart Geist)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2

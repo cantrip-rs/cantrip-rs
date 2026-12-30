@@ -1,0 +1,67 @@
+# Angel of Flight Alabaster ({4}{W} 4/4 flier): "At the beginning of your upkeep, return target Spirit card from your graveyard to your hand."
+# Turn 1 Bot1 pays {4}{W} with Mox Pearl, Plains and Black Lotus (White). Turn 3 Bot1's Dawnhart Geist (a Spirit) Bolts Bot2's Geist, a Spirit
+# in Bot2's graveyard. Turn 4 Bot2 Bolts Bot1's Geist. On turn 5 the upkeep trigger returns Bot1's Geist to hand, and Bot2's Geist stays put.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Plains
+Angel of Flight Alabaster
+Dawnhart Geist
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Dawnhart Geist
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Flight Alabaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Dawnhart Geist.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dawnhart Geist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Dawnhart Geist)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dawnhart Geist)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Angel of Flight Alabaster.Keywords = Flying
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 3
