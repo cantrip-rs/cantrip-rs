@@ -1,0 +1,83 @@
+# Exploding Barrel: "It deals 20 damage to target creature." Ancient Adamantoise has toughness 20, so 20 damage kills it and 19 would not.
+# Bot1 casts the Adamantoise on turn 1 with five Moxes and Black Lotus (Green) for exactly {5}{G}{G}{G}. The Barrel comes down on
+# turn 3 and is tapped once (one pressure counter); on turn 5 an Island is played and the Barrel is tapped again (two counters).
+# On turn 7 the sacrifice ability costs {6} (= {8} less two counters): five Moxes and the Island pay it, and it kills the Adamantoise.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Ancient Adamantoise
+Exploding Barrel
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ancient Adamantoise.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Exploding Barrel.Cast
+Bot1.Battlefield.Exploding Barrel.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Exploding Barrel.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Exploding Barrel.Activate(Ability: #2; Bot1.Battlefield.Ancient Adamantoise)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Ancient Adamantoise = (absent)
+Bot1.Battlefield.Exploding Barrel = (absent)
+Exile = Ancient Adamantoise
+Bot1.Battlefield.Treasure Token#10.Tapped = true
