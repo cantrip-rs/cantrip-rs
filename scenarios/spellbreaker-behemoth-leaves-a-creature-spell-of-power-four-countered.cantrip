@@ -1,0 +1,64 @@
+# The under-five control with a power-four creature: Spellbreaker Behemoth is on the battlefield from turn 1, and on turn 5 Bot1 casts
+# Alpine Grizzly, a 4/2 creature spell ({2}{G}, paid with Mox Emerald, Mox Pearl and Mox Ruby). Power four is below five, so Bot2's
+# Counterspell may counter it and the Grizzly goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Forest
+Spellbreaker Behemoth
+Forest
+Alpine Grizzly
+Craw Wurm
+Forest x10
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Forest x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spellbreaker Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Alpine Grizzly)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Alpine Grizzly
+Bot1.Battlefield.Spellbreaker Behemoth.Power = 5
+Bot2.Graveyard = Counterspell

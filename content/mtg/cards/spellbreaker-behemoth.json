@@ -1,0 +1,11 @@
+{
+  "name": "Spellbreaker Behemoth",
+  "manaCost": "{1}{R}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "This spell can't be countered.\nCreature spells you control with power 5 or greater can't be countered.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
