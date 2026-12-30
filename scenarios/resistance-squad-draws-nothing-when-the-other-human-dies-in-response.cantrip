@@ -1,0 +1,48 @@
+# Resistance Squad's "if" is checked again as the ability resolves (CR 603.4). Akrasan Squire is there as the Squad enters, so
+# the ability triggers; Bot2 kills the Squire with Lightning Bolt in response, and nothing is drawn. Library 13, 12 after the
+# turn's draw.
+
+[Bot1 Deck]
+Plains
+Akrasan Squire
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Resistance Squad
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Resistance Squad.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Akrasan Squire)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Akrasan Squire
+Bot1.Library.Count = 12
