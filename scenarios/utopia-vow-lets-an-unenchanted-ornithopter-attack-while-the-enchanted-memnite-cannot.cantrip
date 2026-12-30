@@ -1,0 +1,49 @@
+# Utopia Vow on Memnite only: the Ornithopter (cast turn 1, flying 0/2) attacks Bot2 freely on turn 3 while the enchanted Memnite's attack is
+# refused in the same combat. Ornithopter has 0 power, so Bot2 stays at 20; the attack shows in the Ornithopter being tapped.
+
+[Bot1 Deck]
+Forest
+Memnite
+Ornithopter
+Utopia Vow
+Forest
+Forest
+Mountain
+Island
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Utopia Vow.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Memnite > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+? Bot1.Battlefield.Ornithopter.Tapped = true
+[T3 Bot1.Main2]
+[T3 Bot1.End]
+? Bot2.Life = 20
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Utopia Vow.AttachedTo = Memnite

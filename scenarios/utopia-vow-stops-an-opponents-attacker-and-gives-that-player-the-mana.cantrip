@@ -1,0 +1,35 @@
+# Utopia Vow on Bot2's Memnite: on turn 4 it cannot attack, though Bot2's Ornithopter can, and Bot2, its controller, can tap it for mana of any color (CR 602.2).
+
+[Bot1 Deck]
+Forest
+Forest
+Utopia Vow
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Utopia Vow.Cast(Bot2.Battlefield.Memnite)
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Main2]
+Bot2.Battlefield.Memnite.Activate(Color: Blue; Ability: any color)
+? Bot2.Mana = {U}
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Life = 20

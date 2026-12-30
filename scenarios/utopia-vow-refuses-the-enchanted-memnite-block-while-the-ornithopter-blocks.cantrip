@@ -1,0 +1,52 @@
+# Utopia Vow on Memnite: on turn 4 Bot2's Memnite attacks Bot1; the enchanted Memnite cannot block it, but the untapped Ornithopter (cast turn 1)
+# can, and blocks. Ornithopter (0/2) survives the 1 damage, Bot2's Memnite survives, and both players stay at 20.
+
+[Bot1 Deck]
+Forest
+Memnite
+Ornithopter
+Utopia Vow
+Forest
+Forest
+Mountain
+Island
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Utopia Vow.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Memnite > Memnite)
+Bot1.Block(Ornithopter > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Utopia Vow.AttachedTo = Memnite
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = true
