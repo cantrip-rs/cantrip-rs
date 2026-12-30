@@ -1,0 +1,8 @@
+{
+  "name": "Horizon Seed",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, regenerate target creature."
+}

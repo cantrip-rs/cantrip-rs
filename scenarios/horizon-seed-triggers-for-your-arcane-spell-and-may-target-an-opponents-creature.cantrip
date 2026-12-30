@@ -1,0 +1,62 @@
+# Horizon Seed's "Whenever you cast a Spirit or Arcane spell, regenerate target creature": Bot2's Hana Kami, a Spirit, gives nothing; Bot1's
+# Arcane Reach Through Mists gives the trigger, and Bot1 targets Bot2's Hana Kami. The shield saves it from Shock once (CR 701.19a), and the
+# second Shock destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Horizon Seed
+Mox Sapphire
+Reach Through Mists
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Hana Kami
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horizon Seed.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hana Kami.Cast
+? Stack.Count = 1
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reach Through Mists.Cast
+Bot1.Target(Bot2.Battlefield.Hana Kami)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Hana Kami)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hana Kami.Tapped = true
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Hana Kami)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Hana Kami = (absent)
+Bot1.Battlefield.Horizon Seed.Tapped = false
