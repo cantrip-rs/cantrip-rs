@@ -1,0 +1,86 @@
+# The Sixth Doctor: Grizzly Bears is not historic and does nothing. Isamaru, Hound of Konda is copied, the copy a token that is not legendary,
+# so both stay. The Mox Pearl after it that turn is not copied; the one of turn 3 is. Bot2's Mox Pearl never is.
+
+[Variant]
+Bot1: hand 14; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Deck]
+Gleemox x9
+The Sixth Doctor
+Grizzly Bears
+Isamaru, Hound of Konda
+Mox Pearl
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Sixth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Token = true
+? Bot1.Battlefield.Isamaru, Hound of Konda.Supertypes = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl#2 = (absent)
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Supertypes = Legendary
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Mox Pearl#3.Types = Artifact
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Power = 2
+? Bot2.Battlefield = Mox Pearl
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mox Pearl#3.Types = Artifact
+Bot1.Battlefield.Isamaru, Hound of Konda#2.Power = 2
+Bot2.Battlefield = Mox Pearl
