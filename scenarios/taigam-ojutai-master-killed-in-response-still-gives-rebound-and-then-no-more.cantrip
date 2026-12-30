@@ -1,0 +1,61 @@
+# Taigam, Ojutai Master attacked on turn 3. Bot2 kills him with Murder in response to his trigger: Shock gains rebound all the same (his ruling; CR 603.4, 608.2h), is exiled, and is cast again on turn 5.
+# Lightning Bolt, cast that turn after he has died, triggers nothing and goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Taigam, Ojutai Master
+Lightning Bolt
+Shock
+Island x16
+
+[Bot2 Deck]
+Omniscience
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Taigam, Ojutai Master.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Attack(Taigam, Ojutai Master > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Taigam, Ojutai Master; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Omniscience
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock
+? Bot2.Life = 15
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock
+? Bot2.Life = 12
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
+Exile =
