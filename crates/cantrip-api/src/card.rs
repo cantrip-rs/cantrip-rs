@@ -2276,7 +2276,9 @@ pub struct TriggeredDef {
     /// paid" ability are kept as one, so each instance of the pair offers its own cost and triggers only on its own payment
     /// (CR 702.153b, 702.78b): the cost is announced as the spell is cast, after the printed one, and paid with its other
     /// costs; the ability triggers on the `SpellCast` whose `options` has the bit of its place among the spell's abilities
-    /// that have such a cost. The core owns the trigger: `listens` and `matches` are not used.
+    /// that have such a cost. The core owns that trigger: `matches` is not used. One that doesn't listen for the cast is linked to
+    /// an ability of the permanent the spell becomes ("if you do, when this creature enters", offspring, CR 702.175a): it triggers
+    /// on what it listens for and matches, if this instance's cost was paid for the spell that became its source.
     pub cast_option: Option<OptionalCost>,
 }
 

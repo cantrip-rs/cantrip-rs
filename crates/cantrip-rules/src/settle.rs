@@ -1146,7 +1146,13 @@ fn consider(
             } else if t.attack_option.is_some() {
                 paid_to_attack(source, ability, chars.instance(nth), event)
             } else if let Some(option) = t.cast_option {
-                paid_to_cast(cx, source, &chars, nth, option, event)
+                if t.listens.intersects(EventMask::SPELL_CAST) {
+                    paid_to_cast(cx, source, &chars, nth, option, event)
+                } else if t.listens.intersects(mask) {
+                    t.fires(own, &asker(), event).filter(|_| paid_for_its_permanent(cx, source, &chars, nth))
+                } else {
+                    None
+                }
             } else if t.listens.intersects(mask) {
                 t.fires(own, &asker(), event)
             } else {
@@ -1433,7 +1439,7 @@ fn paid_to_attack(source: ObjectId, ability: AbilityRef, instance: u8, event: &E
 fn paid_to_cast(cx: &Cx, source: ObjectId, chars: &Chars, nth: usize, option: OptionalCost, event: &Event) -> Option<Fired> {
     match *event {
         Event::SpellCast { spell, options, .. } if spell == source => {
-            let place = chars.abilities().take(nth).filter(|&a| matches!(cx.cards().ability(a), AbilityDef::Triggered(t) if t.cast_option.is_some())).count();
+            let place = option_place(cx, chars, nth);
             if !options.checked_shr(place as u32).is_some_and(|o| o & 1 == 1) {
                 return None;
             }
@@ -1448,6 +1454,30 @@ fn paid_to_cast(cx: &Cx, source: ObjectId, chars: &Chars, nth: usize, option: Op
         }
         _ => None,
     }
+}
+
+/// The place among the optional costs its abilities offer of the one linked to the `nth` of `chars`' abilities
+/// (`TriggeredDef::cast_option`): its bit of the `SpellCast`'s `options`. Those linked to an ability of the permanent the spell
+/// becomes (offspring, CR 702.175a) come first, so that each has the same place on the permanent, which keeps them (CR
+/// 400.7a), whatever the spell had besides; then those that trigger on the cast.
+pub(crate) fn option_place(cx: &Cx, chars: &Chars, nth: usize) -> usize {
+    let on_cast = |a: AbilityRef| match cx.cards().ability(a) {
+        AbilityDef::Triggered(t) if t.cast_option.is_some() => Some(t.listens.intersects(EventMask::SPELL_CAST)),
+        _ => None,
+    };
+    let Some(this) = chars.abilities().nth(nth).and_then(on_cast) else { return 0 };
+    (chars.abilities().enumerate()).filter(|&(i, a)| on_cast(a).is_some_and(|other| if other == this { i < nth } else { this })).count()
+}
+
+/// Whether the optional cost linked to the `nth` ability of the permanent `source` was paid for the spell that became it (CR
+/// 607.2h, 702.175a; `TriggeredDef::cast_option`): that instance's own payment, read from the cast. Never for a permanent
+/// that was no spell, or a copy of one, which was not cast and doesn't have what the original gained (CR 707.2, 707.10).
+fn paid_for_its_permanent(cx: &Cx, source: ObjectId, chars: &Chars, nth: usize) -> bool {
+    let paid = cx.g.log.iter().rev().find_map(|r| match r.event {
+        Event::SpellCast { spell, options, .. } if cx.s().obj(spell).became == Some(source) => Some(options),
+        _ => None,
+    });
+    paid.is_some_and(|options| options.checked_shr(option_place(cx, chars, nth) as u32).is_some_and(|o| o & 1 == 1))
 }
 
 /// A Saga's chapter ability (CR 715.2b) triggers when lore counters are put on it and their number becomes at least
@@ -2485,7 +2515,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                         // still triggers from the zone it was put into.
                         && !(cx.cards().looks_back(ability, event, seen)
                             && events.iter().any(|e| matches!(e, Event::ZoneChange { new, .. } if *new == id)))
-                        && let Some(fired) = if let Some(option) = t.cast_option {
+                        && let Some(fired) = if let Some(option) = t.cast_option.filter(|_| t.listens.intersects(EventMask::SPELL_CAST)) {
                             paid_to_cast(cx, id, &chars, nth, option, event)
                         } else {
                             t.fires(own, &asker(cx.s().obj(id).controller), event)

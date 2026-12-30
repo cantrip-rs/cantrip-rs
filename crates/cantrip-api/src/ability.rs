@@ -670,6 +670,16 @@ pub const fn paid_as_it_is_cast(option: OptionalCost, effect: Effect, text: &'st
     AbilityDef::Triggered(TriggeredDef { text, listens: EventMask::SPELL_CAST, functions: ON_THE_STACK, cast_option: Some(option), effect, ..TriggeredDef::BLANK })
 }
 
+/// An optional additional cost to cast a spell and the triggered ability of the permanent it becomes linked to it (CR 601.2b,
+/// 607.2h): "You may pay an additional [`option`] as you cast this spell. If you do, when this creature enters, [`effect`]." -
+/// offspring (CR 702.175a) as a creature spell has it from another object. The core offers the cost as the spell is cast, as
+/// it does `paid_as_it_is_cast`'s, and the ability triggers as `trigger` says, only where this instance of it was paid
+/// (`TriggeredDef::cast_option`); `cantrip_mechanics::offspring` builds it.
+pub const fn paid_as_it_is_cast_for_its_permanent(option: OptionalCost, trigger: Trigger, effect: Effect, text: &'static str) -> AbilityDef {
+    AbilityDef::Triggered(TriggeredDef { text, listens: trigger.listens, matches: trigger.matches, asked: trigger.asked,
+        functions: trigger.functions, cast_option: Some(option), effect, ..TriggeredDef::BLANK })
+}
+
 /// A delayed triggered ability (CR 603.7), listed in a card's `delayed`: the effect that created it says when it
 /// triggers (`Game::delayed_trigger`), and `effect` is what it does then.
 pub const fn delayed_trigger(effect: Effect, text: &'static str) -> AbilityDef {
