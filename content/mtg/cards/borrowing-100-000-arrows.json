@@ -1,0 +1,6 @@
+{
+  "name": "Borrowing 100,000 Arrows",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card for each tapped creature target opponent controls."
+}
