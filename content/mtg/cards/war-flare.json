@@ -1,0 +1,6 @@
+{
+  "name": "War Flare",
+  "manaCost": "{2}{R}{W}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +2/+1 until end of turn. Untap those creatures."
+}
