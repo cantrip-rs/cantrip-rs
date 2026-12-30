@@ -2,7 +2,7 @@ use cantrip_api::*;
 use cantrip_mechanics::tokens;
 use cantrip_oracle as oracle;
 
-/// A 0/3 blue Crab creature token (CR 111.4, 205.3m). Hard Evidence is the only printed card that makes it.
+/// A 0/3 blue Crab creature token (CR 111.4, 205.3m). Scuttletide makes the same one.
 static CRAB: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Blue)),
     types: TypeSet::of(&[CardType::Creature]),
