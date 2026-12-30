@@ -1,0 +1,40 @@
+# "You may mill three cards. Then return a creature card from your graveyard to the battlefield.": Summon Undead, cast on turn 1
+# for five mana from four Moxen and a Swamp. Bot1 accepts the mill, which puts Grizzly Bears, an Island and an Island into its
+# graveyard, and the Bears, the only creature card there, return to the battlefield (CR 701.17a, 608.2c, 608.2d). Bot1 has 10
+# cards left in its library and 3 in its graveyard, Summon Undead among them.
+
+[Bot1 Deck]
+Summon Undead
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp
+Island
+Grizzly Bears
+Island x2
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Summon Undead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 10

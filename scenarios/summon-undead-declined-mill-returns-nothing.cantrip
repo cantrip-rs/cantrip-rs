@@ -1,0 +1,39 @@
+# "You may mill three cards": Summon Undead, cast on turn 1 for five mana from four Moxen and a Swamp, with the same deck as its
+# mill test. Bot1 declines the mill, so nothing goes to its graveyard and no creature card is there to return. Grizzly Bears stays
+# in the library, and only Summon Undead is in the graveyard (CR 701.17a, 608.2c).
+
+[Bot1 Deck]
+Summon Undead
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp
+Island
+Grizzly Bears
+Island x2
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Summon Undead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 13
