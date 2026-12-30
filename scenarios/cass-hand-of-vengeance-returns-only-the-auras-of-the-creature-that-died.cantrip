@@ -1,0 +1,56 @@
+# Memnite dies first and Bot1 returns nothing. As Ornithopter dies, Holy Strength is still in the graveyard but was attached to Memnite: only
+# Unholy Strength can be returned.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Cass, Hand of Vengeance
+Memnite
+Ornithopter
+Mox Jet
+Unholy Strength
+Holy Strength
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cass, Hand of Vengeance.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Memnite)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Cass, Hand of Vengeance)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Holy Strength)
+Bot1.Choose(Unholy Strength)
+
+[Expect]
+Bot1.Battlefield.Unholy Strength.AttachedTo = Cass, Hand of Vengeance
+Bot1.Battlefield.Cass, Hand of Vengeance.Power = 6
+Bot1.Graveyard = Ornithopter; Holy Strength; Memnite; Black Lotus
