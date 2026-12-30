@@ -1,0 +1,35 @@
+# Loyal Subordinate: with Bot1's commander still in the command zone the lieutenant's "if" is false as combat begins (CR 903.3d),
+# so no opponent loses life. Turn 1 Bot1 casts Black Lotus paid in black and then Loyal Subordinate; Bot2 stays at 40.
+
+[Format]
+Commander
+[Bot1 Commander]
+Llanowar Elves
+[Bot1 Deck]
+Black Lotus
+Loyal Subordinate
+Forest
+Forest
+Forest
+Forest
+Forest
+Island x36
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Loyal Subordinate.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Attackers]
+
+[Expect]
+Turn = 1
+Bot2.Life = 40
+Bot1.Command = Llanowar Elves
