@@ -1,0 +1,28 @@
+# Quicksand's target must be an attacking creature WITHOUT flying: Ornithopter attacks in the air, so the activation on it is refused and
+# Quicksand stays on the battlefield; Bot2 takes Ornithopter's 0 damage and keeps 20 life.
+
+[Bot1 Deck]
+Ornithopter
+Forest
+Forest x20
+
+[Bot2 Deck]
+Quicksand
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Quicksand.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+! Bot2.Battlefield.Quicksand.Activate(Ability: Sacrifice; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Quicksand.Tapped = false
+Bot2.Battlefield = Quicksand
+Bot2.Life = 20

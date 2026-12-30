@@ -1,0 +1,42 @@
+# Quicksand's ability (tap and sacrifice this land) gives Surrak, Elusive Hunter, attacking Bot2 unblocked on turn 3, -1/-2 until end of turn:
+# it deals 3 combat damage and survives as a 3/1. On turn 5 Surrak is back to 4/3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Surrak, Elusive Hunter
+Forest
+Forest x20
+
+[Bot2 Deck]
+Quicksand
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Surrak, Elusive Hunter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Quicksand.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Surrak, Elusive Hunter > Bot2)
+Bot2.Battlefield.Quicksand.Activate(Ability: Sacrifice; Bot1.Battlefield.Surrak, Elusive Hunter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Surrak, Elusive Hunter.Power = 3
+? Bot1.Battlefield.Surrak, Elusive Hunter.Toughness = 1
+[T3 Bot1.End]
+? Bot2.Life = 17
+? Bot2.Graveyard = Quicksand
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Surrak, Elusive Hunter.Power = 4
+? Bot1.Battlefield.Surrak, Elusive Hunter.Toughness = 3
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
