@@ -1,0 +1,6 @@
+{
+  "name": "Engineered Plague",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a creature type.\nAll creatures of the chosen type get -1/-1."
+}
