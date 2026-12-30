@@ -1,0 +1,78 @@
+# Bot2 casts Opt and Lightning Bolt, Bot1 responds with its own Shock and flashes in Smirking Spelljacker. Its ability
+# may take either of Bot2's spells but not Shock. Exiled, Bolt doesn't resolve; on turn 3 the Spelljacker attacks and
+# Bot1 casts it for nothing at Bot2. On turn 5 no card is exiled with it and nothing triggers, and Memnite can't block
+# it.
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Bot1 Deck]
+Smirking Spelljacker
+Shock
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Opt
+Lightning Bolt
+Mox Sapphire
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Smirking Spelljacker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Stack.Shock)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+[T3 Bot1.DeclareAttackers]
+? Bot1.Life = 20
+? Bot2.Life = 18
+Bot1.Attack(Smirking Spelljacker > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Exile.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Smirking Spelljacker > Bot2)
+? Stack.Count = 0
+! Bot2.Block(Memnite > Smirking Spelljacker)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 9
+Bot2.Graveyard = Lightning Bolt; Opt
