@@ -1,0 +1,96 @@
+# Bot1's two Walking Ballistas have +1/+1 counters and one of them flying, first strike and lifelink counters from
+# Abigale: four kinds, so four choices however many counters there are (the ruling). Bot1 takes a +1/+1 counter, a
+# flying counter, none for first strike and a +1/+1 counter instead of lifelink. The loyalty counters of Bot2's
+# Gatewatch Beacon aren't asked about. The Taker is an 8/8 with flying that Bot2's Memnite can't block.
+
+[Variant]
+Bot1: hand 18; maximum 18
+Bot2: hand 9; maximum 9
+
+[Bot1 Deck]
+Bribe Taker
+Walking Ballista
+Walking Ballista
+Abigale, Eloquent First-Year
+Gleemox x10
+Island x20
+
+[Bot2 Deck]
+Gatewatch Beacon
+Memnite
+Gleemox x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Walking Ballista#1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Gatewatch Beacon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Bribe Taker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(+1/+1)
+Bot1.Modes(flying)
+Bot1.Modes(No counter)
+Bot1.Modes(+1/+1)
+? Bot1.Battlefield.Bribe Taker.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Bribe Taker.Counters.Flying = 1
+? Bot1.Battlefield.Bribe Taker.Counters.FirstStrike = (absent)
+? Bot1.Battlefield.Bribe Taker.Counters.Lifelink = (absent)
+? Bot1.Battlefield.Bribe Taker.Power = 8
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bribe Taker > Bot2)
+! Bot2.Block(Memnite > Bribe Taker)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 12

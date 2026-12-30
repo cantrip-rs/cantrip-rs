@@ -1,0 +1,74 @@
+# Devoted Druid's -1/-1 counter is the only kind among Bot1's permanents. Bot1 chooses a counter of that kind for the
+# first Bribe Taker, a 5/5 then. With two on its side the second one is still asked about the kind once and takes a
+# +1/+1 counter instead.
+
+[Variant]
+Bot1: hand 17; maximum 17
+
+[Bot1 Deck]
+Bribe Taker
+Bribe Taker
+Devoted Druid
+Gleemox x14
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Devoted Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Devoted Druid.Activate(Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Bribe Taker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(-1/-1)
+? Bot1.Battlefield.Bribe Taker.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Bribe Taker.Power = 5
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Green)
+Bot1.Hand.Bribe Taker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(+1/+1)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Bribe Taker#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bribe Taker#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Bribe Taker#2.Counters.MinusOneMinusOne = (absent)

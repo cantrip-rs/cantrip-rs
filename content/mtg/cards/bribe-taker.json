@@ -1,0 +1,11 @@
+{
+  "name": "Bribe Taker",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Rhino Warrior",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhen this creature enters, for each kind of counter on permanents you control, you may put your choice of a +1/+1 counter or a counter of that kind on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
