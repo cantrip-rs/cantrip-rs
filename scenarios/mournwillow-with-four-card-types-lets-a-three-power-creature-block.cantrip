@@ -1,0 +1,84 @@
+# Mournwillow with four card types in Bot1's graveyard (artifact, creature, land, sorcery), entering on T9. Bot2 has a 3/3 Hill Giant
+# (cast on T8). Mournwillow's enters trigger stops only creatures with power 2 or less from blocking, so Hill Giant still blocks
+# the attacking Mournwillow and Bot2 takes no damage (stays at 20). A "power 3 or less" mutant stops the block, so the block line fails.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Swamp
+Forest
+Mournwillow
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite x7
+Forest x3
+Mountain
+Hill Giant
+Memnite x2
+Memnite x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mournwillow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mournwillow > Bot2)
+Bot2.Block(Hill Giant > Mournwillow)
+Bot1.Pass
+Bot2.Pass
+
+[T9 Bot1.Main2]
+? Bot2.Life = 20
+[Expect]
+Bot2.Life = 20
