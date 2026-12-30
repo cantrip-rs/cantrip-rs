@@ -1,0 +1,65 @@
+# Elvish Soultiller dies on turn 4 to two Lightning Bolts after Bot2's Bolt killed Bot1's Memnite on turn 2. Bot1 chooses Construct, so the
+# Memnite (a Construct creature card) is shuffled from the graveyard into the library (CR 701.24a). Black Lotus, sacrificed for mana, and
+# Soultiller stay in the graveyard: two cards.
+
+[Bot1 Deck]
+Elvish Soultiller
+Memnite
+Black Lotus
+Mox Emerald
+Mox Pearl
+Island x22
+
+[Bot2 Deck]
+Lightning Bolt x3
+Mountain x2
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elvish Soultiller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Soultiller)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Soultiller)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Construct)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Life = 20
+Bot2.Life = 20
