@@ -1,0 +1,24 @@
+# "{T}: Add {C}." (CR 106.1b): Ominous Cemetery, the first land Bot1 plays, taps for one colorless mana, and the Cemetery is tapped.
+
+[Bot1 Deck]
+Ominous Cemetery
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ominous Cemetery.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ominous Cemetery.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Ominous Cemetery.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Ominous Cemetery
+Bot1.Battlefield.Ominous Cemetery.Tapped = true
