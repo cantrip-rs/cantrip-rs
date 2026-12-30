@@ -1,0 +1,64 @@
+# Rakshasa Vizier: only cards put into exile from your graveyard count. Bot2's Bolts kill Bot1's Memnite and Grizzly Bears, so both
+# creature cards go into Bot1's graveyard, and Bot1 casts Vizier on turn 5 from three Lotus. Bot1 never activates Night Soil, so
+# no card leaves the graveyard: no trigger, and Vizier stays a 4/4 with no counters (CR 603.2c, 122.1).
+
+[Bot1 Deck]
+Memnite
+Grizzly Bears
+Night Soil
+Rakshasa Vizier
+Black Lotus x5
+Island x20
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Night Soil.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Rakshasa Vizier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Rakshasa Vizier.Power = 4
+Bot1.Battlefield.Rakshasa Vizier.Toughness = 4

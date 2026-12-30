@@ -1,0 +1,51 @@
+# Rakshasa Vizier and delve: the cards exiled from Bot1's graveyard to cast Treasure Cruise ({7}{U}) leave it together, so the Vizier
+# triggers once and gets that many counters. On turn 3 Tome Scour puts five cards into Bot1's graveyard beside itself and Black Lotus, and
+# Bot1 delves all seven: as that one trigger resolves above the Cruise, the Vizier has all seven counters and is an 11/11.
+
+[Bot1 Deck]
+Island
+Island
+Mox Emerald
+Black Lotus
+Rakshasa Vizier
+Tome Scour
+Treasure Cruise
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rakshasa Vizier.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Treasure Cruise.Cast(Delve: 7)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 0
+? Stack.Count = 1
+? Bot1.Battlefield.Rakshasa Vizier.Counters.PlusOnePlusOne = 7
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Rakshasa Vizier.Counters.PlusOnePlusOne = 7
+Bot1.Battlefield.Rakshasa Vizier.Power = 11
+Bot1.Battlefield.Rakshasa Vizier.Toughness = 11
