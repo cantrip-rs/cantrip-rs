@@ -1,0 +1,67 @@
+# Matter Reshaper dies and its controller reveals a Mountain, a permanent card with mana value 0: put onto the battlefield, untapped, and
+# no land drop is used. The second reveals Glorious Anthem, mana value 3, and Bot1 says no: "otherwise, put that card into your hand".
+
+[Variant]
+Bot1: hand 13
+
+[Bot1 Deck]
+Gleemox x6
+Sol Ring x2
+Matter Reshaper x2
+Shock x2
+Forest
+Mountain
+Glorious Anthem
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Matter Reshaper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+? Bot1.Mana = {G}{C}{C}
+Bot1.Hand.Matter Reshaper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Matter Reshaper#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Matter Reshaper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand = Forest; Glorious Anthem
+Bot1.Hand.Forest.Play
+
+[Expect]
+Turn = 1
+Bot1.Hand = Glorious Anthem
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Graveyard = Matter Reshaper; Shock; Matter Reshaper; Shock

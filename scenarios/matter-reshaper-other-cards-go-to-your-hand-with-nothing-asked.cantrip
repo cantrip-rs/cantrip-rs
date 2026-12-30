@@ -1,0 +1,62 @@
+# Hill Giant's mana value is 4 and Lightning Bolt is no permanent card (CR 110.4b): neither may be put onto the battlefield, so each goes
+# to Bot1's hand and Bot1 isn't asked.
+
+[Variant]
+Bot1: hand 12
+
+[Bot1 Deck]
+Gleemox x6
+Sol Ring x2
+Matter Reshaper x2
+Shock x2
+Hill Giant
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Matter Reshaper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+? Bot1.Mana = {G}{C}{C}
+Bot1.Hand.Matter Reshaper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Matter Reshaper#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Hand = Hill Giant; Shock
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Matter Reshaper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand = Hill Giant; Lightning Bolt
