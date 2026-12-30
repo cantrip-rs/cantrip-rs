@@ -1,0 +1,39 @@
+# Broodbirth Viper: "you may draw a card" (CR 603.5): on turn 3 it is unblocked and Bot2 takes 3, but Bot1 declines, so
+# only the draw step's card has left the library: 23 - 7 - 1 = 15.
+
+[Bot1 Deck]
+Broodbirth Viper
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Broodbirth Viper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Broodbirth Viper > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Library.Count = 15
+Bot1.Hand.Count = 4
