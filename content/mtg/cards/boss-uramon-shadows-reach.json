@@ -1,0 +1,11 @@
+{
+  "name": "Boss Uramon, Shadow's Reach",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nAttacking Ninjas and Rogues you control have deathtouch.\nWhenever one or more Ninjas and/or Rogues you control deal combat damage to a player, create a 1/1 black Rat Rogue creature token.",
+  "keywords": [
+    "Shadow"
+  ]
+}

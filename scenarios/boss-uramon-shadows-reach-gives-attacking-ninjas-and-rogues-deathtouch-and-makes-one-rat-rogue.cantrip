@@ -1,0 +1,68 @@
+# Boss Uramon, Shadow's Reach, {3}{B}: shadow; "Attacking Ninjas and Rogues you control have deathtouch. Whenever one or more
+# Ninjas and/or Rogues you control deal combat damage to a player, create a 1/1 black Rat Rogue creature token." (CR 613.1f,
+# 510.2, 603.2c.) Boss Uramon (a Rogue) and Prosperous Thief (a Ninja) attack with Memnite, which is neither and gets no
+# deathtouch. The two connect together: one Rat Rogue, though the Thief's own trigger makes a Treasure too. Before combat the
+# Thief has no deathtouch. Bot2's Ornithopter has no shadow and can't block Boss Uramon. On turn 5 the Memnite connects alone,
+# which makes no Rat Rogue.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Boss Uramon, Shadow's Reach
+Prosperous Thief
+Memnite
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boss Uramon, Shadow's Reach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prosperous Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Prosperous Thief.Keywords = (absent)
+Bot1.Attack(Boss Uramon, Shadow's Reach > Bot2; Prosperous Thief > Bot2; Memnite > Bot2)
+? Bot1.Battlefield.Boss Uramon, Shadow's Reach.Keywords = Deathtouch; Shadow
+? Bot1.Battlefield.Prosperous Thief.Keywords = Deathtouch
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter > Boss Uramon, Shadow's Reach)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 13
+Bot1.Battlefield.Rat Rogue Token#2 = (absent)
+Bot1.Battlefield.Rat Rogue Token.Power = 1
+Bot1.Battlefield.Rat Rogue Token.Toughness = 1
+Bot1.Battlefield.Rat Rogue Token.Colors = Black
+Bot1.Battlefield.Rat Rogue Token.Subtypes = Rat; Rogue
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot2.Battlefield.Rat Rogue Token = (absent)
