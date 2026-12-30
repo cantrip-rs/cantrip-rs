@@ -67,6 +67,8 @@ mod colorless_spells_mana_tests;
 #[cfg(test)]
 mod as_transforms_tests;
 #[cfg(test)]
+mod as_attached_tests;
+#[cfg(test)]
 mod daybound_copy_tests;
 #[cfg(test)]
 mod dilemma_tests;
@@ -623,6 +625,8 @@ mod identical_replacement_tests;
 mod each_counter_tests;
 #[cfg(test)]
 mod counter_maximum_tests;
+#[cfg(test)]
+mod counters_remain_tests;
 #[cfg(test)]
 mod wide_number_tests;
 #[cfg(test)]

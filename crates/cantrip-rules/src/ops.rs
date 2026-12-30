@@ -169,6 +169,8 @@ struct Plan {
     /// A merged permanent leaving the battlefield (CR 731.3): each of its components, and the move of its card components if it
     /// is a token, which replacement effects for cards alone apply to as well (CR 731.3e).
     components: Option<(Vec<crate::merge::Component>, Option<ZoneChange>)>,
+    /// The counters on it remain on what it becomes (`counters::remain`), and on each of its components' objects.
+    counters_remain: bool,
     /// Its place among the moves in the order of the timestamps they receive (CR 613.7m).
     rank: usize,
 }
@@ -837,7 +839,8 @@ fn move_together_entering_moves(
             new.commander = top.commander_id.is_some();
             new.commander_return_pending = new.commander && (to.is(ZoneKind::Graveyard) || to.is(ZoneKind::Exile));
         }
-        plans.push(Plan { m: Moving { entering: entry, ..*m }, reason, old, from, to, requested_to, change, madness, new, last_known, seen_by_all, components, rank: plans.len() });
+        let counters_remain = counters::remain(cx, m.id, to.kind());
+        plans.push(Plan { m: Moving { entering: entry, ..*m }, reason, old, from, to, requested_to, change, madness, new, last_known, seen_by_all, components, counters_remain, rank: plans.len() });
     }
     *cx.s().moving_together.borrow_mut() = outer_moving;
     devours_end(cx, outer_devouring, true);
@@ -936,7 +939,7 @@ fn move_together_entering_moves(
     // Each one's timestamp, and after it those of a merged permanent's other components, its owner's as it is (CR 731.3).
     let parts = |p: &Plan| p.components.as_ref().map_or(0, |(all, _)| all.iter().filter(|c| !c.top).count());
     let stamps = timestamps(cx, &plans.iter().map(|p| (p.rank, 1 + parts(p))).collect::<Vec<_>>());
-    for (Plan { m, reason, old, from, to, requested_to, change, madness, mut new, last_known, components, .. }, stamp) in plans.into_iter().zip(stamps) {
+    for (Plan { m, reason, old, from, to, requested_to, change, madness, mut new, last_known, components, counters_remain, .. }, stamp) in plans.into_iter().zip(stamps) {
         let m = &m;
         let entering = m.entering.is_some();
         let row = cx.st().last_known_push(last_known);
@@ -961,6 +964,9 @@ fn move_together_entering_moves(
         } else {
             new.timestamp = stamp;
             let new_id = cx.st().push_obj(new);
+            if counters_remain {
+                counters::keep(cx, &old, m.id, new_id, &change.counters);
+            }
             // The counters it arrives with are on it as it arrives (CR 614.1c), announced after its move.
             counters::place_arrived(cx, new_id, change.counters, change.counters_by, &mut told);
             note_statics(cx, new_id);
@@ -1038,6 +1044,9 @@ fn move_together_entering_moves(
                     binned.push((to_c.player, part_id));
                 }
                 part_events.push(Event::ZoneChange { old: m.id, new: part_id, from: Zone::GONE, to: to_c, reason, part: true, put_by: None, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: change.shuffle && to_c.is(ZoneKind::Library), arranged: false, arranged_first: false, sent_by });
+                if counters_remain && !matches!(to_c.kind(), ZoneKind::Hand | ZoneKind::Library) {
+                    counters::keep(cx, &old, m.id, part_id, &its.counters);
+                }
                 if to_c == its.to {
                     counters::place_arrived(cx, part_id, its.counters, its.counters_by, &mut part_events);
                 }
@@ -1130,6 +1139,10 @@ fn move_together_entering_moves(
             Some(defender) => enter_attacking(cx, &[id], defender),
             None => enter_attacking_by_choice(cx, &[id]),
         }
+    }
+    // What entered attached to a permanent became attached to it (CR 301.5e, 303.4f).
+    for &permanent in &entered {
+        as_attached(cx, permanent);
     }
     if binned.len() > 1 {
         arrange_graveyards(cx, &binned);
@@ -1461,9 +1474,34 @@ fn attach_all_how(cx: &mut Cx, attaching: &[(ObjectId, ObjectId)], how: crate::a
         cx.st().update_obj(attachment, |o| o.attached_to = Some(host));
         cx.st().give_new_timestamp(attachment);
     }
+    for &(attachment, _) in &attaching {
+        as_attached(cx, attachment);
+    }
     let became: Vec<Event> = attaching.iter().map(|&(attachment, host)| Event::Attached { attachment, to: Target::Object(host), together: false }).collect();
     emit_together(cx, &became);
     !attaching.is_empty()
+}
+
+/// `attachment` has just become attached to a permanent, or has just entered attached to one (CR 301.5e, 303.4f): its "as this
+/// becomes attached" ability is applied (`CardDef::as_attached`), unless it has lost all its abilities (CR 613.1f), before
+/// anything is told of it. Its controller is the ability's "you" (CR 109.5). A question of it not answered yet stays pending: the
+/// run goes on without the choice, is abandoned, and is replayed with the answer (`Cx::ask_core`).
+fn as_attached(cx: &mut Cx, attachment: ObjectId) {
+    let Some(host) = cx.s().obj(attachment).attached_to else { return };
+    if !cx.cards().texts(cx.s(), cx.s().obj(attachment)).any(|card| cx.cards().get(card).as_attached.is_some()) || cx.lost_all_abilities(attachment) {
+        return;
+    }
+    let texts: Vec<(CardId, Option<Linked>)> = cx.cards().texts_linked(cx.s(), attachment).collect();
+    for (face, by) in texts {
+        if let Some(apply) = cx.cards().get(face).as_attached {
+            let controller = cx.s().obj(attachment).controller;
+            let asker = Asker::rule(cx.cards(), cx.s(), attachment, controller, by, face, RuleList::AsAttached, 0);
+            // Its own text as it is now, though another object attaches it, and its controller's doing.
+            if cx.acting_as(controller, |cx| cx.own_text(false, |cx| apply(cx, &asker, host))).is_err() {
+                return;
+            }
+        }
+    }
 }
 
 /// Announces `events`, which happened together: one alone as any event is, two or more as a batch (CR 603.2c).
@@ -3170,6 +3208,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         tapped,
         counters,
         counters_by_another,
+        counters_remain,
         copy,
         prepared,
         attach,
@@ -3259,6 +3298,9 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         cx.st().update_obj(object, |o| *o = new);
         object
     };
+    if counters_remain {
+        counters::keep(cx, &was, object, id, &counters);
+    }
     // The effects of spells and abilities that changed a permanent spell on the stack go on to the permanent it becomes (CR
     // 400.7a), each keeping its own timestamp (CR 613.7b): before anything sees it arrive (CR 603.6a) and its triggers'
     // conditions are checked (CR 603.4). A token was given them as it was made. One judged has those alone of the effects on the
@@ -3355,6 +3397,7 @@ fn as_replaced(cx: &mut Cx, mut entering: Entering, change: &ZoneChange) -> Ente
     let Entering { object, controller, counters, .. } = entering;
     let own = controllers_own(&entering);
     let mut another = entering.counters_by_another;
+    entering.counters_remain = counters::remain(cx, entering.object, ZoneKind::Battlefield);
     entering.counters = judged_entering(cx, &entering, counters.iter().any(|&n| n > 0), |cx| {
         let Some(theirs) = &mut another else { return counters::entering(cx, object, controller, controller, own) };
         let [mut all, put] = counters::entering_by_each(cx, object, controller, [(controller, own), (theirs.by, theirs.counts)]);
@@ -3444,6 +3487,7 @@ pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist 
     // out, so every pass made for the question is made with it (`layers::PassKey`), and put back as the question reverts.
     let judged = cx.s().judged_entering.replace(Some(id));
     let from = cx.s().obj(id).zone;
+    let entering = &Entering { counters_remain: counters::remain(cx, id, ZoneKind::Battlefield), ..*entering };
     // The permanents leaving the battlefield in the same move (CR 101.4: Goblin Welder's sacrifice) are gone as it arrives.
     let leaving: Vec<ObjectId> = cx.s().moving_together.borrow().iter().copied().filter(|&gone| cx.s().obj(gone).zone.is(ZoneKind::Battlefield)).collect();
     let retained_statics = layers::departing_statics(cx.cards(), cx.s(), &cx.g.log, &leaving);
@@ -3498,6 +3542,8 @@ pub(crate) fn as_cast<T>(cx: &mut Cx, card: ObjectId, face: Option<CardId>, by: 
     let aside = cx.s().set_derived_aside();
     let mark = cx.s().mark();
     let from = cx.s().obj(card).zone;
+    // Counters that remain on a card as it moves are not on the spell if it has lost that ability where it is (CR 122.2).
+    let uncountered = counters::may_remain(cx, card) && !counters::remain(cx, card, ZoneKind::Stack);
     cx.st().zone_remove(from, card);
     let cards = cx.cards();
     // The timestamp a spell receives as it is put there (CR 613.7d).
@@ -3508,6 +3554,9 @@ pub(crate) fn as_cast<T>(cx: &mut Cx, card: ObjectId, face: Option<CardId>, by: 
         o.controller = player;
         o.cast_from = Some(from.kind());
         o.face_down = false;
+        if uncountered {
+            o.clear_counters();
+        }
         if let Some(face) = face {
             put_as_face(cards, o, face);
         }
@@ -3564,6 +3613,7 @@ pub(crate) fn may_differ_there(cx: &Cx, entering: &Entering) -> bool {
     let x = if obj.zone.is(ZoneKind::Stack) { obj.x } else { cx.s().left_stack(id).map_or(0, |item| item.x) };
     layers::static_sources_present(cx.cards(), cx.s())
         || x != 0
+        || counters::remain(cx, id, ZoneKind::Battlefield)
         || cx.cards().statics[cx.cards().face(obj.card, entering.transformed).0 as usize]
         || entering.copy.is_some()
         || entering.text != 0
@@ -5325,6 +5375,10 @@ fn tokens_enter(
             enter_attacking_by_choice(cx, &attacking);
         }
         None => {}
+    }
+    // What entered attached to a permanent became attached to it (CR 301.5e, 303.4f).
+    for &permanent in &created {
+        as_attached(cx, permanent);
     }
     // Record the resolving ability's linked identity only for actual token creations. Unlike the general event cause,
     // this retains acquisition and the specific creating ability (CR 607.2c, 607.5).
