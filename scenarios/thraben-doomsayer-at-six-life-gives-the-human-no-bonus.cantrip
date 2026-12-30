@@ -1,0 +1,97 @@
+# Thraben Doomsayer: Fateful hour, other creatures get +2/+2 only while you have 5 or less life (CR 613.4c). This is the one-above-the-limit
+# case. Bot2 bolts Bot1 on turns 2, 4, 6 and 8 (20 to 8), then shocks it for 2 on turn 10: Bot1 is at 6 life, so the Human made on turn 3 stays
+# a 1/1 (not 3/3 as at 5 life).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Thraben Doomsayer
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thraben Doomsayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Thraben Doomsayer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot1.Battlefield.Count = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 8
+? Bot1.Battlefield.Human Token.Power = 1
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 6
+? Bot1.Battlefield.Human Token.Power = 1
+? Bot1.Battlefield.Human Token.Toughness = 1
+
+[Expect]
+Turn = 10
+Bot1.Life = 6
+Bot1.Battlefield.Thraben Doomsayer.Power = 2
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Human Token.Power = 1
+Bot1.Battlefield.Human Token.Toughness = 1
