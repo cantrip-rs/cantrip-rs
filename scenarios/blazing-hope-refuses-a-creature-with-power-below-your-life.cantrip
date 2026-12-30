@@ -1,0 +1,48 @@
+# One Savannah Lions (power 2) attacks Bot1, which drops to 18 life. Blazing Hope is refused against that Lions because its power is below Bot1's life, and nothing is exiled.
+
+[Bot1 Deck]
+Blazing Hope
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Savannah Lions x3
+Dune Beetle
+Plains
+Plains
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Blazing Hope.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Exile.Count = 0
+Bot2.Battlefield = Plains; Savannah Lions

@@ -1,0 +1,6 @@
+{
+  "name": "Blazing Hope",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature with power greater than or equal to your life total."
+}

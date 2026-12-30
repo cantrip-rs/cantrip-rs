@@ -1,0 +1,51 @@
+# "Greater than or equal to your life total" with Bot1 at 20: Bot2's Hatred pays 19 life and makes a Savannah Lions a 21/1, which Blazing
+# Hope exiles; the other Lions, a 2/1, is refused.
+
+[Bot1 Deck]
+Gleemox
+Blazing Hope
+Island x30
+
+[Bot2 Deck]
+Gleemox x5
+Savannah Lions
+Hatred
+Savannah Lions
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot2.Hand.Hatred.Cast(Bot2.Battlefield.Savannah Lions#1; X: 19)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions#1.Power = 21
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Blazing Hope.Cast(Bot2.Battlefield.Savannah Lions#2)
+Bot1.Hand.Blazing Hope.Cast(Bot2.Battlefield.Savannah Lions#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Exile = Savannah Lions
+Bot1.Life = 20
+Bot2.Battlefield.Savannah Lions.Power = 2
