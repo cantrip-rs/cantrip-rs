@@ -38,6 +38,15 @@ impl EntersAttacking {
     }
 }
 
+/// The votes a player has while voting beyond the first (CR 701.38d, `Game::additional_votes`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VotesBeyondFirst {
+    /// Those they get and cast as they cast the first ("you get an additional vote", `PlayRule::MultipleVotes`).
+    pub compulsory: u32,
+    /// Those they may cast ("you may vote an additional time", `PlayRule::AdditionalVotes`).
+    pub optional: u32,
+}
+
 /// An activated ability being activated (`Query::activation_under_way`): `source`'s `ability`, by `player`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ActivationUnderWay {
@@ -2577,9 +2586,9 @@ pub trait Game: Query {
     /// Records that `player` finished voting (CR 701.38a), with the other voters who voted as they did and otherwise
     /// (`Event::VotingFinished`): `cantrip_mechanics::vote` calls it for each voter once every vote is cast.
     fn voting_finished(&mut self, player: PlayerId, with: u32, against: u32);
-    /// How many additional times `player` may vote while voting (`PlayRule::AdditionalVotes`): what each permanent they control
-    /// says, added up (Tivit, Seller of Secrets' ruling).
-    fn additional_votes(&self, player: PlayerId) -> u32;
+    /// The votes `player` has while voting beyond their first: what each permanent they control says, added up (the rulings of
+    /// Brago's Representative and Tivit, Seller of Secrets).
+    fn additional_votes(&self, player: PlayerId) -> VotesBeyondFirst;
     /// Records that `player` paid the cumulative upkeep of `permanent`, or did not (CR 702.24a): `cantrip_mechanics::cumulative_upkeep`
     /// calls it as the ability resolves, before the permanent of a cost not paid is sacrificed.
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool);

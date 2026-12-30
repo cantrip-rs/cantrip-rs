@@ -5296,14 +5296,14 @@ impl cantrip_api::Game for Cx<'_> {
         self.emit(Event::VotingFinished { player, with, against });
     }
 
-    fn additional_votes(&self, player: PlayerId) -> u32 {
-        let mut additional = 0;
-        permissions::each_play_rule(self, self.cards(), player, |_, rule| {
-            if let PlayRule::AdditionalVotes(n) = rule {
-                additional += u32::from(*n);
-            }
+    fn additional_votes(&self, player: PlayerId) -> VotesBeyondFirst {
+        let mut votes = VotesBeyondFirst::default();
+        permissions::each_play_rule(self, self.cards(), player, |_, rule| match rule {
+            PlayRule::MultipleVotes(n) => votes.compulsory += u32::from(*n),
+            PlayRule::AdditionalVotes(n) => votes.optional += u32::from(*n),
+            _ => {}
         });
-        additional
+        votes
     }
 
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool) {

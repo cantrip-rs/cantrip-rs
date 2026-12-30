@@ -9,8 +9,9 @@
 //!
 //! "While voting, you may vote an additional time" (`PlayRule::AdditionalVotes`) holds in every one of these: the voter's first
 //! vote is compulsory and each further one is theirs to decline, all made in their own turn to vote (the rulings of Tivit,
-//! Seller of Secrets). Once every vote is cast each voter has finished voting (`Event::VotingFinished`), which "whenever
-//! players finish voting" (`PLAYERS_FINISH_VOTING`) listens for.
+//! Seller of Secrets). "While voting, you get an additional vote" (`PlayRule::MultipleVotes`, CR 701.38d) is one more compulsory
+//! vote, cast with the first; no vote declined takes one of these away. Once every vote is cast each voter has finished voting
+//! (`Event::VotingFinished`), which "whenever players finish voting" (`PLAYERS_FINISH_VOTING`) listens for.
 //!
 //! "You choose how each player votes this turn" (`LastingRuleKind::YouChooseEachVote`) holds in every one of these too: `chooser`
 //! says who makes a vote's choice, and the vote stays the voter's own.
@@ -39,8 +40,9 @@ fn chooser(g: &dyn Game, voter: PlayerId) -> PlayerId {
     latest.map_or(voter, |e| e.controller)
 }
 
-/// The votes `voter` casts, by `vote` for each, which asks the player it is given (`chooser`) and says the choice voted for: one,
-/// then as many more as the voter may (`Game::additional_votes`) and wants to. A voter with nothing to vote for casts none.
+/// The votes `voter` casts, by `vote` for each, which asks the player it is given (`chooser`) and says the choice voted for: one
+/// and the further ones they have, then as many more as they may cast (`Game::additional_votes`) and want to. All are cast at the
+/// time of the first (CR 701.38d), so before anyone else's. A voter with nothing to vote for casts none.
 fn cast_votes(
     g: &mut dyn Game,
     source: ObjectId,
@@ -49,9 +51,12 @@ fn cast_votes(
     vote: &mut dyn FnMut(&mut dyn Game, PlayerId) -> Result<Option<usize>, Suspend>,
 ) -> Result<(), Suspend> {
     let chooser = chooser(g, voter);
-    let Some(choice) = vote(g, chooser)? else { return Ok(()) };
-    ballots.push((voter, choice));
-    for _ in 0..g.additional_votes(voter) {
+    let beyond_first = g.additional_votes(voter);
+    for _ in 0..=beyond_first.compulsory {
+        let Some(choice) = vote(g, chooser)? else { return Ok(()) };
+        ballots.push((voter, choice));
+    }
+    for _ in 0..beyond_first.optional {
         if !crate::effects::ask_may(g, voter, source, Purpose::Ask(&VOTE_AGAIN))? {
             break;
         }

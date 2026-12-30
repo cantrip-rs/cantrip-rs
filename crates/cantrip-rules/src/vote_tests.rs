@@ -52,6 +52,8 @@ static AGAIN: CardDef = CardDef {
     play_rules: &[PlayRule::AdditionalVotes(1)],
     ..CardDef::BLANK
 };
+/// "While voting, you get an additional vote."
+static TWICE: CardDef = CardDef { name: "Vote Test Representative", play_rules: &[PlayRule::MultipleVotes(1)], ..AGAIN };
 static LISTENER: CardDef = CardDef {
     name: "Vote Test Listener",
     types: TypeSet::of(&[CardType::Artifact]),
@@ -82,7 +84,7 @@ fn put(g: &mut Game, def: &'static CardDef, player: PlayerId) -> ObjectId {
 
 /// Three players at your first main phase, a council under your control.
 fn game() -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&COUNCIL, &SECRET, &AGAIN, &LISTENER, &ILLUSION, &FILLER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&COUNCIL, &SECRET, &AGAIN, &TWICE, &LISTENER, &ILLUSION, &FILLER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -180,6 +182,41 @@ fn an_additional_vote_may_be_cast_or_declined_in_a_secret_vote() {
         hold(&mut g, council, &[&[(YOU, "aye")], more, &[(LEFT, "nay"), (RIGHT, "aye")]].concat());
         assert_eq!(marks(&g, council), votes);
     }
+}
+
+/// CR 701.38d: the votes an effect gives a player are cast when their first is and none of them is declined; two such effects give
+/// two more, and beside them the additional votes that may be cast are asked for once those are, in an open vote and in a secret one.
+#[test]
+fn multiple_votes_add_up_and_are_not_declined() {
+    let with_three_votes = |secret: bool| {
+        let (mut g, open) = game();
+        let council = if secret { put(&mut g, &SECRET, YOU) } else { open };
+        put(&mut g, &TWICE, LEFT);
+        put(&mut g, &AGAIN, LEFT);
+        put(&mut g, &TWICE, LEFT);
+        (g, council)
+    };
+    for secret in [false, true] {
+        let (mut g, council) = with_three_votes(secret);
+        let finished = hold(&mut g, council, &[(YOU, "aye"), (LEFT, "nay"), (LEFT, "aye"), (LEFT, "nay"), (LEFT, "again"), (LEFT, "nay"), (RIGHT, "aye")]);
+        assert_eq!(marks(&g, council), (3, 3));
+        assert_eq!(finished, vec![(YOU, 0b110, 0b010), (LEFT, 0b101, 0), (RIGHT, 0b011, 0b010)]);
+
+        let (mut g, council) = with_three_votes(secret);
+        put(&mut g, &TWICE, RIGHT);
+        hold(&mut g, council, &[(YOU, "aye"), (LEFT, "nay"), (LEFT, "nay"), (LEFT, "nay"), (LEFT, "enough"), (RIGHT, "aye"), (RIGHT, "aye")]);
+        assert_eq!(marks(&g, council), (3, 3));
+    }
+}
+
+/// A player who chooses how each player votes chooses each of the votes a voter has, and the voter is asked nothing.
+#[test]
+fn a_player_who_chooses_each_vote_chooses_a_voters_multiple_votes() {
+    let (mut g, council) = game();
+    put(&mut g, &TWICE, RIGHT);
+    choose_votes(&mut g, YOU);
+    hold(&mut g, council, &[(YOU, "aye"), (YOU, "aye"), (YOU, "nay"), (YOU, "nay")]);
+    assert_eq!(marks(&g, council), (2, 2));
 }
 
 /// An opponent who voted for both is among those who voted for your choice and those who voted for another (Erestor's ruling), and is

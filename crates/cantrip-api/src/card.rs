@@ -4928,6 +4928,10 @@ pub enum PlayRule {
     /// time of their own (`Game::additional_votes`, read by `cantrip_mechanics::vote`). Several add up. Tivit, Seller of
     /// Secrets prints it.
     AdditionalVotes(u8),
+    /// "While voting, you get an additional vote" (CR 701.38d): how many more votes the rule's controller casts, at the time of
+    /// their own. Votes they have, as their first is, not votes they may cast (`AdditionalVotes`): none is declined. Several add
+    /// up. Brago's Representative prints it.
+    MultipleVotes(u8),
     /// "Your devotion to each color and each combination of colors is increased by [N]" (CR 700.5): added once to each count of its
     /// controller's devotion, to one color or to several. `cantrip_mechanics::devotion` reads it from the permanent's own text, not
     /// among the play rules that apply: devotion is worked out before the effects of layers 4 to 7 (CR 700.5a), so an effect that takes
