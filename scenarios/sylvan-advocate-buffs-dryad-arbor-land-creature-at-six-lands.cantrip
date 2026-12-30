@@ -1,0 +1,66 @@
+# Sylvan Advocate's "land creatures you control" half: Bot1 plays Dryad Arbor (a 1/1 land creature) on turn 1 and Forests after it.
+# At five lands Dryad Arbor is still 1/1; at six lands (turn 11) it is 3/3 as a land creature (CR 613.4c). Advocate is 4/5.
+
+[Bot1 Deck]
+Dryad Arbor
+Forest
+Forest
+Forest
+Forest
+Forest
+Sylvan Advocate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Dryad Arbor.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sylvan Advocate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Dryad Arbor.Power = 1
+? Bot1.Battlefield.Sylvan Advocate.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Power = 3
+Bot1.Battlefield.Dryad Arbor.Toughness = 3
+Bot1.Battlefield.Sylvan Advocate.Power = 4
+Bot1.Battlefield.Sylvan Advocate.Toughness = 5
