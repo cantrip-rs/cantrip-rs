@@ -1,0 +1,48 @@
+# Match the Odds {2}{G} sorcery: "Create a 1/1 white Ally creature token. Put a +1/+1 counter on it for each creature your opponents
+# control." Bot1 pays three with Black Lotus (green) and Bot2 has two creatures (Savannah Lions and Memnite), so the token is a 3/3
+# with two counters.
+
+[Bot1 Deck]
+Black Lotus
+Match the Odds
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Match the Odds.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ally Token.Power = 3
+Bot1.Battlefield.Ally Token.Toughness = 3
+Bot1.Battlefield.Ally Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ally Token.Colors = White
