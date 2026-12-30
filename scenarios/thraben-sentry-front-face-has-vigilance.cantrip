@@ -1,0 +1,28 @@
+# Thraben Sentry's front face is a 2/2 with Vigilance. It is cast with four Moxen and stays on the front face.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Thraben Sentry
+Plains
+Plains x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thraben Sentry.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Thraben Sentry.Keywords = Vigilance
+[Expect]
+Bot1.Battlefield.Thraben Sentry.Power = 2
+Bot1.Battlefield.Thraben Sentry.Toughness = 2
+Bot1.Battlefield.Thraben Sentry.Keywords = Vigilance

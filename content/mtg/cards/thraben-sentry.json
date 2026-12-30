@@ -1,0 +1,24 @@
+{
+  "name": "Thraben Sentry",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhenever another creature you control dies, you may transform this creature.",
+  "keywords": [
+    "Vigilance"
+  ],
+  "backFace": {
+    "name": "Thraben Militia",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Creature — Human Soldier",
+    "power": 5,
+    "toughness": 4,
+    "oracleText": "Trample",
+    "keywords": [
+      "Trample"
+    ]
+  }
+}
