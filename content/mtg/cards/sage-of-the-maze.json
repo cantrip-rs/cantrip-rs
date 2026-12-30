@@ -1,0 +1,8 @@
+{
+  "name": "Sage of the Maze",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Add two mana in any combination of colors.\n{T}: Until end of turn, target land you control becomes an X/X Citizen creature with haste in addition to its other types, where X is twice the number of Gates you control. Activate only as a sorcery.\nTap an untapped Gate you control: Untap this creature."
+}

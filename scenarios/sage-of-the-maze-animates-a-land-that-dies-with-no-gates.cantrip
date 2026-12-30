@@ -1,0 +1,30 @@
+# Sage of the Maze's land ability ({T}: target land becomes an X/X creature, X twice the Gates Bot1 controls, sorcery speed) on turn 3 with
+# no Gates makes Bot1's Forest a 0/0, so it dies as a state-based action (CR 704.5f) and goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Sage of the Maze
+Forest
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of the Maze.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #2; Target: Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest = (absent)

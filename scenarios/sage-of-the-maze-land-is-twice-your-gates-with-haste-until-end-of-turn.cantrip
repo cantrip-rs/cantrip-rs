@@ -1,0 +1,47 @@
+# Bot1 controls two Gates and Bot2 one: X is 4. Basilisk Gate, played this turn, becomes a 4/4 Citizen that is still a Gate, and
+# with haste it attacks at once. Refused in the upkeep ("Activate only as a sorcery"). On turn 4 the Gate is a land only.
+
+[Bot1 Deck]
+Black Lotus
+Sage of the Maze
+Azorius Guildgate
+Basilisk Gate
+Island x20
+
+[Bot2 Deck]
+Boros Guildgate
+Island x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of the Maze.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Boros Guildgate.Play
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Sage of the Maze.Activate(Ability: #2; Target: Azorius Guildgate)
+[T3 Bot1.Main1]
+Bot1.Hand.Basilisk Gate.Play
+! Bot1.Battlefield.Sage of the Maze.Activate(Ability: #2; Target: Boros Guildgate)
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #2; Target: Basilisk Gate)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Basilisk Gate.Power = 4
+? Bot1.Battlefield.Basilisk Gate.Toughness = 4
+? Bot1.Battlefield.Basilisk Gate.Subtypes = Citizen; Gate
+? Bot1.Battlefield.Basilisk Gate.Keywords = Haste
+? Bot1.Battlefield.Sage of the Maze.Tapped = true
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Basilisk Gate > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Basilisk Gate.Power = (absent)
+Bot1.Battlefield.Basilisk Gate.Subtypes = Gate
+Bot1.Battlefield.Basilisk Gate.Keywords = (absent)

@@ -1,0 +1,44 @@
+# With one Gate, Azorius Guildgate becomes a 2/2. Basilisk Gate, played after that, doesn't make it bigger: X was counted as the
+# ability resolved. Tapping Basilisk Gate, an untapped Gate though it entered this turn, untaps the Sage, which makes Basilisk
+# Gate a 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Sage of the Maze
+Azorius Guildgate
+Basilisk Gate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of the Maze.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #2; Target: Azorius Guildgate)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azorius Guildgate.Power = 2
+? Bot1.Battlefield.Azorius Guildgate.Toughness = 2
+Bot1.Hand.Basilisk Gate.Play
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #3)
+Bot1.Choose(Basilisk Gate)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sage of the Maze.Tapped = false
+? Bot1.Battlefield.Basilisk Gate.Tapped = true
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #2; Target: Basilisk Gate)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Basilisk Gate.Power = 4
+Bot1.Battlefield.Azorius Guildgate.Power = 2
+Bot1.Battlefield.Azorius Guildgate.Tapped = false

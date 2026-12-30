@@ -1,0 +1,32 @@
+# The Sage is Bot1's only source of mana, and it makes two: Grizzly Bears ({1}{G}) is cast with it, Elderfang Ritualist ({2}{B})
+# can't be.
+
+[Bot1 Deck]
+Black Lotus
+Sage of the Maze
+Grizzly Bears
+Elderfang Ritualist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of the Maze.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Elderfang Ritualist.Cast(Mana: short)
+Bot1.Hand.Grizzly Bears.Cast(Looks: payable)
+Bot1.Battlefield.Sage of the Maze.Activate(Ability: #1)
+Bot1.Colors(Red; Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Sage of the Maze.Tapped = true
