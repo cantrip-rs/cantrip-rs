@@ -1,0 +1,66 @@
+# Stallion of Ashmouth with four card types: {1}{B} gives +1/+1 until end of turn; one land short is refused, and the pump is gone on T13.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Swamp
+Swamp
+Stallion of Ashmouth
+Swamp
+Swamp
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stallion of Ashmouth.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Stallion of Ashmouth.Activate(Cost: short)
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Stallion of Ashmouth.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stallion of Ashmouth.Power = 4
+? Bot1.Battlefield.Stallion of Ashmouth.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Stallion of Ashmouth.Power = 3
+
+[Expect]
+Bot1.Battlefield.Stallion of Ashmouth.Power = 3
+Bot1.Battlefield.Stallion of Ashmouth.Toughness = 3
