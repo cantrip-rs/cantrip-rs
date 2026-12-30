@@ -1,0 +1,54 @@
+# Woodland Changeling is a Time Lord too. It crews TARDIS, which attacks; the next spell Bot1 casts that turn, Grizzly Bears, has cascade and finds
+# Memnite. Nothing is asked about planeswalking: there is no planar deck. The spell after that has no cascade.
+
+[Bot1 Deck]
+Black Lotus
+TARDIS
+Woodland Changeling
+Black Lotus
+Grizzly Bears
+Mox Ruby
+Sol Ring
+Island
+Island
+Memnite
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.TARDIS.Cast
+Bot1.Hand.Woodland Changeling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.TARDIS.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(TARDIS > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Memnite; Mox Ruby; Sol Ring; TARDIS; Woodland Changeling
+Bot2.Life = 18
