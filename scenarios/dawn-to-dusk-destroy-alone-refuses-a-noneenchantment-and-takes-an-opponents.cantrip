@@ -1,0 +1,79 @@
+# Dawn to Dusk, chosen alone as "Destroy target enchantment": the target is any enchantment, here Bot2's Absolute Law. A non-enchantment
+# permanent, Bot2's Mox Pearl, is refused as the target, and "choose one or both" takes at least one mode, so choosing none is refused.
+# Bot1's Absolute Grace stays in Bot1's graveyard: the mode is not "return", so nothing comes back.
+
+[Bot1 Deck]
+Gleemox
+Mox Emerald
+Absolute Grace
+Dawn to Dusk
+Dawn to Dusk
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Absolute Law
+Dawn to Dusk
+Plains
+Plains
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Absolute Grace.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Absolute Law.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Dawn to Dusk.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot1.Battlefield.Absolute Grace)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Dawn to Dusk.Cast
+! Bot1.Modes(Count: 0)
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Absolute Law)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+? Bot1.Graveyard.Count = 2
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Absolute Law = (absent)
+Bot2.Graveyard = Absolute Law; Dawn to Dusk
+Bot1.Graveyard = Dawn to Dusk; Absolute Grace

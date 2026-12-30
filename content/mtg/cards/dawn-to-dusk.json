@@ -1,0 +1,6 @@
+{
+  "name": "Dawn to Dusk",
+  "manaCost": "{2}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Choose one or both —\n• Return target enchantment card from your graveyard to your hand.\n• Destroy target enchantment."
+}
