@@ -1,0 +1,94 @@
+# Kirri, Talented Sprout: "At the beginning of each of your postcombat main phases, return target Plant, Treefolk, or land card from your graveyard to your
+# hand." Grizzly Bears, Faithless Looting and Bot2's Forest are refused; Treefolk Seedlings returns on turn 3. Nothing triggers on Bot2's turn. On turn 5 Wall
+# of Vines returns, and Relentless Assault gives another postcombat main phase, which returns the Forest.
+
+[Bot1 Deck]
+Gleemox x5
+Buried Alive
+Faithless Looting
+Forest
+Plains
+Kirri, Talented Sprout
+Relentless Assault
+Plains x15
+Wall of Vines
+Treefolk Seedlings
+Grizzly Bears
+
+[Bot2 Deck]
+Gleemox
+Faithless Looting
+Forest x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Wall of Vines; Treefolk Seedlings; Grizzly Bears)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Plains)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Forest; Forest)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Kirri, Talented Sprout.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot1.Graveyard.Faithless Looting)
+! Bot1.Target(Bot2.Graveyard.Forest)
+Bot1.Target(Bot1.Graveyard.Treefolk Seedlings)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Treefolk Seedlings.Colors = Green
+[T4 Bot2.Main2]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Stack.Count = 0
+[T5 Bot1.Main2]
+Bot1.Target(Bot1.Graveyard.Wall of Vines)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Relentless Assault.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+[T5 Bot1.Main2]
+Bot1.Target(Bot1.Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Relentless Assault; Faithless Looting; Plains; Buried Alive; Grizzly Bears
