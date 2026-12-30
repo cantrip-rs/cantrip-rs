@@ -1,0 +1,46 @@
+# Lethal Protection's destroy target must be a creature, so Bot1 cannot cast it on Bot2's Mox Pearl, and nothing is destroyed (Oracle text, CR 115.1).
+[Bot1 Deck]
+Lethal Protection
+Mox Jet
+Forest
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Lethal Protection.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Ornithopter.Power = 0
