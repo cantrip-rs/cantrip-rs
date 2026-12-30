@@ -1,0 +1,61 @@
+# Blocked on turn 3 while Bot1's commander is in the command zone, the 5/5 Kraken has no ability to trigger. On turn 5
+# Elvish Mystic is there and the ability triggers, but Bot1 declines the "may": its hand holds only the cards of its two
+# draw steps.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Elvish Mystic
+
+[Bot1 Deck]
+Stormsurge Kraken
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Stormsurge Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stormsurge Kraken.Power = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stormsurge Kraken > Bot2)
+Bot2.Block(Memnite#1 > Stormsurge Kraken)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Command.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Stormsurge Kraken > Bot2)
+Bot2.Block(Memnite > Stormsurge Kraken)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 2
+Bot2.Battlefield.Count = 0

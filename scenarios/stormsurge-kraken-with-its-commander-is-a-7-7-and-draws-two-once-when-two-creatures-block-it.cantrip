@@ -1,0 +1,77 @@
+# Lieutenant (CR 903.3d): 7/7 while Bot1 controls its commander. Two creatures block the Kraken, which becomes blocked
+# once (CR 509.3c), so one ability triggers, and Bot1 draws two cards. Hexproof: Bot2's Unsummon can't target it, while
+# Ornithopter it can.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Elvish Mystic
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Bot1 Deck]
+Stormsurge Kraken
+Ornithopter
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Command.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Stormsurge Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stormsurge Kraken.Power = 7
+? Bot1.Battlefield.Stormsurge Kraken.Toughness = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Stormsurge Kraken)
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 1
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Stormsurge Kraken > Bot2)
+Bot2.Block(Memnite#1 > Stormsurge Kraken; Memnite#2 > Stormsurge Kraken)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 4
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
+Bot2.Life = 40
+Bot2.Graveyard.Count = 3
