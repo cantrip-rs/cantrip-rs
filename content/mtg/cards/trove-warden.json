@@ -1,0 +1,11 @@
+{
+  "name": "Trove Warden",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Cat Beast",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Vigilance\nLandfall — Whenever a land you control enters, exile target permanent card with mana value 3 or less from your graveyard.\nWhen this creature dies, put each permanent card exiled with it onto the battlefield under the control of that card's owner.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

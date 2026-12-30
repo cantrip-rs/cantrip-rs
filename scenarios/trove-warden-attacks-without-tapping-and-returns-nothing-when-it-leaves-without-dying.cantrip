@@ -1,0 +1,56 @@
+# Vigilance: Trove Warden attacks and stays untapped. Returned to its owner's hand it hasn't died, so Memnite stays in
+# exile.
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Bot1 Deck]
+Trove Warden
+Entomb
+Unsummon
+Gleemox x6
+Plains
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Trove Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Trove Warden > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Trove Warden.Tapped = false
+? Bot2.Life = 17
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Trove Warden)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Memnite

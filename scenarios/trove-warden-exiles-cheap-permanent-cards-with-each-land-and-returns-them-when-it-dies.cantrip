@@ -1,0 +1,108 @@
+# Landfall takes a permanent card with mana value 3 or less from Bot1's graveyard: Vampire Nighthawk, then Memnite. Hill
+# Giant costs 4, Buried Alive is a sorcery, and Bot2's Ornithopter is not in Bot1's graveyard. Bot2 takes the Warden
+# with Control Magic and Bot1 murders it: the two cards come back untapped under Bot1's control, their owner's, not
+# Bot2's.
+
+[Variant]
+Bot1: hand 14; maximum 14
+Bot2: hand 8; maximum 8
+
+[Bot1 Deck]
+Trove Warden
+Buried Alive
+Murder
+Gleemox x9
+Plains
+Plains
+Vampire Nighthawk
+Hill Giant
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Control Magic
+Ornithopter
+Viscera Seer
+Gleemox x5
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Trove Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Vampire Nighthawk; Hill Giant; Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Hand.Viscera Seer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Viscera Seer.Activate(Sacrifice: Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Target(Bot1.Graveyard.Hill Giant)
+! Bot1.Target(Bot1.Graveyard.Buried Alive)
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+? Exile = Vampire Nighthawk
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Trove Warden)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Trove Warden.Power = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot2.Battlefield.Trove Warden)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Exile.Count = 0
+Bot1.Battlefield.Vampire Nighthawk.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Vampire Nighthawk.Tapped = false
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Vampire Nighthawk = (absent)
