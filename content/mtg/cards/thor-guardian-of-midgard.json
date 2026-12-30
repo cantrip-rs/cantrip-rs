@@ -1,0 +1,11 @@
+{
+  "name": "Thor, Guardian of Midgard",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — God Warrior Hero",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever a source you control deals noncombat damage to an opponent, you may exile that many cards from the top of your library. You may play those cards this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

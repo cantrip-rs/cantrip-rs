@@ -1,0 +1,99 @@
+# Thor: a Prodigal Sorcerer Bot2 owns, taken with Act of Treason, is a source Bot1 controls, so its 1 damage to Bot2 exiles
+# one card. Bot2's own Lightning Bolt at Bot1 does nothing. Pyrohemia's 1 damage to each player triggers once for each of
+# the two opponents, and not for Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Gleemox
+Thor, Guardian of Midgard
+Act of Treason
+Pyrohemia
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Prodigal Sorcerer
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Thor, Guardian of Midgard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+? Exile.Count = 1
+[T5 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyrohemia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pyrohemia.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+
+[Expect]
+Exile.Count = 3
+Bot1.Life = 16
+Bot2.Life = 18
+Bot3.Life = 19
