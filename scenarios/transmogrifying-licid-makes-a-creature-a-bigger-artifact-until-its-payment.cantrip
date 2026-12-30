@@ -1,0 +1,58 @@
+# Transmogrifying Licid, an artifact creature: "{1}, {T}: ... becomes an Aura enchantment with enchant creature.
+# Attach it to target creature. You may pay {1} to end this effect." and "Enchanted creature gets +1/+1 and is an
+# artifact in addition to its other types." With no mana neither is paid. As an Aura it is no artifact ("stops being
+# all other permanent types", its ruling); Bot1's Grizzly Bears is a 3/3 artifact creature. Once {1} is paid the Licid
+# is an artifact creature again and the Bears a 2/2 that is none.
+
+[Bot1 Deck]
+Black Lotus x2
+Transmogrifying Licid
+Mountain
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Transmogrifying Licid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Transmogrifying Licid.Activate(Bot1.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Transmogrifying Licid.Activate(Bot1.Battlefield.Mountain)
+Bot1.Battlefield.Transmogrifying Licid.Activate(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transmogrifying Licid.Types = Enchantment
+? Bot1.Battlefield.Transmogrifying Licid.Subtypes = Aura
+? Bot1.Battlefield.Transmogrifying Licid.AttachedTo = Grizzly Bears
+! Bot1.Transmogrifying Licid.Activate(Mana: short)
+? Bot1.Battlefield.Grizzly Bears.Types = Creature; Artifact
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Transmogrifying Licid.Activate
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.Transmogrifying Licid.Types = Artifact; Creature
+? Bot1.Battlefield.Transmogrifying Licid.Subtypes = Licid
+? Bot1.Battlefield.Transmogrifying Licid.AttachedTo = (absent)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Types = Creature
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

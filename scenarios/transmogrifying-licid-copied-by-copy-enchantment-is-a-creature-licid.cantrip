@@ -1,0 +1,54 @@
+# Copy Enchantment may copy the Aura Transmogrifying Licid is, but what the ability made of it is an effect and not
+# copiable (CR 707.2): the copy enters as the artifact creature Licid, attached to nothing, with the ability the first
+# has lost, and with no payment to make.
+
+[Bot1 Deck]
+Gleemox x5
+Transmogrifying Licid
+Copy Enchantment
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Transmogrifying Licid.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Transmogrifying Licid.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Copy Enchantment.Cast
+Bot1.Accept
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Transmogrifying Licid#1.Types = Enchantment
+? Bot1.Battlefield.Transmogrifying Licid#2.Types = Artifact; Creature
+? Bot1.Battlefield.Transmogrifying Licid#2.Subtypes = Licid
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Transmogrifying Licid#2.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Transmogrifying Licid.Activate
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Toughness = 2
+Bot2.Battlefield.Memnite.Types = Artifact; Creature
