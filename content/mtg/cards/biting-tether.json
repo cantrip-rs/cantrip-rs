@@ -1,0 +1,6 @@
+{
+  "name": "Biting Tether",
+  "manaCost": "{4}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nYou control enchanted creature.\nAt the beginning of your upkeep, put a -1/-1 counter on enchanted creature."
+}
