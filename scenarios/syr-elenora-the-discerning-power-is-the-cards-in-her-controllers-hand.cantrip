@@ -1,0 +1,34 @@
+# Syr Elenora's power is the number of cards in Bot1's hand (CR 604.3). Bot1 plays an Island on each of turns 1 to 9 and draws on
+# turns 3 to 9; on turn 9 it casts her with five Islands, and her enters trigger draws a card. Six cards are then in hand.
+
+[Bot1 Deck]
+Syr Elenora, the Discerning
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Syr Elenora, the Discerning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Syr Elenora, the Discerning.Power = 6
+Bot1.Battlefield.Syr Elenora, the Discerning.Toughness = 4

@@ -1,0 +1,48 @@
+# Syr Elenora's opponent's spell that targets her costs {2} more (CR 601.2f): Go for the Throat costs four mana in all. Bot2 has
+# three Swamps on turn 10, so the spell is refused (CR 118.3) and Elenora, a 4-toughness creature, stays on the battlefield.
+
+[Bot1 Deck]
+Syr Elenora, the Discerning
+Island x20
+
+[Bot2 Deck]
+Swamp x3
+Go for the Throat
+Plains x16
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Syr Elenora, the Discerning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+! Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Syr Elenora, the Discerning; Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Syr Elenora, the Discerning.Toughness = 4
