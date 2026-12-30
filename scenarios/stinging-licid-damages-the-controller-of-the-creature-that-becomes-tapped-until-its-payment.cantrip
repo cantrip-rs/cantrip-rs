@@ -1,0 +1,81 @@
+# Stinging Licid among three players: "{1}{U}, {T}: ... becomes an Aura enchantment with enchant creature. Attach it
+# to target creature. You may pay {U} to end this effect." and "Whenever enchanted creature becomes tapped, this
+# creature deals 2 damage to that creature's controller." {R}{R} does not pay {1}{U}, nor {R} the {U}. Bot3's Memnite
+# wears it: Bot2's Memnite attacking on turn 5 costs nobody 2, Bot3's attacking Bot2 on turn 6 costs Bot3 2 (CR
+# 508.1f). Bot1 pays {U} on turn 7, and the attack on turn 9 costs Bot3 nothing.
+
+[Bot1 Deck]
+Black Lotus
+Stinging Licid
+Mox Ruby
+Mox Sapphire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Stinging Licid.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Stinging Licid.Activate(Bot3.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Stinging Licid.Activate(Bot1.Battlefield.Mountain)
+Bot1.Battlefield.Stinging Licid.Activate(Bot3.Battlefield.Memnite)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Stinging Licid.Types = Enchantment
+? Bot1.Battlefield.Stinging Licid.Subtypes = Aura
+? Bot1.Battlefield.Stinging Licid.AttachedTo = Memnite
+! Bot1.Stinging Licid.Activate(Mana: short)
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Life = 20
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack(Memnite > Bot2)
+[T6 Bot3.Main2]
+? Bot1.Life = 19
+? Bot2.Life = 19
+? Bot3.Life = 18
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Stinging Licid.Activate
+? Bot1.Mana = {R}
+? Stack.Count = 0
+? Bot1.Battlefield.Stinging Licid.Types = Creature
+? Bot1.Battlefield.Stinging Licid.Subtypes = Licid
+? Bot1.Battlefield.Stinging Licid.AttachedTo = (absent)
+[T9 Bot3.DeclareAttackers]
+Bot3.Attack(Memnite > Bot2)
+[T9 Bot3.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Life = 19
+Bot2.Life = 18
+Bot3.Life = 18
