@@ -1,0 +1,40 @@
+# Bot2 chooses the other: it loses 2 life more and Bot1 draws two cards. Bot2 keeps its Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Damocles Base, Sword of Kang
+Hill Giant
+Island x2
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Damocles Base, Sword of Kang.Cast
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Damocles Base, Sword of Kang.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Damocles Base, Sword of Kang > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(You lose 2 life)
+
+[Expect]
+Bot2.Life = 13
+Bot1.Hand.Count = 5
+Bot2.Battlefield = Memnite

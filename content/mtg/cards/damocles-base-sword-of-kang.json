@@ -1,0 +1,12 @@
+{
+  "name": "Damocles Base, Sword of Kang",
+  "manaCost": "{4}{B}",
+  "type": "Legendary Artifact — Vehicle",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, deathtouch\nWhenever Damocles Base deals combat damage to a player, that player faces a villainous choice — They sacrifice a nontoken creature of their choice, or they lose 2 life and you draw two cards.\nCrew 3",
+  "keywords": [
+    "Flying",
+    "Deathtouch"
+  ]
+}
