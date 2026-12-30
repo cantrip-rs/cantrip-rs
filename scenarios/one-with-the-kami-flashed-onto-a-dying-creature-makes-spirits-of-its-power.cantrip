@@ -1,0 +1,65 @@
+# One with the Kami has flash: on Bot2's turn, with Terminate aimed at Bot1's Grizzly Bears, Bot1 enchants the Bears (Bot2's Memnite isn't "you control") and
+# pumps it with Giant Growth. It dies as a 5/5, and five 1/1 colorless Spirits are created (CR 603.10a, 608.2h).
+
+[Bot1 Deck]
+Gleemox x5
+Grizzly Bears
+One with the Kami
+Giant Growth
+Forest x12
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Terminate
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.One with the Kami.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.One with the Kami.Cast(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = One with the Kami; Grizzly Bears; Giant Growth
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Spirit Token#6 = (absent)
+Bot1.Battlefield.Spirit Token#5.Power = 1
+Bot1.Battlefield.Spirit Token#5.Toughness = 1
+Bot1.Battlefield.Spirit Token#5.Colors = (absent)
+Bot1.Battlefield.Spirit Token#5.Subtypes = Spirit
