@@ -1,0 +1,44 @@
+# Launch Party sacrifices Bot1's own Ornithopter as its additional cost, then destroys Bot2's Ornithopter and Bot2 loses two life (Oracle text, CR 118.8, 608.2h).
+[Bot1 Deck]
+Launch Party
+Mox Jet
+Ornithopter
+Forest
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Launch Party.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard.Count = 2
