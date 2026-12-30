@@ -1,0 +1,55 @@
+# Every creature able to block Breaker of Armies does: Bot2's Ornithopter must (no blocks is refused), while its Llanowar
+# Elves, tapped for mana in declare attackers, cannot and need not.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Breaker of Armies
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Breaker of Armies.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Breaker of Armies > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Llanowar Elves.Activate
+! Bot2.Block(Count: 0)
+Bot2.Block(Ornithopter > Breaker of Armies)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Breaker of Armies.Types = Creature
+Bot1.Battlefield.Breaker of Armies.Subtypes = Eldrazi
+Bot1.Battlefield.Breaker of Armies.Power = 10
+Bot1.Battlefield.Breaker of Armies.Toughness = 8

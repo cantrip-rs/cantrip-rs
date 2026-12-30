@@ -1,0 +1,8 @@
+{
+  "name": "Breaker of Armies",
+  "manaCost": "{8}",
+  "type": "Creature — Eldrazi",
+  "power": 10,
+  "toughness": 8,
+  "oracleText": "All creatures able to block this creature do so."
+}
