@@ -1,0 +1,56 @@
+# Avatar of Slaughter: on turn 3 it must attack itself and deals 16. On turn 4 Bot2's Memnite must attack and deals 2; the Ornithopter Bot2
+# cast that turn is not able to and need not (CR 508.1d).
+
+[Variant]
+Bot1: hand 9; maximum 20
+Bot2: hand 2; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Avatar of Slaughter
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Avatar of Slaughter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot1.Battlefield.Avatar of Slaughter.Keywords = DoubleStrike
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Avatar of Slaughter)
+[T3 Bot1.Main2]
+? Bot2.Life = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
