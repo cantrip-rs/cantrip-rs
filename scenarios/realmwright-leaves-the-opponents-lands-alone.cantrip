@@ -1,0 +1,24 @@
+# Realmwright with Forest chosen: Bot2's Island, a land Bot1 does not control, stays an Island alone (CR 205.1b).
+
+[Bot1 Deck]
+Island
+Realmwright
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Realmwright.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Island.Subtypes = Island

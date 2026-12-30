@@ -1,0 +1,24 @@
+# Realmwright, cast for U on turn 1, chooses Forest as it enters; Bot1's Island is then an Island and a Forest too, in addition to
+# its other types (CR 205.1b, 614.12a, 613.1d).
+
+[Bot1 Deck]
+Island
+Realmwright
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Realmwright.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island.Subtypes = Forest; Island

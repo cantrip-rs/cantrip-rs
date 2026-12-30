@@ -1,0 +1,8 @@
+{
+  "name": "Realmwright",
+  "manaCost": "{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "As this creature enters, choose a basic land type.\nLands you control are the chosen type in addition to their other types."
+}
