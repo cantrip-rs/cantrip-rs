@@ -16,11 +16,6 @@ static HUMAN_NOBLE: CardDef = CardDef {
     ..token!(Human Noble)
 };
 
-/// "... have horsemanship" (CR 702.31, layer 6).
-fn have_horsemanship(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.keywords = chars.keywords.with(Keyword::Horsemanship);
-}
-
 /// The 2/2 white Horse creature token with "Doctors you control have horsemanship."
 static HORSE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
@@ -30,7 +25,7 @@ static HORSE: CardDef = CardDef {
     statics: &[static_ability(
         Layer::Ability,
         statics::your_of_subtype::<{ Subtype::Doctor as u16 }>,
-        have_horsemanship,
+        statics::have_horsemanship,
         "Doctors you control have horsemanship.",
     )],
     text: "Doctors you control have horsemanship.",

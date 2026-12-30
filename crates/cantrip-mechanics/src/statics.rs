@@ -1034,10 +1034,27 @@ pub fn have_shroud(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Shroud);
 }
 
+/// "[This] gets +1/+1 for each poison counter your opponents have." (CR 122.1f, 613.4c) as a static ability's `StaticDef::apply` with
+/// `itself`: all opponents' counters together, read whenever characteristics are computed, so counters given by combat damage
+/// count at once. Vishgraz, the Doomhive and Mycosynth Fiend print it.
+pub fn plus_one_per_opposing_poison(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let state = q.state();
+    let you = state.obj(source).controller;
+    let poison: i32 = state.opponents(you).map(|opponent| state.player(opponent).poison() as i32).sum();
+    chars.power = chars.power.map(|v| v + poison);
+    chars.toughness = chars.toughness.map(|v| v + poison);
+}
+
 /// "... has intimidate" (CR 702.13, layer 6) as a static ability's `StaticDef::apply`. Cavern Lampad's enchanted creature,
 /// Nuka-Nuke Launcher's and Executioner's Hood's equipped creatures print it.
 pub fn have_intimidate(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Intimidate);
+}
+
+/// "... have horsemanship" (CR 702.31, layer 6) as a static ability's `StaticDef::apply`. Herald of Hoofbeats and The Girl in the
+/// Fireplace print it.
+pub fn have_horsemanship(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Horsemanship);
 }
 
 /// "[These] have split second" (CR 702.61a, layer 6): `StaticDef::apply` for a static ability that grants it, with
