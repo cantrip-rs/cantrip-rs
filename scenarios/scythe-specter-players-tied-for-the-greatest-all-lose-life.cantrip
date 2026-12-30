@@ -1,0 +1,39 @@
+# Scythe Specter: Bot2 and Bot3 both discard a card with mana value 3, the greatest, so each loses 3 life (CR 119.3), Bot2 after
+# 4 combat damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Scythe Specter
+Island x30
+
+[Bot2 Deck]
+Divination
+Island x30
+
+[Bot3 Deck]
+Jace Beleren
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scythe Specter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Scythe Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Divination)
+Bot3.Choose(Jace Beleren)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot3.Life = 17
