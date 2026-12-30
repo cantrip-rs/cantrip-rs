@@ -1,0 +1,50 @@
+# Daybreak Coronet enchants a "creature with another Aura attached to it". When Bot2's Disenchant destroys Cartouche of Solidarity, Savannah
+# Lions wear no other Aura, so the Coronet is attached to an illegal object and goes to the graveyard (CR 704.5m). The Lions are 2/1.
+
+[Bot1 Deck]
+Gleemox x4
+Savannah Lions
+Cartouche of Solidarity
+Daybreak Coronet
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cartouche of Solidarity.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Daybreak Coronet.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Cartouche of Solidarity)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Daybreak Coronet; Cartouche of Solidarity
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)

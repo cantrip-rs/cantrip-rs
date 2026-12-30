@@ -1,0 +1,50 @@
+# Savannah Lions (2/1) wears Cartouche of Solidarity (+1/+1, first strike), so it has another Aura attached and Daybreak Coronet
+# may enchant it. Lions is then a 6/5 with first strike, vigilance and lifelink: it attacks on turn 5 and Bot2 loses 6,
+# Bot1 gains 6, and Lions stays untapped.
+
+[Bot1 Deck]
+Savannah Lions
+Cartouche of Solidarity
+Daybreak Coronet
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Cartouche of Solidarity.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Daybreak Coronet.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 6
+? Bot1.Battlefield.Savannah Lions.Toughness = 5
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 26
+Bot1.Battlefield.Savannah Lions.Power = 6
+Bot1.Battlefield.Savannah Lions.Toughness = 5
+Bot1.Battlefield.Savannah Lions.Tapped = false
