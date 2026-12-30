@@ -1,0 +1,51 @@
+# "You" is New Perspectives' controller, and only cycling costs are replaced: Bot2, with eight cards in hand on turn 2, can't cycle Miscalculation
+# for {0}, and Bot1, with seven on turn 7, can't cast Lightning Bolt with only blue mana nor animate Mutavault for {0}, though cycling Miscalculation
+# costs nothing.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+New Perspectives
+Miscalculation
+Lightning Bolt
+Mutavault
+Island x20
+
+[Bot2 Deck]
+Miscalculation
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.New Perspectives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+! Bot2.Hand.Miscalculation.Activate(Ability: rather than its cost (New Perspectives))
+[T3 Bot1.Main1]
+Bot1.Hand.Mutavault.Play
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 7
+! Bot1.Battlefield.Mutavault.Activate(Ability: rather than its cost (New Perspectives))
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Miscalculation.Activate(Ability: rather than its cost (New Perspectives))
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Miscalculation; Black Lotus
+Bot1.Hand.Count = 7
