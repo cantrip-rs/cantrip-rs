@@ -1,0 +1,6 @@
+{
+  "name": "Expert-Level Safe",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, exile the top two cards of your library face down.\n{1}, {T}: You and target opponent each secretly choose 1, 2, or 3. Then those choices are revealed. If they match, sacrifice this artifact and put all cards exiled with it into their owners' hands. Otherwise, exile the top card of your library face down."
+}
