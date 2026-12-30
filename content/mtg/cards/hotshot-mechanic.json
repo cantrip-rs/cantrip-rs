@@ -1,0 +1,11 @@
+{
+  "name": "Hotshot Mechanic",
+  "manaCost": "{W}",
+  "type": "Artifact Creature — Fox Pilot",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature crews Vehicles as though its power were 2 greater.",
+  "keywords": [
+    "CrewsAsThoughPowerTwoGreater"
+  ]
+}

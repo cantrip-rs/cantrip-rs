@@ -1,0 +1,43 @@
+# Hotshot Mechanic: "This creature crews Vehicles as though its power were 2 greater." With no other creature it crews
+# Esika's Chariot's Crew 4 alone; its power stays 2.
+
+[Bot1 Deck]
+Savannah
+Hotshot Mechanic
+Savannah
+Savannah
+Savannah
+Esika's Chariot
+Savannah x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Savannah.Play
+Bot1.Battlefield.Savannah.Activate(Ability: {W})
+Bot1.Hand.Hotshot Mechanic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Savannah.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Savannah.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Savannah.Play
+Bot1.Battlefield.Savannah.Activate(Ability: {G})
+Bot1.Battlefield.Savannah.Activate(Ability: {G})
+Bot1.Battlefield.Savannah.Activate(Ability: {G})
+Bot1.Battlefield.Savannah.Activate(Ability: {G})
+Bot1.Hand.Esika's Chariot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Esika's Chariot.Activate(Ability: Crew)
+Bot1.Choose(Hotshot Mechanic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hotshot Mechanic.Power = 2
+? Bot1.Battlefield.Hotshot Mechanic.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Esika's Chariot.Types = Artifact; Creature
