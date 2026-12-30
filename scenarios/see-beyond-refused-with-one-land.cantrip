@@ -1,0 +1,20 @@
+# See Beyond: "Draw two cards, then shuffle a card from your hand into your library." It costs {1}{U}; on turn 1 Bot1 has one Island, so the
+# spell is refused for mana. Nothing is drawn and the hand keeps all six remaining cards.
+
+[Bot1 Deck]
+See Beyond
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.See Beyond.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 13

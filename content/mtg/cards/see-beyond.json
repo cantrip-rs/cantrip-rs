@@ -1,0 +1,6 @@
+{
+  "name": "See Beyond",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw two cards, then shuffle a card from your hand into your library."
+}

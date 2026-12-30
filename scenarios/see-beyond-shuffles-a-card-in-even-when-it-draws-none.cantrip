@@ -1,0 +1,40 @@
+# See Beyond while no draw is allowed: Bot2's Spirit of the Labyrinth lets each player draw one card a turn, and Bot1 has had it
+# on turn 3. No card is drawn, and Bot1 still shuffles one from its hand into its library. Library 13, 12 after the turn's draw,
+# 13 after the spell.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+See Beyond
+Memnite
+Island x16
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Spirit of the Labyrinth
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Spirit of the Labyrinth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.See Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Shuffles = 1
+Bot1.Library.Count = 13
+Bot1.Hand = Island; Island; Island; Island
