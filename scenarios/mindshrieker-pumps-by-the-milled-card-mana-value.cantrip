@@ -1,0 +1,41 @@
+# "{2}: Target player mills a card. This creature gets +X/+X until end of turn, where X is the milled card's mana value": Mindshrieker
+# (1/1) is cast on turn 3 and on turn 5 its ability targets Bot2 and mills Grizzly Bears, mana value 2, so it becomes 3/3 until the
+# end of turn (CR 611.2, 701.17a). Bot2's library is ordered so the Bears are the card milled on turn 5; Bot2 draws on turns 2 and 4.
+
+[Bot1 Deck]
+Mindshrieker
+Island x19
+
+[Bot2 Deck]
+Island x9
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mindshrieker.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mindshrieker.Activate(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Library.Count = 10
+Bot1.Battlefield.Mindshrieker.Power = 3
+Bot1.Battlefield.Mindshrieker.Toughness = 3

@@ -1,0 +1,43 @@
+# The ability is independent of its source (CR 113.7a): Bot2 kills Mindshrieker with Shock in response, and Bot2 still
+# mills a card.
+
+[Bot1 Deck]
+Black Lotus
+Mindshrieker
+Mox Ruby
+Mox Jet
+Island x11
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x5
+Forest
+Plains
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mindshrieker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mindshrieker.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Mindshrieker)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mindshrieker = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Plains; Shock
