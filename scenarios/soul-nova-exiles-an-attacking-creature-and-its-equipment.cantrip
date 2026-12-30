@@ -1,0 +1,75 @@
+# Soul Nova, cast on turn six in Bot2's declare attackers step, exiles the attacking Savannah Lions and the Bonesplitter equipped to it. The Goblin Piker, a creature that did not attack, is refused as a target. Soul Nova ends in Bot1's graveyard.
+
+[Bot1 Deck]
+Soul Nova
+Plains
+Plains
+Island
+Mox Pearl
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Goblin Piker
+Bonesplitter
+Plains
+Mountain
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Pass
+! Bot1.Hand.Soul Nova.Cast(Bot2.Battlefield.Goblin Piker)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soul Nova.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Savannah Lions; Bonesplitter
+Exile.Count = 2
+Bot1.Graveyard = Soul Nova
+Bot1.Life = 20
+Bot2.Battlefield = Mountain; Plains; Swamp; Goblin Piker

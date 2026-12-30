@@ -1,0 +1,6 @@
+{
+  "name": "Soul Nova",
+  "manaCost": "{3}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target attacking creature and all Equipment attached to it."
+}
