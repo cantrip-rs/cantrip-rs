@@ -1,0 +1,12 @@
+{
+  "name": "Thryx, the Sudden Storm",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — Elemental Giant",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nSpells you cast with mana value 5 or greater cost {1} less to cast and can't be countered.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
