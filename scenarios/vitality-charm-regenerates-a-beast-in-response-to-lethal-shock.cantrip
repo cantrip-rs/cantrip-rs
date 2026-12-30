@@ -1,0 +1,52 @@
+# Vitality Charm's third mode ("Regenerate target Beast", CR 701.19a): Colossodon Yearling (2/4, a Beast) takes 4 from two Shocks on turn 4.
+# Bot1 answers the second Shock with the Charm, paid with a Forest: the shield replaces the destruction, taps the Colossodon and removes the damage.
+[Bot1 Deck]
+Black Lotus
+Colossodon Yearling
+Vitality Charm
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Colossodon Yearling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Colossodon Yearling)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Colossodon Yearling)
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Vitality Charm.Cast
+Bot1.Modes(Regenerate target Beast)
+Bot1.Target(Bot1.Battlefield.Colossodon Yearling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Colossodon Yearling.Tapped = true
+Bot1.Battlefield.Colossodon Yearling.Damage = 0

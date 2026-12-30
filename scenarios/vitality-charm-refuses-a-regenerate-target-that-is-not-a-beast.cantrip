@@ -1,0 +1,42 @@
+# Vitality Charm's "Regenerate target Beast" mode cannot target Bot1's Ornithopter (an Artifact Creature, not a Beast): the target is refused.
+# The Colossodon Yearling (a Beast) is on the battlefield so the mode is offered; accepting it is the positive control.
+[Bot1 Deck]
+Black Lotus
+Colossodon Yearling
+Ornithopter
+Vitality Charm
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Colossodon Yearling.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Vitality Charm.Cast
+Bot1.Modes(Regenerate target Beast)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Colossodon Yearling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Colossodon Yearling.Damage = 0
+Bot1.Battlefield.Ornithopter.Damage = 0
