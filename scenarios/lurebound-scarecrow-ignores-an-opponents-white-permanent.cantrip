@@ -1,0 +1,44 @@
+# Lurebound Scarecrow with White chosen on turn 3: Bot2 controls a white Savannah Lions, but Bot1 controls no white permanent of its own (its lands
+# are colourless and Mox Pearl is colourless). The state trigger "you control no permanents of the chosen color" fires for Bot1, so the Scarecrow is
+# sacrificed (CR 603.8, 701.21a). Bot2's permanent does not count for Bot1.
+
+[Bot1 Deck]
+Lurebound Scarecrow
+Mox Pearl
+Plains
+Island
+Plains x15
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lurebound Scarecrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Lurebound Scarecrow
+Bot1.Life = 20

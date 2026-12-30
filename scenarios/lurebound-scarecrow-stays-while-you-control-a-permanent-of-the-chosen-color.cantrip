@@ -1,0 +1,45 @@
+# Lurebound Scarecrow with White chosen on turn 3: Bot1's Savannah Lions is a white permanent, so "you control no permanents of the chosen
+# color" is false and the Scarecrow stays on the battlefield as a 4/4 (CR 603.8, 105.2). Mox Pearl is colourless and does not count.
+
+[Bot1 Deck]
+Lurebound Scarecrow
+Savannah Lions
+Mox Pearl
+Plains
+Island
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lurebound Scarecrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Lurebound Scarecrow.Power = 4
+Bot1.Battlefield.Lurebound Scarecrow.Toughness = 4
+Bot1.Graveyard.Count = 0
