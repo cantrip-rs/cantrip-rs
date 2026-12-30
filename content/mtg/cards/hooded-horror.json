@@ -1,0 +1,8 @@
+{
+  "name": "Hooded Horror",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This creature can't be blocked as long as defending player controls the most creatures or is tied for the most."
+}
