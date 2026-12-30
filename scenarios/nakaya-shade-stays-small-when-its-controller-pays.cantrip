@@ -1,0 +1,39 @@
+# "Unless any player pays {2}" includes Nakaya Shade's controller. On turn 3 Bot1 activates the ability with the Swamp and then pays {2} from
+# Black Lotus: the Shade stays 1/1.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Nakaya Shade
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nakaya Shade.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nakaya Shade.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.PayCost
+Bot2.Decline
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Nakaya Shade.Power = 1
+Bot1.Battlefield.Nakaya Shade.Toughness = 1
+Bot1.Graveyard = Black Lotus
