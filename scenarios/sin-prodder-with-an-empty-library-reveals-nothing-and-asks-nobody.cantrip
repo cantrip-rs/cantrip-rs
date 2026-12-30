@@ -1,0 +1,28 @@
+# Sin Prodder with an empty library: there is no card to reveal, so Bot2 has nothing to have put into the graveyard and isn't
+# asked (CR 608.2d), and no damage is dealt. Bot1 then loses the game for its draw (CR 104.3c).
+
+[Bot1 Deck]
+Black Lotus
+Sin Prodder
+Mountain x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sin Prodder.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot2.Accept
+? Bot1.Library.Count = 0
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Life = 20

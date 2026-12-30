@@ -1,0 +1,11 @@
+{
+  "name": "Sin Prodder",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Devil",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Menace\nAt the beginning of your upkeep, reveal the top card of your library. Any opponent may have you put that card into your graveyard. If a player does, this creature deals damage to that player equal to that card's mana value. Otherwise, put that card into your hand.",
+  "keywords": [
+    "Menace"
+  ]
+}

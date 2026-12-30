@@ -1,0 +1,55 @@
+# Sin Prodder, three players: each opponent in turn order after you is asked. Turn 10 (Bot1): Bot2 says no and Bot3 yes, so
+# Craw Wurm (mana value 6) goes to the graveyard and Bot3 takes 6. Turn 13: Bot2 says yes to a land (0) and Bot3 is not
+# asked. Turn 16: both say no and the Grizzly Bears go to Bot1's hand.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Sin Prodder
+Mountain x6
+Craw Wurm
+Mountain
+Mountain
+Mountain
+Grizzly Bears
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sin Prodder.Cast
+[T10 Bot1.Upkeep]
+Bot2.Decline
+Bot3.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 14
+? Bot2.Life = 20
+[T13 Bot1.Upkeep]
+Bot2.Accept
+! Bot3.Accept
+? Bot2.Life = 20
+? Bot1.Battlefield.Sin Prodder.Keywords = Menace
+[T16 Bot1.Upkeep]
+Bot2.Decline
+Bot3.Decline
+
+[Expect]
+Bot3.Life = 14
+Bot2.Life = 20
+Bot1.Graveyard = Mountain; Mountain; Craw Wurm
+Bot1.Hand.Grizzly Bears.Power = 2

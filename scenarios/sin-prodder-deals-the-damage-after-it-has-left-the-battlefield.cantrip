@@ -1,0 +1,36 @@
+# Sin Prodder killed with its upkeep trigger on the stack: the ability resolves, Bot2 says yes, and Craw Wurm's mana value
+# (6) is dealt by the Prodder as it last existed (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sin Prodder
+Shock
+Mountain x3
+Craw Wurm
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Sin Prodder.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Sin Prodder)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sin Prodder = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Craw Wurm; Sin Prodder; Shock; Black Lotus; Black Lotus
