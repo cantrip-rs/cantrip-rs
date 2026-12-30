@@ -1,0 +1,27 @@
+# Grove of the Guardian (CR 605.1a, 106.1b): its first ability, {T}: Add {C}, is a mana ability. On turn 1 Bot1 taps the Grove for one colorless
+# mana and the Grove is tapped; the pool holds exactly {C}.
+
+[Bot1 Deck]
+Grove of the Guardian
+Memnite
+Mox Pearl
+Mox Emerald
+Forest
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Grove of the Guardian.Play
+Bot1.Battlefield.Grove of the Guardian.Activate(Ability: #1)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Grove of the Guardian.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grove of the Guardian.Tapped = true
+Bot1.Life = 20

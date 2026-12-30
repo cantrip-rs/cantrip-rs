@@ -1,0 +1,48 @@
+# Grove of the Guardian taps two untapped creatures (CR 602.2b, 118.3). Mox Emerald is an untapped artifact that is not a creature, and Bot1 has
+# only Memnite. Five other mana sources pay the mana part, so the only short part is the second creature: the activation is refused and the
+# Mox Emerald stays untapped.
+
+[Bot1 Deck]
+Grove of the Guardian
+Memnite
+Mox Emerald
+Forest
+Forest
+Forest
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Grove of the Guardian.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Grove of the Guardian.Activate(Ability: #2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grove of the Guardian.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Count = 8
