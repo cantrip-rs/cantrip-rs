@@ -1,0 +1,52 @@
+# Bot1 casts Memnite and Grapeshot: Psychic Battle triggers for Grapeshot's own target, and the cards revealed, Island and Island, tie. The
+# storm copy keeps its target (CR 707.10c), which no player chose, and Psychic Battle doesn't trigger for it.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Gleemox x5
+Psychic Battle
+Memnite
+Grapeshot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psychic Battle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Grapeshot.Cast(Bot2)
+Bot1.Triggers(Grapeshot; Psychic Battle)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18

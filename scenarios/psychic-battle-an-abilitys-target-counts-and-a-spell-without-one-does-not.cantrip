@@ -1,0 +1,65 @@
+# Prodigal Sorcerer's activated ability chooses a target (CR 602.2b): Bot2, with Hill Giant on top, turns its 1 damage to the Sorcerer
+# itself, which dies. Divination has no target, and no Battle is fought.
+
+[Variant]
+Bot1: hand 13
+
+[Bot1 Deck]
+Gleemox x10
+Concordant Crossroads
+Prodigal Sorcerer
+Psychic Battle
+Divination
+Island x20
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psychic Battle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Target(Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Graveyard = Prodigal Sorcerer
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Divination; Prodigal Sorcerer

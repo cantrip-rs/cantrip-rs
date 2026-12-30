@@ -1,0 +1,68 @@
+# Fire has two targets, chosen at one time: each of the two Psychic Battles triggers once, not once for each target, and neither for the
+# changes the other makes. Bot2 reveals Serra Angel both times. First it moves the damage meant for itself to Bot1, keeping the other
+# target; the second time it moves the damage meant for its Memnite to itself.
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Gleemox x7
+Psychic Battle x2
+Fire // Ice
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x7
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psychic Battle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psychic Battle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Fire // Ice.Cast(Ability: Fire)
+Bot1.Divide(Bot2: 1; Memnite: 1)
+Bot1.Triggers(Psychic Battle; Psychic Battle)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot2.Target(Bot1)
+Bot2.Target()
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Target()
+Bot2.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Battlefield = Memnite
