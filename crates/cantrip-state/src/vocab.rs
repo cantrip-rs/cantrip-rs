@@ -3151,13 +3151,25 @@ counter_kinds! {
     Suspect = 235, "suspect", "Suspect";
     Ember = 236, "ember", "Ember";
     Exalted = 237, "exalted", "Exalted";
+    // The variants of a hexproof counter (CR 122.1b, 702.11d), one for each quality a creature card is printed with.
+    HexproofFromWhite = 238, "hexproof from white", "HexproofFromWhite";
+    HexproofFromBlue = 239, "hexproof from blue", "HexproofFromBlue";
+    HexproofFromBlack = 240, "hexproof from black", "HexproofFromBlack";
+    HexproofFromRed = 241, "hexproof from red", "HexproofFromRed";
+    HexproofFromGreen = 242, "hexproof from green", "HexproofFromGreen";
+    HexproofFromMonocolored = 243, "hexproof from monocolored", "HexproofFromMonocolored";
+    HexproofFromMulticolored = 244, "hexproof from multicolored", "HexproofFromMulticolored";
+    HexproofFromAbilities = 245, "hexproof from activated and triggered abilities", "HexproofFromAbilities";
+    HexproofFromInstants = 246, "hexproof from instants", "HexproofFromInstants";
+    HexproofFromPlaneswalkers = 247, "hexproof from planeswalkers", "HexproofFromPlaneswalkers";
 }
 
 impl CounterKind {
     /// The keyword counters (CR 122.1b): "flying, first strike, double strike, deathtouch, decayed, exalted, haste, hexproof,
     /// indestructible, lifelink, menace, reach, shadow, trample, and vigilance". Each grants a `Keyword` (`keyword`), but
-    /// exalted, which is a triggered ability (CR 702.83a) the layers give for each such counter.
-    pub const KEYWORDS: [CounterKind; 15] = [
+    /// exalted, which is a triggered ability (CR 702.83a) the layers give for each such counter. "Hexproof" there is each variant
+    /// of it too (the ruling on Kathril, Aspect Warper): the last ten, which grant a quality (`hexproof_from`).
+    pub const KEYWORDS: [CounterKind; 25] = [
         CounterKind::Flying,
         CounterKind::FirstStrike,
         CounterKind::DoubleStrike,
@@ -3173,10 +3185,20 @@ impl CounterKind {
         CounterKind::Shadow,
         CounterKind::Trample,
         CounterKind::Vigilance,
+        CounterKind::HexproofFromWhite,
+        CounterKind::HexproofFromBlue,
+        CounterKind::HexproofFromBlack,
+        CounterKind::HexproofFromRed,
+        CounterKind::HexproofFromGreen,
+        CounterKind::HexproofFromMonocolored,
+        CounterKind::HexproofFromMulticolored,
+        CounterKind::HexproofFromAbilities,
+        CounterKind::HexproofFromInstants,
+        CounterKind::HexproofFromPlaneswalkers,
     ];
 
     /// The keyword a keyword counter grants (CR 122.1b). None for an exalted counter, whose keyword is only a triggered ability
-    /// (CR 702.83a) and no `Keyword`.
+    /// (CR 702.83a) and no `Keyword`, and for a variant of hexproof (`hexproof_from`).
     pub fn keyword(self) -> Option<Keyword> {
         match self {
             CounterKind::Flying => Some(Keyword::Flying),
@@ -3193,6 +3215,23 @@ impl CounterKind {
             CounterKind::Shadow => Some(Keyword::Shadow),
             CounterKind::Trample => Some(Keyword::Trample),
             CounterKind::Vigilance => Some(Keyword::Vigilance),
+            _ => None,
+        }
+    }
+
+    /// The quality of a "hexproof from [quality]" counter (CR 122.1b, 702.11d).
+    pub fn hexproof_from(self) -> Option<HexproofFrom> {
+        match self {
+            CounterKind::HexproofFromWhite => Some(HexproofFrom::color(Color::White)),
+            CounterKind::HexproofFromBlue => Some(HexproofFrom::color(Color::Blue)),
+            CounterKind::HexproofFromBlack => Some(HexproofFrom::color(Color::Black)),
+            CounterKind::HexproofFromRed => Some(HexproofFrom::color(Color::Red)),
+            CounterKind::HexproofFromGreen => Some(HexproofFrom::color(Color::Green)),
+            CounterKind::HexproofFromMonocolored => Some(HexproofFrom::MONOCOLORED),
+            CounterKind::HexproofFromMulticolored => Some(HexproofFrom::MULTICOLORED),
+            CounterKind::HexproofFromAbilities => Some(HexproofFrom::ABILITIES),
+            CounterKind::HexproofFromInstants => Some(HexproofFrom::card_type(CardType::Instant)),
+            CounterKind::HexproofFromPlaneswalkers => Some(HexproofFrom::card_type(CardType::Planeswalker)),
             _ => None,
         }
     }
@@ -4317,10 +4356,10 @@ mod carrion_counter_tests {
         assert_eq!(CounterKind::Bait as usize, 115);
         assert_eq!(CounterKind::Gold as usize, 116);
         assert_eq!(CounterKind::Bloodline as usize, 117);
-        for (kind, id) in [(CounterKind::Acorn, 118), (CounterKind::Isolation, 175), (CounterKind::Winch, 231), (CounterKind::Theft, 232), (CounterKind::Enlightened, 233), (CounterKind::Ribbon, 234), (CounterKind::Suspect, 235), (CounterKind::Ember, 236), (CounterKind::Exalted, 237)] {
+        for (kind, id) in [(CounterKind::Acorn, 118), (CounterKind::Isolation, 175), (CounterKind::Winch, 231), (CounterKind::Theft, 232), (CounterKind::Enlightened, 233), (CounterKind::Ribbon, 234), (CounterKind::Suspect, 235), (CounterKind::Ember, 236), (CounterKind::Exalted, 237), (CounterKind::HexproofFromWhite, 238), (CounterKind::HexproofFromPlaneswalkers, 247)] {
             assert_eq!(kind as usize, id);
         }
-        assert_eq!(CounterKind::COUNT, 238);
+        assert_eq!(CounterKind::COUNT, 248);
         assert!(!CounterKind::POWER_TOUGHNESS.iter().any(|(kind, _, _)| *kind == carrion));
     }
     #[test]
