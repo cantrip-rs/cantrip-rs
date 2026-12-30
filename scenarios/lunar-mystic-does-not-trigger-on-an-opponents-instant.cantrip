@@ -1,0 +1,33 @@
+# Lunar Mystic: "Whenever you cast an instant spell". Bot2's Lightning Bolt is not Bot1's: nothing triggers, Bot1 goes to 17 and
+# its library stays at 13.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Lunar Mystic
+Island x17
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lunar Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Library.Count = 13

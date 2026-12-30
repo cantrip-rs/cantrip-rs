@@ -1,0 +1,8 @@
+{
+  "name": "Lunar Mystic",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast an instant spell, you may pay {1}. If you do, draw a card."
+}
