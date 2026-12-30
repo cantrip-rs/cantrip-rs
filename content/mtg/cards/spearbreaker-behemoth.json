@@ -1,0 +1,11 @@
+{
+  "name": "Spearbreaker Behemoth",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Indestructible\n{1}: Target creature with power 5 or greater gains indestructible until end of turn.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
