@@ -1,0 +1,44 @@
+# Trollhide gives the ability to the creature, so the creature's controller activates it (CR 113.8, 602.2): Bot1 enchants Bot2's Memnite, and
+# Bot2 pays {1}{G} in response to Bot1's Lightning Bolt. The Memnite, now 3/3, is saved.
+
+[Bot1 Deck]
+Black Lotus
+Trollhide
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trollhide.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Memnite.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Damage = 0
