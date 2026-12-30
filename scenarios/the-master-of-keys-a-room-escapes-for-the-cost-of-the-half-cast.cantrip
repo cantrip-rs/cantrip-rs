@@ -1,0 +1,53 @@
+# Unholy Annex, one half of a Room card in the graveyard, escapes for its own {2}{B} and three other cards. The two other Plains milled
+# stay.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+The Master of Keys
+Unholy Annex // Ritual Chamber
+Memnite
+Shock
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.The Master of Keys.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Graveyard.Unholy Annex // Ritual Chamber.Cast(Ability: Unholy Annex: Escape)
+Bot1.Choose(Forest; Memnite; Shock)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile = Forest; Memnite; Shock
+Bot1.Graveyard = Plains; Plains
+Bot1.Battlefield.Count = 11

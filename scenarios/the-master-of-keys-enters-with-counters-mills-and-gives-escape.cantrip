@@ -1,0 +1,85 @@
+# Cast for X = 3 The Master of Keys gets three counters and Bot1 mills six cards. Glorious Anthem, an enchantment card, escapes for
+# {1}{W}{W} and three other cards; Lightning Bolt has no escape, nor has Bot2's Seal of Fire in its own graveyard.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+The Master of Keys
+Glorious Anthem
+Lightning Bolt
+Memnite
+Shock
+Forest
+Island
+Plains x20
+
+[Bot2 Deck]
+Lotus Petal x4
+Seal of Fire
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.The Master of Keys.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Master of Keys.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.The Master of Keys.Keywords = Flying
+? Bot1.Library.Count = 20
+? Bot1.Graveyard.Count = 6
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: Escape)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Graveyard.Glorious Anthem.Cast(Ability: Escape)
+! Bot1.Choose(Glorious Anthem)
+Bot1.Choose(Forest; Memnite; Shock)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot2.Hand.Seal of Fire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot2.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot2.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot2.Battlefield.Seal of Fire.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+? Bot2.Graveyard.Count = 5
+! Bot2.Graveyard.Seal of Fire.Cast(Ability: Escape)
+
+[Expect]
+Turn = 2
+Bot1.Life = 18
+Exile = Forest; Memnite; Shock
+Bot1.Graveyard = Island; Lightning Bolt
+Bot1.Battlefield.The Master of Keys.Power = 7
