@@ -1,0 +1,56 @@
+# Strands of Night: "creature card" and "from your graveyard". Same board as the accepted scenario, but on turn 7 Bot1 casts nothing and taps
+# nothing first: Strands is refused at Bot2's Memnite (other player's graveyard) and at Bot1's Lightning Bolt (not a creature card), so
+# the mana, the 2 life and the Swamp are all still there. Life stays 20 and each graveyard keeps its cards.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Mox Jet
+Swamp
+Bayou
+Strands of Night
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Bayou.Activate(Ability: {B})
+Bot1.Hand.Strands of Night.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Strands of Night.Activate(Bot2.Graveyard.Memnite)
+! Bot1.Battlefield.Strands of Night.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2
