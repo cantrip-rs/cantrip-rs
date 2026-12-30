@@ -2099,7 +2099,10 @@ pub(crate) enum Shape {
 /// in secret and then revealed asks anything else but a number (Wheel of Misfortune), which has too many: those listed are the
 /// ones that differ in what they do, from the least to the highest life total in the game, 255 of them at most. They are what a
 /// search's world guesses another seat's answer from (`worlds::determinize`) and nothing else: the answer itself is any the
-/// question takes, and what is listed says nothing of it. A question not listed here would leave a world the real answer.
+/// question takes, and what is listed says nothing of it. A question not listed here would leave a world the real answer, as one
+/// alone does: whether a voter casts a vote they may cast (`PlayRule::AdditionalVotes`), for another answer would leave the votes
+/// after it to other questions. What each vote is for is guessed; how many there are is not. The rules don't say whether a player
+/// makes that number known as they vote or as the votes are revealed (CR 101.4b, 701.38d).
 fn possible_answers(state: &GameState, kind: &RequestKind) -> Vec<Answer> {
     match kind {
         RequestKind::ChooseNumber { least, most, .. } => {
@@ -2110,6 +2113,7 @@ fn possible_answers(state: &GameState, kind: &RequestKind) -> Vec<Answer> {
         RequestKind::ChooseModes { eligible, count: 1, .. } => eligible.iter().map(|&i| Answer::Modes(vec![i])).collect(),
         RequestKind::ChoosePlayer { candidates, .. } => candidates.iter().map(|&p| Answer::Player(p)).collect(),
         RequestKind::ChooseCards { cards, rule, .. } => rule.among.as_ref().unwrap_or(cards).iter().map(|&card| Answer::Cards(vec![card])).collect(),
+        RequestKind::May { .. } => Vec::new(),
         other => {
             debug_assert!(false, "a question asked in secret whose answers are not listed: {other:?}");
             Vec::new()

@@ -1648,6 +1648,78 @@ Turn = 1
     assert_eq!(dealt, BTreeSet::from([0, 1]), "Bot1 may have voted for either");
 }
 
+/// The same with an additional vote (Ballot Broker): what neither of Bot1's votes is for is in Bot2's worlds, in which each is
+/// either option.
+#[test]
+fn an_additional_secret_vote_is_not_in_a_later_voters_worlds() {
+    let asked = |first: &str, second: &str| {
+        let text = "
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ballot Broker
+Truth or Consequences
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ballot Broker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Truth or Consequences.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(FIRST)
+Bot1.Accept
+Bot1.Modes(SECOND)
+[Handover Bot2.Modes]
+
+[Expect]
+Turn = 1
+";
+        handed_over(&text.replace("FIRST", first).replace("SECOND", second))
+    };
+    let (a, b) = (asked("truth", "truth"), asked("consequences", "truth"));
+    let mut drawn = BTreeSet::new();
+    for seed in 0..32 {
+        let [(world, n), (other, m)] = [&a, &b].map(|game| {
+            let mut world = game.fork_for_search();
+            world.reseed(seed);
+            determinize(&mut world, &Knowledge::of(game, PlayerId(1)), PlayerId(1), InfoMode::Decklist, prior(), &mut Rng::new(seed));
+            let dealt = world.fork_for_search();
+            let cards = |g: &Game| g.state.zone(Zone::library(PlayerId(0))).len();
+            let before = cards(&world);
+            let request = world.pending().cloned().expect("Bot2's vote");
+            assert!(matches!(request.kind, RequestKind::ChooseModes { .. }) && request.player == PlayerId(1));
+            world.answer(request.id, request.player, Answer::Modes(vec![1])).unwrap();
+            (dealt, before - cards(&world))
+        });
+        same_worlds("an additional secret vote", 0, &world, &other);
+        assert_eq!(n, m, "seed {seed}: the votes cast tell on the world");
+        drawn.insert(n);
+    }
+    assert_eq!(drawn, BTreeSet::from([0, 1, 2]), "Bot1 may have voted for either, each time");
+}
+
 /// A number chosen in secret (Wheel of Misfortune) is no part of the next player's world either: whatever Bot1 chose, a number no
 /// life total reaches too, Bot2's worlds are the same, in which it is any number up to the life totals. Bot1's own worlds keep it.
 #[test]

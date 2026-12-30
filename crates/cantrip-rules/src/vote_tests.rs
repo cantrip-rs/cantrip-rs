@@ -34,6 +34,18 @@ static COUNCIL: CardDef = CardDef {
     labels: &["aye", "nay"],
     ..CardDef::BLANK
 };
+fn secret_council(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let [aye, nay] = vote::secretly_for_options::<2>(g, item, &SECRET)?;
+    g.add_counters(item.object, CounterKind::PlusOne, aye.len() as i32);
+    g.add_counters(item.object, CounterKind::Charge, nay.len() as i32);
+    Ok(())
+}
+
+static SECRET: CardDef = CardDef {
+    name: "Vote Test Secret Council",
+    abilities: &[ability(Cost::NONE, secret_council, "Each player secretly votes for aye or nay.")],
+    ..COUNCIL
+};
 static AGAIN: CardDef = CardDef {
     name: "Vote Test Second Voice",
     types: TypeSet::of(&[CardType::Artifact]),
@@ -70,7 +82,7 @@ fn put(g: &mut Game, def: &'static CardDef, player: PlayerId) -> ObjectId {
 
 /// Three players at your first main phase, a council under your control.
 fn game() -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&COUNCIL, &AGAIN, &LISTENER, &ILLUSION, &FILLER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&COUNCIL, &SECRET, &AGAIN, &LISTENER, &ILLUSION, &FILLER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -155,6 +167,19 @@ fn additional_votes_add_up_and_may_be_declined() {
     put(&mut g, &AGAIN, YOU);
     hold(&mut g, council, &[(YOU, "aye"), (YOU, "enough"), (LEFT, "nay"), (RIGHT, "nay")]);
     assert_eq!(marks(&g, council), (1, 2));
+}
+
+/// A vote that may be cast is offered in a secret vote as in an open one, and may be declined there too.
+#[test]
+fn an_additional_vote_may_be_cast_or_declined_in_a_secret_vote() {
+    for (again, votes) in [(true, (2, 2)), (false, (2, 1))] {
+        let (mut g, _) = game();
+        let council = put(&mut g, &SECRET, YOU);
+        put(&mut g, &AGAIN, YOU);
+        let more: &[(PlayerId, &str)] = if again { &[(YOU, "again"), (YOU, "nay")] } else { &[(YOU, "enough")] };
+        hold(&mut g, council, &[&[(YOU, "aye")], more, &[(LEFT, "nay"), (RIGHT, "aye")]].concat());
+        assert_eq!(marks(&g, council), votes);
+    }
 }
 
 /// An opponent who voted for both is among those who voted for your choice and those who voted for another (Erestor's ruling), and is
