@@ -1,0 +1,6 @@
+{
+  "name": "Misery Charm",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Destroy target Cleric.\n• Return target Cleric card from your graveyard to your hand.\n• Target player loses 2 life."
+}

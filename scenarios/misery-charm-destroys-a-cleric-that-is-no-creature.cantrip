@@ -1,0 +1,51 @@
+# Misery Charm: "Destroy target Cleric" names no card type, so any Cleric permanent will do (CR 109.2). Artificial Evolution has made
+# Bot2's Bitterblossom, a kindred enchantment, a Cleric instead of a Faerie; it is chosen over Anointed Chorister and destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Artificial Evolution
+Misery Charm
+Island x30
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Bitterblossom
+Anointed Chorister
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Anointed Chorister.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bitterblossom.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot2.Battlefield.Bitterblossom)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Faerie)
+Bot1.Modes(Cleric)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Misery Charm.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Bitterblossom)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Bitterblossom = (absent)
+Bot2.Battlefield.Anointed Chorister.Power = 1
+Turn = 3
