@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Razerunners",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{1}{R}, Sacrifice a land: Put a +1/+1 counter on this creature.\nAt the beginning of your end step, you may have this creature deal damage equal to the number of +1/+1 counters on it to target player or planeswalker."
+}

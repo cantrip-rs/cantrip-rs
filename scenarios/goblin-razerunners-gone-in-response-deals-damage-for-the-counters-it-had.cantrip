@@ -1,0 +1,57 @@
+# Goblin Razerunners: on turn 1 Bot1 declines (CR 608.2d). On turn 3 Bot2 exiles the Razerunners in response to the trigger, and
+# the damage is for the one +1/+1 counter it last had (CR 608.2h, 113.7a), here to Bot2's planeswalker Jace Beleren.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Goblin Razerunners
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Razerunners.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Goblin Razerunners.Activate(Sacrifice: Mountain)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Target(Bot2)
+Bot1.Decline
+[T2 Bot2.Main1]
+? Bot2.Life = 20
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.End]
+Bot1.Target(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Goblin Razerunners)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Goblin Razerunners = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 2
