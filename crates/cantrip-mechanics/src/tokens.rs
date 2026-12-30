@@ -79,8 +79,8 @@ pub static DRONE: CardDef = CardDef {
     ..token!(Drone)
 };
 
-/// The 3/3 black Dalek artifact creature token with menace (CR 111.4, 702.111). Davros, Dalek Creator, Cult of Skaro and Doomsday
-/// Confluence create this exact token.
+/// The 3/3 black Dalek artifact creature token with menace (CR 111.4, 702.111). Davros, Dalek Creator, Cult of Skaro, Doomsday
+/// Confluence and Genesis of the Daleks create this exact token.
 pub static DALEK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
@@ -3957,6 +3957,32 @@ pub static ASTARTES_WARRIOR: CardDef = CardDef {
 /// controller, the card file listing it in its `EXTRA`. Thunderhawk Gunship, Marneus Calgar and Belisarius Cawl print it.
 pub fn create_astartes_warriors<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &ASTARTES_WARRIOR, N)?;
+    Ok(())
+}
+
+/// The 2/2 black Pirate creature token with menace (CR 111.1, 111.4). Vraska, Relic Seeker and Fathom Fleet Captain make it.
+pub static PIRATE_2_2_BLACK_MENACE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Menace]),
+    text: "Menace",
+    ..token!(Pirate)
+};
+
+/// The 2/2 black Skeleton Pirate creature token (CR 111.1, 111.4). Corpses of the Lost and Skeleton Crew make it.
+pub static SKELETON_PIRATE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Skeleton Pirate)
+};
+
+/// "Create a 2/2 black Skeleton Pirate creature token" under `item`'s controller. Corpses of the Lost and Skeleton Crew print it.
+pub fn create_a_skeleton_pirate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SKELETON_PIRATE, 1)?;
     Ok(())
 }
 
