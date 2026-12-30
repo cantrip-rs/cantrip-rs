@@ -550,6 +550,13 @@ pub static JUNK: CardDef = CardDef {
     ..token!(Junk)
 };
 
+/// "Create a Junk token" (CR 111.10t) as an effect: the resolving object's controller makes it. Dogmeat, Ever Loyal, Thrill-Kill
+/// Disciple, Duchess, Wayward Tavernkeep and Junk Jet print it.
+pub fn create_a_junk_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create_by_rule(g, item.controller, &JUNK, 1, false)?;
+    Ok(())
+}
+
 /// A colorless Food artifact token with "{2}, {T}, Sacrifice this token: You gain 3 life." (CR 111.10b). Generous Ent
 /// and Oko, Thief of Crowns create it.
 pub static FOOD: CardDef = CardDef {
@@ -571,6 +578,26 @@ pub fn create_food(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend
 pub fn create_a_food_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create_food(g, item.controller)
 }
+
+/// The 2/2 white Griffin creature token with flying (CR 111.4). Griffin Aerie and Zeriam, Golden Wind make it.
+pub static GRIFFIN: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Griffin)
+};
+
+/// The 1/1 red Survivor creature token (CR 111.4). Varchild's War-Riders and Varchild, Betrayer of Kjeldor have other players make it.
+pub static SURVIVOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Survivor)
+};
 
 /// A 2/2 white Samurai creature token with vigilance. The Wandering Emperor's -1 and Experimental Synthesizer's sacrifice
 /// ability make it.
@@ -3771,6 +3798,15 @@ pub static ELEMENTAL_5_5_RED_GREEN: CardDef = CardDef {
     ..token!(Elemental)
 };
 
+/// The 5/3 green Elemental creature token. Titania, Protector of Argoth and Titania, Nature's Force make it.
+pub static ELEMENTAL_5_3_GREEN: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(5),
+    toughness: Some(3),
+    ..token!(Elemental)
+};
+
 /// "Create a 1/1 green and white Kithkin creature token" as an ability's whole effect (CR 111.1, 701.7a): one, under its
 /// controller. Clachan Festival's {4}{W} ability and Goldmeadow Nomad print it.
 pub fn create_a_kithkin(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -4007,6 +4043,14 @@ mod tests {
 /// graveyard ability two each.
 pub fn create_zombies<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &ZOMBIE, COUNT)?;
+    Ok(())
+}
+
+/// "Create a tapped 2/2 black Zombie creature token" (CR 111.1, 110.5b): one `ZOMBIE`, tapped, under `item`'s controller, the card
+/// file listing it in its `EXTRA`. Diregraf Colossus, Dying to Serve, Tormod, the Desecrator and Varina, Lich Queen
+/// print it.
+pub fn create_a_tapped_zombie(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create_tapped(g, item.controller, &ZOMBIE, 1)?;
     Ok(())
 }
 

@@ -23,17 +23,12 @@ fn an_enchanted_or_equipped_creature_you_control_attacks(q: &dyn Query, me: &Ask
     is_enchanted_or_equipped(q, fired.subject.object()?).then_some(fired)
 }
 
-fn create_a_junk_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_by_rule(g, item.controller, &tokens::JUNK, 1, false)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(triggers::THIS_ENTERS, mill_then_return, "When Dogmeat enters, mill five cards, then return an Aura or Equipment card from your graveyard to your hand."),
         triggered(
             when_asked(EventMask::ATTACKS, an_enchanted_or_equipped_creature_you_control_attacks),
-            create_a_junk_token,
+            tokens::create_a_junk_token,
             "Whenever a creature you control that's enchanted or equipped attacks, create a Junk token.",
         ),
     ],

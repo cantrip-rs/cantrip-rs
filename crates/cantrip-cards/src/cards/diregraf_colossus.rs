@@ -12,17 +12,11 @@ fn enters_with_counters(g: &mut dyn Game, entering: &mut Entering) -> Result<(),
     Ok(())
 }
 
-/// "Create a tapped 2/2 black Zombie creature token." (CR 111.1, 614.1c)
-fn create_a_tapped_zombie(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_tapped(g, item.controller, &tokens::ZOMBIE, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     enters: Some(enters_with_counters),
     abilities: &[triggered(
         when_asked(EventMask::SPELL_CAST, triggers::subtype_spell_you_cast::<{ lands::sub(Subtype::Zombie) }>),
-        create_a_tapped_zombie,
+        tokens::create_a_tapped_zombie,
         "Whenever you cast a Zombie spell, create a tapped 2/2 black Zombie creature token.",
     )],
     ..oracle::DIREGRAF_COLOSSUS
