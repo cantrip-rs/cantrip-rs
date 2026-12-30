@@ -1,0 +1,72 @@
+# Two counters from two resolutions: two instances of the ability (its ruling). Swords to Plowshares exiles Mathas, and the Memnite keeps
+# the ability "for as long as it has a bounty counter on it". It dies under Bot1's control, stolen with Act of Treason, so Bot1's opponent
+# draws two cards and gains 4 life.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Gleemox x7
+Mathas, Fiend Seeker
+Act of Treason
+Shock
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Mathas, Fiend Seeker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.Bounty = 2
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Mathas, Fiend Seeker)
+Bot2.Pass
+Bot1.Pass
+? Exile = Mathas, Fiend Seeker
+[T7 Bot1.Main1]
+? Bot1.Life = 23
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Life = 23
+Bot2.Life = 24
+Bot2.Hand.Count = 9
