@@ -1,0 +1,35 @@
+# Mossbridge Troll's ability is about being destroyed only (CR 701.19b): Unsummon returns it to its owner's hand.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mossbridge Troll
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mossbridge Troll.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 2
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Mossbridge Troll)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Mossbridge Troll = (absent)
+Bot1.Battlefield.Count = 1
+Bot1.Hand.Count = 4

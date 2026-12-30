@@ -1,0 +1,68 @@
+# Mossbridge Troll, {5}{G}{G} 5/5: the +20/+20 pump costs tapping untapped creatures you control, other than the Troll, with total power 10.
+# Turn 1: Black Lotus, four Moxes and Forest pay for the Troll. Turn 3: Juggernaut (power 5, cast this turn so it can't attack).
+# Turn 5: with one Juggernaut (power 5) the pump is refused; a second Juggernaut, cast that turn, lets both be tapped for total power 10,
+# and the Troll is 25/25 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mossbridge Troll
+Forest
+Juggernaut
+Juggernaut
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mossbridge Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Mossbridge Troll.Activate(Ability: +20/+20; Cost: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mossbridge Troll.Activate(Ability: +20/+20)
+Bot1.Choose(Juggernaut#1; Juggernaut#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mossbridge Troll.Power = 25
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mossbridge Troll.Power = 25
+Bot1.Battlefield.Mossbridge Troll.Toughness = 25
+Bot1.Battlefield.Juggernaut#1.Tapped = true
+Bot1.Battlefield.Juggernaut#2.Tapped = true
+Bot2.Life = 20

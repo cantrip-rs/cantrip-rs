@@ -1,0 +1,8 @@
+{
+  "name": "Mossbridge Troll",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Troll",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "If this creature would be destroyed, regenerate it.\nTap any number of untapped creatures you control other than this creature with total power 10 or greater: This creature gets +20/+20 until end of turn."
+}

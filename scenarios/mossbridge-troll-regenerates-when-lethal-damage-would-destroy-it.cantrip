@@ -1,0 +1,59 @@
+# Mossbridge Troll, 5/5: "If this creature would be destroyed, regenerate it." Turn 6, Bot2 deals 5 damage to it with Direct Hit ({2}{R}, one
+# source, one spell), which would destroy the Troll. It is regenerated instead: it stays on the battlefield, tapped, with no damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mossbridge Troll
+Forest
+Island x13
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Direct Hit
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mossbridge Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Direct Hit.Cast(Bot1.Battlefield.Mossbridge Troll)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mossbridge Troll.Tapped = true
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Mossbridge Troll.Tapped = true
+Bot1.Battlefield.Mossbridge Troll.Damage = 0
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 1
