@@ -1,0 +1,8 @@
+{
+  "name": "Chief Engineer",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Vedalken Artificer",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Artifact spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting an artifact spell pays for {1} or one mana of that creature's color.)"
+}
