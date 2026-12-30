@@ -1,0 +1,52 @@
+# "Target player mills X cards, where X is the number of cards in that player's graveyard": X counts the target's graveyard, not
+# the controller's. Bot1's graveyard holds Black Lotus after the turn-1 cast, but Bot2 has no Black Lotus and an empty graveyard,
+# so on turn 3 Keening Stone's X is 0 and Bot2 mills nothing (CR 608.2h, 701.17a). Bot2's library is unchanged at 12 after its
+# turn-2 draw.
+
+[Bot1 Deck]
+Black Lotus
+Keening Stone
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Keening Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Keening Stone.Activate(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 12
