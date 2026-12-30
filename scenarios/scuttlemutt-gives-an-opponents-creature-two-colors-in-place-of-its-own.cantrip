@@ -1,0 +1,41 @@
+# "Target creature becomes the color or colors of your choice" (CR 105.3): Bot2's Llanowar Elves is green and becomes blue and black, no longer green. An
+# artifact that is no creature is refused as the target, and at least one color must be chosen. On turn 4 the Elves are green again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Scuttlemutt
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scuttlemutt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Scuttlemutt.Activate(Ability: becomes; Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Scuttlemutt.Activate(Ability: becomes; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(Count: 0)
+Bot1.Modes(Blue; Black)
+? Bot2.Battlefield.Llanowar Elves.Colors = Black; Blue
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Colors = Green
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Llanowar Elves.Colors = Green
