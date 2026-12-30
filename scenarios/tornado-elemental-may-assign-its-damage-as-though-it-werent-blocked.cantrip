@@ -1,0 +1,58 @@
+# Tornado Elemental, blocked by Memnite: its controller may have it assign its combat damage as though it weren't blocked (CR 510.1c), all of it or
+# none. On turn 3 they do, and Bot2 takes 6; on turn 5 they don't, and the 6 go to Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Tornado Elemental
+Forest x3
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tornado Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tornado Elemental)
+Bot2.Block(Memnite > Tornado Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Tornado Elemental.Damage = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Tornado Elemental)
+Bot2.Block(Memnite > Tornado Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Tapped = false
