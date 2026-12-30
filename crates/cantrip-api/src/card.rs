@@ -3449,8 +3449,8 @@ pub type OpenSet = fn(&dyn Query, &Asker, Target, ObjectId) -> bool;
 /// What a `LastingRule` says of each permanent it applies to: the rules read of one object (`EffectKind`'s `CantBlock` and
 /// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Blocks if able" (whichever attacker) joins it
 /// with the first printed card that says one of a set. Two are about cards outside the battlefield
-/// rather than permanents: "can't be played" and "revealed in a hand". Two are about what a player may do (`about_plays`):
-/// "can't cast spells" of a kind and "can't play lands".
+/// rather than permanents: "can't be played" and "revealed in a hand". Three are about players (`about_plays`):
+/// "can't cast spells" of a kind, "can't play lands" and "you choose how each player votes".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LastingRuleKind {
     /// "Can't attack" (CR 508.1c): a resolved rule about an open set that takes the creature in, as Peace in Our Time's
@@ -3607,6 +3607,12 @@ pub enum LastingRuleKind {
     /// in, from wherever it is and by whatever lets them. Only the land play: the other face is still cast, and an effect that
     /// puts a land onto the battlefield still does (CR 305.4). Pardic Miner.
     CantBePlayedAsLand,
+    /// "You choose how each player votes" (CR 701.38a, 611.2a): while the rule lasts, its controller chooses each vote of every
+    /// player - one cast in secret and an additional one among them - and the vote is still that player's, who alone says whether
+    /// to cast an additional one. Of several such rules the latest holds (the rulings of Illusion of Choice), though its controller
+    /// has left the game (CR 800.4a, 800.4g). It is about players alone (`about_plays`), so its set is asked of nothing;
+    /// `cantrip_mechanics::vote` reads it as each vote is cast.
+    YouChooseEachVote,
     /// "[You] may tap [these lands] for mana. Spend this mana only to cast spells" (CR 106.6, 106.12, 602.2, 605.1a): the player the
     /// rule's words named (its `about`) may activate the mana abilities with {T} in their cost of each land the set takes in,
     /// though another player controls it. They are the abilities' activator: they pay the costs, the mana is theirs, and it may be
@@ -3685,9 +3691,9 @@ impl LastingRuleKind {
     }
 
     /// Whether the rule is about what a player may do (CR 101.2), its set asked only of the spell or land a player would cast
-    /// or play: it says nothing of any object, so it is shown beside its player alone.
+    /// or play, or of nothing (`YouChooseEachVote`): it says nothing of any object, so it is shown beside its player alone.
     pub const fn about_plays(self) -> bool {
-        matches!(self, LastingRuleKind::CantBeCast | LastingRuleKind::CantBePlayedAsLand)
+        matches!(self, LastingRuleKind::CantBeCast | LastingRuleKind::CantBePlayedAsLand | LastingRuleKind::YouChooseEachVote)
     }
 }
 

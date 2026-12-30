@@ -1,6 +1,7 @@
 //! A vote (CR 701.38) with three players: "while voting, you may vote an additional time" (`PlayRule::AdditionalVotes`) and what
 //! each voter is told once every vote is cast (`Event::VotingFinished`). Test-only cards: a permanent with an ability that holds
-//! a vote for "red" or "blue", and one that gives its controller an additional vote.
+//! a vote for "red" or "blue", one that gives its controller an additional vote, and one whose rule has its controller choose every
+//! vote this turn (`LastingRuleKind::YouChooseEachVote`).
 
 use crate::{Game, Setup};
 use cantrip_api::*;
@@ -45,6 +46,17 @@ static LISTENER: CardDef = CardDef {
     abilities: &[triggered(vote::PLAYERS_FINISH_VOTING, finished, "Whenever players finish voting, mark who voted how.")],
     ..CardDef::BLANK
 };
+/// "You choose how each player votes this turn." as a permanent, whose rule a test makes itself (`choose_votes`).
+static ILLUSION: CardDef = CardDef {
+    name: "Vote Test Illusion",
+    types: TypeSet::of(&[CardType::Artifact]),
+    lasting_rules: &[LastingRule {
+        text: "You choose how each player votes this turn.",
+        rule: LastingRuleKind::YouChooseEachVote,
+        applies: |_, _, _, _| false,
+    }],
+    ..CardDef::BLANK
+};
 static FILLER: CardDef = CardDef { name: "Vote Test Filler", types: TypeSet::of(&[CardType::Land]), has_cost: false, ..CardDef::BLANK };
 
 fn put(g: &mut Game, def: &'static CardDef, player: PlayerId) -> ObjectId {
@@ -58,7 +70,7 @@ fn put(g: &mut Game, def: &'static CardDef, player: PlayerId) -> ObjectId {
 
 /// Three players at your first main phase, a council under your control.
 fn game() -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&COUNCIL, &AGAIN, &LISTENER, &FILLER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&COUNCIL, &AGAIN, &LISTENER, &ILLUSION, &FILLER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -72,6 +84,14 @@ fn game() -> (Game, ObjectId) {
     g.state.frame_push(Frame::new(FrameKind::Priority));
     let council = put(&mut g, &COUNCIL, YOU);
     (g, council)
+}
+
+/// `player` chooses how each player votes for the rest of the turn.
+fn choose_votes(g: &mut Game, player: PlayerId) {
+    let source = put(g, &ILLUSION, player);
+    let item = crate::actions::stack_item(StackKind::Spell, source, AbilityRef::spell(g.cards.id_of(&ILLUSION)), player, &[]);
+    let mut cx = crate::Cx { g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    cantrip_api::Game::add_lasting_rule(&mut cx, &item, 0, Target::None, Duration::EndOfTurn);
 }
 
 /// Holds the vote and plays the stack out. `votes` answers each question of the vote in order: who is asked, and "aye", "nay", or
@@ -158,4 +178,52 @@ fn the_trigger_is_told_of_its_controllers_vote() {
     hold(&mut g, council, &[(YOU, "aye"), (LEFT, "nay"), (RIGHT, "aye")]);
     assert_eq!(marks(&g, yours), (1, 1));
     assert_eq!(marks(&g, theirs), (0, 2));
+}
+
+/// Another player chooses every vote, their own among them, and each stays its voter's: who agreed with whom is told by voter.
+#[test]
+fn a_player_who_chooses_each_vote_is_asked_for_every_voter() {
+    let (mut g, council) = game();
+    choose_votes(&mut g, LEFT);
+    let finished = hold(&mut g, council, &[(LEFT, "aye"), (LEFT, "nay"), (LEFT, "aye")]);
+    assert_eq!(finished, vec![(YOU, 0b100, 0b010), (LEFT, 0, 0b101), (RIGHT, 0b001, 0b010)]);
+    assert_eq!(marks(&g, council), (2, 1));
+}
+
+/// "That player first takes their normal vote with you choosing the result, then that player decides whether they are taking the
+/// additional vote. If there is an additional vote, you again choose the result" (the ruling of Illusion of Choice).
+#[test]
+fn the_voter_decides_on_an_additional_vote_and_the_chooser_makes_it() {
+    let (mut g, council) = game();
+    put(&mut g, &AGAIN, RIGHT);
+    choose_votes(&mut g, YOU);
+    hold(&mut g, council, &[(YOU, "aye"), (YOU, "aye"), (YOU, "nay"), (RIGHT, "again"), (YOU, "nay")]);
+    assert_eq!(marks(&g, council), (2, 2));
+}
+
+/// The latest such rule holds, whoever made it (the ruling of Illusion of Choice).
+#[test]
+fn the_latest_to_choose_each_vote_does() {
+    for (first, latest) in [(RIGHT, LEFT), (LEFT, RIGHT)] {
+        let (mut g, council) = game();
+        choose_votes(&mut g, first);
+        choose_votes(&mut g, latest);
+        hold(&mut g, council, &[(latest, "aye"), (latest, "aye"), (latest, "nay")]);
+    }
+}
+
+/// The rule lasts though its controller has left the game (CR 611.2a, 800.4a), and an earlier one of another player's doesn't take
+/// over: another opponent of the council's controller makes each choice (CR 800.4g), LEFT being the only one there is, and it is
+/// told as theirs (CR 101.4b).
+#[test]
+fn another_opponent_makes_the_choices_of_a_chooser_who_left_the_game() {
+    let (mut g, council) = game();
+    choose_votes(&mut g, YOU);
+    choose_votes(&mut g, RIGHT);
+    g.state.update_player(RIGHT, |p| p.lost = true);
+    let finished = hold(&mut g, council, &[(LEFT, "aye"), (LEFT, "nay")]);
+    assert_eq!(finished, vec![(YOU, 0, 0b010), (LEFT, 0, 0b001)]);
+    let told: Vec<PlayerId> = g.log.iter().filter_map(|r| matches!(r.event, Event::Chose { .. }).then(|| r.event.player())?).collect();
+    assert_eq!(told, vec![LEFT, LEFT]);
+    assert_eq!(marks(&g, council), (1, 1));
 }
