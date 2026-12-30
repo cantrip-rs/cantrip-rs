@@ -1,0 +1,11 @@
+{
+  "name": "Markov Purifier",
+  "manaCost": "{1}{W}{B}",
+  "type": "Creature — Vampire Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Lifelink\nAt the beginning of your end step, if you gained life this turn, you may pay {2}. If you do, draw a card.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

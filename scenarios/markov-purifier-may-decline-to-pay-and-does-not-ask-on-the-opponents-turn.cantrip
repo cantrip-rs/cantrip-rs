@@ -1,0 +1,54 @@
+# Markov Purifier's end-step ability is optional: on turn 4 it blocks and gains Bot1 2 life, but Bot2's end step is not
+# Bot1's and nothing triggers. On turn 5 it attacks and gains 2 more, and Bot1 declines to pay {2}, so no card is drawn.
+
+[Variant]
+Bot1: hand 5; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Markov Purifier
+Forest
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Markov Purifier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Markov Purifier > Memnite)
+[T4 Bot2.Main2]
+? Bot1.Life = 22
+[T4 Bot2.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Attack(Markov Purifier > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Life = 24
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand.Count = 3
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3
+Bot2.Life = 18

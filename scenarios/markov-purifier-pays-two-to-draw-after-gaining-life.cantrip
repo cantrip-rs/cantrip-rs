@@ -1,0 +1,57 @@
+# Lifelink: Markov Purifier attacks on turn 5 and gains Bot1 2 life. At the beginning of the end step, having gained life this turn, Bot1
+# may pay {2} to draw. On turn 3 (no life gained) the trigger does not happen; on turn 5 Bot1 pays {2} from two Moxen and draws one card.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Markov Purifier
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Markov Purifier.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Markov Purifier > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Life = 22
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Hand.Count = 4
