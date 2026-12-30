@@ -1752,6 +1752,16 @@ pub fn choose_one_or_more_colors(g: &mut dyn Game, player: PlayerId, source: Obj
     Ok(picked.into_iter().fold(ColorSet::NONE, |set, index| set.with(Color::ALL[usize::from(index)])))
 }
 
+/// "Target creature becomes the color or colors of your choice until end of turn" (CR 105.3, 613.1e): chosen as the ability
+/// resolves (CR 608.2d), and the new colors replace all the target had. With the target illegal nothing is chosen (CR 608.2b).
+/// Govern the Guildless (forecast) and Quickchange print it.
+pub fn target_creature_becomes_chosen_colors(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
+    let colors = choose_one_or_more_colors(g, item.controller, item.object, item.ability.card)?;
+    g.add_effect(item.object, creature, EffectKind::SetColors(colors), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "`count` mana in any combination of [colors]" (CR 106.1b): a color for each mana, among `choices`, repeats allowed,
 /// asked of `player` in one question. Manamorphose, Orcish Lumberjack, Relic of Sauron, Sunken Ruins, Vivi Ornitier,
 /// Coalition Relic, Wizard's Rockets, Desolation of Smaug and Sarkhan, Fireblood ask it.
