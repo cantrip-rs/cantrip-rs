@@ -1,0 +1,6 @@
+{
+  "name": "Reign of Chaos",
+  "manaCost": "{2}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Destroy target Plains and target white creature.\n• Destroy target Island and target blue creature."
+}
