@@ -1,0 +1,51 @@
+# Fugitive Druid: "Whenever this creature becomes the target of an Aura spell, you draw a card." Lightning Bolt is not an Aura spell, so no trigger.
+# Bot1 casts Fugitive Druid on turn 5; on turn 6 Bot2 bolts it (3 damage to a 3/2), it dies, and Bot1 draws nothing (Library 11, Hand 4).
+
+[Bot1 Deck]
+Fugitive Druid
+Mox Jet
+Forest x4
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Fugitive Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fugitive Druid)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Fugitive Druid
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11

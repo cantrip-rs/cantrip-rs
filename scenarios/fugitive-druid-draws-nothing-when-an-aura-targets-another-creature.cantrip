@@ -1,0 +1,35 @@
+# Fugitive Druid: "Whenever this creature becomes the target of an Aura spell, you draw a card." Bot1 casts Holy Strength, an Aura, on
+# its own Memnite with Fugitive Druid beside it: nothing triggers and Bot1 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Fugitive Druid
+Memnite
+Holy Strength
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fugitive Druid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+? Stack = Holy Strength
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Library.Count = 13
+Turn = 1

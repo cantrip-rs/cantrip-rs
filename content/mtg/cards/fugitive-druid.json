@@ -1,0 +1,8 @@
+{
+  "name": "Fugitive Druid",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Druid",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes the target of an Aura spell, you draw a card."
+}
