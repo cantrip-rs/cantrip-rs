@@ -1,0 +1,51 @@
+# Scaretiller chooses one mode (choose 1 of 2). On turn 3 Bot1's Forest is destroyed by its own Stone Rain and is in the graveyard, while a
+# second Forest is in Bot1's hand (drawn on turn 3, not played). Both modes have a legal choice, yet choosing both is refused. Bot1 chooses
+# the first mode: the Forest from hand enters tapped, and the graveyard Forest stays in the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Scaretiller
+Stone Rain
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scaretiller.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stone Rain.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Scaretiller > Bot2)
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Stone Rain; Forest
+Bot1.Battlefield.Scaretiller.Tapped = true
