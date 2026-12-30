@@ -1,0 +1,61 @@
+# "Target player can't play lands this turn. Draw a card at the beginning of the next turn's upkeep." Bot1 casts Solfatara in Bot2's
+# upkeep on turn 6 targeting Bot2, so Bot2 can't play the Forest in its hand that turn (CR 611.2a). The delayed trigger is set up for
+# the next turn, turn 7, and Bot1 (the controller, CR 603.7) draws at turn 7's upkeep.
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Solfatara
+Island
+Island
+Mountain
+Island x15
+
+[Bot2 Deck]
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Hand.Solfatara.Cast(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+! Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Solfatara
+Bot2.Hand.Count = 7
