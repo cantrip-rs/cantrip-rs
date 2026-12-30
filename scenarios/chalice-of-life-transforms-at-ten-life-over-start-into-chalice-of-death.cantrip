@@ -1,0 +1,56 @@
+# Chalice of Life: "{T}: You gain 1 life. Then if you have at least 10 life more than your starting life total, transform this artifact."
+# Bot1 casts the Chalice ({3}) from three Moxen on turn 1 and taps it once on each of its turns from turn 3 to turn 21. The tenth
+# activation (turn 21) takes Bot1 from 20 to 30 life, which is 10 more than the starting total, so it transforms into Chalice of Death.
+# Turn 23: Chalice of Death ({T}: Target player loses 5 life.) taps to make Bot2 lose 5 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Chalice of Life
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chalice of Life.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T9 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T11 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T13 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T15 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T17 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T19 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T21 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T23 Bot1.Main1]
+Bot1.Battlefield.Chalice of Death.Activate(Bot2)
+[T25 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 30
+Bot1.Battlefield.Chalice of Life = (absent)
+Bot1.Battlefield.Chalice of Death.Tapped = false
+Bot2.Life = 15

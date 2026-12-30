@@ -1,0 +1,49 @@
+# Chalice of Life: nine activations (turns 3 to 19) gain 9 life, so Bot1 is at 29, which is 9 more than the starting 20.
+# That is not "at least 10 life more than your starting life total", so the Chalice does not transform.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Chalice of Life
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chalice of Life.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T9 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T11 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T13 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T15 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T17 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T19 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+[T21 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 29
+Bot1.Battlefield.Chalice of Life.Tapped = false
+Bot1.Battlefield.Chalice of Death = (absent)

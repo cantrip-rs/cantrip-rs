@@ -1,0 +1,56 @@
+# Chalice of Life: "You gain 1 life. Then if you have at least 10 life more than your starting life total, transform this
+# artifact." Bot1 starts the game at 25 (CR 103.4) and is at 33: the first activation makes 34, too little; the second makes 35.
+# Chalice of Death: "Target player loses 5 life." Bot1 may target itself; a creature is refused.
+
+[Variant]
+Bot1: life 25
+
+[Bot1 Deck]
+Gleemox x3
+Chalice of Life
+Memnite
+Mountain x2
+Mountain x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Life]
+Bot1: 33
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Chalice of Life.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Chalice of Life.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 34
+? Bot1.Battlefield.Chalice of Life.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chalice of Life.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 35
+? Bot1.Battlefield.Chalice of Death.Tapped = true
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Chalice of Death.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Chalice of Death.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 30
+[T7 Bot1.Main1]
+Bot1.Battlefield.Chalice of Death.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 30
+Bot2.Life = 15
+Bot1.Battlefield.Chalice of Death.Tapped = true
