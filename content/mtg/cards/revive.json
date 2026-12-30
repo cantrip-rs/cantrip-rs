@@ -1,0 +1,6 @@
+{
+  "name": "Revive",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Return target green card from your graveyard to your hand."
+}
