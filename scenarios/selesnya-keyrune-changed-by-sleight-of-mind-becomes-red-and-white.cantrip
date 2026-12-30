@@ -1,0 +1,61 @@
+# The colors in "becomes a 3/3 green and white Wolf" are words (CR 612.1): with green changed to red by Sleight of Mind the Keyrune becomes red and
+# white. The cost keeps its mana symbols: three mana without {G} is refused on turn 3, three without {W} on turn 5, and then {G}{W} pays.
+
+[Bot1 Deck]
+Selesnya Keyrune
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Selesnya Keyrune.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Selesnya Keyrune)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: Add; Color: White)
+? Bot1.Mana = {W}{W}{R}
+! Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: becomes; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: Add; Color: Green)
+? Bot1.Mana = {R}{G}{G}
+! Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: becomes; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Selesnya Keyrune.Colors = Red; White
+Bot1.Battlefield.Selesnya Keyrune.Subtypes = Wolf

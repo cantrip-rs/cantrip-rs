@@ -1,0 +1,34 @@
+# Selesnya Keyrune taps for {W} when that color is chosen (CR 605.1a, 106.4). With only {W} floating and every other source tapped,
+# the {G}{W} ability has no way to pay its {G}, so it is refused (CR 602.2b) and the {W} stays in the pool.
+
+[Bot1 Deck]
+Selesnya Keyrune
+Mox Pearl
+Mox Emerald
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selesnya Keyrune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: Add; Color: White)
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: becomes; Cost: short)
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Selesnya Keyrune.Types = Artifact
+? Bot1.Battlefield.Selesnya Keyrune.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Selesnya Keyrune.Tapped = true
