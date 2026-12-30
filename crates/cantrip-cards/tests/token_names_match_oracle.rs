@@ -102,6 +102,12 @@ fn makes_unnamed(text: &str, words: &str) -> bool {
     false
 }
 
+/// Whether `text` makes a token whose creature type a player chose: its definition writes a stand-in for the chosen type, and
+/// the token made is named for the type that takes its place (CR 111.4).
+fn makes_one_of_a_chosen_type(text: &str) -> bool {
+    text.contains("creature token of the chosen color and type")
+}
+
 /// Whether `text` names a token `name`: "a ... token named [name]", or "create [name], a ... token"; or
 /// "create a [name] token" where the token is the Oracle card of that name (CR 111.11), which the reminder text then gives a mana cost
 /// ("It's a {6} artifact ...").
@@ -129,7 +135,7 @@ fn token_names_are_what_the_creating_text_says() {
                 let words = words.join(" ");
                 if def.name != format!("{words} Token") {
                     wrong.push(format!("{}: its token {} is not named for its subtypes, {words}", card.name, def.name));
-                } else if !makes_unnamed(&text, &words) {
+                } else if !makes_unnamed(&text, &words) && !makes_one_of_a_chosen_type(&text) {
                     wrong.push(format!("{}: no \"{words} ... token\" in its text names {} (written with `token!`)", card.name, def.name));
                 }
             } else if let Some(&(_, said)) = PREDEFINED_NAMED.iter().find(|(name, _)| *name == def.name) {
