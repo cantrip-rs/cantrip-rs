@@ -1,0 +1,42 @@
+# Fretwork Colony, official ruling: you lose 1 life even if the counter can't be put on it. On turn 3, with the upkeep trigger on the stack, Bot2
+# bolts the Colony. The trigger resolves with no Colony, and Bot1 still loses 1 life (19).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Fretwork Colony
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fretwork Colony.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fretwork Colony)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Fretwork Colony = (absent)
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
