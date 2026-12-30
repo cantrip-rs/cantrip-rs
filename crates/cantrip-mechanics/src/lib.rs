@@ -251,6 +251,7 @@ pub mod triggers;
 pub mod warp;
 pub mod weaken_attackers;
 pub mod web_slinging;
+pub mod werewolves;
 pub mod targets;
 pub mod text_change;
 pub mod the_ring;
