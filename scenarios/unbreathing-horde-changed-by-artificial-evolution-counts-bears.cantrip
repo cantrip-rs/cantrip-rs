@@ -1,0 +1,36 @@
+# "Zombie" changed to Bear in Unbreathing Horde's text while it is a spell (CR 612.2): it enters with one counter for Grizzly Bears and none for Walking Corpse.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Unbreathing Horde
+Walking Corpse
+Grizzly Bears
+Artificial Evolution
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Walking Corpse.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.Unbreathing Horde.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Unbreathing Horde; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Unbreathing Horde.Counters.PlusOnePlusOne = 1
