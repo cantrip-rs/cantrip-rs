@@ -1,0 +1,37 @@
+# Rally the Ranks with Elf chosen: Bot1's Dwarven Provisioner, a Dwarf, stays 2/2 (CR 205.3m).
+
+[Bot1 Deck]
+Dwarven Provisioner
+Rally the Ranks
+Plains x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Dwarven Provisioner.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Rally the Ranks.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+
+[Expect]
+Bot1.Battlefield.Dwarven Provisioner.Power = 2
+Bot1.Battlefield.Dwarven Provisioner.Toughness = 2
