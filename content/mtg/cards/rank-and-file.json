@@ -1,0 +1,8 @@
+{
+  "name": "Rank and File",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, green creatures get -1/-1 until end of turn."
+}
