@@ -1,0 +1,55 @@
+# "If it's not a Kree": Changeling Outcast is every creature type, a Kree too, and the counter Battlegrowth puts on it triggers nothing. The same spell on Memnite does.
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Captain Marvel, Apex Avenger
+Battlegrowth
+Battlegrowth
+Changeling Outcast
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Captain Marvel, Apex Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Changeling Outcast)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Changeling Outcast.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Captain Marvel, Apex Avenger.Counters.PlusOnePlusOne = 1

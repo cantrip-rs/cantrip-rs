@@ -1,0 +1,63 @@
+# Champion of Dusan's renew puts a +1/+1 counter and a trample counter on Memnite; Hardened Scales makes it two +1/+1 counters. Captain Marvel's one trigger is for all
+# of them: the same number and kinds are two +1/+1 and one trample, and Hardened Scales adds one more +1/+1 counter as they are put on it.
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Captain Marvel, Apex Avenger
+Faithless Looting
+Champion of Dusan
+Plains
+Memnite
+Hardened Scales
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Captain Marvel, Apex Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Champion of Dusan; Plains)
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Champion of Dusan.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Memnite.Counters.Trample = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Captain Marvel, Apex Avenger.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Captain Marvel, Apex Avenger.Counters.Trample = 1
+Bot1.Battlefield.Captain Marvel, Apex Avenger.Power = 7
