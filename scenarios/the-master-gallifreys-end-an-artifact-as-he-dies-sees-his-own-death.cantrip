@@ -1,0 +1,43 @@
+# Liquimetal Coating makes The Master, Gallifrey's End an artifact until end of turn: as he dies he was a nontoken artifact creature Bot1 controlled, so his own ability triggers (CR 603.10a).
+# The token is a copy of the card (CR 707.2), so no artifact.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Master, Gallifrey's End
+Liquimetal Coating
+Murder
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.The Master, Gallifrey's End.Cast(Ability: Without paying)
+Bot1.Hand.Liquimetal Coating.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liquimetal Coating.Activate(Bot1.Battlefield.The Master, Gallifrey's End)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Master, Gallifrey's End.Types = Creature; Artifact
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.The Master, Gallifrey's End; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Modes(The Master's controller creates a token that's a copy of the exiled card)
+
+[Expect]
+Exile = The Master, Gallifrey's End
+Bot1.Battlefield.The Master, Gallifrey's End.Token = true
+Bot1.Battlefield.The Master, Gallifrey's End.Types = Creature

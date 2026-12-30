@@ -1,0 +1,38 @@
+# "You may exile it": Bot1 declines, so the Memnite stays in the graveyard and Bot2 faces no choice.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Master, Gallifrey's End
+Memnite
+Murder
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.The Master, Gallifrey's End.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Murder; Memnite; Show and Tell; Black Lotus
+Bot2.Life = 20
+Exile =
