@@ -1,0 +1,56 @@
+# Lightkeeper of Emeria ({3}{W}, multikicker {W}, 2/4 flier): kicked twice it costs six mana, three of them white. Turn 1: four
+# Moxen are cast and tapped, then one Plains is played. Turn 3: a second Plains is played and Lightkeeper is cast kicked twice, paid
+# with Mox Pearl and both Plains for the white and three other Moxen for the generic. Its enters trigger gains 2 life per kick: 4.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Plains
+Lightkeeper of Emeria
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lightkeeper of Emeria.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot1.Battlefield.Lightkeeper of Emeria.Power = 2
+? Bot1.Battlefield.Lightkeeper of Emeria.Toughness = 4
+? Bot1.Battlefield.Lightkeeper of Emeria.Keywords = Flying
+
+[Expect]
+Turn = 3
+Bot1.Life = 24

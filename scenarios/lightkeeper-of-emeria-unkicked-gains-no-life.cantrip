@@ -1,0 +1,40 @@
+# Lightkeeper of Emeria cast without its multikicker for {3}{W}: its enters trigger gains 2 life for each time it was kicked, which
+# is zero, so Bot1 stays at 20 life. Mox Pearl pays the white and three other Moxen pay the generic on turn 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Lightkeeper of Emeria
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lightkeeper of Emeria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Mana =
+? Bot1.Battlefield.Lightkeeper of Emeria.Power = 2
+? Bot1.Battlefield.Lightkeeper of Emeria.Toughness = 4
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
