@@ -1,0 +1,42 @@
+# Screeching Bat: "At the beginning of your upkeep, you may pay {2}{B}{B}. If you do, transform this creature." Bot1 has one
+# Swamp, so the upkeep payment is short of the second black (Moxen Ruby, Pearl and Emerald give R, W, G). The payment is refused,
+# and the Bat stays a 2/2 flier.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp
+Screeching Bat
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Screeching Bat.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.PayCost(Cost: short)
+Bot1.Decline
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Screeching Bat.Power = 2
+
+[Expect]
+Bot1.Battlefield.Screeching Bat.Power = 2
+Bot1.Battlefield.Screeching Bat.Toughness = 2
+Bot1.Battlefield.Screeching Bat.Keywords = Flying
+Bot1.Battlefield.Stalking Vampire = (absent)
