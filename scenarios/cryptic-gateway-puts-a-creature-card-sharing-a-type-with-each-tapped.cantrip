@@ -1,0 +1,89 @@
+# Cryptic Gateway: Arcane Investigator (Elf Wizard) and Academy Raider (Human Warrior) are tapped though they came this turn. Arbor Elf
+# (Elf Druid) shares only with the first, Abzan Guide (Human Warrior) only with the second; Canopy Tactician (Elf Warrior) shares Elf
+# with one and Warrior with the other (turn 11). On turn 13 the Investigator and the Tactician are tapped, and Bot2's
+# Lightning Bolt kills the Investigator in response: it still counts as the Elf Wizard it was, so Abzan Guide (a Warrior like the
+# Tactician, no Elf) doesn't fit; Elvish Promenade (a kindred sorcery, an Elf card but no creature card) doesn't either, and Bot1
+# declines. On turn 15 the changeling Changeling Outcast goes in.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Cryptic Gateway
+Arcane Investigator
+Academy Raider
+Canopy Tactician
+Arbor Elf
+Abzan Guide
+Elvish Promenade
+Changeling Outcast
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Investigator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Academy Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cryptic Gateway.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Cryptic Gateway.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Arbor Elf)
+! Bot1.Choose(Abzan Guide)
+Bot1.Choose(Canopy Tactician)
+? Bot1.Battlefield.Arcane Investigator.Tapped = true
+? Bot1.Battlefield.Canopy Tactician.Tapped = false
+[T12 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T13 Bot1.Main1]
+Bot1.Battlefield.Cryptic Gateway.Activate
+Bot1.Choose(Arcane Investigator; Canopy Tactician)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arcane Investigator)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Arcane Investigator = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Elvish Promenade)
+! Bot1.Choose(Abzan Guide)
+Bot1.Choose()
+? Bot1.Battlefield.Arbor Elf = (absent)
+[T15 Bot1.Main1]
+Bot1.Battlefield.Cryptic Gateway.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Changeling Outcast)
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Changeling Outcast.Tapped = false
+Bot1.Battlefield.Canopy Tactician.Tapped = true
