@@ -1,0 +1,36 @@
+# Cliffgate: "This land enters tapped. As this land enters, choose a color other than Red" and "{T}: Add {R} or one mana of the
+# chosen color" (CR 614.1c-d, 614.12a, 605.1a, 106.5, 607.2d). Bot1 plays it on turn 1: Red is refused for the choice, Green is
+# chosen and the land is tapped. On turn 3 its ability makes {R}, while Blue is refused; on turn 5 it makes {G}, the color chosen.
+
+[Bot1 Deck]
+Cliffgate
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cliffgate.Play
+! Bot1.Colors(Red)
+Bot1.Colors(Green)
+? Bot1.Battlefield.Cliffgate.Tapped = true
+? Bot1.Battlefield.Cliffgate.ChosenColor = Green
+? Bot1.Battlefield.Cliffgate.Types = Land
+! Bot1.Battlefield.Cliffgate.Activate(Color: Red)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cliffgate.Activate(Color: Blue)
+Bot1.Battlefield.Cliffgate.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Cliffgate.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Cliffgate.ChosenColor = Green
+Bot1.Battlefield.Cliffgate.Tapped = true
