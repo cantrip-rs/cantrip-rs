@@ -956,9 +956,11 @@ fn begin_resolution_control_now(cx: &mut Cx, item: &StackItem) {
             cx.g.takeback.controls_until_resolved = true;
         }
     }
-    // An effect that begins changes the game with no event (CR 603.8).
+    // An effect that begins changes the game with no event (CR 603.8). It is no instruction of the spell, which has carried
+    // out none yet (CR 608.2c), so it is judged before the first (`StateCheck`).
     cx.state_changed();
     ops::record_player_control(cx, &controllers);
+    cx.judge_if_due();
 }
 
 /// The stack item with `serial` has finished resolving (CR 608.2n, 608.3): the control of a player that lasted until then
@@ -968,6 +970,8 @@ fn end_resolution_control(cx: &mut Cx, serial: u32) {
     if !cx.s().effects.iter().any(ends) {
         return;
     }
+    // The last instruction of what resolved is done, and what it changed is judged apart from the control's end (`StateCheck`).
+    cx.judge_if_due();
     let controllers = player_controllers(cx.s());
     cx.st().effects_retain(|e| !ends(e));
     cx.state_changed();

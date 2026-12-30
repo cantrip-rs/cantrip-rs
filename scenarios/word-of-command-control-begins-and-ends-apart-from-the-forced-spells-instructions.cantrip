@@ -1,0 +1,62 @@
+# The control Word of Command takes "while that spell is resolving" begins before the spell's first instruction and ends after its
+# last (CR 608.2c, 608.2n, 724.2): neither is part of what the spell does. Bot1 has Bot2 cast Full Bore, whose first sentence
+# changes the game with no event, on Bot2's Memnite (1/1, then 4/3), and two turns later Giant Growth, whose only sentence is the
+# last thing before the control ends (4/4).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Word of Command
+Word of Command
+Swamp x16
+
+[Bot2 Deck]
+Mountain
+Memnite
+Full Bore
+Giant Growth
+Forest
+Mountain x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Word of Command.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Full Bore)
+Bot2.Target(Memnite)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Power = 4
+? Bot2.Battlefield.Memnite.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Word of Command.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Giant Growth)
+Bot2.Target(Memnite)
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Power = 4
+? Bot2.Battlefield.Memnite.Toughness = 4
+
+[Expect]
+Bot1.Graveyard = Word of Command; Word of Command
+Bot2.Graveyard = Giant Growth; Full Bore
+Bot2.ControlledBy = (absent)
+Bot2.NextTurnControlledBy = (absent)
