@@ -1,0 +1,11 @@
+{
+  "name": "Bloodsworn Steward",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Vampire Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nCommander creatures you control get +2/+2 and have haste.",
+  "keywords": [
+    "Flying"
+  ]
+}

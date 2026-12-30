@@ -1,0 +1,85 @@
+# Bloodsworn Steward: commander creatures you control get +2/+2 and have haste, whoever owns them. Bot1's Isamaru, its commander,
+# is 4/4 with haste; Bot1's Grizzly Bears (not a commander) gets nothing. Bot2's commander Hill Giant is neither while Bot2
+# controls it, and 5/5 with haste once Bot1 takes it (Act of Treason). Bloodsworn Steward itself is a 4/4 and not a commander.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Hill Giant
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bloodsworn Steward
+Grizzly Bears
+Black Lotus
+Black Lotus
+Act of Treason
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodsworn Steward.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Command.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 3
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Bloodsworn Steward.Power = 4
+? Bot1.Battlefield.Bloodsworn Steward.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 5
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Haste
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Bloodsworn Steward.Power = 4
+Bot1.Battlefield.Bloodsworn Steward.Keywords = Flying
+Bot1.Battlefield.Hill Giant.Power = 5
+Bot1.Battlefield.Hill Giant.Toughness = 5
+Bot1.Battlefield.Hill Giant.Keywords = Haste
