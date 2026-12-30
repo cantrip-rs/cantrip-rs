@@ -131,6 +131,9 @@ pub struct Chars {
     /// Another's effect set its land subtypes (CR 305.7): it lost the abilities its rules text and copy effects give it,
     /// from the point the effect applied in layer 4 (`set_land_subtypes`).
     pub text_lost: bool,
+    /// The keyword abilities a static ability says it can't have (CR 113.11, `StaticDef::cant_have`), noted in layer 6 as it applies:
+    /// what applies later gives none of them. Those a resolved effect bans are not here (`EffectKind::CantHaveKeywords`).
+    pub cant_have: Keywords,
 }
 
 /// The words `id`'s text has now (CR 612): the ones its copiable values changed (a token made by changed text, its printed
@@ -520,6 +523,7 @@ impl Chars {
         name_and_cost: NameAndCost::PRINTED.with_no_cost(true),
         lost_all: false,
         text_lost: false,
+        cant_have: Keywords::NONE,
     };
 
     /// Gives one ability the object `donor` lends, an instance of its own (CR 113.2c): with the others the same effect lends

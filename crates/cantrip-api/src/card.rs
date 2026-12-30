@@ -650,6 +650,12 @@ pub struct StaticDef {
     /// 704.5k); the layers refuse, in debug builds, a static ability that makes something a World without saying so, and
     /// the card table one that functions elsewhere than on the battlefield.
     pub makes_world: bool,
+    /// Its effect says that what it affects can't have these keyword abilities (CR 113.11, layer 6: "lose flying and can't have or
+    /// gain flying"): `cant_have`. The layers take them as it applies and after everything that applies later, whatever the
+    /// timestamps, and an effect of a spell or ability that would begin to give one meanwhile never does
+    /// (`Chars::cant_have`). A resolved effect says it with `EffectKind::CantHaveKeywords`. Only a card's own `statics` can say it:
+    /// `CardTable::new` refuses one that is granted.
+    pub cant_have: Keywords,
 }
 
 fn affects_nothing(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, _: &Chars) -> bool {
@@ -676,6 +682,7 @@ impl StaticDef {
             lingers_until_end_of_turn: false,
             sets_land_subtypes: false,
             makes_world: false,
+            cant_have: Keywords::of(&[]),
         };
 }
 
@@ -7377,6 +7384,8 @@ impl CardTable {
             for ability in card.abilities.iter().chain(card.delayed) {
                 if let AbilityDef::Static(s) = ability {
                     assert!(s.layer >= Layer::Ability, "{}: a granted static ability applies in layer 6 or later (CR 613.1f)", card.name);
+                    // `layers::banned_keywords` looks for one among what cards print.
+                    assert!(s.cant_have.0 == 0, "{}: a static ability that says what can't be had is printed, never granted", card.name);
                 }
             }
             // `world::sync` looks for what can make a World on the battlefield and in the command zone.

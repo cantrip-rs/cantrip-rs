@@ -303,6 +303,8 @@ pub struct StaticSources {
     pub continuing: bool,
     /// A live static source has an effect that may continue after departure.
     pub lingering: bool,
+    /// Whether one says what the objects it affects can't have (CR 113.11, `StaticDef::cant_have`).
+    pub banning: bool,
     /// The layers retained static effects (`EffectKind::RetainedStatic`) apply in, as bits of the layer order.
     pub retained_layers: u16,
     /// A retained static effect takes all abilities (CR 613.1f).
@@ -312,7 +314,7 @@ pub struct StaticSources {
 impl StaticSources {
     /// None found yet: found again at the next question.
     pub fn none() -> StaticSources {
-        StaticSources { epoch: u64::MAX, list: Vec::new(), strippers: Vec::new(), setters: Vec::new(), controllers: Vec::new(), honed: Vec::new(), granted: Vec::new(), targeting: Vec::new(), rules: Vec::new(), emblem_rules: Vec::new(), continuing: false, lingering: false, retained_layers: 0, retained_loses_all: false }
+        StaticSources { epoch: u64::MAX, list: Vec::new(), strippers: Vec::new(), setters: Vec::new(), controllers: Vec::new(), honed: Vec::new(), granted: Vec::new(), targeting: Vec::new(), rules: Vec::new(), emblem_rules: Vec::new(), continuing: false, lingering: false, banning: false, retained_layers: 0, retained_loses_all: false }
     }
 }
 
