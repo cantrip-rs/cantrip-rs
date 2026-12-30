@@ -1,0 +1,8 @@
+{
+  "name": "Yuma, Proud Protector",
+  "manaCost": "{5}{R}{G}{W}",
+  "type": "Legendary Creature — Human Ranger",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "This spell costs {1} less to cast for each land card in your graveyard.\nWhenever Yuma enters or attacks, you may sacrifice a land. If you do, draw a card.\nWhenever a Desert card is put into your graveyard from anywhere, create a 4/2 green Plant Warrior creature token with reach."
+}
