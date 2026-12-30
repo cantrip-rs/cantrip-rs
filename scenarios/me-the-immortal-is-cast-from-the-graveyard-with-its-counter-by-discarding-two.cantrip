@@ -1,0 +1,55 @@
+# Me has a +1/+1 counter as Doom Blade destroys it, and has it still in the graveyard. On turn 3 Bot1 casts it from there for {2}{G}{U}{R} and
+# discards two cards besides; it enters with the counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Me, the Immortal
+Black Lotus
+Mountain
+Forest
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Doom Blade
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Me, the Immortal.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(+1/+1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Doom Blade.Cast(Me, the Immortal)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Me, the Immortal.Power = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Graveyard.Me, the Immortal.Cast
+Bot1.Choose(Mountain; Forest)
+? Bot1.Mana =
+? Bot1.Hand = Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Me, the Immortal.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Me, the Immortal.Power = 4

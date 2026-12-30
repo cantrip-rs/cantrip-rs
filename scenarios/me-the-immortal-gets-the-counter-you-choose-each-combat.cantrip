@@ -1,0 +1,41 @@
+# At the beginning of combat on each of Bot1's turns it gets one counter of Bot1's choice: vigilance on turn 1, menace on turn 3, first
+# strike on turn 5, and nothing on Bot2's turn 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Me, the Immortal
+Island x3
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Me, the Immortal.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vigilance)
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Me, the Immortal.Keywords = Vigilance
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Menace)
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(First strike)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Me, the Immortal.Keywords = FirstStrike; Menace; Vigilance
+Bot1.Battlefield.Me, the Immortal.Power = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Me, the Immortal",
+  "manaCost": "{2}{G}{U}{R}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, put your choice of a +1/+1, first strike, vigilance, or menace counter on Me.\nCounters remain on Me as it moves to any zone other than a player's hand or library.\nYou may cast this card from your graveyard by discarding two cards in addition to paying its other costs."
+}
