@@ -1,0 +1,53 @@
+# Bretagard Stronghold: "{G}{W}{W}, {T}, Sacrifice this land: Put a +1/+1 counter on each of up to two target creatures you control.
+# They gain vigilance and lifelink until end of turn. Activate only as a sorcery."
+# On turn 7, with two targets, Memnite (1/1) becomes 2/2 and Ornithopter (0/2) becomes 1/3; both gain vigilance and lifelink, and the land is sacrificed.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Bretagard Stronghold
+Forest
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bretagard Stronghold.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Bretagard Stronghold.Activate(Ability: #2)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = Lifelink; Vigilance
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Lifelink; Vigilance
+Bot1.Battlefield.Bretagard Stronghold = (absent)
+Bot1.Graveyard = Bretagard Stronghold
+Stack.Count = 0
