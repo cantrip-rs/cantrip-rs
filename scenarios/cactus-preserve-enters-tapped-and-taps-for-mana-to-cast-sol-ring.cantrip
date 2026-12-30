@@ -1,0 +1,34 @@
+# Cactus Preserve enters tapped (CR 614.1d, 110.6): on turn 1 it is tapped right after it is played. On turn 3 it untaps, and its
+# {T}: add one mana of any type a land Bot1 controls could produce (CR 605.1a) makes red, because a Mountain is played that turn.
+# Bot1 activates Preserve for that mana and pays for Sol Ring ({1}) cast from hand; the Mountain stays untapped.
+
+[Bot1 Deck]
+Cactus Preserve
+Sol Ring
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cactus Preserve.Play
+? Bot1.Battlefield.Cactus Preserve.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Cactus Preserve.Activate(Ability: {T})
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Cactus Preserve; Mountain; Sol Ring
+Bot1.Battlefield.Cactus Preserve.Tapped = true
+Bot1.Battlefield.Mountain.Tapped = false

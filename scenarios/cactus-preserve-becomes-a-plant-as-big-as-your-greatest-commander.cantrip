@@ -1,0 +1,52 @@
+# Cactus Preserve enters tapped on turn 1. Bot1's commander is Liesa, Shroud of Dusk (mana value 5) in the command zone, which counts
+# as a commander Bot1 owns. On turn 3 Sol Ring (two colourless) and Mox Pearl pay {3}, and Cactus Preserve becomes a 5/5 Plant with reach
+# until end of turn. It is still a land and a Desert, and on turn 4 it is only that.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Cactus Preserve
+Mox Pearl
+Sol Ring
+Plains
+Plains
+Plains
+Mountain
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cactus Preserve.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Cactus Preserve.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cactus Preserve.Power = 5
+? Bot1.Battlefield.Cactus Preserve.Colors = Green
+? Bot1.Battlefield.Cactus Preserve.Subtypes = Desert; Plant
+? Bot1.Battlefield.Cactus Preserve.Toughness = 5
+? Bot1.Battlefield.Cactus Preserve.Types = Land; Creature
+? Bot1.Battlefield.Cactus Preserve.Keywords = Reach
+? Turn = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Cactus Preserve.Types = Land
+Bot1.Battlefield.Cactus Preserve.Subtypes = Desert
+Bot1.Battlefield.Cactus Preserve.Colors = (absent)
+Bot1.Battlefield.Cactus Preserve.Keywords = (absent)
+Bot1.Battlefield = Cactus Preserve; Mox Pearl; Sol Ring
