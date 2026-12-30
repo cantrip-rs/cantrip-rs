@@ -11,6 +11,12 @@ pub fn your_creatures(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, 
     so_far.is(CardType::Creature) && q.controller(affected) == q.controller(source)
 }
 
+/// "Creatures you control of the chosen color" (CR 607.2d, 613.4c), as the color layer made them: a multicolored one included, a
+/// colorless one never. Caged Sun, Heraldic Banner and Hall of Triumph print it, as `StaticDef::affects`.
+pub fn your_creatures_of_the_chosen_color(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    q.state().chosen_color(q.linked_to(source)).is_some_and(|color| so_far.colors.has(color)) && your_creatures(q, source, affected, so_far)
+}
+
 /// "Creatures you control but don't own" (CR 108.3, 109.4, 613.1): `your_creatures` whose owner is another player. A token is owned by the
 /// player who created it (CR 111.2), so one of yours is not. Laughing Jasper Flint, Garland, Royal Kidnapper and Don Andres, the
 /// Renegade print it, as `StaticDef::affects`.
