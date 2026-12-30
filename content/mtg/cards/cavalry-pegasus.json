@@ -1,0 +1,11 @@
+{
+  "name": "Cavalry Pegasus",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Pegasus",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature attacks, each attacking Human gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
