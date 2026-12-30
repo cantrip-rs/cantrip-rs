@@ -1,0 +1,66 @@
+# Solitary Hunter: "At the beginning of each upkeep, if no spells were cast last turn, transform this creature." One of the Pack:
+# "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature." A land played on turn
+# 2 is no spell, so turn 3 starts with One of the Pack. One spell from each player on turn 3 is not two from one player. Two from
+# Bot2 on turn 4 turn it back at Bot1's upkeep, one on turn 5 keeps the front face, none on turn 6 turns it over, two from Bot1 on
+# turn 7 turn it back at Bot2's upkeep, one on turn 8 keeps it, and none on turn 9 turns it over at Bot2's upkeep.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Solitary Hunter
+Memnite x4
+Forest x25
+
+[Bot2 Deck]
+Mountain
+Shock
+Memnite x3
+Island x2
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Solitary Hunter.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Solitary Hunter.Power = 3
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.One of the Pack.Power = 5
+Bot1.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.One of the Pack.Power = 5
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Solitary Hunter.Power = 3
+Bot1.Hand.Memnite.Cast
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Solitary Hunter.Power = 3
+[T7 Bot1.Main1]
+? Bot1.Battlefield.One of the Pack.Power = 5
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Solitary Hunter.Power = 3
+Bot2.Hand.Memnite.Cast
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Solitary Hunter.Power = 3
+? Bot1.Battlefield.Solitary Hunter.Toughness = 4
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.One of the Pack.Toughness = 6
+Bot1.Battlefield.One of the Pack.Power = 5
+Bot1.Battlefield.Solitary Hunter = (absent)
+Bot1.Life = 18
