@@ -1,0 +1,32 @@
+# "Target opponent discards two cards, mills two cards, and loses 2 life": Demogorgon's Clutches, cast on turn 1 off Black Lotus
+# with Bot2 as its target. Bot2 chooses two Islands to discard, its top two Islands go to its graveyard, and it loses 2 life
+# (CR 701.9a, 701.17a, 119.3): Bot2 is at 18 with 5 cards in hand and 11 in its library, and four cards in its graveyard.
+# Bot1, no opponent of itself, is refused as the target.
+
+[Bot1 Deck]
+Black Lotus
+Demogorgon's Clutches
+Swamp x5
+Forest
+Mountain
+Plains x2
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Demogorgon's Clutches.Cast(Bot1)
+Bot1.Hand.Demogorgon's Clutches.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island#1; Island#2)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 4
+Bot2.Hand.Count = 5
+Bot2.Library.Count = 11

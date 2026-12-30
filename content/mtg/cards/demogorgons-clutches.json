@@ -1,0 +1,6 @@
+{
+  "name": "Demogorgon's Clutches",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent discards two cards, mills two cards, and loses 2 life. (To mill a card, a player puts the top card of their library into their graveyard.)"
+}
