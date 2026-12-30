@@ -1,0 +1,95 @@
+# The Blue Spirit: the Memnite cast before it came used up turn 1 (no instant Bears in Bot1's end step). On turn 2, during
+# Bot2's combat, Bot1 flashes in Grizzly Bears and draws, and a second creature spell can't be cast then. A creature entering in
+# Bot1's main phase, the tokens of Raise the Alarm and Bot2's Ambush Viper in combat draw nothing. On turn 7 Flash puts a Memnite
+# onto the battlefield in combat, not cast, and that draws.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Gleemox
+Memnite
+The Blue Spirit
+Grizzly Bears
+Memnite
+Raise the Alarm
+Flash
+Memnite
+Island x13
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Ambush Viper
+Forest x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Blue Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+! Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T2 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 16
+Bot2.Pass
+! Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 15
+[T4 Bot2.BeginCombat]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 15
+[T7 Bot1.BeginCombat]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Flash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.PayCost
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Battlefield.The Blue Spirit.Toughness = 4
+Bot1.Battlefield.The Blue Spirit.Subtypes = Ally; Human; Rogue
