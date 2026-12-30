@@ -1,0 +1,46 @@
+# Yixlid Jailer takes the abilities of cards in graveyards. Skullbriar had its ability on the battlefield, so the counter goes along to
+# the graveyard; there it has none, so the counter doesn't go on to the battlefield with it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Skullbriar, the Walking Grave
+Reanimate
+Island x3
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Yixlid Jailer
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skullbriar, the Walking Grave.Cast
+Bot1.Attack(Skullbriar, the Walking Grave > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Yixlid Jailer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Skullbriar, the Walking Grave)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Skullbriar, the Walking Grave.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Skullbriar, the Walking Grave)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skullbriar, the Walking Grave.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Skullbriar, the Walking Grave.Power = 1

@@ -1,0 +1,43 @@
+# Haste: it attacks on turn 1 and gets a +1/+1 counter for the combat damage. Bot2 destroys it: in the graveyard it still has the
+# counter and is 2/2. Reanimated, it has it still.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Skullbriar, the Walking Grave
+Reanimate
+Island x3
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skullbriar, the Walking Grave.Cast
+Bot1.Attack(Skullbriar, the Walking Grave > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Skullbriar, the Walking Grave.Counters.PlusOnePlusOne = 1
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Skullbriar, the Walking Grave)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Skullbriar, the Walking Grave.Counters.PlusOnePlusOne = 1
+? Bot1.Graveyard.Skullbriar, the Walking Grave.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Skullbriar, the Walking Grave)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skullbriar, the Walking Grave.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Skullbriar, the Walking Grave.Power = 2

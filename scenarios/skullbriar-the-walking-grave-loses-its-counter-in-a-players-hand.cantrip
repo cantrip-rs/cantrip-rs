@@ -1,0 +1,38 @@
+# Unsummoned, it loses the counter as it moves to the hand (CR 122.2), and is cast again as a 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Skullbriar, the Walking Grave
+Mox Sapphire
+Unsummon
+Island x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skullbriar, the Walking Grave.Cast
+Bot1.Attack(Skullbriar, the Walking Grave > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Battlefield.Skullbriar, the Walking Grave.Power = 2
+Bot1.Hand.Unsummon.Cast(Skullbriar, the Walking Grave)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Skullbriar, the Walking Grave.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skullbriar, the Walking Grave.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skullbriar, the Walking Grave.Power = 1
