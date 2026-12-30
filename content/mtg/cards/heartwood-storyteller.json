@@ -1,0 +1,8 @@
+{
+  "name": "Heartwood Storyteller",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Treefolk",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever a player casts a noncreature spell, each of that player's opponents may draw a card."
+}
