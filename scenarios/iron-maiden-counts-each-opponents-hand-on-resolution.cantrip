@@ -1,0 +1,60 @@
+# Iron Maiden in three players. In Bot2's upkeep Bot2 exiles five Elvish Spirit Guides in response, so the hand is two and no
+# damage is dealt. Bot3 exiles two, five cards are left: one damage. Bot1's own upkeep triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Iron Maiden
+Island x14
+
+[Bot2 Deck]
+Elvish Spirit Guide
+Elvish Spirit Guide
+Elvish Spirit Guide
+Elvish Spirit Guide
+Elvish Spirit Guide
+Forest
+Forest
+Forest x14
+
+[Bot3 Deck]
+Elvish Spirit Guide
+Elvish Spirit Guide
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Iron Maiden.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Hand.Elvish Spirit Guide.Activate
+Bot2.Hand.Elvish Spirit Guide.Activate
+Bot2.Hand.Elvish Spirit Guide.Activate
+Bot2.Hand.Elvish Spirit Guide.Activate
+Bot2.Hand.Elvish Spirit Guide.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 20
+[T3 Bot3.Upkeep]
+? Stack.Count = 1
+Bot3.Hand.Elvish Spirit Guide.Activate
+Bot3.Hand.Elvish Spirit Guide.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Life = 19
+[T4 Bot1.Upkeep]
+? Stack.Count = 0
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 19
+Bot1.Battlefield.Iron Maiden.Types = Artifact

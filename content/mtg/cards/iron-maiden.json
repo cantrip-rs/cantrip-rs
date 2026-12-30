@@ -1,0 +1,6 @@
+{
+  "name": "Iron Maiden",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of each opponent's upkeep, this artifact deals X damage to that player, where X is the number of cards in their hand minus 4."
+}
