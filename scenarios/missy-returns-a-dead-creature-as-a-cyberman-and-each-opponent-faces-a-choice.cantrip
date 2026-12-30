@@ -1,0 +1,95 @@
+# Missy ({3}{U}{B}{R}, 4/5), three players: Bot2's Grizzly Bears dies and returns under Bot1's control, tapped, as a face-down 2/2 Cyberman artifact creature. Bot2's Memnite, an artifact creature, stays dead.
+# In Bot1's end step Bot2 lets each artifact creature deal 1 damage to it, two with Bot1's Ornithopter; Bot3 lets Bot1 draw a card. Missy, no artifact, deals none.
+
+[Bot1 Deck]
+Gleemox x6
+Missy
+Shock
+Ornithopter
+Shock
+Plains x15
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Missy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(Missy's controller draws a card and chaos ensues)
+Bot3.Modes(Missy's controller draws a card and chaos ensues)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Tapped = true
+? Bot1.Battlefield..Subtypes = Cyberman
+? Bot2.Graveyard = Memnite
+? Bot1.Library.Count = 13
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(Each artifact creature Missy's controller controls deals 1 damage to you)
+Bot3.Modes(Missy's controller draws a card and chaos ensues)
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Library.Count = 12
