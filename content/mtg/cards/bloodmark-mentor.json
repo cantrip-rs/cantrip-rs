@@ -1,0 +1,8 @@
+{
+  "name": "Bloodmark Mentor",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Red creatures you control have first strike."
+}

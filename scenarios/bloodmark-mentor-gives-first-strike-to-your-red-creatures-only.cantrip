@@ -1,0 +1,60 @@
+# Bloodmark Mentor gives first strike to Bot1's red creatures, itself among them, not to Bot1's green Grizzly Bears nor to
+# Bot2's red Goblin Piker. Sleight of Mind then changes "red" to "green" (CR 612.2): the Bears have it and the Piker doesn't.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Bloodmark Mentor
+Goblin Piker
+Grizzly Bears
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Goblin Piker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodmark Mentor.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Keywords = FirstStrike
+? Bot1.Battlefield.Bloodmark Mentor.Keywords = FirstStrike
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot2.Battlefield.Goblin Piker.Keywords = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bloodmark Mentor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike
+Bot1.Battlefield.Goblin Piker.Keywords = (absent)
+Bot2.Battlefield.Goblin Piker.Keywords = (absent)
