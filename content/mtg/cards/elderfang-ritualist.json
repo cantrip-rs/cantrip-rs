@@ -1,0 +1,8 @@
+{
+  "name": "Elderfang Ritualist",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Elf Cleric",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature dies, return another target Elf card from your graveyard to your hand."
+}

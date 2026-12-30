@@ -1,0 +1,59 @@
+# Elderfang Ritualist dies with Llanowar Elves, Elvish Mystic and Grizzly Bears in Bot1's graveyard and Priest of Titania in
+# Bot2's. The Ritualist itself, Grizzly Bears (no Elf) and Priest of Titania (another player's graveyard) are refused; Elvish
+# Mystic comes back to hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Tome Scour
+Tome Scour
+Elderfang Ritualist
+Llanowar Elves
+Elvish Mystic
+Grizzly Bears
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x7
+Priest of Titania
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Elderfang Ritualist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Elderfang Ritualist)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Elderfang Ritualist)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot2.Graveyard.Priest of Titania)
+Bot1.Target(Bot1.Graveyard.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Elvish Mystic
+Bot1.Battlefield.Elderfang Ritualist = (absent)
