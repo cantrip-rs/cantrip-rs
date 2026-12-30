@@ -1,0 +1,79 @@
+# Paid for with mana Primeval Spawn enters. When it leaves, the top ten cards are exiled: Baneslayer Angel and Hill Giant make 9, so of
+# the rest Serra Angel and Grizzly Bears no longer fit and Lightning Bolt and Memnite do.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x11
+Primeval Spawn
+Swords to Plowshares
+Baneslayer Angel
+Hill Giant
+Serra Angel
+Grizzly Bears
+Lightning Bolt
+Memnite
+Forest x4
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Primeval Spawn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Primeval Spawn.Power = 10
+? Bot1.Battlefield.Primeval Spawn.Keywords = Lifelink; Trample; Vigilance
+? Exile.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Primeval Spawn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Baneslayer Angel)
+Bot1.Choose(Hill Giant)
+! Bot1.Choose(Serra Angel)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Memnite)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 30
+Bot2.Life = 17
+Exile = Forest; Forest; Forest; Forest; Grizzly Bears; Primeval Spawn; Serra Angel
+Bot1.Library.Count = 20
