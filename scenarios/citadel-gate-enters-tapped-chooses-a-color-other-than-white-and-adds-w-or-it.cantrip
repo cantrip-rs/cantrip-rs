@@ -1,0 +1,36 @@
+# Citadel Gate: "This land enters tapped. As this land enters, choose a color other than White" and "{T}: Add {W} or one mana of the
+# chosen color" (CR 614.1c-d, 614.12a, 605.1a, 106.5, 607.2d). Bot1 plays it on turn 1: White is refused for the choice, Blue is
+# chosen and the land is tapped. On turn 3 its ability makes {W}, while Black is refused; on turn 5 it makes {U}, the color chosen.
+
+[Bot1 Deck]
+Citadel Gate
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Citadel Gate.Play
+! Bot1.Colors(White)
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Citadel Gate.Tapped = true
+? Bot1.Battlefield.Citadel Gate.ChosenColor = Blue
+? Bot1.Battlefield.Citadel Gate.Types = Land
+! Bot1.Battlefield.Citadel Gate.Activate(Color: White)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Citadel Gate.Activate(Color: Black)
+Bot1.Battlefield.Citadel Gate.Activate(Color: White)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Citadel Gate.Activate(Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Citadel Gate.ChosenColor = Blue
+Bot1.Battlefield.Citadel Gate.Tapped = true
