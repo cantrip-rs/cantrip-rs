@@ -1,0 +1,6 @@
+{
+  "name": "Soaring Hope",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, you gain 3 life.\nEnchanted creature has flying.\n{W}: Put this Aura on top of its owner's library."
+}

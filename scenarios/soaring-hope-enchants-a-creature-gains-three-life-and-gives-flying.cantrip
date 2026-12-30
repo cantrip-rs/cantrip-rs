@@ -1,0 +1,52 @@
+# Soaring Hope: "When this Aura enters, you gain 3 life." and "Enchanted creature has flying." Bot1 casts Mox Pearl and Ondu War Cleric on
+# turn 1, then on turn 3 pays {4}{W} with Black Lotus and two Plains and enchants Ondu. The Aura resolves, its enters trigger resolves
+# (20 to 23), and Ondu has flying. Bot2 is unchanged.
+
+[Bot1 Deck]
+Mox Pearl
+Ondu War Cleric
+Soaring Hope
+Black Lotus
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ondu War Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Soaring Hope.Cast(Bot1.Battlefield.Ondu War Cleric)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 23
+? Bot1.Battlefield.Ondu War Cleric.Keywords = Flying
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Ondu War Cleric.Keywords = Flying
