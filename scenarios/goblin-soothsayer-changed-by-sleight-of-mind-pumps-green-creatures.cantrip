@@ -1,0 +1,53 @@
+# Sleight of Mind changes "Red" in Goblin Soothsayer's ability to "Green" (CR 612.2). Raging Goblin is sacrificed: the red Soothsayer
+# stays 1/1, and Bot2's green Llanowar Elves gets +1/+1.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Goblin Soothsayer
+Raging Goblin
+Sleight of Mind
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Soothsayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Goblin Soothsayer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Goblin Soothsayer.Activate(Sacrifice: Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Goblin Soothsayer.Power = 1
+Bot2.Battlefield.Llanowar Elves.Power = 2
+Bot2.Battlefield.Llanowar Elves.Toughness = 2
