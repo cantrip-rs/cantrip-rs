@@ -2070,6 +2070,20 @@ impl GameState {
         self.log(Undo::CounterStampsSet(old));
     }
 
+    /// Gives the keyword counters of `kinds` on `to` the timestamps those on `from`, the object it was before it moved, have: they
+    /// are the same counters, still there, and a counter has the timestamp it got as it was put on (CR 613.7c). Any other keyword
+    /// counters on `to` have its own. Journalled, and a layer input.
+    pub fn keep_counter_stamps(&mut self, from: ObjectId, to: ObjectId, kinds: &[CounterKind]) {
+        let kept: Vec<CounterStamp> = kinds.iter().map(|&kind| CounterStamp { object: to, kind, timestamp: self.counter_stamp(from, kind) }).collect();
+        if kept.is_empty() && !self.counter_stamps.iter().any(|s| s.object == to) {
+            return;
+        }
+        let old = self.counter_stamps.clone();
+        self.counter_stamps.retain(|s| s.object != to);
+        self.counter_stamps.extend(kept);
+        self.log(Undo::CounterStampsSet(old));
+    }
+
     /// Gives a permanent already on the battlefield a new timestamp, as the rules give one to an Aura, Equipment or
     /// Fortification that becomes attached (CR 613.7e), a permanent that turns face up or face down (CR 613.7f) and a
     /// double-faced permanent that transforms or converts (CR 613.7g). The continuous effects of its static abilities read

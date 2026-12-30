@@ -610,6 +610,8 @@ mod each_counter_tests;
 #[cfg(test)]
 mod counter_maximum_tests;
 #[cfg(test)]
+mod counters_remain_tests;
+#[cfg(test)]
 mod wide_number_tests;
 #[cfg(test)]
 mod regeneration_ban_tests;

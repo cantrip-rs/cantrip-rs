@@ -53,6 +53,8 @@ thread_local! {
     static WATCHED: std::cell::Cell<ObjectId> = const { std::cell::Cell::new(ObjectId::NONE) };
     /// For each of the watched object's ability slots, the object whose effect put the ability there.
     static GIVERS: std::cell::Cell<[Giver; cantrip_state::MAX_ABILITIES]> = const { std::cell::Cell::new([Giver::NONE; cantrip_state::MAX_ABILITIES]) };
+    /// Whether the counters on the card judged as a spell (`chars_as_face`) would remain on that spell (`counters_remain_as_spell`).
+    static COUNTERS_REMAIN: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
 /// What gave an object one of its abilities (`ability_givers`): the other object whose effect did, and the effect, by how
@@ -544,11 +546,14 @@ fn watching_givers(view: &View, id: ObjectId, giver: Giver, chars: &mut Chars, f
 /// An object's characteristics as if it were the face `face` of its card (CR 716.4, 709.3, 712.6a, 721.3): a card in hand
 /// judged as the Adventure, Omen, half or back face it would be cast as - a spell with that face's values, worked out through
 /// the layers with every effect that applies to the card where it is (Painter's Servant's color among them) and none that
-/// applies only to the card (CR 400.7). Where the stack itself must be read, `ops::as_cast` puts it there.
+/// applies only to the card (CR 400.7), its counters among those unless they would remain on the
+/// spell. Where the stack itself must be read, `ops::as_cast` puts it there.
 pub fn chars_as_face(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, face: CardId) -> Chars {
+    let remain = COUNTERS_REMAIN.with(|c| c.replace(counters_remain_as_spell(cards, state, log, id)));
     let was = state.judged_as.replace(Some((id, face)));
     let chars = chars(cards, state, log, id);
     state.judged_as.set(was);
+    COUNTERS_REMAIN.with(|c| c.set(remain));
     chars
 }
 
@@ -1139,9 +1144,10 @@ fn object<'a>(cards: &CardTable, state: &'a GameState, id: ObjectId) -> Object<'
     // A spell's text can be changed too (CR 612.1: "target spell or permanent").
     // The effects on a card do not follow it to the stack (CR 400.7): a card judged as a spell has none.
     let has_effects = (on_battlefield || spell || granted_off_the_battlefield) && judged_as.is_none() && state.effects.iter().any(|e| e.affected == id);
-    // P/T counters also modify creature cards in other zones (CR 122.1a). A hypothetical spell is a new object, not
-    // the card whose counters these are; departed objects use their last-known characteristics above.
-    let has_counters = judged_as.is_none() && obj.became.is_none() && obj.has_counters();
+    // P/T and keyword counters also modify cards in other zones (CR 122.1a-b). A hypothetical spell is a new object, not
+    // the card whose counters these are, unless they would remain on it (`COUNTERS_REMAIN`); departed objects use
+    // their last-known characteristics above.
+    let has_counters = obj.became.is_none() && obj.has_counters() && (judged_as.is_none() || COUNTERS_REMAIN.with(|c| c.get()));
     let has_own = !def.statics.is_empty() || sources.iter().any(|v| !cards.get(cards.half_up(v.card, obj.flipped)).statics.is_empty());
     // `statics_seen` is set by hone counters as well (CR 122.1j), which need no card with a static ability.
     let (any_sources, has_hone) = if state.statics_seen {
@@ -1697,35 +1703,51 @@ fn own_statics(cx: &Ctx, o: &ObjCtx, layer: Layer, chars: &mut Chars) {
 }
 
 
-/// Each kind of keyword counter on the object (CR 122.1b) as the layer-6 effect it is, "gains [keyword]", at the timestamp
-/// of its counters (CR 613.7c), put among the effects in timestamp order. Exalted is a triggered ability (CR 702.83a), which each
-/// exalted counter gives: a permanent with two of them has two, and each triggers (CR 113.2c).
-fn keyword_counters(cards: &CardTable, state: &GameState, id: ObjectId, obj: &Obj, fx: &mut Vec<ContinuousEffect>) {
-    for kind in CounterKind::KEYWORDS {
-        let (times, given) = match kind.keyword() {
-            Some(k) => (obj.counters(kind).min(1), EffectKind::AddKeywords(Keywords::of(&[k]))),
-            None => {
-                let exalted = AbilityRef { card: cards.intrinsic, index: cantrip_api::intrinsic::EXALTED };
-                (obj.counters(kind).min(cantrip_state::MAX_ABILITIES as i32), EffectKind::AddAbility(exalted))
-            }
-        };
-        for _ in 0..times {
-            let timestamp = state.counter_stamp(id, kind);
-            let at = fx.partition_point(|e| e.timestamp <= timestamp);
-            fx.insert(
-                at,
-                ContinuousEffect {
-                    source: id,
-                    controller: obj.controller,
-                    timestamp,
-                    affected: id,
-                    kind: given,
-                    duration: Duration::Indefinite,
-                    words: Words::NONE,
-                },
-            );
+/// The keyword counters of `kind` on the object (CR 122.1b) as the layer-6 effect they are, "gains [keyword]", at their
+/// timestamp (CR 613.7c), if it has any. Exalted is a triggered ability (CR 702.83a), which each exalted counter gives: a
+/// permanent with two of them has two, and each triggers (CR 113.2c).
+fn keyword_counter(cards: &CardTable, state: &GameState, id: ObjectId, kind: CounterKind) -> impl Iterator<Item = ContinuousEffect> + use<> {
+    let obj = state.obj(id);
+    let (times, given) = match kind.keyword() {
+        Some(k) => (obj.counters(kind).min(1), EffectKind::AddKeywords(Keywords::of(&[k]))),
+        None => {
+            let exalted = AbilityRef { card: cards.intrinsic, index: cantrip_api::intrinsic::EXALTED };
+            (obj.counters(kind).min(cantrip_state::MAX_ABILITIES as i32), EffectKind::AddAbility(exalted))
         }
+    };
+    let effect = ContinuousEffect {
+        source: id,
+        controller: obj.controller,
+        timestamp: state.counter_stamp(id, kind),
+        affected: id,
+        kind: given,
+        duration: Duration::Indefinite,
+        words: Words::NONE,
+    };
+    (0..times).map(move |_| effect)
+}
+
+/// The keyword counters on cards and spells (CR 122.1b: "or on a card in a zone other than the battlefield"). Each has a
+/// timestamp of its own there: those that remained on a card as it moved keep theirs (`GameState::keep_counter_stamps`), and
+/// one put on a card where it is gets one.
+fn counters_off_the_battlefield(state: &GameState) -> impl Iterator<Item = &cantrip_state::CounterStamp> {
+    state.counter_stamps.iter().filter(|s| {
+        let obj = state.obj(s.object);
+        obj.became.is_none() && !matches!(obj.zone.kind(), ZoneKind::Battlefield | ZoneKind::PhasedOut | ZoneKind::Gone)
+    })
+}
+
+/// Whether the counters on a card would remain on the spell it is cast as (`CardDef::counters_remain`), which is asked of the card
+/// as it is where it is (`counters::remain`).
+fn counters_remain_as_spell(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId) -> bool {
+    let obj = state.obj(id);
+    if !obj.has_counters() || !cards.texts(state, obj).any(|text| cards.get(text).counters_remain) {
+        return false;
     }
+    let was = state.judged_as.replace(None);
+    let lost = lost_all_abilities(cards, state, log, id);
+    state.judged_as.set(was);
+    !lost
 }
 
 /// The abilities the rules give an object for a keyword it has once layer 6 is done, whether the keyword is printed, granted
@@ -2351,10 +2373,12 @@ struct Parts {
     n: u32,
     guarded: bool,
     off: bool,
+    /// Whether it is a keyword counter's (`keyword_counter`), which applies to what the counter is on wherever that is.
+    counter: bool,
 }
 
 impl Parts {
-    const ONE: Parts = Parts { at: 0, n: 1, guarded: false, off: false };
+    const COUNTER: Parts = Parts { at: 0, n: 1, guarded: false, off: false, counter: true };
 }
 
 /// Whether `b` is a part of the effect `a` is a part of: made with its timestamp (CR 613.7b), by the same source, on the
@@ -2607,7 +2631,7 @@ fn layers_with_entries(cx: &Ctx) -> u16 {
     if let Some((id, _)) = state.judged_as.get().filter(|&(id, _)| !state.obj(id).zone.is(ZoneKind::Stack)) {
         note(id);
     }
-    if counters {
+    if counters || counters_off_the_battlefield(state).next().is_some() {
         mask |= bit(Layer::Ability);
     }
     if !bestowed.is_empty() {
@@ -2686,7 +2710,7 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
             }
             None => {
                 let at = u32::try_from(i).unwrap_or(u32::MAX);
-                let parts = Parts { at, n: 1, guarded: guarded(&e.kind), off: given_off_the_battlefield(&e.kind) };
+                let parts = Parts { at, n: 1, guarded: guarded(&e.kind), off: given_off_the_battlefield(&e.kind), counter: false };
                 entries.push(GEntry { kind: GKind::Effect(*e, parts), timestamp: e.timestamp, seq: 2 });
             }
         }
@@ -2711,18 +2735,20 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
     // timestamp order with the effects there, so "loses all abilities" takes it from counters put on before it and not from
     // those put on after.
     if layer == Layer::Ability {
+        let mut counter = |id: ObjectId, kind: CounterKind| {
+            for e in keyword_counter(cards, state, id, kind) {
+                entries.push(GEntry { kind: GKind::Effect(e, Parts::COUNTER), timestamp: e.timestamp, seq: 2 });
+            }
+        };
         for zone in [Zone::BATTLEFIELD, Zone::PHASED_OUT] {
             for &id in state.zone(zone) {
                 let obj = state.obj(id);
                 if obj.became.is_none() && obj.has_counters() {
-                    let mut fx = Vec::new();
-                    keyword_counters(cards, state, id, obj, &mut fx);
-                    for e in fx {
-                        entries.push(GEntry { kind: GKind::Effect(e, Parts::ONE), timestamp: e.timestamp, seq: 2 });
-                    }
+                    CounterKind::KEYWORDS.into_iter().for_each(|kind| counter(id, kind));
                 }
             }
         }
+        counters_off_the_battlefield(state).for_each(|s| counter(s.object, s.kind));
     }
     // The static abilities effects have granted objects that they still have once layer 6 is done, each with its timestamp
     // (CR 613.7a), applying to the object alone.
@@ -2827,6 +2853,7 @@ fn applies(view: &View, o: &ObjCtx, entry: &GEntry, snap: &Snap) -> bool {
                 && ability.is_none_or(|a| view.chars(holder).abilities.contains(&Some(a)))
                 && (st.affects)(&view.as_given(by, ability, words), holder, id, &snap.chars)
         }
+        GKind::Effect(e, parts) if parts.counter => e.affected == id && o.has_counters,
         // One part alone: where its zone and the object admit it (`part_applies`).
         GKind::Effect(e, parts) if parts.n <= 1 => {
             e.affected == id

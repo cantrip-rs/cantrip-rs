@@ -109,6 +109,10 @@ pub struct Entering {
     /// Those of `counters` that a player other than its controller puts on it (CR 122.6a), as its own "as this enters" says
     /// (`CardDef::enters`: tribute's chosen opponent). `None`: its controller puts them all.
     pub counters_by_another: Option<CountersByAnother>,
+    /// The counters on the object it is now remain on it (`CardDef::counters_remain`). They are not put on it, so they are none of
+    /// `counters`, and no replacement effect about counters being put sees them. Set by the engine as it decides the move, before
+    /// anything moves; a card never reads or sets it.
+    pub counters_remain: bool,
     pub copy: Option<Copiable>,
     /// Those of `counters` that its copy replacement gives it (`CardDef::enters_as_copy`: Spark Double's "except it enters with an
     /// additional loyalty counter on it"), noted by the engine as it applies that. They are in addition to the loyalty, defense
@@ -236,6 +240,7 @@ impl Entering {
             tapped: false,
             counters: [0; CounterKind::COUNT],
             counters_by_another: None,
+            counters_remain: false,
             copy: None,
             copy_counters: [0; CounterKind::COUNT],
             copied: None,
@@ -5502,6 +5507,11 @@ pub struct CardDef {
     /// order can ever be told apart, and nobody is asked. A card that creates an object whose text reads it declares it too.
     /// `cantrip-cards/tests/graveyard_order_matches_oracle.rs` holds it to the Oracle text.
     pub reads_graveyard_order: bool,
+    /// "Counters remain on this card as it moves to any zone other than a player's hand or library" (Skullbriar, the Walking
+    /// Grave; Me, the Immortal): the exception this makes to CR 122.2, by which the counters on an object that changes zones cease
+    /// to exist. It functions in every zone, on the object as it is just before it moves (`counters::remain`), a permanent that is
+    /// a copy of such a card included.
+    pub counters_remain: bool,
     /// Splice (CR 702.47): the cost paid to add this card's text to a spell as it is cast, its targets chosen with the spell's.
     pub splice: Option<Splice>,
     /// A dungeon card (CR 309): for each room, the rooms the arrows from it lead to (CR 309.5a); a room with none is
@@ -5976,6 +5986,7 @@ impl CardDef {
         untimely_cleanup_rider: false,
         notes_exiled_mana_values: false,
         reads_graveyard_order: false,
+        counters_remain: false,
         splice: None,
         dungeon: &[],
         cast_rules: &[],
