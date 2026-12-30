@@ -468,6 +468,14 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives the activated abilities of the artifact or land card exiled with it, and the mana ability a basic land's subtype implies (CR 305.6), a link no synthetic state makes; it reads them through the view and writes abilities only",
     ),
     (
+        "Drach'Nyen",
+        "its bonus is the power of the card exiled with it, a link no synthetic state makes; its scenarios show an exiled card's power, a power defined in exile, and only menace with nothing exiled",
+    ),
+    (
+        "Psychic Paper",
+        "its effect gives the name and creature type chosen as it became attached, choices no synthetic state holds; its scenarios show both on the creature, and chosen again for another",
+    ),
+    (
         "Vile Manifestation",
         "its effect counts the cards with cycling in its controller's graveyard, and the synthetic graveyards hold only Llanowar Elves and Lightning Bolt; its scenarios show +1/+0 for each cycling and typecycling card, and nothing for other cards or an opponent's",
     ),

@@ -14,12 +14,13 @@ use cantrip_api::*;
 const CAST_KEYWORDS: [&str; 8] = ["storm", "replicate", "ripple", "gravestorm", "conspire", "cascade", "demonstrate", "casualty"];
 
 /// A printed keyword, with its parameter if any or the condition it has the keyword under ("This spell has cascade as long as ...",
-/// Bloodbraid Marauder), rather than the beginning of a card name such as Storm Seeker.
+/// Bloodbraid Marauder) or with what else the same sentence does ("... has cascade and you may
+/// planeswalk", TARDIS), rather than the beginning of a card name such as Storm Seeker.
 fn starts_with_cast_keyword(text: &str) -> bool {
     CAST_KEYWORDS.iter().any(|keyword| {
         let Some(rest) = text.strip_prefix(keyword) else { return false };
         let rest = rest.trim_start();
-        rest.is_empty() || rest.starts_with(['.', ',']) || rest.starts_with("as long as ")
+        rest.is_empty() || rest.starts_with(['.', ',']) || rest.starts_with("as long as ") || rest.starts_with("and you may ")
             || matches!(*keyword, "replicate" | "ripple" | "casualty")
                 && (rest.starts_with(|c: char| c.is_ascii_digit() || matches!(c, '{' | '\u{2014}' | '-'))
                     || rest == "x" || rest.starts_with("x.") || rest.starts_with("x,") || rest.starts_with("x "))
@@ -353,7 +354,11 @@ fn a_card_name_is_not_a_cast_keyword() {
     // Quoted and given to spells, it is a spell's, functioning on the stack (Zhulodok, Void Gorger).
     assert!(cast_keyword("Colorless spells you cast from your hand with mana value 7 or greater have \"Cascade, cascade.\" (When you cast one, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)"));
     // Had under a condition, and gained as spells are cast (Bloodbraid Marauder; Yidris, Maelstrom Wielder).
-    for text in ["This spell has cascade as long as you control a creature.", "As you cast spells this turn, they gain cascade."] {
+    for text in [
+        "This spell has cascade as long as you control a creature.",
+        "As you cast spells this turn, they gain cascade.",
+        "The next spell you cast this turn has cascade and you may planeswalk.",
+    ] {
         assert!(cast_keyword(text), "{text}");
     }
     // Quoted in what the card makes, or given to permanents or cards that are not spells: not a spell's.
@@ -385,8 +390,9 @@ fn oracle_abilities(text: &str) -> Vec<String> {
         let mut current: Option<String> = None;
         for sentence in part.split(". ") {
             let s = sentence.trim();
+            // An ability word or flavor word is up to five words long ("Curse of the Walking Pox", Poxwalkers; CR 207.2c, 207.2d).
             let s = match s.find(" - ") {
-                Some(at) if s[..at].split(' ').count() <= 4 => s[at + 3..].trim(),
+                Some(at) if s[..at].split(' ').count() <= 5 => s[at + 3..].trim(),
                 _ => s,
             };
             if s.starts_with("when ") || s.starts_with("whenever ") || s.starts_with("at ") {
