@@ -1,0 +1,49 @@
+# Cloudhoof Kirin ({3}{U}{U} 4/4 Flying): "Whenever you cast a Spirit or Arcane spell, you may have target player mill X cards, where X is that spell's mana value."
+# Same setup as the accept scenario, but on turn 5 Bot1 casts Drowned Rusalka, targets Bot2 and declines. Nothing is milled
+# (library 11 after Bot2's turn-4 draw, graveyard 0).
+
+[Bot1 Deck]
+Cloudhoof Kirin
+Black Lotus
+Drowned Rusalka
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cloudhoof Kirin.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Drowned Rusalka.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 11
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Cloudhoof Kirin.Power = 4

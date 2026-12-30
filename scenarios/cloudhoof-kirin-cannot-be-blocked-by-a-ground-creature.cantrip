@@ -1,0 +1,45 @@
+# Cloudhoof Kirin ({3}{U}{U}, 4/4 flying) is cast on turn 1 off two Black Lotuses (six blue). On turn 3 it attacks, and Bot2's Memnite
+# has no flying, so it cannot block (CR 702.9b): the block is refused and the Kirin's 4 damage takes Bot2 from 20 to 16.
+
+[Bot1 Deck]
+Cloudhoof Kirin
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Cloudhoof Kirin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cloudhoof Kirin > Bot2)
+! Bot2.Block(Memnite > Cloudhoof Kirin)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16

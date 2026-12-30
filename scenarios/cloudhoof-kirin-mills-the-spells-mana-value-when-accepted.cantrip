@@ -1,0 +1,50 @@
+# Cloudhoof Kirin ({3}{U}{U} 4/4 Flying): "Whenever you cast a Spirit or Arcane spell, you may have target player mill X cards, where X is that spell's mana value."
+# Turn 1 Bot1 casts Black Lotus; turn 3 it taps two Islands and the Lotus (blue) for Kirin. Turn 5 it casts Drowned Rusalka ({U}, mana value 1),
+# targets Bot2 and accepts the mill: Bot2 mills one (library 11 -> 10, graveyard 1).
+
+[Bot1 Deck]
+Cloudhoof Kirin
+Black Lotus
+Drowned Rusalka
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cloudhoof Kirin.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Drowned Rusalka.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 10
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Cloudhoof Kirin.Power = 4
+Bot1.Battlefield.Cloudhoof Kirin.Toughness = 4
