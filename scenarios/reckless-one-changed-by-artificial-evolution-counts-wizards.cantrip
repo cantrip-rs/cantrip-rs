@@ -1,0 +1,59 @@
+# CR 612.2. Artificial Evolution changes Goblin to Wizard on Reckless One, in its text and its type line: it counts itself and
+# two Fugitive Wizards and no longer the Raging Goblin beside them.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Reckless One
+Raging Goblin
+Fugitive Wizard
+Fugitive Wizard
+Island
+Mox Sapphire
+Artificial Evolution
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless One.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reckless One.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Reckless One)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Wizard)
+
+[Expect]
+Bot1.Battlefield.Reckless One.Subtypes = Avatar; Wizard
+Bot1.Battlefield.Reckless One.Power = 3
+Bot1.Battlefield.Reckless One.Toughness = 3

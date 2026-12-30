@@ -1,0 +1,66 @@
+# CR 613.4a, 604.3, 308.2. Reckless One counts both players' Goblins and itself: with Bot1's Raging Goblin, Bot2's Goblin Piker
+# and Firdoch Core (a Kindred artifact, every creature type, no creature) that is 4. A second Reckless One discarded to
+# Careful Study is a card in the graveyard, not a Goblin on the battlefield, and is 4/4 there too.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Reckless One
+Reckless One
+Raging Goblin
+Careful Study
+Mox Sapphire
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Goblin Piker
+Firdoch Core
+Black Lotus
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless One.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reckless One.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reckless One.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Reckless One.Power = 3
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Firdoch Core.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Reckless One; Island)
+
+[Expect]
+Bot1.Battlefield.Reckless One.Power = 4
+Bot1.Battlefield.Reckless One.Toughness = 4
+Bot1.Battlefield.Reckless One.Keywords = Haste
+Bot1.Graveyard.Reckless One.Power = 4

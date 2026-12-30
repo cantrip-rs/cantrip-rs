@@ -1,0 +1,11 @@
+{
+  "name": "Reckless One",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin Avatar",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Haste\nReckless One's power and toughness are each equal to the number of Goblins on the battlefield.",
+  "keywords": [
+    "Haste"
+  ]
+}
