@@ -75,6 +75,18 @@ pub type Enters = fn(&mut dyn Game, &mut Entering) -> Result<(), Suspend>;
 /// Olag, Ludevic's Hubris's "it becomes a copy of a creature card exiled with it" print it.
 pub type AsTransforms = fn(&mut dyn Game, &Asker) -> Result<(), Suspend>;
 
+/// "As this [attachment] becomes attached to a [permanent], ..." (CR 701.3a, 607.2d): a static ability of an Aura, Equipment or
+/// Fortification, applied by the core as part of it becoming attached to the permanent named, whatever attaches it - its equip
+/// ability, an effect (`Game::attach`, `attach_all`), or its entering the battlefield attached to something (CR 301.5e, 303.4f) -
+/// and before the `Event::Attached` it is part of, so whatever sees it attached sees what was chosen. Not applied where it
+/// stays attached to what it already was (CR 701.3b), nor where it phases in still attached (CR 702.26g), nor where it has lost
+/// all its abilities (CR 613.1f).
+///
+/// `asker` is the attachment and its controller, the ability's "you" (CR 109.5), who need not control what it is attached to. The ability
+/// may ask (`Game::ask`): what attached it runs again from its start once answered, so nothing is seen half done. Psychic
+/// Paper's "choose a creature card name and a creature type" prints it.
+pub type AsAttached = fn(&mut dyn Game, &Asker, ObjectId) -> Result<(), Suspend>;
+
 /// "As this [permanent] is turned face up, ..." (CR 708.11): "If a face-down permanent would have an 'As [this permanent] is turned
 /// face up . . .' ability after it's turned face up, that ability is applied while that permanent is being turned face up, not
 /// afterward." A static ability of the card it is once face up (`CardDef::as_turned_face_up`), read as the permanent would have it
@@ -5227,6 +5239,8 @@ pub struct CardDef {
     /// Its "as this transforms into [this face]" ability (CR 701.27i), on the face it is printed on: applied as the permanent
     /// turns over to this face. See `AsTransforms`.
     pub as_transforms: Option<AsTransforms>,
+    /// Its "as this becomes attached to a [permanent]" ability (CR 701.3a), applied as it becomes attached. See `AsAttached`.
+    pub as_attached: Option<AsAttached>,
     /// Its "as this permanent is turned face up" ability (CR 708.11), applied as it is turned face up. See `AsTurnedFaceUp`.
     pub as_turned_face_up: Option<AsTurnedFaceUp>,
     /// Abilities its effects create to trigger later (CR 603.7), as `AbilityRef::delayed(card, n)`.
@@ -5888,6 +5902,7 @@ impl CardDef {
         enters_as_copy: None,
         enter_as_copy_rules: &[],
         as_transforms: None,
+        as_attached: None,
         as_turned_face_up: None,
         delayed: &[],
         prepare: None,
@@ -6539,6 +6554,7 @@ rule_lists! {
         GrantedPreventions => |d| d.granted_preventions.len(),
         AsTurnedFaceUp => |d| usize::from(d.as_turned_face_up.is_some()),
         AsTransforms => |d| usize::from(d.as_transforms.is_some()),
+        AsAttached => |d| usize::from(d.as_attached.is_some()),
         OpeningHand => |d| usize::from(d.opening_hand.is_some()),
         StepBegin => |d| d.step_begin.len(),
         TurnBegin => |d| d.turn_begin.len(),

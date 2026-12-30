@@ -59,6 +59,8 @@ mod colorless_spells_mana_tests;
 #[cfg(test)]
 mod as_transforms_tests;
 #[cfg(test)]
+mod as_attached_tests;
+#[cfg(test)]
 mod daybound_copy_tests;
 #[cfg(test)]
 mod dilemma_tests;

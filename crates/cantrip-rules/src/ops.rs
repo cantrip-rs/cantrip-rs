@@ -1095,6 +1095,10 @@ fn move_together_entering_moves(
             None => enter_attacking_by_choice(cx, &[id]),
         }
     }
+    // What entered attached to a permanent became attached to it (CR 301.5e, 303.4f).
+    for &permanent in &entered {
+        as_attached(cx, permanent);
+    }
     if binned.len() > 1 {
         arrange_graveyards(cx, &binned);
     }
@@ -1417,9 +1421,34 @@ pub fn attach_all(cx: &mut Cx, attaching: &[(ObjectId, ObjectId)]) -> bool {
         cx.st().update_obj(attachment, |o| o.attached_to = Some(host));
         cx.st().give_new_timestamp(attachment);
     }
+    for &(attachment, _) in &attaching {
+        as_attached(cx, attachment);
+    }
     let became: Vec<Event> = attaching.iter().map(|&(attachment, host)| Event::Attached { attachment, to: Target::Object(host), together: false }).collect();
     emit_together(cx, &became);
     !attaching.is_empty()
+}
+
+/// `attachment` has just become attached to a permanent, or has just entered attached to one (CR 301.5e, 303.4f): its "as this
+/// becomes attached" ability is applied (`CardDef::as_attached`), unless it has lost all its abilities (CR 613.1f), before
+/// anything is told of it. Its controller is the ability's "you" (CR 109.5). A question of it not answered yet stays pending: the
+/// run goes on without the choice, is abandoned, and is replayed with the answer (`Cx::ask_core`).
+fn as_attached(cx: &mut Cx, attachment: ObjectId) {
+    let Some(host) = cx.s().obj(attachment).attached_to else { return };
+    if !cx.cards().texts(cx.s(), cx.s().obj(attachment)).any(|card| cx.cards().get(card).as_attached.is_some()) || cx.lost_all_abilities(attachment) {
+        return;
+    }
+    let texts: Vec<(CardId, Option<Linked>)> = cx.cards().texts_linked(cx.s(), attachment).collect();
+    for (face, by) in texts {
+        if let Some(apply) = cx.cards().get(face).as_attached {
+            let controller = cx.s().obj(attachment).controller;
+            let asker = Asker::rule(cx.cards(), cx.s(), attachment, controller, by, face, RuleList::AsAttached, 0);
+            // Its own text as it is now, though another object attaches it, and its controller's doing.
+            if cx.acting_as(controller, |cx| cx.own_text(false, |cx| apply(cx, &asker, host))).is_err() {
+                return;
+            }
+        }
+    }
 }
 
 /// Announces `events`, which happened together: one alone as any event is, two or more as a batch (CR 603.2c).
@@ -5208,6 +5237,10 @@ fn tokens_enter(
             enter_attacking_by_choice(cx, &attacking);
         }
         None => {}
+    }
+    // What entered attached to a permanent became attached to it (CR 301.5e, 303.4f).
+    for &permanent in &created {
+        as_attached(cx, permanent);
     }
     // Record the resolving ability's linked identity only for actual token creations. Unlike the general event cause,
     // this retains acquisition and the specific creating ability (CR 607.2c, 607.5).

@@ -1619,6 +1619,12 @@ Sephiroth, One-Winged Angel ("you get an emblem"), Shinryu, Transcendent Rival (
 test cards. The benchmark measured 11.57 and 11.55 us per decision before and 11.15 and 11.26 us after (with two noisy
 runs of 11.93 and 13.57 between, on a shared machine, 2026-10-18): the check is one field read per transformation.
 
+"As this [attachment] becomes attached to a [permanent], ..." is `CardDef::as_attached` (`AsAttached`): `ops::attach_all`, where
+every attaching to a permanent happens, applies it once the attachments have their new hosts, and the moves and token creations
+apply it to what entered attached, each before anything is told of it. `attach_all` answers whether anything was attached and not
+a suspension, so a question the ability asks stays pending and the run is replayed with the answer, as a question asked within
+a zone change is. Psychic Paper prints it; `cantrip-rules/src/as_attached_tests.rs` proves it over test cards.
+
 "As this [permanent] is turned face up, ..." is `CardDef::as_turned_face_up` (`AsTurnedFaceUp`, CR 708.11: an ability the
 permanent would have face up "is applied while that permanent is being turned face up"), the same shape for `ops::turn_face_up_as`,
 where every turning up happens (a special action's, an effect's). Once the permanent is face up it reads the ability from the
