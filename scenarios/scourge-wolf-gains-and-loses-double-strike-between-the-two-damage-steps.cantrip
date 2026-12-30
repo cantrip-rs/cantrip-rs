@@ -1,0 +1,54 @@
+# Bot1's graveyard holds three card types after its turn 1 Wheel of Fortune (artifact, land, sorcery). On turn 3 Scourge Wolf
+# deals 2 first-strike damage, and then Lightning Bolt goes to the graveyard as the fourth type: the Wolf has double strike as
+# the second combat damage step begins and deals 2 more (CR 702.4d). On turn 5 it has double strike, and after the first 2
+# damage Bot2 exiles the graveyard with Tormod's Crypt: the Wolf deals no more (CR 702.4c).
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Mountain x5
+Mox Ruby
+Mountain
+Scourge Wolf
+Lightning Bolt
+Mountain x3
+Mountain x20
+
+[Bot2 Deck]
+Island x7
+Tormod's Crypt
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scourge Wolf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Scourge Wolf.Keywords = FirstStrike
+Bot1.Attack(Scourge Wolf > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 18
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Scourge Wolf.Keywords = DoubleStrike; FirstStrike
+Bot1.Attack(Scourge Wolf > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 11
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Scourge Wolf.Keywords = FirstStrike

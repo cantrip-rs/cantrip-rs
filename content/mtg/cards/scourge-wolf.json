@@ -1,0 +1,11 @@
+{
+  "name": "Scourge Wolf",
+  "manaCost": "{R}{R}",
+  "type": "Creature — Wolf Horror",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike\nDelirium — This creature has double strike as long as there are four or more card types among cards in your graveyard.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
