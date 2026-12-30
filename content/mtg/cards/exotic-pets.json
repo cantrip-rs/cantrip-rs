@@ -1,0 +1,6 @@
+{
+  "name": "Exotic Pets",
+  "manaCost": "{1}{W}{U}",
+  "type": "Instant",
+  "oracleText": "Create two 1/1 blue Fish creature tokens with \"This token can't be blocked.\" Then for each kind of counter among creatures you control, put a counter of that kind on either of those tokens."
+}
