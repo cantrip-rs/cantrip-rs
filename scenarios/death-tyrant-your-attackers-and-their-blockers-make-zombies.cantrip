@@ -1,0 +1,44 @@
+# Death Tyrant, with menace, is blocked by Grizzly Bears and Memnite and kills both; Bot1's Memnite and the Ornithopter-
+# sized blocker facing it trade: Bot1 gets a Zombie for each of the three blockers and for its own attacker, four in
+# all.
+
+[Bot1 Deck]
+Black Lotus x2
+Death Tyrant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Grizzly Bears
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Death Tyrant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Death Tyrant > Bot2; Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Death Tyrant)
+Bot2.Block(Grizzly Bears > Death Tyrant; Memnite#1 > Death Tyrant; Memnite#2 > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Zombie Token#4.Power = 2
+Bot1.Battlefield.Zombie Token#4.Toughness = 2
+Bot1.Battlefield.Zombie Token#4.Colors = Black
+Bot1.Battlefield.Zombie Token#5 = (absent)
+Bot1.Battlefield.Death Tyrant.Damage = 3
+Bot2.Graveyard.Count = 4
