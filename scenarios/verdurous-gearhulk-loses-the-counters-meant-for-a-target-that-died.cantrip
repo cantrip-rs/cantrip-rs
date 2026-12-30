@@ -1,0 +1,57 @@
+# Verdurous Gearhulk: "distribute four +1/+1 counters among any number of target creatures you control." Bot2's Memnite
+# is refused as a target. Bot1 gives three to its own Memnite and one to the Gearhulk; Bot2 kills the Memnite with
+# Lightning Bolt in response, and the division does not change (CR 608.2b, 601.2d): the Gearhulk gets one counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Memnite
+Verdurous Gearhulk
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Verdurous Gearhulk.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Divide(Bot2.Battlefield.Memnite: 4)
+Bot1.Divide(Bot1.Battlefield.Memnite: 3; Verdurous Gearhulk: 1)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Verdurous Gearhulk.Counters.PlusOnePlusOne = 1
