@@ -1,0 +1,52 @@
+# Mystic Monstrosity: "Lands you control have \"{T}: Add one mana of any color.\"" Bot1 transforms the Skull on turn 11 as in the
+# transform scenario, then taps the sixth Mountain for green through the ability the Monstrosity gives it.
+
+[Bot1 Deck]
+Mystic Skull
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mystic Skull.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mystic Skull.Activate(Ability: Transform)
+Bot1.Battlefield.Mountain.Activate(Color: Green; Ability: any color.)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Mystic Monstrosity.Power = 5

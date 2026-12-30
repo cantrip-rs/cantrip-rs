@@ -1,0 +1,53 @@
+# Mystic Skull: "{5}, {T}: Transform this artifact." Bot1 plays a Mountain on each of turns 1 to 11 and casts the Skull on turn 3.
+# On turn 11 six Mountains are on the battlefield. Five of them pay the {5} and the Skull taps and transforms into the 5/6
+# Mystic Monstrosity.
+
+[Bot1 Deck]
+Mystic Skull
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mystic Skull.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mystic Skull.Activate(Ability: Transform)
+
+[Expect]
+Bot1.Battlefield.Mystic Monstrosity.Power = 5
+Bot1.Battlefield.Mystic Monstrosity.Toughness = 6
+Bot1.Battlefield.Mystic Skull = (absent)
