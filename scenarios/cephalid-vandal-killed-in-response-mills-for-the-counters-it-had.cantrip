@@ -1,0 +1,43 @@
+# Shock kills the Vandal with its second upkeep trigger on the stack. No counter can be put on it any more, and the
+# cards milled are counted from the Vandal as it last was on the battlefield, with the one shred counter of its first
+# upkeep (CR 608.2h): one more card, two in all.
+
+[Bot1 Deck]
+Black Lotus
+Cephalid Vandal
+Island x5
+Forest
+Mountain
+Plains
+Swamp
+Island x8
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Graveyard = Forest; Black Lotus
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Cephalid Vandal)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Cephalid Vandal = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Plains; Cephalid Vandal; Forest; Black Lotus

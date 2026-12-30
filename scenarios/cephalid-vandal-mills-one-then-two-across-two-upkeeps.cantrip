@@ -1,0 +1,49 @@
+# Cephalid Vandal ({1}{U} 1/1): "At the beginning of your upkeep, put a shred counter on this creature. Then mill a card for each shred counter on
+# this creature" (CR 603.2, 122.1, 701.17a). Same board as the first-upkeep scenario, carried on: the second upkeep (turn 7) puts the second shred
+# counter on and mills two. Library 11 at turn 5 -> 9 after the turn 7 mill -> 8 after the turn 7 draw; the graveyard holds 1 + 2 = 3 cards.
+
+[Bot1 Deck]
+Cephalid Vandal
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Cephalid Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 8
+Bot1.Battlefield.Cephalid Vandal.Power = 1

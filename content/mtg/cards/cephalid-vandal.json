@@ -1,0 +1,8 @@
+{
+  "name": "Cephalid Vandal",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Octopus Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "At the beginning of your upkeep, put a shred counter on this creature. Then mill a card for each shred counter on this creature."
+}
