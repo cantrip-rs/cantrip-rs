@@ -1,0 +1,46 @@
+# Myr Servitor: the source of the trigger leaves before it resolves, so no Myr Servitor returns (ruling 2018-12-07).
+
+[Bot1 Deck]
+Mox Ruby
+Gleemox
+Myr Servitor
+Myr Servitor
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Myr Servitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Myr Servitor)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Myr Servitor.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Myr Servitor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield = Gleemox; Mox Ruby

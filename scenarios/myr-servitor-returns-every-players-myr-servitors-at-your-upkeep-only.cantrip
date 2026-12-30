@@ -1,0 +1,63 @@
+# Myr Servitor: with one still on the battlefield, Bot1's upkeep returns the Myr Servitor cards from both graveyards, each to
+# its owner's control. Nothing happens at Bot2's upkeep.
+
+[Bot1 Deck]
+Mox Ruby
+Gleemox
+Myr Servitor
+Myr Servitor
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Myr Servitor
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Myr Servitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Myr Servitor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Myr Servitor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Myr Servitor#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Myr Servitor)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Myr Servitor
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Myr Servitor#1.Power = 1
+Bot1.Battlefield.Myr Servitor#2.Power = 1
+Bot2.Battlefield.Myr Servitor.Power = 1
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Graveyard =
