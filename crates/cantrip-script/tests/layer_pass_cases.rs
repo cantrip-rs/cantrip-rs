@@ -472,6 +472,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the cards with cycling in its controller's graveyard, and the synthetic graveyards hold only Llanowar Elves and Lightning Bolt; its scenarios show +1/+0 for each cycling and typecycling card, and nothing for other cards or an opponent's",
     ),
     (
+        "Commander's Insignia",
+        "its effect counts the times its controller has cast their commander from the command zone, and no commander was cast in the synthetic games; its scenarios show +1/+1 for each cast, both partners' among them, and nothing for a cast from hand",
+    ),
+    (
         "Graceblade Artisan",
         "its effect counts Auras attached to it, and the synthetic boards hold no attachments; its scenarios show +2/+2 for an Aura on it, and nothing for an Aura on another creature of its controller",
     ),
