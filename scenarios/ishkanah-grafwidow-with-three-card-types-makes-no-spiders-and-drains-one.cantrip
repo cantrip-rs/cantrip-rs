@@ -1,0 +1,78 @@
+# Ishkanah, Grafwidow (CR 603.4, 602.2, 111.1) with three card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune;
+# land: discarded Plains and Islands). Ishkanah enters on T9 with no delirium: no Spiders. On T13 its {6}{B} ability counts only Ishkanah, so Bot2 goes 20 to 19.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Plains
+Island
+Island
+Island
+Forest
+Swamp
+Plains
+Plains
+Ishkanah, Grafwidow
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ishkanah, Grafwidow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spider Token = (absent)
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Ishkanah, Grafwidow.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+
+[Expect]
+Bot2.Life = 19
