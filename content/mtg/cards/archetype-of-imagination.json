@@ -1,0 +1,8 @@
+{
+  "name": "Archetype of Imagination",
+  "manaCost": "{4}{U}{U}",
+  "type": "Enchantment Creature — Human Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Creatures you control have flying.\nCreatures your opponents control lose flying and can't have or gain flying."
+}
