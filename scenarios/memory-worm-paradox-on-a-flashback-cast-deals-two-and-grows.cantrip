@@ -1,0 +1,71 @@
+# Memory Worm ({1}{R}, 1/1): Paradox: whenever you cast a spell from anywhere other than your hand, it deals 2 damage to target player, who
+# discards a card then draws a card; then a +1/+1 counter goes on Memory Worm. Bot1 casts Abandon the Post from hand on turn 3 (it goes to
+# the graveyard) and flashes it back on turn 5 for {3}{R}. The flashback is a cast from the graveyard, so Bot2 takes 2 (20 to 18) and the
+# Worm becomes a 2/2. The turn 3 hand cast is not from outside the hand, so it triggers nothing.
+
+[Bot1 Deck]
+Abandon the Post
+Memory Worm
+Mountain
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memory Worm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Abandon the Post.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Abandon the Post.Cast(Ability: Flashback)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Memory Worm.Power = 2
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Memory Worm.Power = 2
+Exile = Abandon the Post

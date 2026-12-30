@@ -1,0 +1,55 @@
+# Memory Worm: killed by Bot2's Lightning Bolt with its paradox ability on the stack, it still deals 2 damage to Bot2 as
+# the source it last was (CR 608.2h, 113.7a), and Bot2 still discards a card and draws one. No counter goes anywhere, as
+# the Worm is in the graveyard.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Black Lotus
+Memory Worm
+Mountain x30
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Plains x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Memory Worm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memory Worm)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memory Worm; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Bot2.Life = 38
+
+[Expect]
+Turn = 3
+Bot2.Life = 38
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Graveyard = Memory Worm; Black Lotus
