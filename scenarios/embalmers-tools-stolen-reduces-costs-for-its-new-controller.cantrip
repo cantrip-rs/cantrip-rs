@@ -1,0 +1,60 @@
+# "Your graveyard" is the graveyard of the Tools' controller, not of its owner (CR 109.5). Bot2 takes Bot1's Tools
+# with Steal Artifact on turn 2 and mills itself with Tome Scour. Its Anointer Priest (Embalm {3}{W}) is then embalmed
+# for the three mana of Mox Pearl, Mox Ruby and Mox Jet; without Mox Jet the embalm is refused.
+
+[Bot1 Deck]
+Black Lotus
+Embalmer's Tools
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Steal Artifact
+Tome Scour
+Mox Pearl
+Mox Ruby
+Mox Jet
+Anointer Priest
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Embalmer's Tools.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Embalmer's Tools)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Tome Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Graveyard.Anointer Priest.Activate(Ability: Embalm; Mana: short)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Graveyard.Anointer Priest.Activate(Ability: Embalm)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Anointer Priest
+Bot2.Battlefield.Anointer Priest.Power = 1

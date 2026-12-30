@@ -1,0 +1,70 @@
+# "Tap an untapped Zombie you control: Target player mills a card." The cost has no {T} symbol, so Walking Corpse can
+# be tapped the turn it comes under Bot1's control (CR 302.6). Grizzly Bears is no Zombie: before the Corpse is there,
+# and again once the Corpse is tapped, the cost can't be paid. A second Corpse then pays for a second activation, and
+# this time Bot1 mills its own top card.
+
+[Bot1 Deck]
+Black Lotus
+Embalmer's Tools
+Grizzly Bears
+Walking Corpse
+Mox Emerald
+Mox Jet
+Mox Ruby
+Walking Corpse
+Swamp
+Forest
+Mountain
+Island x8
+
+[Bot2 Deck]
+Island x7
+Plains
+Island x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Embalmer's Tools.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Embalmer's Tools.Activate(Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Embalmer's Tools.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Tapped = true
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+! Bot1.Battlefield.Embalmer's Tools.Activate(Bot1; Cost: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Embalmer's Tools.Activate(Bot1)
+Bot1.Choose(Walking Corpse#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Corpse#1.Tapped = false
+Bot1.Battlefield.Walking Corpse#2.Tapped = true
+Bot2.Graveyard = Island
+Bot1.Graveyard = Forest; Black Lotus

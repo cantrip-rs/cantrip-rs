@@ -1,0 +1,6 @@
+{
+  "name": "Embalmer's Tools",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Activated abilities of creature cards in your graveyard cost {1} less to activate.\nTap an untapped Zombie you control: Target player mills a card."
+}

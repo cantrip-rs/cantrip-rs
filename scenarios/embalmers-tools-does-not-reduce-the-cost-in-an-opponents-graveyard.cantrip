@@ -1,0 +1,53 @@
+# "Activated abilities of creature cards in your graveyard": Bot1 has the Tools and Anointer Priest (Embalm {3}{W}) is
+# in Bot2's graveyard. On turn 2 three Moxen can't pay Bot2's embalm; the fourth makes the full four mana, and the
+# token enters.
+
+[Bot1 Deck]
+Black Lotus
+Embalmer's Tools
+Tome Scour
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island x3
+Anointer Priest
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Embalmer's Tools.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Graveyard.Anointer Priest.Activate(Ability: Embalm; Mana: short)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Graveyard.Anointer Priest.Activate(Ability: Embalm)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Anointer Priest
+Bot2.Battlefield.Anointer Priest.Power = 1
