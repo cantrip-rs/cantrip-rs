@@ -1,0 +1,75 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery), so
+# Mournwillow's ability says that creatures with power 2 or less can't block this turn. It locks in no set of creatures (CR
+# 611.2c, the ruling): afterwards Giant Growth makes Bot2's Memnite 4/4, which may block, and Disfigure makes its Fleecemane
+# Lion 1/1, which may not. On turn 4 the effect is over.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mournwillow
+Swamp
+Disfigure
+Island
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Fleecemane Lion
+Mox Emerald
+Mox Pearl
+Giant Growth
+Forest
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fleecemane Lion.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mournwillow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.LastingRules = Creatures with power 2 or less can't block this turn.
+? Bot2.Battlefield.Fleecemane Lion.LastingRules = (absent)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Disfigure.Cast(Bot2.Battlefield.Fleecemane Lion)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot1.Attack(Mournwillow > Bot2)
+! Bot2.Block(Fleecemane Lion > Mournwillow)
+Bot2.Block(Memnite > Mournwillow)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Fleecemane Lion.LastingRules = Creatures with power 2 or less can't block this turn.
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.LastingRules = (absent)
+Bot1.Battlefield.Mournwillow = (absent)

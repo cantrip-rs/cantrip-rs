@@ -1,0 +1,58 @@
+# Mournwillow with three card types in Bot1's graveyard (artifact, creature, sorcery; no land): no delirium, so its enters trigger does
+# nothing. Bot2's Memnite (1/1) blocks the attacking Mournwillow, dies to 3 damage, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Swamp
+Forest
+Mournwillow
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mournwillow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mournwillow > Bot2)
+Bot2.Block(Memnite > Mournwillow)
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Count = 0
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Life = 20
