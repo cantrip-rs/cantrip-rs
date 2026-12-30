@@ -1,0 +1,64 @@
+# "Doctor" is a creature type in Clara's text (CR 612.2). Once Artificial Evolution changes it to Elf, Elvish Visionary's ability
+# triggers twice and draws two cards, and The Third Doctor's triggers once.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Clara Oswald
+Artificial Evolution
+Gleemox x3
+Elvish Visionary
+The Third Doctor
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Clara Oswald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Clara Oswald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Doctor)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Elvish Visionary; Elvish Visionary)
+? Stack.Count = 2
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.The Third Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Clue)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.The Third Doctor.Power = 3

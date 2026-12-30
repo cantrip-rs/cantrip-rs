@@ -1,0 +1,46 @@
+# Doctor's companion: Clara Oswald and The Third Doctor are both commanders (CR 702.124m). Bot1 chooses black, which joins the
+# Doctor's green and blue in the identity of the two (CR 903.4). Bot2's Clone enters as a copy of Clara, but the chosen color is not
+# copied and that copy is not a commander: it is colorless (CR 707.2, 607.2d).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Clara Oswald
+The Third Doctor
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wastes x30
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Clone
+Island x20
+
+[Actions]
+Bot1.Colors(Black)
+? Bot1.Commanders = Clara Oswald; The Third Doctor
+? Bot1.CommanderColorIdentity = Blue; Black; Green
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Clara Oswald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Clara Oswald.Colors = Black
+Bot2.Battlefield.Clara Oswald.Power = 2
+Bot2.Battlefield.Clara Oswald.Colors = (absent)

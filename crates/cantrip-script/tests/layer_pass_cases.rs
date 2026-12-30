@@ -444,6 +444,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives it flash on the stack while its controller has committed a crime this turn, and the synthetic histories hold none; its scenarios show what looks for a spell with flash finding it after a crime and not before",
     ),
     (
+        "Clara Oswald",
+        "its effect gives the color chosen for a commander before the game begins, and no synthetic object is a commander; its scenarios show that color on the battlefield and in the hand, and none for a copy of her",
+    ),
+    (
         "Meatsqueak, Hoard Lord",
         "its effect counts every full seven Foods its controller controls, and the synthetic boards hold no Food; its scenarios show nothing for six Foods, +3/+3 for seven and +6/+6 for fourteen",
     ),

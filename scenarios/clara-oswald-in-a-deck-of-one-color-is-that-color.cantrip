@@ -1,0 +1,24 @@
+# The color is chosen as the deck is built, and the deck may hold cards of it (the card's rulings, CR 903.4). Bot1's deck has blue
+# cards, so blue is the one color Bot1 may choose, and Clara Oswald's color identity lets the deck be what it is.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Clara Oswald
+
+[Bot1 Deck]
+Ornithopter
+Unsummon
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+! Bot1.Colors(Red)
+Bot1.Colors(Blue)
+
+[Expect]
+Bot1.Command = Clara Oswald
+Bot1.CommanderColorIdentity = Blue
