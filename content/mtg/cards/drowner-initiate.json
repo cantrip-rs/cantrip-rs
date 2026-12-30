@@ -1,0 +1,8 @@
+{
+  "name": "Drowner Initiate",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a player casts a blue spell, you may pay {1}. If you do, target player mills two cards."
+}
