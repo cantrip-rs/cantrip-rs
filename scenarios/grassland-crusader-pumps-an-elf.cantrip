@@ -1,0 +1,59 @@
+# Grassland Crusader's ability can target an Elf: Arbor Elf (1/1 Elf Druid) becomes 3/3 on turn 7 and is 1/1 again on turn 8. The Crusader
+# costs {5}{W}, paid with Black Lotus (three mana) and three lands on turn 5.
+
+[Bot1 Deck]
+Forest
+Arbor Elf
+Black Lotus
+Grassland Crusader
+Plains
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Arbor Elf.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Grassland Crusader.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Grassland Crusader.Activate(Bot1.Battlefield.Arbor Elf)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Arbor Elf.Power = 3
+? Bot1.Battlefield.Arbor Elf.Toughness = 3
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Arbor Elf.Power = 1
+
+[Expect]
+Bot1.Battlefield.Arbor Elf.Power = 1
+Bot1.Battlefield.Grassland Crusader.Power = 2

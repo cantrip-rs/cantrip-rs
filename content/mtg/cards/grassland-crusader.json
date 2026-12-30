@@ -1,0 +1,8 @@
+{
+  "name": "Grassland Crusader",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Human Cleric Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "{T}: Target Elf or Soldier creature gets +2/+2 until end of turn."
+}

@@ -1,0 +1,58 @@
+# Grassland Crusader's ability targets an Elf creature or a Soldier creature. On turn 7 Bot1 first aims it at Prowess of the Fair, an Elf that is an
+# enchantment and no creature: refused, and the Crusader stays untapped. It then pumps itself (a Soldier).
+
+[Bot1 Deck]
+Plains
+Prowess of the Fair
+Black Lotus
+Grassland Crusader
+Swamp
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Prowess of the Fair.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Grassland Crusader.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Grassland Crusader.Activate(Bot1.Battlefield.Prowess of the Fair)
+? Bot1.Battlefield.Grassland Crusader.Tapped = false
+Bot1.Battlefield.Grassland Crusader.Activate(Bot1.Battlefield.Grassland Crusader)
+Bot1.Pass
+Bot2.Pass
+? Turn = 7
+
+[Expect]
+Bot1.Battlefield.Grassland Crusader.Power = 4
+Bot1.Battlefield.Grassland Crusader.Toughness = 6
