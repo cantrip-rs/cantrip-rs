@@ -1,0 +1,58 @@
+# Bot1's Chef's Kiss takes Bot2's Lightning Bolt and copies it, and Twinning Staff adds a copy, for which Bot1 chooses itself as the
+# new target. The Kiss then aims all three at random among Bot2, Ornithopter and Phyrexian Walker, the Staff's copy too, whatever
+# was chosen for it (the owner's ruling, 2026-12-29). The dice are the Bolt's, the first copy's and the Staff's copy's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Twinning Staff
+Chef's Kiss
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Phyrexian Walker
+Lightning Bolt
+Mountain x20
+
+[Dice]
+3
+2
+1
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Twinning Staff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chef's Kiss.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Target(Bot1)
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Ornithopter
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Battlefield = Mox Ruby
+Bot2.Graveyard = Phyrexian Walker; Lightning Bolt; Ornithopter
