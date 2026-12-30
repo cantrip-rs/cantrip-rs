@@ -1,0 +1,12 @@
+{
+  "name": "Aetherborn Marauder",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Aetherborn Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, lifelink\nWhen this creature enters, move any number of +1/+1 counters from other permanents you control onto this creature.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
