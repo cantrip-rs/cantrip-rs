@@ -1,0 +1,6 @@
+{
+  "name": "Seal of Strength",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice this enchantment: Target creature gets +3/+3 until end of turn."
+}
