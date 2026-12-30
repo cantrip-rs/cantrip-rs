@@ -1,0 +1,58 @@
+# Minion of the Mighty ({R}, 0/1), three players: it and Colossal Dreadmaw attack with total power 6. Grizzly Bears, no Dragon, can't be put, nor can Firdoch Core, a Dragon card but no creature card, nor two Dragons; Shivan Dragon enters tapped and attacking, and Bot1 chooses
+# Bot3, whom nobody attacked.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Colossal Dreadmaw
+Minion of the Mighty
+Shivan Dragon
+Shivan Dragon
+Grizzly Bears
+Firdoch Core
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Minion of the Mighty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Minion of the Mighty.Keywords = Menace
+? Bot1.Mana =
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Minion of the Mighty > Bot2; Colossal Dreadmaw > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Firdoch Core)
+! Bot1.Choose(Shivan Dragon; Shivan Dragon)
+Bot1.Choose(Shivan Dragon)
+Bot1.Target(Bot3)
+? Bot1.Battlefield.Shivan Dragon.Tapped = true
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 15

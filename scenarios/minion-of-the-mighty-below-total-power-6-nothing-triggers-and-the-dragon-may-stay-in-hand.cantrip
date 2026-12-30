@@ -1,0 +1,58 @@
+# Minion of the Mighty and Hill Giant attack with total power 3: nothing triggers on turn 7, though Bot1 holds Shivan Dragon and has Colossal Dreadmaw at home. On turn 9 all three attack, with 9,
+# and Bot1 puts no Dragon.
+
+[Bot1 Deck]
+Gleemox x6
+Minion of the Mighty
+Colossal Dreadmaw
+Hill Giant
+Shivan Dragon
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Minion of the Mighty.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Minion of the Mighty > Bot2; Hill Giant > Bot2)
+? Stack.Count = 0
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Minion of the Mighty > Bot2; Hill Giant > Bot2; Colossal Dreadmaw > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Count: 0)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Hand.Shivan Dragon.Power = 5
+Bot1.Battlefield.Shivan Dragon = (absent)
