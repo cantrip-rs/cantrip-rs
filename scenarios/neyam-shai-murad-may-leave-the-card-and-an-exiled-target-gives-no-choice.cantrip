@@ -1,0 +1,76 @@
+# Neyam Shai Murad: on turn 3 Bot1 doesn't have Bot2 return Memnite, and gets nothing. On turn 5 Bot2's Tormod's Crypt exiles Memnite in response: the only target is gone, so nothing happens and Grizzly Bears stays in Bot1's graveyard.
+
+[Bot1 Deck]
+Gleemox x4
+Neyam Shai Murad
+Entomb
+Plains x15
+Grizzly Bears
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Shock
+Tormod's Crypt
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Neyam Shai Murad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neyam Shai Murad > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Graveyard = Memnite; Shock
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Neyam Shai Murad > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Exile = Memnite; Shock; Tormod's Crypt
+Bot1.Graveyard = Entomb; Grizzly Bears

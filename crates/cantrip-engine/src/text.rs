@@ -447,6 +447,7 @@ mod tests {
             "Mistbind Clique | Champion a Faerie | rules text",
             "Monastery Siege | \u{2022} Dragons | label",
             "Mortarion, Daemon Primarch | Primarch of the Death Guard | label",
+            "Neyam Shai Murad | Rogue Trader | label",
             "Nothic | Weird Insight | label",
             "Nova Chaser | Champion an Elemental | rules text",
             "Outpost Siege | Dragons | label",
