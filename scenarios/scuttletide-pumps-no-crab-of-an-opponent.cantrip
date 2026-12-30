@@ -1,0 +1,57 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). Bot1 controls
+# Scuttletide and a Crab, which is 1/4. Bot2's Crab, made by a Scuttletide of its own, is 0/3: Bot2's graveyard has no four
+# card types, and Bot1's Scuttletide says "Crabs you control".
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Sapphire
+Mox Jet
+Island x4
+Scuttletide
+Island x20
+
+[Bot2 Deck]
+Island x7
+Mox Sapphire
+Mox Jet
+Island x4
+Scuttletide
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scuttletide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Scuttletide.Activate
+Bot1.Choose(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Scuttletide.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Scuttletide.Activate
+Bot2.Choose(Island)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Crab Token.Power = 1
+Bot1.Battlefield.Crab Token.Toughness = 4
+Bot2.Battlefield.Crab Token.Power = 0
+Bot2.Battlefield.Crab Token.Toughness = 3

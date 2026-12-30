@@ -1,0 +1,60 @@
+# Scuttletide (CR 602.2, 111.1, 613.4c) with four card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune;
+# creature: Ornithopter; land: discarded Islands). Scuttletide is cast on T5 for {1}{U}; then its {1}, discard-a-card ability makes a 0/3 Crab
+# that the delirium static makes 1/4.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Island
+Scuttletide
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Scuttletide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Scuttletide.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crab Token.Toughness = 4
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Crab Token.Power = 1
+Bot1.Battlefield.Crab Token.Toughness = 4
+Bot1.Battlefield.Crab Token.Colors = Blue

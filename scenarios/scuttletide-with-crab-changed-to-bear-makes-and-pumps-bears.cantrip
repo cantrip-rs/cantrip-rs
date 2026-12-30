@@ -1,0 +1,55 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). Scuttletide
+# makes a Crab, 1/4 with delirium. Then Artificial Evolution replaces Crab with Bear in its text (CR 612.2): the Crab is 0/3
+# again, and the next token is a Bear, 1/4.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Sapphire
+Mox Jet
+Island x3
+Scuttletide
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scuttletide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Scuttletide.Activate
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Crab Token.Power = 1
+? Bot1.Battlefield.Crab Token.Toughness = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Scuttletide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Crab)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Scuttletide.Activate
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Crab Token.Power = 0
+Bot1.Battlefield.Crab Token.Toughness = 3
+Bot1.Battlefield.Bear Token.Subtypes = Bear
+Bot1.Battlefield.Bear Token.Power = 1
+Bot1.Battlefield.Bear Token.Toughness = 4
