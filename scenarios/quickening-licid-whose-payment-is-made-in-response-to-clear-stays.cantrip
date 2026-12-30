@@ -1,0 +1,50 @@
+# Bot2 casts Clear ("Destroy target enchantment") on the Aura Quickening Licid is. Bot1, having priority, pays {W} to
+# end the effect: a special action (CR 116.2c), done at once and with nothing for Bot2 to respond to. Quickening Licid
+# is a creature as Clear resolves, no legal target (CR 608.2b), and stays.
+
+[Bot1 Deck]
+Gleemox x5
+Quickening Licid
+Memnite
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Clear
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Quickening Licid.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Quickening Licid.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Clear.Cast(Bot1.Battlefield.Quickening Licid)
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Quickening Licid.Activate
+? Stack.Count = 1
+? Bot1.Battlefield.Quickening Licid.Types = Creature
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Turn = 4
+Bot2.Graveyard = Clear; Island
+Bot1.Battlefield.Quickening Licid.Types = Creature
+Bot1.Battlefield.Memnite.Keywords = (absent)
