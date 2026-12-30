@@ -1,0 +1,45 @@
+# Xenograft with Warrior chosen: "if Warrior is the chosen creature type and you control Bramblewood Paragon, a Runeclaw Bear would enter the
+# battlefield with an additional +1/+1 counter", here Grizzly Bears. "Creature spells are not affected": on the stack it is a Bear alone.
+
+[Bot1 Deck]
+Gleemox x5
+Xenograft
+Bramblewood Paragon
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Xenograft.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Bramblewood Paragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Grizzly Bears.Subtypes = Bear
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Warrior
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
