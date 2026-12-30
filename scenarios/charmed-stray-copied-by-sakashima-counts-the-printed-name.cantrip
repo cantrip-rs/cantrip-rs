@@ -1,0 +1,42 @@
+# Sakashima the Impostor enters as a copy of Charmed Stray except for its name. The copied ability still says "named
+# Charmed Stray" (CR 201.2, 707.9b), so the Stray gets a +1/+1 counter though the source has another name.
+
+[Variant]
+Bot1: hand 7; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Charmed Stray
+Sakashima the Impostor
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Charmed Stray.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Sakashima the Impostor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Charmed Stray.Power = 2
+Bot1.Battlefield.Charmed Stray.Toughness = 2
+Bot1.Battlefield.Sakashima the Impostor.Power = 1
