@@ -790,6 +790,20 @@ pub fn other_wolves_and_werewolves_you_control(q: &dyn LayerQuery, source: Objec
     affected != source && your_wolves_and_werewolves(q, source, affected, so_far)
 }
 
+/// "[Subtype]s and [subtype]s you control" (CR 613.1f, layer 6/7, 205.3m): every permanent under the source's controller's control
+/// that has either subtype (`A` and `B` as `lands::sub` gives them) as the earlier layers made it, the source among them, both types
+/// read through the words of the source's text (CR 612.2). A permanent that is both is affected once. Radagast, Wizard of Wilds
+/// (Beasts and Birds) prints it.
+pub fn your_of_either_subtype<const A: u16, const B: u16>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    your_of_subtype::<A>(q, source, affected, so_far) || your_of_subtype::<B>(q, source, affected, so_far)
+}
+
+/// "Other [subtype]s and [subtype]s you control" (CR 613.1f, layer 6/7, 205.3m): `your_of_either_subtype` without the source
+/// itself. Kirri, Talented Sprout (Plants and Treefolk) and Skeleton Crew (each other creature that's a Skeleton or Pirate) print it.
+pub fn other_of_either_subtype_you_control<const A: u16, const B: u16>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    affected != source && your_of_either_subtype::<A, B>(q, source, affected, so_far)
+}
+
 /// "As long as you control another [subtype], this creature has ..." (CR 604.1, 613.1f) as `StaticDef::affects`, `SUBTYPE` a
 /// `Subtype` as `u16` (`lands::sub`): only the source itself, and only while its controller controls another permanent with
 /// that creature type, as the earlier layers made it, the type read through the words of the source's text (CR 612.2). Its own
