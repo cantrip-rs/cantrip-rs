@@ -715,7 +715,9 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         // CR 103.8a skips the first draw STEP, including its triggers and priority, not just its draw action.
         let first_draw = turn.step() == Step::Draw && turn.number == 1 && active == turn.starting && cx.s().players.len() == 2 && !turn.phase_additional;
         // That is the game's rule and no effect: it leaves no choice, and uses up no effect that would skip the step.
-        if first_draw || (matches!(turn.step(), Step::Upkeep | Step::Draw) && skip_step(cx, active, turn.step())?) {
+        // A main phase is one step here, and is skipped whole as a step is (CR 500.11, 505).
+        let skippable = matches!(turn.step(), Step::Upkeep | Step::Draw) || turn.step().is_main();
+        if first_draw || (skippable && skip_step(cx, active, turn.step())?) {
             return Ok(Flow::Done);
         }
         // The first step of a combat phase that is not skipped begins it (CR 507.1, 724.1b): the player is controlled during it
@@ -956,6 +958,7 @@ fn step_skip(cx: &mut Cx, player: PlayerId, step: Step) -> R<Option<StepSkip>> {
         Step::Draw => Some(SkippedPart::DrawStep),
         // Only a permanent's static ability skips an upkeep step.
         Step::Upkeep => None,
+        _ if step.is_main() => Some(SkippedPart::MainPhase),
         _ if step.phase() == Phase::Combat => Some(SkippedPart::CombatPhase),
         _ => None,
     };

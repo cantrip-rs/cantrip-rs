@@ -3089,6 +3089,9 @@ pub enum SkippedPart {
     UntapStep,
     /// "Skip your next draw step": the whole step, its draw, its triggers and its priority (CR 504).
     DrawStep,
+    /// "Skips each main phase": the whole phase, precombat or postcombat, its turn-based actions, triggers and priority (CR 505,
+    /// 500.11). Skipping it skips nothing around it: combat still comes between the two.
+    MainPhase,
     /// "Skips their next combat phase": one combat phase, of the ordinary one and any additional ones the next to begin.
     CombatPhase,
 }
@@ -3099,6 +3102,7 @@ impl SkippedPart {
         match self {
             SkippedPart::UntapStep => "untap step",
             SkippedPart::DrawStep => "draw step",
+            SkippedPart::MainPhase => "main phase",
             SkippedPart::CombatPhase => "combat phase",
         }
     }
