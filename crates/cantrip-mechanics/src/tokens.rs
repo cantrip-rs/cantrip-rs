@@ -3551,7 +3551,8 @@ pub fn create_a_dragon_4_4(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 }
 
 /// "Create a 5/5 red Dragon creature token with flying" (CR 111.1, 701.7) as an ability's whole effect: one `DRAGON_5_5` under
-/// the ability's controller, the card file listing it in its `EXTRA`. Kiora of Fire and Ashes and Rite of the Dragoncaller print it.
+/// the ability's controller, the card file listing it in its `EXTRA`. Kiora of Fire and Ashes, Rite of the
+/// Dragoncaller and Draconic Disciple print it.
 pub fn create_a_dragon_5_5(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &DRAGON_5_5, 1)?;
     Ok(())
