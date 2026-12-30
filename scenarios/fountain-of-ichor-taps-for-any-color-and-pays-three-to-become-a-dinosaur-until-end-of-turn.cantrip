@@ -1,0 +1,51 @@
+# Fountain of Ichor: {T} adds one mana of any color (CR 605.1a, 106.1b) and {3} makes it a colorless 3/3 Dinosaur artifact creature
+# until end of turn (CR 611.2a, 613.1d). The three floated colors pay the {3} exactly and the pool is empty afterwards. On turn 5 it is
+# no longer a creature and it taps again for the chosen color. (Mox Jet is black, so the pool is {W}{B}{R}.)
+
+[Bot1 Deck]
+Fountain of Ichor
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fountain of Ichor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fountain of Ichor.Types = Artifact
+? Bot1.Battlefield.Fountain of Ichor.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Fountain of Ichor.Activate(Ability: Add; Color: Red)
+? Bot1.Mana = {W}{B}{R}
+Bot1.Battlefield.Fountain of Ichor.Activate(Ability: {3})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fountain of Ichor.Power = 3
+? Bot1.Battlefield.Fountain of Ichor.Toughness = 3
+? Bot1.Battlefield.Fountain of Ichor.Colors = (absent)
+? Bot1.Battlefield.Fountain of Ichor.Subtypes = Dinosaur
+? Bot1.Battlefield.Fountain of Ichor.Types = Artifact; Creature
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Fountain of Ichor.Types = Artifact
+? Bot1.Battlefield.Fountain of Ichor.Power = (absent)
+Bot1.Battlefield.Fountain of Ichor.Activate(Ability: Add; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 5
