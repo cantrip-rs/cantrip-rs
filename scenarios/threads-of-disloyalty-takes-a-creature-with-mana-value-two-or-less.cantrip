@@ -1,0 +1,50 @@
+# "Enchant creature with mana value 2 or less" and "You control enchanted creature" (CR 303.4a, 613.1b): on turn 3 Bot1 pays
+# {1}{U}{U} exactly with Mox Sapphire and two Islands, and Threads of Disloyalty takes Bot2's Llanowar Elves (mana value 1).
+# Bot2's Mox Jet, which is not a creature, is refused as the target first.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Island
+Threads of Disloyalty
+Island
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Plains
+Llanowar Elves
+Abbey Matron
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Threads of Disloyalty.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Threads of Disloyalty.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Threads of Disloyalty.AttachedTo = Llanowar Elves
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves = (absent)
