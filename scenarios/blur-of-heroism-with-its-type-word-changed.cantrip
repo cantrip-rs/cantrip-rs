@@ -1,0 +1,44 @@
+# Artificial Evolution changes "Hero" to "Goblin" in Blur of Heroism: in Bot2's upkeep Bot1 can cast Skirk Prospector (a Goblin) and no
+# longer Brave Brawler (a Hero).
+
+[Bot1 Deck]
+Gleemox x5
+Blur of Heroism
+Artificial Evolution
+Brave Brawler
+Skirk Prospector
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Blur of Heroism.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Blur of Heroism)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Hero)
+Bot1.Modes(Goblin)
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Hand.Brave Brawler.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 4
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield.Skirk Prospector.Power = 1
+Bot1.Hand = Brave Brawler

@@ -1,0 +1,60 @@
+# "When this enchantment enters, draw a card. You may cast Hero spells as though they had flash." Bot1 casts Blur of Heroism on turn 5
+# (drawing a card on entering), and on Bot2's turn 8 casts Brave Brawler, a Human Warrior Hero, in Bot2's main phase with two Plains
+# it kept open (CR 702.8a). Brave Brawler enters the battlefield as a 2/1.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Blur of Heroism
+Brave Brawler
+Plains
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Blur of Heroism.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Brave Brawler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Brave Brawler.Power = 2
+Bot1.Battlefield.Blur of Heroism.Types = Enchantment
+Bot1.Hand.Count = 5
