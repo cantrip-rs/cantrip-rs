@@ -1,0 +1,45 @@
+# "When this creature dies, mill four cards": Burrowing Razormaw, a 4/2 Beast cast for {2}{G} off Black Lotus, is dealt 2 by Shock
+# on Bot1's turn 3 and dies. Its trigger mills the top four cards of Bot1's library (Plains, Swamp, Forest, Lightning Bolt); the
+# draw that turn was an Island. Shock finishes resolving into the graveyard (CR 608.2n) before state-based actions put Razormaw
+# there (CR 704.3), and the mill is newest of all (CR 603.2, 700.4, 701.17a).
+
+[Bot1 Deck]
+Black Lotus
+Burrowing Razormaw
+Shock
+Mountain
+Island x3
+Island
+Plains
+Swamp
+Forest
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Burrowing Razormaw.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burrowing Razormaw.Power = 4
+? Bot1.Battlefield.Burrowing Razormaw.Toughness = 2
+? Bot1.Library.Count = 15
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Burrowing Razormaw)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Forest; Swamp; Plains; Burrowing Razormaw; Shock; Black Lotus
+Bot1.Library.Count = 10
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Count = 1

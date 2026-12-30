@@ -1,0 +1,53 @@
+# "When this creature dies": Burrowing Razormaw stays on the battlefield while Shock kills Bot2's Grizzly Bears, a creature
+# that is not it, so nothing triggers and no card is milled (CR 603.2, 700.4). Both players' Black Lotus are spent for mana
+# and the Bears cost {1}{G} from its three green; Bot1's library holds 14 cards after its draw and is unchanged by the Shock.
+
+[Bot1 Deck]
+Black Lotus
+Burrowing Razormaw
+Shock
+Mountain
+Island x3
+Island
+Plains
+Swamp
+Forest
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Burrowing Razormaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Burrowing Razormaw.Power = 4
+
+[Expect]
+Bot1.Battlefield.Burrowing Razormaw.Power = 4
+Bot1.Library.Count = 14
+Bot1.Graveyard = Shock; Black Lotus
+Bot2.Graveyard = Grizzly Bears; Black Lotus
