@@ -1,0 +1,8 @@
+{
+  "name": "Alloy Golem",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Golem",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "As this creature enters, choose a color.\nThis creature is the chosen color. (It's still an artifact.)"
+}
