@@ -1,0 +1,25 @@
+# Revealing a Soldier card from hand lets the Beachhead enter untapped with no Soldier on the battlefield, and its {U} is usable at
+# once.
+
+[Bot1 Deck]
+Fortified Beachhead
+Elite Vanguard
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Fortified Beachhead.Play
+Bot1.Accept
+Bot1.Choose(Elite Vanguard)
+? Bot1.Battlefield.Fortified Beachhead.Tapped = false
+Bot1.Battlefield.Fortified Beachhead.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ancestral Recall
+Bot1.Battlefield.Fortified Beachhead.Types = Land
