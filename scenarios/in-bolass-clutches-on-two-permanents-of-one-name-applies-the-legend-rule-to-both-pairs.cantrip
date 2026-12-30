@@ -1,0 +1,61 @@
+# "If you control two In Bolas's Clutches attached to two permanents with the same name, the "legend rule" applies to the enchanted
+# permanents and to In Bolas's Clutches at once" (the ruling of 2018-04-27; CR 704.5j): Bot1 keeps the second Memnite and the second In
+# Bolas's Clutches, the one that enchants it.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x12
+In Bolas's Clutches x2
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.In Bolas's Clutches.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Hand.In Bolas's Clutches.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite#2)
+Bot1.Choose(In Bolas's Clutches#2)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = In Bolas's Clutches
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.In Bolas's Clutches.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Supertypes = Legendary
