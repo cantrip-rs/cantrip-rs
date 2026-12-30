@@ -1,0 +1,70 @@
+# Nyxborn Behemoth: "This spell costs {X} less to cast, where X is the total mana value of noncreature enchantments you control."
+# Omen of the Dead (mana value 1) is cast on turn 1 and Blanket of Night (mana value 3) on turn 5, so on turn 15 the Behemoth
+# costs {6}{G}{G}, which 8 lands pay. Bot1 has 8 lands on turn 15 and no other mana source; the full {10}{G}{G} could not be paid.
+
+[Bot1 Deck]
+Omen of the Dead
+Swamp x3
+Blanket of Night
+Forest x2
+Nyxborn Behemoth
+Swamp x4
+Swamp x2
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Omen of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blanket of Night.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate(Ability: #1)
+Bot1.Battlefield.Forest.Activate(Ability: #1)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nyxborn Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Nyxborn Behemoth.Power = 10
+Bot1.Battlefield.Nyxborn Behemoth.Toughness = 10
+Stack.Count = 0

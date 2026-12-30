@@ -1,0 +1,11 @@
+{
+  "name": "Nyxborn Behemoth",
+  "manaCost": "{10}{G}{G}",
+  "type": "Enchantment Creature — Beast",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "This spell costs {X} less to cast, where X is the total mana value of noncreature enchantments you control.\nTrample\n{1}{G}, Sacrifice another enchantment: This creature gains indestructible until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
