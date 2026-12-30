@@ -1,0 +1,11 @@
+{
+  "name": "Archon of Falling Stars",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Archon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature dies, you may return target enchantment card from your graveyard to the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,89 @@
+# Archon of Falling Stars: "When this creature dies, you may return target enchantment card from your graveyard to the battlefield."
+# The same board as the return scenario: Absolute Grace is in Bot1's graveyard, and Bot2's two Bolts kill the Archon on T8. Bot1 declines the
+# optional return, so Absolute Grace stays in the graveyard beneath the Archon.
+
+[Bot1 Deck]
+Gleemox
+Mox Pearl
+Archon of Falling Stars
+Absolute Grace
+Plains x5
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Dawn to Dusk
+Lightning Bolt
+Lightning Bolt
+Plains
+Mountain
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Absolute Grace.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dawn to Dusk.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot1.Battlefield.Absolute Grace)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Archon of Falling Stars.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Archon of Falling Stars.Power = 4
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archon of Falling Stars)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archon of Falling Stars)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T8 Bot2.Main2]
+
+[Expect]
+Turn = 8
+Bot1.Graveyard = Archon of Falling Stars; Absolute Grace
+Bot2.Graveyard.Count = 3
