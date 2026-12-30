@@ -1,0 +1,58 @@
+# Raffine's Guidance: "You may cast this card from your graveyard by paying {2}{W} rather than paying its mana cost." On turn 4
+# Bot2's Lightning Bolt kills the enchanted Memnite (2/2), and the Aura goes to the graveyard. On turn 5 Bot1 casts a second
+# Memnite and casts the Aura from the graveyard onto it for {2}{W}, paid by Plains, Mox Pearl and Mox Ruby (no blue or black); the Memnite is a 2/2 again.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Raffine's Guidance
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raffine's Guidance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Raffine's Guidance; Memnite
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Raffine's Guidance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raffine's Guidance.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
