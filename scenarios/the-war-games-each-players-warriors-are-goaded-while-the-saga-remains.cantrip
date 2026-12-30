@@ -1,0 +1,59 @@
+# Three players: each gets three tapped Warriors, Bot1's own too, all goaded by Bot1 (CR 701.15b). On Bot2's turn they
+# must attack, and Bot3, not Bot1. Once Disenchant destroys the Saga, Bot3's needn't attack at all.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+The War Games
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Mox Sapphire
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The War Games.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Warrior Token#3.Tapped = true
+? Bot1.Battlefield.Warrior Token#3.GoadedBy = Bot1
+? Bot2.Battlefield.Warrior Token#3.GoadedBy = Bot1
+? Bot3.Battlefield.Warrior Token#3.Tapped = true
+? Bot1.Battlefield.Warrior Token#4 = (absent)
+[T2 Bot2.Main1]
+! Bot2.Attack(Warrior Token#1 > Bot1; Warrior Token#2 > Bot3; Warrior Token#3 > Bot3)
+! Bot2.Attack(Warrior Token#1 > Bot3; Alone: yes)
+Bot2.Attack(Warrior Token#1 > Bot3; Warrior Token#2 > Bot3; Warrior Token#3 > Bot3)
+[T3 Bot3.Main1]
+? Bot3.Life = 17
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Disenchant.Cast(Bot1.Battlefield.The War Games)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Warrior Token#1.GoadedBy = (absent)
+Bot3.Attack(Warrior Token#1 > Bot1; Alone: yes)
+[T3 Bot3.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot3.Battlefield.Warrior Token#2.Tapped = false
+Bot1.Battlefield.The War Games = (absent)
