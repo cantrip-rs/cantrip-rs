@@ -1,0 +1,29 @@
+# Miren, the Moaning Well's {3} ability is refused with three mana floating and no creature to sacrifice (CR 118.3, 602.2b). Nothing is
+# tapped and Bot1 stays at 20 life, and the three mana stay in the pool.
+
+[Bot1 Deck]
+Miren, the Moaning Well
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Miren, the Moaning Well.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Miren, the Moaning Well.Activate(Ability: {3}; Cost: short)
+? Bot1.Battlefield.Miren, the Moaning Well.Tapped = false
+? Bot1.Life = 20
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot1.Battlefield.Miren, the Moaning Well.Tapped = false
