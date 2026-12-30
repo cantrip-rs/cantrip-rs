@@ -1,0 +1,46 @@
+# Due Respect: "Permanents enter tapped this turn. Draw a card." It holds for every player's permanents that enter after it
+# resolves, and for none that were there already. Bot2's Ornithopter came with the first Show and Tell and stays untapped; the
+# Memnites of the second enter tapped on both sides. Library 14, 13 after the draw.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Due Respect
+Show and Tell
+Memnite
+Island
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Due Respect.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Show and Tell.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot2.Choose(Memnite)
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield.Omniscience.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Library.Count = 13
