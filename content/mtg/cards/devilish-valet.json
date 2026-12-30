@@ -1,0 +1,12 @@
+{
+  "name": "Devilish Valet",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Devil Warrior",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Trample, haste\nAlliance — Whenever another creature you control enters, double this creature's power until end of turn.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}
