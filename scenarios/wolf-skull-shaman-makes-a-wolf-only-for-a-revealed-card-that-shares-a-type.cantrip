@@ -1,0 +1,79 @@
+# Upkeeps of turns 3, 5, 7, 9 and 11 look at the top card: an Elf is revealed (a Wolf); a Bear is looked at and a yes reveals
+# nothing; a kindred changeling instant shares a type but its reveal is declined; then the look is declined. On turn 11 Bot1
+# has Lightning Bolted the Shaman in response to the trigger: it still looks, for an Elf it last was (CR 608.2h).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Wolf-Skull Shaman
+Lightning Bolt
+Mox Ruby
+Island
+Island
+Llanowar Elves
+Grizzly Bears
+Nameless Inversion
+Goblin Piker
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wolf-Skull Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Wolf Token.Power = 2
+? Bot1.Battlefield.Wolf Token.Colors = Green
+? Bot1.Library.Count = 14
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby; Wolf Token; Wolf-Skull Shaman
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+[T7 Bot1.Main1]
+? Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby; Wolf Token; Wolf-Skull Shaman
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Accept
+[T9 Bot1.Main1]
+? Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby; Wolf Token; Wolf-Skull Shaman
+[T11 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wolf-Skull Shaman)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Wolf-Skull Shaman; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+[T11 Bot1.Main1]
+
+[Expect]
+Turn = 11
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby; Wolf Token; Wolf Token

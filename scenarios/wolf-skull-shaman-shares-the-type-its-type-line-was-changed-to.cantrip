@@ -1,0 +1,43 @@
+# Artificial Evolution changes the Shaman's "Elf" to "Goblin" (CR 612.2): a Goblin Piker on top is now kin, and makes a Wolf.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Wolf-Skull Shaman
+Artificial Evolution
+Island
+Island
+Goblin Piker
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wolf-Skull Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Wolf-Skull Shaman)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Wolf-Skull Shaman.Subtypes = Goblin; Shaman
+Bot1.Battlefield.Wolf Token.Power = 2
