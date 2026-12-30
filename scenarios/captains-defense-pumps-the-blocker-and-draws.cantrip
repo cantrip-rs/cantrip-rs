@@ -1,0 +1,46 @@
+# Captain's Defense gives a blocking creature +2/+2 until end of turn and draws its controller a card (CR 509.1g, 611.2a): Bot2's blocking Memnite becomes 3/3, and Bot1 draws on turn 3 and again from the spell. On turn 4 the Memnite is 1/1 again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Black Lotus
+Grizzly Bears
+Captain's Defense
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Grizzly Bears)
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Captain's Defense.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.EndCombat]
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Grizzly Bears; Captain's Defense; Black Lotus
+Bot1.Library.Count = 16
