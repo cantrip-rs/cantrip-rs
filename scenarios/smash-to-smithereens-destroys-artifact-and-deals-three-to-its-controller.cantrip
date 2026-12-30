@@ -1,0 +1,32 @@
+# Smash to Smithereens destroys Bot2's Mox Pearl, and deals 3 damage to that artifact's controller, Bot2 (Oracle text, CR 608.2h).
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Smash to Smithereens
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Mox Pearl
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smash to Smithereens.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot2.Life = 17
