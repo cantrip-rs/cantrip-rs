@@ -1,0 +1,58 @@
+# Geometric Nexus with zero charge counters: its {6}, {T}, remove all charge counters ability still activates (Oracle has no minimum). The
+# cost removes zero counters, so the 0/0 Fractal enters with no +1/+1 counters and dies to state-based actions (CR 704.5f). Turn 1: four
+# Moxen, two of them pay for the Nexus; no spell is cast, so no charge counter is put on it. Turn 3: an Island is drawn and played, Black
+# Lotus gives three red, and three Moxen pay the rest of {6}. The battlefield then holds four Moxen, the Nexus, and the Island: six
+# permanents, not seven, because the Fractal is gone.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Geometric Nexus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Geometric Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geometric Nexus.Counters.Charge = (absent)
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Geometric Nexus.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Geometric Nexus.Tapped = true
+Bot1.Battlefield.Geometric Nexus.Counters.Charge = (absent)
+Bot1.Battlefield.Count = 6
