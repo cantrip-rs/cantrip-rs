@@ -1,0 +1,46 @@
+# Call the Bloodline costs {1} and a card: with mana in the pool and an empty hand it is refused. The once-a-turn limit
+# ends with the turn, so the card drawn on turn 3 and the one drawn on turn 5 each make a Vampire Knight.
+
+[Variant]
+Bot1: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Call the Bloodline
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Call the Bloodline.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Call the Bloodline.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Call the Bloodline.Activate
+Bot1.Choose(Island)
+? Bot1.Mana =
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Knight Token.Keywords = Lifelink
+? Bot1.Battlefield.Vampire Knight Token.Subtypes = Knight; Vampire
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Call the Bloodline.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Knight Token#2.Keywords = Lifelink
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Island; Island
