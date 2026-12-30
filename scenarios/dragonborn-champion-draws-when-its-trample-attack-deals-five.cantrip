@@ -1,0 +1,56 @@
+# "Whenever a source you control deals 5 or more damage to a player, draw a card." Bot1's Dragonborn Champion (5/3 trample) attacks
+# on turn 9 and Bot2 has no blocker, so all five combat damage is dealt to Bot2 by a source Bot1 controls: the trigger draws Bot1 a card.
+
+[Bot1 Deck]
+Mountain
+Forest
+Island
+Island
+Dragonborn Champion
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Forest
+Forest x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Dragonborn Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Dragonborn Champion > Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 7

@@ -1,0 +1,40 @@
+# Two Watchwolves deal 3 damage each to Bot2 at the same time: 6 together, but no one source deals 5 or more, so nothing
+# triggers.
+
+[Bot1 Deck]
+Gleemox x5
+Dragonborn Champion
+Watchwolf x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Dragonborn Champion.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Watchwolf.Cast
+Bot1.Hand.Watchwolf.Cast
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Attack(Watchwolf#1 > Bot2; Watchwolf#2 > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 1
