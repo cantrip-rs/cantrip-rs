@@ -1,0 +1,6 @@
+{
+  "name": "Radiant Purge",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target multicolored creature or multicolored enchantment."
+}

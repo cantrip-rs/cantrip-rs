@@ -1,0 +1,44 @@
+# Radiant Purge exiles Angelic Shield, a two-colored enchantment on Bot2's side. Savannah Lions (white) stays on the battlefield.
+
+[Bot1 Deck]
+Radiant Purge
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Angelic Shield
+Savannah Lions
+Azorius First-Wing
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Angelic Shield.Cast
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Radiant Purge.Cast(Bot2.Battlefield.Angelic Shield)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Angelic Shield
+Bot2.Battlefield = Mox Pearl; Mox Sapphire; Plains; Savannah Lions
+Bot1.Graveyard = Radiant Purge
