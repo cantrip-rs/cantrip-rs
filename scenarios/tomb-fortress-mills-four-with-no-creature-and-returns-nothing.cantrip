@@ -1,0 +1,52 @@
+# Tomb Fortress: the mill of four is complete whatever it turns up. Here the four cards milled are Islands, so no creature card is in the
+# graveyard to return: the land is exiled to pay the cost, and nothing enters the battlefield from the graveyard. Grizzly Bears stays in
+# the library, below the mill.
+
+[Bot1 Deck]
+Tomb Fortress
+Swamp x6
+Island x5
+Island x4
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tomb Fortress.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Tomb Fortress.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Tomb Fortress = (absent)
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Island; Island; Island; Island
+Stack.Count = 0
