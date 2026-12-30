@@ -1,0 +1,47 @@
+# Thrasher Brute: "Whenever this creature or another Warrior your team controls enters, target opponent loses 1 life and you gain 1 life."
+# Thrasher Brute enters on turn 1 and drains 1 (20 to 21; 20 to 19). On turn 3 Bloodsoaked Champion (a Human Warrior) enters: the Brute
+# triggers once more, Bot1 gains 1 (21 to 22) and Bot2 loses 1 (19 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Thrasher Brute
+Bloodsoaked Champion
+Swamp x2
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Thrasher Brute.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Bloodsoaked Champion.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 22
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Stack.Count = 0
