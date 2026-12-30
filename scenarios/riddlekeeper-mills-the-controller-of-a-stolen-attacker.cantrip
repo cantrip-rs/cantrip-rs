@@ -1,0 +1,39 @@
+# "That creature's controller mills two cards": Bot2 takes Bot1's Memnite with Act of Treason and attacks Bot1 with
+# it. Bot2 controls the creature, so Bot2 mills two cards and Bot1, its owner, none.
+
+[Bot1 Deck]
+Black Lotus
+Riddlekeeper
+Memnite
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x6
+Forest
+Plains
+Island x6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Riddlekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Plains; Forest; Act of Treason; Black Lotus
+Bot1.Graveyard = Black Lotus
