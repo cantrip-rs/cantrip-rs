@@ -1,0 +1,67 @@
+# Mortarion ({5}{B}, 5/6 flying): on turn 3 Bot1 loses 3 life to its own Lightning Bolt and gains 3 with Lightning Helix. In the end step X can't be 4, with six mana left to pay; X = 3 creates three 2/2 black
+# Astartes Warriors with menace.
+
+[Bot1 Deck]
+Gleemox x6
+Mortarion, Daemon Primarch
+Lightning Bolt
+Black Lotus
+Lightning Helix
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Mortarion, Daemon Primarch.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mortarion, Daemon Primarch.Keywords = Flying
+? Bot1.Mana =
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T7 Bot1.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost(X: 4)
+Bot1.PayCost(X: 3)
+? Bot1.Mana = {B}{B}{B}
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Astartes Warrior Token#1.Power = 2
+Bot1.Battlefield.Astartes Warrior Token#1.Toughness = 2
+Bot1.Battlefield.Astartes Warrior Token#1.Colors = Black
+Bot1.Battlefield.Astartes Warrior Token#1.Keywords = Menace
+Bot1.Battlefield.Astartes Warrior Token#1.Subtypes = Astartes; Warrior
+Bot1.Battlefield.Astartes Warrior Token#3.Power = 2
+Bot1.Battlefield.Astartes Warrior Token#4 = (absent)

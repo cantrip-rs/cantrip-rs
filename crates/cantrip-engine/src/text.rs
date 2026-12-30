@@ -446,6 +446,7 @@ mod tests {
             "Mirrodin Besieged | \u{2022} Phyrexian | label",
             "Mistbind Clique | Champion a Faerie | rules text",
             "Monastery Siege | \u{2022} Dragons | label",
+            "Mortarion, Daemon Primarch | Primarch of the Death Guard | label",
             "Nothic | Weird Insight | label",
             "Nova Chaser | Champion an Elemental | rules text",
             "Outpost Siege | Dragons | label",
