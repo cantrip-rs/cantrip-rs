@@ -1,0 +1,33 @@
+# Hexproof stops only what targets (CR 702.11b): Bot2's Wrath of God, which targets nothing, destroys Carnage Tyrant.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Carnage Tyrant
+Island x24
+
+[Bot2 Deck]
+Omniscience
+Wrath of God
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Carnage Tyrant)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Carnage Tyrant.Power = 7
+Bot2.Hand.Wrath of God.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Carnage Tyrant = (absent)
+Bot1.Graveyard.Carnage Tyrant.Power = 7
+Stack.Count = 0

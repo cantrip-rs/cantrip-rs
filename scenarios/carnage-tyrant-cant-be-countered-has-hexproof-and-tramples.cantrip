@@ -1,0 +1,57 @@
+# CR 701.6a, 702.11b, 702.19b. Counterspell doesn't counter Carnage Tyrant, Bot2 can't target it with Murder, and attacking it
+# tramples over a chump blocker.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Carnage Tyrant
+Island x17
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Counterspell
+Black Lotus
+Memnite
+Murder
+Memnite
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Carnage Tyrant.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Carnage Tyrant)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carnage Tyrant.Keywords = CantBeCountered; Hexproof; Trample
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot2.Hand.Murder.Cast(Carnage Tyrant)
+Bot2.Hand.Murder.Cast(Memnite#1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Carnage Tyrant > Bot2)
+Bot2.Block(Memnite > Carnage Tyrant)
+Bot1.AssignDamage(Carnage Tyrant > Memnite: 1; Carnage Tyrant > Bot2: 6)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Counterspell.Colors = Blue
+Bot2.Life = 14
+Bot1.Battlefield.Carnage Tyrant.Power = 7
