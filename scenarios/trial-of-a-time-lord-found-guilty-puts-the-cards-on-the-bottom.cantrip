@@ -1,0 +1,65 @@
+# Trial of a Time Lord with three players. I exiles Bot2's Grizzly Bears, II on turn 4 Bot3's Memnite; Bot1's own Ornithopter and the empty boards of Bot2 and Bot3 offer nothing for III. IV on
+# turn 10: Bot1 votes first, then Bot2, then Bot3 (CR 701.38a); two of three votes are guilty, so each card goes on the bottom of its owner's library and nothing comes back as the Saga leaves; Bot2 draws an Island next, not the Bears.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ornithopter
+Trial of a Time Lord
+Island x25
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot3.Choose(Memnite)
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Hand.Trial of a Time Lord.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Grizzly Bears
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Grizzly Bears; Memnite
+[T10 Bot1.Main1]
+? Bot3.Library.Count = 11
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Guilty)
+Bot2.Modes(Innocent)
+Bot3.Modes(Guilty)
+? Exile =
+? Bot3.Library.Count = 12
+? Bot1.Battlefield = Omniscience; Ornithopter
+[T11 Bot2.Main1]
+
+[Expect]
+Bot2.Hand.Grizzly Bears = (absent)
+Bot1.Battlefield = Omniscience; Ornithopter
+Bot2.Battlefield =
+Bot3.Battlefield =
+Bot3.Library.Count = 12
+Bot1.Graveyard = Trial of a Time Lord; Show and Tell; Black Lotus
