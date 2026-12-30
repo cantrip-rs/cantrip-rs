@@ -1,0 +1,47 @@
+# Sporeweb Weaver has hexproof from blue (CR 702.11d): Bot2's Drown in Shapelessness (blue, {1}{U}, "Return target creature to its
+# owner's hand") cannot target it, even with two Islands paid for it, so the cast is refused and the spell stays in Bot2's hand.
+# Bot2's graveyard stays empty and Sporeweb Weaver stays on the battlefield (three Forests and the Weaver: four permanents).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Sporeweb Weaver
+Forest x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Drown in Shapelessness
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Sporeweb Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+! Bot2.Hand.Drown in Shapelessness.Cast(Bot1.Battlefield.Sporeweb Weaver)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot2.Graveyard.Count = 0
