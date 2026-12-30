@@ -1,0 +1,77 @@
+# Skeletonize deals 3 damage to Giant Spider (2/4), which lives. "When a creature dealt damage this way dies this turn" (CR 603.7) waits:
+# Shock kills the Spider and Bot1 gets the 1/1 black Skeleton. Its "{B}: Regenerate this token" saves it from the first Shock on turn 4 and
+# not from the second.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Skeletonize
+Mountain
+Shock
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Giant Spider
+Black Lotus
+Shock
+Shock
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Spider.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skeletonize.Cast(Bot2.Battlefield.Giant Spider)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Giant Spider.Damage = 3
+? Stack.Count = 0
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Giant Spider)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Giant Spider = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skeleton Token.Power = 1
+? Bot1.Battlefield.Skeleton Token.Toughness = 1
+? Bot1.Battlefield.Skeleton Token.Colors = Black
+? Bot1.Battlefield.Skeleton Token.Types = Creature
+? Bot1.Battlefield.Skeleton Token.Subtypes = Skeleton
+Bot1.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Skeleton Token)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Skeleton Token.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Skeleton Token.Tapped = true
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Skeleton Token)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Skeleton Token = (absent)

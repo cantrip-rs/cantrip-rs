@@ -1,0 +1,6 @@
+{
+  "name": "Skeletonize",
+  "manaCost": "{4}{R}",
+  "type": "Instant",
+  "oracleText": "Skeletonize deals 3 damage to target creature. When a creature dealt damage this way dies this turn, create a 1/1 black Skeleton creature token with \"{B}: Regenerate this token.\""
+}

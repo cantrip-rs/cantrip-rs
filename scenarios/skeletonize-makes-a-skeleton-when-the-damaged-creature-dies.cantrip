@@ -1,0 +1,74 @@
+# Skeletonize deals 3 damage to a creature; when that creature dies this turn, Skeletonize's controller gets a 1/1 black
+# Skeleton token with "{B}: Regenerate this token." (CR 603.7, 111.1). Ornithopter (0/2) dies to the damage. The token is black,
+# and its {B} regeneration is refused with only red mana and no black source (CR 602.2); a Swamp then makes it work.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Sapphire
+Skeletonize
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skeletonize.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Skeletonize
+? Bot2.Graveyard = Ornithopter
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skeleton Token.Power = 1
+? Bot1.Battlefield.Skeleton Token.Toughness = 1
+? Bot1.Battlefield.Skeleton Token.Colors = Black
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#4.Activate
+! Bot1.Battlefield.Skeleton Token.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Skeleton Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+? Bot1.Battlefield.Skeleton Token.Power = 1
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Skeleton Token.Power = 1
+Bot1.Battlefield.Skeleton Token.Toughness = 1
