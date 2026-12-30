@@ -1,0 +1,11 @@
+{
+  "name": "Loyal Unicorn",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Unicorn",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Vigilance\nLieutenant — At the beginning of combat on your turn, if you control your commander, prevent all combat damage that would be dealt to creatures you control this turn. Other creatures you control gain vigilance until end of turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
