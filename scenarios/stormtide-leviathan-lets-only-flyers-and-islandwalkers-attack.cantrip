@@ -1,0 +1,87 @@
+# "Creatures without flying or islandwalk can't attack" (CR 508.1c), whoever controls them and whatever they attack: Bot2's Memnite and its
+# swampwalking Bog Wraith may not attack Bot1 or Bot1's Liliana; Ornithopter, flying, and Segovian Leviathan, with islandwalk, may. On turn 5 Bot1's own
+# Memnite may not attack beside the Leviathan.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox x3
+Stormtide Leviathan
+Memnite
+Liliana of the Veil
+Swamp x12
+
+[Bot2 Deck]
+Black Lotus
+Gleemox x3
+Bog Wraith
+Ornithopter
+Memnite
+Segovian Leviathan
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Bog Wraith.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Segovian Leviathan.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Stormtide Leviathan.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stormtide Leviathan.Power = 8
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+! Bot2.Attack(Memnite > Liliana of the Veil)
+! Bot2.Attack(Bog Wraith > Bot1)
+Bot2.Attack(Ornithopter > Liliana of the Veil; Segovian Leviathan > Bot1)
+[T6 Bot2.Main2]
+? Bot1.Life = 17
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Memnite > Bot2)
+Bot1.Attack(Stormtide Leviathan)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 12

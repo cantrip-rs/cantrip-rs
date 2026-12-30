@@ -1,0 +1,54 @@
+# Stormtide Leviathan: all lands are Islands in addition to their other types (CR 305.6, 305.7), both players' - Bot2's Forest still taps for {G},
+# Bot1's Swamp for {B}, and each for {U} too. Its islandwalk works against Bot2's Forest (CR 702.14c): Ornithopter can't block, 8 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox x2
+Stormtide Leviathan
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Forest
+Forest
+Ornithopter
+Wastes x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Stormtide Leviathan.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swamp.Subtypes = Island; Swamp
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+? Bot2.Battlefield.Forest.Subtypes = Forest; Island
+? Bot2.Battlefield.Forest.Supertypes = Basic
+Bot2.Battlefield.Forest.Activate(Ability: {U})
+? Bot2.Mana = {U}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate(Ability: {B})
+? Bot1.Mana = {B}
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stormtide Leviathan)
+! Bot2.Block(Ornithopter > Stormtide Leviathan)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate(Ability: {G})
+
+[Expect]
+Turn = 4
+Bot2.Mana = {G}
