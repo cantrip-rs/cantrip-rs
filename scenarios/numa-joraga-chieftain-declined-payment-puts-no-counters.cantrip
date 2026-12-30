@@ -1,0 +1,34 @@
+# Same board as the payment scenario, but on turn 3 Bot1 declines to pay {X}{X} at the beginning of combat. No counters are placed, so Numa
+# stays a 2/2.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Numa, Joraga Chieftain
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Numa, Joraga Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Numa, Joraga Chieftain.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Numa, Joraga Chieftain.Power = 2

@@ -1,0 +1,53 @@
+# The counters are divided as the trigger goes on the stack. Bot2 kills Llanowar Elves in response: its counter is lost, and Numa
+# gets only its own one (CR 608.2b, 601.2d).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Numa, Joraga Chieftain
+Black Lotus
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Numa, Joraga Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost(X: 2)
+Bot1.Divide(Numa, Joraga Chieftain: 1; Llanowar Elves: 1)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Numa, Joraga Chieftain.Counters.PlusOnePlusOne = 1

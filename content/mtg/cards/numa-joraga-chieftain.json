@@ -1,0 +1,8 @@
+{
+  "name": "Numa, Joraga Chieftain",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of combat on your turn, you may pay {X}{X}. When you do, distribute X +1/+1 counters among any number of target Elves.\nPartner (You can have two commanders if both have partner.)"
+}
