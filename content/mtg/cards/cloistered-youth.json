@@ -1,0 +1,18 @@
+{
+  "name": "Cloistered Youth",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "At the beginning of your upkeep, you may transform this creature.",
+  "backFace": {
+    "name": "Unholy Fiend",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Horror",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "At the beginning of your end step, you lose 1 life."
+  }
+}

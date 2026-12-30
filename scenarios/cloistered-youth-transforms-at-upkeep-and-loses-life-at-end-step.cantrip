@@ -1,0 +1,36 @@
+# Cloistered Youth, {1}{W} 1/1: on Bot1's turn 3 upkeep Bot1 accepts the optional transform, and Unholy Fiend (3/3) loses 1 life
+# at that turn's end step.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Cloistered Youth
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cloistered Youth.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Unholy Fiend.Power = 3
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Unholy Fiend.Power = 3
+Bot1.Battlefield.Unholy Fiend.Toughness = 3
+Bot1.Battlefield.Cloistered Youth = (absent)
+Bot1.Life = 19
