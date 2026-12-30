@@ -1,0 +1,6 @@
+{
+  "name": "Keening Stone",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "{5}, {T}: Target player mills X cards, where X is the number of cards in that player's graveyard."
+}

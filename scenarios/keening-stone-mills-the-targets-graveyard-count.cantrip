@@ -1,0 +1,56 @@
+# "{5}, {T}: Target player mills X cards, where X is the number of cards in that player's graveyard": Keening Stone is cast on
+# turn 1 for its six mana from four Moxen, Black Lotus and an Island. Bot2 casts Black Lotus on turn 2, which is sacrificed into
+# its graveyard, so on turn 3 X is 1 and Bot2 mills its top Island (CR 701.17a, 608.2h). Bot2 is left with 2 cards in its
+# graveyard and 12 in its library.
+
+[Bot1 Deck]
+Black Lotus
+Keening Stone
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island
+Island x11
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Keening Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Keening Stone.Activate(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Library.Count = 12
+Bot2.Life = 20
