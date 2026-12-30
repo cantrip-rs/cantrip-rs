@@ -1,0 +1,5 @@
+{
+  "name": "Black Dragon Gate",
+  "type": "Land — Gate",
+  "oracleText": "This land enters tapped.\nAs this land enters, choose a color other than black.\n{T}: Add {B} or one mana of the chosen color."
+}
