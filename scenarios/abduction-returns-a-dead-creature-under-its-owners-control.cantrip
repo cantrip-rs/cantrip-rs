@@ -1,0 +1,56 @@
+# "When enchanted creature dies, return that card to the battlefield under its owner's control" (CR 603.10a, 400.7): on turn 3 Bot1 pays
+# {2}{U}{U} for Abduction on Bot2's Llanowar Elves and kills them with Lightning Bolt. The card returns to the battlefield under Bot2, a new 1/1,
+# and Abduction goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Abduction
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Abduction.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Graveyard = Abduction; Lightning Bolt

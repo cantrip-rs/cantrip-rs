@@ -1,0 +1,54 @@
+# "When enchanted creature dies, return that card to the battlefield" (CR 111.7, 111.8): Bot1 takes one of Bot2's two Soldier tokens and
+# destroys it with Lightning Bolt. The ability triggers, but a token is no card and can't come back: Bot2 is left with the other Soldier.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Abduction
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Raise the Alarm
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Raise the Alarm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Abduction.Cast(Bot2.Battlefield.Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soldier Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Soldier Token = (absent)
+Bot2.Battlefield.Soldier Token.Power = 1
+Bot2.Battlefield.Soldier Token#2 = (absent)
+Bot1.Graveyard = Abduction; Lightning Bolt
