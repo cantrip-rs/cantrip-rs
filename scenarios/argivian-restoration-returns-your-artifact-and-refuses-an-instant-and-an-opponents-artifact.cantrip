@@ -1,0 +1,78 @@
+# Argivian Restoration ({2}{U}{U}, CR 115.1, 400.3): a sorcery, "Return target artifact card from your graveyard to the battlefield".
+# Bot1's Ornithopter, killed by its own Lightning Bolt on turn 3, returns; the Bolt and Mogg Fanatic, a creature card that is no
+# artifact, are refused. Bot2's Ornithopter, killed by Bot2's own Bolt on turn 2, is refused. Turn 7 has two Islands and two Mountains.
+
+[Bot1 Deck]
+Island
+Mountain
+Ornithopter
+Lightning Bolt
+Argivian Restoration
+Island
+Mountain
+Mogg Fanatic
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mogg Fanatic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mogg Fanatic.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Argivian Restoration.Cast(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Hand.Argivian Restoration.Cast(Bot1.Graveyard.Mogg Fanatic)
+! Bot1.Hand.Argivian Restoration.Cast(Bot2.Graveyard.Ornithopter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Argivian Restoration.Cast(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Argivian Restoration; Mogg Fanatic; Lightning Bolt
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Graveyard.Count = 2
