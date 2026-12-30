@@ -1,0 +1,66 @@
+# Laid to Rest on Bot1's battlefield. Turn 3, Bot1's Akrasan Squire (a Human) attacks alone, gets exalted to 2/2, and is double-blocked
+# by two Memnites: it dies, so Laid to Rest's first trigger draws Bot1 a card. Bot1 gains nothing (20 stays 20).
+# Bot1's hand at the end is the turn-3 draw and the Laid to Rest draw: two cards.
+
+[Bot1 Deck]
+Plains
+Akrasan Squire
+Laid to Rest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Laid to Rest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Akrasan Squire > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite#1 > Akrasan Squire; Memnite#2 > Akrasan Squire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Akrasan Squire = (absent)
+Bot2.Battlefield.Memnite = (absent)
