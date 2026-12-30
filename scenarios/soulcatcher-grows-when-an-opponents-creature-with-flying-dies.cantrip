@@ -1,0 +1,44 @@
+# Soulcatcher (CR 603.10a): "a creature with flying" is any player's. Disfigure kills Bot2's Ornithopter (0/2 flying) on turn 3, and Bot1's
+# Soulcatcher gets one counter.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Soulcatcher
+Mox Jet
+Disfigure
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soulcatcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Soulcatcher.Power = 2
+Bot1.Battlefield.Soulcatcher.Toughness = 2
+Bot1.Battlefield.Soulcatcher.Counters.PlusOnePlusOne = 1

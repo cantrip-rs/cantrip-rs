@@ -68,7 +68,7 @@ mod tests {
         fn colorless_as_damage_source(&self, _: ObjectId, _: ColorSet) -> bool { unreachable!() }
         fn has_granted_way(&self, _: ObjectId) -> bool { unreachable!() }
         fn has_given_flashback(&self, _: ObjectId) -> bool { unreachable!() }
-        fn casting_for_flashback(&self, _: ObjectId) -> bool { unreachable!() }
+        fn casting_for(&self, _: ObjectId, _: WayKind) -> bool { unreachable!() }
         fn state(&self) -> &GameState {
             &self.state
         }
@@ -116,6 +116,8 @@ mod tests {
                 protection_corrupted: false,
                 ring_bearer: false,
                 protection_ring_bearers: false,
+                protection_spells: false,
+                protection_cast_this_turn: false,
                 protection_everything: false,
                 hexproof_from: HexproofFrom::NONE,
                 must_attack: 0,

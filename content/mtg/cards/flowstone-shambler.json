@@ -1,0 +1,8 @@
+{
+  "name": "Flowstone Shambler",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}: This creature gets +1/-1 until end of turn."
+}

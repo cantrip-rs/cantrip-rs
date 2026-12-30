@@ -1,0 +1,48 @@
+# Aeronaut Cavalry's "Soldier" is a creature type a text change reaches (CR 612.2). Artificial Evolution changes Soldier to Goblin on the
+# Cavalry spell, so its enters trigger takes the only other Goblin, Bot1's Raging Goblin, which becomes a 2/2, although it is no Soldier.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Raging Goblin
+Aeronaut Cavalry
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Aeronaut Cavalry.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Aeronaut Cavalry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Soldier)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 2
+Bot1.Battlefield.Raging Goblin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Aeronaut Cavalry.Power = 3
+Bot1.Battlefield.Aeronaut Cavalry.Toughness = 4
+Bot1.Battlefield.Aeronaut Cavalry.Counters.PlusOnePlusOne = (absent)

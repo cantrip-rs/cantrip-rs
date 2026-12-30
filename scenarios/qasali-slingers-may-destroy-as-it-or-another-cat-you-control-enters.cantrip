@@ -1,0 +1,68 @@
+# Qasali Slingers entering may destroy an artifact or enchantment, a creature being neither; Bot1 takes Bot2's Sol Ring.
+# Bot1's Savannah Lions, another Cat, triggers it again and Bot1 declines; Bot1's Walking Corpse, no Cat, and Bot2's Lions
+# trigger nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Qasali Slingers
+Savannah Lions
+Sol Ring
+Walking Corpse
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Black Lotus
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Qasali Slingers.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield = Savannah Lions
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Pearl)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Sol Ring; Black Lotus
+Bot1.Battlefield.Qasali Slingers.Keywords = Reach

@@ -1,0 +1,56 @@
+# Three players: Bot3's draw in its own turn is replaced as Bot2's was. The effect is about the player whose upkeep it is: Bot1's
+# Ancestral Recall on itself in Bot2's upkeep, with the effect waiting, draws three cards.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+Bot3: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Urabrask, Heretic Praetor
+Ancestral Recall
+Island x30
+
+[Bot2 Deck]
+Mountain
+Island x30
+
+[Bot3 Deck]
+Swamp
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Urabrask, Heretic Praetor.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 4
+[T2 Bot2.Main1]
+? Exile = Mountain
+? Bot2.Hand.Count = 0
+[T3 Bot3.Main1]
+
+[Expect]
+Turn = 3
+Exile = Mountain; Swamp
+Bot3.Hand.Count = 0

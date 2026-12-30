@@ -1,0 +1,11 @@
+{
+  "name": "Angelic Skirmisher",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of each combat, choose first strike, vigilance, or lifelink. Creatures you control gain that ability until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

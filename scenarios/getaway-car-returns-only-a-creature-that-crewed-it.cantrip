@@ -1,0 +1,34 @@
+# Getaway Car, "target creature that crewed it this turn": Phyrexian Walker did not crew it and is refused. Memnite did, and goes to hand.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Getaway Car
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Getaway Car.Cast
+Bot1.Battlefield.Getaway Car.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+[Bot1.BeginCombat]
+Bot1.Attack(Getaway Car > Bot2)
+! Bot1.Target(Phyrexian Walker)
+Bot1.Target(Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand = Memnite
+Bot1.Battlefield = Getaway Car; Phyrexian Walker

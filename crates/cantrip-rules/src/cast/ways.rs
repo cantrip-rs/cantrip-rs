@@ -11,7 +11,7 @@ use crate::actions::has_split_second;
 use crate::cast::CastBy;
 use crate::cast::announce::x_only_zero;
 use crate::cast::as_cast::{
-    AnnouncedX, AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast, legal_with_some_x,
+    AnnouncedX, AsFace, AsSpell, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast, legal_with_some_x,
     back_face_of, mutating_face_of, spell_chars, terms_announce_x,
 };
 use crate::cast::cost::granted_way_cost;
@@ -257,7 +257,8 @@ impl<'a> Ways<'a> {
             When::Resolution { .. } => self.spells.iter().find(|&&(w, _)| w == way).and_then(|&(_, chars)| chars),
         };
         let mut applying = alternatives_for(self.cx, self.cx.cards(), all, self.player, card, face, whole, spell);
-        applying.retain(|a| self.keeps_x(face, a.what.cost.cost().mana.x));
+        // A cost that is the mana cost of a card that has none can't be paid (CR 118.6).
+        applying.retain(|a| (face.has_cost || !matches!(a.what.cost, InsteadOfManaCost::ItsManaCost)) && self.keeps_x(face, a.what.cost.cost_for(face.cost).mana.x));
         applying
     }
 
@@ -435,8 +436,15 @@ impl<'a> Ways<'a> {
             if route.terms.flashback && !instant_or_sorcery(face) {
                 continue;
             }
-            // Judged as the face cast (CR 601.3e); the card itself is read as it is.
-            let allowed = if way == 0 || matches!(route.allows, Allows::Any) {
+            // Judged as the face cast (CR 601.3e); the card itself is read as it is, but for a permission to cast "spells with"
+            // a quality from the top of the library, which asks it of the spell the card would be with the effects that apply to
+            // it there (Errant and Giada's flash, which Colossal Rattlewurm has on the stack while its caster controls a Desert).
+            let allowed = if way == 0 && matches!(route.allows, Allows::Top(..)) {
+                match spell_chars(cx, card, None) {
+                    Some(chars) => route.allows.face(&AsSpell { q: cx, spell: card, chars }, card, player),
+                    None => route.allows.face(cx, card, player),
+                }
+            } else if way == 0 || matches!(route.allows, Allows::Any) {
                 route.allows.face(cx, card, player)
             } else {
                 route.allows.face(&AsFace { cx, spell: card, face: cx.card_id(face) }, card, player)
@@ -975,8 +983,8 @@ impl Way {
 
     /// What a cast this way is made by, as `cast` makes it (CR 601.2b, 601.3, 118.9): the permission's terms - from where it
     /// lets the card be cast, what it names instead of the mana cost or adds - and the alternative cost it is paid for, if
-    /// any. An effect that has the card cast as it resolves sets terms of its own, which take the place of these.
-    pub(crate) fn made_by(&self, q: &dyn Query, cards: &CardTable) -> (CastTerms, CastBy) {
+    /// any. An effect that has the card cast as it resolves sets terms of its own, which take the place of these. `player` casts it.
+    pub(crate) fn made_by(&self, q: &dyn Query, cards: &CardTable, player: PlayerId) -> (CastTerms, CastBy) {
         let (route, way) = match self.by {
             By::Route(route) => (route, None),
             By::Way(way) => (self.route(), Some(way)),
@@ -987,6 +995,12 @@ impl Way {
         // What it names instead, for the face cast (CR 601.2b, 601.2f): "waterbending {X} ..., where X is its mana value" is
         // that face's mana value (Hama, the Bloodbender, CR 107.3c, 709.3a).
         let (instead, less) = if route.life() { Some((ManaCost::ZERO, 0)) } else { route.instead_and_x_less(self.face) }.unzip();
+        // The affinity it gives the spell (CR 702.41a). Nothing before the total cost is determined (CR 601.2f) changes the count.
+        let affinity = if route.terms.affinity_for_artifacts {
+            q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Artifact)).count() as u32
+        } else {
+            0
+        };
         let terms = CastTerms {
             instead,
             less: less.unwrap_or(0),
@@ -994,7 +1008,7 @@ impl Way {
             any_color: route.terms.any_color,
             colorless_as_any_color: route.terms.colorless_as_any_color,
             more: u32::from(route.terms.more),
-            reduced: u32::from(route.terms.less),
+            reduced: u32::from(route.terms.less) + affinity,
             // A flashback a permission gives (Snapcaster Mage, CR 702.34a).
             flashback: route.terms.flashback,
             // A harmonize a permission gives (Songcrafter Mage, CR 702.180a).
@@ -1011,7 +1025,8 @@ impl Way {
             additional: *route.additional,
             additional_choice: route.choice(),
             life_for_mana_value: route.life() || paid_by.is_some_and(|a| a.what.cost.life()),
-            alternative: paid_by.map(|a| a.what.cost.cost_for(self.face.cost.mana_value())),
+            alternative: paid_by.map(|a| a.what.cost.cost_for(self.face.cost)),
+            alternative_kind: paid_by.map(|a| a.what.kind),
             paid_by: paid_by.map(|a| (a.grant, a.acquired)),
             flash_alternative: paid_by.filter(|a| a.what.flash).map(|a| a.grant),
             acquired: match way {
@@ -1428,13 +1443,13 @@ pub(crate) mod tests {
     static GENESIS: CardDef = CardDef {
         name: "Alternative Test Genesis",
         types: TypeSet::of(&[CardType::Enchantment]),
-        spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: dragon_spells_you_cast, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
+        spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: dragon_spells_you_cast, cost: InsteadOfManaCost::WithoutPaying, ..SpellAlternative::PLAIN }],
         ..CardDef::BLANK
     };
     static ARCHMAGE: CardDef = CardDef {
         name: "Alternative Test Archmage",
         types: TypeSet::of(&[CardType::Enchantment]),
-        spell_alternatives: &[SpellAlternative { text: "Pay {W}{U}{B}{R}{G} rather than pay its mana cost", applies: spells_you_cast, cost: InsteadOfManaCost::Mana(mana("{W}{U}{B}{R}{G}")), flash: false, kind: WayKind::Other }],
+        spell_alternatives: &[SpellAlternative { text: "Pay {W}{U}{B}{R}{G} rather than pay its mana cost", applies: spells_you_cast, cost: InsteadOfManaCost::Mana(mana("{W}{U}{B}{R}{G}")), ..SpellAlternative::PLAIN }],
         ..CardDef::BLANK
     };
     /// "You may cast spells from among cards in exile" (a permanent's permission, CR 601.3).
@@ -1670,6 +1685,42 @@ pub(crate) mod tests {
             let option = ActionOption { granted_by: Some(grant), ..ActionOption::on(ActionKind::CastSpell, dragon, 0) };
             let total = crate::advice::cast_total(&crate::advice::Advice::new(&game), ME, &option).map(|(_, total, _)| total);
             assert_eq!(total, reduced.then_some(mana("{4}{R}{R}")));
+        }
+    }
+
+    /// CR 702.41a-b, 601.2f: a permission that gives the spell cast by it affinity for artifacts takes {1} off for each artifact its
+    /// player controls, not an opponent's, beside the generic mana it takes off itself; never a colored symbol.
+    #[test]
+    fn the_affinity_a_permission_gives_counts_its_players_artifacts() {
+        for (artifacts, less, total) in [(0, 0, None), (1, 0, Some("{5}{R}{R}")), (3, 2, Some("{1}{R}{R}")), (8, 0, Some("{R}{R}"))] {
+            let mut cards = vec![(&DRAGON, Zone::exile(ME), ME), (&FORGE, Zone::BATTLEFIELD, THEM), (&BEAR, Zone::BATTLEFIELD, ME)];
+            cards.extend(std::iter::repeat_n((&FORGE, Zone::BATTLEFIELD, ME), artifacts));
+            let (mut game, ids) = table(&cards);
+            game.state.permission_push(permission(ids[0], PlayGrant { less, affinity_for_artifacts: true, ..PlayGrant::CAST }));
+            let grant = Some(Grant::new(ids[0], AbilityRef::default()));
+            let option = ActionOption { granted_by: grant, ..ActionOption::on(ActionKind::CastSpell, ids[0], 0) };
+            let said = crate::advice::cast_total(&crate::advice::Advice::new(&game), ME, &option).map(|(_, total, _)| total);
+            assert_eq!(said, total.map(mana), "{artifacts} artifacts, {{{less}}} less");
+        }
+    }
+
+    /// CR 601.3: two permissions one ability gives for one card on terms that differ are two ways to cast it, each on its own terms;
+    /// the same one given again is the same way.
+    #[test]
+    fn two_permissions_of_one_ability_for_a_card_are_told_apart() {
+        let (mut game, ids) = table(&[(&DRAGON, Zone::exile(ME), ME)]);
+        let free = PlayGrant { instead: Some(ManaCost::ZERO), ..PlayGrant::CAST };
+        for grant in [PlayGrant::CAST, free, PlayGrant::CAST, free] {
+            cantrip_api::Game::allow_play(&mut cx(&mut game), ids[0], ME, grant);
+        }
+        let places: Vec<u32> = game.state.permissions.iter().map(|p| p.by.nth).collect();
+        assert_eq!(places, [0, 1, 0, 1]);
+        let table = game.cards;
+        let cx = cx(&mut game);
+        for (nth, instead) in [(0, None), (1, Some(ManaCost::ZERO))] {
+            let by = Grant { nth, ..cx.s().permissions[0].by };
+            let (terms, by_) = Way::named(&cx, table, ME, ids[0], 0, Some(by), None).expect("the way").made_by(&cx, table, ME);
+            assert_eq!((terms.instead, by_.by), (instead, Some(by)));
         }
     }
 

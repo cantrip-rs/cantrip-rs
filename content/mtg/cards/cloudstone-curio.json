@@ -1,0 +1,6 @@
+{
+  "name": "Cloudstone Curio",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever a nonartifact permanent you control enters, you may return another permanent you control that shares a permanent type with it to its owner's hand."
+}

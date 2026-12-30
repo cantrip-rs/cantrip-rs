@@ -1,0 +1,44 @@
+# Phylath, World Sculptor: Bot1 controls a Forest and a Mountain as Phylath enters, so it makes two 0/1 green Plants (CR
+# 111.1). Bot1's artifacts and Bot2's Forest do not count.
+
+[Bot1 Deck]
+Phylath, World Sculptor
+Black Lotus
+Mox Emerald
+Forest
+Mountain
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Phylath, World Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Plant Token#1.Power = 0
+Bot1.Battlefield.Plant Token#1.Toughness = 1
+Bot1.Battlefield.Plant Token#2.Power = 0
+Bot1.Battlefield.Plant Token#2.Toughness = 1
+Bot1.Battlefield.Plant Token#3 = (absent)
+Bot2.Battlefield.Plant Token = (absent)
+Bot1.Battlefield.Phylath, World Sculptor.Power = 5

@@ -1,0 +1,54 @@
+# Meditation Puzzle ({3}{W}{W}, convoke, instant): on turn 3 Bot1 taps two Savannah Lions for {W}{W} and two Memnites and an Ornithopter for {1} each,
+# so all five creatures pay the whole cost (CR 702.51a). The untapped Plains stays untapped and the pool is empty; Bot1 gains 8 life (CR 119.3).
+
+[Bot1 Deck]
+Meditation Puzzle
+Plains
+Plains
+Savannah Lions
+Savannah Lions
+Memnite
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains#1.Tapped = false
+Bot1.Hand.Meditation Puzzle.Cast(Convoke: Savannah Lions#1, Savannah Lions#2, Memnite#1, Memnite#2, Ornithopter)
+? Bot1.Mana =
+? Bot1.Battlefield.Plains#1.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 28
+
+[Expect]
+Turn = 3
+Bot1.Life = 28
+Bot1.Battlefield.Savannah Lions#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Battlefield.Plains#1.Tapped = false
+Bot1.Graveyard = Meditation Puzzle
+Stack.Count = 0

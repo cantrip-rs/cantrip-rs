@@ -1,0 +1,6 @@
+{
+  "name": "Sweep Away",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature to its owner's hand. If that creature is attacking, you may put it on top of its owner's library instead."
+}

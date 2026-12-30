@@ -1,0 +1,62 @@
+# Nemata's "{G}, Sacrifice a Saproling: Nemata gets +2/+2 until end of turn" on turn 3, after Scorching Lava exiles Bot2's Grizzly Bears
+# and makes one Saproling. Nemata 3/4 becomes 5/6 (not 4/5 or 6/7), and the Saproling is sacrificed, so it is gone from the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Forest
+Nemata, Primeval Warden
+Scorching Lava
+Mountain
+Plains x13
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nemata, Primeval Warden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scorching Lava.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Nemata, Primeval Warden.Activate(Ability: {G})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Saproling Token = (absent)
+Turn = 3
+Exile = Grizzly Bears
+Bot1.Battlefield.Nemata, Primeval Warden.Toughness = 6
+Bot1.Battlefield.Nemata, Primeval Warden.Power = 5

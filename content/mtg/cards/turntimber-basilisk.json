@@ -1,0 +1,11 @@
+{
+  "name": "Turntimber Basilisk",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Basilisk",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nLandfall — Whenever a land you control enters, you may have target creature block this creature this turn if able.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

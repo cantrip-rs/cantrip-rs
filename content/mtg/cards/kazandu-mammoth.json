@@ -1,0 +1,14 @@
+{
+  "name": "Kazandu Mammoth",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Elephant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Kazandu Valley",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {G}."
+  }
+}

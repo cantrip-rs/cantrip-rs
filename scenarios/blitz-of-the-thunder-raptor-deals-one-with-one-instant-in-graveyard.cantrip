@@ -1,0 +1,44 @@
+# Blitz of the Thunder-Raptor deals damage equal to the instant and sorcery cards in Bot1's graveyard. Lightning Bolt, cast to Bot2's
+# face first, is the one: Blitz deals exactly 1 to the 3/3 Keen-Eyed Curator, which survives with 1 damage.
+
+[Bot1 Deck]
+Blitz of the Thunder-Raptor
+Lightning Bolt
+Mox Ruby
+Mountain x4
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Keen-Eyed Curator
+Forest x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Keen-Eyed Curator.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blitz of the Thunder-Raptor.Cast(Bot2.Battlefield.Keen-Eyed Curator)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Keen-Eyed Curator.Damage = 1
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Exile.Count = 0

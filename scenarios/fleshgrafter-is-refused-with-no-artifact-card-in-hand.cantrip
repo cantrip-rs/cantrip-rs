@@ -1,0 +1,42 @@
+# Fleshgrafter ({2}{B} 2/2): "Discard an artifact card: This creature gets +2/+2 until end of turn." Bot1 has no artifact card in hand on turn 7 (only Swamps), so the discard cost cannot be paid: the activation is refused and the Fleshgrafter stays 2/2.
+[Bot1 Deck]
+Swamp x4
+Fleshgrafter
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Fleshgrafter.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Fleshgrafter.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fleshgrafter.Power = 2
+Bot1.Battlefield.Fleshgrafter.Toughness = 2

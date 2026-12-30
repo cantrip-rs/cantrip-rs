@@ -1,0 +1,45 @@
+# Calcite Snapper: a second landfall in the same turn, here for the Forest that Rampant Growth finds, switches power and
+# toughness again, so the 4/1 is a 1/4 once more (CR 613.4d).
+
+[Bot1 Deck]
+Black Lotus
+Calcite Snapper
+Mox Emerald
+Rampant Growth
+Island
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Calcite Snapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Calcite Snapper.Power = 4
+? Bot1.Battlefield.Calcite Snapper.Toughness = 1
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Calcite Snapper.Power = 1
+Bot1.Battlefield.Calcite Snapper.Toughness = 4

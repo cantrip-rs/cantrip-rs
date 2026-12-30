@@ -1,0 +1,11 @@
+{
+  "name": "Nishoba Brawler",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Cat Warrior",
+  "power": "*",
+  "toughness": 3,
+  "oracleText": "Trample\nDomain — Nishoba Brawler's power is equal to the number of basic land types among lands you control.",
+  "keywords": [
+    "Trample"
+  ]
+}

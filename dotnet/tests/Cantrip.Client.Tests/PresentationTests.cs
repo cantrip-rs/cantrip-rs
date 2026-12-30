@@ -754,6 +754,13 @@ public sealed class PromptPresentationTests
         Assert.Equal("instants, sorceries & demon or spirit spells", Caption(ManaSpendFilterView.SubtypeSpellsOrInstantOrSorcerySpells, "Demon", "Spirit"));
         Assert.Equal("elf & legendary creatures", Caption(ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells, "Elf"));
         Assert.Equal("legendary creatures", Caption(ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells));
+        Assert.Equal("kicked spells", Caption(ManaSpendFilterView.KickedSpells));
+        Assert.Equal("instants, sorceries & kicked spells", Caption(ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells));
+        Assert.Equal("multicolored spells", Caption(ManaSpendFilterView.MulticoloredSpells));
+        Assert.Equal("power-up abilities", Caption(ManaSpendFilterView.PowerUpAbilities));
+        // Thran Turbine's: what it can't pay, not what it can.
+        Assert.Equal("not spells", Caption(ManaSpendFilterView.NotSpells));
+        Assert.Equal("colorless spells & abilities", Caption(ManaSpendFilterView.ColorlessSpellsOrAnyAbility));
         // What Piracy's "only to cast spells" leaves of a land's own restriction, and what the mana still does.
         Assert.Equal("spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered, [], 0));
         Assert.Equal("spells · haste", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste, [], 0));

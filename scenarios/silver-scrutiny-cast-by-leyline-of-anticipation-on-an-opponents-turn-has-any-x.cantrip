@@ -1,0 +1,43 @@
+# Silver Scrutiny under Leyline of Anticipation ("You may cast spells as though they had flash"): on Bot2's turn the Leyline lets Bot1
+# cast it, so its own "if X is 3 or less" is not needed (CR 601.3) and X is 4: four cards.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Silver Scrutiny
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand = Silver Scrutiny; Island
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silver Scrutiny.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 5

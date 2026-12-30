@@ -1,0 +1,42 @@
+# "{4}{R}, {T}, Sacrifice this land: Destroy target land." (CR 701.8a): on turn three the five Moxes (one of them the Ruby for {R}) pay
+# exactly {4}{R}, the Memorial is sacrificed and Bot2's Island, the only land Bot2 controls, is destroyed as it resolves. The pool is
+# empty afterwards. Bot2 is left with no lands on the battlefield.
+
+[Bot1 Deck]
+Memorial to War
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memorial to War.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Battlefield.Memorial to War.Activate(Ability: Destroy; Bot2.Battlefield.Island)
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Island
+Bot2.Battlefield =
+Bot1.Graveyard = Memorial to War
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Mana =

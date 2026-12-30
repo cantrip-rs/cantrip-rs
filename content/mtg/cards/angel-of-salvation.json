@@ -1,0 +1,13 @@
+{
+  "name": "Angel of Salvation",
+  "manaCost": "{6}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flash; convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFlying\nWhen this creature enters, prevent the next 5 damage that would be dealt this turn to any number of targets, divided as you choose.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ],
+  "convoke": true
+}

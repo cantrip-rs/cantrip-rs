@@ -1,0 +1,60 @@
+# Enchanted Carriage, Crew 2: Memnite (power 1) is refused on turn 3 (CR 702.122a); the two Mouse tokens (power 1 each, untapped again on turn 5) crew it together and are tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Enchanted Carriage
+Island
+Island
+Memnite
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Enchanted Carriage.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mouse Token#1 > Bot2; Mouse Token#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Enchanted Carriage.Activate(Ability: Crew; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Enchanted Carriage.Activate(Ability: Crew)
+Bot1.Choose(Mouse Token#1; Mouse Token#2)
+
+[Expect]
+Bot1.Battlefield.Mouse Token#1.Tapped = true
+Bot1.Battlefield.Mouse Token#2.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Mouse Token#1.Toughness = 1
+Bot1.Battlefield.Mouse Token#2.Toughness = 1

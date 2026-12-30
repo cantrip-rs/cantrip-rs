@@ -1,0 +1,67 @@
+# Serra Avenger: not in its caster's first three turns, counted per player with an extra turn as one (the ruling of
+# 2012-07-01). Time Walk makes turn 2 Bot1's second turn, turn 4 its third, and turn 6 its fourth; flying and vigilance
+# show in combat.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Black Lotus
+Time Walk
+Serra Avenger
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Serra Avenger.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Time Walk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Serra Avenger.Cast
+[T3 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Serra Avenger.Cast
+[T6 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Serra Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot1.Main1]
+Bot1.Attack(Serra Avenger > Bot2)
+! Bot2.Block(Grizzly Bears > Serra Avenger)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot1.Main2]
+
+[Expect]
+Turn = 8
+Bot2.Life = 17
+Bot1.Battlefield.Serra Avenger.Tapped = false

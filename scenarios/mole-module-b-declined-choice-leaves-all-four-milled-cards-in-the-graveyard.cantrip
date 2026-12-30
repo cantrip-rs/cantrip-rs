@@ -1,0 +1,44 @@
+# Mole Module, same crewed attack as its first scenario: "You may put a permanent card from among them onto the battlefield". Bot1
+# chooses none, so all four milled Islands stay in the graveyard and nothing enters the battlefield (CR 701.17, 608.2d). Bot2
+# still takes 6 from the crewed Vehicle.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mole Module
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mole Module.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Mole Module.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Mole Module > Bot2)
+Bot1.Choose()
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 8

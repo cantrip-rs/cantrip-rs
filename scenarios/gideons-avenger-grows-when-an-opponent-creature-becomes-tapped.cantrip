@@ -1,0 +1,40 @@
+# Gideon's Avenger (CR 603.2): whenever a creature an opponent controls becomes tapped, a +1/+1 counter goes on Gideon's Avenger. Black Lotus (WWW)
+# casts the 2/2 on turn 1; Bot2's Memnite attacks on turn 4, becomes tapped, and the Avenger goes to 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Gideon's Avenger
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gideon's Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Gideon's Avenger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gideon's Avenger.Power = 3
+Bot1.Battlefield.Gideon's Avenger.Toughness = 3
+Bot1.Battlefield.Gideon's Avenger.Types = Creature

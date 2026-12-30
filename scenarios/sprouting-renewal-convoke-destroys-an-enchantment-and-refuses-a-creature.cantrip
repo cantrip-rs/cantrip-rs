@@ -1,0 +1,47 @@
+# Sprouting Renewal ({2}{G}, convoke): on turn 3 two Memnites pay {2} and the Forest {G}. Its second mode takes Bot2's Bad Moon, an
+# enchantment, and refuses Raging Goblin, neither artifact nor enchantment. Choosing no mode is refused.
+
+[Bot1 Deck]
+Forest
+Memnite x2
+Sprouting Renewal
+Island x18
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Bad Moon
+Raging Goblin
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bad Moon.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sprouting Renewal.Cast(Convoke: Memnite#1, Memnite#2)
+! Bot1.Modes(Count: 0)
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Raging Goblin)
+Bot1.Target(Bot2.Battlefield.Bad Moon)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Bad Moon
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Battlefield.Elf Knight Token = (absent)

@@ -1,0 +1,55 @@
+# Prismatic Geoscope ({5}, enters tapped): with an Island, a Forest and a Plains, three basic land types, its ability adds X = 3 mana in any
+# combination. The three mana pay for Shadow Prophecy, the lands stay untapped, and the spell looks at Ponder, Brainstorm and a Plains.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Prismatic Geoscope
+Island
+Forest
+Plains
+Shadow Prophecy
+Lightning Bolt
+Ponder
+Brainstorm
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Prismatic Geoscope.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Prismatic Geoscope.Activate
+Bot1.Colors(Black; White; Blue)
+? Bot1.Mana = {W}{U}{B}
+Bot1.Hand.Shadow Prophecy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ponder; Brainstorm | Plains)
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand = Lightning Bolt; Ponder; Brainstorm
+Bot1.Graveyard = Shadow Prophecy; Plains
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Prismatic Geoscope.Tapped = true

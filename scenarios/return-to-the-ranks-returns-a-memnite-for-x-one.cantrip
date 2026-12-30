@@ -1,0 +1,49 @@
+# Return to the Ranks with X=1 returns Memnite#1 (mana value 0, killed by Bot2's Lightning Bolt on turn 2) from Bot1's graveyard. Cost {1}{W}{W}
+# is paid exactly: Plains and Plains for WW, the surviving Memnite convokes for the {1}.
+
+[Bot1 Deck]
+Return to the Ranks
+Plains
+Plains
+Memnite
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Return to the Ranks.Cast(X: 1; Convoke: Memnite#1)
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Return to the Ranks
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Memnite#1.Power = 1

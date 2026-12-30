@@ -1,0 +1,8 @@
+{
+  "name": "Territorial Maro",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elemental",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Domain — Territorial Maro's power and toughness are each equal to twice the number of basic land types among lands you control."
+}

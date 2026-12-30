@@ -21,10 +21,10 @@ const TAPS: PayRule = PayRule {
     ..PayRule::NOTHING
 };
 
-/// Crew N's cost (CR 702.122a).
+/// Crew N's cost (CR 702.122a). The executor gives each `Event::Crewed` its `known` row as it announces it.
 pub static CREW: PayRule = PayRule {
     takes: |q, p| creatures(q, p, Some(Keyword::CrewsAsThoughPowerTwoGreater)),
-    reports: |p, tapped| tapped.iter().map(|&creature| Event::Crewed { creature, vehicle: p.asker.source }).collect(),
+    reports: |p, tapped| tapped.iter().map(|&creature| Event::Crewed { creature, vehicle: p.asker.source, known: 0 }).collect(),
     ..TAPS
 };
 

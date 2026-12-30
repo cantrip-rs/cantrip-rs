@@ -1,0 +1,66 @@
+# Aether Helix {3}{G}{U}: Bot2's Grizzly Bears attack Bot1's Jace, the Mind Sculptor on turns 8 and 10 (3 loyalty, 2 damage each), so Jace dies to the graveyard (CR 704.5i, 404.1); Helix returns it on turn 11 (608.2b). Only the Planeswalker type covers it.
+[Bot1 Deck]
+Island
+Island
+Jace, the Mind Sculptor
+Aether Helix
+Forest
+Island
+Island
+Island x16
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Jace, the Mind Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Jace, the Mind Sculptor)
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T10 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Jace, the Mind Sculptor)
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Graveyard.Count = 1
+Bot1.Hand.Aether Helix.Cast
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Graveyard.Jace, the Mind Sculptor)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 11
+Stack.Count = 0
+Bot1.Graveyard = Aether Helix
+Bot1.Hand.Jace, the Mind Sculptor.Colors = Blue

@@ -115,7 +115,7 @@ static DRESS_DOWN: CardDef = CardDef { name: "Intrinsic Test Dress Down", static
 
 fn game(board: &[&'static CardDef]) -> (Game, &'static CardTable) {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&WALKER, &SIEGE, &SAGA, &HUMBLER, &MOON, &READER, &NINJA, &DRESS_DOWN, &KAITO, &DOUBLE, &VANISHES, &VANISHER, &RIDER, &HASTY, &LIVING_LANDS, &FROST])));
+        Box::leak(Box::new(CardTable::new([&WALKER, &SIEGE, &SAGA, &HUMBLER, &MOON, &READER, &NINJA, &DRESS_DOWN, &KAITO, &DOUBLE, &VANISHES, &VANISHER, &RIDER, &HASTY, &LIVING_LANDS, &FROST, &RETURNS])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     for def in board {
         put(&mut game, table, def, Zone::BATTLEFIELD);
@@ -479,12 +479,31 @@ fn the_counters_it_is_put_there_with_are_judged_and_those_of_its_copy_effect_are
     }
 }
 
-/// One its move had no entry prepared for (a discarded card put onto the battlefield instead) has its printed loyalty too.
+fn this_discarded(_: &dyn Query, asker: &Asker, p: &Proposal) -> bool {
+    matches!(p, Proposal::ZoneChange(z) if z.object == asker.source && z.from.is(ZoneKind::Hand) && z.to.is(ZoneKind::Graveyard))
+}
+
+fn onto_the_battlefield_instead(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = p {
+        z.to = Zone::BATTLEFIELD;
+    }
+}
+
+/// "If you would discard this card, put it onto the battlefield instead" (Obstinate Baloth's, of a planeswalker).
+static RETURNS: CardDef = CardDef {
+    name: "Intrinsic Test Returning Walker",
+    replacements: &[replacement(ReplacementKind::ZoneChange, this_discarded, onto_the_battlefield_instead, "").own_everywhere()],
+    ..WALKER
+};
+
+/// One put onto the battlefield instead of being discarded has its printed loyalty too: its entry is prepared once the
+/// replacement has made it one.
 #[test]
-fn one_put_there_with_no_entry_prepared_has_its_printed_loyalty() {
+fn one_put_there_instead_of_being_discarded_has_its_printed_loyalty() {
     let (mut game, table) = game(&[]);
-    let card = put(&mut game, table, &WALKER, Zone::hand(P0));
-    let new = ops::move_together(&mut cx(&mut game), &[ops::Moving::to(card, Zone::BATTLEFIELD)], ZoneReason::Other);
+    let card = put(&mut game, table, &RETURNS, Zone::hand(P0));
+    let new = ops::discard_together(&mut cx(&mut game), &[card]);
+    assert!(game.state.obj(new[0]).zone.is(ZoneKind::Battlefield));
     assert_eq!(game.state.obj(new[0]).counters(CounterKind::Loyalty), 4);
 }
 

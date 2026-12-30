@@ -1,0 +1,57 @@
+# Excava, the Risen Past attacks with Manalith (mana value 3), Icy Manipulator (mana value 4), Pacifism (an Aura), Glorious
+# Anthem and Cloud Pirates in Bot1's graveyard. The Icy and the Aura can't be targeted. Manalith returns with a finality counter
+# as a 1/1 Spirit creature with flying that is still an artifact.
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Bot1 Deck]
+Excava, the Risen Past
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Tome Scour
+Swamp
+Swamp
+Manalith
+Icy Manipulator
+Pacifism
+Glorious Anthem
+Cloud Pirates
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Excava, the Risen Past.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Excava, the Risen Past > Bot2)
+! Bot1.Target(Icy Manipulator)
+! Bot1.Target(Pacifism)
+Bot1.Target(Manalith)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Manalith.Types = Artifact; Creature
+Bot1.Battlefield.Manalith.Subtypes = Spirit
+Bot1.Battlefield.Manalith.Keywords = Flying
+Bot1.Battlefield.Manalith.Power = 1
+Bot1.Battlefield.Manalith.Toughness = 1
+Bot1.Battlefield.Manalith.Counters.Finality = 1

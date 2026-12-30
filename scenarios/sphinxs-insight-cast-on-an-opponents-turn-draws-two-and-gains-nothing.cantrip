@@ -1,0 +1,34 @@
+# Sphinx's Insight (CR 121.1, 601.2i): cast by Bot1 during Bot2's main phase on turn 2, it is not cast in Bot1's main phase, so it draws
+# two cards and Bot1 gains nothing (stays 20). The four mana is Black Lotus (UUU, chosen Blue) and a Plains (W).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sphinx's Insight
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sphinx's Insight.Cast
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Sphinx's Insight; Black Lotus

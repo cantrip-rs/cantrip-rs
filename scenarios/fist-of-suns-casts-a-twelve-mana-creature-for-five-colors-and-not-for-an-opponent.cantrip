@@ -1,0 +1,67 @@
+# Fist of Suns (CR 118.9, 601.2b) is an alternative cost for "spells you cast": on turn 3 Bot1 casts Blightsteel Colossus for {W}{U}{B}{R}{G} off its five Moxen, and
+# Bot2, with five Moxen of its own and no Fist, is not offered the cost (the refusal).
+
+[Bot1 Deck]
+Black Lotus
+Fist of Suns
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Blightsteel Colossus
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Blightsteel Colossus
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fist of Suns.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Hand.Blightsteel Colossus.Cast(Ability: Pay {W}{U}{B}{R}{G})
+[T3 Bot1.Main1]
+Bot1.Hand.Blightsteel Colossus.Cast(Ability: Pay {W}{U}{B}{R}{G})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blightsteel Colossus.Power = 11
+Bot2.Hand.Blightsteel Colossus.Power = 11

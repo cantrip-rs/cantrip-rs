@@ -1,0 +1,33 @@
+# Kavu Scout ({2}{R}, 0/2): "Domain — This creature gets +1/+0 for each basic land type among lands you control." Bot1 has Mountain,
+# Forest and a second Mountain: two basic land types, so the Scout is 2/2 (its toughness stays 2).
+
+[Bot1 Deck]
+Kavu Scout
+Mountain
+Forest
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kavu Scout.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kavu Scout.Power = 2
+Bot1.Battlefield.Kavu Scout.Toughness = 2

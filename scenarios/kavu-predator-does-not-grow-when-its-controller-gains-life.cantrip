@@ -1,0 +1,42 @@
+# Kavu Predator: a player who is not an opponent of its controller does not count. Bot1 controls the Predator and casts Healing
+# Leaves's "Target player gains 3 life" on itself, so the Predator stays a 2/2 with no counters.
+
+[Bot1 Deck]
+Mox Emerald
+Kavu Predator
+Healing Leaves
+Island x24
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kavu Predator.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Healing Leaves.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot1.Battlefield.Kavu Predator.Power = 2
+Bot1.Battlefield.Kavu Predator.Toughness = 2

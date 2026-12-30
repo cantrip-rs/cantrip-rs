@@ -1,0 +1,43 @@
+# Energy Bolt cast with X = 2 ({2}{R}{W}, four lands on turn 7) and the first mode, "deals X damage to target player or planeswalker",
+# aimed at Bot2: Bot2 goes 20 -> 18 and Bot1 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Plains
+Island x4
+Energy Bolt
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Energy Bolt.Cast(X: 2)
+Bot1.Modes(Energy Bolt deals X damage to target player or planeswalker.)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot2.Life = 18

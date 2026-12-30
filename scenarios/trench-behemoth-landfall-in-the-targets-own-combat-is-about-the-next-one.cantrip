@@ -1,0 +1,63 @@
+# Trench Behemoth: "its controller's next combat phase" is one that has not begun (CR 611.2a). Bot2 attacks with nothing on
+# turn 4, and in that declare attackers step Crop Rotation puts an Island onto the battlefield for Bot1. The landfall targets
+# Bot2's Memnite, which must attack on turn 6 (CR 508.1d) and need not on turn 8.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Trench Behemoth
+Island
+Crop Rotation
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Trench Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack()
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Crop Rotation.Cast
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block()
+[T6 Bot2.Main2]
+? Bot1.Life = 19
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack()
+[T8 Bot2.Main2]
+
+[Expect]
+Turn = 8
+Bot1.Life = 19

@@ -1,0 +1,54 @@
+# "Another target Minotaur creature": with a Hurloon Minotaur (2/3) on each side, Anaba Ancestor is refused on itself and on
+# Bot1's Memnite, and gives Bot2's Hurloon Minotaur +1/+1 until end of turn. Bot1's own Minotaurs are not touched.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hurloon Minotaur
+Anaba Ancestor
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hurloon Minotaur
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hurloon Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anaba Ancestor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hurloon Minotaur.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Anaba Ancestor.Activate(Bot1.Battlefield.Anaba Ancestor)
+! Bot1.Battlefield.Anaba Ancestor.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Anaba Ancestor.Activate(Bot2.Battlefield.Hurloon Minotaur)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hurloon Minotaur.Power = 3
+? Bot2.Battlefield.Hurloon Minotaur.Toughness = 4
+? Bot1.Battlefield.Hurloon Minotaur.Power = 2
+? Bot1.Battlefield.Hurloon Minotaur.Toughness = 3
+? Bot1.Battlefield.Anaba Ancestor.Power = 1
+? Bot1.Battlefield.Anaba Ancestor.Toughness = 1
+? Bot1.Battlefield.Anaba Ancestor.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Hurloon Minotaur.Power = 2
+? Bot2.Battlefield.Hurloon Minotaur.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Hurloon Minotaur.Power = 2

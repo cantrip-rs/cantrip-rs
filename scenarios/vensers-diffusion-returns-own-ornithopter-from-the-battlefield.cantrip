@@ -1,0 +1,39 @@
+# Venser's Diffusion on Bot1's own Ornithopter, a nonland permanent: it returns to Bot1's hand, not the graveyard (CR 400.3).
+
+[Bot1 Deck]
+Island
+Ornithopter
+Venser's Diffusion
+Island x17
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Venser's Diffusion.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Venser's Diffusion
+Bot1.Hand.Ornithopter.Colors =

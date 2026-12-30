@@ -1,0 +1,47 @@
+# Fell Flagship, "Pirates you control get +1/+0" (no "other"): Arcane Adaptation makes each creature Bot1 controls a Pirate, so the crewed
+# Flagship is a Pirate and 4/3. It hits for 4. On Bot2's turn 4 it is no creature and no Pirate.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Fell Flagship
+Arcane Adaptation
+Hill Giant
+Mox Ruby
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fell Flagship.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Modes(Pirate)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fell Flagship.Activate(Ability: Crew)
+Bot1.Choose(Hill Giant)
+[Bot1.BeginCombat]
+? Bot1.Battlefield.Fell Flagship.Power = 4
+? Bot1.Battlefield.Fell Flagship.Toughness = 3
+Bot1.Attack(Fell Flagship > Bot2)
+Bot2.Choose(Plains)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Fell Flagship.Subtypes = Vehicle
+Bot2.Graveyard = Plains

@@ -1,0 +1,54 @@
+# Slash the Ranks: "all creatures and planeswalkers". Savannah Lions is destroyed; Mox Emerald, an artifact, and the Plains of
+# both players, lands, stay (CR 701.8a).
+
+[Bot1 Deck]
+Slash the Ranks
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Savannah Lions
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Slash the Ranks.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot2.Battlefield = Mox Emerald; Plains
+Bot1.Graveyard = Slash the Ranks; Black Lotus
+Bot1.Battlefield.Count = 2

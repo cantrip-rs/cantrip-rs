@@ -1,0 +1,66 @@
+# Silent Assassin, ruling: used in the end of combat step, after "at end of combat" has come, it destroys the
+# creature at the next end of combat, even on another turn. Bot2's Hill Giant blocks on turn 5 and is named in that
+# turn's end of combat step: it is alive in Bot1's second main phase and gone after Bot2's combat on turn 6 (CR
+# 511.2, 603.7b).
+
+[Bot1 Deck]
+Silent Assassin
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Phyrexian Walker
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Hill Giant
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silent Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Hill Giant.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Hill Giant > Phyrexian Walker)
+[T5 Bot1.EndCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Silent Assassin.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Step = EndCombat
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Hill Giant

@@ -1,0 +1,60 @@
+# Leonardo, Worldly Warrior: "Double strike" (CR 702.4b) deals first-strike and regular combat damage, so a 5/5 unblocked hits for 10.
+# Same turns as the cost scenario but Bot2 has no creature. Leonardo costs {6}{W} with the one Crowd, cast on turn 5 from seven sources,
+# and on turn 7 it attacks an empty board: Bot2 goes from 20 to 10.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Plains
+Crowd of True Believers
+Plains
+Leonardo, Worldly Warrior
+Plains
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Crowd of True Believers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Leonardo, Worldly Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Leonardo, Worldly Warrior > Bot2)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10

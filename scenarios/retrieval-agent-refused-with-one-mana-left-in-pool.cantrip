@@ -1,0 +1,47 @@
+# Retrieval Agent (2/5, {2}: +1/-1). Five Islands pay for two pumps, leaving one mana in the pool with every land tapped.
+# A third {2} cost is refused, so it stays 4/3.
+[Bot1 Deck]
+Island x5
+Retrieval Agent
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Retrieval Agent.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Retrieval Agent.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Retrieval Agent.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Retrieval Agent.Power = 4
+? Bot1.Battlefield.Retrieval Agent.Toughness = 3
+! Bot1.Battlefield.Retrieval Agent.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Retrieval Agent.Power = 4
+Bot1.Battlefield.Retrieval Agent.Toughness = 3

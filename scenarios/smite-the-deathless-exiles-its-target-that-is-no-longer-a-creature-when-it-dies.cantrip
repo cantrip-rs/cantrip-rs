@@ -1,0 +1,61 @@
+# "If that creature would die this turn" is about Smite the Deathless's target, whatever it is by then (CR 700.4, 611.2c).
+# Ensoul Artifact makes Welding Jar a 5/5 creature, which survives Smite the Deathless. Disenchant on the Ensoul makes the Jar
+# a noncreature artifact again, and Crush then destroys it: it is exiled.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ensoul Artifact
+Smite the Deathless
+Disenchant
+Crush
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Ensoul Artifact.Cast(Bot2.Battlefield.Welding Jar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Smite the Deathless.Cast(Bot2.Battlefield.Welding Jar)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Welding Jar.Damage = 3
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Ensoul Artifact)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Crush.Cast(Bot2.Battlefield.Welding Jar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Welding Jar
+Bot2.Graveyard.Count = 0

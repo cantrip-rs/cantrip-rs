@@ -1,0 +1,29 @@
+# Sprouting Renewal costs {2}{G}: with three Islands and no green source, the cast is refused, and the Renewal stays in hand.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Sprouting Renewal
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Sprouting Renewal.Cast(Mana: short)
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Elf Knight Token = (absent)

@@ -1,0 +1,68 @@
+# Ghost Ark, "each artifact creature card in your graveyard gains unearth {3}": Juggernaut has none before the Ark is crewed. Once it is,
+# Grizzly Bears, no artifact, and Black Lotus, no creature, still have none, and Juggernaut's can't be activated with Mox Jet alone. For {3}
+# it returns with haste and attacks with the flying Ark, which Bot2's Phyrexian Walker can't block; it is exiled at the end step.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Mox Ruby
+Mox Pearl
+Buried Alive
+Ghost Ark
+Memnite x2
+Juggernaut
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Juggernaut; Grizzly Bears; Ornithopter)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghost Ark.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Juggernaut.Activate(Ability: Unearth)
+Bot1.Battlefield.Ghost Ark.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Juggernaut.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Graveyard.Grizzly Bears.Activate(Ability: Unearth)
+! Bot1.Graveyard.Black Lotus.Activate(Ability: Unearth)
+Bot1.Graveyard.Juggernaut.Activate(Ability: Unearth)
+? Bot1.Mana =
+[Bot1.BeginCombat]
+Bot1.Attack(Ghost Ark > Bot2; Juggernaut > Bot2)
+! Bot2.Block(Phyrexian Walker > Ghost Ark)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Battlefield.Juggernaut.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Exile = Juggernaut
+Bot1.Graveyard.Count = 5

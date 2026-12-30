@@ -1,0 +1,6 @@
+{
+  "name": "Rhystic Syphon",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Unless target player pays {3}, that player loses 5 life and you gain 5 life."
+}

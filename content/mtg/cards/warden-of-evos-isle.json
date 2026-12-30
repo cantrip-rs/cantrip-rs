@@ -1,0 +1,11 @@
+{
+  "name": "Warden of Evos Isle",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nCreature spells with flying you cast cost {1} less to cast.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Fracturing Gust",
+  "manaCost": "{2}{G/W}{G/W}{G/W}",
+  "type": "Instant",
+  "oracleText": "Destroy all artifacts and enchantments. You gain 2 life for each permanent destroyed this way."
+}

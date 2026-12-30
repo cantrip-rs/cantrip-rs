@@ -1,0 +1,52 @@
+# Yavimaya Sojourner, {7}{G}: Forest, Plains and Island are three basic land types, so it costs {4}{G} and four mana is refused.
+
+[Bot1 Deck]
+Yavimaya Sojourner
+Forest
+Plains
+Island
+Forest
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Hand.Yavimaya Sojourner.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Plains; Island; Forest
+Bot1.Hand = Yavimaya Sojourner; Forest; Forest; Forest; Forest; Forest

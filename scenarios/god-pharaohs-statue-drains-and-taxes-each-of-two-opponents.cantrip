@@ -1,0 +1,39 @@
+# God-Pharaoh's Statue, three players: each opponent loses 1 life at Bot1's end step, and Bot3's spells cost {2} more as Bot2's do: neither can cast Memnite with one Island.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+God-Pharaoh's Statue
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(God-Pharaoh's Statue)
+Bot2.Choose()
+Bot3.Choose()
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+? Bot3.Life = 19
+Bot2.Hand.Island.Play
+! Bot2.Hand.Memnite.Cast(Mana: short)
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+! Bot3.Hand.Memnite.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19

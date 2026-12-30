@@ -1,0 +1,6 @@
+{
+  "name": "Boggart Shenanigans",
+  "manaCost": "{2}{R}",
+  "type": "Kindred Enchantment — Goblin",
+  "oracleText": "Whenever another Goblin you control is put into a graveyard from the battlefield, you may have this enchantment deal 1 damage to target player or planeswalker."
+}

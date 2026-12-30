@@ -42,7 +42,8 @@ pub(crate) fn commit_crime(cx: &mut Cx, player: PlayerId, by: ObjectId, targets:
 /// ward or "whenever this becomes the target" ability triggers once for it. Called as a spell is cast, an ability activated
 /// or put on the stack, a copy put on the stack (CR 707.10) and targets changed or chosen anew (CR 115.7), with that
 /// procedure's targets; an empty slot (`Target::None`) is no target. `item` is the spell or ability on the stack: each event
-/// names it by its stack serial as well as its object, so "that spell or ability" is that very item (CR 702.21a).
+/// names it by its stack serial as well as its object, so "that spell or ability" is that very item (CR 702.21a), and says what
+/// permanent the target was and whose.
 pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Target>, item: &StackItem) {
     let (by, controller, ability, serial) = (item.object, item.controller, item.kind != StackKind::Spell, item.serial);
     // The first few in place, any past them in a list made only when there are that many.
@@ -59,7 +60,11 @@ pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Targ
         } else {
             more.push(target);
         }
-        cx.emit(Event::BecameTarget { target, by, controller, ability, serial });
+        let (types, whose) = match target {
+            Target::Object(id) if cx.s().obj(id).zone.is(ZoneKind::Battlefield) => (cx.chars(id).types, Some(cx.controller(id))),
+            _ => (TypeSet::NONE, None),
+        };
+        cx.emit(Event::BecameTarget { target, by, controller, ability, serial, types, whose });
     }
 }
 
@@ -430,6 +435,37 @@ fn entry_judged(cx: &mut Cx, mut entering: Entering, proposed: ZoneChange) -> (O
     (Some(entering).filter(|e| change.to.is(ZoneKind::Battlefield) && e.instead.is_none()), change)
 }
 
+/// The replacements of a move no entry was prepared for, of `moves`, all made at one time: what it enters as, where one has it enter
+/// the battlefield instead of going where it was to (Obstinate Baloth, in place of its discard), and the change left.
+fn move_judged(cx: &mut Cx, proposed: ZoneChange, moves: &[Moving]) -> (Option<Entering>, ZoneChange) {
+    match replace::zone_change_or_entry(cx, proposed) {
+        (change, Some(applied)) => entry_in_place(cx, change, applied, moves),
+        (change, None) => (None, change),
+    }
+}
+
+/// The entry an effect made of a move to elsewhere, `applied` the effects that have had their opportunity (CR 614.5): from then on
+/// it is a permanent entering (CR 614.12, 616.1f), so it is prepared as any is - under whose control, as a copy (CR 616.1b-c), its
+/// own "as this enters" - and every effect that modifies how it enters applies.
+fn entry_in_place(cx: &mut Cx, change: ZoneChange, applied: Vec<replace::Applied>, moves: &[Moving]) -> (Option<Entering>, ZoneChange) {
+    let mut entering = Entering { tapped: change.tapped, ..Entering::new(change.object, change.controller) };
+    let outer = std::mem::replace(&mut cx.lineage, applied);
+    // What modifies how it enters can't choose what moves with it (CR 614.13a).
+    let listed = cx.s().moving_together.borrow().len();
+    cx.s().moving_together.borrow_mut().extend(moves.iter().map(|m| m.id));
+    // A run a question stops is redone with its answer.
+    let _ = prepare_entry(cx, &mut entering);
+    cx.s().moving_together.borrow_mut().truncate(listed);
+    let judged = if entry_forbidden(cx, &entering) {
+        cx.record(Event::EntryAttemptFailed { entering: change.object });
+        (None, ZoneChange { replaced: true, ..change })
+    } else {
+        entry_judged(cx, entering, ZoneChange { controller: entering.controller, tapped: entering.tapped, ..change })
+    };
+    cx.lineage = outer;
+    judged
+}
+
 /// Begins the working out of permanents that enter at one time: where they are `several`, what each one's devour ability sacrifices
 /// waits until all of them have chosen ("all creatures devoured this way are sacrificed at the same time", Mycoloth's ruling,
 /// 2008-10-01), on its way meanwhile, so that nothing else can choose it (`moves_already`). What an outer event had waiting is
@@ -467,7 +503,10 @@ fn judge_moves(cx: &mut Cx, moves: &[Moving], reason: ZoneReason, judged: &mut V
                 let (entering, change) = entry_judged(cx, e, proposed);
                 Judged { id: m.id, entering, change: Some(change) }
             }
-            None => Judged { id: m.id, entering: None, change: Some(replace::zone_change(cx, proposed)) },
+            None => {
+                let (entering, change) = move_judged(cx, proposed, moves);
+                Judged { id: m.id, entering, change: Some(change) }
+            }
         });
     }
 }
@@ -547,6 +586,7 @@ fn move_together_entering_moves(
         let o = cx.s().obj(m.id);
         o.commander && o.owner != o.controller
     }) && moves.iter().all(|m| m.entering.is_none());
+    let mut entries_in_place = Vec::new();
     let mut mixed = if with.changes.is_empty() && !another_owns { None } else {
         let mut proposals: Vec<Proposal> = moves.iter().map(|m| {
             Proposal::ZoneChange(moving_proposal(cx, *m, m.reason.unwrap_or(reason)).1)
@@ -575,7 +615,7 @@ fn move_together_entering_moves(
                 }));
             }
         }
-        let replacements_possible = replace::mixed_life_and_zone(cx, &mut proposals, &dependencies, &applied);
+        let replacements_possible = replace::mixed_life_and_zone(cx, &mut proposals, &dependencies, &applied, &mut entries_in_place);
         Some((proposals, component_indices, replacements_possible))
     };
     // A player may have conceded at a question of it, and what is theirs left with them (CR 800.4a). The look-back view of the
@@ -597,7 +637,7 @@ fn move_together_entering_moves(
     // Each is asked about in its controller's turn (CR 101.4, 616.1): whose it is, or whom it enters under.
     let mover = |cx: &Cx, m: &Moving| m.entering.map_or_else(|| cx.s().obj(m.id).controller, |e| e.controller);
     let order = if mixed.is_some() { None } else { replace::in_turn_order(cx, moves.iter().map(|m| mover(cx, m))) };
-    let outer_devouring = devours_begin(cx, moves.iter().filter(|m| m.entering.is_some()).count() > 1);
+    let outer_devouring = devours_begin(cx, moves.len() > 1);
     for n in 0..moves.len() {
         let move_index = order.as_ref().map_or(n, |order| order[n]);
         let selected = moves[move_index];
@@ -624,9 +664,15 @@ fn move_together_entering_moves(
         // components' are judged together (CR 731.3d-e, `replace::mixed_life_and_zone`).
         let mut cards_judged = None;
         let change = if let Some((proposals, _, _)) = mixed.as_mut() {
-            match proposals[move_index] {
-                Proposal::ZoneChange(z) => z,
-                _ => unreachable!("mixed move proposal remains a zone change"),
+            let Proposal::ZoneChange(z) = proposals[move_index] else { unreachable!("mixed move proposal remains a zone change") };
+            match entries_in_place.iter().position(|&(at, _)| at == move_index) {
+                Some(at) => {
+                    let (_, applied) = entries_in_place.swap_remove(at);
+                    let (entering, change) = entry_in_place(cx, z, applied, moves);
+                    m.entering = entering;
+                    change
+                }
+                None => z,
             }
         } else if let Some(&Judged { entering, change: Some(change), .. }) = judged {
             m.entering = entering;
@@ -643,12 +689,16 @@ fn move_together_entering_moves(
                     && crate::merge::components(cx, m.id).is_some_and(|all| all.iter().any(|c| !c.token)) =>
                 {
                     let mut pair = [Proposal::ZoneChange(proposed), Proposal::ZoneChange(ZoneChange { is_card: true, ..proposed })];
-                    replace::mixed_life_and_zone(cx, &mut pair, &[(1, 0)], &[]);
+                    replace::mixed_life_and_zone(cx, &mut pair, &[(1, 0)], &[], &mut Vec::new());
                     let [Proposal::ZoneChange(change), Proposal::ZoneChange(cards)] = pair else { unreachable!("move proposals") };
                     cards_judged = Some(cards);
                     change
                 }
-                None => replace::zone_change(cx, proposed),
+                None => {
+                    let (entering, change) = move_judged(cx, proposed, moves);
+                    m.entering = entering;
+                    change
+                }
             }
         };
         // If an entry attempt is stopped without a move, close that attempt in the history. The same old object can
@@ -699,11 +749,9 @@ fn move_together_entering_moves(
         // created, reads once it is gone.
         let last_known = if from.is(ZoneKind::Battlefield) { departure_known_of(cx, m.id) } else { last_known_of(cx, m.id) };
         let turn = cx.s().turn.number;
-        // A permanent is what its entry makes it (`arrive`). A discarded card a replacement puts onto the battlefield instead had no
-        // entry prepared, nothing being about to enter: it has what its card's intrinsic ability gives (`Origin::Intrinsic` is
-        // an entry's).
+        // A permanent is what its entry makes it (`arrive`).
         let entry = to.is(ZoneKind::Battlefield).then(|| {
-            let entry = m.entering.unwrap_or_else(|| unprepared_entry(cx, m.id, change.controller));
+            let entry = m.entering.unwrap_or_else(|| Entering::new(m.id, change.controller));
             as_replaced(cx, entry, &change)
         });
         let mut new = Obj::new(old.card, old.owner, to);
@@ -2103,11 +2151,14 @@ enum CopyEntry {
     Own(Enters),
     /// Another permanent's static ability (`CardDef::enter_as_copy_rules`), and what it has it enter as a copy of.
     Rule(crate::static_rules::CopyEntryRule, ObjectId),
+    /// A resolved spell's or ability's "the next time" (`EffectKind::NextEnterAsCopies`), and what it has it enter as a copy of.
+    Next(cantrip_state::ContinuousEffect, CardId, ObjectId),
 }
 
 /// CR 616.1c, 616.1f: the replacements that have it enter as a copy apply first, one after another, until none is left: that of
-/// the text it would have, and those of other permanents' static abilities ("Creatures you control enter as a copy of this
-/// creature": Essence of the Wild), its controller choosing which is next while there are several (CR 616.1, `next_copy_entry`).
+/// the text it would have, those of other permanents' static abilities ("Creatures you control enter as a copy of this
+/// creature": Essence of the Wild), and those a resolved spell or ability made for the next entry (Mystic Reflection), its controller
+/// choosing which is next while there are several (CR 616.1, `next_copy_entry`).
 ///
 /// The text's own is its face's (Clone's, `CardDef::enters_as_copy`), the face that would be up as nothing has turned it over
 /// yet, or its copy's, where it is made as one (a token copy of a Clone) - and then that of what it has become a copy of (CR
@@ -2116,7 +2167,7 @@ enum CopyEntry {
 /// already copied: what has had its one opportunity (CR 614.5) is gone with the text it was part of. One that makes no copy -
 /// declined, with nothing to copy, or not a copy effect at all (Primal Clay's) - has had it, and its text is still there.
 ///
-/// A static ability's applies once (CR 614.5), and only where it does to the permanent as it then would exist: a Clever
+/// A static ability's or a resolved effect's applies once (CR 614.5), and only where it does to the permanent as it then would exist: a Clever
 /// Impersonator that already enters as a copy of an artifact is no creature entering.
 ///
 /// False once a static ability keeps it from entering as what it has become (`entry_forbidden`): nothing more modifies its entry
@@ -2124,12 +2175,27 @@ enum CopyEntry {
 fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<bool> {
     let face = cx.cards().face(cx.s().obj(entering.object).card, entering.transformed);
     let rules = crate::static_rules::copy_entry_possible(cx);
+    let next = cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::NextEnterAsCopies { .. }));
     let mut applied: Vec<crate::static_rules::CopyEntryRule> = Vec::new();
+    // What an attempt that came to nothing noted of it is no part of this one.
+    let object = entering.object;
+    cx.g.next_copies.retain(|&(id, _)| id != object);
     let mut own_had_its_turn = false;
     loop {
         let own = cx.cards().get(entering_card(cx, entering)).enters_as_copy.filter(|_| !own_had_its_turn);
         let own = own.filter(|_| !lost_as_it_enters(cx, entering, may_lose)).map(CopyEntry::Own);
         let mut found: Vec<CopyEntry> = own.into_iter().collect();
+        if next {
+            let would = as_it_would_exist(cx, entering).chars;
+            if would.is(CardType::Creature) || would.is(CardType::Planeswalker) {
+                found.extend(cx.s().effects.iter().filter_map(|e| match e.kind {
+                    EffectKind::NextEnterAsCopies { card, original } if !cx.g.next_copies.contains(&(object, e.timestamp)) => {
+                        Some(CopyEntry::Next(*e, card, original))
+                    }
+                    _ => None,
+                }));
+            }
+        }
         if rules {
             let would = as_it_would_exist(cx, entering);
             let outer = cx.entering.replace(would);
@@ -2154,6 +2220,11 @@ fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<bo
                 own_had_its_turn = false;
                 entering.enter_as_copy_of(original, cantrip_api::Query::copiable_values(&*cx, original), CopyAlso::NONE);
             }
+            CopyEntry::Next(effect, _, original) => {
+                cx.g.next_copies.push((object, effect.timestamp));
+                own_had_its_turn = false;
+                entering.enter_as_copy_of(original, cantrip_api::Query::copiable_values(&*cx, original), CopyAlso::NONE);
+            }
         }
         // The abilities it gained by the copy effect have the X they define, or 0 (CR 107.3j, an exception to 107.3i): not the X its
         // spell was cast with. Its copy effect's own X has been read by now (Altered Ego's counters, `CopyAlso::counters`).
@@ -2169,11 +2240,11 @@ fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<bo
 }
 
 /// The one of `found` applied next: its controller chooses where there are several (CR 616.1, 616.1c). Those of static abilities
-/// that give the same copiable values are one choice, as each does the same whichever of them comes first.
+/// and resolved effects that give the same copiable values are one choice, as each does the same whichever of them comes first.
 fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<Option<CopyEntry>> {
     let values = |entry: &CopyEntry| match *entry {
         CopyEntry::Own(_) => None,
-        CopyEntry::Rule(_, original) => Some(cantrip_api::Query::copiable_values(&*cx, original)),
+        CopyEntry::Rule(_, original) | CopyEntry::Next(_, _, original) => Some(cantrip_api::Query::copiable_values(&*cx, original)),
     };
     let mut offered: Vec<CopyEntry> = Vec::with_capacity(found.len());
     for entry in found {
@@ -2188,10 +2259,30 @@ fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<O
     let of = |entry: &CopyEntry| match *entry {
         CopyEntry::Own(_) => (entering.object, entering_card(cx, entering)),
         CopyEntry::Rule(rule, _) => (rule.source, rule.card),
+        CopyEntry::Next(effect, card, _) => (effect.source, card),
     };
     let texts: Vec<(ObjectId, CardId, &'static str)> =
         offered.iter().map(of).map(|(id, card)| (id, card, replace::enters_hint(cx.cards().get(card)))).collect();
-    let words: Vec<Words> = texts.iter().map(|&(id, _, _)| cantrip_api::Query::words(&*cx, id)).collect();
+    // Two of the same card differ in the creature chosen for each (Mystic Reflection): the choice says which.
+    let hints = offered
+        .iter()
+        .zip(&texts)
+        .map(|(entry, &(_, _, hint))| match *entry {
+            CopyEntry::Next(_, _, original) => match cx.chars(original).name {
+                "" => format!("{hint} (Chosen: a creature with no name)").into(),
+                name => format!("{hint} (Chosen: {name})").into(),
+            },
+            _ => hint.into(),
+        })
+        .collect();
+    // A resolved effect's are those it was made with (CR 611.2c).
+    let words: Vec<Words> = offered
+        .iter()
+        .map(|entry| match entry {
+            CopyEntry::Next(effect, ..) => effect.words,
+            _ => cantrip_api::Query::words(&*cx, of(entry).0),
+        })
+        .collect();
     let hint_words: Vec<Option<(CardId, Words)>> = if words.iter().any(|w| !w.is_printed()) {
         texts.iter().zip(&words).map(|(&(_, card, _), &w)| (!w.is_printed()).then_some((card, w))).collect()
     } else {
@@ -2201,7 +2292,7 @@ fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<O
         subject: Some(entering.object),
         life: None,
         sources: texts.iter().map(|&(id, _, _)| id).collect(),
-        hints: texts.iter().map(|&(_, _, hint)| hint.into()).collect(),
+        hints,
         hint_words,
         damage: None,
         turn: false, part: None,
@@ -2235,6 +2326,21 @@ fn in_entry_text(cx: &mut Cx, entering: &mut Entering, replacement: Enters) -> R
     }
     let words = cantrip_api::words_for_entry(cx.cards(), cx.s(), entering);
     Ok(cx.as_ability(entering.object, words, |cx| replacement(cx, entering))?)
+}
+
+/// The lasting "the next time ... enter as copies" effects that applied to `object`'s entry (`Game::next_copies`) are used up as it
+/// arrives (CR 611.2c, 614.5): all that enter with it have been worked out by then, before any of them arrived. The entry is the
+/// event that settles the game after them. An arrival only judged (`Arrival::Judged`) uses up nothing: the note has to last until its
+/// entry is worked out.
+fn next_copies_used(cx: &mut Cx, object: ObjectId) {
+    if cx.g.next_copies.is_empty() {
+        return;
+    }
+    let (used, left): (Vec<_>, Vec<_>) = std::mem::take(&mut cx.g.next_copies).into_iter().partition(|&(id, _)| id == object);
+    cx.g.next_copies = left;
+    if !used.is_empty() {
+        cx.st().effects_retain(|e| !matches!(e.kind, EffectKind::NextEnterAsCopies { .. }) || !used.iter().any(|&(_, t)| t == e.timestamp));
+    }
 }
 
 /// Applies a copy replacement to the entry (CR 616.1c, `CardDef::enters_as_copy`), noting the counters it gives it
@@ -2625,13 +2731,6 @@ fn entry_replacements(cx: &mut Cx, entering: &mut Entering, proposed: ZoneChange
     ordered_entry(cx, entering, proposed)
 }
 
-/// How `id` enters where no entry was prepared, a replacement effect having put it onto the battlefield in place of its discard:
-/// with what its card's intrinsic ability gives it.
-fn unprepared_entry(cx: &Cx, id: ObjectId, controller: PlayerId) -> Entering {
-    let entering = Entering::new(id, controller);
-    Entering { counters: counters::intrinsic(cx.card(entering_card(cx, &entering)), None, None, None), ..entering }
-}
-
 /// `entry_replacements` where more than one effect could apply: each judged on the permanent as it would exist with the ones
 /// before it, from the start, whatever its own replacements make of it (CR 614.12).
 fn ordered_entry(cx: &mut Cx, entering: &mut Entering, proposed: ZoneChange) -> ZoneChange {
@@ -2848,6 +2947,9 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     } = entering;
     #[cfg(test)]
     one_arrival_tests::judge_beforehand(cx, entering, arrival);
+    if arrival != Arrival::Judged {
+        next_copies_used(cx, object);
+    }
     let was = cx.s().obj(object).clone();
     let spell = cantrip_api::enters_as_spell(cx.s(), object);
     let mut new = Obj::new(was.card, was.owner, Zone::BATTLEFIELD);
@@ -3252,8 +3354,8 @@ pub(crate) fn judged_entry_forbidden(cx: &Cx, object: ObjectId) -> bool {
 /// replacement of a zone change.
 ///
 /// One that isn't judged yet, as nothing could make it other than the object it is where it is (`may_differ_there`), is from the
-/// moment a replacement adds a subtype to it: as `enters_as`, how it was about to enter, or for a move no entry was prepared for
-/// `unprepared_entry`. What put it in `cx.entering` first is left to the caller to take back (`replace::zone_change_of`).
+/// moment a replacement adds a subtype to it: as `enters_as`, how it was about to enter. What put it in `cx.entering` first is left to the
+/// caller to take back (`replace::zone_change_of`).
 pub(crate) fn rejudge_entering(cx: &mut Cx, change: &ZoneChange, enters_as: Option<&Entering>) {
     let arrives = change.to.is(ZoneKind::Battlefield);
     let (as_judged, given) = match cx.entering.as_ref().filter(|w| w.object == change.object) {
@@ -3262,11 +3364,10 @@ pub(crate) fn rejudge_entering(cx: &mut Cx, change: &ZoneChange, enters_as: Opti
             return;
         }
         Some(would) => (would.entering, would.given),
-        None if arrives && !change.subtypes.is_empty() => {
-            let before = enters_as.copied().unwrap_or_else(|| unprepared_entry(cx, change.object, change.controller));
-            (before, [0; CounterKind::COUNT])
-        }
-        None => return,
+        None => match enters_as {
+            Some(&before) if arrives && !change.subtypes.is_empty() => (before, [0; CounterKind::COUNT]),
+            _ => return,
+        },
     };
     if change.controller != as_judged.controller || change.tapped != as_judged.tapped || change.subtypes != as_judged.subtypes || change.counters != given {
         let mut entering = Entering { controller: change.controller, tapped: change.tapped, subtypes: change.subtypes, ..as_judged };
@@ -4446,6 +4547,8 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         protection_corrupted: c.protection_corrupted,
         ring_bearer: c.ring_bearer,
         protection_ring_bearers: c.protection_ring_bearers,
+        protection_spells: c.protection_spells,
+        protection_cast_this_turn: c.protection_cast_this_turn,
         protection_everything: c.protection_everything,
         hexproof_from: c.hexproof_from,
         must_attack: c.must_attack,
@@ -6233,13 +6336,13 @@ fn discarded_events(cx: &Cx, moves: &[Moving], seen: &[ObjectId]) -> Vec<Event> 
 /// Mills (CR 701.17): the top cards together, top first, so the second card milled ends up above the first unless their
 /// owner arranges them otherwise (CR 404.3, `arrange_graveyards`).
 pub fn mill(cx: &mut Cx, player: PlayerId, count: u32) -> Vec<ObjectId> {
-    mill_together(cx, &[(player, count)])
+    mill_together(cx, &[(player, count)]).cards
 }
 
 /// Mills as `mill` does, with the number the instruction became once the effects that change it applied (CR 614.1a).
 pub fn mill_result(cx: &mut Cx, player: PlayerId, count: u32) -> MillResult {
     let count = replace::mill_count(cx, player, count);
-    MillResult { cards: mill_counted(cx, &[(player, count)]), count }
+    mill_counted(cx, &[(player, count)])
 }
 
 /// Several players mill at once (CR 701.17, 101.4): "each player mills", "any number of target players each mill". Every
@@ -6248,7 +6351,7 @@ pub fn mill_result(cx: &mut Cx, player: PlayerId, count: u32) -> MillResult {
 /// player's cards are their library's top cards, top first. The effects that change how many a player mills apply to
 /// each player's number first (CR 614.1a, `replace::mill_count`), in turn order and every number before any card moves; a player mills as
 /// many as their library holds (CR 701.17b).
-pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
+pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> MillResult {
     let order = replace::in_turn_order(cx, mills.iter().map(|m| m.0));
     let mut counts = mills.to_vec();
     cx.at_once(|cx| {
@@ -6260,18 +6363,19 @@ pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
     mill_counted(cx, &counts)
 }
 
-/// The mill itself, each number already replaced: the cards that went to a public zone, where a milled card is found (CR
-/// 701.17c, 400.2): a graveyard, or where replacement effects sent them instead - exile, the command zone (CR 903.9b).
-fn mill_counted(cx: &mut Cx, counts: &[(PlayerId, u32)]) -> Vec<ObjectId> {
+/// The mill itself, each number already replaced: every card milled, wherever replacement effects sent it - replacing where it goes
+/// doesn't stop it from being milled (the owner's ruling, 2026-12-29) - and those of them that what does something with a milled card
+/// finds, in a public zone (CR 701.17c, 400.2): a graveyard, or where replacement effects sent them instead: exile, the command zone
+/// (CR 903.9b).
+fn mill_counted(cx: &mut Cx, counts: &[(PlayerId, u32)]) -> MillResult {
     let mut moves: Vec<Moving> = Vec::new();
     for &(player, count) in counts {
         // The top cards, a token there being none (CR 108.2b).
         moves.extend(cx.s().library_cards(player).take(count as usize).map(|c| Moving::to(c, Zone::graveyard(player))));
     }
-    move_together(cx, &moves, ZoneReason::Mill)
-        .into_iter()
-        .filter(|&n| !cx.s().obj(n).zone.kind().is_hidden())
-        .collect()
+    let milled = move_together(cx, &moves, ZoneReason::Mill);
+    let cards = milled.iter().copied().filter(|&n| !cx.s().obj(n).zone.kind().is_hidden()).collect();
+    MillResult { milled, cards, count: counts.iter().map(|&(_, count)| count).sum() }
 }
 
 /// Deals damage (CR 120): marked on a creature, removed as loyalty from a planeswalker, lost as life by a player.
@@ -6981,7 +7085,9 @@ pub(crate) fn protection_prevents(cx: &Cx, source: ObjectId, target: Target, com
                 return None;
             }
             let (source_chars, mana_value) = read();
-            if !target_chars.protected_from_by(&source_chars, || mana_value, cx.controller(source)) {
+            if !target_chars.protected_from_by(&source_chars, || mana_value, cx.controller(source))
+                && !layers::cast_this_turn_barred(&target_chars, cx.s(), || cx.history(), source)
+            {
                 return None;
             }
             id
@@ -7003,7 +7109,11 @@ pub(crate) fn protections_prevent(cx: &Cx, source: ObjectId, target: Target, com
         Target::Player(p) => layers::player_protections(cx.cards(), cx.s(), &cx.g.log, p, cx.controller(source), &chars, mana_value),
         Target::Object(id) => {
             let protected = layers::chars(cx.cards(), cx.s(), &cx.g.log, id);
-            protected.protections_from(&chars, mana_value, cx.controller(source)).into_iter().map(|quality| (id, quality)).collect()
+            let mut qualities = protected.protections_from(&chars, mana_value, cx.controller(source));
+            if layers::cast_this_turn_barred(&protected, cx.s(), || cx.history(), source) {
+                qualities.push(ProtectionQuality::CastThisTurn);
+            }
+            qualities.into_iter().map(|quality| (id, quality)).collect()
         }
         _ => Vec::new(),
     }
@@ -8616,7 +8726,7 @@ fn source_interval_begins(cx: &Cx, e: &cantrip_state::ContinuousEffect) -> bool 
             Event::Tapped { permanent, .. } if permanent == e.source && tapped && record.serial >= tapped_since => Some(true),
             Event::ControlChanged { permanent, controller, .. } if permanent == e.source && controlled => Some(controller == e.controller),
             Event::PhasedOut { permanent, .. } if permanent == e.source && (controlled || record.serial >= tapped_since) => Some(false),
-            Event::PhasedIn { permanent } if permanent == e.source && (controlled || record.serial >= tapped_since) => Some(true),
+            Event::PhasedIn { permanent, .. } if permanent == e.source && (controlled || record.serial >= tapped_since) => Some(true),
             Event::ZoneChange { old, from, .. } if old == e.source && from.is(ZoneKind::Battlefield) => Some(false),
             _ => None,
         };

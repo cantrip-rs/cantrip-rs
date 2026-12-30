@@ -1,0 +1,6 @@
+{
+  "name": "Fractal Summoning",
+  "manaCost": "{X}{G/U}{G/U}",
+  "type": "Sorcery — Lesson",
+  "oracleText": "Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it."
+}

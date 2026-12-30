@@ -1,0 +1,49 @@
+# Aethersphere Harvester (cost 3, 3/5 flying, Crew 1; "When this Vehicle enters, you get {E}{E}"; "Pay {E}: This Vehicle gains lifelink
+# until end of turn"): it enters on turn 1 with two energy. On turn 3 Juggernaut crews it, Bot1 pays one energy for lifelink, and the
+# Harvester hits Bot2 for 3 unblocked: Bot2 goes from 20 to 17 and Bot1 gains 3 from 20 to 23. One energy is left over.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Aethersphere Harvester
+Juggernaut
+Mox Emerald
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aethersphere Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Aethersphere Harvester.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+Bot1.Battlefield.Aethersphere Harvester.Activate(Ability: Pay)
+[Bot1.BeginCombat]
+Bot1.Attack(Aethersphere Harvester > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 23
+Bot1.Energy = 1

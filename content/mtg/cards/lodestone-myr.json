@@ -1,0 +1,11 @@
+{
+  "name": "Lodestone Myr",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Myr",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nTap an untapped artifact you control: This creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

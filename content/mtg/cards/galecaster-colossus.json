@@ -1,0 +1,8 @@
+{
+  "name": "Galecaster Colossus",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Giant Wizard",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Tap an untapped Wizard you control: Return target nonland permanent you don't control to its owner's hand."
+}

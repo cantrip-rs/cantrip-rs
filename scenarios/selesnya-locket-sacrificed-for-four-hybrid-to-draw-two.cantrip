@@ -1,0 +1,52 @@
+# Selesnya Locket's draw ability costs {G/W}{G/W}{G/W}{G/W}, {T}, and a sacrifice. On turn five four green or white sources (two Moxen,
+# Plains and Forest) pay the four hybrid symbols; the Locket is sacrificed and Bot1 draws two Islands from the top of the library.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Selesnya Locket
+Plains
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Selesnya Locket.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {W}{W}{G}{G}
+Bot1.Battlefield.Selesnya Locket.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Selesnya Locket
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Ruby; Plains
+Bot1.Hand.Count = 5

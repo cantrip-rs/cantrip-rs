@@ -106,11 +106,15 @@ impl DamageResult {
 
 pub use cantrip_state::{CostOrigin, CostPart};
 
-/// A player's mill (CR 701.17) as it was carried out: `cards` are the new objects `Game::mill` returns, and `count` is the
+/// A player's mill (CR 701.17) as it was carried out: `milled` are the new objects of every card milled, also one a replacement effect
+/// put into a hidden zone instead, as revealing Darksteel Colossus and shuffling it into its library does (the owner's ruling,
+/// 2026-12-29) - what "for each card milled this way" and "if a card was milled this way" count and judge. `cards` are those of them in
+/// a public zone, which `Game::mill` returns: what does something with a milled card finds it only there (CR 701.17c). `count` is the
 /// number the instruction became once the effects that change it applied (CR 614.1a, 614.6: The Water Crystal's "that
 /// many cards plus four instead"), which the library may not have held all of (CR 701.17b). "When you do" reads both.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MillResult {
+    pub milled: Vec<ObjectId>,
     pub cards: Vec<ObjectId>,
     pub count: u32,
 }
@@ -235,7 +239,10 @@ pub enum Event {
     /// `serial` is that spell's or ability's own stack item (`StackItem::serial`), what `Target::Ability` names an ability by:
     /// "that spell or ability" (ward, CR 702.21a) is that very item, whatever else of the same source is on the stack and
     /// wherever it is - one whose target was changed (CR 115.7) is often not the top one.
-    BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool, serial: u32 },
+    /// `types` are the card types of the permanent it targets as it became the target, and `whose` that permanent's controller:
+    /// "an ability that targets a creature you control" is asked of them of a targeting past, whatever the permanent is, and
+    /// wherever it is, since (Professor Hojo). A target that is no permanent has no types and is nobody's.
+    BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool, serial: u32, types: TypeSet, whose: Option<PlayerId> },
     /// An object moved between zones. A token's creation comes from no zone (`Zone::GONE`).
     ///
     /// `part`: `new` is one of the merged permanent `old`'s components other than its topmost, put into `to` as `old` left the
@@ -334,7 +341,9 @@ pub enum Event {
     /// `types` are the card types of the permanent it is an ability of, as its activation began and before its costs were paid (CR
     /// 602.2a, 113.7a), and none where the source is not on the battlefield: "an ability of an artifact" asks an activation past of
     /// them (Tezzeret, Betrayer of Flesh).
-    AbilityActivated { source: ObjectId, ability: AbilityRef, player: PlayerId, by: Grant, types: TypeSet },
+    /// `serial` is the ability's stack item, 0 for a mana ability, which has none (CR 605.3b): the `BecameTarget` records before
+    /// this one with the same serial are the targets it was activated with, those after it targets it was given since (CR 115.7).
+    AbilityActivated { source: ObjectId, ability: AbilityRef, player: PlayerId, by: Grant, types: TypeSet, serial: u32 },
     /// Which instance of an ability (CR 113.2c) the record just before this one names, where it is not the source's own text
     /// (`AbilityAcquisition::OWN`): the ability activated (`AbilityActivated`, captured before its costs were paid), the one
     /// that resolved (`Resolved`), whose modes were chosen (`ModesChosen`), that let its controller do something (`Done`),
@@ -437,9 +446,10 @@ pub enum Event {
     /// `creature` crewed `vehicle` (CR 702.122b-c): it was tapped to pay the cost of the Vehicle's crew ability (not saddle's, nor
     /// any other cost that taps creatures). Emitted for each creature tapped, after the cost's taps (announced together), as the
     /// ability is activated, so "whenever [this creature] crews a Vehicle" triggers once the activation is complete (Canyon
-    /// Vaulter). It names the creature and copies nothing out of it: what it is now, or was as it last existed, is its row
-    /// (CR 608.2h). "Creatures that crewed it this turn" asks `History::crewed`.
-    Crewed { creature: ObjectId, vehicle: ObjectId },
+    /// Vaulter). `known` is the last-known row that keeps the creature's characteristics as it was tapped, as `Attacks::known` does for an
+    /// attacker: "if an Assassin crewed it this turn" asks what it was then (Adrestia's ruling). "Creatures that crewed it this turn"
+    /// asks `History::crewed`, and `History::crewers` with what each was.
+    Crewed { creature: ObjectId, vehicle: ObjectId, known: u32 },
     /// `creature` saddled `mount` (CR 702.171c): it was tapped to pay the cost of the permanent's saddle ability, the saddle
     /// counterpart of `Crewed`, emitted the same way (Canyon Vaulter). "Creatures that saddled it this turn" asks `History::saddled` (Giant Beaver).
     Saddled { creature: ObjectId, mount: ObjectId },
@@ -542,7 +552,8 @@ pub enum Event {
     /// `controller`'s control. No zone change (CR 702.26d): the same object, which nothing sees until it phases in.
     PhasedOut { permanent: ObjectId, controller: PlayerId, indirect: bool },
     /// A phased-out permanent phased in (CR 702.26c): the same object, which no "enters" ability sees enter (CR 702.26d).
-    PhasedIn { permanent: ObjectId },
+    /// `together`: in one event with the `PhasedIn` before it in the history, as `Attached` says it.
+    PhasedIn { permanent: ObjectId, together: bool },
     StepBegan { step: Step },
     /// `amount` counters of `kind` were put on a permanent (CR 122.6), as many as the replacement effects left (CR 614.1a),
     /// or it entered with them. `total` is how many of that kind it has once they are on it, so "when the fourth plan
@@ -1191,7 +1202,7 @@ impl Event {
             | Event::Entered { permanent, .. }
             | Event::TurnedFaceUp { permanent, .. }
             | Event::PhasedOut { permanent, .. }
-            | Event::PhasedIn { permanent }
+            | Event::PhasedIn { permanent, .. }
             | Event::ControlChanged { permanent, .. }
             | Event::DoorUnlocked { permanent, .. }
             | Event::BecameSaddled { permanent }
@@ -1206,7 +1217,7 @@ impl Event {
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
             Event::Fought { creature, other } => creature == object || other == object,
             Event::CumulativeUpkeep { permanent, .. } | Event::EchoPaid { permanent, .. } => permanent == object,
-            Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
+            Event::Crewed { creature, vehicle, .. } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
             Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
         }

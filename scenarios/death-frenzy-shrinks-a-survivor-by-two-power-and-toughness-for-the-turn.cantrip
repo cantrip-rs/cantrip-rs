@@ -1,0 +1,52 @@
+# Death Frenzy (CR 611.2c): on turn 9 Bot1's Centaur Courser (3/3) survives the -2/-2 as a 1/1 until end of turn, so it attacks Bot2 for 1
+# (20 -> 19) and Bot1 stays at 20, since nothing dies. Bot1 pays {3}{B}{G} from five lands: Forest (G), Swamp (B) and three Islands. The
+# Courser was cast on turn 1 with Black Lotus (GGG).
+
+[Bot1 Deck]
+Forest
+Swamp
+Black Lotus
+Centaur Courser
+Death Frenzy
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Death Frenzy.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Centaur Courser > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19

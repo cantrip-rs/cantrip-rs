@@ -1,0 +1,53 @@
+# Light the Way mode one: "target creature or Vehicle" takes a Vehicle that is not a creature (CR 301.7). Smuggler's Copter gets the
+# +1/+1 counter; Bot2's Gleemox, an artifact that is neither, is refused. Then the same mode is used on an opponent's creature.
+
+[Bot1 Deck]
+Gleemox x4
+Smuggler's Copter
+Light the Way
+Light the Way
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Light the Way.Cast
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Gleemox)
+Bot1.Target(Bot1.Battlefield.Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Light the Way.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Toughness = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1

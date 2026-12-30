@@ -1,0 +1,60 @@
+# Artificial Evolution turns Zurgo and Ojutai's "Dragon" into Bear, in its ability and its type line: it and Dragon Whelp deal
+# combat damage together, and only Zurgo, now a Bear, is one of those Bears that may return to hand, not the Dragon.
+# The library holds two cards: both are looked at, one goes to hand and the other to the bottom
+# (CR 612.1, 612.2, 603.2c).
+
+[Bot1 Deck]
+Zurgo and Ojutai
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Artificial Evolution
+Dragon Whelp
+Island x4
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zurgo and Ojutai.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Zurgo and Ojutai)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Bear)
+Bot1.Attack(Zurgo and Ojutai > Bot2; Dragon Whelp > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island#1 | Island#2)
+! Bot1.Choose(Dragon Whelp)
+Bot1.Choose(Zurgo and Ojutai)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Zurgo and Ojutai = (absent)
+Bot1.Battlefield.Dragon Whelp.Power = 2
+Bot2.Life = 14

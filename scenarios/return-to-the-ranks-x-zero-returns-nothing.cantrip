@@ -1,0 +1,34 @@
+# Return to the Ranks for X = 0 costs {W}{W} and has no target: the Memnite in the graveyard stays there.
+
+[Bot1 Deck]
+Black Lotus
+Ashnod's Altar
+Memnite
+Mox Pearl x2
+Return to the Ranks
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Return to the Ranks.Cast(X: 0)
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Return to the Ranks; Memnite; Black Lotus
+Bot1.Battlefield.Memnite = (absent)

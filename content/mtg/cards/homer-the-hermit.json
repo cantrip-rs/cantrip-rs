@@ -1,0 +1,8 @@
+{
+  "name": "Homer, the Hermit",
+  "manaCost": "{B}{G}{U}",
+  "type": "Legendary Creature — Crab Druid",
+  "power": 0,
+  "toughness": 9,
+  "oracleText": "Landfall — Whenever a land you control enters, any number of target players each mill X cards, where X is twice the number of Crabs, Lobsters, Nautiluses, Starfish, and/or Trilobites you control."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Hydrolash",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Attacking creatures get -2/-0 until end of turn.\nDraw a card."
+}

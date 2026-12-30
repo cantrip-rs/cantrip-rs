@@ -1,0 +1,57 @@
+# Kasla, the Broken Halo: her own cast draws nothing ("another spell"). On turn 3 Aerial Boost has convoke though no creature is tapped for
+# it (the ruling), so before it resolves Bot1 scries 2, sends Swamp to the bottom, keeps Mountain and draws it. Lightning Bolt has no
+# convoke and gives nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Memnite x3
+Kasla, the Broken Halo
+Aerial Boost
+Swamp
+Mountain
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kasla, the Broken Halo.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3)
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Mana =
+[T3 Bot1.Main1]
+? Bot1.Hand = Aerial Boost
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aerial Boost.Cast(Memnite#1)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Arrange(Mountain | Swamp)
+? Bot1.Hand = Mountain
+? Stack.Count = 1
+[T5 Bot1.Main1]
+? Bot1.Hand = Mountain; Lightning Bolt
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+? Stack.Count = 1
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Hand = Mountain
+Bot1.Library.Count = 16
+Bot1.Battlefield.Kasla, the Broken Halo.Keywords = Flying; Haste; Vigilance

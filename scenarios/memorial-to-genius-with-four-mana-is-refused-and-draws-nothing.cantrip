@@ -1,0 +1,40 @@
+# "{4}{U}, {T}, Sacrifice this land: Draw two cards." (CR 602.2b): with four Moxes untapped Bot1 has four mana, one short of the {4}{U},
+# so the sacrifice is refused and nothing is drawn. The Memorial itself is untapped, but its {T} cannot pay for the mana it needs. Bot1
+# then taps the four Moxes and the refusal stands; the pool holds {W}{U}{B}{R} and the Memorial stays on the battlefield.
+
+[Bot1 Deck]
+Memorial to Genius
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memorial to Genius.Play
+? Bot1.Battlefield.Memorial to Genius.Tapped = true
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Memorial to Genius.Activate(Ability: Sacrifice; Mana: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{U}{B}{R}
+! Bot1.Battlefield.Memorial to Genius.Activate(Ability: Sacrifice; Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Mana = {W}{U}{B}{R}
+Bot1.Battlefield.Memorial to Genius.Tapped = false
+Bot1.Battlefield = Memorial to Genius; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard =
+Bot1.Hand.Count = 3

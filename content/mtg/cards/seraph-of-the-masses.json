@@ -1,0 +1,12 @@
+{
+  "name": "Seraph of the Masses",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Angel",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFlying\nSeraph of the Masses's power and toughness are each equal to the number of creatures you control.",
+  "keywords": [
+    "Flying"
+  ],
+  "convoke": true
+}

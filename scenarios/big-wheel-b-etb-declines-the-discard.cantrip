@@ -1,0 +1,30 @@
+# Big Wheel: its enters trigger is "may", and Bot1 declines the discard (CR 701.9a). Nothing is discarded and nothing is drawn, so Bot1
+# keeps Juggernaut and the Island, the graveyard stays empty, and the library keeps its 13 cards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Big Wheel
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Big Wheel.Cast
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 13

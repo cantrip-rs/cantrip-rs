@@ -1,0 +1,49 @@
+# Soulcatcher (1/1 flying): "Whenever a creature with flying dies, put a +1/+1 counter on this creature." Disfigure (-2/-2) kills Bot1's Aven
+# Farseer (1/1 flying, not an artifact), so Soulcatcher gets one counter and is a 2/2. A trigger limited to artifacts would not count it.
+
+[Bot1 Deck]
+Mox Jet
+Plains
+Soulcatcher
+Aven Farseer
+Disfigure
+Island x24
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aven Farseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Soulcatcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Aven Farseer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Soulcatcher.Power = 2
+Bot1.Battlefield.Soulcatcher.Toughness = 2
+Bot1.Battlefield.Soulcatcher.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Aven Farseer; Disfigure

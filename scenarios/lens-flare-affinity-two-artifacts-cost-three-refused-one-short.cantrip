@@ -1,0 +1,46 @@
+# Lens Flare: "Affinity for artifacts" (CR 702.41a) and "deals 5 damage to target attacking or blocking creature" (CR 120.3, 608.2b).
+# Bot1 casts two Moxen on turn 1 and Savannah Lions (paid by Mox Pearl). The cost {4}{W} less two is {2}{W}: three. On turn 3 the Lions
+# attacks with no Plains in play: Mox Pearl and Mox Ruby make two, one short, refused. On turn 5 Bot1 plays a Plains and attacks again;
+# the three sources pay exactly (pool empty). The 5 damage kills the 2/1 Lions before combat damage, so Bot2 takes only the 2 on turn 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Lens Flare
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot1.Hand.Lens Flare.Cast(Bot1.Battlefield.Savannah Lions; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lens Flare.Cast(Bot1.Battlefield.Savannah Lions)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot2.Life = 18

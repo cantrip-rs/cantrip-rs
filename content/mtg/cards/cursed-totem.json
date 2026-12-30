@@ -1,0 +1,6 @@
+{
+  "name": "Cursed Totem",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Activated abilities of creatures can't be activated."
+}

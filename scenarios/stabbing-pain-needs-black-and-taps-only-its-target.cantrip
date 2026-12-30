@@ -1,0 +1,43 @@
+# Stabbing Pain is refused with {R}; with {B} added it is paid and leaves the {R}. Bot2's Phyrexian Walker (0/3) is -1/2 until
+# end of turn and tapped. Bot2's Memnite is neither.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Stabbing Pain
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Stabbing Pain.Cast(Bot2.Battlefield.Phyrexian Walker; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stabbing Pain.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot2.Battlefield.Phyrexian Walker.Power = -1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 2
+? Bot2.Battlefield.Phyrexian Walker.Tapped = true
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Phyrexian Walker.Power = 0

@@ -1,0 +1,42 @@
+# Artificial Evolution (CR 612.2) turns "Elf" into "Goblin" in Heritage Druid's text and type line: "Tap three untapped Goblins you
+# control". With one Raging Goblin the Druid is only the second Goblin and the cost can't be paid; with a second it adds {G}{G}{G}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Heritage Druid
+Artificial Evolution
+Raging Goblin x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Heritage Druid.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Heritage Druid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Heritage Druid.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Heritage Druid.Activate
+? Bot1.Mana = {G}{G}{G}
+
+[Expect]
+Bot1.Battlefield.Heritage Druid.Tapped = true
+Bot1.Battlefield.Raging Goblin#1.Tapped = true
+Bot1.Battlefield.Raging Goblin#2.Tapped = true

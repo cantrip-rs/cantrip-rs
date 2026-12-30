@@ -1,0 +1,31 @@
+# Shadowblood Egg's ability costs {2}, {T} and a sacrifice, so one mana can't pay it. On turn three Mox Jet is the only mana source
+# Bot1 has, and it is untapped, so the refusal is for want of mana alone. Bot1 then taps Mox Jet for {B}, which is still one mana
+# short, and the Egg stays on the battlefield with nothing sacrificed or drawn.
+
+[Bot1 Deck]
+Mox Jet
+Shadowblood Egg
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadowblood Egg.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Shadowblood Egg.Activate(Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Shadowblood Egg.Activate(Mana: short)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Mana = {B}
+Bot1.Battlefield = Shadowblood Egg; Mox Jet
+Bot1.Graveyard =
+Bot1.Hand.Count = 6
+Bot1.Life = 20

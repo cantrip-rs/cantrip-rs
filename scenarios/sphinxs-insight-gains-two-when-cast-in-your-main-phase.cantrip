@@ -1,0 +1,42 @@
+# Sphinx's Insight (CR 121.1, 119.3, 601.2i): cast by Bot1 in its own main phase on turn 7, it draws two cards and Bot1 gains 2
+# (20 -> 22). Bot2 stays at 20. Four lands (Plains x2, Island x2) pay {2}{W}{U}.
+
+[Bot1 Deck]
+Plains
+Island
+Sphinx's Insight
+Plains
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sphinx's Insight.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Hand.Count = 7
+Bot1.Graveyard = Sphinx's Insight

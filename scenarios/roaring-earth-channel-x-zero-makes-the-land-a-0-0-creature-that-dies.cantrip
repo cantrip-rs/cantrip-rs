@@ -1,0 +1,30 @@
+# Roaring Earth's channel with X 0 (CR 107.3a): zero counters, so Forest#1 becomes a 0/0 green Spirit creature (CR 611.2a). A
+# creature with toughness 0 or less is put into its owner's graveyard as a state-based action (CR 704.5f), so the Forest dies,
+# and Roaring Earth is in the graveyard too (CR 602.2). The cost is only {G}{G}, paid by Mox Emerald and Forest#1.
+
+[Bot1 Deck]
+Roaring Earth
+Mox Emerald
+Forest
+Forest
+Island
+Island
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Roaring Earth.Activate(X: 0; Bot1.Battlefield.Forest#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forest; Roaring Earth
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Forest; Roaring Earth

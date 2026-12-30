@@ -485,6 +485,14 @@ legendary creature spell" is `SubtypeCreatureSpellsOrLegendaryCreatureSpells` (6
 `SubtypeSpells`. With no type chosen 65 names no subtype and is legendary creature spells alone. The pool chips read "instants,
 sorceries & demon or spirit spells" and "elf & legendary creatures". Version 280.
 
+**Mana for kicked and multicolored spells, for power-up abilities, and for no spell** (CR 106.6). `KickedSpells` (66) is mana only for
+casting a spell a kicker was paid for (CR 702.33d: Elfhame Druid; buyback or offspring paid is no kick), `InstantOrSorcerySpellsOrKickedSpells`
+(67) that or any instant or sorcery spell (Volshe Tideturner), `MulticoloredSpells` (68) only for a spell of two or more colors (CR 105.2b:
+Pillar of the Paruns), `PowerUpAbilities` (69) only for activating power-up abilities (Quinjet Technician), `NotSpells` (70) for anything but casting a spell
+(Thran Turbine), and `ColorlessSpellsOrAnyAbility` (71) for casting a colorless spell or activating an ability of any source (Sage
+of the Unknowable). The pool chips read "kicked spells", "instants, sorceries & kicked spells", "multicolored spells", "power-up
+abilities", "not spells" and "colorless spells & abilities". Version 281.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -805,6 +813,10 @@ unchanged.
 Protocol 280 adds the mana spend filters `SubtypeSpellsOrInstantOrSorcerySpells` (64) and
 `SubtypeCreatureSpellsOrLegendaryCreatureSpells` (65; CR 106.6), for Séance Board and The Ringhart Crest. Prior filter values are
 unchanged.
+
+Protocol 281 adds the mana spend filters `KickedSpells` (66), `InstantOrSorcerySpellsOrKickedSpells` (67), `MulticoloredSpells` (68),
+`PowerUpAbilities` (69), `NotSpells` (70) and `ColorlessSpellsOrAnyAbility` (71; CR 106.6), for Elfhame Druid, Volshe Tideturner, Pillar
+of the Paruns, Quinjet Technician, Thran Turbine and Sage of the Unknowable. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

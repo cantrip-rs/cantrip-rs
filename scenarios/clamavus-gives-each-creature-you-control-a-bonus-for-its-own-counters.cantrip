@@ -1,0 +1,67 @@
+# Clamavus (3/3): "Each creature you control gets +1/+1 for each +1/+1 counter on it." Kavu Predator has 3 counters from Healing Leaves
+# (its trigger on Bot2's life gain), so with Clamavus out it is 8/8. Clamavus and Memnite have no counters and stay as printed.
+
+[Bot1 Deck]
+Mox Emerald
+Kavu Predator
+Healing Leaves
+Clamavus
+Memnite
+Island x24
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Kavu Predator.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Healing Leaves.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Clamavus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 23
+Bot1.Battlefield.Kavu Predator.Power = 8
+Bot1.Battlefield.Kavu Predator.Toughness = 8
+Bot1.Battlefield.Kavu Predator.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Clamavus.Power = 3
+Bot1.Battlefield.Clamavus.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

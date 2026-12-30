@@ -1,0 +1,43 @@
+# Thran Turbine: "At the beginning of your upkeep, you may add {C}{C}. This mana can't be spent to cast spells." Bot2's turn 2 upkeep
+# has no trigger. On turn 3 Bot1 accepts: with Mox Sapphire's {U}, a {C} can't pay the generic mana of Think Twice ({1}{U}), an instant,
+# but one does pay for Aether Spellbomb's "{1}, Sacrifice this artifact: Draw a card." (CR 106.6).
+# The {C} left over is gone when the upkeep ends (CR 500.5).
+
+[Bot1 Deck]
+Black Lotus
+Thran Turbine
+Aether Spellbomb
+Mox Sapphire
+Think Twice
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thran Turbine.Cast
+Bot1.Hand.Aether Spellbomb.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {C}{C} (NotSpells)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Think Twice.Cast(Mana: short)
+Bot1.Battlefield.Aether Spellbomb.Activate(Ability: Draw; Spend: C NotSpells)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U} {C} (NotSpells)
+? Bot1.Hand.Count = 4
+[T3 Bot1.Main1]
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Aether Spellbomb; Black Lotus
+Bot1.Battlefield = Mox Sapphire; Thran Turbine

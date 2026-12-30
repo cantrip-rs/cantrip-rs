@@ -1,0 +1,6 @@
+{
+  "name": "Crawlspace",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "No more than two creatures can attack you each combat."
+}

@@ -1,0 +1,44 @@
+# Galestrike returns the attacking Bears to Bot2's hand, where they are back at the end of turn 6 (Bot2 had 6 cards after casting them on turn 4).
+
+[Bot1 Deck]
+Island
+Galestrike
+Island x18
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Galestrike.Cast(Bot2.Battlefield.Grizzly Bears)
+? Stack = Galestrike
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot2.Hand.Count = 7
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Galestrike
+Bot2.Hand.Grizzly Bears.Colors = Green

@@ -1,0 +1,55 @@
+# With {R} in the pool and only Bot2's Memnite as an artifact on the battlefield, Ferrovore's ability is refused; Bot1's
+# Llanowar Elves is no artifact. Once Bot1 has a Memnite of its own that one is sacrificed, and Ferrovore is 5/2 until end of
+# turn.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Ferrovore
+Llanowar Elves
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ferrovore.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Ferrovore.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ferrovore.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ferrovore.Power = 5
+? Bot1.Battlefield.Ferrovore.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Graveyard = Memnite; Black Lotus
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ferrovore.Power = 2
+? Bot1.Battlefield.Ferrovore.Toughness = 2
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Memnite; Black Lotus

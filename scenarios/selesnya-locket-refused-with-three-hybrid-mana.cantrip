@@ -1,0 +1,48 @@
+# Selesnya Locket's draw ability costs four {G/W} and a sacrifice. On turn five Mox Emerald, Mox Pearl and Plains make only three
+# green or white mana, so the ability is refused, the Locket stays on the battlefield, and the three mana stays in the pool.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Selesnya Locket
+Plains
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Selesnya Locket.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{W}{G}
+! Bot1.Battlefield.Selesnya Locket.Activate(Ability: Sacrifice; Mana: short)
+? Bot1.Mana = {W}{W}{G}
+
+[Expect]
+Bot1.Mana = {W}{W}{G}
+Bot1.Battlefield.Selesnya Locket.Tapped = false
+Bot1.Graveyard =

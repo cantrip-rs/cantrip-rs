@@ -147,6 +147,28 @@ impl Attacked {
     }
 }
 
+/// A creature that crewed a Vehicle (CR 702.122c): its `Event::Crewed`, as `History::crewers` gives it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Crewer {
+    pub creature: ObjectId,
+    /// The last-known row that keeps it as it was tapped (`Event::Crewed::known`).
+    pub known: u32,
+}
+
+impl Crewer {
+    /// Its characteristics as it was tapped to crew, whatever it has become and wherever it has gone since. The rest - its card -
+    /// is this object's.
+    pub fn chars(&self, q: &dyn crate::Query) -> crate::Chars {
+        let c = q.chars(self.creature);
+        let row = q.state().last_known.get(self.known as usize);
+        debug_assert!(row.is_some_and(|r| r.id == self.creature), "a crewing names its own last-known row");
+        match row {
+            Some(row) => c.as_known(row),
+            None => c,
+        }
+    }
+}
+
 /// Damage a source dealt (CR 120.3), as `History::damage_dealt` gives it: its `Event::Damage`, and the last-known row that
 /// keeps the source as it was when it dealt it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -372,17 +394,43 @@ pub fn exiled_with<'a>(s: &GameState, by: Linked, history: impl FnOnce() -> Hist
         return cards;
     }
     let history = history();
-    // The copy names its token before the token's entry is worked out, so a token entering finds them too.
-    let copied = history.records.iter().rev().find_map(|r| match r.event {
-        Event::Copied { copy, original, .. } if copy == by.object || obj.token && s.obj(copy).became == Some(by.object) => Some(original),
-        _ => None,
-    });
-    let original = copied.map(|spell| Linked { object: history.original_spell(spell), ..by });
+    let original = copied_from(s, by.object, &history).map(|spell| Linked { object: spell, ..by });
     let paid_for = |spell: ObjectId, card: ObjectId| {
         history.records.iter().any(|r| matches!(r.event, Event::CostObjectPaid { spell: paid, object, .. } if paid == spell && s.obj(object).became == Some(card)))
     };
     cards.retain(|&id| own(id) || original.is_some_and(|o| s.obj(id).exiled.is_some_and(|l| l.is_by(o)) && paid_for(o.object, id)));
     cards
+}
+
+/// The spell cast that `object`, a copy of a spell or the token one became, is a copy of, through a copy of a copy (CR 707.10). The copy
+/// names its token before the token's entry is worked out, so a token entering finds it too.
+fn copied_from(s: &GameState, object: ObjectId, history: &History) -> Option<ObjectId> {
+    let copied = history.records.iter().rev().find_map(|r| match r.event {
+        Event::Copied { copy, original, .. } if copy == object || s.obj(object).token && s.obj(copy).became == Some(object) => Some(original),
+        _ => None,
+    })?;
+    Some(history.original_spell(copied))
+}
+
+/// The cards exiled with `by` to pay for the spell its object is or was (CR 607.2q: delve's), in the order they were paid, each as the
+/// object it was in exile, whether or not it is still there: "if a card was exiled with this" is about the past, where
+/// `exiled_with` is what is in exile now. The characteristics of one that has left are those it last had in exile (CR 608.2h). A copy
+/// of the spell, and the token it becomes, has the original's (CR 707.10).
+///
+/// No later event changes what was paid for a spell that has been cast, so asking it is no read that ends the search for a
+/// loop (`note_read`, as `cantrip_rules::loops` has it of a settled answer): `records` are the history's, not a `History` made for it.
+pub fn exiled_to_cast(s: &GameState, by: Linked, records: &[Record]) -> Vec<ObjectId> {
+    let history = History { records, turn: s.turn.number, receipts: &s.cost_receipts };
+    let copied = if s.obj(by.object).token || s.obj(by.object).card_copy { copied_from(s, by.object, &history) } else { None };
+    let spell_was = |spell: ObjectId| match copied {
+        Some(original) => spell == original,
+        None => spell == by.object || s.obj(spell).became == Some(by.object),
+    };
+    let paid = records.iter().filter_map(|r| match r.event {
+        Event::CostObjectPaid { spell, object, .. } if spell_was(spell) => s.obj(object).became.map(|card| (spell, card)),
+        _ => None,
+    });
+    paid.filter(|&(spell, card)| s.obj(card).exiled.is_some_and(|l| l.is_by(Linked { object: spell, ..by }))).map(|(_, card)| card).collect()
 }
 
 /// The history as card code reads it: every record, and this turn's. Made by `History::new`, which notes the read.
@@ -696,10 +744,19 @@ impl<'a> History<'a> {
     /// The creatures that crewed `vehicle` this turn (CR 702.122c), in the order they were tapped, one entry for each time they
     /// crewed it: a creature that crewed twice is named twice. By id, so a creature that has since left the battlefield
     /// still counts, read as it last existed (CR 608.2h). Getaway Car, Golden Argosy, Luxurious Locomotive, Subterranean
-    /// Schooner and Turtle Van ask it.
+    /// Schooner and Turtle Van ask it; `crewers` keeps what each was as it was tapped.
     pub fn crewed(&self, vehicle: ObjectId) -> impl Iterator<Item = ObjectId> + 'a {
         self.this_turn().iter().filter_map(move |r| match r.event {
-            Event::Crewed { creature, vehicle: v } if v == vehicle => Some(creature),
+            Event::Crewed { creature, vehicle: v, .. } if v == vehicle => Some(creature),
+            _ => None,
+        })
+    }
+
+    /// `crewed`, each creature with what it was as it was tapped (`Crewer::chars`): "if an Assassin crewed it this turn" (CR 702.122c)
+    /// counts a creature that was an Assassin then, whatever it is now (the ruling). Adrestia asks it.
+    pub fn crewers(&self, vehicle: ObjectId) -> impl Iterator<Item = Crewer> + 'a {
+        self.this_turn().iter().filter_map(move |r| match r.event {
+            Event::Crewed { creature, vehicle: v, known } if v == vehicle => Some(Crewer { creature, known }),
             _ => None,
         })
     }
@@ -917,6 +974,29 @@ impl<'a> History<'a> {
     pub fn entered_this_turn(&self, permanent: ObjectId) -> bool {
         self.select(EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield).this_turn())
             .any(|r| matches!(r.event, Event::ZoneChange { new, .. } if new == permanent))
+    }
+
+    /// The moment since which `attachment` has been attached to `host`, where it is now (CR 701.3a): as it became attached, or phased in
+    /// there later - while it was phased out it was treated as though it did not exist (CR 702.26b), attached to nothing and, an Aura that
+    /// affects its host, affecting nothing. The serial of the first record of that event, so what became attached or phased in together
+    /// has one moment. The latest there can be while the record of its attaching is still to come. "Already attached to it" (CR 702.16p)
+    /// compares two.
+    pub fn attached_since(&self, attachment: ObjectId, host: ObjectId) -> u32 {
+        // The first record of the event of the last that says `of` it, where there is one.
+        let first = |records: &'a [Record], of: &dyn Fn(&Event) -> bool, began: fn(&Event) -> bool| {
+            let mut records = records.iter().rev();
+            let last = records.by_ref().find(|r| of(&r.event))?;
+            let first = if !began(&last.event) { records.find(|r| began(&r.event)).map_or(last.serial, |first| first.serial) } else { last.serial };
+            Some((first, last.event))
+        };
+        let attached = first(self.records, &|e| matches!(e, Event::Attached { attachment: a, .. } if *a == attachment), |e| matches!(e, Event::Attached { together: false, .. }));
+        let Some((attached, Event::Attached { to: Target::Object(to), .. })) = attached else { return u32::MAX - 1 };
+        if to != host {
+            return u32::MAX - 1;
+        }
+        // Only what came after it matters: a serial is its record's place in the history.
+        let phased_in = first(&self.records[attached as usize..], &|e| matches!(e, Event::PhasedIn { permanent, .. } if *permanent == attachment), |e| matches!(e, Event::PhasedIn { together: false, .. }));
+        phased_in.map_or(attached, |(phased_in, _)| phased_in)
     }
 }
 

@@ -1,0 +1,8 @@
+{
+  "name": "Callous Giant",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Giant",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "If a source would deal 3 or less damage to this creature, prevent that damage."
+}

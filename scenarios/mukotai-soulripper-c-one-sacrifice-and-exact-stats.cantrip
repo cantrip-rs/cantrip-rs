@@ -1,0 +1,46 @@
+# Mukotai Soulripper: as it attacks Bot1 sacrifices Mox Ruby (CR 701.21a), and with a +1/+1 counter on it the Soulripper is 5/4 and hits
+# Bot2 for 5.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mukotai Soulripper
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mukotai Soulripper.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Mukotai Soulripper.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Mukotai Soulripper > Bot2)
+! Bot1.Choose(Mox Ruby; Mox Sapphire)
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Mox Ruby = (absent)
+Bot1.Battlefield.Mukotai Soulripper.Tapped = true
+Bot1.Battlefield.Mukotai Soulripper.Power = 5
+Bot1.Battlefield.Mukotai Soulripper.Toughness = 4

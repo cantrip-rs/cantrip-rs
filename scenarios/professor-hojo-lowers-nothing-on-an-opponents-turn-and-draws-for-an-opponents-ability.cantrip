@@ -1,0 +1,100 @@
+# Professor Hojo's cost reduction is for "during your turn", its draw for anyone's activated ability on any turn (CR 601.2f, 603.2).
+# On Bot2's turn 4 Bot2's Goblin Bombardment targets Bot1's Memnite and Bot1 draws, but not again when it targets Hojo that turn; Bow of
+# Nylea's {1}{G} on Memnite can't be paid with {G} alone. On Bot1's turn 5 {G} alone can't pay for the Bow's ability on Bot2's
+# Ornithopter, no creature Bot1 controls, and pays for it on Hojo, which draws.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Professor Hojo
+Memnite
+Bow of Nylea
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Goblin Bombardment
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Professor Hojo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bow of Nylea.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Bombardment.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 1
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Memnite; Sacrifice: Ornithopter)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bow of Nylea.Activate(Mana: short)
+Bot1.Modes(+1/+1 counter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Professor Hojo; Sacrifice: Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Professor Hojo.Damage = 1
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bow of Nylea.Activate(Mana: short)
+Bot1.Modes(+1/+1 counter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Battlefield.Bow of Nylea.Activate(Mana: short)
+Bot1.Modes(+1/+1 counter)
+Bot1.Target(Bot1.Battlefield.Professor Hojo)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Professor Hojo.Power = 3

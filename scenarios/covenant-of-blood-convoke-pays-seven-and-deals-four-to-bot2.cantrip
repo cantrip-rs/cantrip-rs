@@ -1,0 +1,53 @@
+# Covenant of Blood ({6}{B}, convoke, 4 damage to any target and gain 4 life): on turn 9 Bot1 taps Swamp, Forest, Mountain, Plains and Island into the
+# pool and two Memnites for the rest. The {B} comes from the Swamp and the six generic from the other four lands and the two Memnites (CR 702.51a).
+# Bot2 goes from 20 to 16 and Bot1 gains 4 (20 to 24). The pool is empty after the spell is paid.
+
+[Bot1 Deck]
+Covenant of Blood
+Swamp
+Forest
+Mountain
+Plains
+Memnite
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Covenant of Blood.Cast(Bot2; Convoke: Memnite#1, Memnite#2)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true

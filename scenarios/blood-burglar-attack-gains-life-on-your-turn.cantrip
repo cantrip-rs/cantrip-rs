@@ -1,0 +1,38 @@
+# Blood Burglar ({1}{B}, 2/2) cast by Bot1 on turn 3. On turn 5 (Bot1's turn) it attacks Bot2, which has no creatures, and its
+# lifelink gains Bot1 2 (20 -> 22) while Bot2 takes 2 (20 -> 18).
+
+[Bot1 Deck]
+Swamp
+Blood Burglar
+Island x5
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blood Burglar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Blood Burglar > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot2.Life = 18
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot2.Life = 18

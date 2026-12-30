@@ -1,0 +1,46 @@
+# With five artifacts Furnace Dragon costs {1}{R}{R}{R}: four mana with one red source are refused. Black Lotus, the sixth artifact, takes off
+# the last {1} and pays the {R}{R}{R}. Cast from hand, the Dragon exiles all artifacts, Bot2's Memnite too, and stays itself.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Ornithopter
+Island
+Furnace Dragon
+Black Lotus
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Furnace Dragon.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Furnace Dragon.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack = Furnace Dragon
+? Bot2.Battlefield = Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Mox Ruby; Mox Pearl; Mox Jet; Memnite; Ornithopter; Memnite
+Bot1.Battlefield = Furnace Dragon; Island
+Bot1.Battlefield.Furnace Dragon.Power = 5
+Bot1.Battlefield.Furnace Dragon.Toughness = 5
+Bot2.Battlefield.Count = 0

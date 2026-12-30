@@ -1,0 +1,47 @@
+# Avengers Quinjet: "Whenever this Vehicle enters or attacks, choose one - You may put a Hero creature card from your hand onto the
+# battlefield; or return target Hero creature card from your graveyard to your hand." (CR 700.2, 603.2) Turn 1 Bot1 casts its three
+# Moxes and a Plains, keeping Avengers Quinjet and Amateur Hero in hand. On turn 3 it plays a second Plains and casts the Quinjet with
+# five mana; the enters trigger's first mode puts Amateur Hero onto the battlefield without paying for it, and one Plains stays in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Plains
+Avengers Quinjet
+Amateur Hero
+Plains x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Avengers Quinjet.Cast
+Bot1.Pass
+Bot1.Choose(Amateur Hero)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Amateur Hero.Tapped = false
+Bot1.Battlefield.Avengers Quinjet.Tapped = false
+Bot1.Hand.Count = 1

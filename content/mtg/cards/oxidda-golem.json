@@ -1,0 +1,11 @@
+{
+  "name": "Oxidda Golem",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Affinity for Mountains (This spell costs {1} less to cast for each Mountain you control.)\nHaste",
+  "keywords": [
+    "Haste"
+  ]
+}

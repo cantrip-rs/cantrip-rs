@@ -1,0 +1,61 @@
+# Flowstone Slide is refused with {G}{G}{G}{R}: it needs two {R}. With a second {R}, X = 1 takes all five mana: both players'
+# Phyrexian Walkers (0/3) are 1/2 until end of turn and Bot2's Memnite dies. A Memnite cast after it has resolved stays 1/1 (CR
+# 611.2c).
+
+[Bot1 Deck]
+Phyrexian Walker
+Black Lotus
+Mox Ruby
+Mox Ruby
+Flowstone Slide
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Flowstone Slide.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Flowstone Slide.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Phyrexian Walker.Power = 1
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 2
+? Bot2.Battlefield.Phyrexian Walker.Power = 1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 2
+? Bot2.Graveyard = Memnite
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Power = 1

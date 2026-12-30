@@ -1,0 +1,39 @@
+# Worldly Counsel ({1}{U}): Bot1 has an Island and a Forest, two basic land types, so X is 2. It looks at Ponder and Brainstorm, puts Ponder
+# into the hand and the Brainstorm on the bottom of the library.
+
+[Bot1 Deck]
+Worldly Counsel
+Island
+Forest
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Ponder
+Brainstorm
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Worldly Counsel.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Ponder; Brainstorm | )
+! Bot1.Arrange( | Ponder; Brainstorm)
+Bot1.Arrange(Ponder | Brainstorm)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Plains; Lightning Bolt; Ponder
+Bot1.Graveyard = Worldly Counsel
+Bot1.Revealed = (absent)

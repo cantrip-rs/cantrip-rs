@@ -1,0 +1,36 @@
+# With one Mountain Oxidda Golem costs {5}: the Mountain and three Gleemox are one short, a fourth Gleemox makes five. It attacks at once.
+
+[Bot1 Deck]
+Mountain
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Oxidda Golem
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Oxidda Golem.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Oxidda Golem.Cast
+? Bot1.Mana =
+Bot1.Attack(Oxidda Golem > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot2.Life = 17

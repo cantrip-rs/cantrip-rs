@@ -1,0 +1,60 @@
+# Words of Waste with two opponents: Bot2 and then Bot3 (CR 101.4) choose a card among three, and each discards the one it
+# chose; Bot1, whose draw it was, discards nothing and draws the other two cards of Ancestral Recall.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 3; maximum 40
+Bot3: hand 3; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Words of Waste
+Ancestral Recall
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Shock
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Lightning Bolt
+Phyrexian Walker
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Words of Waste.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Words of Waste.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Shock)
+Bot3.Choose(Phyrexian Walker)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Shock
+Bot2.Hand = Island; Memnite; Ornithopter
+Bot3.Graveyard = Phyrexian Walker
+Bot3.Hand = Giant Growth; Island; Lightning Bolt
+Bot1.Graveyard = Ancestral Recall
+Bot1.Library.Count = 16

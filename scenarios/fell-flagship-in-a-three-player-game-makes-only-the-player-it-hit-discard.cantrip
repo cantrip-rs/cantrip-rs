@@ -1,0 +1,44 @@
+# Fell Flagship, "that player discards a card": of three players it hits Bot3, so Bot3 discards and Bot2 does not.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 2; maximum 30
+Bot3: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Fell Flagship
+Hill Giant
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Plains x2
+Plains x20
+
+[Bot3 Deck]
+Swamp x2
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fell Flagship.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Fell Flagship.Activate(Ability: Crew)
+Bot1.Choose(Hill Giant)
+[Bot1.BeginCombat]
+Bot1.Attack(Fell Flagship > Bot3)
+Bot3.Choose(Swamp)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 17
+Bot3.Graveyard = Swamp
+Bot2.Life = 20
+Bot2.Graveyard =

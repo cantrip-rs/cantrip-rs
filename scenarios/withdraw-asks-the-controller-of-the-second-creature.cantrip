@@ -1,0 +1,44 @@
+# Withdraw: "unless its controller pays {1}" asks the player who controls the second creature, here Bot1, whose own Ornithopter it is;
+# Bot2, who controls the first, is asked nothing. Bot1 pays, so only the Memnite returns (CR 118.12a).
+
+[Bot1 Deck]
+Gleemox x3
+Withdraw
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Withdraw.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Memnite.Colors =
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Mana =

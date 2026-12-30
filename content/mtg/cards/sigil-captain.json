@@ -1,0 +1,8 @@
+{
+  "name": "Sigil Captain",
+  "manaCost": "{1}{G}{W}{W}",
+  "type": "Creature — Rhino Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a creature you control enters, if that creature is 1/1, put two +1/+1 counters on it."
+}

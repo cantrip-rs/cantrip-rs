@@ -1,0 +1,40 @@
+# Snapping Creeper: landfall is a land you control entering (CR 603.2). Bot2's Island enters on turn 2 and gives Bot1's Creeper
+# no vigilance; Bot1's own Forest on turn 3 does (CR 702.20b).
+
+[Bot1 Deck]
+Black Lotus
+Snapping Creeper
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Snapping Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Snapping Creeper.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapping Creeper.Keywords = Vigilance
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Snapping Creeper.Keywords = (absent)
+Bot2.Battlefield.Count = 1

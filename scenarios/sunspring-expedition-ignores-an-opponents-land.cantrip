@@ -1,0 +1,31 @@
+# Sunspring Expedition: "a land you control enters" (CR 603.2): an Island Bot2 plays enters under Bot2's control, so no quest
+# counter.
+
+[Bot1 Deck]
+Mox Pearl
+Sunspring Expedition
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sunspring Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Sunspring Expedition.Counters.Quest = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sunspring Expedition.Counters.Quest = (absent)

@@ -1,0 +1,41 @@
+# Frogmyr Enforcer {7} 4/4, "Affinity for artifacts" (CR 702.41a): with three Moxen it costs {4}, one more than they make, and none of them
+# makes the red its prototype cost needs: refused. The fourth Mox makes it cost {3}, which three of them pay on turn 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Frogmyr Enforcer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Frogmyr Enforcer.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Frogmyr Enforcer.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Frogmyr Enforcer.Power = 4
+Bot1.Battlefield.Frogmyr Enforcer.Toughness = 4

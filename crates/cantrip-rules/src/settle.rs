@@ -1899,8 +1899,8 @@ impl Query for BoardThen<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn words(&self, id: ObjectId) -> Words {

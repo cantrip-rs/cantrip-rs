@@ -18,7 +18,7 @@ use crate::mana::available::{
     activation_covered, affordable_with, Available, available, available_in_public, available_without, Tap, TapFor,
 };
 use crate::pay::mana::{
-    ability_payment, activation_any, activation_any_of, activation_payment, any_type_part, as_paid_on, convoked, mana_cost_share_judged, spell_payment,
+    ability_payment, activation_any, activation_any_of, activation_payment, any_type_part, as_paid_on, convoked, is_kicked, mana_cost_share_judged, spell_payment,
 };
 use crate::pay::offer::{
     activating, activation_takes, can_pay_other, imposed_takes, life_payable_fed, mana_feed, spell_takes,
@@ -116,8 +116,8 @@ impl Query for Announcing<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -319,8 +319,8 @@ impl Query for Watch<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -917,12 +917,15 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
 /// Its mana value is its own with X as `announced` (`mana_value_at`); `x`, whether its mana cost has {X} in it. `symbols`,
 /// whether the total cost judged contains {X} or {C} (`spell_symbols`).
 ///
-/// A spell being cast, judged as its X is announced, is what it is on the stack (`spell_payment`), which doesn't say its X yet.
+/// A spell being cast, judged as its X is announced, is what it is on the stack (`spell_payment`), which doesn't say its X yet. A card
+/// not on the stack is judged unkicked, as the least it could be cast for is (`cast_looks_covered`).
 fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, symbols: CostSymbols, announced: u32) -> ManaPayment {
     if cx.s().obj(card).zone.is(ZoneKind::Stack) {
         let mut kind = spell_payment(cx, player, card, a.reads_subtypes_or_colors(), symbols);
-        if let ManaPayment::Spell { mana_value, .. } = &mut kind {
+        if let ManaPayment::Spell { mana_value, kicked, .. } = &mut kind {
             *mana_value = mana_value_at(cx, card, def, announced);
+            // A kicker whose X can't be 0 is kicked by the X announced (CR 702.33a, 107.3a), which the spell doesn't say yet either.
+            *kicked = *kicked || def.x_cant_be_zero && def.kicker.is_some_and(|k| k.cost.x > 0) && is_kicked(cx, card, announced);
         }
         return kind;
     }
@@ -934,9 +937,9 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     let from = cx.s().obj(card).zone.kind();
     let own_card = cx.s().obj(card).owner == player;
     let commander = cx.s().obj(card).commander && own_card;
-    let flashback = from == ZoneKind::Graveyard && (cx.casting_for_flashback(card) || has_flashback(cx, card));
+    let flashback = from == ZoneKind::Graveyard && (cx.casting_for(card, WayKind::Flashback) || has_flashback(cx, card));
     if !a.reads_subtypes_or_colors() {
-        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, symbols };
+        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, symbols };
     }
     let mut subtypes = def.subtypes;
     // Those of the spell it would be on the stack, where they could be other than the card's where it is (`SpellsAsCast`):
@@ -969,7 +972,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     if def.keywords.has(Keyword::Changeling) && (def.types.has(CardType::Creature) || def.types.has(CardType::Kindred)) {
         subtypes = Subtype::CREATURE_TYPES.into_iter().fold(subtypes, SubtypeSet::with);
     }
-    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, symbols }
+    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, symbols }
 }
 
 /// The mana value the spell `def` (the card `card`) has with X announced as `x`, or as the least it may be (CR 202.3e): the

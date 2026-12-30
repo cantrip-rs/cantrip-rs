@@ -1,0 +1,53 @@
+# Grizzly Ghoul ({2}{B}{G}, 4/3 trample): it enters with a +1/+1 counter for each creature that died this turn (CR 614.1c, 122.6). On turn 3
+# Bot1 casts Hammerhead with a Swamp and a Forest, and on turn 5 Hammerhead sacrifices the Memnite (no mana) so it dies. Then Black Lotus
+# (black) and the Forest pay for the Ghoul: one creature died, so it enters as a 5/4 with one counter.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Memnite
+Hammerhead, Maggia Boss
+Grizzly Ghoul
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hammerhead, Maggia Boss.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Hammerhead, Maggia Boss.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus; Memnite
+Bot1.Battlefield.Grizzly Ghoul.Power = 5
+Bot1.Battlefield.Grizzly Ghoul.Toughness = 4
+Bot1.Battlefield.Grizzly Ghoul.Keywords = Trample

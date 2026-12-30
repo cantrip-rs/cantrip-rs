@@ -1,0 +1,30 @@
+# Frogmite: "Affinity for artifacts" (CR 702.41a): with three artifacts its caster controls ({4} less three) it costs {1}.
+# Bot1 casts Mox Sapphire, Mox Ruby and Bonesplitter (three artifacts; Bonesplitter is paid with Sapphire's mana). Mox Ruby is
+# still untapped, and its one mana pays for Frogmite exactly; the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Bonesplitter
+Frogmite
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bonesplitter.Cast
+? Bot1.Mana = 
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frogmite.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Frogmite.Types = Artifact; Creature
+Bot1.Battlefield.Frogmite.Power = 2
+Bot1.Battlefield.Frogmite.Toughness = 2

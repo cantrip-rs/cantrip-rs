@@ -1,0 +1,33 @@
+# Yamabushi's Flame: 3 damage to any target; the opponent with no creature takes exactly 3: 20 life becomes 17. Three mana: Mox Ruby and two Mountains.
+
+[Bot1 Deck]
+Yamabushi's Flame
+Lightning Bolt
+Mox Ruby
+Mountain x4
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Yamabushi's Flame.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Exile.Count = 0

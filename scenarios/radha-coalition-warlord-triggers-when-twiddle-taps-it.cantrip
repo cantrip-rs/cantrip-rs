@@ -1,0 +1,49 @@
+# Radha, Coalition Warlord: Twiddle taps it on turn 3, not an attack, and it triggers. Bot1's Tundra is two basic land types, so its Memnite
+# (1/1) is 3/3 until end of turn.
+
+[Bot1 Deck]
+Radha, Coalition Warlord
+Twiddle
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Tundra
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Radha, Coalition Warlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tundra.Activate(Ability: {U})
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Radha, Coalition Warlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

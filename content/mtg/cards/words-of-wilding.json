@@ -1,0 +1,6 @@
+{
+  "name": "Words of Wilding",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "{1}: The next time you would draw a card this turn, create a 2/2 green Bear creature token instead."
+}

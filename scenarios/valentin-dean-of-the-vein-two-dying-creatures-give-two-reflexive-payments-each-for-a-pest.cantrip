@@ -1,0 +1,55 @@
+# Valentin, Dean of the Vein: two opponent creatures die one after the other, each exiled instead (CR 614.1a), and each is one
+# "when you do" (CR 603.12, one per creature). Bot1 makes seven red mana from two Lotuses and a Mountain before the first Bolt; the pool
+# pays the Bolts and each {2} as they resolve, so two Pests. The second Bolt is cast after the first Memnite is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Valentin, Dean of the Vein
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Valentin, Dean of the Vein.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot2.Battlefield.Memnite = (absent)
+
+[Expect]
+Exile = Memnite; Memnite
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield = Valentin, Dean of the Vein; Mountain; Mountain; Pest Token; Pest Token
+Bot1.Life = 20

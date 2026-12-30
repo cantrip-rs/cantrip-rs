@@ -1,0 +1,6 @@
+{
+  "name": "Alley Evasion",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Target creature you control gets +1/+2 until end of turn.\n• Return target creature you control to its owner's hand."
+}

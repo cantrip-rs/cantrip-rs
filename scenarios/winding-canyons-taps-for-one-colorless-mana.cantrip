@@ -1,0 +1,18 @@
+# Winding Canyons: "{T}: Add {C}." Bot1 plays it on turn 1 and taps it for colorless mana, which is a mana ability (CR 605.1a)
+# that resolves without the stack. Its second ability, {2}, {T}, is not used here.
+
+[Bot1 Deck]
+Winding Canyons
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Winding Canyons.Play
+Bot1.Battlefield.Winding Canyons.Activate(Ability: Add)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Winding Canyons.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Winding Canyons.Tapped = true

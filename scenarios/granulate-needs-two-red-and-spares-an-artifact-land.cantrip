@@ -1,0 +1,43 @@
+# Granulate ({2}{R}{R}): four mana with one red is refused. "Each nonland artifact": Bot2's Great Furnace is an
+# artifact with mana value 0, but it is a land, and stays; Bot2's Bonesplitter is destroyed (CR 205.2b).
+
+[Bot1 Deck]
+Granulate
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Great Furnace
+Bonesplitter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Great Furnace.Play
+Bot2.Battlefield.Great Furnace.Activate
+Bot2.Hand.Bonesplitter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Granulate.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Granulate.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Great Furnace
+Bot2.Graveyard = Bonesplitter
+Bot1.Battlefield = Mountain

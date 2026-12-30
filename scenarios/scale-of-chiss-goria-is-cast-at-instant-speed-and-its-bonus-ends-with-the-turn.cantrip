@@ -1,0 +1,48 @@
+# Scale of Chiss-Goria has flash: with one artifact it costs {2}, and Bot1 casts it in Bot2's turn. It taps at once for an opponent's creature:
+# Bot2's Savannah Lions gets +0/+1, which is gone the turn after.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Scale of Chiss-Goria
+Island x18
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Scale of Chiss-Goria.Cast
+? Turn = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Scale of Chiss-Goria.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Battlefield.Scale of Chiss-Goria.Tapped = true
+? Bot2.Battlefield.Savannah Lions.Power = 2
+? Bot2.Battlefield.Savannah Lions.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Toughness = 1

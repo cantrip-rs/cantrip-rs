@@ -1,0 +1,54 @@
+# Word of Command has Bot2 cast Vision Charm, which asks two questions as it resolves (each answer runs the resolution again)
+# and then changes the game with no event: Bot2's Islands become Swamps, and its Dandân's "When you control no Islands" (CR
+# 603.8) sees that once, apart from the control of Bot2 that begins before the Charm's instructions and ends after them (CR
+# 608.2c, 724.2). One trigger waits on the stack, Bot2 its own player again.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Word of Command
+Swamp x17
+
+[Bot2 Deck]
+Island
+Dandân
+Vision Charm
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Dandân.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Word of Command.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Vision Charm)
+Bot2.Modes(2)
+Bot2.Battlefield.Island.Activate
+? Stack = Vision Charm
+Bot1.Pass
+Bot2.Pass
+? Bot2.ControlledBy = Bot1
+? Stack = Vision Charm
+Bot2.Modes(Island)
+? Bot2.ControlledBy = Bot1
+Bot2.Modes(Swamp)
+? Stack = Dandân
+? Bot2.ControlledBy = (absent)
+? Bot2.Battlefield.Dandân.Power = 4
+[T7 Bot1.Main2]
+? Stack =
+
+[Expect]
+Bot2.Graveyard = Dandân; Vision Charm
+Bot2.ControlledBy = (absent)
+Bot2.NextTurnControlledBy = (absent)

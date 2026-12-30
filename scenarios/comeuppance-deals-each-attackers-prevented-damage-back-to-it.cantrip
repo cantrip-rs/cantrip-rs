@@ -1,0 +1,69 @@
+# Comeuppance ({3}{W}): Grizzly Bears and Hill Giant attack Bot1. Their damage is prevented, 2 and 3, and Comeuppance deals 2 to the
+# Bears and 3 to the Giant (CR 615.5): both die. Bot2 loses no life. Bot1's own Shock at itself, a source Bot1 controls, still deals
+# 2.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Comeuppance
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Grizzly Bears
+Hill Giant
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Hill Giant > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Comeuppance.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot2.Life = 20
+? Prevented = 2 Grizzly Bears > Bot1 by Comeuppance; 3 Hill Giant > Bot1 by Comeuppance
+? Bot2.Graveyard = Hill Giant; Grizzly Bears
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Prevented = 2 Grizzly Bears > Bot1 by Comeuppance; 3 Hill Giant > Bot1 by Comeuppance

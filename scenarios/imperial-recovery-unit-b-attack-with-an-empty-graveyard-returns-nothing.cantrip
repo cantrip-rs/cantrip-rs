@@ -1,0 +1,48 @@
+# Imperial Recovery Unit: the Unit and Juggernaut are both cast on turn 1 with Black Lotus and four Moxes. The graveyard holds only Black
+# Lotus, which is not a creature or Vehicle card, so the attack trigger has no legal target and returns nothing (CR 603.3d). On turn 3
+# Juggernaut crews the Unit, which attacks Bot2 unblocked for 3, so Bot2 goes from 20 to 17 and Bot1's hand holds only the turn-3 draw.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Imperial Recovery Unit
+Juggernaut
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Imperial Recovery Unit.Cast
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Imperial Recovery Unit.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Imperial Recovery Unit > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 1

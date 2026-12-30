@@ -1,0 +1,42 @@
+# Sky Cycle, "the number of Vehicles you control": Bot2's Smuggler's Copter is not counted, so X is 2 and Bot2's Phyrexian Walker (0/3)
+# lives.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Sky Cycle
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Ruby
+Mox Pearl
+Smuggler's Copter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Smuggler's Copter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sky Cycle.Cast
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 2

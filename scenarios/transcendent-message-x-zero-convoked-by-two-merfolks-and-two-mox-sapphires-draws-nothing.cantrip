@@ -1,0 +1,52 @@
+# Transcendent Message at X = 0 costs {U}{U}{U}{U}. Two Merfolks of the Pearl Trident convoke for two {U} and the two Mox Sapphires'
+# {U}{U} pays the rest, so the pool is empty. Draw X cards with X = 0 draws nothing: the hand holds only the Island drawn on turn 3,
+# the library keeps all thirteen cards, and Mox Ruby and Mox Jet stay untapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Merfolk of the Pearl Trident
+Merfolk of the Pearl Trident
+Transcendent Message
+Island
+Forest
+Plains
+Mountain
+Swamp
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Transcendent Message.Cast(X: 0; Convoke: Merfolk of the Pearl Trident#1, Merfolk of the Pearl Trident#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island
+Bot1.Library.Count = 13
+Bot1.Graveyard = Transcendent Message
+Bot1.Battlefield.Merfolk of the Pearl Trident#1.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Stack.Count = 0

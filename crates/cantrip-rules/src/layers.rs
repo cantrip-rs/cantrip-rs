@@ -28,6 +28,22 @@ pub fn source_chars(cards: &CardTable, state: &GameState, log: &[Record], id: Ob
     }
 }
 
+/// Whether `protected`'s protection from permanents that were cast this turn (CR 702.16a) covers `source`: a permanent, or one as it last
+/// was (CR 608.2h), that a spell cast this turn became (CR 608.3), or the permanent spell itself, judged as the permanent it is about to
+/// be. A creature that a mutating creature spell cast this turn merged with is one, on top or underneath: what refers to the spell refers
+/// to the merged permanent (CR 702.140f; the owner's ruling, 2026-12-29), which the spell links as it does a permanent it became. A
+/// permanent put onto the battlefield, what a copy of a spell became or merged with (CR 707.10) and a card a spell became elsewhere were
+/// not cast.
+/// The history is read only for a protection that asks. Beside `Chars::protected_from`, wherever the rules judge a source by it.
+pub(crate) fn cast_this_turn_barred<'a>(protected: &Chars, state: &GameState, history: impl FnOnce() -> History<'a>, source: ObjectId) -> bool {
+    protected.protection_cast_this_turn && {
+        let zone = state.obj(source).zone.kind();
+        let permanent = matches!(zone, ZoneKind::Battlefield | ZoneKind::PhasedOut);
+        let permanent_spell = |cast: &Cast| !cast.is(CardType::Instant) && !cast.is(CardType::Sorcery);
+        history().casts().any(|cast| cast.spell == source && permanent_spell(cast) || permanent && state.obj(cast.spell).became == Some(source))
+    }
+}
+
 /// How many threads are working out an object's abilities' givers now (`ability_givers`): read first, so the layers pay one
 /// relaxed load per entry for the watching the rest of the time.
 static WATCHING: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
@@ -608,7 +624,8 @@ struct View<'a> {
     /// effect's are the text the object has (`CardTable::linked_to`).
     asking: Option<Linked>,
     /// The card the static ability being asked is printed on, where it is one of a merged permanent's components other than
-    /// the one it has now (CR 702.140e; `LayerQuery::text_of`), with `asking` that component's link.
+    /// the one it has now (CR 702.140e; `LayerQuery::text_of`), with `asking` that component's link, or one an effect gave its object
+    /// (`as_given`).
     text: Option<CardId>,
     /// The words of the text the static ability being asked is (CR 612.3), with `asking` where an effect gave it its object
     /// (`given_text`), which `words` of that object answers: a given ability's own, not those of the object that has it. None
@@ -622,9 +639,10 @@ impl<'a> View<'a> {
     }
 
     /// This view, asking as a static ability an effect gave an object: linked as `by` (CR 607.5), in the words of the text it is
-    /// (`given_text`, CR 612.3).
-    fn as_given(&self, by: Linked, words: Option<WordsKey>) -> View<'a> {
-        View { asking: Some(by), given_words: words, ..*self }
+    /// (`given_text`, CR 612.3), printed on the card `ability` is of, not on its new object's (`text_of`): blitz's haste and draw,
+    /// given by Henzie "Toolbox" Torre, gives the draw his card lists. After layer 6, where no ability is given, `by` says it.
+    fn as_given(&self, by: Linked, ability: Option<AbilityRef>, words: Option<WordsKey>) -> View<'a> {
+        View { asking: Some(by), text: Some(ability.map_or(by.text, |a| a.card)), given_words: words, ..*self }
     }
 
     /// This view, asking as a static ability printed on another component of a merged permanent (`by`, CR 702.140e) where it
@@ -710,6 +728,10 @@ impl LayerQuery for View<'_> {
 
     fn history(&self) -> History<'_> {
         History::with_receipts(self.log, self.state.turn.number, &self.state.cost_receipts)
+    }
+
+    fn exiled_to_cast(&self, by: Linked) -> Vec<ObjectId> {
+        cantrip_api::history::exiled_to_cast(self.state, by, self.log)
     }
 
     fn chars(&self, id: ObjectId) -> Chars {
@@ -1976,6 +1998,8 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_corrupted: false,
         ring_bearer: false,
         protection_ring_bearers: false,
+        protection_spells: false,
+        protection_cast_this_turn: false,
         protection_everything: false,
         hexproof_from: worded_hexproof(def.hexproof_from, words),
         must_attack: 0,
@@ -2717,7 +2741,7 @@ fn applies(view: &View, o: &ObjCtx, entry: &GEntry, snap: &Snap) -> bool {
         GKind::Given { holder, st, ability, by, words, .. } => {
             o.on_battlefield
                 && ability.is_none_or(|a| view.chars(holder).abilities.contains(&Some(a)))
-                && (st.affects)(&view.as_given(by, words), holder, id, &snap.chars)
+                && (st.affects)(&view.as_given(by, ability, words), holder, id, &snap.chars)
         }
         // One part alone: where its zone and the object admit it (`part_applies`).
         GKind::Effect(e, parts) if parts.n <= 1 => {
@@ -2869,11 +2893,11 @@ fn apply_written(view: &View, layer: Layer, o: &ObjCtx, entry: &GEntry, chars: &
     match entry.kind {
         GKind::Retained { effect, st, binding, .. } => apply_static(st, &view.as_text(binding.by), effect.source, id, chars),
         GKind::Static { source, st, by, .. } => apply_static(st, &view.as_text(by), source, id, chars),
-        GKind::Given { holder, st, by, words, .. } => apply_static(st, &view.as_given(by, words), holder, id, chars),
+        GKind::Given { holder, st, ability, by, words, .. } => apply_static(st, &view.as_given(by, ability, words), holder, id, chars),
         GKind::Effect(e, parts) if parts.n <= 1 => apply_effect(view.cards, &e, layer, chars),
         // Every part of one effect in this layer, together (CR 613.6).
         GKind::Effect(e, parts) => apply_parts(view.cards, view.state, o, e, parts, layer, chars),
-        GKind::Granted { st, by, words, .. } => (st.apply)(&view.as_given(by, words), id, chars),
+        GKind::Granted { st, ability, by, words, .. } => (st.apply)(&view.as_given(by, ability, words), id, chars),
         GKind::Bestow { aura, .. } if layer == Layer::Type => {
             let aura = view.cards.get(aura);
             (chars.types, chars.subtypes) = (aura.types, aura.subtypes);
@@ -3384,6 +3408,8 @@ enum Field {
     Bits(Vec<u64>),
     /// A number: the same change is the same difference.
     Number(Option<i32>),
+    /// Numbers each of which only a greater one replaces: the same change is the same number offered.
+    Greatest([u32; 5]),
     /// The abilities: the same change is the same ones added and removed, as multisets (CR 113.2c: an ability given twice
     /// is two instances).
     Abilities(Vec<AbilityRef>),
@@ -3391,7 +3417,7 @@ enum Field {
     Plain(u64),
 }
 
-fn fields(c: &Chars) -> [(&'static str, Field); 24] {
+fn fields(c: &Chars) -> [(&'static str, Field); 25] {
     use std::hash::{Hash, Hasher};
     let plain = |v: &dyn Fn(&mut std::collections::hash_map::DefaultHasher)| {
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -3413,8 +3439,9 @@ fn fields(c: &Chars) -> [(&'static str, Field); 24] {
         ("toughness", Field::Number(c.toughness)),
         ("keywords", Field::Bits(vec![c.keywords.0 as u64, (c.keywords.0 >> 64) as u64])),
         ("protection", bits(c.protection.0.into())),
-        // Each instance adds bits only (`SparedProtection`).
+        // Each instance adds bits, and a moment that stands if it is the first (`SparedProtection`).
         ("protection sparing Auras", Field::Bits(c.protection_spared.bits())),
+        ("protection sparing what is attached", Field::Greatest(c.protection_spared.moments())),
         ("protection from types", bits(c.protection_types.0.into())),
         ("protection from subtypes", Field::Bits(c.protection_subtypes.0.to_vec())),
         ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
@@ -3431,6 +3458,8 @@ fn fields(c: &Chars) -> [(&'static str, Field); 24] {
                     | u64::from(c.protection_colored_spells) << 1
                     | u64::from(c.protection_everything) << 2
                     | u64::from(c.protection_multicolored) << 3
+                    | u64::from(c.protection_spells) << 4
+                    | u64::from(c.protection_cast_this_turn) << 5
                     | u64::from(c.protection_spell_types.0) << 16,
             ),
         ),
@@ -3502,6 +3531,11 @@ fn takes_from_its_object(x: &Chars, ax: &Chars, y: &Chars, ay: &Chars, strict: b
             }
             return Some(name);
         }
+        if let (Field::Greatest(x_n), Field::Greatest(ax_n), Field::Greatest(y_n), Field::Greatest(ay_n)) = (x_i, ax_i, y_i, ay_i)
+            && (0..x_n.len()).all(|k| ax_n[k] == ay_n[k] || (ax_n[k] == x_n[k] && ax_n[k] > ay_n[k]) || (ay_n[k] == y_n[k] && ay_n[k] > ax_n[k]))
+        {
+            continue;
+        }
         if let (Some(dx), Some(dy)) = (change(x_i, ax_i), change(y_i, ay_i))
             && dx == dy
         {
@@ -3565,6 +3599,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protection = ColorSet::of(Color::Red));
     vary(&|c| c.protect_sparing(ColorSet::of(Color::White), TypeSet::NONE, Spares::Aura(ObjectId(7))));
     vary(&|c| c.protect_sparing(ColorSet::NONE, TypeSet::of(&[CardType::Enchantment]), Spares::Auras));
+    vary(&|c| c.protect_sparing(ColorSet::of(Color::Green), TypeSet::NONE, Spares::Already { since: 7, controller: PlayerId(1) }));
     vary(&|c| c.protection_types = TypeSet::of(&[CardType::Creature]));
     vary(&|c| c.protection_subtypes = SubtypeSet::of(&[Subtype::Demon]));
     vary(&|c| c.protection_creatures_without = SubtypeSet::of(&[Subtype::Demon]));
@@ -3589,6 +3624,8 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protection_snow = true);
     vary(&|c| c.protection_corrupted = true);
     vary(&|c| c.protection_ring_bearers = true);
+    vary(&|c| c.protection_spells = true);
+    vary(&|c| c.protection_cast_this_turn = true);
     vary(&|c| c.protection_everything = !c.protection_everything);
     vary(&|c| c.must_attack += 1);
     vary(&|c| c.toxic += 1);
@@ -4232,6 +4269,8 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::ProtectionFromSnow
         | EffectKind::ProtectionFromCorrupted
         | EffectKind::ProtectionFromRingBearers
+        | EffectKind::ProtectionFromSpells
+        | EffectKind::ProtectionFromCastThisTurn
         | EffectKind::GainRiot
         | EffectKind::HexproofFrom(_)
         | EffectKind::ProtectionFromEverything
@@ -4417,6 +4456,8 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::ProtectionFromSnow) => chars.protection_snow = true,
             (Layer::Ability, EffectKind::ProtectionFromCorrupted) => chars.protection_corrupted = true,
             (Layer::Ability, EffectKind::ProtectionFromRingBearers) => chars.protection_ring_bearers = true,
+            (Layer::Ability, EffectKind::ProtectionFromSpells) => chars.protection_spells = true,
+            (Layer::Ability, EffectKind::ProtectionFromCastThisTurn) => chars.protection_cast_this_turn = true,
             (Layer::Ability, EffectKind::GainRiot) => chars.riot += 1,
             (Layer::Ability, EffectKind::HexproofFrom(qualities)) => chars.hexproof_from = chars.hexproof_from.and(qualities),
             (Layer::Ability, EffectKind::ProtectionFromEverything) => chars.protection_everything = true,
@@ -4693,7 +4734,9 @@ pub fn can_target_with_x(cards: &'static CardTable, state: &GameState, log: &[Re
                 {
                     return false;
                 }
-                if target_chars.protected_from_by(&source_chars, || source_mana_value(cards, state, asker.source, &source_chars, x), asker.controller) {
+                if target_chars.protected_from_by(&source_chars, || source_mana_value(cards, state, asker.source, &source_chars, x), asker.controller)
+                    || cast_this_turn_barred(target_chars, state, || History::new(log, state.turn.number), asker.source)
+                {
                     return false;
                 }
                 // A resolved rule that no spell of some colors may (Autumn's Veil's "can't be the targets of blue or black spells"):
@@ -5236,6 +5279,8 @@ mod tests {
             protection_corrupted: false,
             ring_bearer: false,
             protection_ring_bearers: false,
+            protection_spells: false,
+            protection_cast_this_turn: false,
             protection_everything: false,
             hexproof_from: HexproofFrom::NONE,
             must_attack: 0,

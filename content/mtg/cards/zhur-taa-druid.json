@@ -1,0 +1,8 @@
+{
+  "name": "Zhur-Taa Druid",
+  "manaCost": "{R}{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G}.\nWhenever you tap this creature for mana, it deals 1 damage to each opponent."
+}

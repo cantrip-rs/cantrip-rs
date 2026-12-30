@@ -1,0 +1,45 @@
+# "Destroy target land." (CR 115.1, 701.8a): Bot2's Mox Pearl is refused as the target, since it is not a land, and Bot2's Island, the
+# other permanent it controls, is destroyed. Bot1 pays {4}{R} from its four Moxes and the Mountain it played on turn three, and the pool
+# is empty afterwards. The Mox Pearl stays on Bot2's battlefield.
+
+[Bot1 Deck]
+Memorial to War
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mountain x15
+
+[Bot2 Deck]
+Mox Pearl
+Island x19
+
+[Actions]
+Bot1.Hand.Memorial to War.Play
+? Bot1.Battlefield.Memorial to War.Tapped = true
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+! Bot1.Battlefield.Memorial to War.Activate(Ability: Destroy; Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Memorial to War.Activate(Ability: Destroy; Bot2.Battlefield.Island)
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Island
+Bot2.Battlefield = Mox Pearl
+Bot1.Graveyard = Memorial to War
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Mana =

@@ -1,0 +1,90 @@
+# The Indomitable may be cast from the graveyard while you control three or more tapped Pirates and/or Vehicles (CR 601.3, 113.6e,
+# 301.7). Bot2 destroys it with Shatter on turn 2. Bot1 casts Smuggler's Copter (a Vehicle) on turn 3, then Brineborn Cutthroat and
+# Kitesail Corsair (both Pirates) on turn 5. On turn 7 Cutthroat crews the Copter, which attacks with Corsair: three tapped permanents,
+# two of them Pirates and one a Vehicle, so the Indomitable is cast from the graveyard in the second main phase.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+The Indomitable
+Island
+Island
+Smuggler's Copter
+Island
+Brineborn Cutthroat
+Kitesail Corsair
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Indomitable.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.The Indomitable)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brineborn Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kitesail Corsair.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Brineborn Cutthroat)
+[Bot1.BeginCombat]
+Bot1.Attack(Smuggler's Copter > Bot2; Kitesail Corsair > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.The Indomitable.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.The Indomitable.Tapped = false

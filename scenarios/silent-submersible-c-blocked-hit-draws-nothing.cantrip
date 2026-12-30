@@ -1,0 +1,50 @@
+# Silent Submersible draws only when it deals combat damage to a player or planeswalker (CR 510.2, 603.2). On turn 3 Juggernaut crews it
+# and it attacks Bot2; Bot2's Ornithopter (0/2) blocks, so no damage reaches a player and the trigger does not fire. Bot2 stays at 20
+# and Bot1's library is unchanged (only the turn-3 draw): 12 cards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Silent Submersible
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silent Submersible.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Silent Submersible.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Silent Submersible > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter > Silent Submersible)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Library.Count = 12
+Bot1.Battlefield.Silent Submersible.Tapped = true

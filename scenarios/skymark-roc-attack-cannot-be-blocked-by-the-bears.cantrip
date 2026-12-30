@@ -1,0 +1,57 @@
+# Skymark Roc has flying (CR 702.9), so Bot2's Grizzly Bears cannot block it: the block is refused on turn 9, Bot1 declines the trigger, and the Roc's 3 damage reaches Bot2.
+[Bot1 Deck]
+Plains
+Island
+Skymark Roc
+Plains
+Island
+Plains
+Island
+Island x18
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Skymark Roc.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Skymark Roc > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot2.Block(Grizzly Bears > Skymark Roc)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.CombatDamage]
+? Stack.Count = 0
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 17

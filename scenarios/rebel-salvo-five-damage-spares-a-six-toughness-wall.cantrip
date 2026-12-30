@@ -1,0 +1,47 @@
+# Rebel Salvo (CR 120.3): "deals 5 damage to target creature or planeswalker". Bot2's Wall of Earth ({1}{R}, 0/6 Defender) takes five and
+# survives with toughness 6. Six damage would kill it, so a mutant that deals six is caught. Rebel Salvo costs {2}{R} with no Equipment,
+# paid by Mox Ruby, Mountain and Mountain on turn 5.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Rebel Salvo
+Forest x20
+
+[Bot2 Deck]
+Wall of Earth
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Wall of Earth.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Rebel Salvo.Cast(Bot2.Battlefield.Wall of Earth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Earth.Damage = 5
+Bot1.Graveyard = Rebel Salvo

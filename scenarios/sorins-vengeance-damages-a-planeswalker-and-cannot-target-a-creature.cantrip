@@ -1,0 +1,40 @@
+# Sorin's Vengeance is refused Bot2's Memnite as a target, since a creature is neither a player nor a planeswalker, and is aimed at Gideon
+# Blackblade: 10 damage takes his 4 loyalty away and he dies. Bot1 still gains 10 (20 -> 30).
+
+[Bot1 Deck]
+Swamp
+Black Lotus x2
+Sorin's Vengeance
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Gideon Blackblade
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Gideon Blackblade.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Sorin's Vengeance.Cast(Memnite)
+Bot1.Hand.Sorin's Vengeance.Cast(Gideon Blackblade)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 30
+Bot2.Life = 20
+Bot2.Battlefield = Memnite

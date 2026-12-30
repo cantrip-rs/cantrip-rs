@@ -1,0 +1,62 @@
+# Untapped Sokrates has hexproof: Bot2 can't target him with Shock, though Bot1 can. He has defender and can't attack while Memnite
+# can. Tapped for his ability he has no hexproof and Shock is legal.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 5; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Sokrates, Athenian Teacher
+Memnite
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Shock x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sokrates, Athenian Teacher.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Sokrates, Athenian Teacher)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Sokrates, Athenian Teacher)
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Sokrates, Athenian Teacher > Bot2)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Sokrates, Athenian Teacher.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Sokrates, Athenian Teacher)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sokrates, Athenian Teacher.Damage = 2
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Prevented = 1 Memnite > Bot2 by Memnite
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 1
+Bot2.Hand.Count = 1

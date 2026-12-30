@@ -185,10 +185,11 @@ def is_keyword_line(line):
 
 
 def keyword_parts(line):
-    """'Flying, vigilance' -> ['Flying', 'vigilance']; 'Ward—Pay 3 life.' and 'Protection from red' stay whole."""
+    """'Flying, vigilance' and an older card's 'Flash; convoke' -> two keywords; 'Ward—Pay 3 life.' and 'Protection from
+    red' stay whole."""
     if "—" in line:
         return [line]
-    return [p.strip() for p in re.split(r",(?![^{]*\})", line) if p.strip()]
+    return [p.strip() for p in re.split(r"[,;](?![^{]*\})", line) if p.strip()]
 
 
 def keyword_name(part):

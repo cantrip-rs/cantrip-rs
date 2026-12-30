@@ -1,0 +1,38 @@
+# With Painter's Servant naming red, Grindstone mills Bot2's two Darksteel Colossi. Both are shuffled into the library instead, and
+# were milled all the same (the owner's ruling, 2026-12-29): they share a color, so the process repeats with the same two cards for
+# ever, a loop of mandatory actions, and the game is a draw (CR 104.4b): here once the history is as long as the scenario lets it get (RX-1).
+
+[Event Limit]
+5000
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Painter's Servant
+Grindstone
+Swamp x12
+
+[Bot2 Deck]
+Island x7
+Darksteel Colossus
+Darksteel Colossus
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Hand.Grindstone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Grindstone.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Draw
+DrawReason = EventLimit

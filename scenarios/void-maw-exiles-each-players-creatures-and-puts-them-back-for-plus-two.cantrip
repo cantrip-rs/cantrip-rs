@@ -1,0 +1,69 @@
+# Void Maw: Bot1's own Memnite and Bot2's Grizzly Bears are exiled instead of dying. Its cost puts one of them, chosen by Bot1,
+# into its owner's graveyard for +2/+2. With both spent it can't be activated, and on turn 5 it is a 4/5 again. It has trample.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Void Maw
+Memnite
+Black Lotus
+Shock
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Void Maw.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Void Maw.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Grizzly Bears
+Bot1.Battlefield.Void Maw.Activate
+Bot1.Choose(Grizzly Bears)
+? Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Void Maw.Power = 6
+? Bot1.Battlefield.Void Maw.Toughness = 7
+Bot1.Battlefield.Void Maw.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Void Maw.Power = 8
+? Bot1.Graveyard = Memnite; Shock; Shock; Black Lotus; Black Lotus; Black Lotus
+! Bot1.Battlefield.Void Maw.Activate(Cost: short)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Void Maw.Power = 4
+Bot1.Battlefield.Void Maw.Toughness = 5
+Bot1.Battlefield.Void Maw.Keywords = Trample
+Exile.Count = 0

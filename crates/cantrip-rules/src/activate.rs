@@ -297,6 +297,7 @@ pub(crate) fn activated_options(cx: &Cx, player: PlayerId, options: &mut Vec<Act
                             || chars.has(Keyword::Flash)
                             || cx.card(cx.s().obj(id).card).cast_as_though_flash
                             || flash_if_met(cx, cx.card(cx.s().obj(id).card), id, player)
+                            || cx.card(cx.s().obj(id).card).flash_if_x_at_most.is_some()
                             || flash_for_some_target(cx, cx.card(cx.s().obj(id).card), id, player)
                             || sorcery_timing(cx, player)
                             || as_though_flash(cx, id, None)) =>
@@ -822,7 +823,7 @@ fn activate_worded(
 
     // CR 602.2b, 601.2i: its costs paid, the ability is activated; what happens after is no longer while it is being activated.
     cx.g.activation = None;
-    cx.emit_by(Event::AbilityActivated { source, ability, player, by: Grant::of(granted), types }, item.instance);
+    cx.emit_by(Event::AbilityActivated { source, ability, player, by: Grant::of(granted), types, serial: with.serial }, item.instance);
 
     ops::commit_crime(cx, player, source, &targets);
     Ok(())

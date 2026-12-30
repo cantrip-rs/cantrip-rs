@@ -1,0 +1,21 @@
+# Shifting Wall (CR 704.5f): cast with X = 0 it enters as a 0/0 with no counters and is put into the graveyard as a state-based action.
+
+[Bot1 Deck]
+Shifting Wall
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Shifting Wall.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Shifting Wall

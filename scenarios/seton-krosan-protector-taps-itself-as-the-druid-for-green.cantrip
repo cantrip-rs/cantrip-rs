@@ -1,0 +1,37 @@
+# Seton, Krosan Protector is a Druid, so it can tap itself to pay its own "Tap an untapped Druid you control" cost (CR 118.3). Cast
+# for {G}{G}{G} on turn 3 from a Forest, a Mox Emerald and a Llanowar Elves, it taps once for {G}; the pool shows it, and Seton is
+# tapped.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Seton, Krosan Protector
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}{G}
+Bot1.Hand.Seton, Krosan Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seton, Krosan Protector.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Seton, Krosan Protector.Tapped = true

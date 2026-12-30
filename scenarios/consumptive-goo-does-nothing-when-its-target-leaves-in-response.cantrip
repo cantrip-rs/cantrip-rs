@@ -1,0 +1,51 @@
+# Consumptive Goo (1/1): Bot1 pays {2}{B}{B} to target Bot2's Memnite, and Bot2 answers with Disfigure on its own Memnite (CR 608.2b). The
+# Memnite is gone, so the one-target ability does not resolve: no -1/-1 and no counter; the Goo stays a 1/1. Bot2's Swamp pays for Disfigure
+# on turn 5, and Black Lotus and an Island pay for the Goo's ability.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Consumptive Goo
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp
+Disfigure
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Consumptive Goo.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Consumptive Goo.Activate(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite; Disfigure
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Consumptive Goo.Power = 1
+Bot1.Battlefield.Consumptive Goo.Toughness = 1

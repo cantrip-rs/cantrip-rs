@@ -37,7 +37,7 @@ static PLAIN: CardDef = CardDef { name: "Flashback Cost Test Plain", cost: mana(
 
 /// "This spell costs {3} less to cast this way."
 fn less_by_flashback(q: &dyn Query, spell: ObjectId, _: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
-    if q.casting_for_flashback(spell) { CostDelta::less(3) } else { CostDelta::NONE }
+    if q.casting_for(spell, WayKind::Flashback) { CostDelta::less(3) } else { CostDelta::NONE }
 }
 
 static CHEAPER_THIS_WAY: CardDef = CardDef { name: "Flashback Cost Test Cheaper This Way", cost: mana("{5}"), own_cost_changes: &[less_by_flashback], ..PRINTED };
@@ -56,7 +56,7 @@ static CONDITIONAL: CardDef = CardDef {
 /// "Flashback costs you pay cost {2} less."
 fn stone(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
     match costed {
-        Costed::Spell(spell) if player == q.obj(source).controller && q.casting_for_flashback(spell) => CostDelta::less(2),
+        Costed::Spell(spell) if player == q.obj(source).controller && q.casting_for(spell, WayKind::Flashback) => CostDelta::less_of_keyword(2),
         _ => CostDelta::NONE,
     }
 }

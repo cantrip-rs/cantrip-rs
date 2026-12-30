@@ -1,0 +1,6 @@
+{
+  "name": "Skycloud Egg",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}, Sacrifice this artifact: Add {W}{U}. Draw a card. (Activate only as an instant.)"
+}

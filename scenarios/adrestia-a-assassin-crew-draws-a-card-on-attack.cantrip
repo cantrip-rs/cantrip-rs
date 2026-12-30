@@ -1,0 +1,49 @@
+# Adrestia (cost 3, 4/3, Islandwalk, Crew 1; "Whenever Adrestia attacks, if an Assassin crewed it this turn, draw a card. Adrestia
+# becomes an Assassin in addition to its other types until end of turn"): Bot1 casts Adrestia and Agate-Blade Assassin on turn 1 with
+# Black Lotus and four Moxes. On turn 3 the Assassin crews Adrestia, which attacks Bot2 unblocked for 4 and draws a card: Bot2 goes from
+# 20 to 16, and Bot1's hand holds the turn-3 draw (an Island) plus the card drawn from the attack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Adrestia
+Agate-Blade Assassin
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Agate-Blade Assassin.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Adrestia.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Adrestia.Activate(Ability: Crew)
+Bot1.Choose(Agate-Blade Assassin)
+[Bot1.BeginCombat]
+Bot1.Attack(Adrestia > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 2

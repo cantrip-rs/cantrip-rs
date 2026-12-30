@@ -1,0 +1,56 @@
+# Rhystic Syphon ({3}{B}{B}, CR 107.4) cast by Bot1 on turn 9 with five lands of which only one, a Swamp, makes black: the cast is
+# refused, short of a second black source. On turn 11 Bot1 plays a second Swamp and pays exactly {3}{B}{B} with two Swamps,
+# two Islands and a Forest, leaving the second Forest untapped; Bot2 has no lands and declines, so Bot2 goes to 15 and Bot1 to 25.
+
+[Bot1 Deck]
+Swamp
+Island
+Forest
+Island
+Forest
+Rhystic Syphon
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Rhystic Syphon.Cast(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Rhystic Syphon.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Life = 15
+? Bot1.Life = 25
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 25

@@ -1,0 +1,8 @@
+{
+  "name": "Frogmite",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Frog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)"
+}

@@ -1,0 +1,58 @@
+# N'Yami-Class Mother Ship, "If it's a permanent card, you may put it onto the battlefield. If you don't put it onto the battlefield, put it
+# into your hand": the top card is Lightning Bolt, no permanent card. Even if Bot1 says yes, the Bolt goes to its hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Amateur Hero
+N'Yami-Class Mother Ship
+Island
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Amateur Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.N'Yami-Class Mother Ship.Cast
+Bot1.Battlefield.N'Yami-Class Mother Ship.Activate(Ability: Crew)
+Bot1.Choose(Amateur Hero)
+[Bot1.BeginCombat]
+Bot1.Attack(N'Yami-Class Mother Ship > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand = Lightning Bolt
+Bot1.Library.Count = 20

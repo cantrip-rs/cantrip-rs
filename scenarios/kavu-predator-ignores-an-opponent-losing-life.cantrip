@@ -1,0 +1,35 @@
+# Kavu Predator: only a gain counts. Lava Spike takes 3 life from Bot2, and the Predator stays a 2/2 with no counter.
+
+[Bot1 Deck]
+Black Lotus
+Kavu Predator
+Mox Ruby
+Lava Spike
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kavu Predator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Kavu Predator.Power = 2
+Bot1.Battlefield.Kavu Predator.Toughness = 2
+Bot1.Battlefield.Kavu Predator.Counters.PlusOnePlusOne = (absent)

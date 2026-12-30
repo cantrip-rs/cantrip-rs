@@ -1,0 +1,33 @@
+# Renegade Freighter, Crew 2: its only creature is Ornithopter (power 0), so the crew activation is refused (CR 702.122a). The
+# Freighter stays untapped and does not attack, so Bot2 stays at 20 and the attack trigger never happens.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Renegade Freighter
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Renegade Freighter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Renegade Freighter.Activate(Ability: Crew; Cost: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Renegade Freighter.Tapped = false
+Bot1.Hand.Count = 1

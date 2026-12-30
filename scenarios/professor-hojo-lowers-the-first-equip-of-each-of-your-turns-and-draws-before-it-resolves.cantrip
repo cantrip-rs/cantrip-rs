@@ -1,0 +1,72 @@
+# Professor Hojo: "The first activated ability you activate during your turn that targets a creature you control costs {2} less to
+# activate. Whenever one or more creatures you control become the target of an activated ability, draw a card. This ability triggers
+# only once each turn." (CR 601.2f, 602.2b, 603.2). On turn 3 the first equip {3} of the turn costs {1}, and its card is drawn while
+# the equip is still on the stack. After it an equip {3} costs {3}, which two Moxes can't pay, and Shuko's equip {0} draws nothing. On
+# turn 5 the first equip {3} costs {1} again, and draws again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Shuko
+Professor Hojo
+Accorder's Shield
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Professor Hojo.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Accorder's Shield.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shuko.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Professor Hojo.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Professor Hojo.Supertypes = Legendary
+? Bot1.Battlefield.Professor Hojo.Types = Creature
+? Bot1.Battlefield.Professor Hojo.Subtypes = Human; Scientist
+? Bot1.Battlefield.Professor Hojo.Power = 2
+? Bot1.Battlefield.Professor Hojo.Toughness = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Accorder's Shield.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+? Bot1.Mana =
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 4
+! Bot1.Battlefield.Accorder's Shield.Activate(Bot1.Battlefield.Professor Hojo; Ability: Equip; Mana: short)
+Bot1.Battlefield.Shuko.Activate(Bot1.Battlefield.Professor Hojo; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Professor Hojo.Power = 3
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Accorder's Shield.Activate(Bot1.Battlefield.Professor Hojo; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Professor Hojo.Toughness = 5

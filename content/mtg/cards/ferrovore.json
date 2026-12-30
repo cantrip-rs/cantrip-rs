@@ -1,0 +1,8 @@
+{
+  "name": "Ferrovore",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}, Sacrifice an artifact: This creature gets +3/+0 until end of turn."
+}

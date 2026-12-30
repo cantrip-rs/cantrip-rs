@@ -1,0 +1,51 @@
+# Dreadmobile has menace (CR 702.111): it can be blocked only by two or more creatures, so Bot2's lone Ornithopter may not block it.
+# Dreadmobile is cast on turn 1 with four Moxes, Juggernaut crews it on turn 3, and it attacks Bot2 for 3. The refused block is checked
+# before damage: Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Dreadmobile
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dreadmobile.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dreadmobile.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Dreadmobile > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter > Dreadmobile)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Dreadmobile.Tapped = true
+Bot2.Battlefield.Ornithopter.Power = 0

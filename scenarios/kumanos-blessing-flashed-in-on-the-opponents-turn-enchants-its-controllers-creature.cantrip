@@ -1,0 +1,37 @@
+# Kumano's Blessing has flash (CR 702.8): Bot1 casts it on Bot2's turn, in Bot2's main phase after Bot2 passes with an empty stack,
+# paying {2}{R} from three Moxen, and it enchants Bot1's own Memnite. Turn 2 is still Bot2's turn when the Aura resolves.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Kumano's Blessing
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kumano's Blessing.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Memnite; Kumano's Blessing
+Bot1.Graveyard.Count = 0

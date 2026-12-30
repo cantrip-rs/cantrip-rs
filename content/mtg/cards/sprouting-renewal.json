@@ -1,0 +1,7 @@
+{
+  "name": "Sprouting Renewal",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nChoose one —\n• Create a 2/2 green and white Elf Knight creature token with vigilance.\n• Destroy target artifact or enchantment.",
+  "convoke": true
+}

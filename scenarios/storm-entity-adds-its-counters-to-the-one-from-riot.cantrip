@@ -1,0 +1,41 @@
+# Storm Entity (CR 614.1c, 616.1): Rhythm of the Wild gives it riot. Bot1 applies riot first and takes the counter, and its own ability adds
+# one for each of the four other spells cast this turn (two Moxen, Black Lotus and the Rhythm): five counters, a 6/6.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Black Lotus
+Rhythm of the Wild
+Storm Entity
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rhythm of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Storm Entity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(riot)
+Bot1.Name(+1/+1 counter)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Storm Entity.Power = 6
+Bot1.Battlefield.Storm Entity.Toughness = 6
+Bot1.Battlefield.Storm Entity.Counters.PlusOnePlusOne = 5

@@ -1,0 +1,39 @@
+# Turntimber Basilisk: "block this creature this turn if able" ends with the turn (CR 611.2a). Bot1 accepts on turn 3 and does
+# not attack. On turn 5 the Basilisk attacks and Wall of Vines need not block, so Bot2 takes 2.
+
+[Bot1 Deck]
+Black Lotus
+Turntimber Basilisk
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest
+Wall of Vines
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turntimber Basilisk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Vines.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot2.Battlefield.Wall of Vines)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Turntimber Basilisk > Bot2)
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

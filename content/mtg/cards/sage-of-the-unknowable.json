@@ -1,0 +1,8 @@
+{
+  "name": "Sage of the Unknowable",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "{T}: Add {C}. Spend this mana only to cast a colorless spell or to activate an ability."
+}

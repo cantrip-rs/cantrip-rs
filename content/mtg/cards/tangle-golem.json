@@ -1,0 +1,8 @@
+{
+  "name": "Tangle Golem",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Golem",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Affinity for Forests (This spell costs {1} less to cast for each Forest you control.)"
+}

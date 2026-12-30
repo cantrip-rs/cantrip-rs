@@ -21,7 +21,7 @@ const AN_EVEN_CREATURE_CARD: Selection =
 /// 701.17c), and not a "may".
 fn each_player_mills_four_then_put_an_even_creature_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let milled = library::each_player_mills(g, 4);
+    let milled = library::each_player_mills(g, 4).cards;
     g.end_sentence();
     for card in choose::select(g, you, item.object, Purpose::PutOntoBattlefield, milled, AN_EVEN_CREATURE_CARD)? {
         g.put_onto_battlefield_by(card, you, false, you)?;

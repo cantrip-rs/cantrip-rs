@@ -1,0 +1,46 @@
+# Safe Passage protects a creature you control that entered after it resolved: it changes no characteristics, so what it is
+# about is asked as damage would be dealt (CR 611.2c). On turn 3 Bot1 casts it and then Ornithopter (0/2), and Bot2's Shock
+# deals the Ornithopter nothing. On turn 4 the effect is over and a second Shock destroys it.
+
+[Variant]
+Bot1: hand 5; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Safe Passage
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Safe Passage.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Shock
+? Bot1.Battlefield.Ornithopter.Damage = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Ornithopter; Safe Passage

@@ -1,0 +1,46 @@
+# Dross Golem: "Affinity for Swamps" (CR 702.41a) costs {1} less for each Swamp its caster controls: {5} less two = {3}.
+# Turn 3: two Swamps are in play and Mox Jet is not yet, so the cost of three is one short: refused. Bot2's Swamp does not count
+# (with it the cost would be two, payable). Mox Jet, an artifact but not a Swamp, then makes three sources: the cost is paid
+# exactly and the pool is empty. The expectation shows Dross Golem's Fear keyword.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Dross Golem
+Swamp
+Swamp
+Island
+Island
+Island x18
+
+[Bot2 Deck]
+Swamp
+Swamp
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Dross Golem.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dross Golem.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Dross Golem.Types = Artifact; Creature
+Bot1.Battlefield.Dross Golem.Power = 3
+Bot1.Battlefield.Dross Golem.Toughness = 2
+Bot1.Battlefield.Dross Golem.Keywords = Fear

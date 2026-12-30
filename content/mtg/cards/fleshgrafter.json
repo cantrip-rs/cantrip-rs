@@ -1,0 +1,8 @@
+{
+  "name": "Fleshgrafter",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Discard an artifact card: This creature gets +2/+2 until end of turn."
+}

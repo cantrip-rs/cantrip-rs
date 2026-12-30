@@ -1,0 +1,40 @@
+# Griffin Canyon: "{T}: Untap target Griffin. If it's a creature, it gets +1/+1 until end of turn." Bot1 plays the Canyon on turn 1
+# and on turn 3 taps it for {C} to help cast Fledgling Griffin, a 2/2. On turn 5 the Griffin attacks, Bot2 going from 20 to 18, and
+# is tapped; after combat the Canyon untaps it, and it is a 3/3 (CR 701.26b, 608.2h).
+
+[Bot1 Deck]
+Griffin Canyon
+Plains
+Fledgling Griffin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Griffin Canyon.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Griffin Canyon.Activate(Ability: Add)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fledgling Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fledgling Griffin.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Attack(Fledgling Griffin > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Griffin Canyon.Activate(Bot1.Battlefield.Fledgling Griffin; Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fledgling Griffin.Power = 3
+? Bot1.Battlefield.Fledgling Griffin.Toughness = 3
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Fledgling Griffin.Tapped = false
+Bot1.Battlefield.Fledgling Griffin.Power = 3
+Bot1.Battlefield.Fledgling Griffin.Toughness = 3
+Bot1.Battlefield.Griffin Canyon.Tapped = true

@@ -1,0 +1,57 @@
+# Noxious Ghoul: its "Zombie" is a word of its text (CR 612.2). Artificial Evolution makes it Bear: Bot2's Grizzly Bears
+# entering then triggers the Ghoul (which is now a Bear itself), and the non-Bear Walking Corpse gets -1/-1 while the Bears
+# and the Ghoul do not.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Noxious Ghoul
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Walking Corpse
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Noxious Ghoul.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Walking Corpse.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Noxious Ghoul)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Bear)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Walking Corpse.Power = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Noxious Ghoul.Power = 3

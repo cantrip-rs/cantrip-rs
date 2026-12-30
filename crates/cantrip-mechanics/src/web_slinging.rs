@@ -29,8 +29,8 @@ pub const fn granted(applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool
         text,
         applies,
         cost: InsteadOfManaCost::Cost(Cost::mana(mana).and(return_tapped_to_hand(1, creature))),
-        flash: false,
         kind: WayKind::WebSlinging,
+        ..SpellAlternative::PLAIN
     }
 }
 

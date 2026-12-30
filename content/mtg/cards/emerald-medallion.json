@@ -1,0 +1,6 @@
+{
+  "name": "Emerald Medallion",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Green spells you cast cost {1} less to cast."
+}

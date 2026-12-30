@@ -1,0 +1,6 @@
+{
+  "name": "Nine-Ringed Bo",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: This artifact deals 1 damage to target Spirit creature. If that creature would die this turn, exile it instead."
+}

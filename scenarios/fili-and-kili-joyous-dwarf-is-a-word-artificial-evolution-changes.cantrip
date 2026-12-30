@@ -1,0 +1,35 @@
+# Artificial Evolution (CR 612.2) turns "Dwarf" into "Goblin" in Fíli and Kíli, Joyous's text: their {R}{R} may then be spent on Goblin,
+# Equipment, and Saga spells. It can't cast Dwarven Trader ({R}) any more, but it does cast Raging Goblin ({R}).
+
+[Bot1 Deck]
+Black Lotus
+Fíli and Kíli, Joyous
+Mox Sapphire
+Artificial Evolution
+Dwarven Trader
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fíli and Kíli, Joyous.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Fíli and Kíli, Joyous)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Fíli and Kíli, Joyous.Activate
+? Bot1.Mana = {R}{R} (EquipmentOrGoblinOrSagaSpells)
+! Bot1.Hand.Dwarven Trader.Cast(Mana: short)
+Bot1.Hand.Raging Goblin.Cast
+? Bot1.Mana = {R} (EquipmentOrGoblinOrSagaSpells)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Fíli and Kíli, Joyous; Mox Sapphire; Raging Goblin

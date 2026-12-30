@@ -1,0 +1,8 @@
+{
+  "name": "Decorated Champion",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another Warrior your team controls enters, put a +1/+1 counter on this creature."
+}

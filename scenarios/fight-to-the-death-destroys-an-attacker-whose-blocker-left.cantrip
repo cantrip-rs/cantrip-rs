@@ -1,0 +1,52 @@
+# Fight to the Death, ruling: an attacking creature that was blocked stays blocked though its blocker has left combat
+# (CR 509.1h). Bot1 returns its own blocking Ornithopter to its hand with Unsummon; the Memnite it blocked is
+# destroyed, and Bot2's unblocked Hill Giant is not.
+
+[Bot1 Deck]
+Fight to the Death
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Unsummon
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Hill Giant > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Ornithopter > Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fight to the Death.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Fight to the Death; Unsummon
+Bot2.Graveyard = Memnite; Black Lotus
+Bot2.Battlefield.Hill Giant.Power = 3

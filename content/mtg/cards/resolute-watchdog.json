@@ -1,0 +1,11 @@
+{
+  "name": "Resolute Watchdog",
+  "manaCost": "{W}",
+  "type": "Creature — Dog",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Defender\n{1}, Sacrifice this creature: Target creature you control gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "keywords": [
+    "Defender"
+  ]
+}

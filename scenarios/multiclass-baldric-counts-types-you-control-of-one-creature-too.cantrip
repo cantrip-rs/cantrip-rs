@@ -1,0 +1,59 @@
+# Universal Automaton, a changeling, is all four types: the equipped Phyrexian Walker has all four keywords, but one creature is no
+# full party, and Lightning Bolt kills it. Bot2's Cleric counts for nothing.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Multiclass Baldric
+Universal Automaton
+Phyrexian Walker
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Cabal Evangel
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Cabal Evangel.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Multiclass Baldric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Multiclass Baldric.Activate(Phyrexian Walker; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Multiclass Baldric.Activate(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Keywords = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Keywords = Deathtouch; Flying; Haste; Lifelink
+? Bot1.Battlefield.Universal Automaton.Keywords = Changeling
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Phyrexian Walker; Lightning Bolt

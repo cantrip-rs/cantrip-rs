@@ -1,0 +1,61 @@
+# Phytohydra and Bubble Matrix ("Prevent all damage that would be dealt to creatures."): Phytohydra's controller chooses which
+# applies first (the ruling; CR 616.1). For the first Lightning Bolt Bot1 chooses Phytohydra's own effect and it gets three
+# counters; for the second, the Matrix, and it gets none.
+
+[Variant]
+Bot1: hand 11; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Phytohydra
+Bubble Matrix
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Phytohydra.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Bubble Matrix.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phytohydra)
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Phytohydra)
+? Bot1.Battlefield.Phytohydra.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phytohydra)
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Bubble Matrix)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Phytohydra.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Phytohydra.Damage = 0

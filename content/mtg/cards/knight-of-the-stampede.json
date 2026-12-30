@@ -1,0 +1,8 @@
+{
+  "name": "Knight of the Stampede",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Dinosaur spells you cast cost {2} less to cast."
+}

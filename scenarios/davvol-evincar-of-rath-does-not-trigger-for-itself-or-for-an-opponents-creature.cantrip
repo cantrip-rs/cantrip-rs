@@ -1,0 +1,32 @@
+# Davvol, Evincar of Rath: "Whenever another creature you control enters, you lose 1 life and add {B}." Davvol entering itself puts no
+# trigger on the stack, and neither does Bot2's Memnite on turn 2: Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Davvol, Evincar of Rath
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Davvol, Evincar of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Davvol, Evincar of Rath.Tapped = false
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20

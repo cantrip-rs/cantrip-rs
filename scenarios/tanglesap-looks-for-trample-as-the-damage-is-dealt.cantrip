@@ -1,0 +1,49 @@
+# Tanglesap looks for trample as a creature deals its damage (the ruling). Bot1 attacks with Defiant Elf, which has it, and
+# Boros Swiftblade, which has not: the Swiftblade's first-strike damage is prevented. Before the second combat damage step (CR
+# 510.4) Rush of Adrenaline gives it +2/+1 and trample, and it deals 3; the Elf deals 1.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Boros Swiftblade
+Defiant Elf
+Rush of Adrenaline
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Tanglesap
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Boros Swiftblade.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Defiant Elf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Boros Swiftblade > Bot2; Defiant Elf > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Tanglesap.Cast
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 20
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Rush of Adrenaline.Cast(Boros Swiftblade)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16

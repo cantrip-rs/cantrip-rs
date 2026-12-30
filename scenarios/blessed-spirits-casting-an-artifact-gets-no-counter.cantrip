@@ -1,0 +1,42 @@
+# Blessed Spirits (CR 603.2): the trigger is for enchantment spells only. Bot1 casts Memnite, an artifact creature that costs {0}, on
+# turn 3; the Spirits stay 2/2 with no counter.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Blessed Spirits
+Memnite
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blessed Spirits.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Blessed Spirits.Power = 2
+Bot1.Battlefield.Blessed Spirits.Toughness = 2

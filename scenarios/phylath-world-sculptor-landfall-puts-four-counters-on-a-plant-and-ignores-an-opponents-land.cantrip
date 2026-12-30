@@ -1,0 +1,53 @@
+# Phylath, World Sculptor: Bot2's Forest on turn 4 triggers nothing. Bot1's Swamp on turn 5 does, and the targeted Plant gets
+# four +1/+1 counters (0/1 to 4/5); the other Plant stays 0/1.
+
+[Bot1 Deck]
+Phylath, World Sculptor
+Black Lotus
+Mox Emerald
+Forest
+Mountain
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Phylath, World Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Plant Token#1.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Target(Bot1.Battlefield.Plant Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Plant Token#1.Power = 4
+Bot1.Battlefield.Plant Token#1.Toughness = 5
+Bot1.Battlefield.Plant Token#2.Power = 0
+Bot1.Battlefield.Plant Token#2.Toughness = 1
+Bot1.Battlefield.Phylath, World Sculptor.Counters.PlusOnePlusOne = (absent)

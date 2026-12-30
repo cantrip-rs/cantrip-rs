@@ -26,7 +26,7 @@ pub static CARD: CardDef = CardDef {
         applies: your_spell,
         cost: InsteadOfManaCost::LifeForManaValue,
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::MARSHLAND_BLOODCASTER
 };

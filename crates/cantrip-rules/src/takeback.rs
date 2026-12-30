@@ -219,7 +219,7 @@ pub(crate) struct Takeback {
     /// The searches of the required casts under way (`required`), innermost last.
     pub(crate) search: Vec<crate::required::Search>,
     /// Whether the run has made a control of a player that lasts until a resolution is over (`Duration::UntilResolved`):
-    /// only then is one looked for to end as the resolution finishes (`resolve::resolve`).
+    /// only then, or where an earlier stage may have, is one looked for to end as the resolution finishes (`resolve::resolve`).
     pub(crate) controls_until_resolved: bool,
     /// The mana the ability resolving now has had each player add so far (`pay::window::noting_mana_added`, CR 106.4), the
     /// innermost one's: `Some` only while an ability in the game could trigger on it.

@@ -1,0 +1,28 @@
+# Consume Spirit ({X}{1}{B}) cast by Bot1 on turn 3 with X 2 at Bot2: Bot2 takes 2 (20 -> 18) and Bot1 gains 2 (20 -> 22). Black Lotus
+# (BBB) pays the two of X and the {B}, and the Island's blue pays the {1}, which any mana may pay.
+
+[Bot1 Deck]
+Island x2
+Black Lotus
+Consume Spirit
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Consume Spirit.Cast(Bot2; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Graveyard = Consume Spirit; Black Lotus

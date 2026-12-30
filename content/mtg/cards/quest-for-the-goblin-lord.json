@@ -1,0 +1,6 @@
+{
+  "name": "Quest for the Goblin Lord",
+  "manaCost": "{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a Goblin you control enters, you may put a quest counter on this enchantment.\nAs long as this enchantment has five or more quest counters on it, creatures you control get +2/+0."
+}

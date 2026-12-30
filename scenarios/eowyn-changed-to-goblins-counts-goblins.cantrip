@@ -1,0 +1,47 @@
+# "Human" is a creature type word in Eowyn's text (CR 612.2): changed to Goblin on the spell, an Eager Cadet entering makes
+# nothing on turn 3 and a Goblin Piker on turn 5 makes two Goblin Knights.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Éowyn, Shieldmaiden
+Artificial Evolution
+Island
+Eager Cadet
+Goblin Piker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Éowyn, Shieldmaiden.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Éowyn, Shieldmaiden)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eager Cadet.Cast
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Goblin Knight Token#2.Power = 2
+Bot1.Battlefield.Count = 8

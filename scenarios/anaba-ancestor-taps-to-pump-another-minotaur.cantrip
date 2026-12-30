@@ -1,0 +1,46 @@
+# Anaba Ancestor ({1}{R} 1/1 Minotaur): "{T}: Another target Minotaur creature gets +1/+1 until end of turn." On turn 7 Bot1 taps Anaba to give its Deathbellow Raider (a Minotaur, 2/3) +1/+1: the Raider is 3/4 and Anaba is tapped.
+[Bot1 Deck]
+Mountain x6
+Anaba Ancestor
+Deathbellow Raider
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Anaba Ancestor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Deathbellow Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Anaba Ancestor.Activate(Bot1.Battlefield.Deathbellow Raider)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Deathbellow Raider.Power = 3
+Bot1.Battlefield.Deathbellow Raider.Toughness = 4
+Bot1.Battlefield.Anaba Ancestor.Tapped = true

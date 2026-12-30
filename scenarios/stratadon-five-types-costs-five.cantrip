@@ -1,0 +1,34 @@
+# Stratadon, {10}: Bot1's Tundra, Badlands and Forest have all five basic land types, so it costs {5}, paid with three lands and two Moxen.
+
+[Bot1 Deck]
+Stratadon
+Mox Pearl
+Mox Jet
+Tundra
+Badlands
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Badlands.Activate(Ability: {B})
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stratadon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stratadon.Power = 5

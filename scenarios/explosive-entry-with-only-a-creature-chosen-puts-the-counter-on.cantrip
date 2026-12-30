@@ -1,0 +1,51 @@
+# Explosive Entry (CR 601.2c): each "up to one" is its own choice. The artifact slot refuses a creature that is no artifact and refuses two
+# artifacts, and may stay empty; the creature slot refuses a Mox and refuses two creatures. Raging Goblin gets the counter; both Moxen stay.
+
+[Bot1 Deck]
+Black Lotus
+Raging Goblin
+Explosive Entry
+Mox Jet
+Mox Ruby
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Explosive Entry.Cast
+! Bot1.Target(Bot1.Battlefield.Raging Goblin)
+! Bot1.Target(Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Mox Ruby)
+Bot1.Target()
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+! Bot1.Target(Bot1.Battlefield.Raging Goblin; Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Raging Goblin)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 2
+Bot1.Battlefield.Raging Goblin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Graveyard = Explosive Entry; Black Lotus

@@ -1,0 +1,25 @@
+# Crowd's Favor costs {R}: with two Islands and no red source, the cast is refused and the Memnite keeps no first strike and stays a 1/1.
+
+[Bot1 Deck]
+Island
+Crowd's Favor
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Crowd's Favor.Cast(Memnite; Mana: short)
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 0

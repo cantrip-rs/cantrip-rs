@@ -1,0 +1,12 @@
+{
+  "name": "Panther Robot",
+  "manaCost": "{10}",
+  "type": "Artifact Creature — Cat Robot",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nReach, trample",
+  "keywords": [
+    "Reach",
+    "Trample"
+  ]
+}

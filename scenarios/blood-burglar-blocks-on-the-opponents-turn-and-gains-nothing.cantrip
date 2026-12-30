@@ -1,0 +1,50 @@
+# Blood Burglar's lifelink is only during Bot1's turn. On turn 4 (Bot2's turn) Bot2's Memnite (1/1) attacks and Bot1's Blood Burglar blocks it:
+# the Burglar deals 2 to the Memnite, which dies, and Bot1 stays at 20 (no lifelink on Bot2's turn).
+
+[Bot1 Deck]
+Swamp
+Blood Burglar
+Island x5
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blood Burglar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Blood Burglar > Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Blood Burglar.Power = 2
+Bot1.Battlefield.Blood Burglar.Toughness = 2

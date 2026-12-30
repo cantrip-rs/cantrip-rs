@@ -1,0 +1,11 @@
+{
+  "name": "Angelic Observer",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Angel Advisor",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Affinity for Citizens (This spell costs {1} less to cast for each Citizen you control.)\nFlying",
+  "keywords": [
+    "Flying"
+  ]
+}

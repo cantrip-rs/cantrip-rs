@@ -1,0 +1,11 @@
+{
+  "name": "Chani, Blade of Sietch Tabr",
+  "manaCost": "{3}{R}{G}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Double strike\nYou may play an additional land on each of your turns.\nLandfall — Whenever a land you control enters, put a +1/+1 counter on target creature. If that land is a Desert, that creature gains vigilance, hexproof, and haste until end of turn.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

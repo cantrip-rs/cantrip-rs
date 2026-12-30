@@ -1,0 +1,47 @@
+# Bulette (CR 603.4): "At the beginning of your end step, if a creature died this turn". Bot2's Memnite dies on Bot2's turn 2, and nothing
+# triggers in that end step; at Bot1's end step on turn 3 no creature has died that turn, so Bulette is still a 3/3 on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Bulette
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bulette.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Bulette.Power = 3
+? Bot1.Battlefield.Bulette.Toughness = 3
+? Bot1.Battlefield.Bulette.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Battlefield.Bulette.Power = 3
+Bot1.Battlefield.Bulette.Toughness = 3
+Bot1.Battlefield.Bulette.Counters.PlusOnePlusOne = (absent)

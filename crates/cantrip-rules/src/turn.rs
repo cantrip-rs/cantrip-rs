@@ -726,6 +726,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             }
             cx.st().update_turn(|t| t.combat_began = true);
             take_controlled_combat(cx, active);
+            begin_next_combat_rules(cx, active);
         }
         crate::settle::step_began(cx, turn.step());
     }
@@ -893,6 +894,19 @@ fn take_controlled_combat(cx: &mut Cx, player: PlayerId) {
     let controllers: Vec<PlayerId> = (0..cx.s().players.len()).map(|i| cx.s().player_controller(PlayerId(i as u8))).collect();
     take_controlled(cx, player, |w| w == ControlWindow::CombatPhase, Duration::EndOfCombat);
     ops::record_player_control(cx, &controllers);
+}
+
+/// The combat phase `player` takes now is the one a rule about an object they control waits for, "during its controller's next
+/// combat phase" (`Duration::DuringItsControllersNextCombatPhase`): it lasts until this phase ends (CR 611.2a).
+fn begin_next_combat_rules(cx: &mut Cx, player: PlayerId) {
+    for at in 0..cx.s().effects.len() {
+        let e = cx.s().effects[at];
+        let begins = e.duration == Duration::DuringItsControllersNextCombatPhase
+            && matches!(e.kind, EffectKind::LastingRule { about: Target::Object(id), .. } if cx.s().obj(id).controller == player);
+        if begins {
+            cx.st().effect_set(at, ContinuousEffect { duration: Duration::EndOfCombat, ..e });
+        }
+    }
 }
 
 /// One replacement effect that would skip the step or combat phase about to begin (CR 614.10).
@@ -1945,7 +1959,8 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
             return false;
         }
     }
-    !a.protected_from_by(&b, || cantrip_api::mana_value_of(&|c| cx.card(c), cx.s(), blocker, &b), cx.s().obj(blocker).controller)
+    !layers::cast_this_turn_barred(&a, cx.s(), || cx.history(), blocker)
+        && !a.protected_from_by(&b, || cantrip_api::mana_value_of(&|c| cx.card(c), cx.s(), blocker, &b), cx.s().obj(blocker).controller)
 }
 
 /// Whether a static ability lets `blocker` block `attacker` as though it had reach (CR 609.4, 702.9b;

@@ -1,0 +1,61 @@
+# Chani, Blade of Sietch Tabr: "You may play an additional land on each of your turns" (CR 305.2). On turn 5 Bot1 plays a
+# Forest, casts Chani with five mana (Forest, Forest, Mountain, Mox Emerald, Mox Pearl), then plays a Desert as its second land
+# of the turn, which Chani allows. A third land is refused, with a Forest still in hand (CR 305.2a). The Desert's landfall has
+# Chani as the only creature, so Chani is the target (CR 115.2): it gets its counter (4/4) and the keywords, since the land was
+# a Desert.
+
+[Bot1 Deck]
+Chani, Blade of Sietch Tabr
+Mox Pearl
+Mox Emerald
+Forest
+Mountain
+Desert
+Forest
+Memnite
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chani, Blade of Sietch Tabr.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Desert.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.LandsPlayed = 2
+! Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Chani, Blade of Sietch Tabr.Power = 4
+? Bot1.Battlefield.Chani, Blade of Sietch Tabr.Toughness = 4
+
+[Expect]

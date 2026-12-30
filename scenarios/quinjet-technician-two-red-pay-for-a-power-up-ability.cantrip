@@ -1,0 +1,38 @@
+# Quinjet Technician: "{T}: Add {R}{R}. Spend this mana only to activate power-up abilities." Brave Brawler enters on turn 3, so its
+# power-up {4}{W} costs {1}{W} less: the {3} is paid with the Technician's {R}{R} and Mox Sapphire's {U}, and it gets two counters.
+
+[Bot1 Deck]
+Black Lotus
+Quinjet Technician
+Brave Brawler
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Quinjet Technician.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brave Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Quinjet Technician.Activate(Ability: Spend)
+? Bot1.Mana = {R}{R} (PowerUpAbilities)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Brave Brawler.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Brave Brawler.Counters.PlusOnePlusOne = 2

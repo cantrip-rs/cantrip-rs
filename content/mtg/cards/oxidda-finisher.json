@@ -1,0 +1,11 @@
+{
+  "name": "Oxidda Finisher",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Ogre Rebel",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "Affinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)\nTrample",
+  "keywords": [
+    "Trample"
+  ]
+}

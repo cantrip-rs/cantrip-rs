@@ -1,0 +1,40 @@
+# Recuperate, "You gain 6 life." chosen: it needs no target, and Bot1 goes to 26. It is "Choose one": neither no mode nor both
+# can be chosen, though Memnite could be the target of the second.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 0; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Recuperate
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Recuperate.Cast
+! Bot1.Modes(Count: 0)
+! Bot1.Modes(1; 2)
+Bot1.Modes(You gain 6 life)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 26
+Bot1.Graveyard = Recuperate

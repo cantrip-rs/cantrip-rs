@@ -1,0 +1,28 @@
+# Avengers Quinjet, "You may put a Hero creature card from your hand onto the battlefield": Bot1 chooses none, and Amateur Hero stays in
+# hand.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Avengers Quinjet
+Amateur Hero
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avengers Quinjet.Cast
+Bot1.Choose()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Amateur Hero
+Bot1.Battlefield = Avengers Quinjet

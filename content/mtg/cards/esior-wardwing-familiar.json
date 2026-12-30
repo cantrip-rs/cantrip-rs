@@ -1,0 +1,11 @@
+{
+  "name": "Esior, Wardwing Familiar",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Creature — Bird",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nSpells your opponents cast that target one or more commanders you control cost {3} more to cast.\nPartner (You can have two commanders if both have partner.)",
+  "keywords": [
+    "Flying"
+  ]
+}

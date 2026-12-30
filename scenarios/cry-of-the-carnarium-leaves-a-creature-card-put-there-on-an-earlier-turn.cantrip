@@ -1,0 +1,38 @@
+# Cry of the Carnarium (CR 608.2c): Bile Urchin was put into the graveyard from the battlefield on turn 1, not this turn, so the exile sentence does not cover it and it stays in the graveyard. Cry itself goes to the graveyard.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Ruby
+Bile Urchin
+Cry of the Carnarium
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Battlefield.Bile Urchin.Activate(Ability: loses 1 life; Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cry of the Carnarium.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Cry of the Carnarium; Bile Urchin
+Bot2.Life = 19

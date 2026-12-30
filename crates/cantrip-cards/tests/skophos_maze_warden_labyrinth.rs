@@ -26,7 +26,8 @@ fn it_triggers_on_another_creature_targeted_by_an_ability_of_your_labyrinth_alon
         .find_map(|(i, a)| if let AbilityDef::Triggered(t) = a { Some((i as u8, t.asked.unwrap())) } else { None }).unwrap();
     let asker = Asker::ability(warden, you, AbilityInstance::new(AbilityRef { card, index }, Acquired::OWN), None);
     let triggers = |target: ObjectId, by: ObjectId, controller: PlayerId, ability: bool| {
-        asked(&game, &asker, &Event::BecameTarget { target: Target::Object(target), by, controller, ability, serial: 1 }).map(|fired| fired.subject)
+        let (types, whose) = (game.chars(target).types, Some(game.controller(target)));
+        asked(&game, &asker, &Event::BecameTarget { target: Target::Object(target), by, controller, ability, serial: 1, types, whose }).map(|fired| fired.subject)
     };
     assert_eq!(triggers(yours, labyrinth, you, true), Some(Target::Object(yours)));
     assert_eq!(triggers(theirs, labyrinth, you, true), Some(Target::Object(theirs)), "whoever controls the creature");

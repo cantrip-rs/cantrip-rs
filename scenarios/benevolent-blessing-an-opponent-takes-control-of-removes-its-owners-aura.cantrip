@@ -1,0 +1,51 @@
+# Bot2 takes control of Bot1's Benevolent Blessing, white chosen, with Confiscate: "you" is Bot2 now, asked all the time (CR 109.5,
+# 611.3a; the owner's ruling, 2026-12-29), so Bot1's Holy Strength is no longer spared and goes to the graveyard; the Blessing, its
+# controller's own, stays on the Memnite (CR 702.16p).
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Holy Strength
+Plains
+Mox Ruby
+Benevolent Blessing
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Confiscate
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Strength.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Benevolent Blessing.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Benevolent Blessing)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Holy Strength
+Bot2.Battlefield = Benevolent Blessing; Confiscate
+Bot2.Battlefield.Benevolent Blessing.AttachedTo = Memnite

@@ -1,0 +1,45 @@
+# Phytohydra blocked by a creature with first strike gets its counters in the first combat damage step, before it deals its
+# own damage in the second (the ruling; CR 510.4): blocked by White Knight (2/2), it is 3/3 by then and destroys the Knight.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 3; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Phytohydra
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+White Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Phytohydra.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.White Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Phytohydra > Bot2)
+Bot2.Block(White Knight > Phytohydra)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Phytohydra.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Phytohydra.Damage = 0
+Bot2.Graveyard = White Knight

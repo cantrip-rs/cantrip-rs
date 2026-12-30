@@ -237,8 +237,8 @@ pub(crate) struct CastParts {
     /// The generic mana the permission it is cast by takes off the total (`CastTerms::reduced`), a change of its cost
     /// (`cast_change`).
     pub(crate) reduced: u32,
-    /// Cast for its flashback cost (CR 702.34a, `casts_for_flashback`).
-    pub(crate) flashback: bool,
+    /// The keyword whose cost it is cast for (CR 118.9, `casts_for`).
+    pub(crate) kind: Option<WayKind>,
 }
 
 pub(crate) fn cast_parts(advice: &Advice, player: PlayerId, option: &ActionOption, card: ObjectId) -> Option<CastParts> {
@@ -260,7 +260,7 @@ pub(super) fn cast_parts_by(
     card: ObjectId,
     granted: impl FnOnce(&Given<GrantedWay>, CardId) -> Option<Cost>,
 ) -> Option<CastParts> {
-    let (terms, by) = Way::named(q, cards, player, card, option.index, option.granted_by, option.paid_by)?.made_by(q, cards);
+    let (terms, by) = Way::named(q, cards, player, card, option.index, option.granted_by, option.paid_by)?.made_by(q, cards, player);
     let printed = q.state().obj(card).card;
     let whole = cards.get(printed);
     let def = cast_face(whole, option.index);
@@ -284,22 +284,24 @@ pub(super) fn cast_parts_by(
         // A waterbend cost among them is paid with the mana, which `base` has (`Cost::bends`), and no step of its own.
         owed: [def.additional_cost.unwrap_or(Cost::NONE).without_bends(), by.additional.without_bends()],
         reduced: terms.reduced,
-        flashback: casts_for_flashback(whole, option.index, &terms, &by),
+        kind: casts_for(whole, option.index, &terms, &by),
     })
 }
 
-/// Whether a cast of a card (`whole`) by its way `way`, made by `by` on `terms`, is for its flashback cost (CR 702.34a): the one it
-/// prints, or one a permission or a permanent gives it. Not where it is cast for another alternative cost (CR 118.9a), nor by
-/// aftermath or harmonize, which exile the spell as flashback does (CR 702.127a, 702.180a).
-pub(super) fn casts_for_flashback(whole: &CardDef, way: u8, terms: &CastTerms, by: &CastBy) -> bool {
-    terms.flashback
-        || match &by.way {
-            Some(given) => given.what.kind == WayKind::Flashback,
-            None => {
-                let own = usize::from(way).checked_sub(1).and_then(|n| whole.ways.get(n));
-                terms.instead.is_none() && by.alternative.is_none() && own.is_some_and(|own| own.kind == WayKind::Flashback)
-            }
-        }
+/// The keyword whose cost a cast of a card (`whole`) by its way `way`, made by `by` on `terms`, is for (CR 118.9, 702.34a, 702.152a):
+/// the way of its own it is cast by, or the one a permission or a permanent gives it. Only the one alternative cost it is cast for
+/// (CR 118.9a); aftermath and harmonize, which exile the spell as flashback does (CR 702.127a, 702.180a), are no flashback.
+pub(super) fn casts_for(whole: &CardDef, way: u8, terms: &CastTerms, by: &CastBy) -> Option<WayKind> {
+    if terms.flashback {
+        return Some(WayKind::Flashback);
+    }
+    if let Some(given) = &by.way {
+        return Some(given.what.kind);
+    }
+    if terms.instead.is_some() {
+        return None;
+    }
+    by.alternative_kind.or_else(|| usize::from(way).checked_sub(1).and_then(|n| whole.ways.get(n)).map(|own| own.kind))
 }
 
 /// Whether anything could change what casting `card` as `def` costs (CR 601.2f): a cost changer in play, one of the face's
@@ -837,6 +839,7 @@ fn deltas_each(
     let mut life = if tax_in_life { commander_tax } else { 0 };
     let mut least = 0u8;
     let mut discount = 0u32;
+    let mut of_keyword = 0u32;
     let mut loyalty = 0i32;
     let (mut only, mut spilling) = (false, false);
     let mut add = |delta: CostDelta| {
@@ -850,6 +853,7 @@ fn deltas_each(
         life += delta.life;
         least = least.max(delta.at_least);
         discount += delta.less_to_one;
+        of_keyword += delta.less_of_keyword;
         loyalty += delta.loyalty;
         if let Some(each) = each.as_deref_mut() {
             each.push(delta);
@@ -902,10 +906,34 @@ fn deltas_each(
             }
         }
     }
+    // What reduces the cost of the keyword it is cast for takes off no more than that cost has (`CostDelta::less_of_keyword`).
+    if of_keyword > 0 && let Costed::Spell(spell) = costed {
+        less.generic += of_keyword.min(keyword_generic(cx, q, spell));
+    }
     // Increases, then reductions (CR 601.2f), applied by the caller. Reductions of generic and colored mana commute, so the
     // order the player could apply them in changes nothing - but for a reduction of colored mana only beside a colored one
     // that takes generic mana where the color is missing (`ordered`, `order_losses`).
     Deltas { more, less, colored, life, least, discount, ordered: only && spilling, loyalty }
+}
+
+/// The generic mana of the cost of the keyword `spell` is being cast for (`Game::cast_for`), with the X announced, which `q` reads
+/// (CR 107.3a). A {2/W} not yet announced counts as the {2} it may be announced as (CR 601.2b).
+fn keyword_generic(cx: &Cx, q: &dyn Query, spell: ObjectId) -> u32 {
+    let Some(cost) = cx.g.cast_for.get().filter(|cast| cast.spell == spell && cast.kind.is_some()).map(|cast| cast.cost) else { return 0 };
+    let x = if cost.x > 0 && !cost.x_defined { u32::from(cost.x) * q.obj(spell).x } else { 0 };
+    cost.generic + x + 2 * cost.twobrid.iter().sum::<u32>()
+}
+
+/// `keyword`, the cost of the keyword a spell is cast for, once the {2/W} symbols of the total are announced (CR 601.2b, 107.4e),
+/// `before` the total as it was and `after` as announced: those announced as {2} are generic mana of it, for symbols that are alike
+/// are the payer's to tell apart.
+pub(super) fn twobrids_announced(keyword: &mut ManaCost, before: &ManaCost, after: &ManaCost) {
+    for c in 0..5 {
+        let m = Color::ALL[c].mana() as usize;
+        let as_generic = (before.twobrid[c] - after.twobrid[c]) - (after.symbols[m] - before.symbols[m]);
+        keyword.generic += 2 * keyword.twobrid[c].min(as_generic);
+        keyword.twobrid[c] = 0;
+    }
 }
 
 /// Whether a reduction `less` takes colored mana that, where the cost lacks it, comes off generic mana instead (CR 118.7c,
@@ -1663,19 +1691,20 @@ impl Drop for CastChange<'_> {
     }
 }
 
-/// While the value lives, `card` is judged as cast for its flashback cost where `flashback` says so (`Game::flashback_cast`): what
-/// changes that cost changes the total the advice reckons, as it will the cast's (CR 601.2f).
-pub(crate) struct JudgedFlashback<'a> {
-    cell: &'a std::cell::Cell<Option<crate::FlashbackCast>>,
-    was: Option<crate::FlashbackCast>,
+/// While the value lives, `card` is judged as cast for the cost of the keyword `kind`, `cost` (`Game::cast_for`): what changes that cost
+/// changes the total the advice reckons, as it will the cast's (CR 601.2f).
+pub(crate) struct JudgedFor<'a> {
+    cell: &'a std::cell::Cell<Option<crate::CastFor>>,
+    was: Option<crate::CastFor>,
 }
 
-pub(crate) fn judged_flashback<'a>(cx: &'a Cx, card: ObjectId, flashback: bool) -> JudgedFlashback<'a> {
-    let cell = &cx.g.flashback_cast;
-    JudgedFlashback { cell, was: cell.replace(flashback.then_some(crate::FlashbackCast { spell: card, for_its_cost: true, had: true })) }
+pub(crate) fn judged_for<'a>(cx: &'a Cx, card: ObjectId, kind: Option<WayKind>, cost: ManaCost) -> JudgedFor<'a> {
+    let cell = &cx.g.cast_for;
+    let judged = kind.map(|k| crate::CastFor { spell: card, kind, cost, had_flashback: k == WayKind::Flashback });
+    JudgedFor { cell, was: cell.replace(judged) }
 }
 
-impl Drop for JudgedFlashback<'_> {
+impl Drop for JudgedFor<'_> {
     fn drop(&mut self) {
         self.cell.set(self.was);
     }

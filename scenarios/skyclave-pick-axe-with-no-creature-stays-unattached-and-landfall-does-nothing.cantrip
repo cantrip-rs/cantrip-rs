@@ -1,0 +1,46 @@
+# Skyclave Pick-Axe: its enters trigger needs "target creature you control" (CR 115.1, 701.3b); with no creature Bot1 controls,
+# there is no legal target and nothing attaches. Landfall gives +2/+2 only to the equipped creature, and with none, no creature gets
+# it (ruling 2020-09-25). Memnite cast on turn five, then a Forest enters, stays 1/1 (CR 603.2, 613.4c).
+
+[Bot1 Deck]
+Memnite
+Skyclave Pick-Axe
+Forest x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Skyclave Pick-Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]

@@ -1,15 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{crew::crew, targets};
+use cantrip_mechanics::{crew::{crew, this_becomes_crewed}, targets};
 use cantrip_oracle as oracle;
-
-/// "Whenever this Vehicle becomes crewed" (CR 702.122, 603.2): each time a crew ability of it resolves, whether or not it was
-/// already a creature (the ruling).
-fn this_becomes_crewed(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::BecameCrewed { permanent } if *permanent == source => Fired::PLAIN,
-        _ => None,
-    }
-}
 
 /// "Other target Vehicle you control" (CR 115.1).
 fn other_vehicle_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {

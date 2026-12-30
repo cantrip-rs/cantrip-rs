@@ -1,0 +1,54 @@
+# Take for a Ride "has flash as long as you've committed a crime this turn" (CR 113.6e, 700.13): cast on Bot1's own creature
+# with no crime committed it triggers no Slitherwisp; after a Lightning Bolt at Bot2 the second one does.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Slitherwisp
+Black Lotus
+Black Lotus
+Take for a Ride
+Take for a Ride
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slitherwisp.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Take for a Ride.Cast(Bot1.Battlefield.Slitherwisp)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Take for a Ride.Cast(Bot1.Battlefield.Slitherwisp)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16

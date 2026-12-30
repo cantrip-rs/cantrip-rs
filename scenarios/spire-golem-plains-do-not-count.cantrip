@@ -1,0 +1,40 @@
+# Spire Golem: only Islands reduce its cost. Bot1 controls one Island, two Plains and Mox Pearl: cost {6} less one = {5}.
+# Four sources are one short of five, so the cast is refused. If the Plains counted the cost would be payable.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Plains
+Plains
+Spire Golem
+Plains
+Island
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Spire Golem.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Island.Types = Land

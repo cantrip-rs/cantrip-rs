@@ -1,0 +1,49 @@
+# Wave-Wing Elemental: landfall gives this creature +2/+2 until end of turn for each land its controller plays (CR 603.2,
+# 611.2a). Turn 1 Bot1 casts it with Black Lotus, two Moxes and an Island; turn 3 Bot1 plays an Island and it is 5/6 until the
+# end of the turn, then 3/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Wave-Wing Elemental
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wave-Wing Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Wave-Wing Elemental.Power = 3
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wave-Wing Elemental.Power = 5
+? Bot1.Battlefield.Wave-Wing Elemental.Toughness = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Wave-Wing Elemental.Power = 3
+Bot1.Battlefield.Wave-Wing Elemental.Toughness = 4
+Bot1.Battlefield.Wave-Wing Elemental.Keywords = Flying

@@ -1,0 +1,76 @@
+# Counterbalance: at an opponent's spell its controller may reveal their top card and counter the spell if the mana values
+# match: a land counters a Mox (0); Grizzly Bears (2) counters Blaze with X = 1, whose mana value is 2 (the ruling of
+# 2006-07-15); declining reveals nothing; a different value counters nothing; the card stays on top. Its controller's own
+# spells don't trigger it.
+
+[Bot1 Deck]
+Black Lotus
+Counterbalance
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Blaze
+Mountain
+Ornithopter
+Shock
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Counterbalance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Library.Top = Island
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot2.Graveyard = Mox Ruby
+? Bot1.Library.Top = Island
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mountain; Mox Emerald
+[T4 Bot2.Main1]
+# Bot1's turn-3 draw took the Island on top.
+? Bot1.Library.Top = Grizzly Bears
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Blaze.Cast(Bot1; X: 1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot2.Graveyard = Blaze; Mox Ruby
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Library.Top = Grizzly Bears
+Bot2.Battlefield = Mountain; Mox Emerald; Ornithopter

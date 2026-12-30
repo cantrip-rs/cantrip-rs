@@ -1,0 +1,57 @@
+# Candletrap ({W}) on Bot2's Prodigal Sorcerer: it has defender and can't attack, though its ability still deals 1. It blocks Bot1's
+# Memnite and deals no combat damage, while Memnite deals 1 and kills it; Candletrap goes to the graveyard.
+
+[Variant]
+Bot1: hand 3; maximum 30
+Bot2: hand 5; maximum 30
+
+[Bot1 Deck]
+Gleemox x1
+Candletrap
+Memnite
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Prodigal Sorcerer
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Candletrap.Cast(Bot2.Battlefield.Prodigal Sorcerer)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Prodigal Sorcerer.Keywords = Defender
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Prodigal Sorcerer > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+[T6 Bot2.Main1]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Prodigal Sorcerer > Memnite)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Memnite.Damage = 0
+Prevented = 1 Prodigal Sorcerer > Memnite by Candletrap
+Bot2.Graveyard = Prodigal Sorcerer
+Bot1.Graveyard = Candletrap

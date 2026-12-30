@@ -1,0 +1,59 @@
+# Mirko, Obsessive Theorist has power 1 at its first end step, so of the creature cards Tome Scour put in Bot1's graveyard
+# Memnite (power 1) can't be targeted and Ornithopter (power 0) can; it returns untapped. On turn 3 Mirko
+# attacks and vigilance leaves it untapped.
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Bot1 Deck]
+Mirko, Obsessive Theorist
+Black Lotus
+Mox Jet
+Mox Sapphire
+Tome Scour
+Swamp
+Swamp
+Memnite
+Ornithopter
+Darksteel Myr
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mirko, Obsessive Theorist.Cast
+[T1 Bot1.End]
+! Bot1.Target(Memnite)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Ornithopter.Counters.Finality = 1
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mirko, Obsessive Theorist > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Mirko, Obsessive Theorist.Tapped = false
+Bot1.Battlefield.Mirko, Obsessive Theorist.Keywords = Flying; Vigilance

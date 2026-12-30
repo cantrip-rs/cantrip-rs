@@ -1,0 +1,55 @@
+# Kazandu Mammoth: landfall counts a land put onto the battlefield by an effect (CR 603.2, 701.23). Turn 1 Black Lotus (green)
+# and Mox Emerald pay for the Mammoth. Turn 3 Bot1 plays a Forest (+2/+2), then Mox Emerald and the Forest pay for Rampant
+# Growth, and the Island it puts onto the battlefield adds another +2/+2: 7/7 that turn (CR 611.2a, each landfall trigger
+# resolves). The Island enters tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Kazandu Mammoth
+Rampant Growth
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kazandu Mammoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Kazandu Mammoth.Power = 3
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kazandu Mammoth.Power = 5
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kazandu Mammoth.Power = 7
+? Bot1.Battlefield.Kazandu Mammoth.Toughness = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Kazandu Mammoth.Power = 3
+Bot1.Battlefield.Kazandu Mammoth.Toughness = 3

@@ -12,7 +12,7 @@ fn opponent_may_have_you_draw_three_or_take_damage(g: &mut dyn Game, item: &Stac
     if effects::ask_may(g, opponent, item.object, Purpose::Ask(&ASK))? {
         effects::draw(g, item, 3)?;
     } else {
-        let milled = g.mill(item.controller, 3);
+        let milled = g.mill_result(item.controller, 3).milled;
         let total: u32 = milled.iter().map(|&card| g.mana_value(card)).sum();
         g.damage(item.object, Target::Player(opponent), total);
     }

@@ -1,0 +1,6 @@
+{
+  "name": "Endless Ranks of the Dead",
+  "manaCost": "{2}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, create X 2/2 black Zombie creature tokens, where X is half the number of Zombies you control, rounded down."
+}

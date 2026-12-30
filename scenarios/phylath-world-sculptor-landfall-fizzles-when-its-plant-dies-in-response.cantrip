@@ -1,0 +1,58 @@
+# Phylath, World Sculptor: Bot2 answers the landfall trigger with Disfigure, which kills the targeted Plant. The trigger has
+# no legal target left and does nothing (CR 608.2b): the other Plant stays 0/1 and Phylath has no counters.
+
+[Bot1 Deck]
+Phylath, World Sculptor
+Black Lotus
+Mox Emerald
+Forest
+Mountain
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Swamp
+Disfigure
+Forest x5
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Phylath, World Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Target(Bot1.Battlefield.Plant Token#1)
+Bot1.Pass
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Plant Token#1)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Plant Token#2 = (absent)
+Bot1.Battlefield.Plant Token.Power = 0
+Bot1.Battlefield.Plant Token.Toughness = 1
+Bot1.Battlefield.Phylath, World Sculptor.Counters.PlusOnePlusOne = (absent)
+Bot2.Graveyard.Count = 1

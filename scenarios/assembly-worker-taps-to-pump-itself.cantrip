@@ -1,0 +1,43 @@
+# Assembly-Worker ({3} artifact creature 2/2): "{T}: Target Assembly-Worker creature gets +1/+1 until end of turn." Cast on turn 5 with three Islands, it may tap on turn 7 to target itself: it becomes 3/3 and is tapped.
+[Bot1 Deck]
+Island x6
+Assembly-Worker
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Assembly-Worker.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Assembly-Worker.Activate(Bot1.Battlefield.Assembly-Worker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Assembly-Worker.Power = 3
+Bot1.Battlefield.Assembly-Worker.Toughness = 3
+Bot1.Battlefield.Assembly-Worker.Tapped = true

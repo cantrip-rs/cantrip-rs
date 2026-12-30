@@ -1,0 +1,51 @@
+# Refurbished Familiar (2/1 flying, "Affinity for artifacts" CR 702.41a) is cast on turn 5; Bot2 discards an Island.
+# Bot2 casts Memnite (1/1, no flying) on turn 2. On turn 7 the Familiar attacks Bot2 and Memnite cannot block it (CR 702.9b): 20 - 2 = 18.
+
+[Bot1 Deck]
+Mox Jet
+Plains
+Plains
+Refurbished Familiar
+Plains
+Plains
+Plains
+Plains x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Refurbished Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Refurbished Familiar > Bot2)
+! Bot2.Block(Memnite > Refurbished Familiar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Refurbished Familiar.Keywords = Flying

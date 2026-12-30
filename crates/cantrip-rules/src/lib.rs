@@ -306,6 +306,10 @@ mod x_paid_tests;
 #[cfg(test)]
 mod x_minimum_tests;
 #[cfg(test)]
+mod flash_x_tests;
+#[cfg(test)]
+mod given_keyword_cost_tests;
+#[cfg(test)]
 mod exile_activation_tests;
 #[cfg(test)]
 mod cost_choice_tests;
@@ -377,6 +381,8 @@ mod choice_publication_tests;
 mod instant_sorcery_entering_tests;
 #[cfg(test)]
 mod flashback_cost_tests;
+#[cfg(test)]
+mod kicked_mana_tests;
 #[cfg(test)]
 mod instructing_tests;
 #[cfg(test)]
@@ -674,6 +680,10 @@ pub struct Game {
     /// While permanents that enter together are worked out: what their devour abilities sacrifice so far, all of it sacrificed at the
     /// same time once each has chosen (`ops::devours_together`; Mycoloth's ruling, 2008-10-01). Bookkeeping of a call, not of the game.
     pub(crate) devouring: Option<Vec<ObjectId>>,
+    /// Which lasting "the next time ... enter as copies" effects (`EffectKind::NextEnterAsCopies`, by timestamp) have applied to an
+    /// object whose entry is worked out: they are used up once it arrives (`ops::next_copies_used`), so that they apply to all
+    /// that enter with it, and are not where it doesn't enter after all. Bookkeeping of a call, not of the game.
+    pub(crate) next_copies: Vec<(ObjectId, u32)>,
     /// The current mana activation's X, scoped across nested activations and reset before suspension returns.
     pub(crate) mana_activation_x: Option<u32>,
     /// The "when that mana is spent" delayed ability the mana ability being activated gives the mana it produces
@@ -728,9 +738,9 @@ pub struct Game {
     /// (`cast::cost::cast_change`). Each is one of the spell's cost changes from then on (`deltas_each`), so whatever works out a
     /// total has it. Cleared as a cast begins. Bookkeeping of a call; empty, and nothing allocated, in nearly every cast.
     pub(crate) cast_changes: std::cell::RefCell<Vec<(ObjectId, CostDelta)>>,
-    /// What flashback has to do with the spell being cast (CR 702.34a, `FlashbackCast`), from when it is put on the stack, or with the
-    /// card the advice judges as cast so (`cast::cost::judged_flashback`). Cleared as each frame begins. Bookkeeping of a call.
-    pub(crate) flashback_cast: std::cell::Cell<Option<FlashbackCast>>,
+    /// Which keyword's cost the spell being cast is cast for (CR 118.9, `CastFor`), from when it is put on the stack, or the card the
+    /// advice judges as cast so (`cast::cost::judged_for`). Cleared as each frame begins. Bookkeeping of a call.
+    pub(crate) cast_for: std::cell::Cell<Option<CastFor>>,
     /// While `Cx::ask_anew` asks: whether a player has left the game at the question. None while nothing is asked so.
     /// Bookkeeping of a call.
     pub(crate) asking_anew: Option<bool>,
@@ -771,16 +781,19 @@ impl OneEvent {
     pub const NONE: OneEvent = OneEvent { count: 0, began: None, log: 0, planning: 0 };
 }
 
-/// What flashback has to do with a cast (CR 702.34a): `Game::flashback_cast`.
+/// Which keyword's cost a spell is cast for, and whether it has flashback (CR 118.9, 702.34a): `Game::cast_for`.
 #[derive(Clone, Copy)]
-pub(crate) struct FlashbackCast {
+pub(crate) struct CastFor {
     pub(crate) spell: ObjectId,
-    /// It is cast for its flashback cost: what a change of "flashback costs" or of a spell "cast this way" asks
-    /// (`Query::casting_for_flashback`).
-    pub(crate) for_its_cost: bool,
+    /// The keyword whose cost it is cast for, if any: what a change of "flashback costs", "blitz costs" or of a spell "cast this
+    /// way" asks (`Query::casting_for`).
+    pub(crate) kind: Option<WayKind>,
+    /// The mana of that cost, with no additional cost and its symbols as announced so far: what a change of that keyword's costs
+    /// may take off (`CostDelta::less_of_keyword`).
+    pub(crate) cost: ManaCost,
     /// Its card had flashback in the graveyard it is cast from, whatever cost it is cast for, or the spell is cast for a flashback
     /// cost, as an Adventure is whose creature card has no flashback itself (`ManaPayment::Spell`).
-    pub(crate) had: bool,
+    pub(crate) had_flashback: bool,
 }
 
 /// A spell being cast (`Game::casting`).
@@ -889,9 +902,9 @@ impl Clone for Game {
             history_end: self.history_end,
             check: StateCheck::NONE,
             spells_as_cast: Default::default(),
-            own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
+            own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
-            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
+            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: self.cast_for.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
     }
 }
@@ -913,9 +926,9 @@ impl Game {
             check: StateCheck::NONE,
             spells_as_cast: Default::default(),
             own_text: self.own_text.clone(), producible_path: Default::default(), hypothetical_chance: None,
-            effect_words: self.effect_words.clone(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
+            effect_words: self.effect_words.clone(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
-            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
+            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: self.cast_for.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
     }
 
@@ -933,6 +946,7 @@ impl Game {
         self.effect_words.set(effect_words);
         self.afterward = None;
         self.devouring = None;
+        self.next_copies.clear();
         self.mana_activation_x = None;
         self.mana_rider = 0;
         self.mana_interval = None;
@@ -945,7 +959,7 @@ impl Game {
         self.choices_waiting.clear();
         self.casting = None;
         self.cast_changes.get_mut().clear();
-        self.flashback_cast.set(None);
+        self.cast_for.set(None);
         self.asking_anew = None;
         self.one_event = OneEvent::NONE;
     }
@@ -1136,7 +1150,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
+        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -1261,7 +1275,7 @@ impl Game {
             self.choices_waiting.clear();
             self.casting = None;
             self.cast_changes.get_mut().clear();
-            self.flashback_cast.set(None);
+            self.cast_for.set(None);
             // A declaration a run stopped in is declared again by that run (`turn::declare_attackers`); after `Game::goto` left it
             // for another position it is none.
             self.declaring.clear();
@@ -1650,7 +1664,7 @@ impl Game {
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
         let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
+        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll
@@ -1748,6 +1762,8 @@ impl Game {
                     protection_corrupted: c.protection_corrupted,
                     ring_bearer: c.ring_bearer,
                     protection_ring_bearers: c.protection_ring_bearers,
+                    protection_spells: c.protection_spells,
+                    protection_cast_this_turn: c.protection_cast_this_turn,
                     protection_everything: c.protection_everything,
                     hexproof_from: c.hexproof_from,
                     must_attack: c.must_attack,
@@ -3684,8 +3700,8 @@ impl Query for Game {
         permissions::has_given_flashback(self, self.cards, card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.flashback_cast.get().is_some_and(|cast| cast.spell == spell && cast.for_its_cost)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.cast_for.get().is_some_and(|cast| cast.spell == spell && cast.kind == Some(kind))
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -3817,8 +3833,8 @@ impl Query for Cx<'_> {
         permissions::has_given_flashback(self, self.cards(), card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.g.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.g.casting_for(spell, kind)
     }
 
     fn mana_ability_x(&self) -> Option<u32> {
@@ -4017,6 +4033,14 @@ impl Cx<'_> {
                 Foretell::ManaCostLess(_) => Grant { ability: AbilityRef::foretold_for_less(by.ability.card), ..by },
             },
         };
+        // And so are two the same ability gives for one card on other terms (Nahiri, Forged in Fury's), each by its place (`Grant::nth`).
+        let named = |p: &&PlayPermission| p.what == what && p.player == player && Grant { nth: 0, ..p.by } == by;
+        let beside = self.g.state.permissions.iter().filter(named);
+        let nth = match beside.clone().find(|p| p.grant == grant) {
+            Some(same) => same.by.nth,
+            None => beside.map(|p| p.by.nth + 1).max().unwrap_or(0),
+        };
+        let by = Grant { nth, ..by };
         let timestamp = if grant.is_an_ability() { self.g.state.timestamp() } else { 0 };
         let permission = PlayPermission { what, player, grant, by, turn, timestamp };
         // "Until you exile another card with [this]": this card is that other card, so the holder's last one from the same
@@ -4355,6 +4379,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::create_tokens_batch(self, tokens, false, None, &[]).map_err(|_| Suspend)
     }
 
+    fn reached_event_limit(&self) -> bool {
+        self.g.log.len() >= self.g.max_events
+    }
+
     fn mill(&mut self, player: PlayerId, count: u32) -> Vec<ObjectId> {
         ops::mill(self, player, count)
     }
@@ -4363,7 +4391,7 @@ impl cantrip_api::Game for Cx<'_> {
         ops::mill_result(self, player, count)
     }
 
-    fn mill_together(&mut self, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
+    fn mill_together(&mut self, mills: &[(PlayerId, u32)]) -> MillResult {
         ops::mill_together(self, mills)
     }
 
@@ -6003,7 +6031,7 @@ impl cantrip_api::Game for Cx<'_> {
         let player = self.g.state.obj(permanent).controller;
         let ability = AbilityRef { card: self.g.state.obj(permanent).card, index: activate::EXTRA_LOYALTY_ALLOWED };
         for _ in 0..times {
-            self.record(Event::AbilityActivated { source: permanent, ability, player, by: Grant::NONE, types: TypeSet::NONE });
+            self.record(Event::AbilityActivated { source: permanent, ability, player, by: Grant::NONE, types: TypeSet::NONE, serial: 0 });
         }
     }
 

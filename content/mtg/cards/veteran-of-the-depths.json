@@ -1,0 +1,8 @@
+{
+  "name": "Veteran of the Depths",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Merfolk Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes tapped, you may put a +1/+1 counter on it."
+}

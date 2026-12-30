@@ -1,0 +1,51 @@
+# Emerald Medallion: its controller's green spells cost {1} less - Grizzly Bears for one green mana - while a red spell and
+# the other player's green spell keep their cost (CR 601.2f, 118.7a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Emerald Medallion
+Grizzly Bears
+Goblin Cratermaker
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Emerald Medallion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Goblin Cratermaker.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Hand.Grizzly Bears.Cast(Mana: short)
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Emerald Medallion; Grizzly Bears; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire

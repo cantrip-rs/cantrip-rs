@@ -1,0 +1,71 @@
+# Cloudstone Curio: a nonartifact permanent entering asks to return another of yours that shares a permanent type. An artifact
+# entering does nothing; a creature entering can return an artifact creature (they share creature) but not the Curio, a land or
+# the other player's creature; "may" is declined; a land entering returns a land (CR 110.4, 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Cloudstone Curio
+Forest
+Ornithopter
+Llanowar Elves
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cloudstone Curio.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+# An artifact entering is no trigger.
+? Stack.Count = 0
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Cloudstone Curio)
+! Bot1.Choose(Forest)
+! Bot1.Choose(Llanowar Elves)
+! Bot1.Choose(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Ornithopter)
+? Bot1.Battlefield = Cloudstone Curio; Forest; Llanowar Elves
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+# Only the other land shares a type with this one.
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Forest)
+? Bot1.Battlefield = Cloudstone Curio; Forest; Llanowar Elves
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Cloudstone Curio; Forest; Grizzly Bears; Llanowar Elves
+Bot2.Battlefield = Ornithopter

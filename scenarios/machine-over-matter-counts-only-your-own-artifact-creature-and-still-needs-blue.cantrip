@@ -1,0 +1,40 @@
+# Machine Over Matter: "if you control an artifact creature". Bot2's Memnite takes nothing off for Bot1, so one blue mana is refused; with
+# Bot1's own Ornithopter {U} is left of the cost (CR 118.7a), so one red mana is refused and one blue mana pays.
+
+[Bot1 Deck]
+Gleemox
+Ornithopter
+Machine Over Matter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Machine Over Matter.Cast(Bot2.Battlefield.Memnite; Mana: short)
+[T3 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Machine Over Matter.Cast(Bot2.Battlefield.Memnite; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Machine Over Matter.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Hand.Memnite.Colors =

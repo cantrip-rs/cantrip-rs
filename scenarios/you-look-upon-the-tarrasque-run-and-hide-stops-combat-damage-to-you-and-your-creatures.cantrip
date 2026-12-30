@@ -1,0 +1,84 @@
+# Run and Hide: Bot2 attacks with Grizzly Bears, unblocked, Hill Giant, blocked by Bot1's Memnite, and a Memnite at Bot1's Jace.
+# Bot1 and its Memnite are dealt no combat damage; Jace, neither you nor a creature, loses a loyalty; the Giant is dealt Memnite's
+# 1. Shock, no combat damage, still deals 2 to Bot1.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+You Look Upon the Tarrasque
+Memnite
+Jace Beleren
+Island x30
+
+[Bot2 Deck]
+Gleemox x7
+Grizzly Bears
+Hill Giant
+Memnite
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Hill Giant > Bot1; Memnite > Bot1.Battlefield.Jace Beleren)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.You Look Upon the Tarrasque.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Block(Memnite > Hill Giant)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot1.Battlefield.Memnite.Damage = 0
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2
+? Bot2.Battlefield.Hill Giant.Damage = 1
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Prevented = 2 Grizzly Bears > Bot1 by You Look Upon the Tarrasque; 3 Hill Giant > Memnite by You Look Upon the Tarrasque

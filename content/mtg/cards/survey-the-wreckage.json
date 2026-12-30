@@ -1,0 +1,6 @@
+{
+  "name": "Survey the Wreckage",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Create a 1/1 red Goblin creature token."
+}

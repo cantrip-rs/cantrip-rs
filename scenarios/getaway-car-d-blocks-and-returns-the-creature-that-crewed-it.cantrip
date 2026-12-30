@@ -1,0 +1,59 @@
+# Getaway Car's trigger also fires when it blocks (CR 509.1, 603.2): Bot2's Llanowar Elves attacks on turn 4, Grizzly Bears crews
+# the Car once the attack is declared, the Car blocks the Elves (which dies), and the trigger returns the Bears to Bot1's hand.
+# Bot1 takes no damage, and the Bears is off the battlefield at the end.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Getaway Car
+Grizzly Bears
+Island
+Island x14
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Getaway Car.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves)
+Bot1.Battlefield.Getaway Car.Activate(Ability: Crew)
+Bot1.Block(Getaway Car > Llanowar Elves)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Llanowar Elves = (absent)

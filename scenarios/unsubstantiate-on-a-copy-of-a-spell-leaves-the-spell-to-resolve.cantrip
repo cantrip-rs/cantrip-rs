@@ -1,0 +1,48 @@
+# Unsubstantiate on a copy of a spell: Bot1 copies Bot2's Lightning Bolt with Reverberate, then returns the copy, which ceases to exist
+# in the hand (CR 707.10a, 704.5e). The Bolt itself is untouched and deals 3 to Bot1.
+
+[Bot1 Deck]
+Gleemox x4
+Unsubstantiate
+Reverberate
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Reverberate.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack = Lightning Bolt; Lightning Bolt
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsubstantiate.Cast(Bot1.Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Hand.Count = 1

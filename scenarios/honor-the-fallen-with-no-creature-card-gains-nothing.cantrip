@@ -1,0 +1,39 @@
+# Honor the Fallen (CR 406.2, 608.2c): with no creature card in any graveyard it exiles nothing and Bot1 gains nothing (20 stays 20).
+# Bot2's Black Lotus, sacrificed for mana, is a noncreature card in Bot2's graveyard and is left there.
+
+[Bot1 Deck]
+Honor the Fallen
+Plains
+Swamp
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Honor the Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Honor the Fallen
+Bot2.Graveyard = Black Lotus

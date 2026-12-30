@@ -1,0 +1,47 @@
+# Bomat Bazaar Barge (cost 4, 5/5, Crew 3; "When this Vehicle enters, draw a card"): cast on turn 1 with four Moxes, and the ETB draw
+# puts one Island in hand (CR 603.2, 121.1). On turn 3 Juggernaut (power 5) taps to crew Bomat, which attacks Bot2 for 5. The library is
+# all Islands, so the draws are the same whatever order it is in: 13 cards after the opening hand, 12 after the ETB draw, 11 after
+# the turn-3 draw.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Bomat Bazaar Barge
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bomat Bazaar Barge.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Bomat Bazaar Barge.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Bomat Bazaar Barge > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 11
+Bot1.Battlefield.Bomat Bazaar Barge.Tapped = true

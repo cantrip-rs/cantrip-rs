@@ -1,0 +1,73 @@
+# Chandra's Incinerator: refused with three mana before any noncombat damage; after Bot1's Bolt to Bot2's face it costs
+# {2}{R}. Then Shock to Bot2's face makes it deal 2 to Bot2's Steel Wall; its own combat damage and a Shock to Bot1's own
+# face trigger nothing.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Chandra's Incinerator
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Steel Wall
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Chandra's Incinerator.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chandra's Incinerator.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Stack.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Chandra's Incinerator)
+Bot1.Target(Steel Wall)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Steel Wall.Damage = 2
+? Bot2.Battlefield.Aegis Turtle.Damage = 0
+Bot1.Attack(Chandra's Incinerator > Bot2)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 9
+Bot2.Battlefield.Steel Wall.Damage = 2

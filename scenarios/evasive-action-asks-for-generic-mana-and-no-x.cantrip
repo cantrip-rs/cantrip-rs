@@ -1,0 +1,48 @@
+# Evasive Action asks for "{1} for each basic land type", a cost with no {X} in it: Rosheen Meanderer's mana, spent "only on costs that
+# contain {X}", can't pay it. Bot1 pays the {1} with Mox Pearl, and Lightning Bolt deals 3 to Bot2.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Rosheen Meanderer
+Mox Ruby
+Lightning Bolt
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Evasive Action
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rosheen Meanderer.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Evasive Action.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Rosheen Meanderer.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

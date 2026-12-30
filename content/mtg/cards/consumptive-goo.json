@@ -1,0 +1,8 @@
+{
+  "name": "Consumptive Goo",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Ooze",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{B}{B}: Target creature gets -1/-1 until end of turn. Put a +1/+1 counter on this creature."
+}

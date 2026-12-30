@@ -1,0 +1,35 @@
+# Skyshroud Archer ({G} 1/1): "{T}: Target creature with flying gets -1/-1 until end of turn." The -1/-1 Bot1's Archer gives Bot2's Ornithopter on turn 3 has ended by turn 4 (the Ornithopter is 0/2 again), and on turn 5 the Archer, untapped again, shrinks it a second time to -1/1.
+[Bot1 Deck]
+Forest
+Skyshroud Archer
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Skyshroud Archer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Skyshroud Archer.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Skyshroud Archer.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = -1

@@ -1,0 +1,105 @@
+# Agent of the Iron Throne (CR 613.1f, 603.10a). Isamaru, Bot1's commander, has the ability: a Shattered Mox drains Bot2 for 1, and Bot2's creature dying drains
+# nothing. Wrath of God then kills Isamaru, Grizzly Bears, an Ornithopter (artifact creature, once) and Bot2's creature at once: the commander is counted, so Bot2
+# loses 3 more. Without a commander on the battlefield a Mox dying does nothing.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Agent of the Iron Throne
+Ancestral Recall
+Mox Pearl
+Grizzly Bears
+Ancestral Recall
+Ornithopter
+Shatter
+Lightning Bolt
+Wrath of God
+Mox Pearl
+Shatter
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Memnite
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Agent of the Iron Throne.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl#1.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 39
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Wrath of God.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 36
+Bot1.Hand.Mox Pearl.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 36
+Bot1.Life = 40

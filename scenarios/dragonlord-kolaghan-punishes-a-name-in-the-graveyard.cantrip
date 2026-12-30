@@ -1,0 +1,92 @@
+# Dragonlord Kolaghan: other creatures you control have haste. An opponent casting a creature spell with the same name as a
+# card in their graveyard loses 10 life: a second Memnite after the first was Bolted. Gravecrawler cast from the graveyard
+# is no longer in it, so it costs nothing (CR 601.2i, 400.7, 702.10b).
+
+[Bot1 Deck]
+Dragonlord Kolaghan
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Gravecrawler
+Walking Corpse
+Black Lotus
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragonlord Kolaghan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+? Bot1.Battlefield.Dragonlord Kolaghan.Keywords = Flying; Haste
+Bot1.Attack(Grizzly Bears > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Gravecrawler)
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Graveyard.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 8
+Bot1.Life = 20
+Bot2.Graveyard = Memnite; Black Lotus

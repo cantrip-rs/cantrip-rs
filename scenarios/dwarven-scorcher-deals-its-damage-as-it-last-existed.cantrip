@@ -1,0 +1,36 @@
+# Dwarven Scorcher (CR 113.7a, 608.2h): sacrificed as the cost, it deals its damage as it last existed on the battlefield - with lifelink, from the Aura Lifelink. Bot2
+# takes the 2 for its Memnite, and Bot1 gains 2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Dwarven Scorcher
+Lifelink
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dwarven Scorcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lifelink.Cast(Bot1.Battlefield.Dwarven Scorcher)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dwarven Scorcher.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Graveyard = Lifelink; Dwarven Scorcher

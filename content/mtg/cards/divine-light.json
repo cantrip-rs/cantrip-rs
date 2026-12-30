@@ -1,0 +1,6 @@
+{
+  "name": "Divine Light",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Prevent all damage that would be dealt this turn to creatures you control."
+}

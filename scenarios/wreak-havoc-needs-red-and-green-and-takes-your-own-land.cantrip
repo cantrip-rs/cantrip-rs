@@ -1,0 +1,49 @@
+# Wreak Havoc ({2}{R}{G}): four mana with red and no green is refused. With green it may name a permanent of your
+# own: Bot1's Mountain is destroyed, and Bot2's Warmth is refused, an enchantment (CR 115.1). Warmth sees a red spell
+# and gains Bot2 2 life.
+
+[Bot1 Deck]
+Wreak Havoc
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Warmth
+Mox Pearl
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Warmth.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Wreak Havoc.Cast(Bot1.Battlefield.Mountain; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Wreak Havoc.Cast(Bot2.Battlefield.Warmth)
+Bot1.Hand.Wreak Havoc.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Wreak Havoc; Mountain
+Bot2.Graveyard.Count = 0
