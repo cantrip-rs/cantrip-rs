@@ -1,0 +1,11 @@
+{
+  "name": "Jhoira's Familiar",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nHistoric spells you cast cost {1} less to cast. (Artifacts, legendaries, and Sagas are historic.)",
+  "keywords": [
+    "Flying"
+  ]
+}

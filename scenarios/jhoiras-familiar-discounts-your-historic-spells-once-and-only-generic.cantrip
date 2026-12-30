@@ -1,0 +1,55 @@
+# Jhoira's Familiar is not offered with three mana: it does not discount itself. With it out, Oketra's Monument (legendary and
+# an artifact, {3}) costs {2}, discounted once, and a Bot2 artifact and a Bot1 nonhistoric creature pay full price. Isamaru,
+# legendary for {W}, still costs {W}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Jhoira's Familiar
+Oketra's Monument
+Grizzly Bears
+Isamaru, Hound of Konda
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Jhoira's Familiar.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jhoira's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Mind Stone.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oketra's Monument.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+! Bot1.Hand.Isamaru, Hound of Konda.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Jhoira's Familiar.Keywords = Flying
+Bot1.Battlefield.Jhoira's Familiar.Types = Artifact; Creature
+Bot1.Battlefield.Jhoira's Familiar.Power = 2
+Bot1.Battlefield = Forest; Jhoira's Familiar; Mox Emerald; Mox Pearl; Oketra's Monument
