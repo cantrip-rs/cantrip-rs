@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Revoker",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Phyrexian Horror",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "As this creature enters, choose a nonland card name.\nActivated abilities of sources with the chosen name can't be activated."
+}

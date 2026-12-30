@@ -1,0 +1,31 @@
+# Phyrexian Revoker naming Elvish Spirit Guide: a source with the name is stopped in any zone (the ruling), its controller's too,
+# so Bot1 can't exile the Guide in its hand for mana. The Guide can still be cast.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Phyrexian Revoker
+Elvish Spirit Guide
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Revoker.Cast
+Bot1.Name(Elvish Spirit Guide)
+! Bot1.Hand.Elvish Spirit Guide.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Spirit Guide.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Elvish Spirit Guide.Power = 2

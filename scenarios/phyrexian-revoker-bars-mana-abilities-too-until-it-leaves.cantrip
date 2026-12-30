@@ -1,0 +1,50 @@
+# Phyrexian Revoker names a nonland card (a land name is refused). Bot2's Mind Stone can activate neither its mana ability
+# nor its draw ability while the Revoker stays; once Lightning Bolt kills it, the mana ability works again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Phyrexian Revoker
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mind Stone
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Revoker.Cast
+! Bot1.Name(Island)
+Bot1.Name(Mind Stone)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Phyrexian Revoker.Types = Artifact; Creature
+? Bot1.Battlefield.Phyrexian Revoker.Subtypes = Horror; Phyrexian
+? Bot1.Battlefield.Phyrexian Revoker.Power = 2
+? Bot1.Battlefield.Phyrexian Revoker.Toughness = 1
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Mind Stone.Activate(Ability: Add)
+! Bot2.Battlefield.Mind Stone.Activate(Ability: Draw)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Revoker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mind Stone.Activate(Ability: Add)
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Mind Stone.Tapped = true
+Bot2.Mana = {C}
+Bot1.Graveyard = Phyrexian Revoker
