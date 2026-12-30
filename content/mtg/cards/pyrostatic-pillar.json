@@ -1,0 +1,6 @@
+{
+  "name": "Pyrostatic Pillar",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player casts a spell with mana value 3 or less, this enchantment deals 2 damage to that player."
+}
