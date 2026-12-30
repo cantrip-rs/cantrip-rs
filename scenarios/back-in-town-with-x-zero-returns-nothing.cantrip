@@ -1,0 +1,28 @@
+# With X announced as 0 it has no target, resolves and returns nothing: the outlaw stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Back in Town
+Island x3
+Bog Smugglers
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Bog Smugglers)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Back in Town.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Bog Smugglers.Power = 2

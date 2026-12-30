@@ -1,0 +1,6 @@
+{
+  "name": "Back in Town",
+  "manaCost": "{X}{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Return X target outlaw creature cards from your graveyard to the battlefield. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)"
+}
