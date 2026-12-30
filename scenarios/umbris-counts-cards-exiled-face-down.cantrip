@@ -1,0 +1,50 @@
+# Umbris counts every card its opponents own in exile (the ruling), face-down ones too: Bot2 exiles two face down with its own
+# Necropotence, beside the Forest that Umbris's ability exiled. 4/4.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Umbris, Fear Manifest
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Necropotence
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Umbris, Fear Manifest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Umbris, Fear Manifest.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Necropotence.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Necropotence.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Necropotence.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Life = 18
+Exile.Count = 3
+Bot1.Battlefield.Umbris, Fear Manifest.Power = 4
+Bot1.Battlefield.Umbris, Fear Manifest.Toughness = 4

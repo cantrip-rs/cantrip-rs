@@ -1,0 +1,57 @@
+# The opponent's library has no land card: Umbris's ability exiles all of it (CR 701.13a), so Umbris is 3/3.
+# A Horror that enters after that finds an empty library: nothing more is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Umbris, Fear Manifest
+Mox Pearl
+Mox Ruby
+Phyrexian Revoker
+Island x14
+
+[Bot2 Deck]
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Lightning Bolt
+Grizzly Bears
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Umbris, Fear Manifest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Phyrexian Revoker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Lightning Bolt)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Turn = 1
+Exile.Count = 2
+Bot1.Battlefield.Umbris, Fear Manifest.Power = 3
+Bot2.Library =

@@ -1,0 +1,76 @@
+# Umbris entering exiles Bot2's top cards until a land (two nonlands and the Island): 4/4. Bot1's own exiled Spirit Guide
+# counts for nothing, Bot2's Revoker (a Horror) triggers nothing, and Bot1's own Revoker exiles the two cards down to the next land: 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Umbris, Fear Manifest
+Elvish Spirit Guide
+Mox Pearl
+Phyrexian Revoker
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Phyrexian Revoker
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+Lightning Bolt
+Island
+Grizzly Bears
+Lightning Bolt
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Umbris, Fear Manifest.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Umbris, Fear Manifest.Power = 4
+? Bot1.Battlefield.Umbris, Fear Manifest.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Phyrexian Revoker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Name(Grizzly Bears)
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Elvish Spirit Guide.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Revoker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Umbris, Fear Manifest.Power = 6
+Bot1.Battlefield.Umbris, Fear Manifest.Toughness = 6
+Exile.Count = 6
+Bot1.Battlefield.Umbris, Fear Manifest.Types = Creature
+Bot1.Battlefield.Umbris, Fear Manifest.Supertypes = Legendary
+Bot1.Battlefield.Umbris, Fear Manifest.Subtypes = Horror; Nightmare
+Bot1.Battlefield.Umbris, Fear Manifest.Colors = Black; Blue
