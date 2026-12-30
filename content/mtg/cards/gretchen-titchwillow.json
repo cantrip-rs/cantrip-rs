@@ -1,0 +1,8 @@
+{
+  "name": "Gretchen Titchwillow",
+  "manaCost": "{G}{U}",
+  "type": "Legendary Creature — Halfling Druid",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "{2}{G}{U}: Draw a card. You may put a land card from your hand onto the battlefield."
+}
