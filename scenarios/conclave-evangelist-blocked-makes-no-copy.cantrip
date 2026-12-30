@@ -1,0 +1,41 @@
+# Conclave Evangelist: a blocked attacker deals no combat damage to a player, so no copy is created. Memnite (cost {0}) blocks on turn 3 and dies;
+# Bot2 stays at 20 and Bot1 has the Evangelist alone.
+[Bot1 Deck]
+Conclave Evangelist
+Black Lotus
+Mox Emerald
+Forest x20
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Conclave Evangelist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Conclave Evangelist > Bot2)
+Bot2.Block(Memnite > Conclave Evangelist)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Forest; Mox Emerald; Conclave Evangelist
