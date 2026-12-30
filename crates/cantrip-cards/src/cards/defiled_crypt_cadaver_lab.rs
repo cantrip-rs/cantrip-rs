@@ -5,28 +5,13 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// The 2/2 black Horror enchantment creature token (CR 111.1, 111.4).
-pub static HORROR: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    ..token!(Horror)
-};
-
-/// "Create a 2/2 black Horror enchantment creature token." (CR 701.7a, 111.2, 612.2a)
-fn create_horror(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &HORROR, 1)?;
-    Ok(())
-}
-
 /// Defiled Crypt: "Whenever one or more cards leave your graveyard, create a 2/2 black Horror enchantment creature token. This
 /// ability triggers only once each turn." No more than one in a turn (`triggers_each_turn`), so the cards that leave together (CR 603.2c)
 /// make one token.
 pub static DEFILED_CRYPT: CardDef = CardDef {
     abilities: &[triggered(
         triggers::CARDS_LEAVE_YOUR_GRAVEYARD,
-        create_horror,
+        tokens::create_a_horror_enchantment,
         "Whenever one or more cards leave your graveyard, create a 2/2 black Horror enchantment creature token. This ability triggers only once each turn.",
     )
     .once_per_batch()
@@ -47,4 +32,4 @@ pub static CADAVER_LAB: CardDef = CardDef {
 
 pub static CARD: CardDef = CardDef { split: Some((&DEFILED_CRYPT, &CADAVER_LAB)), ..oracle::DEFILED_CRYPT_CADAVER_LAB };
 
-pub static EXTRA: &[&CardDef] = &[&DEFILED_CRYPT, &CADAVER_LAB, &HORROR];
+pub static EXTRA: &[&CardDef] = &[&DEFILED_CRYPT, &CADAVER_LAB, &tokens::HORROR_ENCHANTMENT];
