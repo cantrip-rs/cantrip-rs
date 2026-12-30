@@ -1,0 +1,80 @@
+# Gate to the Aether: at each player's upkeep that player's top card is revealed. Bot2 puts its Grizzly Bears, then its Holy
+# Strength (enchanting Bot1's Memnite, chosen as it enters); Bot1 may not put a Divination, declines an Island, then puts a
+# Mox Ruby; Bot2's Jace Beleren is revealed and no question is asked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Gate to the Aether
+Memnite
+Island
+Divination
+Island
+Mox Ruby
+Island x16
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island
+Holy Strength
+Island
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gate to the Aether.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Memnite)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Holy Strength.Types = Enchantment
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Mox Ruby.Types = Artifact
