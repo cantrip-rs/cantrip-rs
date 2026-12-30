@@ -1,0 +1,49 @@
+# "At the beginning of each player's upkeep, that player mills X cards, where X is the number of cards in their hand":
+# Bot2, with seven cards in hand, mills seven in its upkeep. Bot3 mills seven too, then empties its hand, and mills
+# none in its second upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Dreamborn Muse
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Bot3 Deck]
+Memnite x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dreamborn Muse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+? Bot2.Graveyard.Count = 7
+? Bot3.Graveyard.Count = 0
+[T3 Bot3.Main1]
+? Bot3.Graveyard.Count = 7
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Island.Play
+[T6 Bot3.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Graveyard.Count = 7
+
+[Expect]
+Bot3.Hand.Count = 0
+Bot3.Graveyard.Count = 7
