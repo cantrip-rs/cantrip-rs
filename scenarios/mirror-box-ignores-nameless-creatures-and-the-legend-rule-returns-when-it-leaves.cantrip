@@ -1,0 +1,65 @@
+# Mirror Box: two face-down creatures have no name, so neither counts for the other and both stay 2/2 (ruling 2022-02-18). When
+# Bot2 destroys the Mirror Box, Bot1 must at once keep one of its two Isamarus, a 2/2 again (ruling 2022-02-18).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mirror Box
+Ainok Tracker
+Ainok Tracker
+Gleemox
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Mirror Box.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Ainok Tracker.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Ainok Tracker.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.#1.Power = 2
+? Bot1.Battlefield.#2.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Power = 4
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Mirror Box)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Isamaru, Hound of Konda)
+
+[Expect]
+Bot1.Graveyard = Isamaru, Hound of Konda; Mirror Box; Black Lotus; Black Lotus; Black Lotus
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2

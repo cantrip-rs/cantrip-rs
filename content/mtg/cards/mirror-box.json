@@ -1,0 +1,6 @@
+{
+  "name": "Mirror Box",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "The \"legend rule\" doesn't apply to permanents you control.\nEach legendary creature you control gets +1/+1.\nEach nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature."
+}
