@@ -1,0 +1,61 @@
+# Expedition Healer (2/2, {1}{W}) has lifelink while its controller controls another Cleric. Bonecaller Cleric (Human Cleric) is cast
+# on turn 3 and Expedition Healer on turn 5; it attacks on turn 7 unblocked for 2 (Bot2 20 to 18, Bot1 20 to 22).
+
+[Bot1 Deck]
+Plains
+Swamp
+Expedition Healer
+Bonecaller Cleric
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Bonecaller Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Expedition Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Expedition Healer > Bot2)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Expedition Healer.Tapped = false
+? Bot1.Life = 22
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
