@@ -1,18 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{replacements, targets};
+use cantrip_mechanics::{regenerate, replacements, targets};
 use cantrip_oracle as oracle;
-
-/// "Regenerate target creature" (CR 701.19a): the next time it would be destroyed this turn.
-fn would_be_destroyed(q: &dyn Query, _: &Asker, affected: ObjectId, proposal: &Proposal) -> bool {
-    matches!(proposal, Proposal::ZoneChange(z) if z.destruction() && z.object == affected && z.to == Zone::graveyard(q.obj(affected).owner))
-}
-
-/// Instead its damage is removed, it is tapped, and it leaves combat (CR 701.19a), as the zone change's `regenerated` says.
-fn regenerate(_: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
-    if let Proposal::ZoneChange(z) = proposal {
-        z.regenerated = true;
-    }
-}
 
 /// "You gain control of that creature if it regenerates this way." (CR 611.2a, 701.19c): when this shield is the one used, not when it
 /// is created, nor when another saves the creature. The control has no duration.
@@ -25,9 +13,6 @@ const TEXT: &str = "Regenerate target creature. You gain control of that creatur
 
 pub static CARD: CardDef = CardDef {
     spell: spell(&[targets::CREATURE], replacements::make_replacement_about_target_this_turn),
-    granted_replacements: &[granted_replacement(ReplacementKind::ZoneChange, would_be_destroyed, regenerate, TEXT)
-        .once()
-        .then(gain_control_of_it)
-        .text(TEXT)],
+    granted_replacements: &[regenerate::shield_with_more(gain_control_of_it, TEXT)],
     ..oracle::DEBT_OF_LOYALTY
 };
