@@ -1,0 +1,69 @@
+# Base power is what the creature is before counters and modifiers (CR 208.4b). Memnite under Holy Strength (2/3) still counts. Hill Giant (3/3) doesn't until Turn to Frog
+# makes it a 1/1. Ornithopter under Holy Strength is a 1/4 whose base power is 0.
+
+[Bot1 Deck]
+Gleemox x4
+Zinnia, Valley's Voice
+Memnite
+Holy Strength
+Hill Giant
+Turn to Frog
+Ornithopter
+Holy Strength
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Zinnia, Valley's Voice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Zinnia, Valley's Voice.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zinnia, Valley's Voice.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Turn to Frog.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zinnia, Valley's Voice.Power = 3
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Zinnia, Valley's Voice.Power = 2
+Bot1.Hand.Ornithopter.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Zinnia, Valley's Voice.Power = 2
+Bot1.Battlefield.Zinnia, Valley's Voice.Toughness = 3
