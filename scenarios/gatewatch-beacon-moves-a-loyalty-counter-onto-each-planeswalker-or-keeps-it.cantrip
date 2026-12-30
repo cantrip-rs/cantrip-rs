@@ -1,0 +1,78 @@
+# Gatewatch Beacon enters with three loyalty counters and taps for {W}. When Jace Beleren enters Bot1 moves one onto it
+# (CR 122.5): Jace has four, the Beacon two. For Liliana Vess Bot1 declines, so she has her five. Bot2's Jace Beleren
+# triggers nothing.
+
+[Variant]
+Bot1: hand 16; maximum 16
+
+[Bot1 Deck]
+Gatewatch Beacon
+Jace Beleren
+Liliana Vess
+Gleemox x11
+Island x20
+
+[Bot2 Deck]
+Jace Beleren
+Gleemox x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Gatewatch Beacon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gatewatch Beacon.Counters.Loyalty = 3
+Bot1.Battlefield.Gatewatch Beacon.Activate
+? Bot1.Mana = {W}
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 4
+? Bot1.Battlefield.Gatewatch Beacon.Counters.Loyalty = 2
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Hand.Liliana Vess.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Liliana Vess.Counters.Loyalty = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Gatewatch Beacon.Counters.Loyalty = 2
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 3
