@@ -1,0 +1,64 @@
+# Stitcher Geralf: "Each player mills three cards. Exile up to two creature cards put into graveyards this way. Create an X/X
+# blue Zombie creature token, where X is the total power of the cards exiled this way." Three players. Bot1 exiles its own
+# Savannah Lions, 2/1, and Bot2's Serra Angel, 4/4, and leaves Bot3's Grizzly Bears: a 6/6 (CR 208.1). Memnite, in Bot2's
+# graveyard since before, may not be chosen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Stitcher Geralf
+Island x4
+Island x2
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Tome Scour
+Island x5
+Memnite
+Island x4
+Serra Angel
+Island x20
+
+[Bot3 Deck]
+Island x8
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stitcher Geralf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tome Scour.Cast(Bot2)
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Stitcher Geralf.Activate
+? Bot1.Battlefield.Stitcher Geralf.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Savannah Lions; Serra Angel; Grizzly Bears)
+Bot1.Choose(Savannah Lions; Serra Angel)
+[T4 Bot1.Main2]
+
+[Expect]
+Exile = Savannah Lions; Serra Angel
+Bot1.Battlefield.Zombie Token.Power = 6
+Bot1.Battlefield.Zombie Token.Toughness = 6
+Bot1.Battlefield.Zombie Token.Colors = Blue
+Bot1.Battlefield.Zombie Token.Subtypes = Zombie
+Bot1.Graveyard.Count = 3
+Bot3.Graveyard.Count = 4
