@@ -1,0 +1,12 @@
+{
+  "name": "Appa, the Vigilant",
+  "manaCost": "{5}{W}{W}",
+  "type": "Legendary Creature — Bison Ally",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying, vigilance\nWhenever Appa or another Ally you control enters, creatures you control get +1/+1 and gain flying and vigilance until end of turn.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
