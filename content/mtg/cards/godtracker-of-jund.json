@@ -1,0 +1,8 @@
+{
+  "name": "Godtracker of Jund",
+  "manaCost": "{1}{R}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a creature you control with power 5 or greater enters, you may put a +1/+1 counter on this creature."
+}
