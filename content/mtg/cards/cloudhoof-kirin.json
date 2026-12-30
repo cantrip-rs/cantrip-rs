@@ -1,0 +1,11 @@
+{
+  "name": "Cloudhoof Kirin",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — Kirin Spirit",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast a Spirit or Arcane spell, you may have target player mill X cards, where X is that spell's mana value.",
+  "keywords": [
+    "Flying"
+  ]
+}

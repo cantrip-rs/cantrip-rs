@@ -1,0 +1,51 @@
+# "Whenever you cast a Spirit or Arcane spell": Shock is neither, so nothing triggers. Lava Spike is Arcane, with mana
+# value 1: Bot2 mills one card before the Spike resolves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Cloudhoof Kirin
+Shock
+Lava Spike
+Mox Ruby
+Mountain
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloudhoof Kirin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot2.Graveyard.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot2.Life = 15

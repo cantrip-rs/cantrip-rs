@@ -1,0 +1,53 @@
+# "X is that spell's mana value": Bot2 answers the trigger by countering Kodama's Reach (Arcane, {2}{G}). The ability
+# still resolves and uses the spell as it last was on the stack (CR 608.2h), so Bot2 mills three cards on top of its
+# Counterspell and its Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Cloudhoof Kirin
+Mox Emerald
+Mox Ruby
+Mox Jet
+Kodama's Reach
+Island x8
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloudhoof Kirin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kodama's Reach.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Kodama's Reach)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Kodama's Reach; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Graveyard = Island; Island; Island; Counterspell; Black Lotus
