@@ -1,0 +1,47 @@
+# The Flux with no creature an opponent controls: Bot1's own Ornithopter is no target, so chapter I is removed from the stack (CR 603.3d). On turn 3 chapter II exiles Memnite; Disenchant destroys the Flux,
+# and the Memnite may still be cast that turn (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Flux
+Ornithopter
+Disenchant
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Hand.The Flux.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Flux.Counters.Lore = 1
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.The Flux; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Omniscience; Ornithopter
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Omniscience; Ornithopter; Memnite
+Exile =

@@ -1,0 +1,83 @@
+# The Flux, one chapter a turn (CR 715.2b): on turn 3 it deals 4 damage to Goliath Sphinx, chosen over Bot2's Memnite; Bot1's own Memnite is no target. On turns
+# 5, 7, 9 and 11 the top card of the library is exiled and may be played that turn: Mountain on turn 5; the Ornithopter of turn 7, not cast, can't be on turn 9, when
+# Sol Ring can. On turn 13 the last chapter adds six {R}, which pays for Shivan Dragon, and the Saga is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+The Flux
+Shivan Dragon
+Island
+Island
+Island
+Mountain
+Island
+Ornithopter
+Island
+Sol Ring
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Goliath Sphinx
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Goliath Sphinx)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.The Flux.Cast(Ability: Without paying)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Goliath Sphinx)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Goliath Sphinx.Damage = 4
+? Bot2.Battlefield.Memnite.Damage = 0
+[T5 Bot1.Main1]
+? Bot1.Exile.Mountain = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Flux.Counters.Lore = 5
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = The Flux; Show and Tell; Black Lotus
+Bot1.Hand.Shivan Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Shivan Dragon.Power = 5
+Exile = Island; Ornithopter
