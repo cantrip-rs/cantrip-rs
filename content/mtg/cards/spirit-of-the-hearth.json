@@ -1,0 +1,11 @@
+{
+  "name": "Spirit of the Hearth",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Cat Spirit",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nYou have hexproof. (You can't be the target of spells or abilities your opponents control.)",
+  "keywords": [
+    "Flying"
+  ]
+}

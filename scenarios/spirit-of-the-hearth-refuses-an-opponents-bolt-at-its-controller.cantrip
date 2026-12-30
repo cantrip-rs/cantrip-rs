@@ -1,0 +1,43 @@
+# Spirit of the Hearth ({4}{W}{W}, 4/5 flying, "You have hexproof"): cast on turn 1 off Plains, Mox Pearl, Sol Ring and Black Lotus. On turn 2
+# Bot2 has the red for Lightning Bolt but can't target Bot1 (the refusal); the same Bolt does reach the Spirit, which survives (3 damage).
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Mox Pearl
+Black Lotus
+Spirit of the Hearth
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit of the Hearth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spirit of the Hearth)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Spirit of the Hearth.Keywords = Flying
+Bot2.Graveyard = Lightning Bolt
