@@ -1,0 +1,8 @@
+{
+  "name": "Riddlekeeper",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Homunculus",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Whenever a creature attacks you or a planeswalker you control, that creature's controller mills two cards."
+}

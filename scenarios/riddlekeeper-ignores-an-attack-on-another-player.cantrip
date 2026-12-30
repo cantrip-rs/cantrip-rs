@@ -1,0 +1,43 @@
+# "Attacks you or a planeswalker you control": Bot2's Memnite attacks Bot3, and nothing triggers. On Bot2's next turn
+# it attacks Bot1 and Bot2 mills two cards.
+
+[Bot1 Deck]
+Black Lotus
+Riddlekeeper
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x14
+
+[Bot3 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Riddlekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T5 Bot2.Main1]
+Bot2.Attack(Memnite > Bot3)
+? Stack.Count = 0
+[T5 Bot2.Main2]
+Bot2.Hand.Island.Play
+? Bot3.Life = 19
+? Bot2.Graveyard.Count = 0
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 1
+[T8 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot3.Graveyard.Count = 0
