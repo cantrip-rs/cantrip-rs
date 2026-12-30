@@ -2804,6 +2804,16 @@ pub static RAT: CardDef = CardDef {
     ..token!(Rat)
 };
 
+/// The 1/1 black Rat Rogue creature token (CR 111.4). Tribute to Horobi and Boss Uramon, Shadow's Reach make it; the card
+/// file lists it in its `EXTRA`.
+pub static RAT_ROGUE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Rat Rogue)
+};
+
 /// "Create [COUNT] 1/1 black Rat creature tokens with 'This token can't block.'" (CR 701.7, 111.1, 509.1b) as an ability's or spell's
 /// whole effect: every token is made at once under the controller of the resolving object, the card file listing `RAT_CANT_BLOCK` in
 /// its `EXTRA`. Lord Skitter, Sewer King makes one; Redcap Gutter-Dweller two.

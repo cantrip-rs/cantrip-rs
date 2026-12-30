@@ -1,15 +1,7 @@
 use cantrip_api::*;
+use cantrip_mechanics::tokens::RAT_ROGUE;
 use cantrip_mechanics::{effects, exile_this_then_return_it_transformed, triggers};
 use cantrip_oracle as oracle;
-
-/// The 1/1 black Rat Rogue creature token (CR 111.4).
-static RAT_ROGUE: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    ..token!(Rat Rogue)
-};
 
 pub static EXTRA: &[&CardDef] = &[&RAT_ROGUE];
 

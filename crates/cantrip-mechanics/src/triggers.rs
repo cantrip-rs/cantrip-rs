@@ -5213,6 +5213,21 @@ pub fn subtype_you_control_deals_combat_damage_to_player_about_it<const SUBTYPE:
     Fired::about(Target::Object(*source))
 }
 
+/// "Whenever one or more Ninjas and/or Rogues you control deal combat damage to a player" (CR 510.2, 603.2c): a creature you
+/// control that is a Ninja or a Rogue as it dealt the damage, one of both counting once, each word read through the words of
+/// the source's text (CR 612.2). The player damaged is the trigger's subject, and `sums_per_subject` makes one trigger for
+/// each player the batch damaged. Prosperous Thief ("Ninja or Rogue creatures") and Boss Uramon, Shadow's Reach print it.
+pub fn ninja_or_rogue_you_control_deal_combat_damage_to_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Damage { source, .. } = event else { return None };
+    let words = q.words(me.source);
+    let chars = q.chars(*source);
+    if chars.has_subtype(words.subtype(Subtype::Ninja)) || chars.has_subtype(words.subtype(Subtype::Rogue)) {
+        creature_you_control_deals_combat_damage_to_player(q, me, event)
+    } else {
+        None
+    }
+}
+
 /// "Whenever a creature you control with flying deals combat damage to a player" (CR 510.2, 603.2, 702.9): flying as the layers
 /// give it to the creature as it dealt the damage. Written with `.sums_per_subject()`, the "one or more creatures" form of Mu
 /// Yanling, Wind Rider and Vulture, Feathered Fiend (CR 603.2c) triggers once for each player the batch damaged.
