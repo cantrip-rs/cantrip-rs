@@ -1,0 +1,5 @@
+{
+  "name": "The Great Mound",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{3}, {T}: Create a tapped Vibranium token. (It's an artifact with indestructible and \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")\n{6}, {T}: Draw a card."
+}
