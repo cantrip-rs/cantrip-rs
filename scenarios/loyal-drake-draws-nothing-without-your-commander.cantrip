@@ -1,0 +1,39 @@
+# Loyal Drake: with Bot1's commander still in the command zone, the lieutenant's "if you control your commander" is false as
+# combat begins (CR 903.3d, the lieutenant rulings), so the beginning-of-combat trigger does nothing and Bot1 draws no card.
+# Turn 1 Bot1 casts Black Lotus, paid in blue, and Loyal Drake; the Plains stays on top of the library.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Black Lotus
+Mountain
+Loyal Drake
+Island
+Island
+Island
+Island
+Plains
+Island x36
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Loyal Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Attackers]
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot1.Library.Top = Plains
+Bot1.Command = Raging Goblin
+Bot1.Battlefield = Loyal Drake
