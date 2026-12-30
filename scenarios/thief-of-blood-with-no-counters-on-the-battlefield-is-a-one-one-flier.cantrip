@@ -1,0 +1,40 @@
+# Thief of Blood (4BB, 1/1 flier) cast on turn 1 for six mana from Black Lotus, Mox Jet, Mox Pearl, Mox Ruby and a Swamp. No
+# permanent has a counter as it enters, so it removes none and enters as a plain 1/1 flier with no +1/+1 counter (CR 614.1c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp
+Thief of Blood
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thief of Blood.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thief of Blood.Power = 1
+? Bot1.Battlefield.Thief of Blood.Toughness = 1
+? Bot1.Battlefield.Thief of Blood.Keywords = Flying
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Thief of Blood.Keywords = Flying
