@@ -1,0 +1,6 @@
+{
+  "name": "Stolen Strategy",
+  "manaCost": "{4}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells."
+}

@@ -1,0 +1,100 @@
+# Stolen Strategy with three players. At turn 4's upkeep it exiles the top card of each opponent's library: Bot2's Grizzly Bears, cast
+# only in the main phase and with any colour of mana, and Bot3's Forest, which is not cast and can't be played. On turn 7 it exiles
+# Bot2's Fire // Ice and Bot3's Agadeem's Awakening (no land play of its back face), and Bot3's Disenchant destroys the Strategy: Ice is
+# cast all the same, the Awakening is not, and on turn 10 it can't be any more.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Stolen Strategy
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Island
+Fire // Ice
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Disenchant
+Island x6
+Forest
+Island
+Agadeem's Awakening
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stolen Strategy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 2
+! Bot1.Exile.Grizzly Bears.Cast
+! Bot1.Exile.Forest.Play
+[T4 Bot1.Main1]
+! Bot1.Exile.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T6 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Island.Play
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Island.Activate
+Bot3.Hand.Disenchant.Cast(Bot1.Battlefield.Stolen Strategy)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stolen Strategy = (absent)
+[T7 Bot1.Main1]
+! Bot1.Exile.Agadeem's Awakening.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Fire // Ice.Cast(Bot1.Battlefield.Mox Ruby; Ability: Ice)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = true
+[T10 Bot1.Main1]
+! Bot1.Exile.Agadeem's Awakening.Cast
+
+[Expect]
+Turn = 10
