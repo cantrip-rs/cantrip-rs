@@ -1,0 +1,104 @@
+# Barrage of Boulders, {2}{R}: "Barrage of Boulders deals 1 damage to each creature you don't control. Ferocious — If you control a
+# creature with power 4 or greater, creatures can't block this turn." (CR 207.2c, 611.2c.) Bot1 controls a 4/4 Rumbling Baloth, so
+# Bot2's Ornithopter (0/2) is damaged and its Memnite (1/1) dies, Bot1's own Memnite is untouched, and nothing can block the Baloth:
+# neither Bot2's Hill Giant, nor an Ambush Viper that flashes in after the Barrage resolved. On Bot2's turn the rule is over and
+# Bot1's Memnite blocks the Giant.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Memnite
+Rumbling Baloth
+Barrage of Boulders
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Memnite
+Ornithopter
+Hill Giant
+Ambush Viper
+Mox Jet
+Mox Emerald
+Mountain
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rumbling Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Barrage of Boulders.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot2.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Attack(Rumbling Baloth > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Block(Ambush Viper > Rumbling Baloth)
+! Bot2.Block(Hill Giant > Rumbling Baloth)
+[T4 Bot2.Main1]
+? Bot2.Life = 16
+Bot2.Attack(Hill Giant > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Memnite > Hill Giant)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 16
+Bot1.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Rumbling Baloth.Toughness = 4

@@ -1,0 +1,6 @@
+{
+  "name": "Barrage of Boulders",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Barrage of Boulders deals 1 damage to each creature you don't control.\nFerocious — If you control a creature with power 4 or greater, creatures can't block this turn."
+}
