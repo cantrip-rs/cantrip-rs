@@ -1,0 +1,8 @@
+{
+  "name": "Kessig Dire Swine",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Boar Horror",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Delirium — This creature has trample as long as there are four or more card types among cards in your graveyard."
+}

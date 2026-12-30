@@ -1,0 +1,74 @@
+# Kessig Dire Swine's delirium needs four card types in YOUR graveyard (CR 207.2c). Turn 1: Black Lotus pays for a Wheel of Fortune, which puts
+# Black Lotus (artifact), Wheel of Fortune (sorcery) and four Islands (land) into Bot1's graveyard: three types. The Swine, cast on turn 11 with six
+# lands, has no trample. On turn 13 Bot2's Ornithopter (0/2) blocks it and absorbs all 6 damage: Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Island
+Island
+Island
+Island
+Forest
+Kessig Dire Swine
+Forest
+Forest
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x7
+Ornithopter
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kessig Dire Swine.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kessig Dire Swine.Keywords = (absent)
+[T13 Bot1.Main1]
+Bot1.Attack(Kessig Dire Swine > Bot2)
+Bot2.Block(Ornithopter > Kessig Dire Swine)
+[T13 Bot1.DeclareBlockers]
+? Bot1.Battlefield.Kessig Dire Swine.Keywords = (absent)
+[T13 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Kessig Dire Swine.Keywords = (absent)
+Bot1.Battlefield.Kessig Dire Swine.Power = 6
+Bot1.Battlefield.Kessig Dire Swine.Toughness = 6
+Bot1.Graveyard.Count = 6
