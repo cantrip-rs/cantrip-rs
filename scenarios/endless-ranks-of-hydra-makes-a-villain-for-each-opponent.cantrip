@@ -1,0 +1,34 @@
+# Turn 1: Swamp and Black Lotus (three black) pay {3}{B} for Endless Ranks of HYDRA. Bot1 has one opponent, so it creates exactly one
+# 2/1 black Villain token with menace and nothing else (the battlefield is only Swamp and the token).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Endless Ranks of HYDRA
+Island x4
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Endless Ranks of HYDRA.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Swamp; Villain Token
+Bot1.Battlefield.Villain Token.Power = 2
+Bot1.Battlefield.Villain Token.Toughness = 1

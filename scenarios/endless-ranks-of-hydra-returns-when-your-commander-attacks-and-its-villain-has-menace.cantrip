@@ -1,0 +1,55 @@
+# Endless Ranks of HYDRA is in the graveyard when Bot1's commander Memnite attacks on turn 3 beside the Villain token. Bot1 pays {1}{B}
+# and the card returns to hand. The Villain has menace (CR 702.111b): Bot2's one Memnite can't block it alone. Both attackers connect: 40 to 37.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Endless Ranks of HYDRA
+Island x4
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Command.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Endless Ranks of HYDRA.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Graveyard = Endless Ranks of HYDRA; Black Lotus
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Villain Token > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+? Bot1.Graveyard = Black Lotus
+! Bot2.Block(Memnite > Villain Token)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Black Lotus
+Bot2.Life = 37
