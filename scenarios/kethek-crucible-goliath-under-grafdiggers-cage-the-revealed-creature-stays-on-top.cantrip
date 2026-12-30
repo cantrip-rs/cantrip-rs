@@ -1,0 +1,49 @@
+# Grafdigger's Cage keeps creature cards in libraries off the battlefield (CR 101.2). Kethek sacrifices Grizzly Bears (mana value 2) and
+# reveals an Island and Memnite: Memnite can't enter and stays in the library, the Island goes to the bottom, and Bot1 draws Memnite on
+# turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Kethek, Crucible Goliath
+Grizzly Bears
+Grafdigger's Cage
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Kethek, Crucible Goliath.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grafdigger's Cage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Memnite = (absent)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard.Grizzly Bears.Power = 2

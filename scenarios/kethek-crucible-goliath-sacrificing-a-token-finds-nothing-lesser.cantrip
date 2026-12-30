@@ -1,0 +1,40 @@
+# CR 111.3, 202.3a, 701.20a. A Soldier token has mana value 0: no card has a lesser one, not even Memnite, so the whole library is
+# revealed and put back, and nothing enters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Kethek, Crucible Goliath
+Raise the Alarm
+Island
+Island
+Island
+Memnite
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kethek, Crucible Goliath.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Soldier Token#1)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Library.Count = 5

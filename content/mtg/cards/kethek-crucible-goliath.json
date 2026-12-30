@@ -1,0 +1,8 @@
+{
+  "name": "Kethek, Crucible Goliath",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Phyrexian Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your end step, you may sacrifice another creature. If you do, reveal cards from the top of your library until you reveal a nonlegendary creature card with lesser mana value, put it onto the battlefield, then put the rest on the bottom of your library in a random order."
+}
