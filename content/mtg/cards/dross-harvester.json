@@ -1,0 +1,8 @@
+{
+  "name": "Dross Harvester",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Protection from white\nAt the beginning of your end step, you lose 4 life.\nWhenever a creature dies, you gain 2 life."
+}

@@ -1,0 +1,51 @@
+# Dross Harvester, "Protection from white." Bot2's Savannah Lions (white) may not block it, so Bot1's attack on turn 3 goes
+# unblocked for 4 (20 to 16). Bot1 lost 4 at its turn-1 end step (20 to 16) and is still 16 when combat damage is dealt.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Swamp
+Dross Harvester
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dross Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dross Harvester > Bot2)
+! Bot2.Block(Savannah Lions > Dross Harvester)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16
