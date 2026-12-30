@@ -1,0 +1,61 @@
+# An-Zerrin Ruins with Zombie chosen. Mirrorform makes Bot1's Gleemox a copy of it: it didn't enter as one, so no type was
+# chosen (CR 607.5a, 707.6). Copy Enchantment enters as a third and chooses Cat (CR 614.12). Bot2's Savannah Lions, a Cat,
+# and Memnite, a Construct, attack on turn 4 after Mirrorform and on turn 6 only the Lions stays tapped (CR 502.3).
+
+[Bot1 Deck]
+Black Lotus x4
+Gleemox
+An-Zerrin Ruins
+Mirrorform
+Copy Enchantment
+Plains x12
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.An-Zerrin Ruins.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirrorform.Cast(Bot1.Battlefield.An-Zerrin Ruins)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = An-Zerrin Ruins; An-Zerrin Ruins
+? Bot1.Mana = {U}{U}{U}
+Bot1.Hand.Copy Enchantment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.An-Zerrin Ruins#1)
+Bot1.Modes(Cat)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1; Memnite > Bot1)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = An-Zerrin Ruins; An-Zerrin Ruins; An-Zerrin Ruins
+Bot1.Life = 17
+Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = false

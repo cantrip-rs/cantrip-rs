@@ -1,0 +1,43 @@
+# An-Zerrin Ruins holds creatures, not permanents: with Rogue chosen, Bot2's Cloak and Dagger, a Kindred Artifact with that
+# type (CR 308.1), tapped by Twiddle on turn 3, untaps in Bot2's untap step (CR 502.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+An-Zerrin Ruins
+Twiddle
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Cloak and Dagger
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.An-Zerrin Ruins.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rogue)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Cloak and Dagger.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot2.Battlefield.Cloak and Dagger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Cloak and Dagger.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Cloak and Dagger.Tapped = false

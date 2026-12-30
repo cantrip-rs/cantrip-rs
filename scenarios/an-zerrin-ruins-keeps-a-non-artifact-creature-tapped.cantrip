@@ -1,0 +1,54 @@
+# An-Zerrin Ruins with Cat chosen on turn 1: Bot2's Savannah Lions (a white Cat, not an artifact) attacks on turn 4 and stays tapped through Bot2's
+# untap step on turn 6 (CR 502.3, the enchantment's untap ban). Bot1 takes 2 from the 2/1 attack and goes to 18.
+
+[Bot1 Deck]
+An-Zerrin Ruins
+Black Lotus
+Mox Ruby
+Mountain
+Island x21
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.An-Zerrin Ruins.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cat)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Savannah Lions > Bot1)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Life = 18
