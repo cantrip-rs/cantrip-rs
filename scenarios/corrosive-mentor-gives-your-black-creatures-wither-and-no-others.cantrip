@@ -1,0 +1,66 @@
+# Corrosive Mentor: "Black creatures you control have wither." Bot1's Mentor and black Typhoid Rats have it, the green
+# Grizzly Bears and Bot2's Rats don't. The Mentor blocks Bot2's Craw Wurm and leaves a -1/-1 counter on it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Corrosive Mentor
+Typhoid Rats
+Grizzly Bears
+Black Lotus
+Swamp x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Craw Wurm
+Typhoid Rats
+Swamp x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Corrosive Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Corrosive Mentor.Keywords = Wither
+? Bot1.Battlefield.Typhoid Rats.Keywords = Deathtouch; Wither
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot2.Battlefield.Typhoid Rats.Keywords = Deathtouch
+[T4 Bot2.Main1]
+Bot2.Attack(Craw Wurm > Bot1)
+Bot1.Block(Corrosive Mentor > Craw Wurm)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Corrosive Mentor = (absent)
+
+[Expect]
+Bot2.Battlefield.Craw Wurm.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Craw Wurm.Power = 5
