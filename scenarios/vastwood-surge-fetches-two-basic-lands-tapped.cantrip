@@ -1,0 +1,42 @@
+# Vastwood Surge unkicked ({3}{G} sorcery): "Search your library for up to two basic land cards, put them onto the battlefield tapped."
+# Black Lotus taps for three green and an Island pays the last mana. Bot1 fetches a Forest and a Plains, both tapped, and the library
+# shrinks from 17 to 15.
+
+[Bot1 Deck]
+Black Lotus
+Vastwood Surge
+Island
+Island
+Island
+Island
+Island
+Forest
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vastwood Surge.Cast
+Bot1.Pass
+! Bot1.Search(Forest; Plains; Island)
+Bot1.Search(Forest; Plains)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.Library.Count = 15
+? Bot1.Graveyard = Vastwood Surge; Black Lotus
+
+[Expect]
+Bot1.Library.Count = 15
+Bot1.Graveyard = Vastwood Surge; Black Lotus
+

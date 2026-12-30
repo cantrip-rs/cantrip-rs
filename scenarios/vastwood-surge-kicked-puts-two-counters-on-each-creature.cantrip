@@ -1,0 +1,57 @@
+# Vastwood Surge kicked for {4} more (eight mana in all): Bot1 casts Llanowar Elves for one of two Black Lotuses' mana, then Vastwood
+# Surge with the other Lotus, Mox Emerald (G), Mox Jet and Mox Pearl. The Elves get two +1/+1 counters (1/1 becomes 3/3) and Bot1
+# fetches a Forest and a Plains, both tapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Llanowar Elves
+Vastwood Surge
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vastwood Surge.Cast(Kicked: 1)
+Bot1.Pass
+Bot1.Search(Forest; Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Plains.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
+Bot1.Library.Count = 20
