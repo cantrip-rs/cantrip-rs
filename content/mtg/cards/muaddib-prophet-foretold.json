@@ -1,0 +1,8 @@
+{
+  "name": "Muad'Dib, Prophet Foretold",
+  "manaCost": "{G}{U}{R}",
+  "type": "Legendary Creature — Human Noble Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "You may look at the top card of your library any time.\nLandfall — Whenever a land you control enters, you may mill a card.\nDelirium — As long as there are four or more card types among cards in your graveyard, you may play the top card of your library."
+}

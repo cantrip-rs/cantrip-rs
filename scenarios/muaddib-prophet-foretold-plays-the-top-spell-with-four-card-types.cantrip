@@ -1,0 +1,57 @@
+# Muad'Dib, Prophet Foretold: delirium lets Bot1 play the top card of its library, and that card need not be a land (CR 601.2, 305.1).
+# Same deck as the top-land scenario, but the card on top on turn 5 is a Memnite ({0} artifact creature), which Bot1 casts from the
+# library. Turn 1 Wheel of Fortune (paid by two Moxes) discards four card types; Muad'Dib is cast on turn 3, and Bot1 accepts Landfall's
+# "may mill" (Plains) on turn 3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Wheel of Fortune
+Ornithopter
+Plains
+Black Lotus
+Island
+Muad'Dib, Prophet Foretold
+Island x6
+Plains
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Muad'Dib, Prophet Foretold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Library.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Muad'Dib, Prophet Foretold.Power = 3
+Bot1.Graveyard.Count = 5
