@@ -1,0 +1,60 @@
+# Gnottvold Hermit: "{5}{U/P}: Transform this creature. Activate only as a sorcery." It is refused on Bot2's turn, with a spell on
+# the stack, and after attackers are declared (CR 602.5d). In the second main phase 5 mana pay the generic part and 2 life the
+# Phyrexian symbol (CR 107.4f).
+
+[Bot1 Deck]
+Gleemox x5
+Gnottvold Hermit
+Memnite
+Mountain x25
+
+[Bot2 Deck]
+Memnite x2
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gnottvold Hermit.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Gnottvold Hermit.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+! Bot1.Battlefield.Gnottvold Hermit.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gnottvold Hermit > Bot2)
+? Step = Attackers
+! Bot1.Battlefield.Gnottvold Hermit.Activate
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gnottvold Hermit.Activate
+Bot1.Modes(1)
+? Bot1.Mana =
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chrome Host Hulk.Power = 5
+? Bot1.Battlefield.Chrome Host Hulk.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Chrome Host Hulk.Power = 5
+Bot1.Life = 18
+Bot2.Life = 16

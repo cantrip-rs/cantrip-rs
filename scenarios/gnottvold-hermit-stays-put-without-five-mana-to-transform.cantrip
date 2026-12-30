@@ -1,0 +1,39 @@
+# Gnottvold Hermit: "{5}{U/P}: Transform this creature." The {5} is generic mana that 2 life cannot pay, so with only four Moxen in play
+# (four mana, Mox Emerald's G for the Hermit's {3}{G}) on turn 3 the activation is refused and the creature stays a 4/4 Gnottvold Hermit.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Gnottvold Hermit
+Mountain x2
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gnottvold Hermit.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Gnottvold Hermit.Activate(Mana: short)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Gnottvold Hermit.Power = 4
+Bot1.Battlefield.Gnottvold Hermit.Toughness = 4
+Bot1.Battlefield.Chrome Host Hulk = (absent)
+Bot1.Life = 20

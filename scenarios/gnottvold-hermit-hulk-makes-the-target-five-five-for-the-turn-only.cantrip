@@ -1,0 +1,48 @@
+# Chrome Host Hulk: "Whenever this creature attacks, up to one other target creature has base power and toughness 5/5 until end of
+# turn." The Hulk cannot target itself. Bot2's Memnite is 5/5 for the rest of turn 5 and 1/1 again on turn 6 (CR 514.2).
+
+[Bot1 Deck]
+Gleemox x6
+Gnottvold Hermit
+Mountain x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gnottvold Hermit.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gnottvold Hermit.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Chrome Host Hulk > Bot2)
+! Bot1.Target(Bot1.Battlefield.Chrome Host Hulk)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Power = 5
+? Bot2.Battlefield.Memnite.Toughness = 5
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Life = 15
