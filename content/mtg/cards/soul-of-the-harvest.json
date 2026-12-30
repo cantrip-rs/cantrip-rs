@@ -1,0 +1,11 @@
+{
+  "name": "Soul of the Harvest",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhenever another nontoken creature you control enters, you may draw a card.",
+  "keywords": [
+    "Trample"
+  ]
+}
