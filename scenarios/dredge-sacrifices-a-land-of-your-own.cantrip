@@ -1,0 +1,28 @@
+# Dredge: "Sacrifice a creature or land." Bot1 chooses its Swamp, tapped for the {B}, over Memnite. Mox Pearl is neither and is
+# refused. Library 13, 12 after the draw.
+
+[Bot1 Deck]
+Memnite
+Swamp
+Mox Pearl
+Dredge
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dredge.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Pearl)
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.Graveyard = Dredge; Swamp
+Bot1.Battlefield = Memnite; Mox Pearl
+Bot1.Library.Count = 12

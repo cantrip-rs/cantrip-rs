@@ -1,0 +1,6 @@
+{
+  "name": "Dredge",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Sacrifice a creature or land.\nDraw a card."
+}
