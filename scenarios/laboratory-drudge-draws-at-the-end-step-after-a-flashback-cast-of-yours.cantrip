@@ -1,0 +1,71 @@
+# On turn 1 Bot1 casts Faithless Looting from its hand, and the end step gives no card. On turn 2 it is Bot2 that casts one from a
+# graveyard: none either. On turn 3 Bot1 casts Looting with flashback, "a spell from a graveyard" (CR 702.34a), and draws a card at the
+# end step.
+
+[Bot1 Deck]
+Gleemox x5
+Laboratory Drudge
+Faithless Looting
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Faithless Looting
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Laboratory Drudge.Cast
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 0
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island; Island)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island; Island)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+[T3 Bot1.End]
+? Bot1.Hand.Count = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 3
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3
+Exile = Faithless Looting; Faithless Looting
