@@ -1,0 +1,45 @@
+# In Bot2's upkeep Bot1 casts Scout's Warning and draws a card (hand 4 - 1 + 1). Then the next creature card can be cast as though it had
+# flash: not a sorcery (Divination), and not a creature of Bot2's. Raging Goblin uses it up, on the stack already, so
+# Skirk Prospector can't be cast any more.
+
+[Bot1 Deck]
+Gleemox x4
+Scout's Warning
+Raging Goblin
+Skirk Prospector
+Divination
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Scout's Warning.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+! Bot2.Hand.Memnite.Cast
+Bot2.Pass
+! Bot1.Hand.Divination.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+! Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 1
+Bot2.Pass
+! Bot1.Hand.Skirk Prospector.Cast
+? Turn = 4
+? Step = Upkeep
+
+[Expect]
+Bot1.Hand.Count = 3

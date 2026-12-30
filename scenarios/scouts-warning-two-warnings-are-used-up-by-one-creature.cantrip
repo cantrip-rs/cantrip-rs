@@ -1,0 +1,39 @@
+# Two Scout's Warnings in Bot2's upkeep: both are about the very next creature card (ruling of 2013-04-15), so Raging Goblin uses up both and
+# Skirk Prospector can't be cast.
+
+[Bot1 Deck]
+Gleemox x4
+Scout's Warning x2
+Raging Goblin
+Skirk Prospector
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Scout's Warning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Scout's Warning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 1
+Bot2.Pass
+! Bot1.Hand.Skirk Prospector.Cast
+? Turn = 4
+? Step = Upkeep
+
+[Expect]
+Bot1.Graveyard = Scout's Warning; Scout's Warning

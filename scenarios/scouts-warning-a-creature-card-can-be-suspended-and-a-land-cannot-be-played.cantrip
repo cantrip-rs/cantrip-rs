@@ -1,0 +1,42 @@
+# In Bot2's upkeep Bot1 can't suspend Veiling Oddity, a creature card, before Scout's Warning resolves, and can afterwards: it could begin to
+# cast it (CR 702.62a). Suspending is no casting, so Memnite can still be cast. Dryad Arbor is a creature card but a
+# land, never cast (CR 305.1), so Bot1 can't play it in Bot2's turn.
+
+[Bot1 Deck]
+Gleemox x4
+Scout's Warning
+Veiling Oddity
+Memnite
+Dryad Arbor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Hand.Veiling Oddity.Suspend
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Scout's Warning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+! Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Veiling Oddity.Suspend
+? Exile = Veiling Oddity
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 4
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand = Dryad Arbor; Island
