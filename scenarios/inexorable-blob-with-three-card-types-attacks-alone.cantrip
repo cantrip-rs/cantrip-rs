@@ -1,0 +1,59 @@
+# Inexorable Blob (CR 508.4) with three card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune; land: discarded
+# Islands and Plains). No delirium, so the attack makes no Ooze and Bot2 takes only Blob's 3 and goes from 20 to 17.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Plains
+Island
+Island
+Island
+Forest
+Plains
+Plains
+Inexorable Blob
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Inexorable Blob.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Inexorable Blob > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ooze Token = (absent)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ooze Token = (absent)

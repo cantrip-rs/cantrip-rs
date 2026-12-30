@@ -1,0 +1,8 @@
+{
+  "name": "Inexorable Blob",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Ooze",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Delirium — Whenever this creature attacks, if there are four or more card types among cards in your graveyard, create a 3/3 green Ooze creature token that's tapped and attacking."
+}
