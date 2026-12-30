@@ -1,0 +1,47 @@
+# Harried Artisan: "{3}{W/P}: Transform this creature. Activate only as a sorcery." Turn 1 Bot1 casts the 2/3 from three Moxen and keeps Mox Pearl
+# and Mox Emerald untapped. On turn 2, in Bot2's main phase with an empty stack, Bot1 has enough mana at instant speed (3 generic from
+# those plus 2 life for {W/P}), yet the transform is refused: sorcery speed (CR 602.5d). On turn 3 Bot1 pays with the W from Mox Pearl and
+# the Skyflayer back face is 3/4 with Flying and Haste.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Harried Artisan
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Harried Artisan.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Harried Artisan.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Harried Artisan.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Skyflayer.Power = 3
+Bot1.Battlefield.Phyrexian Skyflayer.Keywords = Flying; Haste
+Bot1.Battlefield.Harried Artisan = (absent)
+Bot1.Life = 20

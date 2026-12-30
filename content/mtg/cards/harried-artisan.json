@@ -1,0 +1,26 @@
+{
+  "name": "Harried Artisan",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Haste\n{3}{W/P}: Transform this creature. Activate only as a sorcery. ({W/P} can be paid with either {W} or 2 life.)",
+  "keywords": [
+    "Haste"
+  ],
+  "backFace": {
+    "name": "Phyrexian Skyflayer",
+    "colorIndicator": [
+      "Red",
+      "White"
+    ],
+    "type": "Creature — Phyrexian Artificer",
+    "power": 3,
+    "toughness": 4,
+    "oracleText": "Flying, haste",
+    "keywords": [
+      "Flying",
+      "Haste"
+    ]
+  }
+}
