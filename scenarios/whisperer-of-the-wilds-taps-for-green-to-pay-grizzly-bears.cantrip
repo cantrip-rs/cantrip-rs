@@ -1,0 +1,37 @@
+# Whisperer of the Wilds' "{T}: Add {G}." (not its Ferocious ability, which is refused with no power-4 creature) gives {G} that, with a Forest's
+# {G}, pays the second Grizzly Bears ({1}{G}) on turn 3. The pool holds {G} then {G}{G}, and is empty after the Bears are cast.
+
+[Bot1 Deck]
+Black Lotus
+Whisperer of the Wilds
+Grizzly Bears
+Grizzly Bears
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Whisperer of the Wilds.Cast
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Whisperer of the Wilds.Activate(Ability: Add {G})
+? Bot1.Mana = {G}
+Bot1.Battlefield.Forest#1.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Whisperer of the Wilds.Tapped = true
+Bot1.Battlefield.Grizzly Bears#1.Power = 2
+Bot1.Mana =
