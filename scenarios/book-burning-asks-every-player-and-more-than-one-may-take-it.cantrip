@@ -1,0 +1,32 @@
+# "Any player may have Book Burning deal 6 damage to them": every player is asked in turn order (CR 101.4), and one
+# player's yes doesn't stop the next from being asked. Bot1 declines, Bot2 accepts and Bot3, the target, accepts too:
+# both take 6 damage and Bot3 mills nothing.
+
+[Bot1 Deck]
+Black Lotus
+Book Burning
+Island x13
+
+[Bot2 Deck]
+Island x15
+
+[Bot3 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Book Burning.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+Bot2.Accept
+Bot3.Accept
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot3.Life = 14
+Bot3.Graveyard.Count = 0
+Bot3.Library.Count = 8

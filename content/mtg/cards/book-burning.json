@@ -1,0 +1,6 @@
+{
+  "name": "Book Burning",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Any player may have Book Burning deal 6 damage to them. If no one does, target player mills six cards."
+}
