@@ -1,0 +1,53 @@
+# Both of Celeborn's abilities are about "you". On turn 2 Bot2's Augury Owl scries 3 and on turn 4 Bot2 attacks with Llanowar
+# Elves, an Elf: Bot1's Celeborn triggers for neither and stays a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Celeborn the Wise
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Augury Owl
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Celeborn the Wise.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Augury Owl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island#1; Island#2; Island#3)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Celeborn the Wise.Power = 3
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Celeborn the Wise.Power = 3

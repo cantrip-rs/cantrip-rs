@@ -1,0 +1,45 @@
+# Augury Owl's scry 3 is no attack trigger of Celeborn's, yet "whenever you scry" sees it: three cards are looked at, so Celeborn
+# (3/3) gets +3/+3, whether they stay on top or go to the bottom. On Bot2's turn Celeborn is a 3/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Celeborn the Wise
+Augury Owl
+Island
+Island
+Swamp
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Celeborn the Wise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Augury Owl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Swamp; Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Celeborn the Wise.Power = 6
+? Bot1.Battlefield.Celeborn the Wise.Toughness = 6
+? Bot1.Library.Top = Plains
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Celeborn the Wise.Power = 3
+Bot1.Battlefield.Celeborn the Wise.Toughness = 3

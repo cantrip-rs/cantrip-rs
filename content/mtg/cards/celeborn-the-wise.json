@@ -1,0 +1,8 @@
+{
+  "name": "Celeborn the Wise",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Creature — Elf Noble",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you attack with one or more Elves, scry 1.\nWhenever you scry, Celeborn gets +1/+1 until end of turn for each card looked at while scrying this way."
+}
