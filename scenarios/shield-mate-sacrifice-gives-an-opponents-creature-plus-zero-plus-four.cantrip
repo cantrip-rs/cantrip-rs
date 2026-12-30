@@ -1,0 +1,43 @@
+# Shield Mate, "Sacrifice this creature: Target creature gets +0/+4 until end of turn." Target may be any creature. Turn 1 Bot1 casts Shield Mate
+# with Plains; Bot2 plays Ornithopter (0/2 flying) on turn 2. On turn 3 Bot1 sacrifices Shield Mate to give Bot2's Ornithopter +0/+4, making it
+# 0/6, and Bot2 keeps its toughness only until the end of that turn: on Bot2's turn 4 it is 0/2 again.
+
+[Bot1 Deck]
+Plains
+Shield Mate
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shield Mate.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shield Mate.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard.Count = 1

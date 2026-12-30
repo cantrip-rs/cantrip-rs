@@ -1,0 +1,39 @@
+# Shield Mate's target is a creature, so a Plains on the battlefield is refused (CR 115.1). The refusal is shown while Shield Mate is on the
+# battlefield; a legal target afterwards still resolves, so the refusal did not spend the ability.
+
+[Bot1 Deck]
+Plains
+Shield Mate
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shield Mate.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Shield Mate.Activate(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Shield Mate.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Graveyard.Count = 1
