@@ -1,0 +1,74 @@
+# Stir the Grave: "Return target creature card with mana value X or less from your graveyard to the battlefield." Bot1's Foulmire Knight (mana
+# value 1) dies to Bot2's Bolt on turn 2 and its Goblin Piker (mana value 2) to Bot2's second Bolt on turn 4. On turn 5 Bot1 Bolts Bot2's
+# Ornithopter, so Bot2's graveyard holds it, then casts Stir the Grave with X = 1: the Knight, at exactly 1, is accepted; the Piker, one
+# past the limit, the Bolt (an instant, not a creature card) and Bot2's Ornithopter (not "from your graveyard") are each refused.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Goblin Piker
+Foulmire Knight
+Lightning Bolt
+Stir the Grave
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Ornithopter
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Foulmire Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Foulmire Knight)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Piker)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Stir the Grave.Cast(X: 1)
+! Bot1.Target(Goblin Piker)
+! Bot1.Target(Lightning Bolt)
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Foulmire Knight)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Foulmire Knight.Power = 1
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 3
+Stack.Count = 0
