@@ -1,0 +1,40 @@
+# Meldweb Strider (cost 4U, 5/5, vigilance, Crew 3; "This Vehicle enters with an oil counter on it. Remove an oil counter from this
+# Vehicle: It becomes an artifact creature until end of turn."): Bot1 casts it on turn 1 with Black Lotus (three blue) and two Moxes.
+# On turn 3 Bot1 removes the oil counter, so the Strider is a creature and attacks Bot2 unblocked for 5 (20 to 15). Vigilance keeps it
+# untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Meldweb Strider
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Meldweb Strider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Meldweb Strider.Activate(Ability: Remove)
+[Bot1.BeginCombat]
+Bot1.Attack(Meldweb Strider > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Meldweb Strider.Tapped = false

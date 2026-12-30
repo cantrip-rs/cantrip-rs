@@ -1,0 +1,59 @@
+# Pyre Hound (CR 603.2): one counter for each instant or sorcery spell Bot1 casts. Two Lightning Bolts, the first at Bot2's Memnite on turn 3
+# and the second at Bot2 on turn 5, leave the Hound with two counters: 4/5.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Pyre Hound
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyre Hound.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pyre Hound.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Pyre Hound.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Pyre Hound.Power = 4
+Bot1.Battlefield.Pyre Hound.Toughness = 5
+Bot1.Battlefield.Pyre Hound.Keywords = Trample
+Bot1.Life = 20

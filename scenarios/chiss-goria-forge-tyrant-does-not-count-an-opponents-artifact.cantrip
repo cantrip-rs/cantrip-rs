@@ -1,0 +1,36 @@
+# Bot1 controls five artifacts and Bot2 one: Chiss-Goria costs {1}{R}{R}{R}, one more than Black Lotus makes. The Island pays the rest.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Memnite
+Welding Jar
+Bone Saw
+Island
+Chiss-Goria, Forge Tyrant
+Mountain x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Welding Jar.Cast
+Bot1.Hand.Bone Saw.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Chiss-Goria, Forge Tyrant.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Hand.Chiss-Goria, Forge Tyrant.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Chiss-Goria, Forge Tyrant.Toughness = 4

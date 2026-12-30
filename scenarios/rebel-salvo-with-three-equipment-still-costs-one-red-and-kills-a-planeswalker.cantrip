@@ -1,0 +1,44 @@
+# Three Equipment are one more than the {2} of Rebel Salvo's mana cost: {R} stays due (CR 118.7a), refused with Mox Pearl and paid by Mox
+# Ruby. The 5 damage takes all 5 loyalty of Bot2's Narset.
+
+[Bot1 Deck]
+Bone Saw
+Kite Shield
+Accorder's Shield
+Mox Pearl
+Rebel Salvo
+Island
+Island
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Narset, Parter of Veils
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Bone Saw.Cast
+Bot1.Hand.Kite Shield.Cast
+Bot1.Hand.Accorder's Shield.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 5
+! Bot1.Hand.Rebel Salvo.Cast(Bot2.Battlefield.Narset, Parter of Veils; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rebel Salvo.Cast(Bot2.Battlefield.Narset, Parter of Veils)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Narset, Parter of Veils; Black Lotus

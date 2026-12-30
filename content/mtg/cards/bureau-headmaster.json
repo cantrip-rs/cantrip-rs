@@ -1,0 +1,8 @@
+{
+  "name": "Bureau Headmaster",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Assassin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Equipment spells you cast cost {1} less to cast.\nEquip abilities you activate cost {1} less to activate."
+}

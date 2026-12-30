@@ -1,0 +1,11 @@
+{
+  "name": "Gloomshrieker",
+  "manaCost": "{1}{B}{G}",
+  "type": "Enchantment Creature — Cat Beast",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, return target permanent card from your graveyard to your hand.\nIf this creature would die, exile it instead.",
+  "keywords": [
+    "Menace"
+  ]
+}

@@ -1,0 +1,44 @@
+# Blood Host ({3}{B}{B}, 3/3): "{1}{B}, Sacrifice another creature" (CR 118.3). Sol Ring is an artifact but not a creature, so it is not a legal
+# sacrifice. Black Lotus and two Swamps cast Blood Host on turn 3, and a third Swamp plus Sol Ring pay {1}{B} on turn 5: the ability is still refused.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Black Lotus
+Blood Host
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Blood Host.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Blood Host.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Blood Host.Power = 3
+Bot1.Battlefield.Blood Host.Toughness = 3

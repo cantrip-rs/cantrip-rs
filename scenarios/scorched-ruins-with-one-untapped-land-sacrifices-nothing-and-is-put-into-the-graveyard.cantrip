@@ -1,0 +1,23 @@
+# With one untapped land (the other tapped for mana) the two can't be sacrificed, a cost that can't be paid in part (CR 118.3):
+# nothing is sacrificed (the owner's ruling, 2026-12-29) and the Ruins go to the graveyard (the ruling of 2008-04-01).
+
+[Bot1 Deck]
+Island
+Swamp
+Scorched Ruins
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Scorched Ruins.Play
+
+[Expect]
+Bot1.Battlefield = Island; Swamp
+Bot1.Graveyard = Scorched Ruins

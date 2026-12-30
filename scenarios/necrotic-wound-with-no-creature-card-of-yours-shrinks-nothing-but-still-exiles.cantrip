@@ -1,0 +1,53 @@
+# Necrotic Wound with X = 0: the only creature card in a graveyard, Memnite, is in Bot2's, and X counts Bot1's own. Grizzly
+# Bears stay 2/2, and are still exiled when Lightning Bolt kills them later in the turn (ruling 2018-10-05).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lightning Bolt
+Lightning Bolt
+Necrotic Wound
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Memnite
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Necrotic Wound.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Grizzly Bears
+Bot2.Graveyard = Memnite

@@ -1,0 +1,7 @@
+{
+  "name": "Shatter the Source",
+  "manaCost": "{5}{R}",
+  "type": "Instant",
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nChoose one —\n• Shatter the Source deals 6 damage to target creature, planeswalker, or battle.\n• Destroy target artifact.",
+  "convoke": true
+}

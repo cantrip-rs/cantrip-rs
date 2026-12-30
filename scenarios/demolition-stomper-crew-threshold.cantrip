@@ -1,0 +1,56 @@
+# Demolition Stomper, Crew 5: Air Elemental (power 4) is refused on turn 5 (CR 702.122a); Juggernaut (power 5) crews it on turn 7 and is tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Demolition Stomper
+Island
+Island
+Island
+Air Elemental
+Juggernaut
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Demolition Stomper.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Air Elemental.Cast
+! Bot1.Battlefield.Demolition Stomper.Activate(Ability: Crew; Cost: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Demolition Stomper.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+
+[Expect]
+Bot1.Battlefield.Juggernaut.Tapped = true
+Bot1.Battlefield.Air Elemental.Tapped = false

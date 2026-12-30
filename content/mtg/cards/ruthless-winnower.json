@@ -1,0 +1,8 @@
+{
+  "name": "Ruthless Winnower",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Elf Rogue",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of each player's upkeep, that player sacrifices a non-Elf creature of their choice."
+}

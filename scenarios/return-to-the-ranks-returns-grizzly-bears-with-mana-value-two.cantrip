@@ -1,0 +1,54 @@
+# Return to the Ranks (X=1; "Return X target creature cards with mana value 2 or less from your graveyard to the battlefield"): Grizzly Bears, a
+# non-artifact creature card of mana value 2, was killed by Bot2's Lightning Bolt on turn 4. On turn 5 the {1}{W}{W} cost is paid by two Plains
+# and the Memnite that convokes for the {1}, and the Bears returns.
+
+[Bot1 Deck]
+Forest
+Plains
+Plains
+Grizzly Bears
+Memnite
+Return to the Ranks
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Return to the Ranks.Cast(X: 1; Convoke: Memnite)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Return to the Ranks
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Grizzly Bears.Power = 2

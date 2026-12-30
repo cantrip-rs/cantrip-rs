@@ -1,0 +1,36 @@
+# Exotic Disease among three players: Bot1 has one basic land type and targets Bot3, who loses 1 life. Bot1 gains 1 life and Bot2 stays at 20.
+
+[Bot1 Deck]
+Exotic Disease
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Bot3 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Exotic Disease.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot3.Life = 19

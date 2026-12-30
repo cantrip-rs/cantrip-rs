@@ -312,7 +312,7 @@ pub const YOUR_CREATURE_TARGETED_BY_AN_OPPONENT: Trigger = when_asked(EventMask:
 /// spell, or the ability (`Target::Ability`); `data` holds its controller and its object, as ward's trigger does, so the
 /// effect can ask that controller to pay. Leovold, Emissary of Trest and Unsettled Mariner print it.
 pub fn you_or_your_permanent_targeted_by_an_opponent(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    let Event::BecameTarget { target, by, controller, ability, serial } = event else { return None };
+    let Event::BecameTarget { target, by, controller, ability, serial, .. } = event else { return None };
     let you = q.controller(source);
     if *controller == you {
         return None;
@@ -2295,7 +2295,8 @@ fn its_controller(g: &dyn Game, item: &StackItem) -> PlayerId {
 
 /// "Counter that spell or ability unless its controller pays {N}" (CR 118.12a, 701.6a) after a trigger on "becomes the target of
 /// a spell or ability an opponent controls" whose event carries what `ward_matches` does: ward's payment and counter on a card
-/// that does not print ward, asked of `its_controller`. Diffusion Sliver and Frost Titan print it with {2}, Unsettled Mariner with {1}.
+/// that does not print ward, asked of `its_controller`. Diffusion Sliver and Frost Titan print it with {2}, Unsettled Mariner and
+/// Valkmira, Protector's Shield with {1}.
 pub fn counter_that_spell_or_ability_unless_its_controller_pays<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let payer = its_controller(&*g, item);
     countered_unless_mana_and_life(g, item, payer, u32::from(N), 0)
@@ -4773,6 +4774,18 @@ pub fn creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, even
     creature_you_control_leaving_without_dying(q, me, Which::A, event)
 }
 
+/// "Whenever a creature you control leaves the battlefield" (CR 603.6c, 603.10a), looked back on: the creature as it last was on
+/// the battlefield, under the controller it last had, to whichever zone it went, the source too while it is a creature.
+/// Ninja Teen and Outpost Siege print it.
+pub fn creature_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, .. } if from.is(ZoneKind::Battlefield) && q.chars(*old).is(CardType::Creature) && q.obj(*old).controller == me.controller => {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever another creature you control leaves the battlefield" (CR 603.6c, 603.10a), looked back on: a creature other than
 /// the source, under its controller's control as it last was on the battlefield, to whichever zone it went. Dying counts too
 /// (unlike `another_creature_you_control_leaves_without_dying`). Aang at the Crossroads and Lunarch Veteran print it.
@@ -5157,6 +5170,16 @@ pub fn modified_creature_you_control_deals_combat_damage_to_player(q: &dyn Query
     }
 }
 
+/// "Whenever a spell or ability you control counters a spell" (CR 701.6a, 603.2): the spell or ability whose instructions are being
+/// carried out as the spell is countered (`Query::instructing`) is yours, a ward trigger's included; a spell that fails to resolve
+/// with no legal target is not countered by anything. A countered ability is no countered spell, and each spell countered triggers
+/// it on its own (CR 603.2c). The countered spell is the subject. Listens to `EventMask::COUNTERED`. Lullmage Mentor and Baral,
+/// Chief of Compliance print it.
+pub fn yours_counters_a_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Countered { spell } = event else { return None };
+    if q.instructing().is_some_and(|item| item.controller == me.controller) { Fired::about(Target::Object(*spell)) } else { None }
+}
+
 /// "Whenever one or more [subtype]s you control deal combat damage to a player" (CR 510.2, 603.2c): the subtype is the
 /// number `lands::sub` gives, read as a word of the source's own text (CR 612.2), so a text-changing effect changes it. One
 /// trigger for each player the batch damaged, with that player the trigger's subject (the ability uses `sums_per_subject`).
@@ -5345,14 +5368,13 @@ pub fn you_discard_a_noncreature_nonland_card(q: &dyn Query, me: &Asker, event: 
 /// `triggered(YOU_DISCARD_A_NONCREATURE_NONLAND_CARD, ..)`.
 pub const YOU_DISCARD_A_NONCREATURE_NONLAND_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_noncreature_nonland_card);
 
-/// The card a mill moved where it can be found, and the player who milled it (the library's owner): `event` is a move with
-/// `ZoneReason::Mill`, always out of a library, into a public zone (CR 701.17c, 400.2) - a graveyard, or where replacement
-/// effects sent it instead: exile (Rest in Peace), or the command zone (Progenitus as a commander, CR 903.9b). A card a
-/// replacement effect shuffles back into its library (Darksteel Colossus) is recorded as a move from the library to the library
-/// with the same reason, so it is told apart by where it went: a hidden zone, where a milled card can't be found.
+/// The card a mill moved, and the player who milled it (the library's owner): `event` is a move with `ZoneReason::Mill`, always out of a
+/// library, into a graveyard or where replacement effects sent it instead: exile (Rest in Peace), the command zone (Progenitus as a
+/// commander, CR 903.9b), or its library, revealed (Darksteel Colossus). Replacing where it goes doesn't stop it from being milled
+/// (the owner's ruling, 2026-12-29); only what would do something with the card later needs it in a public zone (CR 701.17c).
 pub fn milled_card(event: &Event) -> Option<(ObjectId, PlayerId)> {
     match event {
-        Event::ZoneChange { new, from, to, reason: ZoneReason::Mill, .. } if !to.kind().is_hidden() => Some((*new, from.player)),
+        Event::ZoneChange { new, from, reason: ZoneReason::Mill, .. } => Some((*new, from.player)),
         _ => None,
     }
 }
@@ -5397,7 +5419,7 @@ pub const A_PLAYER_DISCARDS: Trigger = when_asked(EventMask::DISCARDED, a_player
 /// source itself is the creature that tapped to saddle or crew (`Event::Saddled`, `Event::Crewed`), in a main phase of a turn of
 /// its controller's; the trigger is about the Mount or Vehicle (`StackItem::subject`). Reckless Velocitaur prints it.
 pub fn this_saddles_or_crews_in_your_main_phase(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let (Event::Saddled { creature, mount: permanent } | Event::Crewed { creature, vehicle: permanent }) = event else { return None };
+    let (Event::Saddled { creature, mount: permanent } | Event::Crewed { creature, vehicle: permanent, .. }) = event else { return None };
     let turn = q.state().turn;
     if *creature != me.source || turn.active != me.controller || !turn.step().is_main() {
         return None;

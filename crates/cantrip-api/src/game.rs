@@ -4,7 +4,7 @@
 
 use cantrip_state::*;
 
-use crate::card::{CounterTo, CountersIf, Entering, EntersAs, FaceDown, LibraryPlace, NewTimestamp, TurnUp, WayDef};
+use crate::card::{CounterTo, CountersIf, Entering, EntersAs, FaceDown, LibraryPlace, NewTimestamp, TurnUp, WayDef, WayKind};
 use crate::card::{AbilityDef, ActivatedDef, Asker, CardDef, CardTable, CauseKind, PlayerCounter, TriggeredDef};
 use crate::chars::{settled_subtypes, Chars};
 use crate::history::{History, Record};
@@ -1502,11 +1502,12 @@ pub trait Query {
     /// (`flashback::has_flashback`).
     fn has_given_flashback(&self, card: ObjectId) -> bool;
 
-    /// Whether `spell` is being cast for its flashback cost (CR 702.34a: "by paying [cost] rather than its mana cost"), its own or
-    /// one an effect gives it, or is a card judged as cast so: what a change of that cost asks as the total cost is determined (CR
-    /// 601.2f; "this spell costs {X} less to cast this way", "flashback costs you pay cost {2} less"). False once it has become
-    /// cast, which `History::cast_of` tells of, and where flashback isn't what it is cast by, though it has it (CR 118.9a).
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool;
+    /// Whether `spell` is being cast for the cost of the keyword `kind` (CR 702.34a flashback, 702.152a blitz: "by paying [cost]
+    /// rather than its mana cost"), its own or one an effect gives it, or is a card judged as cast so: what a change of that cost
+    /// asks as the total cost is determined (CR 601.2f; "this spell costs {X} less to cast this way", "flashback costs you pay cost
+    /// {2} less", "blitz costs you pay cost {1} less for each ..."). False once it has become cast, which `History::cast_of` tells
+    /// of, and where that keyword isn't what it is cast by, though it has it (CR 118.9a).
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool;
 }
 
 /// Changing the game.
@@ -1634,16 +1635,18 @@ pub trait Game: Query {
     }
     /// Mills `count` cards (CR 701.17): the top cards of the library together. The new objects, in order, of the cards
     /// that were put into a public zone (CR 701.17c, 400.2) - a graveyard or, by replacement effects, exile or the command zone
-    /// instead (a commander, CR 903.9b): the cards "from among them" an effect looks at, each in the zone it moved to.
+    /// instead (a commander, CR 903.9b): the cards "from among them" an effect looks at, each in the zone it moved to. What
+    /// counts or judges the cards milled asks `mill_result`, which has also those shuffled into a library instead.
     fn mill(&mut self, player: PlayerId, count: u32) -> Vec<ObjectId>;
-    /// Mills as `mill` does, returning the cards and the number the instruction became once replacement effects changed it
-    /// (CR 614.1a): "mill N cards. When you do" asks whether the instruction as replaced was carried out in full.
+    /// Mills as `mill` does, returning every card milled, wherever it went (`MillResult::milled`), those that can be found, and the
+    /// number the instruction became once replacement effects changed it (CR 614.1a): "mill N cards. When you do" asks whether the
+    /// instruction as replaced was carried out in full.
     fn mill_result(&mut self, player: PlayerId, count: u32) -> MillResult;
     /// Several players mill at once (CR 701.17, 101.4): "each player mills", "any number of target players each mill".
     /// Each pair is a player and how many they mill, worked out before any card moves; every card moves in one
-    /// simultaneous zone change, one event, so "whenever one or more cards are milled" triggers once (CR 603.2c). The new
-    /// objects, as `mill` returns them, player by player.
-    fn mill_together(&mut self, mills: &[(PlayerId, u32)]) -> Vec<ObjectId>;
+    /// simultaneous zone change, one event, so "whenever one or more cards are milled" triggers once (CR 603.2c). The
+    /// result of all of them together, as `mill_result` returns it, player by player, `count` being the sum of their numbers.
+    fn mill_together(&mut self, mills: &[(PlayerId, u32)]) -> MillResult;
     /// Deals damage (CR 120.3) from `source` to `target`: marked on a creature, removed as loyalty from a planeswalker,
     /// lost as life by a player, each after prevention and replacement. How much was dealt, which is none when the damage
     /// was prevented or the target is gone. Original damage split among recipients
@@ -2274,6 +2277,10 @@ pub trait Game: Query {
     /// An effect states that the game is a draw (CR 104.4c): it ends at once, no player having won or lost. A player who
     /// "can't lose the game" or whose opponents "can't win the game" (Platinum Angel) does not stop it: nobody wins or loses.
     fn draw_game(&mut self);
+    /// Whether the game has reached the most events it records (`docs/rules-exceptions.md`, RX-1), at which it is a draw once what is
+    /// being done is done. An effect that says "repeat this process" and may never stop doing so by itself - two Darksteel Colossi milled
+    /// and shuffled back for ever, a loop of mandatory actions (CR 104.4b) - stops repeating at it.
+    fn reached_event_limit(&self) -> bool;
     /// `player` gets poison counters (CR 122.1f); ten lose the game (CR 704.5c).
     fn give_poison(&mut self, player: PlayerId, amount: u32) {
         self.give_poison_together(&[(player, amount)]);
@@ -2435,6 +2442,10 @@ pub trait Game: Query {
     fn add_lasting_rule_with_value(&mut self, item: &StackItem, index: u8, about: Target, value: u32, duration: Duration) {
         // A set has no one controller whose untap step it could wait for.
         debug_assert!(duration != Duration::DuringItsControllersNextUntapStep, "a rule about a set lasts until a named player's untap step");
+        debug_assert!(
+            duration != Duration::DuringItsControllersNextCombatPhase || matches!(about, Target::Object(_)),
+            "only a rule about an object waits for its controller's next combat phase"
+        );
         let kind = EffectKind::LastingRule { card: item.ability.card, index, about, value };
         self.add_player_effect(item.controller, item.object, kind, duration);
     }

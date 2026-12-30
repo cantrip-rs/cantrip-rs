@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Replica",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Goblin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{3}{R}, Sacrifice this creature: Destroy target artifact."
+}

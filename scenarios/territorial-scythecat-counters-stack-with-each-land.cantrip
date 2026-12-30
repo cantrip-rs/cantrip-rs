@@ -1,0 +1,40 @@
+# Territorial Scythecat: each land you control entering is its own landfall trigger (CR 603.6a), so counters accumulate (CR
+# 122.1). Turn 1 Black Lotus pays for the Scythecat, and the Forest Bot1 plays that turn is played before the Scythecat is on
+# the battlefield, so it triggers nothing. Bot1 plays a Forest on turn 3 and another on turn 5: two landfall triggers, two
+# counters (CR 603.6a, 122.1). The 2/1 ends as a 4/3.
+
+[Bot1 Deck]
+Black Lotus
+Territorial Scythecat
+Forest x5
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Territorial Scythecat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#2.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest#3.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Territorial Scythecat.Power = 4
+Bot1.Battlefield.Territorial Scythecat.Toughness = 3
+Bot1.Battlefield.Territorial Scythecat.Counters.PlusOnePlusOne = 2

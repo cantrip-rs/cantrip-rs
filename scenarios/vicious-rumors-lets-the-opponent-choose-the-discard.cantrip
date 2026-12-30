@@ -1,0 +1,29 @@
+# Bot2 chooses to discard its Memnite (not an Island) to Vicious Rumors on turn 1; the mill then takes an Island from the top of its library.
+# Bot2's graveyard lists the mill (newest) above the Memnite, and Bot2 goes 20 -> 19 while Bot1 goes 20 -> 21.
+
+[Bot1 Deck]
+Swamp
+Vicious Rumors
+Island x5
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vicious Rumors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Bot1.Life = 21
+? Bot2.Life = 19
+
+[Expect]
+Turn = 1
+Bot1.Life = 21
+Bot2.Life = 19
+Bot2.Graveyard = Island; Memnite

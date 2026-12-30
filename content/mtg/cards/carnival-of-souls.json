@@ -1,0 +1,6 @@
+{
+  "name": "Carnival of Souls",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature enters, you lose 1 life and add {B}."
+}

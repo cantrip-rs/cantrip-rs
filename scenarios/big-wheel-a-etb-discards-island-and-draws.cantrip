@@ -1,0 +1,31 @@
+# Big Wheel (cost {2}{R}, 4/4 Trample, Crew 2; "When this Vehicle enters, you may discard a card. If you do, draw a card"): cast on
+# turn 1 with three Moxes. Its enters trigger asks for a discard, and Bot1 discards the Island in hand, then draws one (CR 603.6a,
+# 701.9a, 121.1). Bot1 ends with Juggernaut and the drawn Island in hand, one card in the graveyard, and 12 cards in the library.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Big Wheel
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Big Wheel.Cast
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 12

@@ -1,0 +1,44 @@
+# Blitz of the Thunder-Raptor with no instant or sorcery card in Bot1's graveyard deals no damage to Bot2's Grizzly Bears; the
+# Bears would still be exiled (the 2020-04-17 ruling), so Lightning Bolt, cast afterwards, sends them to exile.
+
+[Bot1 Deck]
+Black Lotus
+Blitz of the Thunder-Raptor
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blitz of the Thunder-Raptor.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot2.Graveyard = Black Lotus

@@ -1,0 +1,43 @@
+# Elven Rite (CR 601.2c): "among one or two target creatures". Three creatures at once are refused as targets; Memnite and Ornithopter are
+# taken with one counter each, and Phyrexian Walker gets none.
+
+[Bot1 Deck]
+Black Lotus
+Elven Rite
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elven Rite.Cast
+! Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot1.Battlefield.Ornithopter: 1; Bot1.Battlefield.Phyrexian Walker: 1)
+Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot1.Battlefield.Ornithopter: 1)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)

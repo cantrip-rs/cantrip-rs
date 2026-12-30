@@ -1,0 +1,6 @@
+{
+  "name": "Remove",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nReturn target attacking creature to its owner's hand."
+}

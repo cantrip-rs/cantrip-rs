@@ -1,0 +1,48 @@
+# "Target player" may be the caster. Bot1 targets itself: its Phyrexian Walker (0/3) is -2/1, Bot2's Memnite stays 1/1, and a
+# Memnite Bot1 casts after Arms of Hadar has resolved is not affected (CR 611.2c). The Walker is 0/3 again next turn.
+
+[Bot1 Deck]
+Phyrexian Walker
+Black Lotus
+Mox Jet
+Arms of Hadar
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arms of Hadar.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 1
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1

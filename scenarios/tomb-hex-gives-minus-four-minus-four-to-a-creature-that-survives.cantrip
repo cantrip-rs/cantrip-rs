@@ -1,0 +1,39 @@
+# Tomb Hex: "that creature gets -4/-4 until end of turn instead" (CR 611.2a, 608.2h). Bot1 plays its second Swamp on turn 3, so
+# a land entered under its control this turn. Ancient Crab (1/5, vanilla) survives -4/-4 as -3/1: its power and toughness both
+# drop by four.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Swamp
+Tomb Hex
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Ancient Crab
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancient Crab.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Tomb Hex.Cast(Bot2.Battlefield.Ancient Crab)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ancient Crab.Power = -3
+? Bot2.Battlefield.Ancient Crab.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Ancient Crab.Power = -3
+Bot2.Battlefield.Ancient Crab.Toughness = 1

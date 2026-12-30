@@ -13,7 +13,7 @@ pub static CARD: CardDef = CardDef {
         applies: statics::spells_you_cast,
         cost: InsteadOfManaCost::Mana(mana("{W}{U}{B}{R}{G}")),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     opening_hand: Some(statics::BEGIN_ON_THE_BATTLEFIELD),
     ..oracle::LEYLINE_OF_MUTATION

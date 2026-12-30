@@ -1,0 +1,46 @@
+# Malevolent Noble (CR 701.21a): with Memnite and Typhoid Rats there to sacrifice, the Noble itself and a Swamp are refused for the cost;
+# the Rats, a creature that is no artifact, are taken, and the Noble is a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Malevolent Noble
+Swamp
+Memnite
+Typhoid Rats
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Malevolent Noble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Malevolent Noble.Activate
+! Bot1.Choose(Bot1.Battlefield.Malevolent Noble)
+! Bot1.Choose(Bot1.Battlefield.Swamp)
+Bot1.Choose(Bot1.Battlefield.Typhoid Rats)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Malevolent Noble.Power = 3
+Bot1.Battlefield.Malevolent Noble.Toughness = 3
+Bot1.Battlefield.Malevolent Noble.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Typhoid Rats; Black Lotus; Black Lotus

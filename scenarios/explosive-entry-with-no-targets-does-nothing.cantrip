@@ -1,0 +1,30 @@
+# Explosive Entry (CR 601.2c): both choices are "up to one", so the spell may be cast with no target. It resolves, destroys nothing and
+# puts no counter on Memnite, which would be legal for either choice.
+
+[Bot1 Deck]
+Black Lotus
+Explosive Entry
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Explosive Entry.Cast
+Bot1.Target()
+Bot1.Target()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Explosive Entry; Black Lotus

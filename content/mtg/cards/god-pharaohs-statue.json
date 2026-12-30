@@ -1,0 +1,6 @@
+{
+  "name": "God-Pharaoh's Statue",
+  "manaCost": "{6}",
+  "type": "Legendary Artifact",
+  "oracleText": "Spells your opponents cast cost {2} more to cast.\nAt the beginning of your end step, each opponent loses 1 life."
+}

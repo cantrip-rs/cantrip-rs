@@ -1,0 +1,25 @@
+# Snapback without mana needs another blue card (CR 118.9): Bot1 holds only Snapback, Lightning Bolt and Islands, which are colourless, so
+# the way without mana is refused.
+
+[Bot1 Deck]
+Snapback
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Snapback.Cast(Bot2.Battlefield.Memnite; Ability: exile a blue card; Cost: short)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
+Exile.Count = 0

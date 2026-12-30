@@ -1,0 +1,8 @@
+{
+  "name": "Somberwald Sage",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Druid",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "{T}: Add three mana of any one color. Spend this mana only to cast creature spells."
+}

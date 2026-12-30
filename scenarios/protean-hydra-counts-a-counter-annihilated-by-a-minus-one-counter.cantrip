@@ -1,0 +1,67 @@
+# Any removal counts: Black Sun's Zenith's -1/-1 counter and a +1/+1 counter are removed together as a state-based action (CR
+# 704.5q), and the Hydra gets two +1/+1 counters at the end step. The two counters Shock takes in that end step come back, doubled,
+# at the next turn's end step.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Protean Hydra
+Black Sun's Zenith
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Protean Hydra.Cast(X: 2)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Black Sun's Zenith.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Protean Hydra.Counters.MinusOneMinusOne = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Protean Hydra)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Protean Hydra; Protean Hydra)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 5

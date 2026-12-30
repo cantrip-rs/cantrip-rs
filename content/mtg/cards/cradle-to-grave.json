@@ -1,0 +1,6 @@
+{
+  "name": "Cradle to Grave",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target nonblack creature that entered this turn."
+}

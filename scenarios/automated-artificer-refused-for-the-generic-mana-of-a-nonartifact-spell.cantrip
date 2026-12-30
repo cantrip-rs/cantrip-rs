@@ -1,0 +1,26 @@
+# Automated Artificer's {C} is spent only "to activate an ability or cast an artifact spell" (CR 106.6). Think Twice ({1}{U}) is an
+# instant: on turn 3 the Island's {U} pays its blue, and the {C} can't pay the generic mana that is left.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Automated Artificer
+Think Twice
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Automated Artificer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Automated Artificer.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Think Twice.Cast(Mana: short)
+? Bot1.Mana = {U} {C} (AnyOf(ArtifactSpells+Abilities))
+
+[Expect]
+Bot1.Battlefield = Automated Artificer; Island

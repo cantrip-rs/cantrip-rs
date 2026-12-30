@@ -145,6 +145,7 @@ fn mana_that_shelters_instants_and_sorceries_pays_for_anything() {
         card: ObjectId::NONE,
         flashback: false,
         face_down: false,
+        kicked: false,
         symbols: CostSymbols::NONE,
     };
     let ability = ManaPayment::Ability {
@@ -154,6 +155,7 @@ fn mana_that_shelters_instants_and_sorceries_pays_for_anything() {
         on_battlefield: false,
         equip: false,
         class_level: false,
+        power_up: false,
         symbols: CostSymbols::NONE,
     };
     let restriction = ManaRestriction::InstantOrSorceryUncounterable;

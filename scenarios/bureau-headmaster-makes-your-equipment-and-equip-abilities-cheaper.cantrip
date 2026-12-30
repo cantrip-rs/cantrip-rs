@@ -1,0 +1,50 @@
+# Bureau Headmaster: the controller's Equipment spells cost {1} less - Bonesplitter is free - and equip abilities they
+# activate cost {1} less - equip {1} is free, down to {0} (CR 601.2f, 602.2b). Reconfigure is not equip and keeps its full
+# cost (the ruling), and Silvercoat Lion, no Equipment spell, costs its two.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Bureau Headmaster
+Bonesplitter
+Lizard Blades
+Silvercoat Lion
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bureau Headmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Bureau Headmaster)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bureau Headmaster.Power = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+# Lizard Blades ({1}{R}) is an Equipment spell, so {R} pays for it.
+Bot1.Hand.Lizard Blades.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Silvercoat Lion.Cast(Mana: short)
+# Reconfigure {2} still costs {2}.
+! Bot1.Battlefield.Lizard Blades.Activate(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Bonesplitter; Bureau Headmaster; Lizard Blades; Mox Pearl; Mox Ruby

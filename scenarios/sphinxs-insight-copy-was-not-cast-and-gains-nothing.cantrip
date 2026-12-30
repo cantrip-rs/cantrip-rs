@@ -1,0 +1,44 @@
+# Bot1 casts Sphinx's Insight in its main phase and copies it with Twincast. The copy was not cast, so it only draws two (hand 1 -> 3) and gives
+# no life; the original then draws two more (5) and Bot1 gains its 2 (20 -> 22).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Sapphire x2
+Sphinx's Insight
+Twincast
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx's Insight.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Twincast.Cast(Stack.Sphinx's Insight)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Life = 22

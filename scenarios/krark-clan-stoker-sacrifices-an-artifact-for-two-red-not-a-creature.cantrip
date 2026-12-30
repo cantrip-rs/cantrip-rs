@@ -1,0 +1,42 @@
+# Krark-Clan Stoker's mana ability costs {T} and the sacrifice of an artifact, and adds {R}{R} (CR 605.1a). On turn three Bot1
+# has an artifact-free Dwarven Trader on the battlefield beside the Stoker: sacrificing the Trader is refused, since it is not an
+# artifact, and sacrificing Mox Jet adds {R}{R} at once, the pool then holding exactly those two.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Krark-Clan Stoker
+Dwarven Trader
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Krark-Clan Stoker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dwarven Trader.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Krark-Clan Stoker.Activate(Sacrifice: Dwarven Trader)
+Bot1.Battlefield.Krark-Clan Stoker.Activate(Sacrifice: Mox Jet)
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Mana = {R}{R}
+Bot1.Graveyard = Mox Jet
+Bot1.Battlefield = Dwarven Trader; Krark-Clan Stoker; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Krark-Clan Stoker.Tapped = true
+Bot1.Life = 20

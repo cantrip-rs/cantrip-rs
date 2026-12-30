@@ -1,0 +1,40 @@
+# Burning Sun's Fury ({1}{R}, convoke, up to two target creatures each get +2/+0 and gain haste): on turn 3 Bot1 pays {1}{R} from its Island and
+# Mountain with no convoke, and chooses zero targets although a Memnite is on the battlefield. The spell resolves and the Memnite stays 1/1.
+
+[Bot1 Deck]
+Burning Sun's Fury
+Mountain
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Burning Sun's Fury.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Burning Sun's Fury

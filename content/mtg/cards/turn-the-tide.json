@@ -1,0 +1,6 @@
+{
+  "name": "Turn the Tide",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Creatures your opponents control get -2/-0 until end of turn."
+}

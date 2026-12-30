@@ -102,7 +102,7 @@ static ANOTHER_WAY: CardDef = CardDef {
     name: "Offering Another Way",
     has_cost: false,
     types: TypeSet::of(&[CardType::Artifact]),
-    spell_alternatives: &[SpellAlternative { text: "Pay {2}", applies: yours, cost: InsteadOfManaCost::Mana(mana("{2}")), flash: false, kind: WayKind::Other }],
+    spell_alternatives: &[SpellAlternative { text: "Pay {2}", applies: yours, cost: InsteadOfManaCost::Mana(mana("{2}")), ..SpellAlternative::PLAIN }],
     ..CardDef::BLANK
 };
 

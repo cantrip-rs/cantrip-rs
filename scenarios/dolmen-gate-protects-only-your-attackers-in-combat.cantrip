@@ -1,0 +1,59 @@
+# Dolmen Gate: "Prevent all combat damage that would be dealt to attacking creatures you control." On turn 3 Bot1's Memnite
+# attacks and is blocked by a Memnite: only Bot2's dies. On turn 4 Bot2's other Memnite attacks and Bot1's other one blocks
+# it: a blocker of yours and an opponent's attacker are not protected, and both die. On turn 5 Bot1's Ornithopter attacks and
+# Bot2's Shock, no combat damage, destroys it.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x2
+Dolmen Gate
+Memnite
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Gleemox x1
+Memnite
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Dolmen Gate.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Graveyard.Count = 0
+? Bot2.Graveyard = Memnite
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Memnite#2 > Memnite)
+[T4 Bot2.Main2]
+? Bot1.Graveyard = Memnite
+? Bot2.Graveyard = Memnite; Memnite
+[T5 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Ornithopter)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Ornithopter; Memnite

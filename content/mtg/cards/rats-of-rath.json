@@ -1,0 +1,8 @@
+{
+  "name": "Rats of Rath",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{B}: Destroy target artifact, creature, or land you control."
+}

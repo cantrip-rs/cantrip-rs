@@ -1,0 +1,57 @@
+# At each player's upkeep that player alone sacrifices a non-Elf creature of their choice: nothing for Bot2 with none on
+# turn 2; Bot1's Memnite on turn 3, its Willow Elf and the Winnower itself being Elves, Bot2's creatures untouched; on turn
+# 4 Bot2 chooses its Memnite over its Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ruthless Winnower
+Willow Elf
+Memnite
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ruthless Winnower.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Pearl; Ruthless Winnower; Willow Elf
+? Bot2.Battlefield = Memnite; Ornithopter
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Ruthless Winnower; Willow Elf

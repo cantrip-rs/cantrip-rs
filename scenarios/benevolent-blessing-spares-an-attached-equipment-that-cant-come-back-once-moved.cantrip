@@ -1,0 +1,53 @@
+# Painter's Servant makes everything white. Bone Saw is on Memnite as Benevolent Blessing comes to it with white chosen, and stays
+# (CR 702.16p, 704.5n). Equipped to the Servant it leaves, and can't be moved back: the Memnite has protection from white (CR 702.16b, d).
+
+[Bot1 Deck]
+Black Lotus
+Painter's Servant
+Memnite
+Bone Saw
+Mox Pearl
+Mox Ruby
+Mox Jet
+Benevolent Blessing
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Bone Saw.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Bone Saw.Activate(Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Benevolent Blessing.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Bot1.Battlefield.Bone Saw.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bone Saw.Activate(Painter's Servant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Bone Saw.Activate(Memnite)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Bone Saw.AttachedTo = Painter's Servant
+Bot1.Battlefield.Benevolent Blessing.AttachedTo = Memnite

@@ -1,0 +1,53 @@
+# Hydrolash is refused with {R}{R}{R}. On turn 3 Memnite attacks and Hydrolash, paid with exactly {U}{U}{U}, makes it -1/1
+# until end of turn and draws a card. Bot1's Ornithopter and Bot2's Memnite, not attacking, keep their power, and no damage is
+# dealt.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Black Lotus
+Black Lotus
+Hydrolash
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Hydrolash.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hydrolash.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Memnite.Power = -1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot2.Life = 20

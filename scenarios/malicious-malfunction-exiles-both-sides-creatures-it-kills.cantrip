@@ -1,0 +1,51 @@
+# Malicious Malfunction (-2/-2 to all creatures; "if a creature would die this turn, exile it instead") on turn 3. Bot1's own Grizzly
+# Bears and Bot2's Grizzly Bears both die to the -2/-2 and both are exiled, not put in a graveyard (CR 614.1a, 704.5f). Malicious
+# Malfunction itself, a sorcery, goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Forest
+Swamp
+Grizzly Bears
+Malicious Malfunction
+Plains x15
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Malicious Malfunction.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 2
+Exile = Grizzly Bears; Grizzly Bears
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Malicious Malfunction
+Bot1.Graveyard.Count = 1

@@ -1,0 +1,26 @@
+# "This land enters tapped. {T}: Add {R}." The Memorial enters tapped on turn one and untaps in Bot1's turn-three untap step; then its
+# {T} adds one red mana, and the pool holds exactly {R}.
+
+[Bot1 Deck]
+Memorial to War
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memorial to War.Play
+? Bot1.Battlefield.Memorial to War.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Memorial to War.Activate(Ability: Add)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Memorial to War.Tapped = true

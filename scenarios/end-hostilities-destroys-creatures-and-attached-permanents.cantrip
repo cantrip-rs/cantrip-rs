@@ -1,0 +1,92 @@
+# End Hostilities: "Destroy all creatures and all permanents attached to creatures." Bot2's Savannah Lions carries Holy Strength (aura) and
+# Bonesplitter (equipment); both die with it, as does Bot1's own Savannah Lions. Bot1 pays {3}{W}{W} with five sources (CR 301.5a, 303.4, 701.8a).
+
+[Bot1 Deck]
+End Hostilities
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Savannah Lions
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Savannah Lions
+Holy Strength
+Bonesplitter
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Bonesplitter.Activate(Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.End Hostilities.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard.Count = 5
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = End Hostilities; Savannah Lions
+Bot1.Battlefield.Count = 5

@@ -1,0 +1,8 @@
+{
+  "name": "Mine Bearer",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Sacrifice this creature: Destroy target attacking creature."
+}

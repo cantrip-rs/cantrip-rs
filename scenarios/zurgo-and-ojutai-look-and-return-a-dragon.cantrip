@@ -1,0 +1,71 @@
+# Zurgo and Ojutai has hexproof the turn it entered and not after. When Dragons you control deal combat damage to a player,
+# look at three, put one into hand and the rest on the bottom, then you may return one of those Dragons to its owner's hand:
+# Zurgo and Dragon Whelp hit together for one trigger, the Whelp goes back; the next time it is declined (CR 603.2c, 702.11b).
+
+[Bot1 Deck]
+Zurgo and Ojutai
+Dragon Whelp
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mountain
+Island
+Forest
+Grizzly Bears
+Hill Giant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zurgo and Ojutai.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zurgo and Ojutai.Keywords = Flying; Haste; Hexproof
+Bot1.Attack(Zurgo and Ojutai > Bot2; Dragon Whelp > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Island; Grizzly Bears)
+Bot1.Choose(Dragon Whelp)
+? Bot1.Hand = Mountain; Forest; Dragon Whelp
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Zurgo and Ojutai.Keywords = Flying; Haste
+Bot1.Attack(Zurgo and Ojutai > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Memnite | Island#1; Island#2)
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Zurgo and Ojutai.Keywords = Flying; Haste
+Bot1.Hand = Mountain; Forest; Dragon Whelp; Hill Giant; Memnite
+Bot2.Life = 10

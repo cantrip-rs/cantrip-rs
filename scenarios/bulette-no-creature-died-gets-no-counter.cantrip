@@ -1,0 +1,44 @@
+# Bulette's intervening "if" (CR 603.4) is false at Bot1's end step of turn 3: nothing has died, the Lightning Bolt stays in hand, and
+# Bulette stays a 3/3 with no counter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Black Lotus
+Bulette
+Lightning Bolt
+Forest x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bulette.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bulette.Power = 3
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Bulette.Power = 3
+Bot1.Battlefield.Bulette.Toughness = 3

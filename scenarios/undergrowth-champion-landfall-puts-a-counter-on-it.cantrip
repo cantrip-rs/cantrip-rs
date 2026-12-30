@@ -1,0 +1,40 @@
+# Undergrowth Champion ({1}{G}{G}, 2/2): landfall - whenever a land you control enters, put a +1/+1 counter on this creature (CR
+# 603.2). Turn 1 Bot1 pays {1}{G}{G} with Black Lotus (three green). Turn 3 its Forest enters: the trigger puts one counter on
+# it, 3/3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Undergrowth Champion
+Forest
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Undergrowth Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Undergrowth Champion.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Undergrowth Champion.Power = 3
+Bot1.Battlefield.Undergrowth Champion.Toughness = 3

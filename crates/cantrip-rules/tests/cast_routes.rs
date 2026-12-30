@@ -256,7 +256,7 @@ static FREE_ALTERNATIVE: CardDef = CardDef {
         applies: spells_you_cast,
         cost: InsteadOfManaCost::Mana(ManaCost::ZERO),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..CardDef::BLANK
 };
@@ -269,7 +269,7 @@ static LIFE_ALTERNATIVE: CardDef = CardDef {
         applies: spells_you_cast,
         cost: InsteadOfManaCost::LifeForManaValue,
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..FREE_ALTERNATIVE
 };
@@ -645,6 +645,8 @@ fn table() -> &'static CardTable {
             &RED_BEAR,
             &RED_ADVENTURE_FACE,
             &RED_ADVENTURE_PROBE,
+            &RELIC,
+            &BLADE,
             &RED_BENDER_SPELL,
             &WAY_SPELL,
             &INTRINSIC_GRAVEYARD_SPELL,
@@ -2637,29 +2639,36 @@ static RED_ADVENTURE_FACE: CardDef = CardDef { name: "Route Red Adventure", cost
 static RED_ADVENTURE_PROBE: CardDef =
     CardDef { name: "Route Red Adventure Creature", types: TypeSet::of(&[CardType::Creature]), adventure: Some(&RED_ADVENTURE_FACE), ..PROBE_SPELL };
 
+static RELIC: CardDef = CardDef { name: "Route Relic", types: TypeSet::of(&[CardType::Artifact]), has_cost: true, ..CardDef::BLANK };
+static BLADE: CardDef = CardDef { name: "Route Blade", subtypes: SubtypeSet::of(&[Subtype::Equipment]), ..RELIC };
+
 /// CR 601.3, 601.3e, 716.3a: "you may cast red spells" and "you may cast an instant or sorcery spell from among those cards" judge the
 /// spell cast, not the card: a creature's Adventure is a red sorcery, the creature neither; and a bestowed creature or an overloaded
 /// instant is judged as the spell it is.
 #[test]
 fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
     let red = SpellsAllowed::OfColor(Color::Red);
-    // Each case: the card, the way it is cast, and whether "red spells", "an instant or sorcery spell", "permanent spells" and "a creature
-    // spell" let it be cast.
+    // Each case: the card, the way it is cast, and whether "red spells", "an instant or sorcery spell", "permanent spells", "a creature
+    // spell", "an artifact spell" and "Equipment spells" let it be cast.
     let cases = [
-        ("Route Probe", 0, false, true, false, false),
-        ("Route Red Bear", 0, true, false, true, true),
-        ("Route Red Adventure Creature", 0, false, false, true, true),
-        ("Route Red Adventure Creature", WAY_ADVENTURE, true, true, false, false),
-        ("Route Overloader", WAY_OVERLOAD, false, true, false, false),
-        ("Route Bestower", WAY_BESTOW, false, false, true, false),
+        ("Route Probe", 0, [false, true, false, false, false, false]),
+        ("Route Red Bear", 0, [true, false, true, true, false, false]),
+        ("Route Red Adventure Creature", 0, [false, false, true, true, false, false]),
+        ("Route Red Adventure Creature", WAY_ADVENTURE, [true, true, false, false, false, false]),
+        ("Route Overloader", WAY_OVERLOAD, [false, true, false, false, false, false]),
+        ("Route Bestower", WAY_BESTOW, [false, false, true, false, false, false]),
+        ("Route Relic", 0, [false, false, true, false, true, false]),
+        ("Route Blade", 0, [false, false, true, false, true, true]),
     ];
-    for (name, way, as_red, as_instant_or_sorcery, as_permanent, as_creature) in cases {
+    for (name, way, [as_red, as_instant_or_sorcery, as_permanent, as_creature, as_artifact, as_equipment]) in cases {
         let terms = [
             (SpellsAllowed::Any, true),
             (red, as_red),
             (SpellsAllowed::InstantOrSorcery, as_instant_or_sorcery),
             (SpellsAllowed::Permanent, as_permanent),
             (SpellsAllowed::Creature, as_creature),
+            (SpellsAllowed::Artifact, as_artifact),
+            (SpellsAllowed::Equipment, as_equipment),
             (SpellsAllowed::None, false),
         ];
         for (spells, open) in terms {

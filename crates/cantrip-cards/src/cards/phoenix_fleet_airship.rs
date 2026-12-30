@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{statics::creature_too, copy::create_token_copy_of_it, crew::crew, history::you_sacrificed_a_permanent_this_turn, triggers::YOUR_END_STEP};
+use cantrip_mechanics::{statics::artifact_creature_too, copy::create_token_copy_of_it, crew::crew, history::you_sacrificed_a_permanent_this_turn, triggers::YOUR_END_STEP};
 use cantrip_oracle as oracle;
 
 const NAME: &str = "Phoenix Fleet Airship";
@@ -32,7 +32,7 @@ pub static CARD: CardDef = CardDef {
     statics: &[static_ability(
         Layer::Type,
         itself_with_eight_airships,
-        creature_too,
+        artifact_creature_too,
         "As long as you control eight or more permanents named Phoenix Fleet Airship, this Vehicle is an artifact creature.",
     )],
     ..oracle::PHOENIX_FLEET_AIRSHIP

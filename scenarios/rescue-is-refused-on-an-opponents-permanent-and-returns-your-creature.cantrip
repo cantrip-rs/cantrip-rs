@@ -1,0 +1,54 @@
+# Rescue: "target permanent you control" (CR 115.1). Bot2's Memnite and Forest are refused; Bot2's Grizzly Bears, which Harmless Offering
+# gave to Bot1, go to the hand of their owner, Bot2 (CR 400.3).
+
+[Bot1 Deck]
+Gleemox
+Rescue
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Grizzly Bears
+Harmless Offering
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Harmless Offering.Cast
+Bot2.Target(Bot1)
+Bot2.Target(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Rescue.Cast(Target: Bot2.Battlefield.Memnite)
+! Bot1.Hand.Rescue.Cast(Target: Bot2.Battlefield.Forest)
+Bot1.Hand.Rescue.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Hand.Grizzly Bears.Colors = Green
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,55 @@
+# Cloudstone Curio: the creature that entered is destroyed with the trigger on the stack; what shares a type with it is judged
+# by its types as it last was on the battlefield (CR 608.2h), so the artifact creature can still be returned.
+
+[Bot1 Deck]
+Black Lotus
+Cloudstone Curio
+Forest
+Ornithopter
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cloudstone Curio.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield = Cloudstone Curio; Forest; Forest
+Bot1.Graveyard = Grizzly Bears; Black Lotus

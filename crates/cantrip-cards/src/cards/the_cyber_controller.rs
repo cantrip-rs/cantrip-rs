@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 fn convert_the_milled(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let x = g.obj(item.object).x;
     let mills: Vec<(PlayerId, u32)> = g.state().opponents(item.controller).map(|opponent| (opponent, x)).collect();
-    let milled = g.mill_together(&mills);
+    let milled = g.mill_together(&mills).cards;
     g.end_sentence();
     let creatures: Vec<(ObjectId, PlayerId)> =
         milled.into_iter().filter(|&card| g.chars(card).is(CardType::Creature)).map(|card| (card, item.controller)).collect();

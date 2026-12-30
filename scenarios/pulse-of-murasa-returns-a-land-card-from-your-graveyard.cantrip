@@ -1,0 +1,43 @@
+# Pulse of Murasa {2}{G} returns a land card from Bot1's own graveyard: Lonely Sandbar is cycled on turn 5 (it goes to the graveyard as a land card), and Pulse returns it on turn 7 and gains 6 life (CR 400.3).
+[Bot1 Deck]
+Island
+Pulse of Murasa
+Lonely Sandbar
+Forest
+Island x16
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lonely Sandbar.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Pulse of Murasa.Cast(Bot1.Graveyard.Lonely Sandbar)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Life = 26
+Bot1.Graveyard = Pulse of Murasa
+Bot1.Hand.Lonely Sandbar.Colors =

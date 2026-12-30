@@ -1,0 +1,50 @@
+# Copy Artifact enters as a copy of Ghost Ark. Crewed, the copy gives Juggernaut unearth: it attacks for 5 and is exiled at the end step.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Mox Jet
+Entomb
+Ghost Ark
+Copy Artifact
+Memnite x2
+Juggernaut
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Juggernaut)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ghost Ark.Cast
+Bot1.Hand.Copy Artifact.Cast
+Bot1.Accept
+Bot1.Target(Ghost Ark)
+Bot1.Battlefield.Ghost Ark#2.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Juggernaut.Activate(Ability: Unearth)
+[Bot1.BeginCombat]
+Bot1.Attack(Juggernaut > Bot2)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Exile = Juggernaut

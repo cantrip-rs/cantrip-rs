@@ -23,7 +23,7 @@ pub static CARD: CardDef = CardDef {
         applies: once_each_turn_spell_with_mana_value_at_most_time_counters,
         cost: InsteadOfManaCost::Mana(ManaCost::ZERO),
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::AS_FORETOLD
 };

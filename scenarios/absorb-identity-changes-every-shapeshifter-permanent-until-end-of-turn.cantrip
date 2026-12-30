@@ -1,0 +1,57 @@
+# Absorb Identity: "Shapeshifters you control" is every permanent with that subtype, a creature or not (CR 109.2). Changeling Outcast
+# and Firdoch Core, a noncreature artifact, both become Grizzly Bears, and both are themselves again on the next turn (CR 514.2).
+
+[Bot1 Deck]
+Gleemox x4
+Changeling Outcast
+Firdoch Core
+Absorb Identity
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Absorb Identity.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Hand.Grizzly Bears.Colors = Green
+? Bot1.Battlefield.Grizzly Bears#1.Power = 2
+? Bot1.Battlefield.Grizzly Bears#2.Power = 2
+? Bot1.Battlefield.Changeling Outcast = (absent)
+? Bot1.Battlefield.Firdoch Core = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Changeling Outcast.Power = 1
+Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact

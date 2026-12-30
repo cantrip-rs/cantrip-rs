@@ -1,0 +1,41 @@
+# Eyeblight Massacre ({2}{B}{B}, non-Elf creatures get -2/-2). Llanowar Elves (Elf, 1/1) is spared; Grizzly Bears (2/2) dies.
+[Bot1 Deck]
+Forest x2
+Llanowar Elves
+Grizzly Bears
+Eyeblight Massacre
+Swamp x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Eyeblight Massacre.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+
+[Expect]
+Bot1.Graveyard = Grizzly Bears; Eyeblight Massacre
+Bot1.Battlefield.Llanowar Elves.Power = 1

@@ -1,0 +1,55 @@
+# Mox Amber, a legendary artifact, is one historic permanent and Mox Pearl another: Banish to Another Universe costs {2}{W}, refused with two
+# mana, though Bot2 has three artifacts. Its ability takes neither a land nor Bot1's own Mox. Memnite is exiled, and is back once
+# Bot2's Disenchant has destroyed the enchantment.
+
+[Bot1 Deck]
+Mox Amber
+Mox Pearl
+Plains
+Plains
+Banish to Another Universe
+Island x18
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Ornithopter
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Amber.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Banish to Another Universe.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Banish to Another Universe.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Island)
+! Bot1.Target(Bot1.Battlefield.Mox Amber)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Banish to Another Universe)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot1.Graveyard = Banish to Another Universe
+Bot2.Battlefield = Island; Mox Pearl; Memnite; Ornithopter

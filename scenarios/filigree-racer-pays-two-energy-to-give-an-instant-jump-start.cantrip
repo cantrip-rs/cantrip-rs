@@ -1,0 +1,78 @@
+# Filigree Racer enters with four energy counters and pays two as it attacks. "Target instant or sorcery card in your graveyard": Black
+# Lotus and Bot2's Lightning Bolt are refused, and Bot1's Lightning Bolt gains jump-start. With mana and a card to discard for each,
+# Unsummon, not chosen, can't be cast. The Bolt can't be cast with Mox Ruby tapped; paid for with a Mountain, and with an Island
+# discarded, it is cast and then exiled.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Lightning Bolt
+Unsummon
+Memnite
+Filigree Racer
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Filigree Racer.Cast
+[T1 Bot1.Main2]
+? Bot1.Energy = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Filigree Racer.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+[Bot1.BeginCombat]
+Bot1.Attack(Filigree Racer > Bot2)
+Bot1.Accept
+? Bot1.Energy = 2
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Unsummon.Cast(Memnite)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Choose(Island)
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Energy = 2
+Bot2.Life = 9
+Exile = Lightning Bolt
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Island; Black Lotus; Unsummon

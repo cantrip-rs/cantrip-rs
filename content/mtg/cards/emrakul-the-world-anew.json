@@ -1,0 +1,8 @@
+{
+  "name": "Emrakul, the World Anew",
+  "manaCost": "{12}",
+  "type": "Legendary Creature — Eldrazi",
+  "power": 12,
+  "toughness": 12,
+  "oracleText": "When you cast this spell, gain control of all creatures target player controls.\nFlying, protection from spells and from permanents that were cast this turn\nWhen Emrakul leaves the battlefield, sacrifice all creatures you control.\nMadness—Pay six {C}."
+}

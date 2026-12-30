@@ -179,6 +179,30 @@ pub(crate) fn spell_chars(cx: &Cx, card: ObjectId, face: Option<CardId>) -> Opti
     None
 }
 
+/// The characteristics `card` cast by `player` as `face` (`None`: itself), by the way `by`, would have as the spell on the stack
+/// (`ops::as_cast`), and the permissions that let it be cast as though it had flash (`flash_permissions`), one of the `granters`'
+/// or an effect's: those that hold of the spell there, and those that hold of it where the card still is. A permission for the
+/// spells cast some way ("you may cast noncreature spells from the top of your library. If you cast a spell this way, you may cast
+/// it as though it had flash", Elsha of the Infinite; Azula, Cunning Usurper's of the cards exiled with her) is about where the
+/// card is cast from, which is judged before it moves (CR 601.3).
+pub(crate) fn flash_permissions_as_cast(
+    cx: &mut Cx,
+    granters: &[static_rules::RuleText],
+    player: PlayerId,
+    card: ObjectId,
+    face: Option<CardId>,
+    by: Option<Grant>,
+) -> (Chars, Vec<ObjectId>) {
+    let (chars, mut sources) = ops::as_cast(cx, card, face, by, player, |cx| (cx.chars(card), flash_permissions(cx, cx, granters, player, card)));
+    let here = AsSpell { q: &*cx, spell: card, chars };
+    for source in flash_permissions(cx, &here, granters, player, card) {
+        if !sources.contains(&source) {
+            sources.push(source);
+        }
+    }
+    (chars, sources)
+}
+
 /// Judges what the offer asked of the spells the cards would be and had not judged (`SpellsAsCast`), each with the card put
 /// on the stack for the moment as that spell (`ops::as_cast`). Whether any answer differs from the one the offer took for
 /// granted, so that it must be made again.
@@ -189,7 +213,7 @@ pub(crate) fn judge_spells_as_cast(cx: &mut Cx) -> bool {
     };
     let mut changed = false;
     for (card, face, way) in asked_flash {
-        let granted = ops::as_cast(cx, card, face, way, player, |cx| !flash_permissions(cx, cx, &granters, player, card).is_empty());
+        let granted = !flash_permissions_as_cast(cx, &granters, player, card, face, way).1.is_empty();
         changed |= granted;
         cx.g.spells_as_cast.borrow_mut().flash.push(((card, face, way), granted));
     }
@@ -281,8 +305,8 @@ impl Query for AsSpell<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -458,8 +482,8 @@ impl Query for WithWords<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -887,8 +911,8 @@ impl Query for AsFace<'_> {
         self.cx.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.cx.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.cx.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -1111,8 +1135,8 @@ impl Query for QueryAsFace<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -1262,8 +1286,8 @@ impl Query for WithX<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {

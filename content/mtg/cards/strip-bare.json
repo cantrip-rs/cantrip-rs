@@ -1,0 +1,6 @@
+{
+  "name": "Strip Bare",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Destroy all Auras and Equipment attached to target creature."
+}

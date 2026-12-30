@@ -1,0 +1,60 @@
+# Erratic Portal: Bot2 has no mana, so it can't pay {1} and its Memnite returns (CR 118.12a). The Portal is tapped by then, so its
+# {T} can't be paid a second time that turn, though the {1} could (CR 602.2b); on turn 5 it works again, on Bot1's own Ornithopter.
+
+[Bot1 Deck]
+Gleemox x5
+Erratic Portal
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Erratic Portal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Erratic Portal.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot2.PayCost(Mana: short)
+Bot2.Decline
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite#2 = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Erratic Portal.Activate(Bot2.Battlefield.Memnite; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Erratic Portal.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Hand.Ornithopter.Colors =
+Bot2.Battlefield.Memnite.Power = 1

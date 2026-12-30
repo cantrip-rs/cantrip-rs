@@ -242,7 +242,7 @@ pub fn card_from(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: 
 /// "An opponent" of an effect that names no opponent of its own: which one is the controller's choice as the effect applies
 /// (CR 608.2d), without targeting, asked only when they have more than one; none when they have no opponent left (CR 800.4a).
 /// `verb` and `amount` say what the chosen player will do, as in `player`. Baleful Mastery (who draws), Wishclaw
-/// Talisman (who gains control), Gollum, Scheming Guide (who guesses), Devastating Mastery (who returns permanents), Callous Oppressor
+/// Talisman and Khârn the Betrayer (who gains control), Gollum, Scheming Guide (who guesses), Devastating Mastery (who returns permanents), Callous Oppressor
 /// (who names the type) and Bend or Break (who chooses a pile, for each player) use it; `opponent_chooses` asks a choice among cards.
 pub fn an_opponent(g: &mut dyn Game, controller: PlayerId, source: ObjectId, verb: &'static str, amount: u32) -> Result<Option<PlayerId>, Suspend> {
     let opponents: Vec<PlayerId> = g.state().opponents(controller).collect();
@@ -315,6 +315,20 @@ fn ask_player(g: &mut dyn Game, chooser: PlayerId, ask: RequestKind) -> Result<O
 pub fn a_player_as_enters(g: &mut dyn Game, entering: &mut Entering, verb: &'static str) -> Result<(), Suspend> {
     let candidates = g.state().apnap().collect();
     entering.chosen_player = player(g, entering.controller, entering.object, candidates, verb, 0)?;
+    Ok(())
+}
+
+/// "As this permanent enters, choose two players" (CR 614.12a, 607.2d): its controller chooses two different players of those still
+/// in the game, themselves among them if they like, and they are remembered as the permanent's chosen pair
+/// (`Entering::chosen_player_pair`). With one player left there is no second to choose, and no pair. `verb` says what the choice
+/// does, as hint text. Bitter Feud and Sower of Discord print it.
+pub fn two_players_as_enters(g: &mut dyn Game, entering: &mut Entering, verb: &'static str) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    let Some(first) = player(g, entering.controller, entering.object, players.clone(), verb, 0)? else { return Ok(()) };
+    let others = players.into_iter().filter(|&p| p != first).collect();
+    if let Some(second) = player(g, entering.controller, entering.object, others, verb, 0)? {
+        entering.chosen_player_pair = Some([first, second]);
+    }
     Ok(())
 }
 

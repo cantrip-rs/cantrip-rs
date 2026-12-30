@@ -1,0 +1,50 @@
+# Oxidda Golem: affinity for Mountains (CR 702.41a) costs {1} less for each Mountain you control: {6} less three = {3}.
+# Bot1 has two Mountains and Mox Pearl when it is cast, so three sources against four needed: refused one mana short.
+# A third Mountain is played and three lands pay the cost exactly, so the pool is empty. Bot2's two Mountains do not count.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mox Pearl
+Oxidda Golem
+Island
+Island
+Island x17
+
+[Bot2 Deck]
+Mountain
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Oxidda Golem.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Oxidda Golem.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Oxidda Golem.Types = Artifact; Creature
+Bot1.Battlefield.Oxidda Golem.Power = 3
+Bot1.Battlefield.Oxidda Golem.Toughness = 2
+Bot1.Battlefield.Oxidda Golem.Keywords = Haste

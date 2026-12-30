@@ -1,0 +1,52 @@
+# Remove: Bot1 has been attacked this step even though the creature that attacked it is gone (CR 508.6). Bot2's Memnite attacks Bot1 and
+# its Ornithopter attacks Jace; Bot1 returns the Memnite with Vapor Snag and may still cast Remove, on the Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Jace, the Mind Sculptor
+Vapor Snag
+Remove
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jace, the Mind Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Jace, the Mind Sculptor)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vapor Snag.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Memnite.Colors =
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Remove.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Hand.Ornithopter.Colors =
+Bot1.Life = 20

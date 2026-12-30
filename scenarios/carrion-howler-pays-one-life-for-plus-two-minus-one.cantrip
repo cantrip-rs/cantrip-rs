@@ -1,0 +1,38 @@
+# Carrion Howler (2/2, pay 1 life: +2/-1). On turn 9 one payment makes it 4/1 and Bot1 goes from 20 to 19 life; it is 2/2 again on turn 10.
+[Bot1 Deck]
+Swamp x4
+Carrion Howler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Carrion Howler.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Carrion Howler.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carrion Howler.Power = 4
+? Bot1.Battlefield.Carrion Howler.Toughness = 1
+? Bot1.Life = 19
+[T10 Bot2.Main1]
+? Bot1.Battlefield.Carrion Howler.Power = 2
+? Bot1.Battlefield.Carrion Howler.Toughness = 2
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Carrion Howler.Power = 2

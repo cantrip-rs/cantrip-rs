@@ -99,7 +99,9 @@ pub struct Grant {
     /// Which of the effects that `ability` of `object` made, where a resolved spell or ability gave the way more than once in words
     /// that make it do other things (`EffectKind::LastingWay`, CR 611.2a, 612.1): their place among those standing now, oldest
     /// first, those that do the same counted as one. Read off the state the action is offered and taken in: a record of the cast or
-    /// play (`Cast::by`) says it too, but names no effect by it once one of them has ended. 0 for everything else.
+    /// play (`Cast::by`) says it too, but names no effect by it once one of them has ended. Of the play
+    /// permissions one ability gave a player for one card on terms that differ (`PlayPermission::by`), which of them, kept while it
+    /// stands: Nahiri, Forged in Fury's to play the card, and to cast it for nothing as an Equipment spell. 0 for everything else.
     pub nth: u32,
 }
 
@@ -1647,7 +1649,7 @@ impl fmt::Debug for TypeSet {
     }
 }
 
-/// Which Auras an instance of protection doesn't remove (CR 702.16n): "This effect doesn't remove this Aura" (Black Ward,
+/// Which attached permanents an instance of protection doesn't remove (CR 702.16n-p): "This effect doesn't remove this Aura" (Black Ward,
 /// Cho-Manno's Blessing, Tattoo Ward: the Aura whose effect it is) or "This effect doesn't remove Auras" (Spectra Ward).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Spares {
@@ -1655,34 +1657,54 @@ pub enum Spares {
     Aura(ObjectId),
     /// Every Aura.
     Auras,
+    /// "Auras and Equipment you control that are already attached to it" (Benevolent Blessing, CR 702.16p): those `controller`, who
+    /// controls the source of the effect, controls now (CR 109.5, 611.3a), attached to the object no later than that source, the moment
+    /// its effect began to apply there (`since`, `History::attached_since`: as it became attached, or phased in again) - it itself, one that
+    /// became attached with it and one that was there before.
+    Already { since: u32, controller: PlayerId },
 }
 
 /// Protection from colors and card types whose instances don't remove some Auras (CR 702.16n): it does everything protection
 /// does (CR 702.16b-e, `Chars::protected_from`), but an Aura it spares is not put into its owner's graveyard by it as a
 /// state-based action (CR 704.5m); another instance of protection from the same quality, one that doesn't spare that Aura,
 /// still removes it. It does not let an Aura be attached that the protection forbids (CR 702.16c; Spectra Ward's ruling: the
-/// creature can't be the target of further Aura spells), nor spare Equipment (CR 702.16d), which is no Aura.
+/// creature can't be the target of further Aura spells), nor spare Equipment (CR 702.16d), which is no Aura - but for an instance that
+/// spares what is already attached, which names both (`Spares::Already`, colors alone).
 ///
 /// Per quality - the five colors (`Color` as the index), then the card types (5 + `CardType` as the index) - every instance
 /// adds only bits, so what one adds never depends on what is there (the contract of a static ability's apply): `ids` ORs the
 /// ids of the Auras whose instances spare only themselves, `not_ids` ORs their complements. One such Aura alone leaves
 /// `ids == !not_ids`, its id; two different ones leave them apart, and each removes the other. A quality given with no Aura of
-/// its own is spared to every Aura (Spectra Ward's) unless one such instance also gives it.
+/// its own is spared to every Aura (Spectra Ward's) unless one such instance also gives it. What is already attached is spared by every
+/// such instance of a color only if it was attached by the first moment any of them names, and their sources' controllers are one
+/// player, its own: `already` is per color the greatest complement of those moments, 0 where there is none, and `already_for` a bit per
+/// controller, neither of which depends on the order they are given in.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Default, Debug)]
 pub struct SparedProtection {
     colors: ColorSet,
     types: TypeSet,
     ids: [u32; Self::QUALITIES],
     not_ids: [u32; Self::QUALITIES],
+    already: [u32; 5],
+    already_for: [u8; 5],
 }
 
 impl SparedProtection {
     const QUALITIES: usize = 5 + CardType::ALL.len();
     pub const NONE: SparedProtection =
-        SparedProtection { colors: ColorSet::NONE, types: TypeSet::NONE, ids: [0; Self::QUALITIES], not_ids: [0; Self::QUALITIES] };
+        SparedProtection { colors: ColorSet::NONE, types: TypeSet::NONE, ids: [0; Self::QUALITIES], not_ids: [0; Self::QUALITIES], already: [0; 5], already_for: [0; 5] };
 
-    /// Protection from these colors and card types that doesn't remove `spares` (CR 702.16n).
+    /// Protection from these colors and card types that doesn't remove `spares` (CR 702.16n-p).
     pub fn add(&mut self, colors: ColorSet, types: TypeSet, spares: Spares) {
+        if let Spares::Already { since, controller } = spares {
+            debug_assert!(types == TypeSet::NONE && since < u32::MAX, "protection from colors, since a moment");
+            for color in colors.iter() {
+                let i = color as usize;
+                self.already[i] = self.already[i].max(!since);
+                self.already_for[i] |= 1 << controller.0;
+            }
+            return;
+        }
         self.colors = ColorSet(self.colors.0 | colors.0);
         self.types = TypeSet(self.types.0 | types.0);
         if let Spares::Aura(aura) = spares {
@@ -1696,7 +1718,12 @@ impl SparedProtection {
 
     /// Every color it is protection from.
     pub fn colors(&self) -> ColorSet {
-        self.colors
+        ColorSet(self.colors.0 | self.already_colors().0)
+    }
+
+    /// The colors of the instances that spare what is already attached.
+    fn already_colors(&self) -> ColorSet {
+        Color::ALL.into_iter().filter(|&c| self.already[c as usize] != 0).fold(ColorSet::NONE, ColorSet::with)
     }
 
     /// Every card type it is protection from.
@@ -1705,11 +1732,27 @@ impl SparedProtection {
     }
 
     pub fn is_empty(&self) -> bool {
-        self.colors.is_empty() && self.types == TypeSet::NONE
+        self.colors.is_empty() && self.types == TypeSet::NONE && self.already == [0; 5]
     }
 
-    /// The colors and card types from which an instance that doesn't spare `aura` gives protection: one of an Aura of its
-    /// own that is another Aura, or two such Auras' (CR 702.16n).
+    /// The colors from which an instance that spares Auras alone gives protection: what still removes any Equipment (CR 702.16d).
+    pub fn aura_colors(&self) -> ColorSet {
+        self.colors
+    }
+
+    /// The colors from which an instance that spares what is already attached does not spare an Aura or Equipment `controller` controls,
+    /// attached since `since` says (CR 702.16p): one that came later than its source, or that another player controls. `since` is asked
+    /// only where there is such an instance.
+    pub fn removing_since(&self, since: impl FnOnce() -> u32, controller: PlayerId) -> ColorSet {
+        if self.already == [0; 5] {
+            return ColorSet::NONE;
+        }
+        let since = since();
+        self.already_colors().iter().filter(|&c| since > !self.already[c as usize] || self.already_for[c as usize] != 1 << controller.0).fold(ColorSet::NONE, ColorSet::with)
+    }
+
+    /// The colors and card types from which an instance that spares Auras (`Spares::Aura`, `Spares::Auras`) gives protection without
+    /// sparing `aura`: one of an Aura of its own that is another Aura, or two such Auras' (CR 702.16n).
     pub fn removing(&self, aura: ObjectId) -> (ColorSet, TypeSet) {
         let removes = |i: usize| (self.ids[i] | self.not_ids[i]) != 0 && !(self.ids[i] == aura.0 && self.not_ids[i] == !aura.0);
         let colors = self.colors.iter().filter(|&c| removes(c as usize)).fold(ColorSet::NONE, ColorSet::with);
@@ -1717,9 +1760,15 @@ impl SparedProtection {
         (colors, types)
     }
 
+    /// The moments of `Spares::Already`, for the same check as `bits`: a greater value takes the place of a lesser.
+    pub fn moments(&self) -> [u32; 5] {
+        self.already
+    }
+
     /// Its bits, for a check that compares characteristics field by field.
     pub fn bits(&self) -> Vec<u64> {
         let mut bits = vec![u64::from(self.colors.0) | u64::from(self.types.0) << 8];
+        bits.push(self.already_for.iter().enumerate().map(|(i, &seats)| u64::from(seats) << (8 * i)).sum());
         bits.extend(self.ids.iter().zip(self.not_ids).map(|(&id, not)| u64::from(id) | u64::from(not) << 32));
         bits
     }

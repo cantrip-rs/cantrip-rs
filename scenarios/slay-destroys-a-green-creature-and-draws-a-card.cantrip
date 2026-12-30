@@ -1,0 +1,54 @@
+# Slay: "Destroy target green creature. It can't be regenerated. Draw a card." Bot2 casts Grizzly Bears ({1}{G}, green) on turn two. On turn three
+# Bot1 pays {2}{B} with two Swamps and Mox Jet, destroys the Bears, and draws a card on resolution (CR 701.8a, 121.1).
+# Bot1 starts with 7 cards, plays Mox Jet and a Swamp on turn one (no draw on the play), draws on turn three, plays a Swamp, casts Slay, draws: 5 cards.
+
+[Bot1 Deck]
+Slay
+Mox Jet
+Swamp x3
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slay.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield = Mox Emerald; Forest
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Slay

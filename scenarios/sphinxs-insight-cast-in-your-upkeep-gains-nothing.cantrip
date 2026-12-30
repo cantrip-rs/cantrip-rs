@@ -1,0 +1,28 @@
+# Addendum asks for a main phase, not only for your own turn: cast by Bot1 in its upkeep on turn 3, Sphinx's Insight draws two cards (4 in hand
+# -> 6, before the turn's draw) and gains nothing.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Sphinx's Insight
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx's Insight.Cast
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+? Bot1.Hand.Count = 6
+
+[Expect]
+Turn = 3
+Bot1.Life = 20

@@ -1,0 +1,49 @@
+# "Double all damage Wolverine would deal" and "At the beginning of each end step, if Wolverine dealt damage to another creature
+# this turn, put a +1/+1 counter on him". On turn 3 the unblocked 2/2 deals 4 to Bot2 and gets no counter. On turn 6 he blocks
+# Kraken Hatchling: 4 damage kills it and he gets a counter at Bot2's end step.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Wolverine, Best There Is
+Island x30
+
+[Bot2 Deck]
+Gleemox x1
+Kraken Hatchling
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Wolverine, Best There Is.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wolverine, Best There Is > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T6 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Wolverine, Best There Is.Counters.PlusOnePlusOne = (absent)
+Bot2.Attack(Kraken Hatchling > Bot1)
+Bot1.Block(Wolverine, Best There Is > Kraken Hatchling)
+[T6 Bot2.Main2]
+? Bot2.Graveyard = Kraken Hatchling
+? Bot1.Battlefield.Wolverine, Best There Is.Counters.PlusOnePlusOne = (absent)
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Wolverine, Best There Is.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Wolverine, Best There Is.Power = 3

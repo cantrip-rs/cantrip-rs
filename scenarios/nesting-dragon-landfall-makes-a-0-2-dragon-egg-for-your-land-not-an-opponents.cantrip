@@ -1,0 +1,58 @@
+# Nesting Dragon, Landfall (CR 603.2): "a land you control enters" makes one 0/2 red Dragon Egg token with defender (CR 111.1).
+# Turn 2: Bot2's Mountain enters under Bot2's control, which is not a land Bot1 controls, so no Egg. Turn 3: Bot1's Mountain
+# makes exactly one Egg (CR 111.4).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Emerald
+Nesting Dragon
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nesting Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nesting Dragon.Power = 5
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dragon Egg Token = (absent)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Egg Token.Toughness = 2
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Nesting Dragon.Power = 5
+Bot1.Battlefield.Nesting Dragon.Toughness = 4
+Bot1.Battlefield.Dragon Egg Token.Power = 0
+Bot1.Battlefield.Dragon Egg Token.Toughness = 2
+Bot1.Battlefield.Dragon Egg Token.Colors = Red
+Bot1.Battlefield.Dragon Egg Token.Keywords = Defender
+Bot1.Battlefield.Dragon Egg Token.Token = true
+Bot1.Battlefield.Dragon Egg Token#2 = (absent)
+Bot2.Life = 20

@@ -1,0 +1,72 @@
+# Nemata, Primeval Warden: two Shocks exile Bot2's two Memnites and make two green Saprolings. With one Saproling the draw
+# ability can't be activated; with two, {1}{B} and both of them draw one card.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nemata, Primeval Warden
+Mox Ruby
+Mox Ruby
+Shock
+Shock
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nemata, Primeval Warden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Colors = Green
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Nemata, Primeval Warden.Activate(Ability: Draw a card; Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token#2.Power = 1
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Nemata, Primeval Warden.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Ruby; Swamp; Nemata, Primeval Warden
+Bot1.Battlefield.Nemata, Primeval Warden.Keywords = Reach
+Exile = Memnite; Memnite

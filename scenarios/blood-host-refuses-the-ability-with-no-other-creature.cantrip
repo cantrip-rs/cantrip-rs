@@ -1,0 +1,41 @@
+# Blood Host (CR 118.3): "Sacrifice another creature" needs a creature other than Blood Host. With only Blood Host and a Swamp on the
+# battlefield the ability is refused with four mana in the pool, so not for want of mana; Blood Host stays a 3/3 and Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Blood Host
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood Host.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}{B}
+! Bot1.Battlefield.Blood Host.Activate(Cost: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Blood Host.Power = 3
+Bot1.Battlefield.Blood Host.Toughness = 3
+Bot1.Battlefield.Blood Host.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Count = 2

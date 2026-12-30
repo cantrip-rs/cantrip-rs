@@ -1,0 +1,60 @@
+# "Has flash as long as ..." is flash the spell itself has (CR 113.6e, 702.8a), not a permission to cast it as though it had
+# flash: Colossal Rattlewurm with a Desert and Crashing Tide with a Merfolk each trigger Slitherwisp. The Rattlewurm has it on
+# the battlefield too.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Slitherwisp
+Merfolk of the Pearl Trident
+Crashing Tide
+Desert
+Colossal Rattlewurm
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slitherwisp.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Desert.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Desert.Activate(Ability: Add)
+Bot1.Hand.Colossal Rattlewurm.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Colossal Rattlewurm.Keywords = Flash; Trample
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Desert.Activate(Ability: Add)
+Bot1.Hand.Crashing Tide.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

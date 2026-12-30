@@ -1,0 +1,35 @@
+# Night Scythe's enters trigger creates a 2/2 black Necron Warrior artifact creature token (CR 603.6a, 111.1, 205.2). Cast on turn 1 with
+# four Moxes; the token's colour (black, CR 105.2), power and toughness (2/2), and types (Artifact; Creature) are checked directly.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Night Scythe
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Night Scythe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Necron Warrior Token.Power = 2
+Bot1.Battlefield.Necron Warrior Token.Toughness = 2
+Bot1.Battlefield.Necron Warrior Token.Colors = Black
+Bot1.Battlefield.Necron Warrior Token.Types = Artifact; Creature

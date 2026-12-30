@@ -1,0 +1,30 @@
+# Griffin Canyon may target a Griffin that is already untapped, and gives it the bonus all the same (its ruling): Bot1's Fledgling
+# Griffin, a 2/2, is a 3/3 on turn 1, and a 2/2 again on turn 2.
+
+[Bot1 Deck]
+Black Lotus
+Fledgling Griffin
+Griffin Canyon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Fledgling Griffin.Cast
+Bot1.Hand.Griffin Canyon.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fledgling Griffin.Tapped = false
+Bot1.Battlefield.Griffin Canyon.Activate(Bot1.Battlefield.Fledgling Griffin; Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fledgling Griffin.Power = 3
+? Bot1.Battlefield.Fledgling Griffin.Toughness = 3
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Fledgling Griffin.Power = 2
+Bot1.Battlefield.Fledgling Griffin.Toughness = 2

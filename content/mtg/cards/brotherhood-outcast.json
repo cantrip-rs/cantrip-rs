@@ -1,0 +1,8 @@
+{
+  "name": "Brotherhood Outcast",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, choose one —\n• Return target Aura or Equipment card with mana value 3 or less from your graveyard to the battlefield.\n• Put a shield counter on target creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)"
+}

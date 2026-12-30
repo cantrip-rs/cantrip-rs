@@ -17,7 +17,7 @@ pub static CARD: CardDef = CardDef {
         applies: free_spells_from_hand,
         cost: InsteadOfManaCost::WithoutPaying,
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..oracle::OMNIPRESENCE
 };

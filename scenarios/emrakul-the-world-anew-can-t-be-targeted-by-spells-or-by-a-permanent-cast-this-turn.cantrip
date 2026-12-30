@@ -1,0 +1,63 @@
+# Protection from spells: Unsummon can target Ornithopter and not Emrakul (CR 702.16b). Goblin Bombardment was cast this
+# turn, so its ability can't target Emrakul either; on Bot2's next turn it can, and Emrakul is dealt 1 damage.
+
+[Bot1 Deck]
+Black Lotus x4
+Emrakul, the World Anew
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Unsummon
+Goblin Bombardment
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emrakul, the World Anew.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Bombardment.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Emrakul, the World Anew)
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1; Sacrifice: Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Emrakul, the World Anew)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Emrakul, the World Anew; Sacrifice: Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Emrakul, the World Anew.Damage = 1

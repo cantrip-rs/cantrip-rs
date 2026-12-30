@@ -30,8 +30,8 @@ fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let insect = g.words(grist).subtype(Subtype::Insect);
     loop {
         tokens::create(g, player, &tokens::INSECT_BLACK_GREEN, 1)?;
-        let milled = g.mill(player, 1);
-        if !milled.iter().any(|&card| g.chars(card).has_subtype(insect)) {
+        let milled = g.mill_result(player, 1).milled;
+        if g.reached_event_limit() || !milled.iter().any(|&card| g.chars(card).has_subtype(insect)) {
             return Ok(());
         }
         if targets::permanent(g, grist) {

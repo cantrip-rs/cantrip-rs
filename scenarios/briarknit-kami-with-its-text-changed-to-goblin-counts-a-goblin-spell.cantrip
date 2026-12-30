@@ -1,0 +1,48 @@
+# Briarknit Kami: "Spirit" is a creature type a text change reaches (CR 612.2). Artificial Evolution changes Spirit to Goblin on the Kami, and
+# casting Raging Goblin, no Spirit, triggers it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Briarknit Kami
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Briarknit Kami.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Briarknit Kami)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Briarknit Kami.Power = 4
+Bot1.Battlefield.Briarknit Kami.Toughness = 4
+Bot1.Battlefield.Briarknit Kami.Counters.PlusOnePlusOne = 1

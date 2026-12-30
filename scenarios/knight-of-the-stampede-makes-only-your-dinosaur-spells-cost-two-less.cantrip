@@ -1,0 +1,41 @@
+# Knight of the Stampede: the controller's Dinosaur spells cost {2} less, generic mana only (CR 601.2f, 118.7a): a
+# non-Dinosaur creature spell is not reduced, and Colossal Dreadmaw ({4}{G}{G}) is paid with exactly four mana.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Knight of the Stampede
+Colossal Dreadmaw
+Grizzly Bears
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Knight of the Stampede.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Colossal Dreadmaw.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Colossal Dreadmaw; Knight of the Stampede; Mox Emerald

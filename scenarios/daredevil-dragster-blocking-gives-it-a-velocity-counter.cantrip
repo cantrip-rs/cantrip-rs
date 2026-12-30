@@ -1,0 +1,40 @@
+# Daredevil Dragster, "attacked or blocked this combat": crewed on Bot2's turn 4 it blocks Memnite, and gets a velocity counter at the end
+# of that combat.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Daredevil Dragster
+Hill Giant
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Daredevil Dragster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Daredevil Dragster.Activate(Ability: Crew)
+Bot1.Choose(Hill Giant)
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Daredevil Dragster > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Daredevil Dragster.Counters.Velocity = 1
+Bot2.Graveyard = Memnite

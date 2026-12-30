@@ -1,0 +1,6 @@
+{
+  "name": "Supplant Form",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature to its owner's hand. You create a token that's a copy of that creature."
+}

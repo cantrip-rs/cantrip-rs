@@ -1,0 +1,34 @@
+# Ghost Ark, Crew 2: Memnite (power 1) alone is refused; two Memnites crew it.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Ghost Ark
+Memnite x2
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ghost Ark.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ghost Ark.Activate(Ability: Crew; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Ghost Ark.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ghost Ark.Types = Artifact; Creature
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true

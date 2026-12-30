@@ -1,0 +1,12 @@
+{
+  "name": "Mirko, Obsessive Theorist",
+  "manaCost": "{1}{U}{B}",
+  "type": "Legendary Creature — Vampire Detective",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying, vigilance\nWhenever you surveil, put a +1/+1 counter on Mirko.\nAt the beginning of your end step, you may return target creature card with power less than Mirko's from your graveyard to the battlefield with a finality counter on it. (If it would die, exile it instead.)",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

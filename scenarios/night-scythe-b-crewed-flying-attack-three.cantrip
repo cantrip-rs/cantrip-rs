@@ -1,0 +1,44 @@
+# Night Scythe, Crew 2: on turn 3 its Necron Warrior token (power 2 >= 2) crews it and the 3/1 flier attacks Bot2 unblocked, so Bot2 goes from 20 to
+# 17 (CR 510.2). Juggernaut is cast on turn 3 but does not crew, so it stays untapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Night Scythe
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Night Scythe.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Night Scythe.Activate(Ability: Crew)
+Bot1.Choose(Necron Warrior Token)
+[Bot1.BeginCombat]
+Bot1.Attack(Night Scythe > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 12
+Bot1.Battlefield.Night Scythe.Tapped = true

@@ -1,0 +1,45 @@
+# Cry of the Carnarium (CR 611.2c, 608.2c, 614.1a): on the turn Bile Urchin is sacrificed, Cry's -2/-2 kills Bot2's Memnite, which is exiled instead of dying, and Bile Urchin's creature card (put there from the battlefield this turn) is exiled. Lightning Bolt, put there on an earlier turn and not a creature card, stays in the graveyard; Cry itself goes to the graveyard.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Ruby
+Bile Urchin
+Cry of the Carnarium
+Lightning Bolt
+Swamp x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Battlefield.Bile Urchin.Activate(Ability: loses 1 life; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cry of the Carnarium.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Bile Urchin; Memnite
+Bot1.Graveyard = Cry of the Carnarium; Lightning Bolt
+Bot2.Life = 16

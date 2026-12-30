@@ -1,0 +1,12 @@
+{
+  "name": "Serra Avenger",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "You can't cast Serra Avenger during your first, second, or third turns of the game.\nFlying, vigilance",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Matca Rioters",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Warrior",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Domain — Matca Rioters's power and toughness are each equal to the number of basic land types among lands you control."
+}

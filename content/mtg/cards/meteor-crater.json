@@ -1,0 +1,5 @@
+{
+  "name": "Meteor Crater",
+  "type": "Land",
+  "oracleText": "{T}: Choose a color of a permanent you control. Add one mana of that color."
+}

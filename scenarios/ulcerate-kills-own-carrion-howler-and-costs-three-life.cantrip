@@ -1,0 +1,34 @@
+# Ulcerate ({B}): target creature gets -3/-3 and its controller loses 3 life. Bot1's Carrion Howler (2/2) dies, and Bot1 goes from 20 to 17.
+[Bot1 Deck]
+Swamp x4
+Carrion Howler
+Ulcerate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Carrion Howler.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Ulcerate.Cast(Bot1.Battlefield.Carrion Howler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Carrion Howler; Ulcerate
+Bot1.Life = 17

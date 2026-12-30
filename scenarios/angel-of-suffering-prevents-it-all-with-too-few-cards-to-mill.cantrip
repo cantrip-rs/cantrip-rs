@@ -1,0 +1,50 @@
+# Angel of Suffering prevents the damage even when fewer than twice that many cards are left to mill, and those are all milled
+# (the rulings): Lightning Bolt deals Bot1 nothing, and Bot1's last four cards go to its graveyard. Bot2's own damage is its
+# own: Shock deals Bot2 2 and mills nothing.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Angel of Suffering
+Island x4
+
+[Bot2 Deck]
+Gleemox x2
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Angel of Suffering.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 4
+? Bot1.Library.Count = 0
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Library.Count = 19
+Bot1.Graveyard.Count = 4

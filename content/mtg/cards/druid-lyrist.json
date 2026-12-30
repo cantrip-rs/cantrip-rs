@@ -1,0 +1,8 @@
+{
+  "name": "Druid Lyrist",
+  "manaCost": "{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}, {T}, Sacrifice this creature: Destroy target enchantment."
+}

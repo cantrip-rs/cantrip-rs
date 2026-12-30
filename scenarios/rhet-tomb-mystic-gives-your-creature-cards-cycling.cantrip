@@ -1,0 +1,60 @@
+# Creature cards in Bot1's hand cycle for {1}{U}, not an Island or Bot2's creature card. Striped Riverwinder has both its own
+# cycling {U} and the granted one, and cycling by the granted one triggers Drake Haven's "cycle or discard".
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rhet-Tomb Mystic
+Grizzly Bears
+Striped Riverwinder
+Island
+Drake Haven
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Rhet-Tomb Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Drake Haven.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot2.Hand.Grizzly Bears.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Grizzly Bears; Black Lotus; Black Lotus
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Striped Riverwinder.Activate(Ability: {1}{U})
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Striped Riverwinder; Grizzly Bears; Black Lotus; Black Lotus

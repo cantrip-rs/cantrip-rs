@@ -1,0 +1,63 @@
+# Artistic Refusal ({4}{U}{U}, instant, convoke; "Choose one or both — counter target spell; draw two cards, then discard a card"): on Bot2's turn 8
+# Bot2 casts Llanowar Elves, and Bot1 responds with mode one only. Bot1 taps the Mountain and all three Islands into the pool, then pays {4}{U}{U} exactly with two Memnites (CR 601.2h).
+# Only the Elves are countered.
+
+[Bot1 Deck]
+Artistic Refusal
+Island
+Mountain
+Memnite
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack = Llanowar Elves
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Artistic Refusal.Cast(Convoke: Memnite#1, Memnite#2)
+Bot1.Modes(1)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Stack.Count = 0
+Bot2.Graveyard.Llanowar Elves.Power = 1
+Bot1.Graveyard = Artistic Refusal
+Bot1.Hand = Island; Island; Island
+Bot1.Battlefield.Memnite#1.Tapped = true

@@ -1,0 +1,66 @@
+# Collapsing Borders: cast on turn 7 with Mountain, Mountain, Mountain and Island (two basic land types). At Bot2's upkeep on turn 8 Bot2 has one
+# type, so it gains 1 and takes 3 (20 to 18); at Bot1's upkeep on turn 9 Bot1 gains 2 and takes 3 (20 to 19).
+
+[Bot1 Deck]
+Collapsing Borders
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Collapsing Borders.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 18

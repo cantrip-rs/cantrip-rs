@@ -1,0 +1,48 @@
+# Spiritualize on Bot1's Hill Giant (3/3), then Rabid Bite has the Giant deal 3 damage to Bot2's Memnite in the main phase: "deals damage" is
+# not only combat damage, and Bot1 gains all 3 (20 -> 23), not 1 for each time.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus x2
+Hill Giant
+Spiritualize
+Rabid Bite
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spiritualize.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rabid Bite.Cast
+Bot1.Target(Hill Giant)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 23
+Bot2.Graveyard = Memnite

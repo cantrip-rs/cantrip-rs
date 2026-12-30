@@ -1,0 +1,31 @@
+# Two untapped lands go, of three: Bot1 chooses them; Bot2's untapped lands count for nothing. It then taps for {C}{C}{C}{C}.
+
+[Bot1 Deck]
+Island
+Swamp
+Mountain
+Scorched Ruins
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Scorched Ruins.Play
+! Bot1.Choose(Forest)
+Bot1.Choose(Island; Swamp)
+Bot1.Battlefield.Scorched Ruins.Activate
+? Bot1.Mana = {C}{C}{C}{C}
+
+[Expect]
+Bot1.Battlefield = Mountain; Scorched Ruins
+Bot1.Graveyard = Swamp; Island
+Bot2.Battlefield = Forest

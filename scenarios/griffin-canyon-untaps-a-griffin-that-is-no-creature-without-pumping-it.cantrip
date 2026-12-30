@@ -1,0 +1,41 @@
+# Griffin Canyon targets a Griffin, a creature or not, and gives +1/+1 only "if it's a creature" (CR 608.2h). Firdoch Core, a kindred
+# artifact with changeling, is a Griffin (CR 702.73a): tapped for mana, it is untapped with no bonus. Taps of it, of two Moxen and
+# again of it then pay its {4}, and it is a 4/4, not a 5/5. Mox Jet, no Griffin, is refused as a target.
+
+[Bot1 Deck]
+Black Lotus
+Firdoch Core
+Griffin Canyon
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Hand.Griffin Canyon.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Firdoch Core.Activate(Ability: #1; Color: Red)
+! Bot1.Battlefield.Griffin Canyon.Activate(Bot1.Battlefield.Mox Jet; Ability: Untap)
+Bot1.Battlefield.Griffin Canyon.Activate(Bot1.Battlefield.Firdoch Core; Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firdoch Core.Tapped = false
+? Bot1.Mana = {R}
+Bot1.Battlefield.Firdoch Core.Activate(Ability: #1; Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: {4})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firdoch Core.Power = 4
+? Bot1.Battlefield.Firdoch Core.Toughness = 4
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Griffin Canyon.Tapped = true

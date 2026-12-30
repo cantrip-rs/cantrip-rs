@@ -1,0 +1,62 @@
+# Gandalf, Shadow's Foe: "Landfall — Whenever a land you control enters, draw a card and put a +1/+1 counter on Gandalf" (CR 603.2,
+# 122.1, 121.1). Bot1 plays an Island on turn five: Gandalf gets the +1/+1 counter, so it is a 4/5 (base 3/4) (CR 613.4c).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Gandalf, Shadow's Foe
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gandalf, Shadow's Foe.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 1
+
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gandalf, Shadow's Foe)
+? Bot1.Battlefield.Gandalf, Shadow's Foe.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Gandalf, Shadow's Foe.Power = 4
+Bot1.Battlefield.Gandalf, Shadow's Foe.Toughness = 5

@@ -1,0 +1,55 @@
+# Absorb Identity returns Bot2's Clone while it is a copy of Memnite: Changeling Outcast becomes a copy of what the Clone last was on
+# the battlefield, a 1/1 Memnite, not of the Clone card in Bot2's hand (CR 608.2h, 707.2).
+
+[Bot1 Deck]
+Gleemox x2
+Changeling Outcast
+Absorb Identity
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Clone
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot2.Battlefield.Memnite)
+? Bot2.Battlefield.Memnite#2.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Absorb Identity.Cast(Bot2.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Hand.Clone.Colors = Blue
+Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Battlefield.Changeling Outcast = (absent)
+Bot2.Battlefield.Memnite.Power = 1

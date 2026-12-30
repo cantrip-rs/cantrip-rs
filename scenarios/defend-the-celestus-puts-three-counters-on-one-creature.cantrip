@@ -1,0 +1,43 @@
+# Defend the Celestus (CR 601.2d): distribute three +1/+1 counters among one to three target creatures you control. Bot1 puts all three on its
+# Memnite, a 1/1, paid by Black Lotus (GGG) and two Forests on turn 3: a 4/4.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Memnite
+Defend the Celestus
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Defend the Celestus.Cast
+Bot1.Divide(Bot1.Battlefield.Memnite: 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4

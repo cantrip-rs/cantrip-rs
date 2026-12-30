@@ -1,0 +1,67 @@
+# Angelic Skirmisher: "At the beginning of each combat, choose first strike, vigilance, or lifelink. Creatures you control
+# gain that ability until end of turn." Turn 3 vigilance goes to Bot1's creatures and not to the Memnite that comes later;
+# turn 4 (Bot2's combat) lifelink goes to Bot1's alone; turn 5 first strike, the earlier ones gone.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Angelic Skirmisher
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Angelic Skirmisher.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vigilance)
+? Bot1.Battlefield.Grizzly Bears.Keywords = Vigilance
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Lifelink)
+? Bot1.Battlefield.Grizzly Bears.Keywords = Lifelink
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(First strike)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike
+Bot1.Battlefield.Memnite.Keywords = FirstStrike
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)

@@ -1,0 +1,46 @@
+# Sweep Away: Bot1 declines to put Bot2's attacking Grizzly Bears on top of the library, so it returns to its owner's hand (CR 400.3).
+
+[Bot1 Deck]
+Island
+Sweep Away
+Island x18
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Sweep Away.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Library.Top = Forest
+Bot1.Graveyard = Sweep Away
+Bot2.Hand.Grizzly Bears.Colors = Green

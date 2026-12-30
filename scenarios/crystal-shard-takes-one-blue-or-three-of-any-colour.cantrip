@@ -1,0 +1,73 @@
+# Crystal Shard: "{3}, {T} or {U}, {T}" is one ability with a choice of two costs (CR 602.2b). One red mana pays neither; on turn 3
+# one blue mana pays {U}, and the tapped Shard can't be activated again. On turn 5 three red mana pay {3}. Bot2 declines to pay both times.
+
+[Bot1 Deck]
+Gleemox x4
+Crystal Shard
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Grizzly Bears
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Crystal Shard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Crystal Shard.Activate(Bot1.Battlefield.Ornithopter; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Crystal Shard.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Modes(Pay {U})
+? Bot1.Mana =
+? Bot1.Battlefield.Crystal Shard.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Hand.Grizzly Bears.Colors = Green
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Crystal Shard.Activate(Bot2.Battlefield.Memnite; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Crystal Shard.Activate(Bot2.Battlefield.Memnite)
+Bot1.Modes(Pay {3})
+? Bot1.Mana =
+? Bot1.Battlefield.Crystal Shard.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Hand.Memnite.Colors =

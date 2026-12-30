@@ -1,0 +1,6 @@
+{
+  "name": "Energy Bolt",
+  "manaCost": "{X}{R}{W}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Energy Bolt deals X damage to target player or planeswalker.\n• Target player gains X life."
+}

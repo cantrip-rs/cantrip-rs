@@ -1,0 +1,8 @@
+{
+  "name": "Enslaved Dwarf",
+  "manaCost": "{R}",
+  "type": "Creature — Dwarf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}, Sacrifice this creature: Target black creature gets +1/+0 and gains first strike until end of turn."
+}

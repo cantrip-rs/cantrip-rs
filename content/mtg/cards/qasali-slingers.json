@@ -1,0 +1,11 @@
+{
+  "name": "Qasali Slingers",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Cat Warrior",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Reach\nWhenever this creature or another Cat you control enters, you may destroy target artifact or enchantment.",
+  "keywords": [
+    "Reach"
+  ]
+}

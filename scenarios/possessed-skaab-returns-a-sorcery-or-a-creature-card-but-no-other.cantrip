@@ -1,0 +1,64 @@
+# Two Possessed Skaabs on turn 1, with Wrath of God, Memnite, Manalith and an Island put in Bot1's graveyard by Tome Scour. The
+# first returns the sorcery and the second the creature card; the artifact and the land can't be targeted.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Possessed Skaab
+Possessed Skaab
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Tome Scour
+Wrath of God
+Memnite
+Manalith
+Island
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Possessed Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Manalith)
+! Bot1.Target(Island)
+Bot1.Target(Wrath of God)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Possessed Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Wrath of God; Memnite
+Bot1.Battlefield = Mox Sapphire; Possessed Skaab; Possessed Skaab

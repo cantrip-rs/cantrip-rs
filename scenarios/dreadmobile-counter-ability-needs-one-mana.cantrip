@@ -1,0 +1,27 @@
+# Dreadmobile, "{1}, Sacrifice another artifact or creature": with Black Lotus's mana spent on it, Memnite is there to sacrifice and the
+# mana is not.
+
+[Variant]
+Bot1: hand 3; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Dreadmobile
+Memnite
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dreadmobile.Cast
+[T1 Bot1.Main2]
+! Bot1.Battlefield.Dreadmobile.Activate(Ability: Sacrifice; Mana: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Dreadmobile; Memnite

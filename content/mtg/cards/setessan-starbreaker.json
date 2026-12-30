@@ -1,0 +1,8 @@
+{
+  "name": "Setessan Starbreaker",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may destroy target Aura."
+}

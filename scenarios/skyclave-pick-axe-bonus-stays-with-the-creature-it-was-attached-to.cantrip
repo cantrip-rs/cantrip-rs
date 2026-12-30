@@ -1,0 +1,43 @@
+# Skyclave Pick-Axe: the +2/+2 goes to the creature equipped as the landfall trigger resolves and stays with it (CR 611.2c).
+# Memnite is 3/3; the Pick-Axe then moves to Ornithopter, Memnite stays 3/3 and Ornithopter stays 0/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Memnite
+Ornithopter
+Skyclave Pick-Axe
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skyclave Pick-Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Skyclave Pick-Axe.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyclave Pick-Axe.AttachedTo = Ornithopter
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1

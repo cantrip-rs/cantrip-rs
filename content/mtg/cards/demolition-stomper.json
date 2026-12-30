@@ -1,0 +1,8 @@
+{
+  "name": "Demolition Stomper",
+  "manaCost": "{6}",
+  "type": "Artifact — Vehicle",
+  "power": 10,
+  "toughness": 7,
+  "oracleText": "This Vehicle can't be blocked by creatures with power 2 or less.\nCrew 5 (Tap any number of creatures you control with total power 5 or more: This Vehicle becomes an artifact creature until end of turn.)"
+}

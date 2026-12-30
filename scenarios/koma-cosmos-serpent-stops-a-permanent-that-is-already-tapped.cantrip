@@ -1,0 +1,51 @@
+# Koma, Cosmos Serpent (the ruling): a permanent already tapped may be the target, and its activated abilities are stopped all the same. Bot1 taps Ashnod's Altar on
+# turn 2; in turn 3's upkeep, still tapped, it works again, until Bot1 targets it a second time.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Koma, Cosmos Serpent
+Island x20
+
+[Bot2 Deck]
+Ashnod's Altar
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Koma, Cosmos Serpent)
+Bot2.Choose(Ashnod's Altar)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Koma, Cosmos Serpent.Activate
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Ashnod's Altar)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ashnod's Altar.Tapped = true
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite#1)
+? Bot2.Mana = {C}{C}
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Ashnod's Altar.Tapped = true
+Bot1.Battlefield.Koma, Cosmos Serpent.Activate
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Ashnod's Altar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Ashnod's Altar.Activate
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Koma's Coil = (absent)

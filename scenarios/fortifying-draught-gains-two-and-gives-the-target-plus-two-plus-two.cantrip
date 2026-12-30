@@ -1,0 +1,39 @@
+# Fortifying Draught ({G}) cast by Bot1 on turn 3 at Bot2's Memnite (1/1). Bot1 gains 2 (20 -> 22), so X is 2 and the Memnite is 3/3
+# until end of turn. Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Fortifying Draught
+Island x5
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fortifying Draught.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 3
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 3

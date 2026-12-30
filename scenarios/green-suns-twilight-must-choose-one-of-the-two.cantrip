@@ -1,0 +1,44 @@
+# Green Sun's Twilight says no "may": with a creature and a land card revealed Bot1 may pass over the creature, but then must take
+# the land (CR 101.3, 608.2c). At X = 0 the lone card revealed, a creature, must be taken.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Green Sun's Twilight
+Green Sun's Twilight
+Island x3
+Grizzly Bears
+Forest
+Lightning Bolt
+Island
+Memnite
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Green Sun's Twilight.Cast(X: 2)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+! Bot1.Choose()
+Bot1.Choose(Forest)
+? Bot1.Hand = Forest; Green Sun's Twilight; Island; Island; Island
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Green Sun's Twilight.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Hand = Forest; Island; Island; Island; Island; Memnite

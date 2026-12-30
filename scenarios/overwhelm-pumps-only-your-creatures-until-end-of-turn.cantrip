@@ -1,0 +1,34 @@
+# Overwhelm ({5}{G}{G}, convoke): Bot1's Memnites get +3/+3 and Bot2's does not. On turn 4 Bot1's Memnite is a 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Memnite x4
+Overwhelm
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Overwhelm.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#4.Power = 4
+? Bot1.Battlefield.Memnite#4.Toughness = 4
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite#4.Power = 1
+Bot1.Battlefield.Memnite#4.Toughness = 1

@@ -1,0 +1,33 @@
+# Metropolis Sprite (1/2 flyer, {U}: +1/-1): two {U} activations in the same turn 5 main phase make it 2/1 and then 3/0. Its "until end of turn" pumps last only that turn, so both go on turn 5; it dies to state-based actions and goes to Bot1's graveyard.
+[Bot1 Deck]
+Metropolis Sprite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Metropolis Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Metropolis Sprite.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Metropolis Sprite.Power = 2
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Metropolis Sprite.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Metropolis Sprite

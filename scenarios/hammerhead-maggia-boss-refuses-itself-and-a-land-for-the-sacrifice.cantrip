@@ -1,0 +1,40 @@
+# Hammerhead, Maggia Boss (CR 701.21a): with Memnite and Ornithopter there to sacrifice, Hammerhead itself and a Swamp are refused for the cost;
+# Memnite is taken, and Hammerhead is a 3/2.
+
+[Bot1 Deck]
+Black Lotus
+Hammerhead, Maggia Boss
+Swamp
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hammerhead, Maggia Boss.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hammerhead, Maggia Boss.Activate
+! Bot1.Choose(Bot1.Battlefield.Hammerhead, Maggia Boss)
+! Bot1.Choose(Bot1.Battlefield.Swamp)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hammerhead, Maggia Boss.Power = 3
+Bot1.Battlefield.Hammerhead, Maggia Boss.Toughness = 2
+Bot1.Battlefield.Hammerhead, Maggia Boss.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Count = 3

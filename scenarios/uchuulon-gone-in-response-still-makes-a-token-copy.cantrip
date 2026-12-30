@@ -1,0 +1,47 @@
+# Uchuulon is exiled with its Horrific Symbiosis on the stack: Bot2's Memnite card is exiled anyway and the token copies
+# Uchuulon as it last was (CR 608.2h). The token is then the only Horror: power 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Uchuulon
+Swords to Plowshares
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Uchuulon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Uchuulon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite; Uchuulon
+Bot1.Battlefield = Uchuulon
+Bot1.Battlefield.Uchuulon.Power = 1

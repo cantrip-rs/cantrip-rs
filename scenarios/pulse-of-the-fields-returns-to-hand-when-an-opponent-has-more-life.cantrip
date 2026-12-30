@@ -1,0 +1,62 @@
+# Bot1 bolts itself on turn 5 (20 -> 17). On turn 7 Pulse of the Fields gains 4 (-> 21); Bot2 is at 22 (Skyclave Cleric's 2 on turn 4),
+# more than 21, so the spell returns to Bot1's hand instead of the graveyard. Bot1 keeps 6 cards in hand.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Pulse of the Fields
+Plains x2
+Island x2
+Island x16
+
+[Bot2 Deck]
+Plains
+Skyclave Cleric
+Island x5
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Skyclave Cleric.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pulse of the Fields.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard = Lightning Bolt
+
+[Expect]
+Turn = 7
+Bot1.Life = 21
+Bot2.Life = 22
+Bot1.Graveyard = Lightning Bolt

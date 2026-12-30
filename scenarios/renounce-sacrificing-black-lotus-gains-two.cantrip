@@ -1,0 +1,32 @@
+# Renounce: a non-land permanent is sacrificed too, and it is two life, one permanent's worth. Bot1 sacrifices Black Lotus alone
+# (the Plains stay), so Bot1 goes 20 to 22; Bot2 is not touched.
+
+[Bot1 Deck]
+Plains
+Plains
+Renounce
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Renounce.Cast
+Bot1.Choose(Black Lotus)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield = Plains; Plains
+Bot1.Graveyard = Renounce; Black Lotus

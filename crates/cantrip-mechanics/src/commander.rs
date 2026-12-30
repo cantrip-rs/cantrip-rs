@@ -111,9 +111,9 @@ pub fn copy_this_spell_for_each_time_cast<const NEW_TARGETS: bool>(g: &mut dyn G
 
 /// "For each time you've cast your commander from the command zone this game" (CR 903.8): every cast by `player`, from the command
 /// zone, of a commander they own, all of a player's commanders together, a cast later countered included (the rulings); a copy
-/// is not cast (CR 707.10). Fury Storm and Empyrial Storm print it.
-pub fn times_cast_from_the_command_zone(g: &dyn Game, player: PlayerId) -> u32 {
-    let state = g.state();
+/// is not cast (CR 707.10). Fury Storm prints it, as do the other Commander storms and Henzie "Toolbox" Torre.
+pub fn times_cast_from_the_command_zone(q: &dyn Query, player: PlayerId) -> u32 {
+    let state = q.state();
     let theirs = |spell: ObjectId| state.obj(spell).commander_id.is_some() && state.obj(spell).owner == player;
-    g.history().all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && theirs(c.spell))).count() as u32
+    q.history().all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && theirs(c.spell))).count() as u32
 }

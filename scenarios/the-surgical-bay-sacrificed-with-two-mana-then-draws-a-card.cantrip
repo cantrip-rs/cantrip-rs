@@ -1,0 +1,30 @@
+# The Surgical Bay is untapped on turn 3 and is sacrificed with the {1}{U} paid from an Island and Mox Sapphire (CR 602.2b, 701.21a), then Bot1 draws
+# the next card of the deck, a Plains. Only The Surgical Bay is in the graveyard, and the pool is empty afterwards: the two {U} paid the {1}{U}.
+
+[Bot1 Deck]
+The Surgical Bay
+Island
+Mox Sapphire
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.The Surgical Bay.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.The Surgical Bay.Activate(Ability: Sacrifice)
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = The Surgical Bay
+Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Mana =
+Bot1.Hand.Count = 6

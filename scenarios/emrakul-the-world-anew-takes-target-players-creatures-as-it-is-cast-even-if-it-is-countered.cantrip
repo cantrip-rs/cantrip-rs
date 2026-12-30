@@ -1,0 +1,53 @@
+# Bot2 counters Emrakul itself with Counterspell; the triggered ability of casting it (CR 601.2i) still resolves, and
+# Bot1 gains control of Memnite and Ornithopter, but not of Mox Ruby, for good.
+
+[Bot1 Deck]
+Black Lotus x4
+Emrakul, the World Anew
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Ruby
+Island
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emrakul, the World Anew.Cast
+? Bot1.Mana =
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Emrakul, the World Anew)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot1.Graveyard = Emrakul, the World Anew; Black Lotus; Black Lotus; Black Lotus; Black Lotus

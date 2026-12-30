@@ -1,0 +1,59 @@
+# Tideforce Elemental: landfall counts a land put onto the battlefield by an effect (CR 603.2, 701.23). Turn 1 Black Lotus pays
+# for the Elemental (its Mox and Forest stay untapped). Turn 3 Bot1 taps Bot2's Memnite with the Elemental, paying {U} from Mox
+# Sapphire, then casts Rampant Growth (Forest and Mox Pearl); the Island it searches for is put onto the battlefield, and Bot1
+# accepts the untap.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Tideforce Elemental
+Forest
+Rampant Growth
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tideforce Elemental.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Tideforce Elemental.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Tideforce Elemental.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Tideforce Elemental.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Tideforce Elemental.Tapped = false
+Bot1.Battlefield.Island.Tapped = true

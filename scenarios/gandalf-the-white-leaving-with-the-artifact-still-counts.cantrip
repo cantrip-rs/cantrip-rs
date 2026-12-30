@@ -1,0 +1,87 @@
+# Gandalf the White destroyed together with artifacts: either player's artifact leaving still makes Bot1's Disciple of
+# the Vault, destroyed with them, trigger twice, four in all; the opponent's own Disciple triggers once for each of the two
+# (CR 603.10a; rulings).
+
+[Bot1 Deck]
+Disciple of the Vault
+Gandalf the White
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Ornithopter
+Day of Judgment
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Disciple of the Vault
+Mox Jet
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disciple of the Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gandalf the White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disciple of the Vault.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Day of Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot1.Pass
+Bot2.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Gandalf the White = (absent)
+Bot1.Life = 18
+Bot2.Life = 16

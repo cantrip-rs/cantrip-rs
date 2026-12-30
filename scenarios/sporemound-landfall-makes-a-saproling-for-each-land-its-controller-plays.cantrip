@@ -1,0 +1,55 @@
+# Sporemound (3/3), "Landfall - Whenever a land you control enters, create a 1/1 green Saproling creature token." Bot1 casts it
+# on turn 1 with Black Lotus and two Moxes, then plays a Forest: one Saproling (CR 603.2, 111.1). Its turn-3 Forest makes a
+# second one.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Sporemound
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sporemound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Power = 1
+? Bot1.Battlefield.Saproling Token.Toughness = 1
+? Bot1.Battlefield.Saproling Token.Colors = Green
+? Bot1.Battlefield.Saproling Token.Subtypes = Saproling
+? Bot1.Battlefield.Count = 5
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Sporemound.Power = 3
+Bot1.Battlefield.Sporemound.Toughness = 3
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,55 @@
+# Three players. Shock at Khârn ({3}{R}, 5/1): the damage is prevented and Bot1 chooses which opponent gains control of him, Bot3
+# here. "When you lose control of" him triggers for Bot1, who draws two cards.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+Bot3: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Khârn the Betrayer
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Khârn the Betrayer.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Khârn the Betrayer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Khârn the Betrayer)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+? Stack.Count = 1
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 3
+Bot3.Battlefield.Khârn the Betrayer.Damage = 0
+Bot3.Battlefield.Khârn the Betrayer.Power = 5
+Prevented = 2 Shock > Khârn the Betrayer by Khârn the Betrayer

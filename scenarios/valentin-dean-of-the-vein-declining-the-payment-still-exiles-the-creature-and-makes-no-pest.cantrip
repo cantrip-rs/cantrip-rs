@@ -1,0 +1,43 @@
+# Valentin, Dean of the Vein, same board as its accepting scenario: Bot1 declines the {2} payment. The exile is the replacement
+# itself (CR 614.1a), so Bot2's Memnite is still exiled instead of dying; only the "you may pay {2}" reflexive trigger makes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Valentin, Dean of the Vein
+Lightning Bolt
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Valentin, Dean of the Vein.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Pest Token = (absent)
+
+[Expect]
+Exile = Memnite
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield = Valentin, Dean of the Vein; Mountain
+Bot1.Battlefield.Pest Token = (absent)
+Bot1.Life = 20

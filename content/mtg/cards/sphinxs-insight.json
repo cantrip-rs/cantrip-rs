@@ -1,0 +1,6 @@
+{
+  "name": "Sphinx's Insight",
+  "manaCost": "{2}{W}{U}",
+  "type": "Instant",
+  "oracleText": "Draw two cards.\nAddendum — If you cast this spell during your main phase, you gain 2 life."
+}

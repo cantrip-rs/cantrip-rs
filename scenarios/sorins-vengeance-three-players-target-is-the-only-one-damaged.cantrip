@@ -1,0 +1,42 @@
+# Sorin's Vengeance (CR 115.1, 120.3) cast by Bot1 on turn 7 at Bot3 in a three-player game: only the chosen target takes the 10 (20 -> 10),
+# Bot2 stays at 20, and Bot1 gains 10 (20 -> 30). Bot1 pays {4}{B}{B}{B} from two Black Lotuses (BBB each) and one Swamp, played on turns 1, 4 and 7.
+
+[Bot1 Deck]
+Swamp x3
+Black Lotus x2
+Sorin's Vengeance
+Island x21
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot2.Main1]
+[T6 Bot3.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Sorin's Vengeance.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 30
+Bot2.Life = 20
+Bot3.Life = 10

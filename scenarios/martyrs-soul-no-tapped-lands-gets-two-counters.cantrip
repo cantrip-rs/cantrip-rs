@@ -1,0 +1,42 @@
+# Martyr's Soul ({2}{W}, convoke): on turn 3 Soldier of the Pantheon pays {W} and two Memnites {2}; three colourless Memnites could not.
+# Bot1 controls no tapped land, so it gets two +1/+1 counters: 5/4. Bot1's tapped Mox Ruby is no land, and Bot2's tapped Island isn't Bot1's.
+
+[Bot1 Deck]
+Plains
+Soldier of the Pantheon
+Memnite x3
+Mox Ruby
+Martyr's Soul
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Martyr's Soul.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soldier of the Pantheon.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot2.Battlefield.Island.Tapped = true
+Bot1.Hand.Martyr's Soul.Cast(Convoke: Soldier of the Pantheon, Memnite#1, Memnite#2)
+? Bot1.Battlefield.Mox Ruby.Tapped = true
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Martyr's Soul.Power = 5
+Bot1.Battlefield.Martyr's Soul.Toughness = 4
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Memnite#3.Tapped = false

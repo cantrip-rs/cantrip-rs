@@ -1,0 +1,50 @@
+# Flowstone Wyvern (3/3 flying, {R}: +2/-2). On turn 11 one {R} makes it 5/1; on turn 12 it is 3/3 again.
+[Bot1 Deck]
+Mountain x5
+Flowstone Wyvern
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Hand.Flowstone Wyvern.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Flowstone Wyvern.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flowstone Wyvern.Power = 5
+? Bot1.Battlefield.Flowstone Wyvern.Toughness = 1
+[T12 Bot2.Main1]
+? Bot1.Battlefield.Flowstone Wyvern.Power = 3
+? Bot1.Battlefield.Flowstone Wyvern.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Flowstone Wyvern.Power = 3
+Bot1.Battlefield.Flowstone Wyvern.Toughness = 3
+Bot1.Battlefield.Flowstone Wyvern.Keywords = Flying

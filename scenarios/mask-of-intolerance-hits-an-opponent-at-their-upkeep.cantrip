@@ -1,0 +1,37 @@
+# Mask of Intolerance, "each player's upkeep": Bot2 has Tundra and Bayou, four basic land types, so Bot1's Mask deals 3 damage to Bot2 at Bot2's
+# upkeep on turn 6. Bot1, with a Plains, takes nothing.
+
+[Bot1 Deck]
+Mask of Intolerance
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Tundra
+Bayou
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mask of Intolerance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Bayou.Play
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T6 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17

@@ -1,0 +1,71 @@
+# With eight artifacts the first Mycosynth Golem costs {3}. The second has its own affinity and the one the first gives it, each counting all
+# nine artifacts (CR 702.41b): it costs nothing. Bonesplitter, no creature, still costs {1}, Grizzly Bears, no artifact, {1}{G}, and Bot2's Su-Chi
+# {4}, refused with three Gleemox.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Mycosynth Golem
+Mycosynth Golem
+Bonesplitter
+Grizzly Bears
+Island x16
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Su-Chi
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Mycosynth Golem.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mycosynth Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mycosynth Golem#2.Power = 4
+? Bot1.Battlefield.Mycosynth Golem#2.Toughness = 5
+? Bot1.Battlefield.Gleemox#4.Tapped = false
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Bonesplitter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Su-Chi.Cast(Mana: short)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Su-Chi.Cast
+? Bot2.Mana =
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Su-Chi.Power = 4

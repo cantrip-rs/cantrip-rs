@@ -1,0 +1,45 @@
+# Stone-Seeder Hierophant: landfall untaps this creature when a land its controller plays enters (CR 603.2, 701.26b). Turn 3
+# Bot1 taps the Hierophant with its own {T} ability (targeting a Forest), then plays an Island, and the landfall trigger untaps
+# the Hierophant.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Stone-Seeder Hierophant
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stone-Seeder Hierophant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Stone-Seeder Hierophant.Activate(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stone-Seeder Hierophant.Tapped = true
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stone-Seeder Hierophant.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Stone-Seeder Hierophant.Tapped = false
+Bot1.Battlefield.Count = 3

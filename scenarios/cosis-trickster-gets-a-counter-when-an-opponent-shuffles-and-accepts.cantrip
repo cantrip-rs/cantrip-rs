@@ -1,0 +1,34 @@
+# Cosi's Trickster (CR 701.24a, 603.2): Bot2 casts Ponder on turn 2 and chooses to shuffle; the opponent's shuffle fires the trigger, Bot1
+# accepts the "may", and Cosi's Trickster becomes a 2/2.
+
+[Bot1 Deck]
+Island
+Cosi's Trickster
+Island x20
+
+[Bot2 Deck]
+Island
+Ponder
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cosi's Trickster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ponder.Cast
+Bot2.Arrange(Shuffle)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Cosi's Trickster.Power = 2
+Bot1.Battlefield.Cosi's Trickster.Toughness = 2

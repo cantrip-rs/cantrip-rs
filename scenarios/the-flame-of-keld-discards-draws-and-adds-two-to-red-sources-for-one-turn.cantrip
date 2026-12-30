@@ -1,0 +1,78 @@
+# The Flame of Keld ({1}{R}): chapter I discards Bot1's hand; chapter II, turn 3, draws two cards; chapter III, turn 5: red sources
+# Bot1 controls deal 2 more. Shock deals 4 to Bot2, Goblin Piker 4 in combat, and colorless Memnite 1 alone. Bot2's own Shock deals
+# 2.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+The Flame of Keld
+Memnite
+Goblin Piker
+Plains
+Swamp
+Forest
+Mountain
+Swamp
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox x1
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.The Flame of Keld.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.The Flame of Keld.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Plains; Swamp
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand =
+? Bot1.Graveyard = Swamp; Plains
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand = Forest
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Mountain; Swamp
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Flame of Keld = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Goblin Piker > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 11
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 18

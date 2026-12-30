@@ -1,0 +1,6 @@
+{
+  "name": "Nahiri's Stoneblades",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Up to two target creatures each get +2/+0 until end of turn."
+}

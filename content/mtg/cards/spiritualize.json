@@ -1,0 +1,6 @@
+{
+  "name": "Spiritualize",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, whenever target creature deals damage, you gain that much life.\nDraw a card."
+}

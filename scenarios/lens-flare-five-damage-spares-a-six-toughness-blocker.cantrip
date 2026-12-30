@@ -1,0 +1,52 @@
+# Lens Flare (CR 120.3): "deals 5 damage to target attacking or blocking creature". Bot2's Wall of Earth ({1}{R}, 0/6 Defender) blocks
+# Savannah Lions on turn 5; Lens Flare ({4}{W} less two artifacts = {2}{W}) deals five to the blocking Wall, which survives with
+# toughness 6. Six damage would kill it, so a mutant that deals six is caught. Bot2 stays at 20: the Lions was blocked.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Lens Flare
+Plains x18
+
+[Bot2 Deck]
+Wall of Earth
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Wall of Earth.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Lens Flare.Cast(Bot2.Battlefield.Wall of Earth)
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Wall of Earth > Savannah Lions)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lens Flare.Cast(Bot2.Battlefield.Wall of Earth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Earth.Damage = 5
+Bot2.Life = 20

@@ -1,0 +1,57 @@
+# Excava, the Risen Past: on turn 1 Glorious Anthem returns and is a creature itself, a 1/1 that its own +1/+1 makes 2/2. On
+# turn 3 "up to one" is answered with no target, so Cloud Pirates stays in the graveyard.
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Bot1 Deck]
+Excava, the Risen Past
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Tome Scour
+Swamp
+Swamp
+Manalith
+Icy Manipulator
+Pacifism
+Glorious Anthem
+Cloud Pirates
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Excava, the Risen Past.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Excava, the Risen Past > Bot2)
+Bot1.Target(Glorious Anthem)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Glorious Anthem.Types = Enchantment; Creature
+? Bot1.Battlefield.Glorious Anthem.Power = 2
+? Bot1.Graveyard.Count = 6
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Excava, the Risen Past > Bot2)
+Bot1.Target()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 6
+Bot2.Life = 12

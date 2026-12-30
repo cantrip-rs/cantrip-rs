@@ -1,0 +1,47 @@
+# Goliath Truck (cost 4, 4/4, Crew 2; "Whenever this Vehicle attacks, put two +1/+1 counters on another target attacking creature"):
+# cast on turn 1 with four Moxes, along with Ornithopter (cost 0, 0/2). On turn 3 Juggernaut is cast and crews the Truck, and the Truck
+# and Ornithopter attack Bot2. The Truck's trigger puts two +1/+1 counters on Ornithopter (CR 603.2, 122.1), so it deals 2 and the Truck
+# deals 4: Bot2 goes from 20 to 14 (CR 510.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Goliath Truck
+Juggernaut
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Goliath Truck.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Goliath Truck.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Goliath Truck; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Goliath Truck.Tapped = true

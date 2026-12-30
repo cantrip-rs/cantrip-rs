@@ -1,0 +1,54 @@
+# Admonition Angel, returned by Animate Dead, exiles that Animate Dead to its own landfall. The Aura leaving makes Bot1
+# sacrifice the Angel (CR 603.6c), and the Angel leaving returns Animate Dead, which was exiled with it (CR 607.2a). Animate
+# Dead enters attached to the one creature card in a graveyard, the Angel (CR 303.4f), and returns it to the battlefield
+# again.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Animate Dead
+Swamp
+Swamp
+Swamp
+Swamp
+Admonition Angel
+Swamp x20
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Admonition Angel)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Animate Dead.Cast(Bot1.Graveyard.Admonition Angel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Admonition Angel.Power = 5
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Animate Dead = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Admonition Angel = (absent)
+? Bot1.Graveyard.Admonition Angel.Power = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield.Animate Dead.AttachedTo = Admonition Angel
+Bot1.Battlefield.Admonition Angel.Power = 5

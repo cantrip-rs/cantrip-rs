@@ -1,0 +1,59 @@
+# Assert Authority: "Affinity for artifacts" (CR 702.41a) and "Counter target spell. If that spell is countered this way, exile it
+# instead" (CR 701.6a, 608.2b). Bot1 casts four Moxen on turn 1 and Bonesplitter on turn 3 (paid by Island, which stays tapped through
+# turn 4), so five artifacts make the cost {5}{U}{U} less five: {U}{U}. On turn 4 Bot2 casts Ornithopter; Bot1's only untapped blue
+# source is Mox Sapphire, one short of {U}{U}, refused. On turn 6 Bot2 casts a second Ornithopter; Mox Sapphire and Island pay {U}{U}
+# exactly and it is countered and exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island
+Bonesplitter
+Assert Authority
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+! Bot1.Hand.Assert Authority.Cast(Stack.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Assert Authority.Cast(Stack.Ornithopter)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Assert Authority
+Bot2.Graveyard =
+Exile = Ornithopter

@@ -1,0 +1,45 @@
+# Generous Visitor (CR 603.2, 601.2c): whenever Bot1 casts an enchantment spell, put a +1/+1 counter on target creature. Forest pays for the
+# Visitor on turn 1; on turn 3 Ajani's Welcome (an enchantment) is cast and its trigger targets the Visitor, which goes from 1/1 to 2/2.
+
+[Bot1 Deck]
+Forest
+Generous Visitor
+Plains
+Ajani's Welcome
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Generous Visitor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Generous Visitor.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Generous Visitor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Generous Visitor.Power = 2
+Bot1.Battlefield.Generous Visitor.Toughness = 2

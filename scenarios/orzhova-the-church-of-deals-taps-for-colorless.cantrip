@@ -1,0 +1,18 @@
+# Orzhova, the Church of Deals: "{T}: Add {C}" on turn 1 puts exactly one colorless mana in Bot1's pool and taps the land.
+
+[Bot1 Deck]
+Orzhova, the Church of Deals
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Orzhova, the Church of Deals.Play
+Bot1.Battlefield.Orzhova, the Church of Deals.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot1.Battlefield.Orzhova, the Church of Deals.Tapped = true

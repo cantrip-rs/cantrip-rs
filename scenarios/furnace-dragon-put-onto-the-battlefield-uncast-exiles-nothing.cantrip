@@ -1,0 +1,51 @@
+# "If you cast it from your hand": Furnace Dragon was cast from hand on turn one, and its ability exiled the artifacts there. Cloudshift
+# then exiles and returns it: it enters uncast, its ability doesn't trigger, and Welding Jar, cast in between, stays.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Ornithopter
+Furnace Dragon
+Welding Jar
+Plains
+Cloudshift
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Furnace Dragon.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 5
+Bot1.Hand.Welding Jar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Furnace Dragon)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Cloudshift; Black Lotus
+Exile.Count = 5
+Bot1.Battlefield = Furnace Dragon; Plains; Welding Jar

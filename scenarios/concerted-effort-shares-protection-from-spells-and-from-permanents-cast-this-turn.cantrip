@@ -1,0 +1,89 @@
+# Concerted Effort: at each upkeep White Knight gains flying, protection from spells and protection from permanents that were
+# cast this turn from Emrakul, the World Anew, beside its own protection from black, which Emrakul gains (CR 702.16a). On
+# Bot2's turn Shock can't target the Knight, nor can Pyrite Spellbomb, cast that turn. On Bot1's turn Fetid Imp, black,
+# can't block it and Ornithopter can; the Spellbomb, cast the turn before, deals it 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Concerted Effort
+Show and Tell
+Emrakul, the World Anew
+White Knight
+Plains x20
+
+[Bot2 Deck]
+Shock
+Pyrite Spellbomb
+Fetid Imp
+Ornithopter
+Mountain
+Swamp
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Concerted Effort.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Emrakul, the World Anew)
+Bot2.Choose()
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fetid Imp.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.White Knight.ProtectionFromSpells = (absent)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.White Knight.ProtectionFromSpells = true
+? Bot1.Battlefield.White Knight.ProtectionFromCastThisTurn = true
+? Bot1.Battlefield.White Knight.ProtectionFrom = Black
+? Bot1.Battlefield.Emrakul, the World Anew.ProtectionFrom = Black
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Pyrite Spellbomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#1.Activate
+! Bot2.Battlefield.Pyrite Spellbomb.Activate(Bot1.Battlefield.White Knight; Ability: 2 damage)
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.White Knight)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Turn = 6
+? Bot1.Life = 18
+[T7 Bot1.Main1]
+Bot1.Attack(White Knight > Bot2)
+! Bot2.Block(Fetid Imp > White Knight)
+Bot2.Block(Ornithopter > White Knight)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Pyrite Spellbomb.Activate(Bot1.Battlefield.White Knight; Ability: 2 damage)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot2.Graveyard = Pyrite Spellbomb; Ornithopter; Shock
+Bot1.Graveyard = White Knight; Show and Tell; Black Lotus

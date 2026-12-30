@@ -1,0 +1,94 @@
+# {5}{W}{W}: target player or planeswalker, not a creature. Bot1 names red: Lightning Bolt at Bot1 is prevented, Bot2's green
+# Grizzly Bears still deals 2. The effect lasts one turn. Bot1 names green on turn 6, and the Bears' 2 is prevented.
+
+[Variant]
+Bot1: hand 16; maximum 30
+Bot2: hand 5; maximum 30
+
+[Bot1 Deck]
+Gleemox x14
+Avacyn, Guardian Angel
+Memnite
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Grizzly Bears
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Avacyn, Guardian Angel.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Avacyn, Guardian Angel.Activate(Memnite; Ability: {5}{W}{W})
+Bot1.Battlefield.Avacyn, Guardian Angel.Activate(Bot1; Ability: {5}{W}{W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block()
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Avacyn, Guardian Angel.Activate(Bot1; Ability: {5}{W}{W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block()
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 18
+Prevented = 3 Lightning Bolt > Bot1 by Avacyn, Guardian Angel; 2 Grizzly Bears > Bot1 by Avacyn, Guardian Angel

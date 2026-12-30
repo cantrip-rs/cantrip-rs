@@ -1,0 +1,54 @@
+# Seraph of the Masses ({5}{W}{W}; power and toughness each equal the number of creatures you control): cast on turn 3 with two Plains for {W}{W} and
+# five convoking Memnites. Five Memnites plus the Seraph make it a 6/6 with flying; Bot2's Memnite does not count.
+
+[Bot1 Deck]
+Plains
+Plains
+Seraph of the Masses
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Seraph of the Masses.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4, Memnite#5)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Seraph of the Masses.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Seraph of the Masses.Power = 6
+Bot1.Battlefield.Seraph of the Masses.Toughness = 6
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,47 @@
+# "Black" is a word of Festergloom's text (CR 612.2). Sleight of Mind changes it to green while the spell is on the stack:
+# Bot2's Llanowar Elves (1/1) lives and its Typhoid Rats (1/1) dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Festergloom
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Mox Jet
+Typhoid Rats
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Festergloom.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Festergloom)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Typhoid Rats
+Bot2.Battlefield.Llanowar Elves.Power = 1

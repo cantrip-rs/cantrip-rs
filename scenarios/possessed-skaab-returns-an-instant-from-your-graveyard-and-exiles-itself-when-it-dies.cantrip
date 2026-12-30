@@ -1,0 +1,53 @@
+# Possessed Skaab (CR 603.3d, 614.1a): its ETB returns an instant, sorcery, or creature card from your graveyard to hand; Lightning Bolt is the only legal card and returns. Bolt then kills the Skaab (3 damage to a 3/2) and the Skaab is exiled instead of dying.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Lightning Bolt
+Possessed Skaab
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Lightning Bolt
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Possessed Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Lightning Bolt
+? Bot1.Battlefield.Possessed Skaab.Power = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Possessed Skaab)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Possessed Skaab
+Bot1.Graveyard = Lightning Bolt
+Bot2.Life = 17

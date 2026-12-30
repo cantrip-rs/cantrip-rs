@@ -18,6 +18,10 @@
 //! delayed: blitz::DELAYED,
 //! statics: &[blitz::HASTE_AND_DRAW],
 //! ```
+//!
+//! A permanent that gives spells blitz (Henzie "Toolbox" Torre) lists `granted(applies, text)` among its `spell_alternatives` and
+//! `GIVEN` as its `delayed`. Each blitz ability speaks only of the cost paid for it (CR 702.152b): a card with its own, cast for the
+//! one it is given, has the given one's haste, draw and sacrifice and none of its own.
 
 use cantrip_api::*;
 
@@ -46,14 +50,38 @@ pub const RIDERS: &[(u8, u8)] = &[(1, 0)];
 /// `RIDERS` of a card whose second way is `from_graveyard`: either way, the permanent is sacrificed.
 pub const RIDERS_OF_BOTH_WAYS: &[(u8, u8)] = &[(1, 0), (2, 0)];
 
-/// Where `DELAYED` has the ability a blitzed permanent has.
+/// Where `DELAYED` and `GIVEN` have the delayed sacrifice, the ability a blitzed permanent has, and - `GIVEN` alone - the static
+/// ability by which one whose blitz was given has it.
+const SACRIFICE: u8 = 0;
 const DRAW: u8 = 1;
+const HAS_HASTE_AND_DRAW: u8 = 2;
 
 /// The delayed sacrifice, and the ability a blitzed permanent has.
 pub const DELAYED: &[AbilityDef] = &[
     delayed_trigger(sacrifice, "Sacrifice it."),
     triggered(crate::triggers::THIS_DIES, crate::effects::draw_a_card, "When this creature dies, draw a card."),
 ];
+
+/// Blitz a permanent gives to spells, its cost "equal to its mana cost" (CR 702.152a, 118.9, 604): "each creature spell you cast with
+/// mana value 4 or greater has blitz" (Henzie "Toolbox" Torre). `applies` says which spells have it, of the spell itself and no zone
+/// (`SpellAlternative::applies`), and `text` is what the menu calls it. The card lists `GIVEN` as its `delayed` abilities. A spell
+/// cast for it, and the permanent it becomes, keeps the haste and the draw whatever becomes of the giver (CR 611.3d, 400.7b); it is
+/// sacrificed only if the spell still had blitz as it resolved (CR 608.3g, 611.3b).
+pub const fn granted(applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool, text: &'static str) -> SpellAlternative {
+    SpellAlternative {
+        text,
+        applies,
+        cost: InsteadOfManaCost::ItsManaCost,
+        kind: WayKind::Blitz,
+        gains: Some(HAS_HASTE_AND_DRAW),
+        end_step_rider: Some(SACRIFICE),
+        ..SpellAlternative::PLAIN
+    }
+}
+
+/// The `delayed` abilities of a card that gives blitz (`granted`): `DELAYED`, and what a spell cast for it gains, which holds only of
+/// the object it was given to, so a copy of the permanent has none of it (CR 707.2, the ruling).
+pub const GIVEN: &[AbilityDef] = &[DELAYED[SACRIFICE as usize], DELAYED[DRAW as usize], AbilityDef::Static(static_ability(Layer::Ability, crate::statics::itself, have_haste_and_draw, HASTE_AND_DRAW_TEXT))];
 
 /// Sacrifice the permanent the blitzed spell became (CR 702.152a, 608.3g), if it is still there: only that object, one move on
 /// from the spell, not what it became after leaving (CR 400.7). The ability's controller sacrifices it, so nothing happens
@@ -79,9 +107,6 @@ fn have_haste_and_draw(view: &dyn LayerQuery, source: ObjectId, chars: &mut Char
 /// "As long as this permanent's blitz cost was paid, it has haste and 'When this permanent is put into a graveyard from the
 /// battlefield, draw a card.'" (CR 702.152a, 613.1f): one effect, in layer 6, so an effect that removes its abilities after it
 /// was cast takes both.
-pub const HASTE_AND_DRAW: StaticDef = static_ability(
-    Layer::Ability,
-    blitzed,
-    have_haste_and_draw,
-    "As long as this permanent's blitz cost was paid, it has haste and \"When this permanent is put into a graveyard from the battlefield, draw a card.\"",
-);
+pub const HASTE_AND_DRAW: StaticDef = static_ability(Layer::Ability, blitzed, have_haste_and_draw, HASTE_AND_DRAW_TEXT);
+
+const HASTE_AND_DRAW_TEXT: &str = "As long as this permanent's blitz cost was paid, it has haste and \"When this permanent is put into a graveyard from the battlefield, draw a card.\"";

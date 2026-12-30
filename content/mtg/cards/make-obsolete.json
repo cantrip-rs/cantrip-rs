@@ -1,0 +1,6 @@
+{
+  "name": "Make Obsolete",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Creatures your opponents control get -1/-1 until end of turn."
+}

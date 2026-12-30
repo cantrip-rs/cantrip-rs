@@ -1,0 +1,68 @@
+# Lorcan, Warlock Collector: Bot2's Cloud Pirates (mana value 1) is put into Bot2's graveyard by Bot1's Lightning Bolt. Bot1 pays 1 life
+# (its mana value), so it returns under Bot1's control as a Warlock (Human Pirate Warlock). Bot1's second Bolt kills that Warlock, which is
+# exiled instead of dying (Lorcan's replacement), so it is not in Bot1's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lorcan, Warlock Collector
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Swamp x30
+
+[Bot2 Deck]
+Cloud Pirates
+Island
+Island
+Island
+Island
+Island
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lorcan, Warlock Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Cloud Pirates.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Cloud Pirates)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 19
+? Bot1.Battlefield.Cloud Pirates.Subtypes = Human; Pirate; Warlock
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cloud Pirates)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Cloud Pirates = (absent)
+Exile = Cloud Pirates
+Bot1.Battlefield.Lorcan, Warlock Collector.Power = 6
+Bot1.Battlefield.Lorcan, Warlock Collector.Keywords = Flying

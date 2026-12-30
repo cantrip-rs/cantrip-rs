@@ -1,0 +1,54 @@
+# With two artifacts Refurbished Familiar costs {1}{B}: Mox Jet alone is one short, the Swamp makes two. Bot2 discards the card it chooses and Bot3,
+# with no hand, can't: Bot1 draws one card.
+
+[Variant]
+Bot3: hand 0
+
+[Bot1 Deck]
+Mox Jet
+Memnite
+Swamp
+Refurbished Familiar
+Island
+Island
+Island
+Island
+Welding Jar
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Refurbished Familiar.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Refurbished Familiar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Lightning Bolt)
+! Bot3.Choose
+
+[Expect]
+Turn = 1
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Welding Jar
+Bot1.Battlefield.Refurbished Familiar.Power = 2
+Bot1.Battlefield.Refurbished Familiar.Toughness = 1

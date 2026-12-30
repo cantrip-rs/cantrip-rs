@@ -1,0 +1,41 @@
+# Adrestia, "if an Assassin crewed it this turn": the Agate-Blade Assassin that crewed it is killed by Lightning Bolt before combat, and
+# Adrestia still draws as it attacks and becomes an Assassin. On Bot2's turn 4 it is a Vehicle and no Assassin ("until end of turn").
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Adrestia
+Agate-Blade Assassin
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Agate-Blade Assassin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Adrestia.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Adrestia.Activate(Ability: Crew)
+Bot1.Choose(Agate-Blade Assassin)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Agate-Blade Assassin)
+[Bot1.BeginCombat]
+? Bot1.Battlefield.Agate-Blade Assassin = (absent)
+Bot1.Attack(Adrestia > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Hand = Island; Island
+? Bot1.Battlefield.Adrestia.Subtypes = Assassin; Vehicle
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Adrestia.Subtypes = Vehicle

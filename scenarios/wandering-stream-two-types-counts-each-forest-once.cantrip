@@ -1,0 +1,34 @@
+# Wandering Stream ({2}{G}): "Domain — You gain 2 life for each basic land type among lands you control." Bot1 has two Forests and
+# an Island: two basic land types, the Forests count once, so Bot1 gains 4 (20 -> 24).
+
+[Bot1 Deck]
+Forest
+Forest
+Island
+Wandering Stream
+Island x10
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wandering Stream.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard = Wandering Stream
+Bot2.Life = 20

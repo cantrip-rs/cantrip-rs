@@ -1,0 +1,61 @@
+# Aether Helix {3}{G}{U}: Cut the Earthly Bond returns Bot2's enchanted Bears on turn 7, so Bot1's Pacifism goes to Bot1's graveyard as an enchantment card (CR 704.5m, 404.1); Helix returns it on turn 9 (608.2b). Only the Enchantment type covers it.
+[Bot1 Deck]
+Island
+Plains
+Pacifism
+Cut the Earthly Bond
+Aether Helix
+Forest
+Island
+Island x16
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Cut the Earthly Bond.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+? Bot1.Graveyard.Count = 2
+Bot1.Hand.Aether Helix.Cast
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Graveyard.Pacifism)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Count = 1
+Bot1.Hand.Pacifism.Colors = White

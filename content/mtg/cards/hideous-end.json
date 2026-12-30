@@ -1,0 +1,6 @@
+{
+  "name": "Hideous End",
+  "manaCost": "{1}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target nonblack creature. Its controller loses 2 life."
+}

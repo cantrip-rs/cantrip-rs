@@ -1,0 +1,42 @@
+# Conclave's Blessing on Bot2's Raging Goblin: "you" is the Aura's controller, so Bot1's three Memnites count, all "other" creatures,
+# and Bot2's two Memnites do not: 1/7. When Bot2 kills one of Bot1's Memnites the bonus falls to +0/+4.
+
+[Bot1 Deck]
+Conclave's Blessing
+Plains
+Memnite x3
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Raging Goblin
+Memnite x2
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Conclave's Blessing.Cast(Bot2.Battlefield.Raging Goblin; Convoke: Memnite#1, Memnite#2, Memnite#3)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Raging Goblin.Power = 1
+? Bot2.Battlefield.Raging Goblin.Toughness = 7
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Raging Goblin.Toughness = 5

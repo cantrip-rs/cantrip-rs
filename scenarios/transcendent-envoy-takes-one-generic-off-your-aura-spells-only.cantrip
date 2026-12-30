@@ -1,0 +1,51 @@
+# Transcendent Envoy: "Aura spells you cast cost {1} less to cast." Pacifism ({1}{W}) is cast for {W} alone; Grizzly Bears
+# is not reduced, and Bot2's Pacifism costs Bot2 full price.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Transcendent Envoy
+Pacifism
+Grizzly Bears
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Transcendent Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Transcendent Envoy)
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+! Bot2.Hand.Pacifism.Cast(Mana: short)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Transcendent Envoy)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Pacifism.AttachedTo = Transcendent Envoy
+Bot2.Battlefield.Pacifism.AttachedTo = Transcendent Envoy

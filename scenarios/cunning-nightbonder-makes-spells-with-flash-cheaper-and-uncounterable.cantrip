@@ -1,0 +1,83 @@
+# Cunning Nightbonder: its own spell is not covered (the ruling), so it can be countered. On the battlefield, a spell with
+# flash costs {1} less - Ashcoat Bear for one green mana - and can't be countered, while Grizzly Bears, without flash, is not
+# reduced and is countered; a counterspell may still target the Bear (the ruling).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Cunning Nightbonder
+Cunning Nightbonder
+Ashcoat Bear
+Grizzly Bears
+Mox Emerald
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Counterspell
+Counterspell
+Counterspell
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cunning Nightbonder.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Cunning Nightbonder)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Cunning Nightbonder
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cunning Nightbonder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Ashcoat Bear.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Ashcoat Bear)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashcoat Bear.Power = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Ashcoat Bear; Cunning Nightbonder; Mox Emerald; Mox Jet; Mox Sapphire
+Bot1.Graveyard.Count = 3

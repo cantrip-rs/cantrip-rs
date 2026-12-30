@@ -1,0 +1,49 @@
+# Phytohydra: "If damage would be dealt to this creature, put that many +1/+1 counters on it instead." Bot2's Lightning Bolt
+# at it is three counters and no damage, and Lava Dart's 1 one more counter; a second Lightning Bolt, at Bot1, deals its 3 and
+# gives no counters.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Phytohydra
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Lightning Bolt
+Lightning Bolt
+Lava Dart
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Phytohydra.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phytohydra)
+Bot2.Hand.Lava Dart.Cast(Bot1.Battlefield.Phytohydra)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 17
+Bot1.Battlefield.Phytohydra.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Phytohydra.Damage = 0

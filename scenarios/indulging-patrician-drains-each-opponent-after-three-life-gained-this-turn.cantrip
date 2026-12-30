@@ -1,0 +1,60 @@
+# Indulging Patrician, three players. Turn 1 Healing Salve gives Bot1 3 life before the Patrician is
+# cast, which counts (its ruling): at the end step each opponent loses 3. Turn 4
+# Radiant Fountain gives 2 alone, so nothing happens (the turn-1 gain does not count). Turn 7 the Patrician's lifelink attack
+# gives 1 and a second Fountain 2: 3 in total, and each opponent loses 3 again.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Indulging Patrician
+Healing Salve
+Radiant Fountain
+Radiant Fountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Indulging Patrician.Cast
+[T2 Bot2.Main1]
+? Bot1.Life = 23
+? Bot2.Life = 17
+? Bot3.Life = 17
+[T4 Bot1.Main1]
+Bot1.Hand.Radiant Fountain.Play
+[T5 Bot2.Main1]
+? Bot1.Life = 25
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+Bot1.Attack(Indulging Patrician > Bot2)
+[T7 Bot1.Main2]
+? Bot1.Life = 26
+? Bot2.Life = 16
+Bot1.Hand.Radiant Fountain.Play
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 28
+Bot2.Life = 13
+Bot3.Life = 14

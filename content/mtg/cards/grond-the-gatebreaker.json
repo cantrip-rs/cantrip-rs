@@ -1,0 +1,11 @@
+{
+  "name": "Grond, the Gatebreaker",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Artifact — Vehicle",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nAs long as it's your turn and you control an Army, Grond is an artifact creature.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Trample"
+  ]
+}

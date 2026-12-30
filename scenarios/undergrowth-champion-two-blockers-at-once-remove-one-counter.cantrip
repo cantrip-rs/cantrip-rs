@@ -1,0 +1,45 @@
+# Undergrowth Champion with two +1/+1 counters is blocked by two Memnites. Their damage is dealt at the same time, so it is
+# all prevented and one counter is removed, not one for each Memnite (CR 615.5; ruling 2015-08-25).
+
+[Bot1 Deck]
+Black Lotus
+Undergrowth Champion
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Undergrowth Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Undergrowth Champion.Counters.PlusOnePlusOne = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Undergrowth Champion > Bot2)
+Bot2.Block(Memnite#1 > Undergrowth Champion; Memnite#2 > Undergrowth Champion)
+Bot1.AssignDamage(Undergrowth Champion > Memnite#1: 2; Undergrowth Champion > Memnite#2: 2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Undergrowth Champion.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Undergrowth Champion.Damage = 0
+Bot2.Battlefield.Memnite = (absent)

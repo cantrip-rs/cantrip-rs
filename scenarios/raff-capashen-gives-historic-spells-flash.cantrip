@@ -1,0 +1,53 @@
+# Raff Capashen: historic spells - an artifact, a legendary creature and a Saga - may be cast on the opponent's turn, a plain
+# creature may not (CR 700.6, 601.3b, 702.8a). Raff himself flies.
+
+[Bot1 Deck]
+Raff Capashen, Ship's Mage
+Black Lotus
+Black Lotus
+Mox Pearl
+Isamaru, Hound of Konda
+Ornithopter
+History of Benalia
+Kobolds of Kher Keep
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raff Capashen, Ship's Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Kobolds of Kher Keep.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.History of Benalia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+? Turn = 4
+
+[Expect]
+Bot1.Battlefield.Raff Capashen, Ship's Mage.Keywords = Flash; Flying
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Hand = Kobolds of Kher Keep

@@ -1,0 +1,32 @@
+# Worldsoul Colossus ({X}{G}{W}, convoke): with a Mox Emerald and Memnites alone nothing can pay {W}. With Mox Pearl it is cast for X = 0,
+# enters with no counter as a 0/0 and is put into the graveyard (CR 704.5f).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Memnite x3
+Worldsoul Colossus
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Worldsoul Colossus.Cast(X: 2; Convoke: Memnite#1, Memnite#2, Memnite#3; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Worldsoul Colossus.Cast(X: 0)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Worldsoul Colossus = (absent)
+Bot1.Graveyard = Worldsoul Colossus

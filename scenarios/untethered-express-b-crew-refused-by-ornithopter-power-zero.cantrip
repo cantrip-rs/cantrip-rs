@@ -1,0 +1,34 @@
+# Untethered Express, Crew 1: its only creature is Ornithopter (power 0), so the crew activation is refused (CR 702.122a, 602.2).
+# The Express stays a noncreature artifact and does not attack; Bot2 stays at 20 and its attack trigger never happens.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Untethered Express
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Untethered Express.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Untethered Express.Activate(Ability: Crew; Cost: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Untethered Express.Tapped = false
+Bot1.Hand.Count = 1

@@ -1,0 +1,65 @@
+# Silent Assassin: "{3}{B}: Destroy target blocking creature at end of combat." On turn 3 four mana with no black is
+# refused. On turn 5 {3}{B} is paid. Any blocking creature is a legal target: the Assassin stays at home, and the
+# Memnite that blocked Bot1's Phyrexian Walker is still there when combat damage is dealt and is destroyed at end of
+# combat (CR 509.1g, 603.7).
+
+[Bot1 Deck]
+Silent Assassin
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Phyrexian Walker
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Silent Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Phyrexian Walker)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Silent Assassin.Activate(Bot2.Battlefield.Memnite; Mana: short)
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Phyrexian Walker)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Silent Assassin.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T5 Bot1.CombatDamage]
+? Bot2.Battlefield = Memnite
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Silent Assassin.Tapped = false
+Bot1.Battlefield.Phyrexian Walker.Tapped = true
+Bot2.Battlefield.Count = 0

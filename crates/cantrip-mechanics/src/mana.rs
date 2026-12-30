@@ -99,13 +99,14 @@ pub fn produce_instead<const M: u8>(_: &dyn Query, _: &Asker, proposal: &mut Pro
     }
 }
 
-/// "It produces three times as much of that mana instead" (CR 614.1a, 106.12b): each type of mana a proposed production would have
-/// made is produced three times over, its recipient and its restrictions kept. Nyxbloom Ancient (a permanent) and Virtue of
-/// Strength (a basic land) print it; the caller supplies which permanent is tapped.
-pub fn produce_three_times_as_much(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+/// "It produces [twice / three times] as much of that mana instead" (CR 614.1a, 106.12b): each type of mana a proposed production
+/// would have made is produced `N` times over, its recipient and its restrictions kept, so several such effects multiply, whatever
+/// order they apply in (CR 616.1). Nyxbloom Ancient (three times, a permanent), Virtue of Strength (three times, a basic land) and
+/// Mana Reflection (twice, a permanent) print it; the caller supplies which permanent is tapped.
+pub fn produce_times_as_much<const N: u32>(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::ManaProduction(production) = proposal {
         for amount in production.mana.0.iter_mut() {
-            *amount *= 3;
+            *amount *= N;
         }
     }
 }

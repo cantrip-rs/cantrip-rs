@@ -1,0 +1,48 @@
+# Colfenor's Urn (CR 111.7; the ruling): a token of toughness 4 going to the graveyard triggers it, and the token has ceased to exist before it could be exiled, so
+# nothing is asked.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Colfenor's Urn
+Krenko's Command
+Giant Growth
+Murder
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Colfenor's Urn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Krenko's Command.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Goblin Token#1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Goblin Token#1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Battlefield.Goblin Token#2 = (absent)

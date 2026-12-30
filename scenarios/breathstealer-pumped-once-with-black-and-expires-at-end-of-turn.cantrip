@@ -1,0 +1,36 @@
+# Breathstealer (2/2, {B}: +1/-1). On turn 7 one Swamp pays for one pump: 3/1. The effect ends at cleanup, so on turn 8 it is 2/2.
+[Bot1 Deck]
+Swamp x6
+Breathstealer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Breathstealer.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Breathstealer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Breathstealer.Power = 3
+? Bot1.Battlefield.Breathstealer.Toughness = 1
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Breathstealer.Power = 2
+? Bot1.Battlefield.Breathstealer.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Breathstealer.Power = 2
+Bot1.Battlefield.Breathstealer.Toughness = 2

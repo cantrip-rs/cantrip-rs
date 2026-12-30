@@ -1,0 +1,61 @@
+# Benevolent Blessing, white chosen, spares Bot1's Bark of Doran on the Memnite until Bot2 takes control of it with Confiscate: it is no
+# Equipment the Blessing's controller controls any more, which is asked all the time (CR 611.3a; the owner's ruling, 2026-12-29). It
+# becomes unattached and stays on the battlefield (CR 702.16d), Confiscate on it.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains
+Bark of Doran
+Benevolent Blessing
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Confiscate
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bark of Doran.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bark of Doran.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Benevolent Blessing.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Bot1.Battlefield.Bark of Doran.AttachedTo = Memnite
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Bark of Doran.AttachedTo = Memnite
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Bark of Doran)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Bark of Doran; Confiscate
+Bot2.Battlefield.Bark of Doran.AttachedTo = (absent)
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Benevolent Blessing.AttachedTo = Memnite

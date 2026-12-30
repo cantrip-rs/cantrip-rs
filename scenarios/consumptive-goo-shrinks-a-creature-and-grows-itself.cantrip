@@ -1,0 +1,48 @@
+# Consumptive Goo ({B}{B}, 1/1): "{2}{B}{B}: Target creature gets -1/-1 until end of turn. Put a +1/+1 counter on this creature." (CR 611.2a, 122.1a).
+# Turn 3 Bot1 casts the Goo with two Swamps. On turn 5 Black Lotus (black) and an Island pay {2}{B}{B} to target Bot2's Memnite: it becomes 0/0 and
+# dies, and the Goo gets a counter, so it is a 2/2. Black Lotus is sacrificed for its mana.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Consumptive Goo
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Consumptive Goo.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Consumptive Goo.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Consumptive Goo.Power = 2
+Bot1.Battlefield.Consumptive Goo.Toughness = 2
+Bot1.Battlefield.Consumptive Goo.Counters.PlusOnePlusOne = 1

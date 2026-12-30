@@ -1,0 +1,71 @@
+# Eyeblight Massacre is refused with {B}{R}{R}{R}; with a second {B} it is paid and leaves one {R}. Both players' Llanowar
+# Elves stay 1/1 and both Phyrexian Walkers (0/3) are -2/1 until end of turn. A Memnite cast after it has resolved stays 1/1
+# (CR 611.2c).
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Phyrexian Walker
+Black Lotus
+Mox Jet
+Mox Jet
+Eyeblight Massacre
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Eyeblight Massacre.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Eyeblight Massacre.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 1
+? Bot2.Battlefield.Phyrexian Walker.Power = -2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 1

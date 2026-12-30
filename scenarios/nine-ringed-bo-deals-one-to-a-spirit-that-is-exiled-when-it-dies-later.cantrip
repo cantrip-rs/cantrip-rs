@@ -1,0 +1,49 @@
+# Nine-Ringed Bo deals exactly 1 damage to Kami of Ancient Law (2/2 Spirit), which survives; Disfigure kills it later the same
+# turn and it is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Nine-Ringed Bo
+Swamp
+Disfigure
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Kami of Ancient Law
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nine-Ringed Bo.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Kami of Ancient Law.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Nine-Ringed Bo.Activate(Kami of Ancient Law)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Kami of Ancient Law.Damage = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Disfigure.Cast(Kami of Ancient Law)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Kami of Ancient Law
+Bot2.Graveyard = Black Lotus

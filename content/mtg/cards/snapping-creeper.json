@@ -1,0 +1,8 @@
+{
+  "name": "Snapping Creeper",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Plant",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Landfall — Whenever a land you control enters, this creature gains vigilance until end of turn."
+}

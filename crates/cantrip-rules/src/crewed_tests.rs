@@ -45,6 +45,7 @@ static HORSE: CardDef = CardDef {
 static BEAR: CardDef = CardDef {
     name: "Crewed Test Bear",
     types: TypeSet::of(&[CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Bear]),
     power: Some(1),
     toughness: Some(1),
     ..CardDef::BLANK
@@ -131,6 +132,27 @@ fn crewing_twice_names_both_crews_and_a_creature_that_died_still_counts() {
     assert!(game.state.obj(a).became.is_some(), "the Bear died");
     assert_eq!(crewed(&game, van), [a, c]);
     assert!(!crewed(&game, van).contains(&b));
+}
+
+/// "If an Assassin crewed it this turn" (CR 702.122c) asks what each creature was as it was tapped, here for a Bear: one that has become
+/// something else since, or died, was still a Bear, and one that has become a Bear since was none.
+#[test]
+fn a_crewer_is_kept_as_it_was_when_it_was_tapped() {
+    let (mut game, van, _, [bear, ..], horse) = game_with_horse();
+    activate(&mut game, van, &[bear]);
+    activate(&mut game, van, &[horse]);
+    // No question is answered after this: an answer takes the game back to where it was asked, and these changes with it.
+    let mut cx = Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    cantrip_api::Game::add_effect(&mut cx, bear, bear, EffectKind::SetCreatureType(Subtype::Assassin), Duration::EndOfTurn);
+    cantrip_api::Game::add_effect(&mut cx, horse, horse, EffectKind::SetCreatureType(Subtype::Bear), Duration::EndOfTurn);
+    let is_bear = |cx: &Cx, id: ObjectId| cx.chars(id).has_subtype(Subtype::Bear);
+    let bears = |cx: &Cx| -> Vec<(ObjectId, bool)> {
+        cx.history().crewers(van).map(|crewer| (crewer.creature, crewer.chars(cx).has_subtype(Subtype::Bear))).collect()
+    };
+    assert_eq!((is_bear(&cx, bear), is_bear(&cx, horse)), (false, true), "each has changed");
+    assert_eq!(bears(&cx), [(bear, true), (horse, false)]);
+    cantrip_api::Game::destroy(&mut cx, bear);
+    assert_eq!(bears(&cx), [(bear, true), (horse, false)]);
 }
 
 /// A cost that taps creatures and is no crew crews nothing, and another Vehicle's crew is its own.

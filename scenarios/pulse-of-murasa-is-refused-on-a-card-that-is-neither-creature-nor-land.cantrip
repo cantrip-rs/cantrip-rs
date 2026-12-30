@@ -1,0 +1,41 @@
+# Pulse of Murasa: "creature or land card from a graveyard" (CR 115.1). Bot1's Lightning Bolt in its graveyard is refused, and its
+# Memnite returns.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Lightning Bolt
+Pulse of Murasa
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Pulse of Murasa.Cast(Target: Bot1.Graveyard.Lightning Bolt)
+Bot1.Hand.Pulse of Murasa.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 26
+Bot1.Hand.Memnite.Colors =
+Bot1.Graveyard = Pulse of Murasa; Lightning Bolt

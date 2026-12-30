@@ -1,0 +1,41 @@
+# Calamity of Cinders ({5}{R}{R}, convoke): two Mountains and four Memnites make six of seven mana (CR 702.51a). The cast is refused and
+# the Memnites stay untapped.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Memnite
+Memnite
+Memnite
+Memnite
+Calamity of Cinders
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Calamity of Cinders.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4; Mana: short)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite#1.Tapped = false
+Bot1.Battlefield.Memnite#4.Tapped = false

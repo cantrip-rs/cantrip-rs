@@ -1,0 +1,75 @@
+# Enslaved Dwarf (CR 612.2). The green Grizzly Bears may not be targeted and Scathe Zombies get +1/+0 and first strike. Sleight of Mind changes a second Dwarf's
+# "black" to "green": now it targets the Bears and not the Zombies.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Ancestral Recall
+Enslaved Dwarf
+Enslaved Dwarf
+Grizzly Bears
+Scathe Zombies
+Sleight of Mind
+Mox Ruby
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Enslaved Dwarf.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Enslaved Dwarf.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Scathe Zombies.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+! Bot1.Battlefield.Enslaved Dwarf.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Enslaved Dwarf.Activate(Bot1.Battlefield.Scathe Zombies)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scathe Zombies.Power = 3
+? Bot1.Battlefield.Scathe Zombies.Keywords = FirstStrike
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Enslaved Dwarf; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Battlefield.Enslaved Dwarf.Activate(Bot1.Battlefield.Scathe Zombies)
+Bot1.Battlefield.Enslaved Dwarf.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike

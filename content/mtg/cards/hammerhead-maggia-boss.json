@@ -1,0 +1,8 @@
+{
+  "name": "Hammerhead, Maggia Boss",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Creature — Human Rogue Villain",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Sacrifice another creature or artifact: Put a +1/+1 counter on Hammerhead."
+}

@@ -1,0 +1,61 @@
+# Mutilate is refused with {B}{R}{R}{R}; with a second Swamp it is paid and leaves one {R}. Bot1's two Swamps make it -2/-2;
+# Bot2's Swamp is not counted. Both players' Phyrexian Walkers (0/3) are -2/1 until end of turn and Bot2's Ornithopter (0/2)
+# dies. A Memnite cast after it has resolved stays 1/1 (CR 611.2c).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Phyrexian Walker
+Black Lotus
+Mutilate
+Memnite
+Island x20
+
+[Bot2 Deck]
+Swamp
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Mutilate.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Mutilate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 1
+? Bot2.Battlefield.Phyrexian Walker.Power = -2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+? Bot2.Graveyard = Ornithopter
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Memnite.Power = 1

@@ -1,0 +1,22 @@
+# Draconic Intervention's additional cost exiles an instant or sorcery card from your graveyard. With an empty graveyard it cannot be
+# cast at all (CR 601.2h), even with enough mana: the cast is refused and nothing happens.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Draconic Intervention
+Swamp x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Draconic Intervention.Cast(Cost: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

@@ -58,6 +58,26 @@ pub fn damage_to_creatures_you_control(q: &dyn Query, asker: &Asker, d: &DamageE
     matches!(d.target, Target::Object(id) if q.is_on_battlefield(id) && q.chars(id).is(CardType::Creature) && q.controller(id) == asker.controller)
 }
 
+/// Damage a source of the color `Color::ALL` has at `COLOR` would deal (CR 105.2): the source's color as it deals the damage
+/// (`Query::damage_source_chars`), so one that becomes that color later in the turn is stopped and one that is that color no longer is not.
+/// The chosen color is no word of the card's text.
+fn from_a_source_of_the_color<const COLOR: usize>(q: &dyn Query, _: &Asker, _: ObjectId, damage: &DamageEvent) -> bool {
+    q.damage_source_chars(damage.source).colors.has(Color::ALL[COLOR])
+}
+
+/// "Prevent all damage that would be dealt [to it] this turn by sources of the color of your choice" (CR 615.1, 105.4) for one of the
+/// five colors, as a `granted_preventions` entry: `COLOR` is its place in `Color::ALL`. The card lists the five in that order, and
+/// `index_of_color` of the color chosen as the spell or ability resolves says which one to make. Prismatic Strands (all damage) and
+/// Avacyn, Guardian Angel (to a creature, a player or a planeswalker) print it.
+pub const fn from_sources_of<const COLOR: usize>(hint: &'static str, text: &'static str) -> GrantedPreventionDef {
+    GrantedPreventionDef { hint, damage: "damage", of_it: None, applies: from_a_source_of_the_color::<COLOR>, portion: None, then: None, gain_prevented: false, text }
+}
+
+/// Which of a card's five `from_sources_of` entries is about `color`.
+pub fn index_of_color(color: Color) -> u8 {
+    Color::ALL.iter().position(|&c| c == color).unwrap_or(0) as u8
+}
+
 fn dealt_by(_: &dyn Query, _: &Asker, source: ObjectId, d: &DamageEvent) -> bool {
     d.source == source
 }
@@ -292,6 +312,10 @@ pub fn damage_sources(q: &dyn Query) -> Vec<ObjectId> {
         // The recipient it names besides the object it is about (Jade Monolith's target creature).
         if let EffectKind::Replacement { to: Target::Object(id), .. } = e.kind {
             add(id);
+        }
+        // The chosen creature the next ones enter as copies of (Mystic Reflection).
+        if let EffectKind::NextEnterAsCopies { original, .. } = e.kind {
+            add(original);
         }
         let (about_it, names_source) = match e.kind {
             EffectKind::Replacement { card, index, .. } => (true, q.names_its_source(Waiting::Replacement(card, index))),
@@ -544,6 +568,35 @@ pub fn put_that_many_plus_one_counters_on_this(_: &mut dyn Game, asker: &Asker, 
     vec![Together::PutCounters { on: asker.source, kind: CounterKind::PlusOne, count: that_much(damage) }]
 }
 
+/// "... prevent that damage and remove that many +1/+1 counters from it" (CR 615.5), a `PreventionDef`'s `then`: as many counters as
+/// the damage was, all of the damage dealt at one time together (CR 615.13), or as many as it has if fewer (CR 122.1). Damage that
+/// can't be prevented is still dealt, and the counters are still removed (CR 615.12). Polukranos, Unchained, Protean Hydra, Magma
+/// Pummeler and Sekki, Seasons' Guide print it, the last two with more to do.
+pub fn remove_that_many_plus_one_counters_from_this(_: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
+    vec![Together::RemoveCounters { from: asker.source, kind: CounterKind::PlusOne, count: that_much(damage) }]
+}
+
+/// The damage the shield of the spell `item` is about has prevented (CR 615.7): each prevention the history records with the spell as
+/// the effect's source (`Event::DamagePrevented::by`; a copy of the spell is another object with its own shield, CR 707.10).
+fn prevented_by_its_source(g: &dyn Game, item: &StackItem) -> u32 {
+    let spell = item.object;
+    g.history()
+        .select(EventQuery::kind(EventMask::DAMAGE_PREVENTED).object(spell))
+        .filter_map(|r| match r.event { Event::DamagePrevented { by, amount, .. } if by == spell => Some(amount), _ => None })
+        .sum()
+}
+
+/// "Put a +0/+1 counter on that creature for each 1 damage prevented this way" (CR 615.7, 122.1, 608.2h), the effect of the delayed
+/// ability a shield's spell sets up about the creature: counted as the ability resolves, and put on at once, as one event. "That
+/// creature" is the object it was: one that has left the battlefield is a new object and gets none (CR 400.7, the counter verb).
+/// Sacred Boon and Scars of the Veteran print it.
+pub fn plus_zero_plus_one_counter_on_subject_for_each_1_prevented(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(creature) = item.subject else { return Ok(()) };
+    let prevented = prevented_by_its_source(g, item);
+    g.add_counters(creature, CounterKind::Plus0Plus1, prevented as i32);
+    Ok(())
+}
+
 /// "Prevent N of that damage" (CR 615.1, 615.10): a specific allowance for each damage event, the same whatever its amount
 /// (`PreventionAmount::Specific`). The Spheres print it with 2 (Sphere of Purity with 1), Protection of the Hekma and Heart-Shaped
 /// Herb with 1.
@@ -573,7 +626,8 @@ pub fn combat_damage_to_this(q: &dyn Query, asker: &Asker, d: &DamageEvent) -> b
 }
 
 /// "Prevent all damage that would be dealt to this creature" (CR 615.1), a `PreventionDef::applies`: damage of any kind from any
-/// source to the object the static ability is on. Rock Hydra and Anti-Venom, Horrifying Healer say what they do with it themselves.
+/// source to the object the static ability is on. Rock Hydra, Protean Hydra, Sekki, Seasons' Guide, Khârn the Betrayer and
+/// Anti-Venom, Horrifying Healer say what they do with it themselves.
 pub fn damage_to_this(_: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
     d.target == Target::Object(asker.source)
 }

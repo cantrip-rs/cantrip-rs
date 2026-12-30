@@ -1,0 +1,8 @@
+{
+  "name": "Citanul Stalwart",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Druid Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Tap an untapped artifact or creature you control: Add one mana of any color."
+}

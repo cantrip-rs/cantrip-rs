@@ -1,0 +1,42 @@
+# Shatter the Source's first mode refuses Bot2's Sol Ring, a noncreature artifact, and may target a planeswalker: Jace Beleren, at five
+# loyalty after his +2, takes six damage and is gone.
+
+[Bot1 Deck]
+Mountain
+Memnite x5
+Shatter the Source
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Sol Ring
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Battlefield.Jace Beleren.Activate(Ability: Each player draws)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 5
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shatter the Source.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4, Memnite#5)
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Target(Bot2.Battlefield.Jace Beleren)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Jace Beleren; Black Lotus

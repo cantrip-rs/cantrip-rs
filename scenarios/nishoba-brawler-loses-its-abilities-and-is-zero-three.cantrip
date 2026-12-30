@@ -1,0 +1,40 @@
+# Nishoba Brawler (*/3): Forest is one basic land type, so its power is 1 until Bot2's The Wondrous Wasp takes its abilities on turn 4. With no
+# characteristic-defining ability its power is 0 (CR 208.2a), and it is 0/3.
+
+[Bot1 Deck]
+Nishoba Brawler
+Mox Emerald
+Forest
+Forest x10
+
+[Bot2 Deck]
+The Wondrous Wasp
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nishoba Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.The Wondrous Wasp.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Nishoba Brawler)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Nishoba Brawler.Power = 0
+Bot1.Battlefield.Nishoba Brawler.Toughness = 3

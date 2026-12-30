@@ -1,0 +1,47 @@
+# Bot2 doesn't play the Mountain exiled in its turn, nor may Bot1 play it; Bot1 doesn't play its own Forest. On turns 4 and 5
+# neither may be played any more, while the newly exiled ones may.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Urabrask, Heretic Praetor
+Forest
+Island x2
+Plains
+Island x30
+
+[Bot2 Deck]
+Mountain
+Swamp
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Urabrask, Heretic Praetor.Cast
+[T3 Bot1.Main1]
+? Exile = Mountain; Forest
+! Bot2.Exile.Mountain.Play
+[T4 Bot2.Main1]
+! Bot2.Exile.Mountain.Play
+Bot2.Exile.Swamp.Play
+[T5 Bot1.Main1]
+! Bot1.Exile.Forest.Play
+Bot1.Exile.Island.Play
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Island.Tapped = false
+Exile = Mountain; Forest

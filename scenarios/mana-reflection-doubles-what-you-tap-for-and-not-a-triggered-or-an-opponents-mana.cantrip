@@ -1,0 +1,64 @@
+# Mana Reflection (CR 106.12b). Your Forest makes {G}{G}; Wild Growth's triggered mana is not doubled: {G}{G}{G}. Bot2's Island makes {U}. Ancient Ziggurat's mana
+# is doubled and both {U} keep its restriction; they cast a creature. A second Mana Reflection quadruples the Island.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Mana Reflection
+Forest
+Wild Growth
+Mana Reflection
+Coral Merfolk
+Island
+Ancient Ziggurat
+Island
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Reflection.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}{G}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+? Bot2.Mana = {U}
+[T3 Bot1.Main1]
+Bot1.Hand.Ancient Ziggurat.Play
+Bot1.Battlefield.Ancient Ziggurat.Activate(Color: Blue)
+? Bot1.Mana = {U}{U} (CreatureSpells)
+Bot1.Hand.Coral Merfolk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Reflection.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{U}{U}{U}

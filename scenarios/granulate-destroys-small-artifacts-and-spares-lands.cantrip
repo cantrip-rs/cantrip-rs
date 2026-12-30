@@ -1,0 +1,67 @@
+# Granulate: "Destroy each nonland artifact with mana value 4 or less." It destroys both players' Moxen (mana value 0) and Mox Emerald, but not
+# the Mountains and Plains, and not Savannah Lions (a creature, not an artifact). Cost {2}{R}{R} is paid by two Mountains and two Moxen (CR 202.3, 205.2b).
+
+[Bot1 Deck]
+Granulate
+Mountain
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Savannah Lions
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Granulate.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Count = 2
+Bot2.Graveyard = Mox Emerald
+Bot2.Battlefield = Plains; Savannah Lions

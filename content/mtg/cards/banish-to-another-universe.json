@@ -1,0 +1,6 @@
+{
+  "name": "Banish to Another Universe",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment",
+  "oracleText": "Affinity for historic permanents (This spell costs {1} less to cast for each artifact, legendary, and/or Saga permanent you control.)\nWhen this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield."
+}

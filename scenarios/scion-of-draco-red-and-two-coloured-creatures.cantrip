@@ -1,0 +1,54 @@
+# Scion of Draco: Bot1's red Mogg Fanatic has first strike and its green and white Watchwolf has vigilance and trample. Bot2's white Savannah Lions
+# has nothing.
+
+[Bot1 Deck]
+Scion of Draco
+Tundra
+Bayou
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mogg Fanatic
+Watchwolf
+Forest x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mogg Fanatic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Bayou.Activate(Ability: {G})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scion of Draco.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mogg Fanatic.Keywords = FirstStrike
+Bot1.Battlefield.Watchwolf.Keywords = Trample; Vigilance
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)

@@ -1,0 +1,46 @@
+# Heritage Druid with two Llanowar Elves makes three untapped Elves. Tapping all three as the cost adds {G}{G}{G}, which the pool
+# shows; the Druid and both Elves are then tapped, and no land is.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Heritage Druid
+Llanowar Elves
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Heritage Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Heritage Druid.Activate
+? Bot1.Mana = {G}{G}{G}
+
+[Expect]
+Bot1.Battlefield.Heritage Druid.Tapped = true
+Bot1.Battlefield.Llanowar Elves#1.Tapped = true
+Bot1.Battlefield.Llanowar Elves#2.Tapped = true

@@ -1,0 +1,47 @@
+# Applied Biomancy with both modes and one target gone: in response Bot2 returns its own Memnite, the first mode's target, with Unsummon;
+# the second mode still returns the Ornithopter (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox x2
+Applied Biomancy
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Ornithopter
+Unsummon
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Applied Biomancy.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Hand.Ornithopter.Colors =
+Bot2.Hand.Memnite.Colors =
+Bot1.Graveyard = Applied Biomancy

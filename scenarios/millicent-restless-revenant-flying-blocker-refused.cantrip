@@ -1,0 +1,59 @@
+# Millicent, Restless Revenant has flying (CR 702.9). Turn 5: Millicent (4/4, cast turn 3 at six mana with Spectral Sailor's Spirit affinity)
+# attacks Bot2 alone; Bot2's Memnite has no flying or reach (CR 702.9b), so it cannot block. Millicent deals 4: 20 - 4 = 16.
+
+[Bot1 Deck]
+Spectral Sailor
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Millicent, Restless Revenant
+Island
+Plains
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Millicent, Restless Revenant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Millicent, Restless Revenant > Bot2)
+! Bot2.Block(Memnite > Millicent, Restless Revenant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Millicent, Restless Revenant.Keywords = Flying

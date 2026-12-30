@@ -1,0 +1,8 @@
+{
+  "name": "Blood Burglar",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "During your turn, this creature has lifelink.(Damage dealt by this creature also causes you to gain that much life.)"
+}

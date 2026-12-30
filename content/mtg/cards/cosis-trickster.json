@@ -1,0 +1,8 @@
+{
+  "name": "Cosi's Trickster",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever an opponent shuffles their library, you may put a +1/+1 counter on this creature."
+}

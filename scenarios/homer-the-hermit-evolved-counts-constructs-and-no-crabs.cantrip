@@ -1,0 +1,59 @@
+# Homer's creature types are words of its text (CR 612.2). Artificial Evolution changes Crab to Construct on Homer, in its
+# type line too, so it counts itself and Bot1's Memnite, a Construct, and no longer Canyon Crab. Bot2's Memnite is not one
+# Bot1 controls. X is four, and Bot2 mills four.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Homer, the Hermit
+Canyon Crab
+Artificial Evolution
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Homer, the Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Homer, the Hermit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Crab)
+Bot1.Modes(Construct)
+? Bot1.Battlefield.Homer, the Hermit.Subtypes = Construct; Druid
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Canyon Crab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard.Count = 4
+Bot2.Battlefield.Memnite.Subtypes = Construct

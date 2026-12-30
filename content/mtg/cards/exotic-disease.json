@@ -1,0 +1,6 @@
+{
+  "name": "Exotic Disease",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Domain — Target player loses X life and you gain X life, where X is the number of basic land types among lands you control."
+}

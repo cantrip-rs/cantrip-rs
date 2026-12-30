@@ -1,0 +1,50 @@
+# Khans: at turn 3's upkeep the top card, a Mountain, is exiled and played that turn. The Mox Jet exiled at turn 5's is
+# not cast and can't be on turn 7. No Dragons ability: Memnite leaving triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Outpost Siege
+Memnite
+Unsummon
+Mox Sapphire
+Island
+Mountain
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Outpost Siege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Khans)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Mountain
+[T3 Bot1.Main1]
+Bot1.Exile.Mountain.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Exile.Mox Jet.Cast
+
+[Expect]
+Bot1.Battlefield.Mountain.Tapped = false

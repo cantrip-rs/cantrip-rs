@@ -1,0 +1,42 @@
+# Drana's Emissary: "At the beginning of your upkeep, each opponent loses 1 life and you gain 1 life" (CR 603.2, 119.3). In a
+# three-player game, on Bot1's upkeep on turn 4 both Bot2 and Bot3 lose exactly 1 and Bot1 gains exactly 1. Bot2's upkeep on turn 2
+# does nothing: the trigger is "your" upkeep, so Bot1's life is still 20 there.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Drana's Emissary
+Island x3
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Drana's Emissary.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+
+[T4 Bot1.Main1]
+? Bot1.Life = 21
+? Bot2.Life = 19
+? Bot3.Life = 19
+
+[Expect]
+Turn = 4
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 19
+Bot1.Battlefield = Swamp; Mox Pearl; Mox Jet; Drana's Emissary

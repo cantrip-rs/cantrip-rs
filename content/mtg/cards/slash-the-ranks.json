@@ -1,0 +1,6 @@
+{
+  "name": "Slash the Ranks",
+  "manaCost": "{3}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures and planeswalkers except for commanders."
+}

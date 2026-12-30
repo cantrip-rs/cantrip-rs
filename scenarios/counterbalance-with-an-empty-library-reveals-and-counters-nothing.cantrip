@@ -1,0 +1,26 @@
+# Counterbalance with no card in the library: nothing can be revealed, so nobody is asked and the Mox resolves (CR 701.20a).
+
+[Bot1 Deck]
+Black Lotus
+Counterbalance
+Island x5
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Counterbalance.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Ruby

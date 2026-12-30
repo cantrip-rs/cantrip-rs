@@ -1,0 +1,36 @@
+# Quinjet Technician's {R}{R} is spent only on power-up abilities (CR 106.6): it can't pay the {1} of Mind Stone's "{1}, {T}, Sacrifice
+# this artifact: Draw a card.", an ability of another kind, nor Goblin Piker's {1}{R}, a spell. Both costs it would otherwise cover.
+
+[Bot1 Deck]
+Black Lotus
+Quinjet Technician
+Goblin Piker
+Mind Stone
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Quinjet Technician.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mind Stone.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Quinjet Technician.Activate(Ability: Spend)
+! Bot1.Battlefield.Mind Stone.Activate(Ability: Draw; Mana: short)
+! Bot1.Hand.Goblin Piker.Cast(Mana: short)
+? Bot1.Mana = {R}{R} (PowerUpAbilities)
+
+[Expect]
+Bot1.Battlefield = Mind Stone; Mox Jet; Mox Sapphire; Quinjet Technician
+Bot1.Battlefield.Mind Stone.Tapped = false

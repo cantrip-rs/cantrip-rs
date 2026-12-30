@@ -22,6 +22,9 @@ pub enum ProtectionQuality {
     Snow,
     Corrupted,
     RingBearers,
+    Spells,
+    /// Permanents that were cast this turn: of the history, so the rules find it (`ops::protections_prevent`), not `protections_from`.
+    CastThisTurn,
 }
 
 /// One object's characteristics as the layer system computed them.
@@ -50,7 +53,7 @@ pub struct Chars {
     pub protection: ColorSet,
     /// Protection whose instances don't remove some Auras (CR 702.16n): Black Ward's "This effect doesn't remove this Aura",
     /// Spectra Ward's "doesn't remove Auras". Protection in every other respect (`protected_from`); only the Aura state-based
-    /// action reads what it spares (`protection_removes_aura`).
+    /// action, and for `Spares::Already` the Equipment one, reads what it spares (`protection_removes`).
     pub protection_spared: SparedProtection,
     /// Protection from colorless (CR 702.16a).
     pub protection_colorless: bool,
@@ -90,6 +93,12 @@ pub struct Chars {
     pub ring_bearer: bool,
     /// "Protection from Ring-bearers" (CR 702.16a, 701.54b): Lord of the Nazgûl gives it.
     pub protection_ring_bearers: bool,
+    /// "Protection from spells" (CR 702.16a), of any kind and color: Emrakul, the World Anew.
+    pub protection_spells: bool,
+    /// "Protection from permanents that were cast this turn" (CR 702.16a): Emrakul, the World Anew. Whether a source was is in the
+    /// turn's history, not among its characteristics, so `protected_from` doesn't answer it: what judges a source against a
+    /// protection in the rules asks `layers::cast_this_turn_barred` beside it.
+    pub protection_cast_this_turn: bool,
     /// Protection from everything (CR 702.16e): from every source, whatever it is.
     pub protection_everything: bool,
     /// Protection from objects with this name (CR 702.16a, 201.2a): "protection from the chosen card name" (Runed Halo). One
@@ -427,6 +436,8 @@ impl Chars {
         protection_corrupted: false,
         ring_bearer: false,
         protection_ring_bearers: false,
+        protection_spells: false,
+        protection_cast_this_turn: false,
         protection_everything: false,
         protection_name: None,
         hexproof_from: HexproofFrom::NONE,
@@ -492,6 +503,8 @@ impl Chars {
         self.protection_corrupted = last.protection_corrupted;
         self.ring_bearer = last.ring_bearer;
         self.protection_ring_bearers = last.protection_ring_bearers;
+        self.protection_spells = last.protection_spells;
+        self.protection_cast_this_turn = last.protection_cast_this_turn;
         self.protection_everything = last.protection_everything;
         self.protection_name = last.protection_name;
         self.hexproof_from = last.hexproof_from;
@@ -550,6 +563,8 @@ impl Chars {
             || self.protection_snow
             || self.protection_corrupted
             || self.protection_ring_bearers
+            || self.protection_spells
+            || self.protection_cast_this_turn
     }
 
     /// Whether its protection covers every source `controller` controls, whatever its characteristics: from everything (CR
@@ -581,6 +596,7 @@ impl Chars {
             || (self.protection_snow && source.supertypes.snow)
             || (self.protection_corrupted && source.corrupted)
             || (self.protection_ring_bearers && source.ring_bearer)
+            || (self.protection_spells && source.spell)
     }
 
     /// Whether its protection covers a source with these characteristics controlled by `controller` (CR 702.16a):
@@ -628,30 +644,35 @@ impl Chars {
         covers(self.protection_snow && source.supertypes.snow, Q::Snow);
         covers(self.protection_corrupted && source.corrupted, Q::Corrupted);
         covers(self.protection_ring_bearers && source.ring_bearer, Q::RingBearers);
+        covers(self.protection_spells && source.spell, Q::Spells);
         debug_assert_eq!(from.is_empty(), !self.protected_from_by(source, || mana_value, controller), "protected_from_by and the qualities agree");
         from
     }
 
-    /// Whether its protection puts the Aura `aura`, with these characteristics and controlled by `controller`, into its
-    /// owner's graveyard as a state-based action (CR 702.16c, 704.5m): `protected_from_by`, less the instances that don't
-    /// remove it (CR 702.16n) - another instance from the same quality still does.
-    pub fn protection_removes_aura(&self, aura: ObjectId, source: &Chars, mana_value: impl FnOnce() -> u32, controller: PlayerId) -> bool {
-        let (colors, types) = self.protection_spared.removing(aura);
-        self.covers(ColorSet(self.protection.0 | colors.0), TypeSet(self.protection_types.0 | types.0), source, mana_value)
+    /// Whether its protection takes the attached `attachment`, with these characteristics, controlled by `controller` and attached since
+    /// `since` says, off it as a state-based action (CR 702.16c-d, 704.5m-n): `protected_from_by`, less the instances that don't remove
+    /// it (CR 702.16n-p) - another instance from the same quality still does. Those that spare Auras spare no Equipment, and those that
+    /// spare what is already attached both, but nothing else (a Fortification).
+    pub fn protection_removes(&self, attachment: ObjectId, source: &Chars, mana_value: impl FnOnce() -> u32, controller: PlayerId, since: impl FnOnce() -> u32) -> bool {
+        let spared = &self.protection_spared;
+        let (aura, equipment) = (source.has_subtype(Subtype::Aura), source.has_subtype(Subtype::Equipment));
+        let (colors, types) = if aura { spared.removing(attachment) } else { (spared.aura_colors(), spared.types()) };
+        let already = if aura || equipment { spared.removing_since(since, controller) } else { spared.colors() };
+        self.covers(ColorSet(self.protection.0 | colors.0 | already.0), TypeSet(self.protection_types.0 | types.0), source, mana_value)
             || self.protection_players & (1 << controller.0) != 0
     }
 
-    /// Every color it has protection from (CR 702.16a), whichever Auras the instances remove.
+    /// Every color it has protection from (CR 702.16a), whatever the instances spare.
     pub fn protection_colors(&self) -> ColorSet {
         ColorSet(self.protection.0 | self.protection_spared.colors().0)
     }
 
-    /// Every card type it has protection from (CR 702.16a), whichever Auras the instances remove.
+    /// Every card type it has protection from (CR 702.16a), whatever the instances spare.
     pub fn protection_card_types(&self) -> TypeSet {
         TypeSet(self.protection_types.0 | self.protection_spared.types().0)
     }
 
-    /// Protection from `colors` and `types` that doesn't remove `spares` (CR 702.16n, layer 6): "Enchanted creature has
+    /// Protection from `colors` and `types` that doesn't remove `spares` (CR 702.16n-p, layer 6): "Enchanted creature has
     /// protection from black. This effect doesn't remove this Aura."
     pub fn protect_sparing(&mut self, colors: ColorSet, types: TypeSet, spares: Spares) {
         self.protection_spared.add(colors, types, spares);
@@ -687,6 +708,8 @@ impl Chars {
         self.protection_snow = false;
         self.protection_corrupted = false;
         self.protection_ring_bearers = false;
+        self.protection_spells = false;
+        self.protection_cast_this_turn = false;
         self.protection_everything = false;
         self.protection_name = None;
     }

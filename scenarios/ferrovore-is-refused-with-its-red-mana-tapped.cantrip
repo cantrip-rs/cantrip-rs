@@ -1,0 +1,37 @@
+# Ferrovore ({2}{R} 2/2): "{R}, Sacrifice an artifact: This creature gets +3/+0 until end of turn." Bot1 has an Ornithopter to sacrifice, but its three Mountains were all tapped to cast Ferrovore in turn 5, so there is no {R} left that turn: the activation is refused, the Ornithopter stays on the battlefield and the Ferrovore stays 2/2.
+[Bot1 Deck]
+Ornithopter
+Ferrovore
+Mountain x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Ferrovore.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ferrovore.Activate(Ability: {R}, Sacrifice an artifact; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Ferrovore.Power = 2
+Bot1.Battlefield.Ornithopter.Tapped = false

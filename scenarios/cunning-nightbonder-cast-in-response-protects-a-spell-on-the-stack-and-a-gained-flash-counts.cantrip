@@ -1,0 +1,66 @@
+# Cunning Nightbonder has flash: cast in response to Counterspell, it protects the Ashcoat Bear already on the stack (the
+# ruling). Crashing Tide ({2}{U}) has flash while its controller has a Merfolk, so it costs {1} less.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Cunning Nightbonder
+Ashcoat Bear
+Black Lotus
+Merfolk of the Pearl Trident
+Crashing Tide
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ashcoat Bear.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Ashcoat Bear)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cunning Nightbonder.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Counterspell; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashcoat Bear.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Crashing Tide.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Battlefield =
+Bot2.Graveyard.Memnite = (absent)

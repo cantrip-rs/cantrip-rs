@@ -1679,8 +1679,8 @@ pub const CREATURES_YOU_CONTROL_GET_PLUS_ONE: StaticDef =
     static_ability(Layer::PtModify, your_creatures, plus_pt::<1, 1>, "Creatures you control get +1/+1.");
 
 /// "... is a creature in addition to its other types" (CR 205.1b, 613.1d, layer 4) as a static ability's `apply`: the type is
-/// added and every other type is kept. Ensoul Artifact, March of the Machines, Opalescence, Phoenix Fleet Airship and a station
-/// card's striation print it.
+/// added and every other type is kept. Ensoul Artifact, March of the Machines, Opalescence and a station card's striation
+/// print it.
 pub fn creature_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.types = chars.types.with(CardType::Creature);
 }
@@ -1689,6 +1689,14 @@ pub fn creature_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// Lattice prints it.
 pub fn artifact_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.types = chars.types.with(CardType::Artifact);
+}
+
+/// "... is an artifact creature" (CR 205.1b, 613.1d, layer 4): both types are added, whatever an effect applied before it left of
+/// them, and every other type is kept. Living metal, Midnight Mangler, Phoenix Fleet Airship, War Balloon and Grond, the
+/// Gatebreaker print it.
+pub fn artifact_creature_too(view: &dyn LayerQuery, object: ObjectId, chars: &mut Chars) {
+    artifact_too(view, object, chars);
+    creature_too(view, object, chars);
 }
 
 /// "... is an enchantment in addition to its other types" (CR 205.1b, 613.1d, layer 4): `creature_too` for enchantment. Enchanted

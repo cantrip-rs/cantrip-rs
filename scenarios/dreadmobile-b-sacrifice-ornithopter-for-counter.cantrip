@@ -1,0 +1,47 @@
+# Dreadmobile: on turn 1 Ornithopter is sacrificed to its ability for {1} (CR 602.2, 701.21a), putting a +1/+1 counter on Dreadmobile,
+# so it is a 4/4. On turn 3 Juggernaut crews it and it attacks Bot2 for 4, so Bot2 goes from 20 to 16 (CR 510.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Dreadmobile
+Ornithopter
+Juggernaut
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Dreadmobile.Cast
+Bot1.Battlefield.Dreadmobile.Activate(Sacrifice: Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Dreadmobile.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Dreadmobile > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Dreadmobile.Tapped = true

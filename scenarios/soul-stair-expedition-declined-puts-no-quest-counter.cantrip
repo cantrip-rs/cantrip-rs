@@ -1,0 +1,28 @@
+# Soul Stair Expedition: the landfall "may" declined: no quest counter is put on the enchantment (CR 603.2, 608.2d).
+
+[Bot1 Deck]
+Mox Jet
+Soul Stair Expedition
+Ornithopter
+Ornithopter
+Island x23
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Stair Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Decline
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = (absent)

@@ -1,0 +1,35 @@
+# Suture Priest, three players: "that player" is the one whose creature entered (CR 608.2c). Bot3's Memnite costs Bot3 a life and Bot2 none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Suture Priest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Suture Priest.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 19

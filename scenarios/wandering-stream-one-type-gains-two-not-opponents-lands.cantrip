@@ -1,0 +1,37 @@
+# Wandering Stream ({2}{G}): "Domain — You gain 2 life for each basic land type among lands you control." Bot1 has only Forests, so one
+# type: Bot1 gains 2 (20 -> 22). Bot2's Mountain is not among Bot1's lands and does not count.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Wandering Stream
+Forest x10
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wandering Stream.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard = Wandering Stream
+Bot2.Battlefield = Mountain

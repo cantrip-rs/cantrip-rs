@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::crew::crew;
-use cantrip_mechanics::statics::creature_too;
+use cantrip_mechanics::statics::artifact_creature_too;
 use cantrip_oracle as oracle;
 
 /// "{1}: Put a fire counter on this Vehicle." The counter goes only on this Vehicle while it is still on the battlefield
@@ -24,7 +24,7 @@ pub static CARD: CardDef = CardDef {
     statics: &[static_ability(
         Layer::Type,
         has_three_or_more_fire_counters,
-        creature_too,
+        artifact_creature_too,
         "As long as this Vehicle has three or more fire counters on it, it's an artifact creature.",
     )],
     ..oracle::WAR_BALLOON

@@ -1,0 +1,6 @@
+{
+  "name": "Cut the Earthly Bond",
+  "manaCost": "{U}",
+  "type": "Instant — Arcane",
+  "oracleText": "Return target enchanted permanent to its owner's hand."
+}

@@ -243,6 +243,12 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::SPELLS_FROM_EXILE => ManaSpendFilterView::SpellsFromExile,
         r if r == ManaRestriction::SPELLS_FROM_YOUR_GRAVEYARD => ManaSpendFilterView::SpellsFromYourGraveyard,
         ManaRestriction::FlashbackSpellsFromGraveyards => ManaSpendFilterView::FlashbackSpellsFromGraveyards,
+        ManaRestriction::KickedSpells => ManaSpendFilterView::KickedSpells,
+        ManaRestriction::MulticoloredSpells => ManaSpendFilterView::MulticoloredSpells,
+        ManaRestriction::PowerUpAbilities => ManaSpendFilterView::PowerUpAbilities,
+        ManaRestriction::NotSpells => ManaSpendFilterView::NotSpells,
+        r if r == ManaRestriction::INSTANT_OR_SORCERY_SPELLS_OR_KICKED_SPELLS => ManaSpendFilterView::InstantOrSorcerySpellsOrKickedSpells,
+        r if r == ManaRestriction::COLORLESS_SPELLS_OR_ANY_ABILITY => ManaSpendFilterView::ColorlessSpellsOrAnyAbility,
         r if r == ManaRestriction::NOT_SPELLS_FROM_HAND => ManaSpendFilterView::NotSpellsFromHand,
         r if r == ManaRestriction::SPELLS_NOT_FROM_HAND => ManaSpendFilterView::SpellsNotFromHand,
         r if r == ManaRestriction::ABILITIES_OF_ARTIFACTS => ManaSpendFilterView::AbilitiesOfArtifacts,
@@ -1067,6 +1073,15 @@ impl<'a> Projector<'a> {
                 let text = instead.text;
                 summary.pending_effects.push(if p == self.viewer { format!("{name}: {text}") } else { format!("Their {name}'s effect: {text}") });
             }
+            // "The next time one or more creatures or planeswalkers enter this turn, they enter as copies of the chosen creature" (CR
+            // 616.1c: Mystic Reflection): about no object, named for the card that made it and the creature it copies.
+            if let EffectKind::NextEnterAsCopies { card, original } = e.kind {
+                let name = game.cards.get(card).name;
+                let copied = Some(self.game.name(original)).filter(|n| !n.is_empty()).unwrap_or("a creature with no name");
+                let whose = if p == self.viewer { name.to_string() } else { format!("Their {name}'s effect") };
+                let until = self.until_text(e.duration);
+                summary.pending_effects.push(format!("{whose}: The next time one or more creatures or planeswalkers enter{until}, they enter as copies of {copied}."));
+            }
             // "You choose which creatures block this combat and how those creatures block" (CR 509.1: Melee): about no object,
             // said beside the life total of the player who chooses, named for the card that made it; or "how those creatures
             // block" of the creatures the player's opponents control (Brutal Hordechief).
@@ -1431,6 +1446,7 @@ impl<'a> Projector<'a> {
             Duration::DuringNextTurnOf(q) => format!(" during {}'s next turn", self.names.get(q.index()).cloned().unwrap_or_default()),
             Duration::DuringControllersNextTurn(_) => " during its controller's next turn".to_string(),
             Duration::DuringItsControllersNextUntapStep => " during its controller's next untap step".to_string(),
+            Duration::DuringItsControllersNextCombatPhase => " during its controller's next combat phase".to_string(),
             Duration::UntilItsControllersNextUntapStep => " until its controller's next untap step".to_string(),
             Duration::DuringNextUntapStepOf(q) if q == self.viewer => " during your next untap step".to_string(),
             Duration::DuringNextUntapStepOf(q) => format!(" during {}'s next untap step", self.names.get(q.index()).cloned().unwrap_or_default()),
@@ -1625,6 +1641,8 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromSnow => given.protection_snow = true,
                     EffectKind::ProtectionFromCorrupted => given.protection_corrupted = true,
                     EffectKind::ProtectionFromRingBearers => given.protection_ring_bearers = true,
+                    EffectKind::ProtectionFromSpells => given.protection_spells = true,
+                    EffectKind::ProtectionFromCastThisTurn => given.protection_cast_this_turn = true,
                     EffectKind::ProtectionFromEverything => given.protection_everything = true,
                     EffectKind::ProtectionFromPlayer(p) => given.protection_players |= 1 << p.0,
                     // What was given before it is lost with the printed one (CR 613.7).
@@ -1796,6 +1814,8 @@ impl<'a> Projector<'a> {
             SpellsAllowed::InstantOrSorcery => text.push_str(", as an instant or sorcery spell"),
             SpellsAllowed::Permanent => text.push_str(", as a permanent spell"),
             SpellsAllowed::Creature => text.push_str(", as a creature spell"),
+            SpellsAllowed::Artifact => text.push_str(", as an artifact spell"),
+            SpellsAllowed::Equipment => text.push_str(", as an Equipment spell"),
             SpellsAllowed::None => text.push_str(", as a land only"),
         }
         if grant.sorcery_speed {
@@ -1827,6 +1847,9 @@ impl<'a> Projector<'a> {
         }
         if grant.less > 0 && spell {
             text.push_str(&format!(", a spell costs {{{}}} less", grant.less));
+        }
+        if grant.affinity_for_artifacts && spell {
+            text.push_str(", a spell has affinity for artifacts");
         }
         if grant.life_for_mana_value && spell {
             text.push_str(", a spell for life equal to its mana value");
@@ -2564,6 +2587,12 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     }
     if c.protection_ring_bearers {
         words.push("Ring-bearers".to_string());
+    }
+    if c.protection_spells {
+        words.push("spells".to_string());
+    }
+    if c.protection_cast_this_turn {
+        words.push("permanents that were cast this turn".to_string());
     }
     for p in 0..8u8 {
         if c.protection_players & (1 << p) != 0 {
@@ -3594,12 +3623,13 @@ mod tests {
             let you = PlayerId(0);
             let card = game.state.push_obj(Obj::new(cards.find(name).expect("the card"), you, Zone::exile(you)));
             game.state.zone_push(Zone::exile(you), card);
-            let grant = PlayGrant { more: 1, less: 2, lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+            let grant = PlayGrant { more: 1, less: 2, affinity_for_artifacts: true, lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
             game.state.permission_push(PlayPermission { what: Playable::Card(card), player: you, grant, by: Grant::new(card, AbilityRef::default()), turn: 0, timestamp: 0 });
             let mut handles = HandleSpace::new();
             let view = player_view(&game, you, &mut handles, &["Alice".into(), "Bob".into()], &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
             let seen = view.objects.iter().find(|o| o.handle == handles.handle(card)).expect("the card");
             assert_eq!(seen.play_permissions[0].text.contains("a spell costs {1} more"), said, "{name}: {}", seen.play_permissions[0].text);
+            assert_eq!(seen.play_permissions[0].text.contains("a spell has affinity for artifacts"), said, "{name}: {}", seen.play_permissions[0].text);
             assert_eq!(seen.play_permissions[0].text.contains("a spell costs {2} less"), said, "{name}: {}", seen.play_permissions[0].text);
         }
     }
@@ -3647,6 +3677,10 @@ mod tests {
         c.protection_corrupted = false;
         c.protection_ring_bearers = true;
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from Ring-bearers"));
+        c.protection_ring_bearers = false;
+        c.protection_spells = true;
+        c.protection_cast_this_turn = true;
+        assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from spells and from permanents that were cast this turn"));
     }
 
     /// The creature type chosen at cast (Celestial Reunion's behold) is shown on the spell on the stack, so the opponent can

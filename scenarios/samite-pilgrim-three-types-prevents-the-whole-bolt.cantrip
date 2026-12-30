@@ -1,0 +1,51 @@
+# Samite Pilgrim: Bot1 has Plains, Island and Mountain, three basic land types, so its shield prevents the next 3 damage and Lightning Bolt does
+# nothing to the 1/1 Pilgrim.
+
+[Bot1 Deck]
+Samite Pilgrim
+Plains
+Island
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Samite Pilgrim.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Samite Pilgrim)
+Bot2.Pass
+Bot1.Battlefield.Samite Pilgrim.Activate(Bot1.Battlefield.Samite Pilgrim)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Island; Mountain; Samite Pilgrim
+Bot2.Graveyard = Lightning Bolt

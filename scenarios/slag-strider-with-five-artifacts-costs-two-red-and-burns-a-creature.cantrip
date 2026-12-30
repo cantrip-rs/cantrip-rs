@@ -1,0 +1,62 @@
+# With three artifacts Slag Strider costs {2}{R}{R}, one more than the three Gleemox make; with five it costs {R}{R}. Its ability wants {1} and an
+# artifact: with no mana it can't be activated though artifacts are there, and Savannah Lions is refused as the sacrifice. The 1 damage kills Bot2's
+# Savannah Lions.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Savannah Lions
+Slag Strider
+Plains
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Slag Strider.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Slag Strider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T1 Bot1.Main2]
+! Bot1.Battlefield.Slag Strider.Activate(Bot2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Slag Strider.Activate(Bot2.Battlefield.Savannah Lions)
+! Bot1.Choose(Savannah Lions)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Savannah Lions; Black Lotus
+Bot1.Battlefield.Slag Strider.Power = 3
+Bot1.Battlefield.Slag Strider.Toughness = 3

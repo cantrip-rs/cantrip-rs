@@ -1,0 +1,6 @@
+{
+  "name": "Extinguish the Light",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature or planeswalker. If its mana value was 3 or less, you gain 3 life."
+}

@@ -1,0 +1,49 @@
+# Terashi's Verdict ({1}{W}): two mana with no white is refused on turn 4. On turn 6, with white, Bot2's Ornithopter,
+# which is not attacking, is refused, and Memnite, which attacks Bot1's Jace Beleren, is destroyed: a creature
+# attacking a planeswalker is an attacking creature (CR 508.1b).
+
+[Bot1 Deck]
+Terashi's Verdict
+Mox Sapphire
+Mox Jet
+Jace Beleren
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Terashi's Verdict.Cast(Bot2.Battlefield.Memnite; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Jace Beleren)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Terashi's Verdict.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Terashi's Verdict.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter

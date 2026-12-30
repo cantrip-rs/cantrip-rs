@@ -1,0 +1,42 @@
+# Feudkiller's Verdict costs six. On turn 9 Bot1 has only five lands (two Plains, three Islands), so the cast is refused and Bot1 stays at 20
+# with no Giant Warrior token.
+
+[Bot1 Deck]
+Plains x2
+Feudkiller's Verdict
+Island x4
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+! Bot1.Hand.Feudkiller's Verdict.Cast(Mana: short)
+? Bot1.Life = 20
+
+[Expect]
+Turn = 9
+Bot1.Life = 20
+Bot2.Life = 20

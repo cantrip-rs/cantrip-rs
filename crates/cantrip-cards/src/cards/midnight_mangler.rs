@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{crew::crew, statics::creature_too};
+use cantrip_mechanics::{crew::crew, statics::artifact_creature_too};
 use cantrip_oracle as oracle;
 
 /// "During turns other than yours" (CR 604.1): this Vehicle, while the player whose turn it is is not its controller.
@@ -12,7 +12,7 @@ pub static CARD: CardDef = CardDef {
     statics: &[static_ability(
         Layer::Type,
         itself_during_turns_other_than_yours,
-        creature_too,
+        artifact_creature_too,
         "During turns other than yours, this Vehicle is an artifact creature.",
     )],
     ..oracle::MIDNIGHT_MANGLER

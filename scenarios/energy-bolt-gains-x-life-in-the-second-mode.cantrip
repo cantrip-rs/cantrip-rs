@@ -1,0 +1,38 @@
+# Energy Bolt cast with X = 1 ({1}{R}{W}, three lands on turn 5) and the second mode, "target player gains X life", aimed at Bot1
+# itself: Bot1 goes 20 -> 21. Bot2 is not touched and stays at 20.
+
+[Bot1 Deck]
+Mountain
+Plains
+Island x4
+Energy Bolt
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Energy Bolt.Cast(X: 1)
+Bot1.Modes(Target player gains X life.)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 21
+Bot2.Life = 20

@@ -1,0 +1,62 @@
+# Aether Helix {3}{G}{U}: Bot1's Grizzly Bears trades with Bot2's Bears on turn 6, so a creature card that is not an artifact is in Bot1's graveyard; Helix returns it on turn 9 (CR 404.1, 608.2b).
+[Bot1 Deck]
+Island
+Forest
+Grizzly Bears
+Aether Helix
+Island
+Island
+Forest
+Island x16
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Grizzly Bears > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Graveyard.Count = 1
+Bot1.Hand.Aether Helix.Cast
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Graveyard = Aether Helix
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Count = 1
+Bot1.Hand.Grizzly Bears.Colors = Green

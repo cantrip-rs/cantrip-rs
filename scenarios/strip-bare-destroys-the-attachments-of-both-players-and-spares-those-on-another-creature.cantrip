@@ -1,0 +1,52 @@
+# Strip Bare: "Destroy all Auras and Equipment attached to target creature." The target may be your own creature, and
+# it does not matter who controls what is attached: Bot1's Bone Saw and Bot2's Pacifism both leave Bot1's Memnite.
+# Bot2's Holy Strength is on Bot2's Memnite, not on the target, and stays (CR 301.5, 303.4).
+
+[Bot1 Deck]
+Memnite
+Bone Saw
+Mox Pearl
+Strip Bare
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Mox Ruby
+Pacifism
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Bone Saw.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Bone Saw.Activate(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Memnite)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Strip Bare.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Strip Bare; Bone Saw
+Bot2.Graveyard = Pacifism
+Bot2.Battlefield = Mox Pearl; Mox Jet; Memnite; Holy Strength

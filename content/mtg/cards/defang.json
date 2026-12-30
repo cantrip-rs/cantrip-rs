@@ -1,0 +1,6 @@
+{
+  "name": "Defang",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nPrevent all damage that would be dealt by enchanted creature."
+}

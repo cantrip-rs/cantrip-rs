@@ -1,0 +1,8 @@
+{
+  "name": "Magma Pummeler",
+  "manaCost": "{X}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with X +1/+1 counters on it.\nIf damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from it. When one or more counters are removed from this creature this way, it deals that much damage to any target."
+}

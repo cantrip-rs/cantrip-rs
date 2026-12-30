@@ -1,0 +1,36 @@
+# Reckless Reveler: "{R}, Sacrifice this creature: Destroy target artifact." Bot1 casts the Reveler on turn 1 with the Mountain's R and
+# Mox Pearl's W; the Mountain is then tapped. Mox Sapphire's blue is the only mana left, the right amount for {R} but the wrong
+# colour, so the activation against Bot1's own Mox Pearl (a legal artifact target) is refused, and the pool keeps the blue mana.
+# CR 602.2.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Reckless Reveler
+Mountain x16
+
+[Bot2 Deck]
+Mox Emerald
+Forest x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Reckless Reveler.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Reckless Reveler.Activate(Bot1.Battlefield.Mox Pearl; Mana: short)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Reckless Reveler.Power = 2
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Mox Pearl.Tapped = true

@@ -1,0 +1,60 @@
+# Strip Bare: "Destroy all Auras and Equipment attached to target creature." Bot2's Savannah Lions carries Holy Strength (Aura) and Bonesplitter
+# (Equipment). Bot1's Strip Bare on turn 3 is refused on Bot2's Plains (not a creature), then destroys both and the Lions stays. CR 301.5a, 303.4.
+
+[Bot1 Deck]
+Strip Bare
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Savannah Lions
+Holy Strength
+Bonesplitter
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Strip Bare.Cast(Bot2.Battlefield.Plains)
+Bot1.Hand.Strip Bare.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot2.Battlefield = Savannah Lions; Plains
+Bot2.Battlefield.Savannah Lions.Power = 2

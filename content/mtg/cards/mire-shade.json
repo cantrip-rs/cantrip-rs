@@ -1,0 +1,8 @@
+{
+  "name": "Mire Shade",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Shade",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}, Sacrifice a Swamp: Put a +1/+1 counter on this creature. Activate only as a sorcery."
+}

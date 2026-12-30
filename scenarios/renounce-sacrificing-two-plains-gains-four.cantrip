@@ -1,0 +1,29 @@
+# Renounce: "any number" is the permanents chosen, sacrificed together, and "2 life for each" is two per permanent really sacrificed.
+# Bot1 sacrifices both Plains it controls (its only permanents) and gains 4, 20 to 24; Bot2 is not touched.
+
+[Bot1 Deck]
+Plains
+Plains
+Renounce
+Island x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Renounce.Cast
+Bot1.Choose(Plains; Plains)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Graveyard = Renounce; Plains; Plains

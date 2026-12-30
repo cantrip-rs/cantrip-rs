@@ -1,0 +1,40 @@
+# Springmantle Cleric (CR 614.1c): it enters with a +1/+1 counter for each color of mana spent to cast it. Black Lotus (blue UUU), a Forest (G) and a
+# Plains (W) pay {4}{G} on turn 3: three colors, so three counters and a 5/6.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Springmantle Cleric
+Plains
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Springmantle Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Springmantle Cleric.Power = 5
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Springmantle Cleric.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Springmantle Cleric.Power = 5
+Bot1.Battlefield.Springmantle Cleric.Toughness = 6

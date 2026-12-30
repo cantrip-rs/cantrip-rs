@@ -1,0 +1,49 @@
+# Mizzium Tank (3/2 trample, Crew 1; "Whenever you cast a noncreature spell, this Vehicle becomes an artifact creature and gets +1/+1 until
+# end of turn"): the Tank is cast on turn 1 with Black Lotus (red) and Moxes. On turn 3 Bot1 casts Mox Pearl, a noncreature spell, with no
+# creature to crew. The trigger makes the Tank a 4/3 artifact creature, and it attacks Bot2 unblocked: Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mizzium Tank
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mizzium Tank.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.BeginCombat]
+Bot1.Attack(Mizzium Tank > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Mizzium Tank.Types = Artifact; Creature

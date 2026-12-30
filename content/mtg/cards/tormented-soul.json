@@ -1,0 +1,11 @@
+{
+  "name": "Tormented Soul",
+  "manaCost": "{B}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature can't block and can't be blocked.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}

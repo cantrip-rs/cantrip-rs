@@ -1,0 +1,53 @@
+# With five artifacts Reality Heist costs {U}{U}: refused with one blue source among the four that make mana, then paid by Mox Sapphire
+# and the Island. Of the top seven cards three are artifacts: taking all three is refused, and so is a card that is no artifact. The two taken
+# are revealed and nothing else is; the other five go to the bottom, so the eighth card is on top.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Island
+Reality Heist
+Memnite
+Welding Jar
+Su-Chi
+Island
+Forest
+Plains
+Swamp
+Triskelion
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Reality Heist.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reality Heist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Memnite; Welding Jar; Su-Chi; Island; Forest; Plains; Swamp
+! Bot1.Arrange(Memnite; Welding Jar; Su-Chi | Island; Forest; Plains; Swamp)
+! Bot1.Arrange(Memnite; Island | Welding Jar; Su-Chi; Forest; Plains; Swamp)
+Bot1.Arrange(Memnite; Welding Jar | Su-Chi; Island; Forest; Plains; Swamp)
+? Bot1.Revealed = Memnite; Welding Jar
+
+[Expect]
+Turn = 1
+Bot1.Hand = Memnite; Welding Jar
+Bot1.Library.Top = Triskelion
+Bot1.Library.Count = 16
+Bot1.Graveyard = Reality Heist

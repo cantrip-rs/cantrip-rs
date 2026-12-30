@@ -1,0 +1,14 @@
+{
+  "name": "Kasla, the Broken Halo",
+  "manaCost": "{3}{U}{R}{W}",
+  "type": "Legendary Creature — Angel Ally",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFlying, vigilance, haste\nWhenever you cast another spell that has convoke, scry 2, then draw a card.",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Haste"
+  ],
+  "convoke": true
+}

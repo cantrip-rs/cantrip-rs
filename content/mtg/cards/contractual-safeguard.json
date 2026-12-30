@@ -1,0 +1,6 @@
+{
+  "name": "Contractual Safeguard",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Addendum — If you cast this spell during your main phase, put a shield counter on a creature you control. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)\nChoose a kind of counter on a creature you control. Put a counter of that kind on each other creature you control."
+}

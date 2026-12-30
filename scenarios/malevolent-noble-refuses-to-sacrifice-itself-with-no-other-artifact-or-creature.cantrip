@@ -1,0 +1,35 @@
+# Malevolent Noble (CR 118.3): with only a Swamp and the Noble on the battlefield, the sacrifice has nothing it may choose (not itself, which is
+# no artifact, and not a land). The ability is refused with four mana in the pool, so not for want of mana; the Noble stays a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Malevolent Noble
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Malevolent Noble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}{B}
+! Bot1.Battlefield.Malevolent Noble.Activate(Cost: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Malevolent Noble.Power = 2
+Bot1.Battlefield.Malevolent Noble.Toughness = 2
+Bot1.Battlefield.Malevolent Noble.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Count = 2

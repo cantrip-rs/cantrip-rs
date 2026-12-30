@@ -1,0 +1,6 @@
+{
+  "name": "Flowstone Slide",
+  "manaCost": "{X}{2}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "All creatures get +X/-X until end of turn."
+}

@@ -1,0 +1,45 @@
+# Bot1's Thought Scour mills Bot2 two cards: Forest, and Darksteel Colossus, which is revealed and shuffled into the library instead.
+# Replacing where it goes doesn't stop it from being milled (the owner's ruling, 2026-12-29), so Bot1's Glowing One triggers once:
+# for the Colossus, and not for the land.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Glowing One
+Thought Scour
+Island x20
+
+[Bot2 Deck]
+Island x7
+Darksteel Colossus
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glowing One.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Forest
+? Bot2.Library.Count = 11
+? Bot1.Life = 20
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 21
+Bot2.Life = 20

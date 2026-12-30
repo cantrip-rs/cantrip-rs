@@ -1,0 +1,8 @@
+{
+  "name": "Dwarven Bloodboiler",
+  "manaCost": "{R}{R}{R}",
+  "type": "Creature — Dwarf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn."
+}

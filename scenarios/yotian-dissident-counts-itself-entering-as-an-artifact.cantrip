@@ -1,0 +1,39 @@
+# Yotian Dissident (CR 603.6a): "an artifact you control enters" says nothing about another artifact. With Mycosynth Lattice out the Dissident
+# is an artifact as it enters, so it triggers on itself and gets the counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mycosynth Lattice
+Yotian Dissident
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mycosynth Lattice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yotian Dissident.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Yotian Dissident.Power = 2
+Bot1.Battlefield.Yotian Dissident.Toughness = 2
+Bot1.Battlefield.Yotian Dissident.Counters.PlusOnePlusOne = 1

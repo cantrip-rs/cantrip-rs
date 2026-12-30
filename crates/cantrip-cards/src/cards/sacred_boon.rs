@@ -14,27 +14,10 @@ fn shield_then_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
-/// "Put a +0/+1 counter on that creature for each 1 damage prevented this way" (CR 615.7, 122.1, 608.2h): the damage this
-/// spell's shield prevented, counted as the delayed ability resolves - each prevention the history records with the spell as
-/// the effect's source (`Event::DamagePrevented::by`; a copy of the spell is another object with its own shield, CR 707.10) -
-/// put on at once, as one event. "That creature" is the object it was: one that has left the battlefield is a new object and
-/// gets none (CR 400.7, the counter verb).
-fn counters_for_damage_prevented(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(creature) = item.subject else { return Ok(()) };
-    let spell = item.object;
-    let prevented: u32 = g
-        .history()
-        .select(EventQuery::kind(EventMask::DAMAGE_PREVENTED).object(spell))
-        .filter_map(|r| match r.event { Event::DamagePrevented { by, amount, .. } if by == spell => Some(amount), _ => None })
-        .sum();
-    g.add_counters(creature, CounterKind::Plus0Plus1, prevented as i32);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     spell: spell(&[targets::CREATURE], shield_then_counters),
     delayed: &[delayed_trigger(
-        counters_for_damage_prevented,
+        prevention::plus_zero_plus_one_counter_on_subject_for_each_1_prevented,
         "At the beginning of the next end step, put a +0/+1 counter on that creature for each 1 damage prevented this way.",
     )],
     granted_preventions: &[prevention::ANY_DAMAGE.text("Prevent the next 3 damage that would be dealt to target creature this turn.")],

@@ -1,0 +1,62 @@
+# Greensleeves, Maro-Sorcerer: its power and toughness are each the number of lands its controller controls (CR 613.4a, 604.3),
+# and its landfall makes a 3/3 green Badger for each land Bot1 controls entering (CR 603.2). Turn 1: Forest, then Black Lotus,
+# Mox Ruby and Mox Emerald pay {3}{G}{G}: Greensleeves is 1/1. Turn 2: Bot2's Mountain enters, which is not a land you control,
+# so it stays 1/1 and makes no Badger. Turn 3: Bot1's second Forest makes it 2/2 and a Badger token 3/3 green (CR 111.4).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Mox Emerald
+Greensleeves, Maro-Sorcerer
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Greensleeves, Maro-Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Power = 1
+? Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Power = 1
+? Bot1.Battlefield.Badger Token = (absent)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Power = 2
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Power = 2
+Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Toughness = 2
+Bot1.Battlefield.Badger Token.Power = 3
+Bot1.Battlefield.Badger Token.Toughness = 3
+Bot1.Battlefield.Badger Token.Colors = Green
+Bot1.Battlefield.Badger Token.Subtypes = Badger
+Bot1.Battlefield.Badger Token.Token = true
+Bot2.Life = 20
+Bot1.Battlefield.Badger Token#2 = (absent)

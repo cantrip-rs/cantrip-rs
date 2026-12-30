@@ -1,0 +1,51 @@
+# Memnite with Bone Saw, Ornithopter with Paradise Mantle and Nahiri, Forged in Fury with nothing attack: two equipped creatures, so two
+# cards are exiled. Every source of mana is used, and Grafted Wargear, an Equipment card, is cast all the same, without paying its mana
+# cost; Shock is not free.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Bone Saw
+Paradise Mantle
+Memnite
+Ornithopter
+Nahiri, Forged in Fury
+Mountain
+Grafted Wargear
+Shock
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Bone Saw.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Nahiri, Forged in Fury.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Bone Saw.Activate(Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Paradise Mantle.Activate(Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2; Nahiri, Forged in Fury > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+? Exile = Grafted Wargear; Shock
+! Bot1.Exile.Shock.Cast(Bot2; Mana: short)
+Bot1.Exile.Grafted Wargear.Cast(Ability: without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grafted Wargear.Tapped = false
+Exile = Shock
