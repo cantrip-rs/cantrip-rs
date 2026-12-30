@@ -1,0 +1,60 @@
+# Deathleaper, Terror Weapon as Bot1's commander, cast on turn 3: it and the Raging Goblin cast that turn have double strike, the Memnite
+# from turn 1 has not. With haste both attack at once for 3 and 1 twice, the Memnite for 1. On turn 4 nothing has it.
+
+[Format]
+Commander
+
+[Variant]
+Bot2: hand 1; maximum 20
+
+[Bot1 Commander]
+Deathleaper, Terror Weapon
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Raging Goblin
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Command.Deathleaper, Terror Weapon.Cast
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deathleaper, Terror Weapon.Keywords = DoubleStrike; Flash; Haste
+? Bot1.Battlefield.Raging Goblin.Keywords = DoubleStrike; Haste
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Deathleaper, Terror Weapon > Bot2; Raging Goblin > Bot2; Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 32
+[T4 Bot2.Upkeep]
+? Turn = 4
+? Bot1.Battlefield.Deathleaper, Terror Weapon.Keywords = Flash; Haste
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Deathleaper, Terror Weapon.Keywords = Flash; Haste
+Bot1.Battlefield.Raging Goblin.Keywords = Haste

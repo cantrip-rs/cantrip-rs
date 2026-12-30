@@ -1,0 +1,12 @@
+{
+  "name": "Deathleaper, Terror Weapon",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Creature — Tyranid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nHaste\nFlesh Hooks — Creatures you control that entered this turn have double strike.",
+  "keywords": [
+    "Flash",
+    "Haste"
+  ]
+}

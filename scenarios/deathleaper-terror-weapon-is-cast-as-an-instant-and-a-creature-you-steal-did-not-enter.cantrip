@@ -1,0 +1,54 @@
+# Deathleaper, Terror Weapon is cast with flash in Bot2's turn: Bot2's Memnite that entered that turn is not Bot1's creature and has no
+# double strike. On turn 3 Bot1 takes the Memnite: it entered the turn before, so it has none either.
+
+[Variant]
+Bot1: hand 9; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Deck]
+Gleemox x7
+Deathleaper, Terror Weapon
+Act of Treason
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Deathleaper, Terror Weapon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deathleaper, Terror Weapon.Keywords = DoubleStrike; Flash; Haste
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot1.Battlefield.Deathleaper, Terror Weapon.Keywords = Flash; Haste
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Battlefield.Deathleaper, Terror Weapon.Keywords = Flash; Haste
