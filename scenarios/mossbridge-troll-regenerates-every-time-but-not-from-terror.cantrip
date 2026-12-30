@@ -1,0 +1,49 @@
+# Mossbridge Troll's static ability replaces every destruction (CR 701.19b): two Murders in one turn each leave it tapped on the battlefield.
+# Terror says the creature can't be regenerated (CR 701.19c), so Terror destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mossbridge Troll
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Murder
+Murder
+Terror
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mossbridge Troll.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Mossbridge Troll)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mossbridge Troll.Tapped = true
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Mossbridge Troll)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mossbridge Troll.Tapped = true
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Mossbridge Troll)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Mossbridge Troll = (absent)
