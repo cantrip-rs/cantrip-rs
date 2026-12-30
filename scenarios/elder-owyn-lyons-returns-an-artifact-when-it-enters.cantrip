@@ -1,0 +1,44 @@
+# On turn 3 Bot1 sacrifices Black Lotus for three blue mana and, with Plains, casts Elder Owyn Lyons ({2}{W}{U}). Its enters trigger returns
+# the Lotus from the graveyard to hand: with two Islands and the Plains there, four cards.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Sol Ring
+Elder Owyn Lyons
+Black Lotus
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elder Owyn Lyons.Cast
+? Bot1.Graveyard = Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 4
