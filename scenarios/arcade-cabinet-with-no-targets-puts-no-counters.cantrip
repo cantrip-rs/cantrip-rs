@@ -1,0 +1,44 @@
+# Arcade Cabinet's "up to four target creatures" allows zero targets (Oracle "up to", CR 601.2c). Bot1 casts a Memnite on turn 1, then pays
+# for the Cabinet with Black Lotus and Mox Pearl on turn 3 and chooses no targets. The Memnite stays a 1/1 with no +1/+1 counter.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Pearl
+Arcade Cabinet
+Plains x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcade Cabinet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Arcade Cabinet.Counters.PlusOnePlusOne = (absent)
