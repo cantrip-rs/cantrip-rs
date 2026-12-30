@@ -1,0 +1,45 @@
+# "You can't choose an untapped creature as this spell's target as you cast it" (CR 601.2c): Bot2 attacks with two Memnites on turn 4. On
+# turn 5 their untapped Ornithopter is refused, and Bot1 takes one of the tapped Memnites, which stays tapped.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Enthralling Hold
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+! Bot1.Hand.Enthralling Hold.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Enthralling Hold.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Enthralling Hold.AttachedTo = Memnite
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
