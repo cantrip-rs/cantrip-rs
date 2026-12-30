@@ -1,0 +1,61 @@
+# Bruse Tarl, Boorish Herder: "Whenever Bruse Tarl enters or attacks, target creature you control gains double strike and lifelink until
+# end of turn." Bot1 casts Memnite on turn 1 and Bruse Tarl on turn 3. On turn 5 Bruse Tarl and Memnite attack Bot2 (no blockers). The
+# attack trigger targets Memnite, so Memnite deals 1 twice (2 total, gaining 2 life) and Bruse Tarl deals 3: Bot2 goes from 20 to 15,
+# Bot1 from 20 to 22.
+
+[Bot1 Deck]
+Mountain
+Plains
+Mox Pearl
+Mox Jet
+Memnite
+Bruse Tarl, Boorish Herder
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruse Tarl, Boorish Herder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bruse Tarl, Boorish Herder > Bot2; Memnite > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 22
