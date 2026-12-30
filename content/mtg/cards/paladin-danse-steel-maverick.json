@@ -1,0 +1,12 @@
+{
+  "name": "Paladin Danse, Steel Maverick",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Artifact Creature — Synth Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance, lifelink\nExile Paladin Danse: Each creature you control that's an artifact or Human gains indestructible until end of turn.",
+  "keywords": [
+    "Vigilance",
+    "Lifelink"
+  ]
+}
