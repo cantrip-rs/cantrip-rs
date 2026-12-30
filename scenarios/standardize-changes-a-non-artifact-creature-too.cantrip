@@ -1,0 +1,44 @@
+# Standardize makes every creature the chosen type, not only artifact creatures: Bot1's Savannah Lions (a white Cat, not an artifact)
+# becomes an Elf until end of turn and is a Cat again on the next turn (CR 205.3m, 608.2d, 611.2a). A Creature-as-Artifact filter would leave it a Cat.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Standardize
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Standardize.Cast
+! Bot1.Modes(Wall)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Subtypes = Elf
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.Subtypes = Cat
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Subtypes = Cat

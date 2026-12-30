@@ -1,0 +1,6 @@
+{
+  "name": "Standardize",
+  "manaCost": "{U}{U}",
+  "type": "Instant",
+  "oracleText": "Choose a creature type other than Wall. Each creature becomes that type until end of turn."
+}

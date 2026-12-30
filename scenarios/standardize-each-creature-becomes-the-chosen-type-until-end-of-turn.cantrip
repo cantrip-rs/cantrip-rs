@@ -1,0 +1,39 @@
+# Standardize asks a creature type other than Wall as it resolves (Wall refused, Elf allowed); Bot1's and Bot2's Memnite both
+# become Elves until end of turn and are Constructs again on the next turn (CR 608.2d, 611.2a, 205.3m).
+
+[Bot1 Deck]
+Island
+Memnite
+Standardize
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Standardize.Cast
+! Bot1.Modes(Wall)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Subtypes = Elf
+? Bot2.Battlefield.Memnite.Subtypes = Elf
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Subtypes = Construct
+? Bot2.Battlefield.Memnite.Subtypes = Construct
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Construct
+Bot2.Battlefield.Memnite.Subtypes = Construct
