@@ -1,0 +1,6 @@
+{
+  "name": "Leadership Vacuum",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Target player returns each commander they control from the battlefield to the command zone.\nDraw a card."
+}
