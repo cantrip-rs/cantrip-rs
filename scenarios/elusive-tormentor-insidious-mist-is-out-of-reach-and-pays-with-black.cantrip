@@ -1,0 +1,107 @@
+# Elusive Tormentor needs {1} beside the card it discards. Insidious Mist, 0/1, cannot be the target of Bot2's Shock (hexproof),
+# cannot block, survives Day of Judgment (indestructible) and cannot be blocked. On turn 5 four red do not pay {2}{B} for the
+# unblocked Mist, and it stays, nor do {R}{B} on turn 7. On turn 9, paid with {R}{R}{B}, it is the 4/4 Tormentor again before
+# damage and deals 4.
+
+[Variant]
+Bot2: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Elusive Tormentor
+Swamp x2
+Swamp x25
+
+[Bot2 Deck]
+Gleemox x5
+Shock
+Day of Judgment
+Memnite x2
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Elusive Tormentor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Elusive Tormentor.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Elusive Tormentor.Activate
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Insidious Mist.Power = 0
+? Bot1.Battlefield.Insidious Mist.Toughness = 1
+[T4 Bot2.Main1]
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Insidious Mist)
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Insidious Mist > Memnite)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Day of Judgment.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Day of Judgment; Memnite
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Insidious Mist > Bot2)
+! Bot2.Block(Memnite > Insidious Mist)
+[T5 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Insidious Mist.Power = 0
+? Bot2.Life = 20
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Insidious Mist > Bot2)
+? Stack.Count = 0
+[T7 Bot1.DeclareBlockers]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Insidious Mist > Bot2)
+[T9 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.PayCost
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elusive Tormentor.Power = 4
+Bot2.Life = 16
