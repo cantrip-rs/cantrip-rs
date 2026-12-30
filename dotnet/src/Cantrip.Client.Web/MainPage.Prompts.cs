@@ -1693,9 +1693,6 @@ public sealed partial class MainPage
     /// <summary>Keep the opening hand or take a mulligan (CR 103.5); the hand itself is in the hand row below.</summary>
     private void FillMulligan(GameClient client, MulliganPromptMessage prompt)
     {
-        int hand = client.Zone(ZoneKindView.Hand, client.Seat).Count;
-        int bottom = Math.Max(0, hand - prompt.Keeps);
-
         Prompt(
             prompt.Mulligans switch
             {
@@ -1703,9 +1700,7 @@ public sealed partial class MainPage
                 1 => "Your hand after a mulligan",
                 _ => $"Your hand after {prompt.Mulligans} mulligans",
             },
-            bottom == 0
-                ? "Keep it, or shuffle it away for a new hand"
-                : $"Keeping it puts {(bottom == 1 ? "a card" : $"{bottom} cards")} of your choice on the bottom of your library");
+            "Keep it, or shuffle it away for a new hand");
 
         AddButton($"Keep {prompt.Keeps}", () => Send(client, new MayChosenAnswer { Accept = false }), primary: true);
         AddButton("Mulligan", () => Send(client, new MayChosenAnswer { Accept = true }));

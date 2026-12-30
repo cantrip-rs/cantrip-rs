@@ -2073,8 +2073,8 @@ public sealed class ChooseStartingPlayerPromptMessage : PromptPayload
 
 /// <summary>
 /// This client keeps its hand or takes a mulligan (CR 103.5). Answered with a <see cref="MayChosenAnswer"/>: accepting
-/// takes the mulligan. Keeping with mulligans taken is followed by a <see cref="ChooseCardsPromptMessage"/> for
-/// <see cref="CardChoicePurposeView.PutOnBottom"/>.
+/// takes the mulligan. Once the new hand is drawn, the cards the mulligan puts on the bottom are asked with a
+/// <see cref="ChooseCardsPromptMessage"/> for <see cref="CardChoicePurposeView.PutOnBottom"/>, before this is asked again.
 /// </summary>
 [MessagePackObject]
 public sealed class MulliganPromptMessage : PromptPayload
@@ -2086,7 +2086,7 @@ public sealed class MulliganPromptMessage : PromptPayload
     [Key(1)]
     public int Mulligans { get; set; }
 
-    /// <summary>How many cards keeping this hand keeps, once the mulligans' cards are put on the bottom.</summary>
+    /// <summary>How many cards keeping this hand keeps: the hand as it is, a mulligan's cards being on the bottom already.</summary>
     [Key(2)]
     public int Keeps { get; set; }
 

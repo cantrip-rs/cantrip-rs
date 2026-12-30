@@ -831,7 +831,8 @@ pub enum RequestKind {
     DeclareBlockers { eligible: Vec<ObjectId>, attackers: Vec<ObjectId>, allowed: Vec<(ObjectId, ObjectId)>, requirements: BlockRequirements },
     /// Discard down to maximum hand size (CR 514.1).
     DiscardToHandSize { count: u32, hand: Vec<ObjectId> },
-    /// Keep the opening hand or take a mulligan (CR 103.5).
+    /// Keep the opening hand or take a mulligan (CR 103.5), `mulligans` taken so far: what they put on the bottom has left the
+    /// hand already.
     Mulligan { mulligans: u8 },
     /// Who takes the first turn (CR 103.1).
     ChooseStartingPlayer { candidates: Vec<PlayerId> },

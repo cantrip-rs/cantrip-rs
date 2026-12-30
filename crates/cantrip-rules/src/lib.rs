@@ -636,7 +636,7 @@ pub use advice::{activation_alternative, activation_costs, cast_face_of, cast_to
 pub use permissions::{exile_cast_texts, permission_taken};
 pub use special::{mana_special_action, own_special_actions, own_special_action_cost, OwnSpecialAction, revealed_companion, special_action_costs};
 pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, first_choices, attack_targets};
-pub use turn::{counted_mulligans, eligible_companions};
+pub use turn::eligible_companions;
 pub use layers::{ApplyContract, apply_contract_check, chars, control_order, live, summoning_sick};
 
 /// The text a run reads where it is not the resolving ability's (`Game::effect_words`): its source, its words, and the number

@@ -945,9 +945,9 @@ impl Session {
             (RequestKind::Mulligan { mulligans }, Answer::Yes) => {
                 self.told.push(Proto::Mulligan { player: request.player, count: i32::from(*mulligans) + 1 });
             }
-            (RequestKind::Mulligan { mulligans }, _) => {
-                let size = i32::from(self.game.state.player(request.player).starting_hand_size);
-                self.told.push(Proto::Kept { player: request.player, cards: size - i32::from(counted_mulligans(&self.game.state, *mulligans)) });
+            (RequestKind::Mulligan { .. }, _) => {
+                // The hand as it was kept: the game may have gone on past it since.
+                self.told.push(Proto::Kept { player: request.player, cards: before.state.zone(Zone::hand(request.player)).len() as i32 });
             }
             _ => {}
         }

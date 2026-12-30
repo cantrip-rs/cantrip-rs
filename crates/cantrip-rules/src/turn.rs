@@ -523,13 +523,13 @@ fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
     }
 }
 
-/// The start of the game (CR 103): who goes first, the opening hands, mulligans.
 /// The mulligans of `taken` that count (CR 103.5c): in a multiplayer game the first is free, putting no card on the
-/// bottom and not counting toward the number a player may take. That is the number of cards put on the bottom on keeping.
-pub fn counted_mulligans(s: &GameState, taken: u8) -> u8 {
+/// bottom and not counting toward the number a player may take. That is how many cards the last of them put on the bottom.
+fn counted_mulligans(s: &GameState, taken: u8) -> u8 {
     if s.players.len() >= 3 { taken.saturating_sub(1) } else { taken }
 }
 
+/// The start of the game (CR 103): who goes first, the opening hands, mulligans.
 pub fn opening(cx: &mut Cx) -> R<Flow> {
     // A scenario's fixed deal has dealt and kept the hands already, and goes straight to the opening-hand actions.
     let dealt = cx.s().seats().all(|p| cx.s().player(p).kept);
@@ -557,8 +557,8 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
 
-    // The London mulligan (CR 103.5): undecided players decide in turn order, those who mulligan redraw together,
-    // and the round repeats.
+    // The London mulligan (CR 103.5): undecided players declare in turn order, then those who mulligan do so together, and
+    // the round repeats.
     loop {
         // A player who has left decides nothing (CR 800.4a).
         let undecided: Vec<PlayerId> = order.iter().copied().filter(|&p| !cx.s().player(p).kept && !cx.s().player(p).lost).collect();
@@ -567,41 +567,22 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
         let mut redraw = Vec::new();
         for p in undecided {
-            let mulligans = cx.s().player(p).mulligans;
-            // As many counted mulligans as the starting hand size and the player keeps: another would leave an opening
-            // hand of zero cards (CR 103.5; `docs/rules-exceptions.md` RX-6), and they put the whole hand on the bottom as
-            // any keep does.
-            let answer = if counted_mulligans(cx.s(), mulligans) >= cx.s().player(p).starting_hand_size {
+            // A player may mulligan until their opening hand would be zero cards (CR 103.5), as it is once their counted
+            // mulligans are as many as their starting hand size: with no card left in it they keep, and are not asked.
+            let answer = if cx.s().zone(Zone::hand(p)).is_empty() {
                 Some(Answer::No)
             } else {
+                let mulligans = cx.s().player(p).mulligans;
                 cx.ask_rule(p, RequestKind::Mulligan { mulligans })?
             };
             match answer {
                 None => continue,
                 Some(Answer::Yes) => redraw.push(p),
-                Some(_) => {
-                    cx.st().update_player(p, |pl| pl.kept = true);
-                    let bottom = counted_mulligans(cx.s(), mulligans);
-                    if bottom > 0 {
-                        let hand = cx.s().zone(Zone::hand(p)).to_vec();
-                        let answer = cx.ask_rule(
-                            p,
-                            RequestKind::choose_cards(hand[0], Purpose::Discard, hand.clone(), hand, u32::from(bottom), false, ""),
-                        )?;
-                        if let Some(Answer::Cards(bottom)) = answer {
-                            for card in bottom {
-                                let library = Zone::library(p);
-                                let new = ops::move_to(cx, card, library);
-                                // To the bottom, not the top.
-                                cx.st().zone_remove(library, new);
-                                cx.st().zone_push(library, new);
-                            }
-                        }
-                    }
-                }
+                Some(_) => cx.st().update_player(p, |pl| pl.kept = true),
             }
         }
-        for p in redraw {
+        // Every hand of the round is shuffled away and drawn again before any player chooses what goes on the bottom.
+        for &p in &redraw {
             // One who left as a later player was asked has no hand to draw again (CR 800.4a).
             if cx.s().player(p).lost {
                 continue;
@@ -614,6 +595,9 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
                 ops::draw(cx, p);
             }
             cx.st().update_player(p, |pl| pl.mulligans += 1);
+        }
+        for p in redraw {
+            mulligan_to_the_bottom(cx, p)?;
         }
     }
 
@@ -651,6 +635,27 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
     Ok(Flow::Done)
+}
+
+/// The end of taking a mulligan (CR 103.5): as many cards of the new hand as `p` has taken counted mulligans go on the bottom of
+/// their library in any order, before they next declare.
+fn mulligan_to_the_bottom(cx: &mut Cx, p: PlayerId) -> R<()> {
+    let hand = cx.s().zone(Zone::hand(p)).to_vec();
+    let count = u32::from(counted_mulligans(cx.s(), cx.s().player(p).mulligans)).min(u32::try_from(hand.len()).unwrap_or(u32::MAX));
+    if count == 0 {
+        return Ok(());
+    }
+    let ask = RequestKind::choose_cards(hand[0], Purpose::Discard, hand.clone(), hand, count, false, "");
+    if let Some(Answer::Cards(bottom)) = cx.ask_rule(p, ask)? {
+        for card in bottom {
+            let library = Zone::library(p);
+            let new = ops::move_to(cx, card, library);
+            // To the bottom, not the top.
+            cx.st().zone_remove(library, new);
+            cx.st().zone_push(library, new);
+        }
+    }
+    Ok(())
 }
 
 /// CR 103.6b: `p` may reveal each card of their opening hand that says so, once each, and what it says happens. The card is shown

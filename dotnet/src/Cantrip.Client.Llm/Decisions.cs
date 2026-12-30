@@ -1703,7 +1703,7 @@ public sealed class Decisions
             CardChoicePurposeView.PayLifeOrPutOnTop => $"{source}: choose {prompt.Count} cards in your hand drawn this turn. For each of them you will then pay {prompt.Life} life to keep it or put it on top of your library; the cards not chosen stay in your hand for free, so choose the ones you care about least.",
             CardChoicePurposeView.PreventDamageFrom => $"{source}: its prevention shield has {prompt.PreventLeft} damage left to prevent, and these sources would deal damage to what it shields at the same time. Choose the source whose damage it prevents first; what is left of the shield goes to the others, and the damage it can't prevent is dealt. Prevent first the damage that would hurt most: from a source with deathtouch or lifelink if the shield can prevent all of it, else the most damage.",
             CardChoicePurposeView.Craft => $"{source}: craft - choose {(prompt.Minimum > 0 ? $"{prompt.Minimum} or more" : many)}{(kind.Length > 0 ? kind : " other permanent or card")}(s) from among the permanents you control and the cards in your graveyard to exile with {source} as the cost of its craft ability; then it returns transformed. The materials are exiled for good, so choose those you can best spare, cards in your graveyard before permanents.",
-            CardChoicePurposeView.PutOnBottom => $"You kept a hand after mulliganing: choose {many} card(s) to put on the bottom of your library.",
+            CardChoicePurposeView.PutOnBottom => $"You took a mulligan: choose {many} card(s) of your new hand to put on the bottom of your library. You then decide whether to keep the rest.",
             CardChoicePurposeView.Band => $"{source} is attacking: choose other attackers to band with it, or none. Only legal additions under banding or bands with other are offered. A band is blocked as one: a creature blocking any of it blocks all of it.",
             CardChoicePurposeView.Enlist => $"{source} has enlist and is attacking: you may tap one untapped creature you control that isn't attacking (and has haste or has been yours since the turn began), or none. If you tap one, {source} gets +X/+0 until end of turn, X that creature's power. The tapped creature can't block on your opponent's next turn if it stays tapped, so enlist with a creature that would not attack or block usefully anyway.",
             CardChoicePurposeView.Pair => $"{source} has soulbond: you may pair it with one of these unpaired creatures you control, or choose none. The creature chosen is not targeted, tapped or sacrificed: the two become paired as this ability resolves, and what {source}'s own text gives each of the paired creatures applies to both at once, for as long as they stay paired - while you control both and both are creatures on the battlefield. Read that text and pair it with the creature it helps most; choose none only if pairing would help nothing.",
@@ -2186,8 +2186,8 @@ public sealed class Decisions
     {
         Accept = Yes(
             $"This is your opening hand{(prompt.Mulligans > 0 ? $" after {prompt.Mulligans} mulligan(s)" : string.Empty)}. "
-            + $"Keeping it keeps {prompt.Keeps} card(s). A mulligan shuffles it away and deals a new hand, and each "
-            + "mulligan taken costs a card put on the bottom once you keep. Do you take a mulligan?"),
+            + $"Keeping it keeps {prompt.Keeps} card(s). A mulligan shuffles it away and deals a new hand, of which "
+            + "you put a card on the bottom for each mulligan taken (in a game of three or more players the first is free). Do you take a mulligan?"),
     };
 
     /// <summary>A card-vocabulary verb as a sentence reads it: <c>SearchLibrary</c> becomes "search library".</summary>

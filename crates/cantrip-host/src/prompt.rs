@@ -2063,8 +2063,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
         RequestKind::Mulligan { mulligans } => PromptPayload::MulliganPromptMessage(MulliganPrompt {
             player,
             mulligans: i32::from(*mulligans),
-            // The starting hand size, less a card for each counted mulligan (CR 103.5).
-            keeps: i32::from(game.state.player(request.player).starting_hand_size) - i32::from(counted_mulligans(&game.state, *mulligans)),
+            // The hand as it is: a mulligan's cards went on the bottom as it was taken (CR 103.5).
+            keeps: wire(game.state.zone(Zone::hand(request.player)).len() as u32),
         }),
         RequestKind::ChooseStartingPlayer { candidates } => {
             PromptPayload::ChooseStartingPlayerPromptMessage(ChooseStartingPlayerPrompt {
