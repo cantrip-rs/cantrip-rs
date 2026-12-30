@@ -1,0 +1,39 @@
+# Bloodthrone Vampire's "Sacrifice a creature" ability can name the Vampire itself: it is sacrificed as the cost, so it leaves the battlefield
+# and lands in Bot1's graveyard on turn 5.
+
+[Bot1 Deck]
+Swamp
+Bloodthrone Vampire
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Bloodthrone Vampire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Bloodthrone Vampire.Activate(Sacrifice: Bloodthrone Vampire)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Bloodthrone Vampire = (absent)
+
+[Expect]
+Bot1.Graveyard = Bloodthrone Vampire
