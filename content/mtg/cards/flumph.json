@@ -1,0 +1,12 @@
+{
+  "name": "Flumph",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Jellyfish",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender, flying\nWhenever this creature is dealt damage, you and target opponent each draw a card.",
+  "keywords": [
+    "Defender",
+    "Flying"
+  ]
+}
