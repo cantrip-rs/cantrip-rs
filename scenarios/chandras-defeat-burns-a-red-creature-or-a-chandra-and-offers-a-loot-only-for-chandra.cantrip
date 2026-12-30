@@ -1,0 +1,62 @@
+# Chandra's Defeat: a colorless Memnite isn't a legal target; 5 damage to Shivan Dragon kills it and asks nothing. On Chandra Nalaar
+# (loyalty 6) it takes 5 and Bot1 may discard a card to draw one.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Chandra's Defeat
+Chandra's Defeat
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Shivan Dragon
+Chandra Nalaar
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+! Bot1.Hand.Chandra's Defeat.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Chandra's Defeat.Cast(Bot2.Battlefield.Shivan Dragon)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Chandra Nalaar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Chandra's Defeat.Cast(Bot2.Battlefield.Chandra Nalaar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot2.Battlefield.Chandra Nalaar.Counters.Loyalty = 1
+Bot1.Library.Count = 18
+Bot1.Graveyard = Chandra's Defeat; Island; Chandra's Defeat
+Bot2.Graveyard = Black Lotus; Black Lotus; Shivan Dragon; Black Lotus; Black Lotus
