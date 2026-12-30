@@ -1,0 +1,37 @@
+# Crypt Creeper: "Sacrifice this creature: Exile target card from a graveyard." Bot1 casts the Creeper on turn 1 with Mox Jet's B and
+# an Island for {1}. Bot2's Dark Ritual is in its graveyard by turn 3; the Creeper's sacrifice exiles it (a sacrifice cost is not
+# {T}, so summoning sickness does not apply, CR 602.2).
+
+[Bot1 Deck]
+Mox Jet
+Crypt Creeper
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Dark Ritual
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Crypt Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Crypt Creeper.Activate(Bot2.Graveyard.Dark Ritual)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dark Ritual
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Crypt Creeper
