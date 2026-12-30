@@ -1,0 +1,39 @@
+# Raze to the Ground can't be countered (CR 101.2): Bot2's Counterspell resolves and does nothing, Sol Ring is destroyed, and as its mana value
+# was 1 Bot1 draws a card: a hand of 5 after the cast becomes 6.
+[Bot1 Deck]
+Raze to the Ground
+Black Lotus
+Mountain x18
+[Bot2 Deck]
+Sol Ring
+Counterspell
+Mox Jet
+Mox Sapphire
+Island x16
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raze to the Ground.Cast(Bot2.Battlefield.Sol Ring)
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Raze to the Ground)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Counterspell
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Graveyard = Sol Ring; Counterspell
+Bot1.Hand.Count = 6
