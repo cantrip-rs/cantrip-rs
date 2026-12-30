@@ -1,0 +1,97 @@
+# Obzedat's Aid ({3}{W}{B}, CR 115.1, 400.3): a sorcery, "Return target permanent card from your graveyard to the battlefield". Bot1's
+# Absolute Grace, an enchantment (a noncreature permanent card), is cast on T3 and destroyed by Bot2's Dawn to Dusk on T4. Bot1's Memnite
+# (an artifact creature, a permanent card) dies to its own Lightning Bolt on T5, so Bot1's graveyard holds two permanent cards. On T9 the
+# Bolt (an instant, not a permanent card) is refused, and Absolute Grace returns to the battlefield untapped; the Memnite stays in the graveyard.
+
+[Bot1 Deck]
+Plains
+Mountain
+Memnite
+Lightning Bolt
+Obzedat's Aid
+Swamp
+Plains
+Absolute Grace
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Forest
+Dawn to Dusk
+Plains
+Plains
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Absolute Grace.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Dawn to Dusk.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot1.Battlefield.Absolute Grace)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Obzedat's Aid.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Hand.Obzedat's Aid.Cast(Bot1.Graveyard.Absolute Grace)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Absolute Grace.Tapped = false
+Bot2.Graveyard = Dawn to Dusk
