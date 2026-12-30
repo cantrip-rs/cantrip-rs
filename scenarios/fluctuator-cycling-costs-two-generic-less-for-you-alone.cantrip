@@ -1,0 +1,67 @@
+# Fluctuator: Bot1's Krosan Tusker cycles for {G} instead of {2}{G} and its Twisted Abomination swampcycles for nothing, and
+# Street Wraith's life cost is paid in full. Bot2's Krosan Tusker still costs {2}{G}.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Fluctuator
+Krosan Tusker
+Twisted Abomination
+Street Wraith
+Swamp
+Island x14
+Swamp
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Krosan Tusker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Fluctuator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Krosan Tusker.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Krosan Tusker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twisted Abomination.Activate
+Bot1.Search(Swamp)
+? Bot1.Mana =
+Bot1.Hand.Street Wraith.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

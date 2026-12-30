@@ -1,0 +1,6 @@
+{
+  "name": "Fluctuator",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Cycling abilities you activate cost {2} less to activate."
+}
