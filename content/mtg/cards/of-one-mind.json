@@ -1,0 +1,6 @@
+{
+  "name": "Of One Mind",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {2} less to cast if you control a Human creature and a non-Human creature.\nDraw two cards."
+}
