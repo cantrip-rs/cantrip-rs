@@ -1,0 +1,38 @@
+# Stone Catapult destroys Bot1's own tapped Llanowar Elves, a green creature, during Bot1's turn before attackers (Oracle text, CR 602.5b, 506.4).
+[Bot1 Deck]
+Stone Catapult
+Llanowar Elves
+Mox Jet
+Mox Emerald
+Mox Ruby
+Forest
+Swamp
+Swamp x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stone Catapult.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Stone Catapult.Activate(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard = Llanowar Elves
