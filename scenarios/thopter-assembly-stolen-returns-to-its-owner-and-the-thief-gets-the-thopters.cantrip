@@ -1,0 +1,55 @@
+# Bot2 takes the Assembly with Control Magic: in Bot2's upkeep it goes to its owner Bot1's hand and Bot2 gets the five
+# Thopters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Thopter Assembly
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Control Magic
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thopter Assembly.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Thopter Assembly)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Hand.Thopter Assembly.Power = 5
+Bot2.Battlefield.Thopter Token#1.Power = 1
+Bot2.Battlefield.Thopter Token#5.Power = 1
+Bot1.Battlefield.Thopter Token = (absent)

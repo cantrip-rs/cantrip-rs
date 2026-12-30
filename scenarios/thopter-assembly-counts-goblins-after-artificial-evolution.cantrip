@@ -1,0 +1,47 @@
+# Artificial Evolution turns "Thopter" into "Goblin" on the Assembly: with a Raging Goblin it controls another Goblin, so no
+# ability triggers at the upkeep, though Bot1 controls no other Thopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Raging Goblin
+Thopter Assembly
+Artificial Evolution
+Mox Sapphire
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thopter Assembly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Thopter Assembly)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Thopter)
+Bot1.Modes(Goblin)
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Thopter Assembly.Subtypes = Goblin
+Bot1.Battlefield.Thopter Token = (absent)
