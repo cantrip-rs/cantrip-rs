@@ -1,0 +1,6 @@
+{
+  "name": "Leyline Dowser",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: Mill a card. You may put an instant or sorcery card milled this way into your hand.\nTap an untapped legendary creature you control: Untap this artifact."
+}

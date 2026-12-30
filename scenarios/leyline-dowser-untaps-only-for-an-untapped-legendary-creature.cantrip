@@ -1,0 +1,56 @@
+# "Tap an untapped legendary creature you control: Untap this artifact." Memnite is not legendary, so the ability
+# can't be activated with it alone. Isamaru, Hound of Konda, cast this turn, pays the cost: it has no {T} symbol (CR
+# 302.6). Once Isamaru is tapped the cost can't be paid again.
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Leyline Dowser
+Isamaru, Hound of Konda
+Forest
+Island
+Grizzly Bears
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Leyline Dowser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Leyline Dowser.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+? Bot1.Graveyard = Forest
+! Bot1.Battlefield.Leyline Dowser.Activate(Ability: Tap an untapped; Cost: short)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Leyline Dowser.Activate(Ability: Tap an untapped)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leyline Dowser.Tapped = false
+! Bot1.Battlefield.Leyline Dowser.Activate(Ability: Tap an untapped; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Leyline Dowser.Tapped = false
+Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Graveyard = Forest
