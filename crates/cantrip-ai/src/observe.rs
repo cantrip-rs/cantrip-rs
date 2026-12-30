@@ -405,8 +405,9 @@ impl View<'_> {
             // or a mana ability other than a tap for mana resolving (`ManaAbilityResolved`), whose activation and mana are told, as a tap's are,
             // or an ability having had a player add mana (`ManaAdded`),
             // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own,
-            // or a player investigating (`Investigated`), whose Clue is told as it enters.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::PlayerCountersRemoved { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::ManaAdded { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. }))
+            // or a player investigating (`Investigated`), whose Clue is told as it enters,
+            // or a permanent regenerating (`Regenerated`), whose tapping is told and whose row carries the rest.
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::PlayerCountersRemoved { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::ManaAdded { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. } | Event::Regenerated { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;
@@ -545,6 +546,8 @@ mod tests {
         }
         // Nor does a mana ability that is no tap for mana, which the engine did not record before.
         push(&mut game, Event::ManaAbilityResolved { source: ObjectId::NONE, player: PlayerId(0), produced: ManaTally([0, 0, 0, 1, 0, 0]) });
+        // Nor does a regeneration.
+        push(&mut game, Event::Regenerated { permanent: ObjectId::NONE });
         assert_eq!(window(&game), before, "the oldest event is still in the window, and nothing new is");
     }
 }
