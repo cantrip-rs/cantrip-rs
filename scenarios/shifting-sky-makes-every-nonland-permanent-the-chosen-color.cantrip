@@ -1,0 +1,40 @@
+# Shifting Sky, cast on turn 5 for {2}{U} from three Islands, with Red chosen: "All nonland permanents are the chosen color" (CR 110.1,
+# 613.1e, layer 5). Bot1's colourless Memnite becomes red, and so does the enchantment itself, a nonland permanent.
+
+[Bot1 Deck]
+Shifting Sky
+Memnite
+Island x3
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Shifting Sky.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+
+[Expect]
+Bot1.Battlefield.Shifting Sky.ChosenColor = Red
+Bot1.Battlefield.Shifting Sky.Colors = Red
+Bot1.Battlefield.Memnite.Colors = Red

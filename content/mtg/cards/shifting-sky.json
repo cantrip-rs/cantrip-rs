@@ -1,0 +1,6 @@
+{
+  "name": "Shifting Sky",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a color.\nAll nonland permanents are the chosen color."
+}
