@@ -1,0 +1,64 @@
+# Tavern Brawler: at Bot1's upkeep its commander Isamaru exiles the top card. On turn 3 that is an Enormous Baloth, mana
+# value 7, so Isamaru is 9/2 until end of turn; the card isn't affordable and can't be played on a later turn. On turn 5 it
+# is a Mountain (0), which is Bot1's land play.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Tavern Brawler
+Island
+Island
+Island
+Island
+Enormous Baloth
+Island
+Mountain
+Island x16
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tavern Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 9
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+[T3 Bot1.Main1]
+! Bot1.Exile.Enormous Baloth.Cast(Mana: short)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+[T5 Bot1.Main1]
+! Bot1.Exile.Enormous Baloth.Cast
+Bot1.Exile.Mountain.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Exile = Enormous Baloth
+Bot1.Battlefield.Mountain.Types = Land

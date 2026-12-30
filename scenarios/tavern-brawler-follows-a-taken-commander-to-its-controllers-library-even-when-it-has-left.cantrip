@@ -1,0 +1,67 @@
+# Tavern Brawler: Bot2 takes Bot1's commander Isamaru with Control Magic. At Bot2's upkeep the ability is Bot2's and exiles
+# from Bot2's library; Bot2 kills Isamaru in response, and the Plains is exiled all the same, for Bot2 to play.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Tavern Brawler
+Island x20
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Control Magic
+Lightning Bolt
+Island
+Island
+Island
+Plains
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tavern Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Isamaru, Hound of Konda)
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Exile = Plains
+Bot2.Exile.Plains.Play
+
+[Expect]
+Exile =
+Bot2.Battlefield.Plains.Types = Land
+Bot1.Hand.Count = 5
