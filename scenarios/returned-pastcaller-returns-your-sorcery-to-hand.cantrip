@@ -1,0 +1,87 @@
+# Returned Pastcaller: its enters trigger takes a Spirit, instant, or sorcery card from YOUR graveyard. On T1 Bot1 casts three Moxen and
+# Read the Bones (a sorcery, {2}{B}): it scries Plains and Forest, then draws two, which are the Plains and a Swamp (Forest goes to the bottom). On T3 Bot1's Lightning Bolt goes to Bot2, so
+# Bot1's graveyard holds an instant as well. On T7 Returned Pastcaller ({3}{R}{R/W}{W}, six mana from Mox Jet, Mox Pearl, Mox Sapphire,
+# Mountain, Plains and Swamp) enters, and its trigger has two legal targets (the sorcery and the instant). Bot1 chooses Read the Bones,
+# which returns to its hand; the Bolt stays in the graveyard.
+
+[Bot1 Deck]
+Read the Bones
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Lightning Bolt
+Mountain
+Returned Pastcaller
+Plains
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Read the Bones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Returned Pastcaller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Read the Bones)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+? Bot1.Hand.Count = 4
+? Bot1.Hand = Read the Bones; Swamp; Swamp; Swamp
+? Bot1.Graveyard = Lightning Bolt
+? Bot2.Graveyard.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Returned Pastcaller.Keywords = Flying
+Bot1.Graveyard = Lightning Bolt
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 4
+Bot1.Hand = Read the Bones; Swamp; Swamp; Swamp
+Bot2.Graveyard.Count = 0
