@@ -1,0 +1,48 @@
+# Verdurous Gearhulk: the ETB trigger can target the Gearhulk itself and put all four counters on it (CR 601.2d, 122.1). Turn 3: a second
+# Forest and three Moxen pay for the Gearhulk ({3}{G}{G}); the Gearhulk is the only creature Bot1 controls, so it targets itself. 4/4 plus
+# four counters is 8/8.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Verdurous Gearhulk
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Verdurous Gearhulk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Verdurous Gearhulk.Power = 4
+Bot1.Divide(Verdurous Gearhulk: 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Verdurous Gearhulk.Power = 8
+Bot1.Battlefield.Verdurous Gearhulk.Toughness = 8

@@ -1,0 +1,59 @@
+# Verdurous Gearhulk (5 mana, {3}{G}{G}): on entering, distribute four +1/+1 counters among any number of target
+# creatures you control (CR 601.2d, 122.1). Turn 1: Forest, then Mox Emerald, Mox Pearl, Mox Ruby and a Memnite, each
+# for {0}. Turn 3: a second Forest and the three Moxen pay for the Gearhulk ({3}{G}{G}). Three counters go on the
+# Memnite, one on the Gearhulk: Memnite is 4/4, and the Gearhulk is a 4/4 base plus one, so 5/5.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Memnite
+Verdurous Gearhulk
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Verdurous Gearhulk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide(Memnite: 3; Verdurous Gearhulk: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Verdurous Gearhulk.Power = 5
+Bot1.Battlefield.Verdurous Gearhulk.Toughness = 5
+Bot1.Battlefield.Verdurous Gearhulk.Keywords = Trample
