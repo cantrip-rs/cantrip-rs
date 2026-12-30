@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Soultiller",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Elf Mutant",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "When this creature dies, choose a creature type. Shuffle all creature cards of that type from your graveyard into your library."
+}

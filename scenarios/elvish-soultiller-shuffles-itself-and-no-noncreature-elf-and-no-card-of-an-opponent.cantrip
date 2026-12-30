@@ -1,0 +1,67 @@
+# Elvish Soultiller dies to Doom Blade and Bot1 chooses Elf: it is an Elf creature card in the graveyard itself, so it is
+# shuffled into the library with Llanowar Elves (CR 701.24a). Eyeblight's Ending, a Kindred Instant — Elf, is no creature
+# card and stays; so does Bot2's Llanowar Elves in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus x4
+Elvish Soultiller
+Llanowar Elves
+Eyeblight's Ending
+Island x13
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Doom Blade
+Lightning Bolt x2
+Memnite
+Llanowar Elves
+Mox Emerald
+Swamp x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Soultiller.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eyeblight's Ending.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Elvish Soultiller)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Elf)
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Eyeblight's Ending; Black Lotus; Black Lotus; Black Lotus
+Bot2.Graveyard = Doom Blade; Llanowar Elves; Lightning Bolt; Memnite; Lightning Bolt

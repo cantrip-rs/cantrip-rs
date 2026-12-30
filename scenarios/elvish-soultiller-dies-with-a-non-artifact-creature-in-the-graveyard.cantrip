@@ -1,0 +1,64 @@
+# Elvish Soultiller dies with Dwarf chosen and shuffles the Dwarven Provisioner (a Dwarf creature, not an artifact) from the graveyard into
+# the library (CR 701.24a). The graveyard then holds Black Lotus and Soultiller only: two cards. A Creature-as-Artifact filter would leave three.
+
+[Bot1 Deck]
+Elvish Soultiller
+Dwarven Provisioner
+Black Lotus
+Mox Emerald
+Mox Pearl
+Island x22
+
+[Bot2 Deck]
+Lightning Bolt x3
+Mountain x2
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dwarven Provisioner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dwarven Provisioner)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elvish Soultiller.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Soultiller)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Soultiller)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Dwarf)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Life = 20
+Bot2.Life = 20
