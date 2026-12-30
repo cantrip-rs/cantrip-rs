@@ -1,0 +1,48 @@
+# Bot2 destroys the Font with Shatter in response to its ability. X is then the number of oil counters it had as it
+# last was on the battlefield (CR 608.2h), two, and Bot2 mills two cards on top of its Shatter.
+
+[Bot1 Deck]
+Mox Sapphire
+Font of Progress
+Mox Ruby
+Mox Jet
+Island x11
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island x5
+Forest
+Plains
+Island x6
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Font of Progress.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Font of Progress.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Font of Progress)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Font of Progress = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Plains; Forest; Shatter
+Bot1.Graveyard = Font of Progress

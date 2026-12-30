@@ -1,0 +1,39 @@
+# "This artifact enters with two oil counters on it" and "{3}, {T}: Target player mills X cards, where X is the number of oil
+# counters on this artifact": Font of Progress is cast on turn 1 with an Island. On turn 5, with three Islands in play, it is
+# activated targeting Bot2 and mills two cards, the number of oil counters it has (CR 122.6, 608.2h, 701.17a). Bot2 draws on
+# turns 2 and 4, leaving 9 cards in its library.
+
+[Bot1 Deck]
+Font of Progress
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Font of Progress.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Font of Progress.Activate(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Library.Count = 9
+Bot2.Life = 20
