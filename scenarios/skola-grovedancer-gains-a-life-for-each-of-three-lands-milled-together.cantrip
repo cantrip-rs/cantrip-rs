@@ -1,0 +1,49 @@
+# "Whenever a land card is put into your graveyard from anywhere, you gain 1 life" triggers once for each land card
+# (CR 603.2c). Tome Scour mills two Forests, two Shocks and a Plains from Bot1's library, and Bot1 gains 3 life. The
+# Forests that Bot2 then mills are not put into Bot1's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Skola Grovedancer
+Mox Sapphire
+Tome Scour
+Mox Ruby
+Tome Scour
+Island
+Forest
+Shock
+Forest
+Shock
+Plains
+Island x5
+
+[Bot2 Deck]
+Island x7
+Forest x5
+Island x3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Skola Grovedancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Life = 23
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Graveyard.Count = 5
