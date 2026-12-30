@@ -1,0 +1,44 @@
+# Withering Gaze: Bot2's hand has no Forest and no green card (five Islands and two Memnites), so Bot1 draws nothing. It targets an
+# opponent only: Bot1 cannot target itself.
+
+[Bot1 Deck]
+Withering Gaze
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x3
+Island x14
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Memnite
+Memnite
+Island x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Withering Gaze.Cast(Bot1)
+Bot1.Hand.Withering Gaze.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7

@@ -1,0 +1,49 @@
+# With the spell on the stack Bot1 changes "Forest" to "Island" (Magical Hack) and "green" to "blue" (Sleight of Mind). Bot2 holds
+# two Islands and two Air Elementals (blue), which now count, and a Forest and Grizzly Bears (green), which don't: Bot1
+# draws four cards into an empty hand.
+
+[Bot1 Deck]
+Gleemox x5
+Withering Gaze
+Magical Hack
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island x2
+Air Elemental x2
+Swamp x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Withering Gaze.Cast(Bot2)
+Bot1.Hand.Magical Hack.Cast(Stack.Withering Gaze)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Hand.Sleight of Mind.Cast(Stack.Withering Gaze)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
