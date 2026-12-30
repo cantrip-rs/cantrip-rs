@@ -1,0 +1,5 @@
+{
+  "name": "Sanctum of Eternity",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}: Return target commander you own from the battlefield to your hand. Activate only during your turn."
+}

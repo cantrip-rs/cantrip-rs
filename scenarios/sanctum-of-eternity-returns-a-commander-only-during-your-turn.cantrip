@@ -1,0 +1,47 @@
+# "Activate only during your turn" (CR 602.5b): on Bot2's turn 4 Bot1 has priority, an untapped Sanctum of Eternity, two mana and its commander
+# Crimson Honor Guard on the battlefield, and still can't return it.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Crimson Honor Guard
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Sanctum of Eternity
+Mountain
+Mountain
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Crimson Honor Guard.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Sanctum of Eternity.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Sanctum of Eternity.Activate(Crimson Honor Guard; Ability: Return)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Crimson Honor Guard.Power = 4
+Bot1.Battlefield.Sanctum of Eternity.Tapped = false
