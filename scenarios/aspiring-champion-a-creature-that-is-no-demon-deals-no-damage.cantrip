@@ -1,0 +1,43 @@
+# Aspiring Champion finds Hill Giant, no Demon: it enters and deals no damage. Later the Giant's combat damage triggers nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Aspiring Champion
+Plains
+Plains
+Plains
+Plains
+Hill Giant
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Aspiring Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aspiring Champion > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Graveyard = Aspiring Champion
