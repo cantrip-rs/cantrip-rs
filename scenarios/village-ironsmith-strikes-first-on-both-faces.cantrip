@@ -1,0 +1,40 @@
+# Village Ironsmith and Ironfang both have first strike (CR 702.7b). On turn 3 the 1/1 Ironsmith, blocked by a 1/1 Memnite, kills
+# it and takes no damage. No spell is cast on turn 3, so it is Ironfang from turn 4 on, and on turn 5 the 3/1 does the same to the
+# second Memnite.
+
+[Bot1 Deck]
+Gleemox x2
+Village Ironsmith
+Mountain x4
+Mountain x25
+
+[Bot2 Deck]
+Memnite x2
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Village Ironsmith.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Village Ironsmith > Bot2)
+Bot2.Block(Memnite#1 > Village Ironsmith)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Village Ironsmith.Damage = 0
+? Bot2.Graveyard = Memnite
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ironfang > Bot2)
+Bot2.Block(Memnite > Ironfang)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ironfang.Damage = 0
+Bot1.Battlefield.Ironfang.Keywords = FirstStrike
+Bot2.Graveyard = Memnite; Memnite
+Bot2.Life = 20
