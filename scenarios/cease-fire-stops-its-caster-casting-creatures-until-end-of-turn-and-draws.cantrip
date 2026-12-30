@@ -1,0 +1,44 @@
+# Cease-Fire: "Target player can't cast creature spells this turn. Draw a card." On turn 3 Bot1 targets itself, so its Memnite is refused
+# that turn while the spell still draws: hand 5, library 11. On turn 5 the restriction has ended and the Memnite is cast: hand 5, library 10.
+
+[Bot1 Deck]
+Plains x2
+Mox Pearl
+Memnite
+Cease-Fire
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cease-Fire.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 10
+Bot2.Life = 20

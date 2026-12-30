@@ -1,0 +1,49 @@
+# Cease-Fire: "Target player can't cast creature spells this turn. Draw a card." Here it targets Bot1 itself on turn 5. Bot1 pays {2}{W} from five sources
+# (three Plains, Mox Pearl, Mox Sapphire) and still has W and mana left, so Sky Crier ({1}{W}, a non-artifact creature) is refused by the restriction alone.
+# Cease-Fire draws one: Hand 4 (Sky Crier, Island, Island, drawn card), Library 10.
+
+[Bot1 Deck]
+Plains x3
+Mox Pearl
+Mox Sapphire
+Cease-Fire
+Sky Crier
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cease-Fire.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Hand.Sky Crier.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 10
