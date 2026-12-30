@@ -1,0 +1,42 @@
+# "Bird" changed to Bear in Sparkshaper Visionary's text (CR 612.2): the planeswalker becomes a Bear. On turn 3 Bot1 chooses no target, and it stays a planeswalker.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sparkshaper Visionary
+Jaya, Venerated Firemage
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Jaya, Venerated Firemage.Cast(Ability: Without paying)
+Bot1.Hand.Sparkshaper Visionary.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sparkshaper Visionary; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bird)
+Bot1.Modes(Bear)
+[T1 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Jaya, Venerated Firemage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jaya, Venerated Firemage.Subtypes = Bear
+[T3 Bot1.BeginCombat]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Jaya, Venerated Firemage.Types = Planeswalker
