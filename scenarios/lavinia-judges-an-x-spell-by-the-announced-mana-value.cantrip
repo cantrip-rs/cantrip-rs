@@ -1,0 +1,48 @@
+# With one land Bot2 can't cast Stream of Life with X = 1 (mana value 2) though it has the mana: the announcement is taken back.
+# With X = 0 (mana value 1) it can.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Lavinia, Azorius Renegade
+Island x20
+
+[Bot2 Deck]
+Stream of Life
+Llanowar Elves
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lavinia, Azorius Renegade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Stream of Life.Cast(Bot2; X: 1)
+Bot2.Choose(Confirm X)
+? Stack.Count = 0
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard =
+Bot2.Hand.Stream of Life.Cast(Bot2; X: 0)
+Bot2.Choose(Confirm X)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Stream of Life
+Bot2.Life = 20

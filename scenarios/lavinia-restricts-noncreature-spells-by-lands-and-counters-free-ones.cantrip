@@ -1,0 +1,88 @@
+# Lavinia: Bot2's free Memnite is countered, Bot2's Elves (a mana spent) are not. With one land Bot2 may not cast Mind Stone
+# (mana value 2), though mana for it is there, but may cast Grizzly Bears; with a second land it may. Bot1's own Mox is not
+# countered and Bot1 casts Mind Stone with no lands. Mana for an additional cost is mana spent (the ruling): Bot2's Everflowing
+# Chalice, {0} and kicked for {2}, is not countered.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Lavinia, Azorius Renegade
+Mox Jet
+Mox Emerald
+Mind Stone
+Island
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Memnite
+Mind Stone
+Grizzly Bears
+Forest
+Forest
+Island
+Everflowing Chalice
+Forest x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lavinia, Azorius Renegade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Memnite
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Llanowar Elves.Activate
+! Bot2.Hand.Mind Stone.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot2.Choose(Confirm X)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Lavinia, Azorius Renegade; Mind Stone; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot2.Battlefield = Everflowing Chalice; Forest; Forest; Grizzly Bears; Llanowar Elves; Mind Stone
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Lavinia, Azorius Renegade.Power = 2
+Bot1.Battlefield.Lavinia, Azorius Renegade.Subtypes = Human; Soldier
