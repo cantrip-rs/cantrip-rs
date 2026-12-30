@@ -1,0 +1,54 @@
+# Emrakul attacks on Bot1's next turn. Bot2 has two Ornithopters since turn 2, and puts Sea-Dasher Octopus, which has flash, under
+# one of them for its mutate cost before the attack. That one was cast this turn (CR 702.140f; the owner's ruling, 2026-12-29) and
+# can't block Emrakul (CR 702.16f), though it still flies; the other one can.
+
+[Bot1 Deck]
+Black Lotus x4
+Emrakul, the World Anew
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Mox Sapphire
+Mox Jet
+Sea-Dasher Octopus
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter#1.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emrakul, the World Anew.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sea-Dasher Octopus.Cast(Bot2.Battlefield.Ornithopter#1; Ability: Mutate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(2)
+Bot1.Attack(Emrakul, the World Anew > Bot2)
+! Bot2.Block(Ornithopter#1 > Emrakul, the World Anew)
+Bot2.Block(Ornithopter#2 > Emrakul, the World Anew)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter

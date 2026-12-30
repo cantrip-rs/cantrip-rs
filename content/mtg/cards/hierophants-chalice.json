@@ -1,0 +1,6 @@
+{
+  "name": "Hierophant's Chalice",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, target opponent loses 1 life and you gain 1 life.\n{T}: Add {C}."
+}

@@ -1,0 +1,57 @@
+# Crystal Shard with {3} paid: Bot2 has exactly one untapped Forest after casting its second Grizzly Bears, pays {1} from it, and keeps
+# the first Bears (CR 118.12a).
+
+[Bot1 Deck]
+Island
+Crystal Shard
+Island x18
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Forest x16
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Crystal Shard.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Crystal Shard.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Modes(Pay {3})
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Forest#3.Activate
+Bot2.PayCost
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Battlefield.Count = 5

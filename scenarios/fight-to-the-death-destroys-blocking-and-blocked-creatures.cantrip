@@ -1,0 +1,74 @@
+# Fight to the Death: "Destroy all blocking creatures and all blocked creatures." Bot1's Savannah Lions blocks Bot2's first Savannah Lions;
+# both die, and Bot2's second Lions (unblocked, 2 power) survives and deals 2 damage. Bot1 casts it in the declare blockers step with Plains (W) and
+# Mountain (R), exact {R}{W} (CR 509.1h, 506.4, 701.8a).
+
+[Bot1 Deck]
+Fight to the Death
+Savannah Lions
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Savannah Lions
+Savannah Lions
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1; Savannah Lions#2 > Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Savannah Lions > Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fight to the Death.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Fight to the Death; Savannah Lions
+Bot1.Battlefield = Plains; Mountain
+Bot2.Graveyard = Savannah Lions; Black Lotus
+Bot2.Battlefield = Savannah Lions

@@ -1,0 +1,41 @@
+# Sigil Captain (CR 603.4): the trigger is for creatures YOU control. Bot2's Memnite entering on turn 4 gets no counters and stays a 1/1, and
+# Sigil Captain stays a 3/3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Sigil Captain
+Memnite
+Island x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sigil Captain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Sigil Captain.Power = 3

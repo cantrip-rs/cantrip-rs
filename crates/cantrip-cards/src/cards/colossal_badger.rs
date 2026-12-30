@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 /// noncreature card counts for nothing (CR 701.17a, 608.2c).
 fn dig_deep(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(object) = targets::object(g, item, 0) else { return Ok(()) };
-    let milled = g.mill(item.controller, 4);
+    let milled = g.mill_result(item.controller, 4).milled;
     let creatures = milled.iter().filter(|&&card| g.chars(card).is(CardType::Creature)).count() as i32;
     g.add_counters(object, CounterKind::PlusOne, creatures);
     Ok(())

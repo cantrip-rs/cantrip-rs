@@ -1,0 +1,61 @@
+# Lionheart Maverick ({W} 1/1 vigilance): "{4}{W}: This creature gets +1/+2 until end of turn." Mox Pearl pays the {W} on turn 1. On turn 9 Bot1 taps four Forests and Mox Pearl and pays {4}{W}: the Maverick is 2/3 until the end of turn, then back to 1/1.
+[Bot1 Deck]
+Mox Pearl
+Lionheart Maverick
+Forest x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lionheart Maverick.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lionheart Maverick.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lionheart Maverick.Power = 2
+? Bot1.Battlefield.Lionheart Maverick.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Lionheart Maverick.Power = 1
+Bot1.Battlefield.Lionheart Maverick.Toughness = 1

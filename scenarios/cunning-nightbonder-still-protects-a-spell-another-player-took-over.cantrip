@@ -1,0 +1,62 @@
+# "Spells with flash you cast" is about who cast the spell (CR 109.5, 112.2, 611.3a): Ashcoat Bear, cast by Nightbonder's
+# controller and taken over by Bot2's Invert Polarity, still can't be countered, and enters for Bot2.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Cunning Nightbonder
+Mox Emerald
+Ashcoat Bear
+Black Lotus
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Invert Polarity
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cunning Nightbonder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ashcoat Bear.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Invert Polarity.Cast(Stack.Ashcoat Bear)
+Bot2.Pass
+Bot1.Pass
+? Stack.Ashcoat Bear.Controller = Bot2
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Stack.Ashcoat Bear)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Counterspell; Black Lotus
+Bot2.Battlefield = Ashcoat Bear; Mox Ruby

@@ -6,7 +6,7 @@ use cantrip_api::*;
 use crate::{Cx, static_rules};
 use crate::actions::sorcery_timing;
 use crate::cast::as_cast::{
-    as_though_flash, as_though_flash_judged, ask_as_though_flash, AsSpell, QueryAsFace, spell_chars, WithWords, WithX,
+    as_though_flash, as_though_flash_judged, ask_as_though_flash, AsSpell, flash_permissions_as_cast, QueryAsFace, spell_chars, WithWords, WithX,
 };
 use crate::layers;
 
@@ -1067,7 +1067,7 @@ pub(crate) struct Speed<'a> {
 impl Speed<'_> {
     /// The card cast as itself, with the card's own "you may cast this spell as though it had flash".
     pub(crate) fn whole(&self, def: &'static CardDef) -> bool {
-        def.cast_as_though_flash || own_speed(def) || flash_if_met(self.cx, def, self.card, self.player) || as_though_flash(self.cx, self.card, None)
+        flash_of_its_own(self.cx, def, self.card, self.player) || def.flash_if_x_at_most.is_some() || as_though_flash(self.cx, self.card, None)
     }
 
     /// The card cast as `face`: a split card's half or a Room's door, an Adventure or an Omen, a back face, a bestowed Aura.
@@ -1083,7 +1083,7 @@ impl Speed<'_> {
     /// `of`, or `None` where a permission is not yet judged on the spell the card would be (`as_though_flash_judged`): asked
     /// for (`ask`) only where it would change what is offered.
     pub(crate) fn of_judged(&self, whole: &'static CardDef, way: u8, face: &'static CardDef) -> Option<bool> {
-        if way == 0 && (flash_of_its_own(self.cx, whole, self.card, self.player) || pays_for_flash(whole)) || way != 0 && own_speed(face) {
+        if way == 0 && (flash_of_its_own(self.cx, whole, self.card, self.player) || whole.flash_if_x_at_most.is_some() || pays_for_flash(whole)) || way != 0 && own_speed(face) {
             return Some(true);
         }
         as_though_flash_judged(self.cx, self.card, self.face_id(way, face))
@@ -1129,8 +1129,17 @@ pub(crate) fn flash_cost_needed(cx: &Cx, whole: &CardDef, card: ObjectId, player
     pays_for_flash(whole) && !sorcery_timing(cx, player) && !flash_of_its_own(cx, whole, card, player)
 }
 
-/// The card's own permission to be cast whenever an instant could be: it is an instant or has flash, or prints "you may cast
-/// this spell as though it had flash" (`cast_as_though_flash`) or a condition for it that holds (`flash_if`).
+/// The greatest X `player` may announce for `card` (its card `whole`, cast as itself) where the card's own "you may cast this
+/// spell as though it had flash if X is 3 or less" (`CardDef::flash_if_x_at_most`, CR 601.3b) is needed to cast it now: no sorcery
+/// could be cast now (CR 307.1) and nothing else of the card's own lets it be cast now. `None` where X is free: the permission
+/// says nothing of X, only when the spell may be cast. It is needed where, besides, no permission another object gives lets the
+/// cast be made (`other_flash_permissions`). Read before the spell goes on the stack.
+pub(crate) fn flash_most_x(cx: &Cx, whole: &CardDef, card: ObjectId, player: PlayerId) -> Option<u32> {
+    whole.flash_if_x_at_most.filter(|_| !sorcery_timing(cx, player) && !flash_of_its_own(cx, whole, card, player))
+}
+
+/// The card's own permission to be cast whenever an instant could be, whatever is announced: it is an instant or has flash, or
+/// prints "you may cast this spell as though it had flash" (`cast_as_though_flash`) or a condition for it that holds (`flash_if`).
 fn flash_of_its_own(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) -> bool {
     def.cast_as_though_flash || own_speed(def) || flash_if_met(cx, def, card, player)
 }
@@ -1139,8 +1148,9 @@ fn flash_of_its_own(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) ->
 /// as `face` (CR 118.9, 601.2b), `whole` when that is the card itself: judged on that face (CR 709.3a, 716.3a, 712.6a), in
 /// the zone the card is in, the spell's characteristics those it would have on the stack under `player` where they are not
 /// the card's there (`spell`, `SpellsAsCast`: Dracogenesis's "Dragon spells" finds an opponent's creature card the caster's
-/// Arcane Adaptation makes a Dragon as their spell). One that two permanents of a player give (two copies of a card) is offered once, by the first,
-/// since paying it is one choice.
+/// Arcane Adaptation makes a Dragon as their spell). One that two permanents of a player give (two copies of a card) is offered once,
+/// by the first, since paying it is one choice - but for one that leaves a delayed ability only while its giver still gives it
+/// (`SpellAlternative::end_step_rider`): each permanent's is an instance of its own (CR 702.152b), and which is used is a choice.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn alternatives_for(
     q: &dyn Query,
@@ -1168,7 +1178,8 @@ pub(crate) fn alternatives_for(
     };
     let mut applying: Vec<Given<SpellAlternative>> = Vec::new();
     for given in all {
-        if applying.iter().any(|a| a.controller == given.controller && std::ptr::eq(a.what, given.what)) {
+        let alike = |a: &Given<SpellAlternative>| a.controller == given.controller && std::ptr::eq(a.what, given.what);
+        if applying.iter().any(|a| alike(a) && (a.source == given.source || given.what.end_step_rider.is_none())) {
             continue;
         }
         // One a resolved spell or ability made reads its source's text through the words it was made with (CR 612.1, 608.2h).
@@ -1177,11 +1188,42 @@ pub(crate) fn alternatives_for(
             Some(view) => view,
             None => judged,
         };
-        if (given.what.applies)(reads, &given.asker(), card, player) {
+        let applies = |q: &dyn Query, asker: &Asker, card: ObjectId| (given.what.applies)(q, asker, card, player);
+        // An X still to be announced for a cost that is the mana cost may be what gives the spell the quality (CR 601.4).
+        let x_to_come = matches!(given.what.cost, InsteadOfManaCost::ItsManaCost) && !q.obj(card).zone.is(ZoneKind::Stack);
+        if if x_to_come { allowed_with_some_x(reads, &given.asker(), applies, card) } else { applies(reads, &given.asker(), card) } {
             applying.push(*given);
         }
     }
     applying
+}
+
+/// Whether the static ability that gave `spell`, on the stack, the alternative cost it was cast for (`by`, and which `instance`
+/// of it, as `Event::PaidAlternative` records them) gives it to the spell now, and what it says (CR 611.3a, 702.152b): it
+/// is still there, and the spell still has the quality it asks for (`SpellAlternative::applies`), its X announced (CR 202.3e).
+pub(crate) fn still_gives_alternative(cx: &Cx, by: Grant, instance: AbilityAcquisition, player: PlayerId, spell: ObjectId) -> Option<Given<SpellAlternative>> {
+    let _others = cx.others_text();
+    let given = spell_alternatives_of(cx.cards(), cx.s(), &cx.g.log)
+        .into_iter()
+        .find(|a| a.grant == by && AbilityInstance::new(by.ability, a.acquired).acquisition == instance)?;
+    let with_words = given.words.map(|words| WithWords { q: cx, source: given.source, words, into: Target::None, value: 0, player: None });
+    let reads: &dyn Query = match &with_words {
+        Some(view) => view,
+        None => cx,
+    };
+    (given.what.applies)(reads, &given.asker(), spell, player).then_some(given)
+}
+
+/// "If you do, it gains [ability]": `spell`, put on the stack to be cast by `player` for the alternative cost `by` gives, gains what
+/// that says (`SpellAlternative::gains`, CR 611.3d), as a spell cast by a way does (`give_way_spell_effects`), with the timestamp
+/// of the static ability that gives it (`rule_timestamp`). Whether it gained any.
+pub(crate) fn give_alternative_gains(cx: &mut Cx, by: Grant, player: PlayerId, spell: ObjectId) -> bool {
+    let Some(given) = named_alternative(cx, cx.cards(), by) else { return false };
+    let Some(n) = given.what.gains else { return false };
+    let words = given.words.unwrap_or_else(|| cantrip_api::words(cx.cards(), cx.s(), given.source));
+    let timestamp = if given.words.is_some() { cx.st().timestamp() } else { rule_timestamp(cx.cards(), cx.s(), &cx.g.log, given.source, by.ability) };
+    give_ability(cx, by.object, player, spell, AbilityRef::delayed(by.ability.card, n), timestamp, words);
+    true
 }
 
 /// Which faces a permission lets be cast (CR 601.3e): each is judged as the spell it would be (CR 709.3a, 716.3a, 712.6a).
@@ -1209,6 +1251,8 @@ impl Allows {
             Allows::Spells(SpellsAllowed::InstantOrSorcery) => q.chars(card).is(CardType::Instant) || q.chars(card).is(CardType::Sorcery),
             Allows::Spells(SpellsAllowed::Permanent) => !q.chars(card).is(CardType::Instant) && !q.chars(card).is(CardType::Sorcery),
             Allows::Spells(SpellsAllowed::Creature) => q.chars(card).is(CardType::Creature),
+            Allows::Spells(SpellsAllowed::Artifact) => q.chars(card).is(CardType::Artifact),
+            Allows::Spells(SpellsAllowed::Equipment) => q.chars(card).has_subtype(Subtype::Equipment),
             Allows::Spells(SpellsAllowed::None) => false,
             Allows::Exile(asker, c) => (c.allows)(q, &asker, card, player),
             Allows::Top(asker, f) => allowed_with_some_x(q, &asker, f, card),
@@ -1227,7 +1271,7 @@ pub(crate) const MOST_MANA_VALUE_TRIED: u32 = 64;
 /// proposal lifts a ban (CR 601.3a). The spell with its X announced is judged again once its proposal is complete, and the
 /// cast taken back if the X chosen does not give it the quality (CR 601.6, `cast`). X is read through the spell's mana value
 /// alone (CR 202.3e), so a permission that never asks it is judged once, with X as 0 off the stack (CR 107.3).
-fn allowed_with_some_x(q: &dyn Query, asker: &Asker, f: fn(&dyn Query, &Asker, ObjectId) -> bool, card: ObjectId) -> bool {
+fn allowed_with_some_x(q: &dyn Query, asker: &Asker, f: impl Fn(&dyn Query, &Asker, ObjectId) -> bool, card: ObjectId) -> bool {
     let as_zero = WithX { q, spell: card, more: 0, read: std::cell::Cell::new(false) };
     if f(&as_zero, asker, card) {
         return true;
@@ -1244,14 +1288,17 @@ fn allowed_with_some_x(q: &dyn Query, asker: &Asker, f: fn(&dyn Query, &Asker, O
 }
 
 /// The permissions other than the card's own "you may cast this spell as though it had flash" that let `player` cast
-/// `spell` (`whole`, cast by `way` as itself) now, at a time a sorcery couldn't have been cast (CR 601.3, 307.5): each by the
-/// card that gives it - an effect's (`static_rules::flash_effects`), a permanent's static ability (Valley Floodcaller),
-/// an alternative cost that says so (Primal Prayers) - or none for a rule of the spell's own (an instant, flash, a way of its
-/// own cast whenever an instant could be). One entry for each card. A permission for "a spell with certain qualities" is
-/// judged on the spell as it is on the stack, under its caster, with the effects that apply to it there (CR 601.2a,
-/// 601.3b): an opponent's card cast from exile is an artifact spell under Encroaching Mycosynth's "nonland permanents you
-/// control are artifacts in addition to their other types, and the same is true for permanent spells you control".
-pub(crate) fn other_flash_permissions(cx: &Cx, player: PlayerId, spell: ObjectId, whole: &'static CardDef, way: u8, alternative: Option<Grant>) -> Vec<Option<CardId>> {
+/// `card` (`whole`, cast by `way` as itself, by what `by` names) now, at a time a sorcery couldn't have been cast (CR 601.3,
+/// 307.5): each by the card that gives it - an effect's (`static_rules::flash_effects`), a permanent's static ability (Valley
+/// Floodcaller), an alternative cost that says so (Primal Prayers) - or none for a rule of the spell's own (an instant, flash, a
+/// way of its own cast whenever an instant could be). One entry for each card. Asked before the card moves to the stack, as the
+/// offer asked it (`flash_permissions_as_cast`): a permission for "a spell with certain qualities" is judged on the spell it
+/// would be, under its caster, with the effects that apply to it there (CR 601.2a, 601.3b): an opponent's card cast from exile is
+/// an artifact spell under Encroaching Mycosynth's "nonland permanents you control are artifacts in addition to their other
+/// types, and the same is true for permanent spells you control".
+pub(crate) fn other_flash_permissions(cx: &mut Cx, player: PlayerId, card: ObjectId, whole: &'static CardDef, way: u8, by: Option<Grant>, alternative: Option<Grant>) -> Vec<Option<CardId>> {
+    let granters = static_rules::flash_granters(cx);
+    let (chars, sources) = flash_permissions_as_cast(cx, &granters, player, card, None, by);
     let mut others: Vec<Option<CardId>> = Vec::new();
     let mut add = |by: Option<CardId>| {
         if !others.contains(&by) {
@@ -1259,11 +1306,10 @@ pub(crate) fn other_flash_permissions(cx: &Cx, player: PlayerId, spell: ObjectId
         }
     };
     let own_way_at_instant_speed = way > 0 && whole.ways.get(way as usize - 1).is_some_and(|w| w.instant_speed);
-    let chars = cx.chars(spell);
     if chars.is(CardType::Instant) || chars.has(Keyword::Flash) || own_way_at_instant_speed {
         add(None);
     }
-    for source in flash_permissions(cx, cx, &static_rules::flash_granters(cx), player, spell) {
+    for source in sources {
         add(Some(cx.cards().current(cx.s().obj(source))));
     }
     if let Some(grant) = alternative {
@@ -1275,8 +1321,8 @@ pub(crate) fn other_flash_permissions(cx: &Cx, player: PlayerId, spell: ObjectId
 /// The sources of the permissions that let `player` cast `spell` as though it had flash (CR 307.5, 601.3b, 702.8a), read
 /// through `q`: a resolved effect's (`static_rules::flash_effects`: Teferi, Time Raveler's "sorcery spells", Progenitor's Icon's
 /// "next spell of the chosen type"), and one of the `granters`' static abilities (`static_rules::flash_granters`: Valley Floodcaller's "noncreature
-/// spells", Rattlechains's "Spirit spells"). Asked of the spell on the stack, as it is cast (`other_flash_permissions`) or as
-/// it would be (`SpellsAsCast`), or of the card where it is where that is the same.
+/// spells", Rattlechains's "Spirit spells"). Asked of the spell the card would be (`flash_permissions_as_cast`), or of the card
+/// where it is where that is the same.
 pub(crate) fn flash_permissions(cx: &Cx, q: &dyn Query, granters: &[crate::static_rules::RuleText], player: PlayerId, spell: ObjectId) -> Vec<ObjectId> {
     let chars = q.chars(spell);
     let mut by: Vec<ObjectId> = static_rules::flash_effects(cx, player).filter(|(_, spells)| spells.has(&chars)).map(|(source, _)| source).collect();

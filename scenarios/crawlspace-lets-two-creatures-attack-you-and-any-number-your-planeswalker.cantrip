@@ -1,0 +1,57 @@
+# Crawlspace: no more than two creatures can attack Bot1 each combat (CR 508.1c); a third may attack Jace Beleren. A second
+# Crawlspace leaves the limit at two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Crawlspace
+Jace Beleren
+Crawlspace
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Raging Goblin
+Raging Goblin
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crawlspace.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1; Raging Goblin#3 > Bot1)
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1; Raging Goblin#3 > Jace Beleren)
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crawlspace.Cast
+[T4 Bot2.Main1]
+! Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1; Raging Goblin#3 > Bot1)
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1; Raging Goblin#3 > Jace Beleren)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 1

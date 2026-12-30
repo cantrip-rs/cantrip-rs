@@ -1,0 +1,65 @@
+# Lodestone Myr: "Tap an untapped artifact you control: This creature gets +1/+1 until end of turn." It taps itself the turn
+# it enters; with all of Bot1's artifacts tapped, Bot2's untapped Ornithopter cannot pay. On turn 3 it attacks past a block.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Lodestone Myr
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Ornithopter
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lodestone Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lodestone Myr.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lodestone Myr.Power = 3
+? Bot1.Battlefield.Lodestone Myr.Tapped = true
+! Bot1.Battlefield.Lodestone Myr.Activate(Cost: short)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Lodestone Myr.Power = 2
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Lodestone Myr > Bot2)
+Bot2.Block(Grizzly Bears > Lodestone Myr)
+Bot1.Battlefield.Lodestone Myr.Activate
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lodestone Myr.Activate
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lodestone Myr.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Lodestone Myr.Power = 5
+Bot2.Life = 17
+Bot1.Battlefield.Mox Sapphire.Tapped = false

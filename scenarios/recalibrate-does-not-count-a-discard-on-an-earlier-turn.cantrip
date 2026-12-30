@@ -1,0 +1,36 @@
+# Recalibrate: "this turn". Bot1 cycled Lonely Sandbar on turn 1, so on turn 3 it has discarded nothing and draws nothing (CR 608.2c).
+
+[Bot1 Deck]
+Gleemox x2
+Lonely Sandbar
+Recalibrate
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Lonely Sandbar.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 15
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Recalibrate.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Hand.Memnite.Colors =
+Bot1.Library.Count = 15

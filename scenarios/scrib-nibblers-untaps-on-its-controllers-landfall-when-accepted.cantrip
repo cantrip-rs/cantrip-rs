@@ -1,0 +1,50 @@
+# Scrib Nibblers: "{T}: Exile the top card of target player's library. If it's a land card, you gain 1 life" (CR 701.13a) and
+# "Landfall — Whenever a land you control enters, you may untap this creature" (CR 603.2). Turn 1 Black Lotus (black) pays for
+# the Nibblers. Turn 3 it exiles Bot2's top card, Black Lotus, a nonland: no life. Bot1 then plays a Forest and accepts the
+# untap, so the Nibblers can tap again and exile Bot2's Island: a land, so Bot1 gains 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Scrib Nibblers
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x8
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scrib Nibblers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scrib Nibblers.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot2.Library.Count = 20
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Scrib Nibblers.Tapped = false
+Bot1.Battlefield.Scrib Nibblers.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.Scrib Nibblers.Tapped = true

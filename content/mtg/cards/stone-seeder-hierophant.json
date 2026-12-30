@@ -1,0 +1,8 @@
+{
+  "name": "Stone-Seeder Hierophant",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Landfall — Whenever a land you control enters, untap this creature.\n{T}: Untap target land."
+}

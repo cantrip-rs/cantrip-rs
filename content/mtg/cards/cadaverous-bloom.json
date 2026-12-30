@@ -1,0 +1,6 @@
+{
+  "name": "Cadaverous Bloom",
+  "manaCost": "{3}{B}{G}",
+  "type": "Enchantment",
+  "oracleText": "Exile a card from your hand: Add {B}{B} or {G}{G}."
+}

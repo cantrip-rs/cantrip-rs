@@ -1,0 +1,85 @@
+# Soul Stair Expedition: "up to two target creature cards" allows none (CR 115.1d). Bot1 pays the cost with no target chosen,
+# and both Ornithopters stay in its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Tormod's Crypt
+Soul Stair Expedition
+Ornithopter
+Ornithopter
+Island x23
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Soul Stair Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = 3
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Soul Stair Expedition.Activate
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Soul Stair Expedition = (absent)
+Bot1.Graveyard.Ornithopter#2.Power = 0
+Bot1.Hand.Count = 2

@@ -1,0 +1,55 @@
+# Strider, Ranger of the North: the target is Bot2's Six (2/4). Bot1's landfall makes it 3/5, under 4, so it gains no first strike
+# (CR 608.2c). Six is 2/4 again on turn 4 (CR 611.2a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Strider, Ranger of the North
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Six
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Strider, Ranger of the North.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Six.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Target(Bot2.Battlefield.Six)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Six.Power = 3
+? Bot2.Battlefield.Six.Toughness = 5
+? Bot2.Battlefield.Six.Keywords = Reach
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Six.Power = 2
+Bot2.Battlefield.Six.Toughness = 4
+Bot2.Battlefield.Six.Keywords = Reach

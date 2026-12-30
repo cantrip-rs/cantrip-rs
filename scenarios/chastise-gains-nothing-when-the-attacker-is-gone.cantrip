@@ -1,0 +1,45 @@
+# Chastise: with its only target gone the whole spell does nothing (CR 608.2b). Bot2 returns its attacking Memnite to
+# its hand with Unsummon in response: Bot1 gains no life.
+
+[Bot1 Deck]
+Chastise
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Unsummon
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chastise.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Chastise
+Bot2.Graveyard = Unsummon

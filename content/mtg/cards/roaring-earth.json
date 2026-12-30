@@ -1,0 +1,6 @@
+{
+  "name": "Roaring Earth",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature or Vehicle you control.\nChannel — {X}{G}{G}, Discard this card: Put X +1/+1 counters on target land you control. It becomes a 0/0 green Spirit creature with haste. It's still a land."
+}

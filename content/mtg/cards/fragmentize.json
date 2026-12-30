@@ -1,0 +1,6 @@
+{
+  "name": "Fragmentize",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact or enchantment with mana value 4 or less."
+}

@@ -1,0 +1,49 @@
+# Faithless Looting discards Emrakul: it goes to exile, and Bot1 casts it for its madness cost, six {C} (CR 702.35a),
+# one of seven colorless mana remaining. It is cast, so Bot1 gains control of Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mana Vault
+Sol Ring
+Ancient Tomb
+Faithless Looting
+Emrakul, the World Anew
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Faithless Looting.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+? Bot1.Mana = {C}{C}{C}{C}{C}{C}{C}
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Emrakul, the World Anew; Island)
+? Exile = Emrakul, the World Anew
+Bot1.Accept
+? Bot1.Mana = {C}
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Emrakul, the World Anew.Power = 12
+Bot1.Life = 18

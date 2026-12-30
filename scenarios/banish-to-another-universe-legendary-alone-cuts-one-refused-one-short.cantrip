@@ -1,0 +1,64 @@
+# Banish to Another Universe {4}{W}, "Affinity for historic permanents" (CR 702.41a, 700.6): one less for each artifact, legendary
+# and/or Saga permanent you control. Aunt May ({W}, Legendary Creature) is the only historic permanent, so the cost is {3}{W} = 4.
+# Turn 5: three lands are one short, refused. Turn 7: a fourth land pays exactly, and Bot2's Grizzly Bears is exiled. A mutant that
+# counts a legendary creature only with a Saga or artifact would leave the cost at 5 and refuse the cast on turn 7.
+
+[Bot1 Deck]
+Aunt May
+Banish to Another Universe
+Plains
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aunt May.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Banish to Another Universe.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Banish to Another Universe.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Exile = Grizzly Bears

@@ -1,0 +1,45 @@
+# Kaleidostone: "When this artifact enters, draw a card." and "{5}, {T}, Sacrifice this artifact: Add {W}{U}{B}{R}{G}." Cast on
+# turn one for {2} from two pooled Moxen (its enters draws a Plains). On turn three five mana (four Moxen and an Island) pays {5}; the
+# Kaleidostone is sacrificed and the pool holds {W}{U}{B}{R}{G}. The hand is Island, Plains, Plains (Island played, two draws).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Kaleidostone
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kaleidostone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Kaleidostone.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+
+[Expect]
+Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Graveyard = Kaleidostone
+Bot1.Battlefield = Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Hand.Count = 3

@@ -71,7 +71,7 @@ static CUB: CardDef = CardDef {
 static FREEDOM: CardDef = CardDef {
     name: "Cast As Spell Test Freedom",
     types: TypeSet::of(&[CardType::Enchantment]),
-    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: spirit_you_cast_free, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
+    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: spirit_you_cast_free, cost: InsteadOfManaCost::WithoutPaying, ..SpellAlternative::PLAIN }],
     ..CardDef::BLANK
 };
 
@@ -127,7 +127,7 @@ fn you_cast(_: &dyn Query, asker: &Asker, _: ObjectId, player: PlayerId) -> bool
 static GENEROSITY: CardDef = CardDef {
     name: "Cast As Spell Test Generosity",
     types: TypeSet::of(&[CardType::Enchantment]),
-    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: you_cast, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
+    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: you_cast, cost: InsteadOfManaCost::WithoutPaying, ..SpellAlternative::PLAIN }],
     ..CardDef::BLANK
 };
 

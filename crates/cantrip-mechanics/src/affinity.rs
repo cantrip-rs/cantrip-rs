@@ -1,7 +1,8 @@
-//! Affinity (CR 702.41a): affinity for artifacts (Emry, Lurker of the Loch and Thoughtcast, and Sami, Wildcat Captain's spells you cast) and for a basic land type
-//! (Sapling Nursery's Forests), a creature type (Scales of Shale's Lizards), creatures (Witherbloom, the Balancer) and
-//! artifact creatures (Borg Cube, Urza, Chief Artificer), outlaws (Hellspur Brute), planeswalkers (Tomik, Wielder of Law) and Auras
-//! (the enchantment spells of Pearl-Ear, Imperial Advisor's controller).
+//! Affinity (CR 702.41a): affinity for artifacts (Emry, Lurker of the Loch and Thoughtcast, and Sami, Wildcat Captain's spells you
+//! cast) and for a basic land type (Sapling Nursery's Forests), a creature type (Scales of Shale's Lizards), creatures (Witherbloom,
+//! the Balancer) and artifact creatures (Borg Cube, Urza, Chief Artificer), outlaws (Hellspur Brute), planeswalkers (Tomik, Wielder
+//! of Law), enchantments (Brine Giant), Equipment (Rebel Salvo), tokens (Junk Winder), historic permanents (Banish to Another
+//! Universe) and Auras (the enchantment spells of Pearl-Ear, Imperial Advisor's controller).
 
 use cantrip_api::*;
 
@@ -27,6 +28,18 @@ pub fn spells_you_cast_have_affinity_for_artifacts(q: &dyn Query, source: Object
     for_artifacts(q, source, player, costed, &[])
 }
 
+/// "Artifact creature spells you cast have affinity for artifacts" (CR 702.41a, 702.41b, 604.1): as
+/// `spells_you_cast_have_affinity_for_artifacts`, of its controller's artifact creature spells only; one that has affinity for
+/// artifacts itself has it twice. Mycosynth Golem prints it, as a cost change in `CardDef::cost_changes`.
+pub fn artifact_creature_spells_you_cast_have_affinity_for_artifacts(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {
+    let Costed::Spell(spell) = costed else { return CostDelta::NONE };
+    let chars = q.chars(spell);
+    if !chars.is(CardType::Artifact) || !chars.is(CardType::Creature) {
+        return CostDelta::NONE;
+    }
+    spells_you_cast_have_affinity_for_artifacts(q, source, player, costed, targets)
+}
+
 /// A spell costs {1} less to cast for each artifact creature you control (CR 702.41a). Borg Cube and Urza, Chief Artificer
 /// print affinity for artifact creatures.
 pub fn for_artifact_creatures(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
@@ -34,6 +47,30 @@ pub fn for_artifact_creatures(q: &dyn Query, _: ObjectId, player: PlayerId, _: C
         let c = q.chars(id);
         c.is(CardType::Artifact) && c.is(CardType::Creature)
     })
+}
+
+/// "Affinity for enchantments" (CR 702.41a): this spell costs {1} less to cast for each enchantment you control. Brine Giant
+/// and Sky-Blessed Samurai print it.
+pub fn for_enchantments(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    less_for_each_permanent(q, player, |id| q.chars(id).is(CardType::Enchantment))
+}
+
+/// "Affinity for Equipment" (CR 702.41a): this spell costs {1} less to cast for each Equipment you control. Oxidda Finisher,
+/// Rebel Salvo, Goldwardens' Gambit and Nahiri, Forged in Fury print it.
+pub fn for_equipment(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    less_for_each_permanent(q, player, |id| q.chars(id).has_subtype(Subtype::Equipment))
+}
+
+/// "Affinity for tokens" (CR 702.41a, 111.1): this spell costs {1} less to cast for each token you control, of any type. Junk Winder
+/// prints it.
+pub fn for_tokens(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    less_for_each_permanent(q, player, |id| q.obj(id).token)
+}
+
+/// "Affinity for historic permanents" (CR 702.41a, 700.6): this spell costs {1} less to cast for each artifact, legendary, and/or Saga
+/// permanent you control, one that is more than one of them counted once. Banish to Another Universe prints it.
+pub fn for_historic_permanents(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    less_for_each_permanent(q, player, |id| crate::triggers::is_historic(q, id))
 }
 
 /// "Affinity for [basic land type]es" (CR 702.41a): this spell costs {1} less to cast for each land of that type you control,

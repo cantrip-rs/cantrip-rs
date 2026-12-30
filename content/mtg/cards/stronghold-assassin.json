@@ -1,0 +1,8 @@
+{
+  "name": "Stronghold Assassin",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Phyrexian Zombie Assassin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}, Sacrifice a creature: Destroy target nonblack creature."
+}

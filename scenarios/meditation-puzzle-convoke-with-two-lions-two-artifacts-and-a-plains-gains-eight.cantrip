@@ -1,0 +1,52 @@
+# Meditation Puzzle ({3}{W}{W}, convoke, instant): on turn 3 the Lions pay {W}{W}, one Memnite and the Ornithopter pay {1} each, and the Plains tapped
+# into the pool pays the last {1} (CR 702.51a, CR 605). The Plains is tapped, the pool is empty and Bot1 gains exactly 8 life (CR 119.3).
+
+[Bot1 Deck]
+Meditation Puzzle
+Plains
+Plains
+Savannah Lions
+Savannah Lions
+Memnite
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Meditation Puzzle.Cast(Convoke: Savannah Lions#1, Savannah Lions#2, Memnite#1, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Life = 28
+Bot1.Battlefield.Savannah Lions#2.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = false
+Bot1.Battlefield.Plains#1.Tapped = true
+Bot1.Battlefield.Plains#2.Tapped = true
+Bot1.Graveyard = Meditation Puzzle

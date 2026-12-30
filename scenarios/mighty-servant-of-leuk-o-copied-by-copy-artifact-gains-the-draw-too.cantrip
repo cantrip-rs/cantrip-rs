@@ -1,0 +1,44 @@
+# Copy Artifact enters as a copy of Mighty Servant of Leuk-o. Two Grizzly Bears crew the copy, and the ability it gains draws Bot1 two
+# cards.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Emerald
+Grizzly Bears x2
+Mighty Servant of Leuk-o
+Copy Artifact
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mighty Servant of Leuk-o.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Copy Artifact.Cast
+Bot1.Accept
+Bot1.Target(Mighty Servant of Leuk-o)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mighty Servant of Leuk-o#2.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears#1; Grizzly Bears#2)
+[Bot1.BeginCombat]
+Bot1.Attack(Mighty Servant of Leuk-o#2 > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Mighty Servant of Leuk-o#2.Types = Artifact; Enchantment; Creature

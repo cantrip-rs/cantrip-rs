@@ -1,0 +1,36 @@
+# Sage of the Unknowable: "{T}: Add {C}. Spend this mana only to cast a colorless spell or to activate an ability." Cast on turn one
+# for {1}{U} from pooled Island and Mox Jet mana. On turn three its {C} pays for Sol Ring, a colorless spell (CR 105.2c).
+
+[Bot1 Deck]
+Island
+Mox Jet
+Sage of the Unknowable
+Sol Ring
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sage of the Unknowable.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sage of the Unknowable.Activate
+? Bot1.Mana = {C} (AnyOf(ColorlessSpells+Abilities))
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield = Island; Mox Jet; Sage of the Unknowable; Sol Ring

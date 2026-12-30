@@ -1,0 +1,6 @@
+{
+  "name": "Annihilating Fire",
+  "manaCost": "{1}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Annihilating Fire deals 3 damage to any target. If a creature dealt damage this way would die this turn, exile it instead."
+}

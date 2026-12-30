@@ -1,0 +1,6 @@
+{
+  "name": "Ominous Seas",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you draw a card, put a foreshadow counter on this enchantment.\nRemove eight foreshadow counters from this enchantment: Create an 8/8 blue Kraken creature token.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

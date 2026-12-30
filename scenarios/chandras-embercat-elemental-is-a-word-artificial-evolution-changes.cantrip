@@ -1,0 +1,35 @@
+# Artificial Evolution (CR 612.2) turns "Elemental" into "Goblin" in Chandra's Embercat's text: its {R} may then be spent on a Goblin
+# spell or a Chandra planeswalker spell. On turn 3 it can't cast Spark Elemental ({R}) any more, but it does cast Raging Goblin ({R}).
+
+[Bot1 Deck]
+Black Lotus
+Chandra's Embercat
+Mox Sapphire
+Artificial Evolution
+Spark Elemental
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra's Embercat.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Chandra's Embercat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra's Embercat.Activate
+? Bot1.Mana = {R} (ChandraOrGoblinSpells)
+! Bot1.Hand.Spark Elemental.Cast(Mana: short)
+Bot1.Hand.Raging Goblin.Cast
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Chandra's Embercat; Mox Sapphire; Raging Goblin

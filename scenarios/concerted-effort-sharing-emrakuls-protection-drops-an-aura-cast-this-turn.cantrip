@@ -1,0 +1,48 @@
+# White Knight wears Holy Strength, cast on an earlier turn, when Feather of Flight, cast in response to Concerted Effort's
+# upkeep trigger, joins it. As the Knight gains protection from permanents that were cast this turn from Emrakul, the
+# Feather is put into the graveyard (CR 702.16c, 704.5m); Holy Strength stays.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Emrakul, the World Anew
+Concerted Effort
+White Knight
+Holy Strength
+Feather of Flight
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Concerted Effort.Cast(Ability: Without paying)
+Bot1.Hand.White Knight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.White Knight; Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Emrakul, the World Anew.Cast(Ability: Without paying)
+Bot1.Target(Bot2)
+[T4 Bot2.Upkeep]
+Bot1.Hand.Feather of Flight.Cast(Bot1.Battlefield.White Knight; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Feather of Flight.AttachedTo = White Knight
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.White Knight.ProtectionFromCastThisTurn = true
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Holy Strength.AttachedTo = White Knight
+Bot1.Graveyard = Feather of Flight; Show and Tell; Black Lotus

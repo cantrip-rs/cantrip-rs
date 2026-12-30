@@ -1,0 +1,87 @@
+# Etchings of the Chosen (CR 205.3m, 607.2d): with Goblin chosen, its controller's Goblins and changeling get +1/+1, not the
+# Grizzly Bears nor the other player's Goblin. The sacrifice takes a creature of that type - a Woodland Changeling is one, Firdoch Core, a
+# changeling but no creature, is not -
+# and any creature of theirs, the Bears too (the ruling), gains indestructible until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Etchings of the Chosen
+Grizzly Bears
+Woodland Changeling
+Mox Jet
+Black Lotus
+Universal Automaton
+Island
+Firdoch Core
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Goblin Cratermaker
+Shock
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Etchings of the Chosen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Cratermaker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Woodland Changeling.Power = 3
+? Bot2.Battlefield.Goblin Cratermaker.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Firdoch Core.Activate(Color: Blue)
+Bot1.Battlefield.Etchings of the Chosen.Activate(Grizzly Bears)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Firdoch Core)
+Bot1.Choose(Woodland Changeling)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Turn = 8
+Bot1.Graveyard.Count = 3

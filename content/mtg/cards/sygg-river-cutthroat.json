@@ -1,0 +1,8 @@
+{
+  "name": "Sygg, River Cutthroat",
+  "manaCost": "{U/B}{U/B}",
+  "type": "Legendary Creature — Merfolk Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "At the beginning of each end step, if an opponent lost 3 or more life this turn, you may draw a card. (Damage causes loss of life.)"
+}

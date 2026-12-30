@@ -1194,31 +1194,31 @@ fn put_land_onto_battlefield(g: &mut dyn Game, card: ObjectId, tapped: bool) -> 
 /// library, `None` when the library is empty and nothing is looked at; one that was not put anywhere is still there. Mobile
 /// Homestead prints it as it is; `look_at_top_land_onto_battlefield_else_hand` adds the card going to the hand.
 pub fn look_at_top_may_put_land_onto_battlefield(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
-    look_at_top_may_put_onto_battlefield(g, item, CardType::Land, Purpose::Optional, tapped)
+    look_at_top_may_put_onto_battlefield(g, item, |c| c.is(CardType::Land), Purpose::Optional, tapped)
 }
 
-/// `look_at_top_may_put_land_onto_battlefield` for a card of the type `kind`, asked as `purpose`.
-fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, kind: CardType, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
+/// `look_at_top_may_put_land_onto_battlefield` for a card `wanted` says qualifies, asked as `purpose`.
+fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, wanted: impl Fn(&Chars) -> bool, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
     let looked = top_of_library(g, item.controller, 1);
     g.look_at(item.controller, &looked);
     g.end_sentence();
     let Some(&top) = looked.first() else { return Ok(None) };
-    if crate::effects::ask_may(g, item.controller, item.object, purpose)? && g.chars(top).is(kind) {
+    if crate::effects::ask_may(g, item.controller, item.object, purpose)? && wanted(&g.chars(top)) {
         g.put_onto_battlefield(top, item.controller, tapped)?;
     }
     g.end_sentence();
     Ok(Some(top))
 }
 
-/// "Look at the top card of your library. If it's a [`kind`] card, you may put it onto the battlefield [tapped]. If you don't put
+/// "Look at the top card of your library. If it's a [`wanted`] card, you may put it onto the battlefield [tapped]. If you don't put
 /// the card onto the battlefield, put it into your hand." (CR 701.20a, 608.2c): the card is looked at whatever it is, and the player
 /// asked as `purpose` whatever it is (`look_at_top_may_put_land_onto_battlefield`). "If you don't" asks what the player chose, not
 /// what then happened (CR 118.12): a card they chose to put there that a replacement effect sent elsewhere stays where it went. So
 /// only a card still in the library goes to the hand: one of another type, one the player declined, and one that can't enter
 /// (Grafdigger's Cage), which nobody put anywhere. An empty library does nothing. Believe (Reason // Believe) prints it of a
-/// creature card, and `look_at_top_land_onto_battlefield_else_hand`'s cards of a land.
-pub fn look_at_top_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, kind: CardType, purpose: Purpose, tapped: bool) -> Result<(), Suspend> {
-    if let Some(top) = look_at_top_may_put_onto_battlefield(g, item, kind, purpose, tapped)? {
+/// creature card, N'Yami-Class Mother Ship of a permanent card, and `look_at_top_land_onto_battlefield_else_hand`'s cards of a land.
+pub fn look_at_top_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, wanted: impl Fn(&Chars) -> bool, purpose: Purpose, tapped: bool) -> Result<(), Suspend> {
+    if let Some(top) = look_at_top_may_put_onto_battlefield(g, item, wanted, purpose, tapped)? {
         // A card that left the library is a new object, which this does not name (CR 400.7).
         g.return_to_hand(&[top]);
     }
@@ -1228,7 +1228,7 @@ pub fn look_at_top_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem
 /// `look_at_top_onto_battlefield_else_hand` of a land card. Risen Reef and Fecund Greenshell (tapped) and Wickerfolk Thresher
 /// (untapped) print it.
 pub fn look_at_top_land_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<(), Suspend> {
-    look_at_top_onto_battlefield_else_hand(g, item, CardType::Land, Purpose::Optional, tapped)
+    look_at_top_onto_battlefield_else_hand(g, item, |c| c.is(CardType::Land), Purpose::Optional, tapped)
 }
 
 /// "Look at the top `count` cards of your library. Put up to `most` [`kind`] cards [with total mana value N or less]
@@ -1360,7 +1360,7 @@ pub fn look_for_type_or_two_basic_land_types(g: &mut dyn Game, item: &StackItem,
 /// library: those still in it, a card taken having left. Narset, Parter of Veils, Once Upon a Time and United Battlefront print it.
 /// "Put the rest on the bottom of their library in a random order" (CR 401.4, 701.57a): the cards an exiling walk exiled
 /// that are still in exile - the card it stopped on has been cast, put into a hand or assimilated - go to the bottom of
-/// their owner's library, shuffled among themselves. Discover and The Borg Queen print it, the first as "the other
+/// their owner's library, shuffled among themselves. Discover, The Borg Queen and Sanwell, Avenger Ace print it, the first as "the other
 /// exiled cards go to the bottom of the library in a random order".
 pub fn rest_of_exiled_to_bottom_in_random_order(g: &mut dyn Game, exiled: &[ObjectId]) {
     let rest: Vec<ObjectId> = exiled.iter().copied().filter(|&c| is_live(g, c) && g.obj(c).zone.is(ZoneKind::Exile)).collect();
@@ -1368,10 +1368,11 @@ pub fn rest_of_exiled_to_bottom_in_random_order(g: &mut dyn Game, exiled: &[Obje
 }
 
 /// "Each player mills `count` cards" (CR 701.17a, 101.4): every player in the game mills together, as one instruction, and a
-/// player with fewer cards mills what they have (CR 701.17b). The cards milled, of every player, as they are where they went (a
-/// graveyard, or another public zone by a replacement effect, CR 701.17c), for "from among the milled cards" and "put into a graveyard this
-/// way". Dread Summons (X) and Gyruda, Doom of Depths (four) read them; `effects::each_player_mills` is the sentence alone.
-pub fn each_player_mills(g: &mut dyn Game, count: u32) -> Vec<ObjectId> {
+/// player with fewer cards mills what they have (CR 701.17b). The cards milled, of every player, as they are where they went
+/// (`MillResult`): those in a public zone (CR 701.17c) for "from among the milled cards" and "put into a graveyard this way" (Dread
+/// Summons, X; Gyruda, Doom of Depths, four), every one for "if a land card was milled this way" (Locke, Treasure Hunter, one).
+/// `effects::each_player_mills` is the sentence alone.
+pub fn each_player_mills(g: &mut dyn Game, count: u32) -> MillResult {
     let mills: Vec<(PlayerId, u32)> = g.state().apnap().map(|p| (p, count)).collect();
     g.mill_together(&mills)
 }
@@ -1717,8 +1718,8 @@ pub fn top_take_one_rest_to_graveyard(
     Ok(())
 }
 
-/// "If two cards that share [a quality] were milled this way" (CR 608.2c, 701.17c): whether any two of `milled`, the cards a
-/// `Game::mill` returned, are such a pair, `share` judging two of them where they went (a graveyard, or another public zone by a
+/// "If two cards that share [a quality] were milled this way" (CR 608.2c): whether any two of `milled`, every card milled
+/// (`MillResult::milled`), are such a pair, `share` judging two of them where they went (a graveyard, or another zone by a
 /// replacement effect). It is asked of every card milled, however many that is and not the two the text says to mill: a replacement effect
 /// may have made it more (CR 614.1a: The Water Crystal), and a short library fewer (CR 701.17b), one or none being no two
 /// cards. Grindstone (a color) and The Tale of Tamiyo (a card type) print it.
@@ -1788,15 +1789,15 @@ pub fn mill_then_put_onto_battlefield(
 
 /// "Mill `count` cards. When you do, [`reflexive`]" (CR 701.17, 603.12): the reflexive ability triggers when the controller
 /// carried out the mill in full - as many cards milled as the instruction said once replacement effects changed it. With
-/// fewer cards in the library they mill what they can and nothing triggers (CR 701.17b; Wick's Patrol's ruling), and so too
-/// when a replacement effect kept a card from being milled. A replacement that changes the number (The Water Crystal's
+/// fewer cards in the library they mill what they can and nothing triggers (CR 701.17b; Wick's Patrol's ruling). A card a
+/// replacement effect puts elsewhere, even into its library, is milled (`MillResult::milled`). A replacement that changes the number (The Water Crystal's
 /// "that many cards plus four instead", CR 614.6) changes what "in full" is: mill three becomes mill seven, and it
 /// triggers only if seven were milled (the project owner's ruling, 2026-11-05). It chooses its target as it goes on the
 /// stack, the milled cards included. Primal Witchstalker, Yathan Roadwatcher, Wick's Patrol, The Last Ronin (II) and
 /// Kraven's Last Hunt (I) print it.
 pub fn mill_then_reflexive(g: &mut dyn Game, item: &StackItem, count: u32, reflexive: AbilityRef) {
     let milled = g.mill_result(item.controller, count);
-    if milled.cards.len() as u32 == milled.count {
+    if milled.milled.len() as u32 == milled.count {
         g.reflexive_trigger(item.object, item.controller, reflexive, Target::None);
     }
 }
@@ -2121,8 +2122,8 @@ pub fn exile_top_play_this_turn(g: &mut dyn Game, player: PlayerId, count: usize
 
 /// "Exile the top card of your library. You may play it this turn" as a resolving ability's whole effect:
 /// `exile_top_play_this_turn` for the ability's controller, one card. An empty library exiles nothing. Laelia, the Blade Reforged,
-/// Emberheart Challenger, Experimental Synthesizer, Gwen Stacy's Ghost-Spider, Kirk, Commanding Officer, Chandra, Pyromaster and
-/// Bell Borca, Spectral Sergeant print it.
+/// Emberheart Challenger, Experimental Synthesizer, Gwen Stacy's Ghost-Spider, Kirk, Commanding Officer, Chandra, Pyromaster,
+/// Bell Borca, Spectral Sergeant and Urabrask, Heretic Praetor print it.
 pub fn exile_top_card_play_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     exile_top_play_this_turn(g, item.controller, 1);
     Ok(())
@@ -2890,12 +2891,12 @@ pub fn mill_two_then_counters_for_each_artifact_or_creature_card(g: &mut dyn Gam
 }
 
 /// Mills the payer's top cards as a part of a cost (CR 701.17a): nothing is chosen for it, it can't be paid with fewer cards in
-/// the library than it mills (CR 701.17b), and a card a replacement effect puts elsewhere was milled all the same (CR 701.17c).
+/// the library than it mills (CR 701.17b), and a card a replacement effect puts elsewhere was milled all the same.
 static MILL: pay::PayRule = pay::PayRule {
     does: pay::Does::new(pay::Act::Remove, pay::Zones::LIBRARY, pay::Zones::GRAVEYARD),
     able: |q, p| q.state().zone(Zone::library(p.payer())).len() >= p.n as usize,
     pay: |g, p, _| {
-        let milled = g.mill(p.payer(), p.n);
+        let milled = g.mill_result(p.payer(), p.n).milled;
         Ok((milled.len() >= p.n as usize).then_some(milled))
     },
     words: |_, p| if p.n == 1 { "Mill a card".into() } else { format!("Mill {} cards", p.n) },

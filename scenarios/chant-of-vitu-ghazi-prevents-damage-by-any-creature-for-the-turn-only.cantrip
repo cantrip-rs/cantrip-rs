@@ -1,0 +1,63 @@
+# Chant of Vitu-Ghazi ({6}{W}{W}, convoke) in Bot2's turn 4, paid by Black Lotus and five Memnites. Mogg Fanatic's ability deals no damage
+# and Bot1 gains 1; Raging Goblin, cast after the Chant, deals none in combat and Bot1 gains 1 again. Lightning Bolt is no creature and
+# deals 3: 20 + 1 + 1 - 3 = 19. On turn 6 the Goblin's damage is dealt: 18.
+
+[Bot1 Deck]
+Black Lotus
+Memnite x5
+Chant of Vitu-Ghazi
+Island x18
+
+[Bot2 Deck]
+Mountain x3
+Mogg Fanatic
+Raging Goblin
+Lightning Bolt
+Mox Ruby
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mogg Fanatic.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chant of Vitu-Ghazi.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4, Memnite#5)
+Bot1.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mogg Fanatic.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 21
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin.Tapped = false
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 18
+Bot2.Life = 20

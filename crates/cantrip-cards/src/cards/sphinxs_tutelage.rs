@@ -9,9 +9,9 @@ use cantrip_oracle as oracle;
 fn mill_two_and_repeat_if_shared_color(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
     loop {
-        let milled = g.mill(player, 2);
+        let milled = g.mill_result(player, 2).milled;
         let nonland: Vec<ObjectId> = milled.into_iter().filter(|&card| !g.chars(card).is(CardType::Land)).collect();
-        if !library::two_milled_cards_share(&nonland, |a, b| g.chars(a).colors.intersects(g.chars(b).colors)) {
+        if g.reached_event_limit() || !library::two_milled_cards_share(&nonland, |a, b| g.chars(a).colors.intersects(g.chars(b).colors)) {
             return Ok(());
         }
     }

@@ -1,0 +1,69 @@
+# Hill Giant has the ability Sokrates gives, and Bot1's Jade Monolith turns its combat damage from the blocking Ornithopter to Bot1 (CR
+# 614.9). The 3 is prevented; Bot1 is both "this creature's controller" and "that player", and draws one card twice (Diviner Spirit's
+# ruling on the same words). Bot2 draws none.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Sokrates, Athenian Teacher
+Hill Giant
+Jade Monolith
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sokrates, Athenian Teacher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jade Monolith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sokrates, Athenian Teacher.Activate(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Ornithopter > Hill Giant)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Jade Monolith.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 1
+Prevented = 3 Hill Giant > Bot1 by Hill Giant

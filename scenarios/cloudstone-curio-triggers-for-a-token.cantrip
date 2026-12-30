@@ -1,0 +1,32 @@
+# Cloudstone Curio: a nonartifact token entering is a permanent entering too; the Squirrel lets Bot1 return Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Cloudstone Curio
+Ornithopter
+Chatter of the Squirrel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cloudstone Curio.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Chatter of the Squirrel.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield = Cloudstone Curio; Mox Emerald; Squirrel Token

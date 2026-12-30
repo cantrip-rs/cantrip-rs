@@ -1,0 +1,50 @@
+# Golden Argosy (cost 4, 3/6, Crew 1; "Whenever Golden Argosy attacks, exile each creature that crewed it this turn. Return them to the
+# battlefield tapped under their owner's control at the beginning of the next end step"): Bot1 casts the Argosy on turn 1 with Black
+# Lotus (three green) and Mox Pearl. On turn 3 Grizzly Bears (cast with Mox Emerald and a Plains) crews it, and the Argosy attacks Bot2
+# unblocked for 3 (20 to 17). The Bears are exiled and return tapped at the beginning of turn 3's end step, so on turn 4 they are tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Golden Argosy
+Grizzly Bears
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Golden Argosy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Golden Argosy.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+[Bot1.BeginCombat]
+Bot1.Attack(Golden Argosy > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Exile.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Grizzly Bears.Tapped = true

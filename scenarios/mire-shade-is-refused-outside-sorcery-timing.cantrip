@@ -1,0 +1,46 @@
+# Mire Shade (CR 602.5d): "Activate only as a sorcery". Mox Jet is untapped and a Swamp is there all along. The ability is refused with a spell
+# on the stack, on Bot2's turn, and in Bot1's own upkeep; in Bot1's main phase of turn 3 it works.
+
+[Bot1 Deck]
+Black Lotus
+Mire Shade
+Swamp
+Mox Jet
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mire Shade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Mire Shade.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Mire Shade.Activate
+[T3 Bot1.Upkeep]
+? Turn = 3
+! Bot1.Battlefield.Mire Shade.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mire Shade.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mire Shade.Power = 2
+Bot1.Battlefield.Mire Shade.Toughness = 2
+Bot1.Battlefield.Mire Shade.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Swamp; Black Lotus

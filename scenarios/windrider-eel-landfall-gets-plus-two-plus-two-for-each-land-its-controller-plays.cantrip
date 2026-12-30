@@ -1,0 +1,45 @@
+# Windrider Eel: landfall gives this creature +2/+2 until end of turn (CR 603.2, 611.2a). Bot1 casts it on turn 1 and plays an
+# Island: it is 4/4 that turn, and 2/2 again by turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Windrider Eel
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Windrider Eel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Windrider Eel.Power = 4
+? Bot1.Battlefield.Windrider Eel.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Windrider Eel.Power = 2
+? Bot1.Battlefield.Windrider Eel.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Windrider Eel.Power = 2
+Bot1.Battlefield.Windrider Eel.Toughness = 2
+Bot1.Battlefield.Windrider Eel.Keywords = Flying

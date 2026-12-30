@@ -104,6 +104,16 @@ fn resolve(game: &mut Game, spell: ObjectId) -> ObjectId {
     game.state.obj(spell).became.expect("the spell resolved")
 }
 
+/// What `object`'s delve exiled as it was cast, wherever it is now, asked with no read of the history counted.
+fn exiled_to_cast(game: &mut Game, object: ObjectId) -> Vec<ObjectId> {
+    let cx = cx(game);
+    let by = cx.text_linked(object);
+    cantrip_api::history::take_reads();
+    let cards = cantrip_api::history::exiled_to_cast(&cx.g.state, by, &cx.g.log);
+    assert_eq!(cantrip_api::history::take_reads(), 0, "what was paid is settled");
+    cards
+}
+
 fn exiled_with(game: &mut Game, object: ObjectId) -> Vec<ObjectId> {
     let cx = cx(game);
     let by = cx.text_linked(object);
@@ -134,6 +144,34 @@ fn the_delved_cards_are_exiled_with_the_permanent_while_they_stay_in_exile() {
     assert_eq!(exiled_with(&mut game, drake), exiled);
     cantrip_api::Game::return_to_hand(&mut cx(&mut game), &exiled[..1]);
     assert_eq!(exiled_with(&mut game, drake), exiled[1..]);
+}
+
+/// "Was exiled with" is about the past (Soulflayer; the owner's ruling, 2026-12-29): a delved card that has left exile was exiled with
+/// the permanent all the same, and is read as it last was in exile (CR 608.2h). A copy of the spell and its token have it too (CR
+/// 707.10), a permanent that left and came back has none (CR 400.7), and what was exiled with it otherwise is not what paid for it.
+#[test]
+fn a_delved_card_that_left_exile_was_exiled_with_the_permanent() {
+    let (mut game, card, buried) = game(&DRAKE, &[]);
+    let (spell, exiled) = cast(&mut game, card, &buried);
+    let drake = resolve(&mut game, spell);
+    let by = cx(&mut game).text_linked(drake);
+    let other = put(&mut game, &LAND, Zone::graveyard(YOU));
+    ops::exile_with(&mut cx(&mut game), &[other], by, false);
+    cantrip_api::Game::return_to_hand(&mut cx(&mut game), &exiled[..1]);
+    assert_eq!(exiled_to_cast(&mut game, drake), exiled);
+    assert!(cantrip_api::Query::chars(&cx(&mut game), exiled[0]).is(CardType::Land));
+    let gone = cantrip_api::Game::exile_all(&mut cx(&mut game), &[drake])[0];
+    let back = put(&mut game, &DRAKE, Zone::BATTLEFIELD);
+    assert_eq!(exiled_to_cast(&mut game, gone), []);
+    assert_eq!(exiled_to_cast(&mut game, back), []);
+
+    let (mut game, card, buried) = self::game(&DRAKE, &[]);
+    let (spell, exiled) = cast(&mut game, card, &buried);
+    let copy = copy_of(&mut game, spell);
+    assert_eq!(exiled_to_cast(&mut game, copy), exiled);
+    let token = token_of(&mut game, copy);
+    cantrip_api::Game::return_to_hand(&mut cx(&mut game), &exiled[..1]);
+    assert_eq!(exiled_to_cast(&mut game, token), exiled);
 }
 
 /// CR 400.7: the permanent exiled and put back is a new object, with nothing exiled with it.

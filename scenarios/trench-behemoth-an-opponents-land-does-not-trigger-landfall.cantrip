@@ -1,0 +1,50 @@
+# Trench Behemoth: landfall is "Whenever a land you control enters" (CR 603.2), so Bot2's Mountain on turn four does not put the
+# landfall ability on the stack.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Trench Behemoth
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trench Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Trench Behemoth.Power = 7

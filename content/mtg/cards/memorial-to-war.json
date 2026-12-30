@@ -1,0 +1,5 @@
+{
+  "name": "Memorial to War",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {R}.\n{4}{R}, {T}, Sacrifice this land: Destroy target land."
+}

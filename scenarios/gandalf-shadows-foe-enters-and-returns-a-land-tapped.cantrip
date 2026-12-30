@@ -1,0 +1,55 @@
+# Gandalf, Shadow's Foe: "When Gandalf enters, exile up to three target lands you control, then return them to the battlefield
+# tapped under their owner's control" (CR 603.6a, 608.2c, 400.7, 110.5b). Bot1's only land, the turn-one Island, is blinked and
+# returns tapped. The returned Island is a land entering under Bot1's control, so Gandalf's landfall also triggers (CR 603.2,
+# 603.6a): Bot1 draws a card and Gandalf gets a +1/+1 counter, so it is a 4/5. Bot1 pays for Gandalf with four Moxes and Black
+# Lotus (CR 601.2f, 605.1a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Gandalf, Shadow's Foe
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gandalf, Shadow's Foe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Battlefield.Gandalf, Shadow's Foe.Power = 4
+? Bot1.Battlefield.Gandalf, Shadow's Foe.Toughness = 5
+
+[Expect]

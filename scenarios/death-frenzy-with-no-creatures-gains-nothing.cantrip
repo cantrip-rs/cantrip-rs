@@ -1,0 +1,32 @@
+# Death Frenzy (CR 611.2c, 603.7a) cast by Bot1 on turn 3 with no creature on either battlefield: nothing dies, so the delayed trigger is
+# never triggered and Bot1 stays at 20. Bot1 pays {3}{B}{G} from Black Lotus (GGG), a Swamp (B) and a Forest (G).
+
+[Bot1 Deck]
+Swamp
+Forest
+Black Lotus
+Death Frenzy
+Island x23
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Death Frenzy.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

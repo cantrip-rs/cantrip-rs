@@ -1,0 +1,67 @@
+# Thwart the Enemy: "creatures your opponents control" is each opponent's, and not your own. With three players, each with a
+# Prodigal Sorcerer, Bot2 casts it on turn 6: Bot1's and Bot3's Sorcerers deal nothing to Bot2, and Bot2's deals 1 to Bot1.
+
+[Variant]
+Bot1: hand 4; maximum 40
+Bot2: hand 8; maximum 40
+Bot3: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Prodigal Sorcerer
+Island x20
+
+[Bot2 Deck]
+Gleemox x6
+Prodigal Sorcerer
+Thwart the Enemy
+Island x20
+
+[Bot3 Deck]
+Gleemox x3
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Hand.Prodigal Sorcerer.Cast
+[T6 Bot3.Upkeep]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Thwart the Enemy.Cast
+[T6 Bot3.Main1]
+Bot3.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+[T6 Bot3.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Life = 20
+Bot3.Life = 20

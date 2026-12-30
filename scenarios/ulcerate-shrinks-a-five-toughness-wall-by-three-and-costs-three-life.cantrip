@@ -1,0 +1,35 @@
+# Ulcerate gives the target creature -3/-3 and costs its controller 3 life. Wall of Roots (0/5) survives as -3/2 and is probed while the
+# effect lasts, so a break that takes one more power (-4/-3) shows up as Power -4.
+
+[Bot1 Deck]
+Forest
+Wall of Roots
+Ulcerate
+Swamp x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Wall of Roots.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Ulcerate.Cast(Bot1.Battlefield.Wall of Roots)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Roots.Power = -3
+? Bot1.Battlefield.Wall of Roots.Toughness = 2
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Wall of Roots.Power = -3
+Bot1.Battlefield.Wall of Roots.Toughness = 2

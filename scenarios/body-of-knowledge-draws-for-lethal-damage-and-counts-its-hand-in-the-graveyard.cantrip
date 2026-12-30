@@ -1,0 +1,41 @@
+# Body of Knowledge: lethal damage kills it before the cards are drawn, and it still draws that many (its ruling). The
+# definition of its power and toughness applies in the graveyard too, and in the hand, where it counts itself (its rulings).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Body of Knowledge
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Hand.Count = 6
+? Bot1.Hand.Body of Knowledge.Toughness = 6
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Body of Knowledge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Body of Knowledge)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Body of Knowledge = (absent)
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Body of Knowledge.Power = 6

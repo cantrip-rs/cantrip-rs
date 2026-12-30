@@ -1,0 +1,46 @@
+# Mire Shade: "Swamp" is a basic land type a text change reaches (CR 612.2). Mind Bend changes Swamp to Island on the Shade, and its cost then
+# takes Bot1's Island, the only land there.
+
+[Bot1 Deck]
+Black Lotus
+Mire Shade
+Island
+Mox Sapphire
+Mox Jet
+Mind Bend
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mire Shade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mind Bend.Cast(Bot1.Battlefield.Mire Shade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a basic land type)
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mire Shade.Activate
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mire Shade.Power = 2
+Bot1.Battlefield.Mire Shade.Toughness = 2
+Bot1.Battlefield.Mire Shade.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Island; Mind Bend; Black Lotus

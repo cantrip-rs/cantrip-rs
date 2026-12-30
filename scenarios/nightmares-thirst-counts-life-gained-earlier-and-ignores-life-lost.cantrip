@@ -1,0 +1,46 @@
+# Bot1 gains 3 from Healing Salve and loses 3 to its own Lightning Bolt, then casts Nightmare's Thirst on the same turn: it gains 1 more
+# (21), and X is the 4 life gained this turn, whatever was lost, so Bot2's Yoked Ox (0/4) gets -4/-4 and dies.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Ruby
+Healing Salve
+Lightning Bolt
+Nightmare's Thirst
+Island x20
+
+[Bot2 Deck]
+Plains
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life.)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nightmare's Thirst.Cast(Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Graveyard = Yoked Ox

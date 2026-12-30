@@ -1,0 +1,55 @@
+# Bot1's own Grizzly Bears (a creature card that is not an artifact) is killed by its own Lightning Bolt on turn 5, so it is the one
+# creature card in Bot1's graveyard when Kraul Foragers enters on turn 9. Undergrowth gains 1 for it: Bot1 goes 20 -> 21. A count
+# that looked at artifacts instead of creatures would gain nothing.
+
+[Bot1 Deck]
+Forest
+Mountain
+Grizzly Bears
+Lightning Bolt
+Kraul Foragers
+Forest x2
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Grizzly Bears; Lightning Bolt
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Kraul Foragers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 21
+Bot1.Graveyard = Grizzly Bears; Lightning Bolt

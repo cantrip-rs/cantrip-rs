@@ -1,0 +1,47 @@
+# Thundering Chariot has haste (CR 702.10): it is cast on turn 3, the turn it enters, and attacks at once. Juggernaut, cast on turn
+# 1, crews it (CR 702.122a). Bot2 has no creatures, so the Chariot's 3 power reaches Bot2 for 3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Juggernaut
+Thundering Chariot
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thundering Chariot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Thundering Chariot.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Thundering Chariot > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Thundering Chariot.Tapped = true

@@ -1,0 +1,41 @@
+# Spirit of the Labyrinth lets no player draw more than one card each turn. On turn 3 Bot1 has already drawn for the turn, so it can draw none
+# for Temporary Truce, is asked nothing, and gains 4 (20 -> 24). Bot2 can draw one and is refused two: it draws one, is one card short and
+# gains 2 (20 -> 22).
+
+[Bot1 Deck]
+Plains x2
+Black Lotus
+Mox Pearl
+Spirit of the Labyrinth
+Temporary Truce
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Temporary Truce.Cast
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+! Bot2.Number(2)
+Bot2.Number(1)
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 8
+Bot1.Life = 24
+Bot2.Life = 22

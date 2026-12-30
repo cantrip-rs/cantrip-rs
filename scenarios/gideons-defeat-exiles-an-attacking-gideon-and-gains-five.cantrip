@@ -1,0 +1,60 @@
+# Bot2 casts Gideon Blackblade on turn 6 and attacks with it (a white 4/4 creature on its controller's turn) on turn 8. Bot1 answers with
+# Gideon's Defeat on its untapped Plains: the Gideon is exiled (not put in Bot2's graveyard), and, being a Gideon, it gains Bot1 5 (20 -> 25).
+# Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Gideon's Defeat
+Island x5
+Island x20
+
+[Bot2 Deck]
+Plains x2
+Gideon Blackblade
+Island x4
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Gideon Blackblade.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Gideon Blackblade > Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gideon's Defeat.Cast(Bot2.Battlefield.Gideon Blackblade)
+Bot2.Pass
+Bot1.Pass
+? Exile = Gideon Blackblade
+
+[Expect]
+Turn = 8
+Bot1.Life = 25
+Bot2.Life = 20

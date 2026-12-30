@@ -1,0 +1,8 @@
+{
+  "name": "Krark-Clan Stoker",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Sacrifice an artifact: Add {R}{R}."
+}

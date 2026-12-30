@@ -1,0 +1,53 @@
+# Yavimaya Sojourner, {7}{G}: "This spell costs {1} less to cast for each basic land type among lands you control" (CR 601.2f, 118.7a). Bot1 has four
+# lands of four basic types (Forest, Plains, Island, Swamp) on turn 7, so the Sojourner costs {3}{G} = four and is cast by tapping exactly those four.
+# The Forest supplies the {G} that the reduction does not touch.
+
+[Bot1 Deck]
+Yavimaya Sojourner
+Forest
+Plains
+Island
+Swamp
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Yavimaya Sojourner.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Plains; Island; Swamp; Yavimaya Sojourner
+Bot1.Battlefield.Yavimaya Sojourner.Power = 4
+Bot1.Battlefield.Yavimaya Sojourner.Toughness = 6

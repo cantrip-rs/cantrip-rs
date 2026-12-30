@@ -54,7 +54,7 @@ static TEMPEST: CardDef = CardDef {
         applies: once_each_of_your_turns,
         cost: InsteadOfManaCost::WithoutPaying,
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..CardDef::BLANK
 };
@@ -70,7 +70,7 @@ fn any_card(_: &dyn Query, _: &Asker, _: ObjectId, _: PlayerId) -> bool {
 static SCROLL: CardDef = CardDef {
     name: "Paid Test Scroll",
     types: TypeSet::of(&[CardType::Enchantment]),
-    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: spells_you_cast, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
+    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: spells_you_cast, cost: InsteadOfManaCost::WithoutPaying, ..SpellAlternative::PLAIN }],
     ..CardDef::BLANK
 };
 /// "You may cast spells from among cards in exile" (CR 601.3).
@@ -98,7 +98,7 @@ static GIFT: CardDef = CardDef {
         applies: instant_spells_you_cast,
         cost: InsteadOfManaCost::WithoutPaying,
         flash: false,
-        kind: WayKind::Other,
+        ..SpellAlternative::PLAIN
     }],
     ..CardDef::BLANK
 };
@@ -335,7 +335,7 @@ fn a_lasting_alternative_is_for_its_players_spells_only() {
 static CAT: CardDef = CardDef {
     name: "Paid Test Cat",
     types: TypeSet::of(&[CardType::Artifact]),
-    spell_alternatives: &[SpellAlternative { text: "Pay {X}", applies: spells_you_cast, cost: InsteadOfManaCost::XIsManaValue, flash: false, kind: WayKind::Other }],
+    spell_alternatives: &[SpellAlternative { text: "Pay {X}", applies: spells_you_cast, cost: InsteadOfManaCost::XIsManaValue, ..SpellAlternative::PLAIN }],
     ..CardDef::BLANK
 };
 

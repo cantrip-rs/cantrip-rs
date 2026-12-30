@@ -1,0 +1,21 @@
+# Prahv, Spires of Order: "{T}: Add {C}." (CR 605.1a) is a mana ability: tapping Prahv adds exactly {C} to the pool at once,
+# and Prahv is then tapped.
+
+[Bot1 Deck]
+Prahv, Spires of Order
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Prahv, Spires of Order.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prahv, Spires of Order.Activate(Ability: {T})
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Prahv, Spires of Order.Tapped = true

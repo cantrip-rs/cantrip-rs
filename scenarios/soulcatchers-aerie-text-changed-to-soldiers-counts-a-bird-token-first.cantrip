@@ -1,0 +1,80 @@
+# Soulcatchers' Aerie (CR 612.2, 111.7). A Battle Screech Bird token dying counts (the other token is 2/2). Artificial Evolution then changes Bird to Soldier: the
+# Aerie's counter pumps the Elite Vanguard and not the Bird token, and a Vanguard dying puts a second counter while the Bird token dying puts none.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Ancestral Recall
+Soulcatchers' Aerie
+Battle Screech
+Elite Vanguard
+Elite Vanguard
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Soulcatchers' Aerie.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battle Screech.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elite Vanguard.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bird Token#1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soulcatchers' Aerie.Counters.Feather = 1
+? Bot1.Battlefield.Bird Token.Power = 2
+? Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Soulcatchers' Aerie; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bird)
+Bot1.Modes(Soldier)
+? Bot1.Battlefield.Elite Vanguard.Power = 3
+? Bot1.Battlefield.Bird Token.Power = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bird Token; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Elite Vanguard.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elite Vanguard#1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soulcatchers' Aerie.Counters.Feather = 2
+Bot1.Battlefield.Elite Vanguard.Power = 4

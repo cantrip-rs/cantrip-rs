@@ -1,0 +1,52 @@
+# Golgari Locket's draw ability costs {B/G}{B/G}{B/G}{B/G}, {T}, and a sacrifice. On turn five four black or green sources (two Moxen,
+# Swamp and Forest) pay the four hybrid symbols; the Locket is sacrificed and Bot1 draws two Islands from the top of the library.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Golgari Locket
+Swamp
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Golgari Locket.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {B}{B}{G}{G}
+Bot1.Battlefield.Golgari Locket.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Golgari Locket
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Ruby; Swamp
+Bot1.Hand.Count = 5

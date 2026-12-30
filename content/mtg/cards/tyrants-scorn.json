@@ -1,0 +1,6 @@
+{
+  "name": "Tyrant's Scorn",
+  "manaCost": "{U}{B}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Destroy target creature with mana value 3 or less.\n• Return target creature to its owner's hand."
+}

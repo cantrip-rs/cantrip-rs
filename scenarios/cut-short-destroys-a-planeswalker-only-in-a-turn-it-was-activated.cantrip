@@ -1,0 +1,46 @@
+# Cut Short's "planeswalker that was activated this turn": Bot2 activates Jace Beleren on turn 2, so on turn 3 he can't be chosen, tapped
+# creatures or not. On turn 4 Bot2 activates him again, and Cut Short destroys him while that ability is still on the stack: it was
+# activated, whether or not it has resolved (the ruling). The ability still resolves and Bot2 draws.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Memnite x2
+Cut Short
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Battlefield.Jace Beleren.Activate(Bot2; Ability: Target player draws)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 2
+! Bot1.Hand.Cut Short.Cast(Bot2.Battlefield.Jace Beleren; Convoke: Savannah Lions, Memnite#1, Memnite#2)
+[T4 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Battlefield.Jace Beleren.Activate(Bot2; Ability: Target player draws)
+Bot1.Hand.Cut Short.Cast(Bot2.Battlefield.Jace Beleren; Convoke: Savannah Lions, Memnite#1, Memnite#2)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Graveyard = Jace Beleren; Black Lotus
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot2.Hand.Count = 9
+Bot1.Graveyard = Cut Short

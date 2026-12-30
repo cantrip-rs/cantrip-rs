@@ -1,0 +1,35 @@
+# Chandra's Embercat's {R} may be spent on "a Chandra planeswalker spell" (CR 205.3j). On turn 3, with Mox Ruby's {R}, it can't pay the
+# generic mana of Chandra's Pyrohelix ({1}{R}), a sorcery with only Chandra's name in its own; with Mox Jet's {B} as well it pays the
+# second {R} of Chandra, Dressed to Kill ({1}{R}{R}).
+
+[Bot1 Deck]
+Black Lotus
+Chandra's Embercat
+Chandra, Dressed to Kill
+Chandra's Pyrohelix
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra's Embercat.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra's Embercat.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Chandra's Pyrohelix.Cast(Mana: short)
+? Bot1.Mana = {R} {R} (ChandraOrElementalSpells)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chandra, Dressed to Kill.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Chandra's Embercat; Chandra, Dressed to Kill; Mox Jet; Mox Ruby

@@ -1,0 +1,8 @@
+{
+  "name": "Théoden, King of Rohan",
+  "manaCost": "{1}{R}{W}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever Théoden or another Human you control enters, target creature gains double strike until end of turn."
+}

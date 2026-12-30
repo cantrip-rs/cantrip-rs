@@ -1,0 +1,60 @@
+# On turn 3 Wolverine deals his damage to Jace Beleren, no creature: no counter at the end step. On turn 5 he is blocked by Memnite
+# and Fog prevents his combat damage: none was dealt (CR 615.6) and he gets no counter.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 6; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Wolverine, Best There Is
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Jace Beleren
+Memnite
+Fog
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Wolverine, Best There Is.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wolverine, Best There Is > Bot2.Battlefield.Jace Beleren)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Jace Beleren
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Wolverine, Best There Is.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wolverine, Best There Is > Bot2)
+Bot2.Block(Memnite > Wolverine, Best There Is)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Fog.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Damage = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Wolverine, Best There Is.Counters.PlusOnePlusOne = (absent)

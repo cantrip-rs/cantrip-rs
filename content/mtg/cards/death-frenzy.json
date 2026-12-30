@@ -1,0 +1,6 @@
+{
+  "name": "Death Frenzy",
+  "manaCost": "{3}{B}{G}",
+  "type": "Sorcery",
+  "oracleText": "All creatures get -2/-2 until end of turn. Whenever a creature dies this turn, you gain 1 life."
+}

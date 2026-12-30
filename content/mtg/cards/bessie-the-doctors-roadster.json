@@ -1,0 +1,11 @@
+{
+  "name": "Bessie, the Doctor's Roadster",
+  "manaCost": "{2}",
+  "type": "Legendary Artifact — Vehicle",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Haste\nWhenever Bessie attacks, another target legendary creature can't be blocked this turn.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Haste"
+  ]
+}

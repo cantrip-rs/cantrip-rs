@@ -1,0 +1,49 @@
+# Stand Together: "another target creature" cannot be the first one again. With Memnite taken for the first target, Memnite is
+# refused for the second; Ornithopter is taken, and each gets two counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Stand Together
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Stand Together.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)

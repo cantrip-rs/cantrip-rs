@@ -729,7 +729,15 @@ impl Later {
                         cx.st().stack_set(at, item);
                     }
                 }
-                for event in (part.rule.reports)(&paying, &now) { cx.emit(event); }
+                for mut event in (part.rule.reports)(&paying, &now) {
+                    // Each creature that crewed is kept as it was tapped (`history::Crewer::chars`), as an attacker is as it was declared.
+                    if let Event::Crewed { creature, known, .. } = &mut event {
+                        let chars = cx.chars(*creature);
+                        let row = ops::last_known_from(cx, *creature, &chars);
+                        *known = cx.st().last_known_push(row);
+                    }
+                    cx.emit(event);
+                }
                 if shows {
                     if let Some(at) = scope.item(cx, spell) { add_revealed_to_item(cx, at, &shown); }
                 }

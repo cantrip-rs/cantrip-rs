@@ -12,9 +12,8 @@ use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
 use crate::cast::cost::{cast_change, cast_changes, looks_payable_by_options, cost_addition_sources, mana_more, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value, loyalty_change};
 use crate::cast::payable::{cast_looks_covered, LooksCast, raised_x, spell_may_tap, x_available, x_payable};
-use crate::cast::as_cast::as_though_flash;
-use crate::permissions::{flash_cost_needed, judging_cast};
-use crate::cast::cost::judged_flashback;
+use crate::permissions::{flash_cost_needed, flash_permissions, judging_cast};
+use crate::cast::cost::judged_for;
 use crate::cast::cost::NO_SHARE;
 use crate::cast::ways::{By, Way};
 use crate::layers;
@@ -200,7 +199,7 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
     advice.with(|cx| {
         let _face_up = layers::judged_face_up(cx.s(), card);
         let _way = judged_way(cx.s(), card, own_way(option));
-        let _flashback = judged_flashback(cx, card, parts.flashback);
+        let _kind = judged_for(cx, card, parts.kind, parts.way.mana);
         let _reduced = cast_change(cx, card, CostDelta::less(parts.reduced));
         let other = |cost: &Cost| can_pay_other_now(cx, &Asker::spell(card, player), cost, Judged::Cast, Some(CostFor::Spell));
         if !other(&parts.way) || !parts.owed.iter().all(other) {
@@ -210,7 +209,7 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
             return false;
         }
         // One of the ways of paying what the permission adds, where it names several (forage, CR 701.61a).
-        let Some((terms, by)) = Way::named(cx, cx.cards(), player, card, option.index, option.granted_by, option.paid_by).map(|way| way.made_by(cx, cx.cards())) else { return false };
+        let Some((terms, by)) = Way::named(cx, cx.cards(), player, card, option.index, option.granted_by, option.paid_by).map(|way| way.made_by(cx, cx.cards(), player)) else { return false };
         if !by.additional_choice.is_empty() && !by.additional_choice.iter().any(|c| other(&c.cost)) {
             return false;
         }
@@ -243,8 +242,11 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
         let harmonize = Cost { parts: pay::PayParts::one(&pay::chosen::HARMONIZE, 1), ..Cost::NONE };
         let way = if terms.harmonize { Some(&harmonize) } else { own_way.then_some(&parts.way) };
         // The card's own "you may cast this spell as though it had flash if you pay {2} more" (CR 601.2b), owed where that
-        // permission is all that lets it be cast now.
-        let owed = option.index == 0 && by.flash_alternative.is_none() && flash_cost_needed(cx, parts.def, card, player) && !as_though_flash(cx, card, None);
+        // permission is all that lets it be cast now: the others are read of the card where it is, once the offer is made.
+        let owed = option.index == 0
+            && by.flash_alternative.is_none()
+            && flash_cost_needed(cx, parts.def, card, player)
+            && flash_permissions(cx, cx, &static_rules::flash_granters(cx), player, card).is_empty();
         let plain = advice.available(cx, player);
         // The permanents its costs tap are kept for them out of what pays its mana (Sephara's fliers, `Claim`); the artifacts
         // and creatures a waterbend cost paid instead of its mana cost may tap (CR 701.67a-b).
@@ -532,7 +534,7 @@ fn cast_option_costs(advice: &Advice, player: PlayerId, option: &ActionOption, c
     let game = advice.game;
     // A card exiled face down is judged as the spell it would be (CR 406.3a).
     let _face_up = layers::judged_face_up(&game.state, card);
-    let Some(CastParts { def, face, paid, for_life, life, base, reduced, flashback, .. }) = cast_parts(advice, player, option, card) else { return OptionCosts::default() };
+    let Some(CastParts { def, face, paid, for_life, life, base, reduced, kind, way, .. }) = cast_parts(advice, player, option, card) else { return OptionCosts::default() };
     let given = paid.is_some();
     let own = life;
     let mut costs = OptionCosts { life: own, own_life: own, base, paid, for_life, ..OptionCosts::default() };
@@ -546,7 +548,7 @@ fn cast_option_costs(advice: &Advice, player: PlayerId, option: &ActionOption, c
     costs.life = advice.with(|cx| {
         let _face_up = layers::judged_face_up(cx.s(), card);
         let _way = judged_way(cx.s(), card, own_way(option));
-        let _flashback = judged_flashback(cx, card, flashback);
+        let _kind = judged_for(cx, card, kind, way.mana);
         let _reduced = cast_change(cx, card, CostDelta::less(reduced));
         // Each total with the cost's own life and what the changes add: the life the cast pays.
         let total = |targets: &[Target]| {
@@ -682,7 +684,7 @@ pub fn advice_copies() -> u64 {
 /// The ability whose own text is being read is being read on it too (`Cx::ability_text`), as on `Game::hypothetical`.
 pub(crate) fn advice_game(game: &crate::Game) -> crate::Game {
     ADVICE_COPIES.with(|n| n.set(n.get() + 1));
-    crate::Game { state: game.state.clone(), log: game.log.clone(), tree: crate::tree::Tree::new(), at: crate::tree::NodeId::ROOT, cards: game.cards, verify: false, max_events: game.max_events, history_end: None, check: crate::StateCheck::NONE, spells_as_cast: Default::default(), own_text: game.own_text.clone(), producible_path: game.producible_path.clone(), hypothetical_chance: None, effect_words: game.effect_words.clone(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: game.flashback_cast.clone(), asking_anew: None, one_event: crate::OneEvent::NONE }
+    crate::Game { state: game.state.clone(), log: game.log.clone(), tree: crate::tree::Tree::new(), at: crate::tree::NodeId::ROOT, cards: game.cards, verify: false, max_events: game.max_events, history_end: None, check: crate::StateCheck::NONE, spells_as_cast: Default::default(), own_text: game.own_text.clone(), producible_path: game.producible_path.clone(), hypothetical_chance: None, effect_words: game.effect_words.clone(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: game.cast_for.clone(), asking_anew: None, one_event: crate::OneEvent::NONE }
 }
 
 /// What `player` would be offered at this priority with a thousand mana of every type in their pool: what a script's refusal
@@ -797,7 +799,9 @@ fn most_affordable_x_in(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XCos
         return None;
     }
     // Mana limited by the spell's mana value pays only from some X on, and a cost change may take more off from some X on
-    // (`raised_x`): the search starts from the largest of those that is payable, or from the least.
+    // (`raised_x`), and mana limited to kicked spells pays only from 1 on where the X announced is the kick (`XCost::kicker`, CR 702.33d):
+    // the search starts from the largest of those that is payable, or from the least.
+    let kicks = paid.kicker.map(|_| 1);
     let raised = match (&once, paid.costed) {
         (Some(a), XCosted::Spell) => {
             let obj = cx.s().obj(source);
@@ -807,7 +811,7 @@ fn most_affordable_x_in(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XCos
     };
     // Paying for more X rarely makes the total cheaper: the most is found by doubling past it, then halving back, and only an
     // X judged payable is ever kept.
-    let start = raised.into_iter().rev().filter(|&n| n > least && n <= most).chain([least]).find(|&n| pays(n))?;
+    let start = raised.into_iter().rev().chain(kicks).filter(|&n| n > least && n <= most).chain([least]).find(|&n| pays(n))?;
     let (mut good, mut step) = (start, 1u32);
     let mut bad = loop {
         let next = good.saturating_add(step).min(most);
@@ -844,14 +848,14 @@ pub fn cast_total(advice: &Advice, player: PlayerId, option: &ActionOption) -> O
     let card = option.source?;
     // A card exiled face down is judged as the spell it would be (CR 406.3a).
     let _face_up = layers::judged_face_up(&advice.game.state, card);
-    let CastParts { def, face, paid, for_life, base, reduced, flashback, .. } = cast_parts(advice, player, option, card)?;
+    let CastParts { def, face, paid, for_life, base, reduced, kind, way, .. } = cast_parts(advice, player, option, card)?;
     if paid.is_some() || for_life.is_some() || base.x > 0 || !cast_changes(advice, card, def) && reduced == 0 {
         return None;
     }
     let (total, life) = advice.with(|cx| {
         let _face_up = layers::judged_face_up(cx.s(), card);
         let _way = judged_way(cx.s(), card, own_way(option));
-        let _flashback = judged_flashback(cx, card, flashback);
+        let _kind = judged_for(cx, card, kind, way.mana);
         let _reduced = cast_change(cx, card, CostDelta::less(reduced));
         change_total(cx, advice.sources(), player, Costed::Spell(card), base, face, &[])
     });

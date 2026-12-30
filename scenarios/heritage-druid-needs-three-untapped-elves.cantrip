@@ -1,0 +1,34 @@
+# Heritage Druid taps three untapped Elves as a cost (CR 118.3). With only itself and one Llanowar Elves it has two Elves, so
+# the cost can't be paid and no mana is added. The Elves stay untapped and the pool stays empty.
+
+[Bot1 Deck]
+Forest
+Forest
+Heritage Druid
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Heritage Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Heritage Druid.Activate
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Heritage Druid.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Tapped = false

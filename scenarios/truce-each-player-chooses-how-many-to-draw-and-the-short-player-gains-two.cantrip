@@ -1,0 +1,38 @@
+# Truce ({2}{W}) cast by Bot1 on turn 5 with three Plains. Bot1 draws two (no life), and Bot2 draws none, so Bot2 is two cards short
+# and gains 4 (20 -> 24). Bot1 holds 7 cards afterwards (5 after the cast, plus 2 drawn).
+# Bot1 is refused a choice of three (the draw is up to two), so the choice of two below stands.
+
+[Bot1 Deck]
+Plains x3
+Truce
+Island x3
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Truce.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number(3)
+Bot1.Number(2)
+Bot2.Number(0)
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 24
+Bot1.Hand.Count = 7

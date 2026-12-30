@@ -1,0 +1,75 @@
+# Hysterical Blindness ({2}{U} instant): "Creatures your opponents control get -4/-0 until end of turn." Three players: each bot casts a Llanowar Elves (1/1) on its first turn. On turn 7 Bot1 casts Blindness with three mana; Bot2's and Bot3's Elves go to -3 power, Bot1's own Elves stays at 1, and once turn 7 ends they are back at 1.
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Hysterical Blindness
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hysterical Blindness.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = -3
+? Bot3.Battlefield.Llanowar Elves.Power = -3
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+? Bot3.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot3.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Hysterical Blindness

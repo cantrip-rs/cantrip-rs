@@ -1,0 +1,27 @@
+# Fíli and Kíli, Joyous's {R}{R} may be spent on a Saga spell: with Mox Ruby's {R} it pays for Fable of the Mirror-Breaker ({2}{R}).
+
+[Bot1 Deck]
+Black Lotus
+Fíli and Kíli, Joyous
+Fable of the Mirror-Breaker
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fíli and Kíli, Joyous.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Fíli and Kíli, Joyous.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fable of the Mirror-Breaker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Fable of the Mirror-Breaker.Counters.Lore = 1

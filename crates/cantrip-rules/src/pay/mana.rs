@@ -817,15 +817,15 @@ fn record_spent(cx: &mut Cx, player: PlayerId, on: ObjectId, cast: bool, taken: 
 /// `symbols`: whether its activation cost contains {X} or {C} (CR 602.2b, 107.3, 107.4c).
 pub(crate) fn ability_payment(cx: &Cx, source: ObjectId, chars: &Chars, equip: bool, symbols: CostSymbols) -> ManaPayment {
     let on_battlefield = cx.s().obj(source).zone.is(ZoneKind::Battlefield);
-    ManaPayment::Ability { source: chars.types, subtypes: chars.subtypes, colors: chars.colors, on_battlefield, equip, class_level: false, symbols }
+    ManaPayment::Ability { source: chars.types, subtypes: chars.subtypes, colors: chars.colors, on_battlefield, equip, class_level: false, power_up: false, symbols }
 }
 
-/// `ability_payment` for the ability `def`, which says itself whether it is an equip ability or a class level ability (CR
-/// 717.2a, 717.2c).
+/// `ability_payment` for the ability `def`, which says itself whether it is an equip ability, a class level ability (CR
+/// 717.2a, 717.2c) or a power-up ability.
 pub(crate) fn activation_payment(cx: &Cx, source: ObjectId, chars: &Chars, def: &ActivatedDef, symbols: CostSymbols) -> ManaPayment {
     match ability_payment(cx, source, chars, def.equip, symbols) {
         ManaPayment::Ability { source, subtypes, colors, on_battlefield, equip, symbols, .. } => {
-            ManaPayment::Ability { source, subtypes, colors, on_battlefield, equip, class_level: def.class_level, symbols }
+            ManaPayment::Ability { source, subtypes, colors, on_battlefield, equip, class_level: def.class_level, power_up: def.power_up, symbols }
         }
         other => other,
     }
@@ -898,11 +898,18 @@ pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subt
         own_card: cx.s().obj(spell).owner == payer,
         commander: cx.s().obj(spell).commander && cx.s().obj(spell).owner == payer,
         card: cast_card(cx, payer, spell),
-        // Its card's flashback, as it was in the graveyard: read as the cast began (`FlashbackCast::had`).
-        flashback: cx.g.flashback_cast.get().is_some_and(|cast| cast.spell == spell && cast.had),
+        // Its card's flashback, as it was in the graveyard: read as the cast began (`CastFor::had_flashback`).
+        flashback: cx.g.cast_for.get().is_some_and(|cast| cast.spell == spell && cast.had_flashback),
         face_down: cx.s().obj(spell).face_down,
+        kicked: is_kicked(cx, spell, cx.s().obj(spell).kicked),
         symbols,
     }
+}
+
+/// Whether `spell`, a spell on the stack with a cost given as `CardDef::kicker` or an optional kicker announced `times` times (CR
+/// 601.2b), was kicked (CR 702.33d): the face it is cast as must print a kicker, since buyback's and offspring's costs are held as one.
+pub(crate) fn is_kicked(cx: &Cx, spell: ObjectId, times: u32) -> bool {
+    times > 0 && cx.card(cx.cards().current(cx.s().obj(spell))).prints_kicker()
 }
 
 /// The card `spell` was cast from, as the object it was before it was put on the stack (CR 601.2a, 400.7), where the payer

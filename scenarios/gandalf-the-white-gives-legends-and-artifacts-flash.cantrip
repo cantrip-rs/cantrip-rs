@@ -1,0 +1,50 @@
+# Gandalf the White: legendary spells and artifact spells may be cast as though they had flash - Isamaru and Ornithopter on
+# the opponent's turn - and no other spell: Kobolds of Kher Keep cannot be (CR 702.8a, 601.3b).
+
+[Bot1 Deck]
+Gandalf the White
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Isamaru, Hound of Konda
+Ornithopter
+Kobolds of Kher Keep
+Island x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gandalf the White.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Kobolds of Kher Keep.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+? Turn = 4
+
+[Expect]
+Bot1.Battlefield.Gandalf the White.Keywords = Flash
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Hand = Kobolds of Kher Keep

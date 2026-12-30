@@ -1,0 +1,65 @@
+# Terra Eternal: "All lands have indestructible." (CR 702.12b). Bot1's Stone Rain on Bot2's Mountain and on Bot1's own Plains
+# destroys neither; later Living Plane makes them creatures and Lightning Bolt's lethal damage leaves Bot2's Mountain (1/1)
+# on the battlefield.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Terra Eternal
+Stone Rain
+Stone Rain
+Black Lotus
+Black Lotus
+Living Plane
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Terra Eternal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stone Rain.Cast(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mountain.Keywords = Indestructible
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stone Rain.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Keywords = Indestructible
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Living Plane.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mountain.Power = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mountain
+Bot2.Battlefield.Mountain.Damage = 3
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Graveyard.Count = 5

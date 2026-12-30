@@ -508,7 +508,7 @@ fn activate_mana_worded(
     // mana ability's activation (its ruling), the trigger waiting for the next time a player would receive priority
     // (CR 603.3); the abilities that mean only the ones that use the stack ask `ActivatedDef::is_mana_ability` of it themselves.
     if held { crate::library_visibility::release(cx); }
-    let activated = Event::AbilityActivated { source, ability, player, by: granted, types };
+    let activated = Event::AbilityActivated { source, ability, player, by: granted, types, serial: 0 };
     if crate::settle::activation_watched(cx) {
         cx.emit_by(activated, instance.acquisition);
     } else {

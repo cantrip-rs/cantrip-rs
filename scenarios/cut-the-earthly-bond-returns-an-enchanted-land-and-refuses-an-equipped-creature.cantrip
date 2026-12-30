@@ -1,0 +1,54 @@
+# Cut the Earthly Bond: "enchanted" is a permanent with an Aura on it (CR 303.4b), whatever its type. Bot2's Forest with Wild Growth is
+# returned; Bot2's Ornithopter, which has only Skullclamp attached, is refused.
+
+[Bot1 Deck]
+Gleemox
+Cut the Earthly Bond
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Ornithopter
+Skullclamp
+Wild Growth
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Skullclamp.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Skullclamp.Activate(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Cut the Earthly Bond.Cast(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Cut the Earthly Bond.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Forest = (absent)
+Bot2.Hand.Count = 2
+Bot2.Hand.Forest#2.Colors =
+Bot2.Graveyard = Wild Growth
+Bot2.Battlefield.Ornithopter.Power = 1

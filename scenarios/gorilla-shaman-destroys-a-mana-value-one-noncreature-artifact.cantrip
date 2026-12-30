@@ -1,0 +1,55 @@
+# Gorilla Shaman: "{X}{X}{1}: Destroy target noncreature artifact with mana value X." Bot1 casts the Shaman on turn one with four moxen (Ruby pays {R}).
+# On turn three X = 1 costs {1}{1}{1}: Mox Pearl, Mox Sapphire and Mox Jet pay it, and Bot2's Bonesplitter (mana value 1, noncreature) is destroyed.
+
+[Bot1 Deck]
+Gorilla Shaman
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Bonesplitter
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorilla Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gorilla Shaman.Activate(X: 1)
+Bot1.Target(Bot2.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard = Bonesplitter
+Bot2.Battlefield = Plains
+Bot1.Battlefield.Gorilla Shaman.Power = 1

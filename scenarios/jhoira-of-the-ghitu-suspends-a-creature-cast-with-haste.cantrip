@@ -1,0 +1,54 @@
+# Jhoira of the Ghitu exiles a nonland card from hand as a cost, puts four time counters on it and gives it suspend: Shivan
+# Dragon is cast without paying as the last counter goes at Bot1's fourth upkeep and, a creature, has haste. With only a land
+# left in hand the ability is not offered (CR 702.62a, 118.3; rulings).
+
+[Bot1 Deck]
+Jhoira of the Ghitu
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Shivan Dragon
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jhoira of the Ghitu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Jhoira of the Ghitu.Activate
+Bot1.Choose(Shivan Dragon)
+? Exile = Shivan Dragon
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jhoira of the Ghitu.Activate(Cost: short)
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shivan Dragon.Keywords = Flying; Haste
+Bot1.Attack(Shivan Dragon > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Exile =

@@ -322,14 +322,13 @@ fn has_rad_counters(q: &dyn Query, asker: &Asker) -> bool {
 /// "That player mills a number of cards equal to the number of rad counters they have. For each nonland card milled this
 /// way, that player loses 1 life and removes one rad counter from themselves." (CR 729.1) The number is read as it resolves,
 /// and the mill is the rules' mill (CR 701.17), so what replaces a mill or triggers on one sees it; a library with fewer cards
-/// mills them all (CR 701.17b). "Milled this way" are the cards the mill put into a graveyard, or into another public
-/// zone instead by a replacement effect (CR 701.17c: exile, or the command zone for a commander, CR 903.9b), each judged
-/// there; a land among them counts for nothing. The life loss is one loss of that much, "from radiation" (CR 729.1a), and with it the counters
+/// mills them all (CR 701.17b). "Milled this way" are all the cards milled, wherever a replacement
+/// effect put them instead, a library included (the owner's ruling, 2026-12-29), each judged there; a land among them counts for nothing. The life loss is one loss of that much, "from radiation" (CR 729.1a), and with it the counters
 /// come off - as many as there are, should a replacement have milled more nonland cards than the player had counters.
 fn radiation(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
     let count = g.state().player(player).rad();
-    let milled = g.mill(player, count);
+    let milled = g.mill_result(player, count).milled;
     let nonland = milled.iter().filter(|&&card| !g.chars(card).is(CardType::Land)).count() as u32;
     if nonland > 0 {
         g.lose_life(player, nonland as i32);
@@ -637,7 +636,7 @@ impl Declined {
 /// spell or the ability's source, which the payment is asked about (`ward_targeted_by`).
 pub fn ward_matches(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::BecameTarget { target: Target::Object(t), by, controller, ability, serial } if *t == source && *controller != q.controller(source) => {
+        Event::BecameTarget { target: Target::Object(t), by, controller, ability, serial, .. } if *t == source && *controller != q.controller(source) => {
             Some(Fired {
                 subject: if *ability { Target::Ability(*serial) } else { Target::Object(*by) },
                 data: [controller.0 as u32, by.0],

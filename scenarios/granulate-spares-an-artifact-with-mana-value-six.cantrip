@@ -1,0 +1,73 @@
+# Granulate: Bot2's Wurmcoil Engine (mana value 6) is a nonland artifact above 4, so it survives; Bot2's Mox Jet (mana value 0) dies.
+# Bot2 pays {6} for Wurmcoil with two Black Lotus (sacrificed to the graveyard). Bot1 pays {2}{R}{R} with two Mountains and two Moxen, which
+# also die (CR 202.3, 701.8a).
+
+[Bot1 Deck]
+Granulate
+Mountain
+Mountain
+Mox Pearl
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Wurmcoil Engine
+Black Lotus
+Black Lotus
+Mox Jet
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wurmcoil Engine.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Granulate.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard = Mox Jet; Black Lotus; Black Lotus
+Bot2.Battlefield = Wurmcoil Engine

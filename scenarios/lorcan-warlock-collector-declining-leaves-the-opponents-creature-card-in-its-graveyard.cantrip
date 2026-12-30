@@ -1,0 +1,58 @@
+# Lorcan, Warlock Collector: Bot1's Lightning Bolt kills Bot2's Burrog Banemaker (mana value 1). It is a Warlock, but not one Bot1
+# controls, so it is put into Bot2's graveyard and not exiled. Bot1 declines to pay life for it, so it stays there.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lorcan, Warlock Collector
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Swamp x30
+
+[Bot2 Deck]
+Burrog Banemaker
+Swamp
+Island
+Island
+Island
+Island
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lorcan, Warlock Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Burrog Banemaker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Burrog Banemaker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Burrog Banemaker
+Bot1.Battlefield.Lorcan, Warlock Collector.Power = 6

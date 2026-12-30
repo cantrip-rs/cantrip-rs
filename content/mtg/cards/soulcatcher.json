@@ -1,0 +1,11 @@
+{
+  "name": "Soulcatcher",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever a creature with flying dies, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

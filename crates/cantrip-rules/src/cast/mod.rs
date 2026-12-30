@@ -38,13 +38,13 @@ use crate::pay::offer::{
 };
 use crate::cast::announce::{announce_less, Lessened};
 use crate::pay::bans::payable_life_for;
-use crate::cast::cost::casts_for_flashback;
+use crate::cast::cost::casts_for;
 use crate::cast::cost::settled_generic;
 use crate::pay::offer::spell_measured_most;
 use crate::pay::window::{activate_mana, mana_activation_window, mana_options_while_paying};
 use crate::permissions::{
-    flash_cost_needed, give_spell_gains, give_way_spell_effects, Given, named_exile_cast, named_way,
-    other_flash_permissions, play_rule_asker, play_rule_at, use_up_permission,
+    flash_cost_needed, flash_most_x, give_alternative_gains, give_spell_gains, give_way_spell_effects, Given, named_alternative, named_exile_cast,
+    named_way, other_flash_permissions, play_rule_asker, play_rule_at, still_gives_alternative, use_up_permission,
 };
 use crate::resolve::announced_x;
 use crate::targets::{
@@ -128,6 +128,8 @@ pub(crate) struct CastBy {
     pub(crate) life_for_mana_value: bool,
     /// What an alternative cost another object gives has paid rather than the mana cost (CR 118.9, `ActionOption::paid_by`).
     alternative: Option<Cost>,
+    /// Which keyword's cost that is (`SpellAlternative::kind`).
+    alternative_kind: Option<WayKind>,
     /// The static ability that gave that alternative cost, and which instance of it, recorded with the cast
     /// (`Event::PaidAlternative`, `Event::ByInstance`).
     paid_by: Option<(Grant, Acquired)>,
@@ -146,7 +148,7 @@ impl CastBy {
 
 impl Default for CastBy {
     fn default() -> CastBy {
-        CastBy { by: None, acquired: Acquired::OWN, way: None, additional: Cost::NONE, additional_choice: &[], life_for_mana_value: false, alternative: None, paid_by: None, flash_alternative: None }
+        CastBy { by: None, acquired: Acquired::OWN, way: None, additional: Cost::NONE, additional_choice: &[], life_for_mana_value: false, alternative: None, alternative_kind: None, paid_by: None, flash_alternative: None }
     }
 }
 
@@ -243,7 +245,7 @@ pub(crate) fn cast(
     // Flashback a permission gives is an alternative cost though it is the mana cost (CR 702.34a), and so is harmonize (CR
     // 702.180a): a spell cast by either pays no mana cost.
     let alternative_by_permission = flashback || harmonize || bent;
-    let for_flashback = casts_for_flashback(whole, way, &terms, &by);
+    let kind = casts_for(whole, way, &terms, &by);
     let flashback = flashback || harmonize || def.aftermath || granted.is_some_and(|w| w.what.flashback);
     let mut cost = way_cost;
     // The share of the total that is the face's mana cost (CR 601.2f), for a rule that reaches only it ("you may spend mana
@@ -284,13 +286,12 @@ pub(crate) fn cast(
     let cast_from = from;
     // Read before what gives it is used up (Snapcaster Mage's, `use_up_permission`) or stops giving it (CR 400.7). A spell cast for its
     // flashback cost has flashback, though its card, an Adventurer creature card in the graveyard, has none there (CR 601.3e, 716.3a).
-    let had_flashback = from == ZoneKind::Graveyard && (for_flashback || has_flashback(&*cx, card));
+    let had_flashback = from == ZoneKind::Graveyard && (kind == Some(WayKind::Flashback) || has_flashback(&*cx, card));
     // "If you cast it any time a sorcery couldn't have been cast" (`CardDef::untimely_cleanup_rider`): whether a sorcery could
     // have been cast now (CR 307.1), read before the spell goes on the stack, and whether the card's own "you may cast this
     // spell as though it had flash" is what lets it be cast (Necromancy's 2022-12-08 ruling). A spell an effect casts as it
     // resolves is cast by that effect's permission, never by its own. Where another permission would let it be cast now as
-    // well, its caster chooses which one they cast it by (CR 601.3), asked once it is on the stack (below), where the other
-    // permissions are judged on the spell it is there (CR 601.2a, 601.3b).
+    // well, its caster chooses which one they cast it by (CR 601.3), asked once it is on the stack (below).
     let untimely = !resolving
         && whole.untimely_cleanup_rider
         && whole.cast_as_though_flash
@@ -302,13 +303,22 @@ pub(crate) fn cast(
     if def.face_down {
         cx.st().update_obj(card, |o| o.copy = Some(Copiable::of(face)));
     }
+    // Whether the card's own "you may cast this spell as though it had flash if you pay {2} more" is needed now (CR 601.2b), or
+    // its own "if X is 3 or less" (CR 601.3b), and that X: read before the spell goes on the stack. An effect that casts it as it
+    // resolves casts it by its own say-so (CR 608.2g), and a way a permanent gives for any time an instant could be cast (Ninja
+    // Teen's sneak, CR 702.190a) by that way's.
+    let by_own_flash = !resolving && !granted.is_some_and(|w| w.what.instant_speed);
+    let flash_needed = by_own_flash && way == 0 && flash_cost_needed(cx, whole, card, player);
+    let flash_x = if by_own_flash && std::ptr::eq(def, whole) { flash_most_x(cx, whole, card, player) } else { None };
+    // The other permissions that let it be cast now, judged on the spell it will be (CR 601.2a, 601.3b).
+    let other_flash = if flash_needed || untimely || flash_x.is_some() {
+        other_flash_permissions(cx, player, card, whole, way, by.by, by.flash_alternative)
+    } else {
+        Vec::new()
+    };
     if !cx.s().permissions.is_empty() {
         use_up_permission(cx, card, player, by.by);
     }
-    // Whether the card's own "you may cast this spell as though it had flash if you pay {2} more" is needed now (CR 601.2b):
-    // read before the spell goes on the stack. An effect that casts it as it resolves casts it by its own say-so (CR 608.2g),
-    // and a way a permanent gives for any time an instant could be cast (Ninja Teen's sneak, CR 702.190a) by that way's.
-    let flash_needed = !resolving && way == 0 && !granted.is_some_and(|w| w.what.instant_speed) && flash_cost_needed(cx, whole, card, player);
     let spell = ops::move_to_for(cx, card, Zone::STACK, ZoneReason::Cast);
     cx.st().update_obj(spell, |o| {
         o.controller = player;
@@ -321,13 +331,12 @@ pub(crate) fn cast(
     if reduced > 0 {
         changes.push((spell, CostDelta::less(reduced)));
     }
-    cx.g.flashback_cast.set(Some(crate::FlashbackCast { spell, for_its_cost: for_flashback, had: had_flashback }));
-    // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8): the other permissions are
-    // judged on the spell it is on the stack.
-    let flash_owed = flash_needed && other_flash_permissions(cx, player, spell, whole, way, by.flash_alternative).is_empty();
+    cx.g.cast_for.set(Some(crate::CastFor { spell, kind, cost: way_cost.mana, had_flashback }));
+    // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8), and its X bounded where that one is.
+    let flash_owed = flash_needed && other_flash.is_empty();
+    let flash_x = flash_x.filter(|_| other_flash.is_empty());
     if untimely {
-        let other_permissions = other_flash_permissions(cx, player, spell, whole, way, by.flash_alternative);
-        let by_own = other_permissions.is_empty() || choose_own_flash(cx, player, spell, &other_permissions)?;
+        let by_own = other_flash.is_empty() || choose_own_flash(cx, player, spell, &other_flash)?;
         cx.st().update_obj(spell, |o| o.marks.untimely_by_own_flash = by_own);
     }
     // "If you cast a spell this way, ...": the replacement effect the way's static ability makes about the spell
@@ -344,6 +353,12 @@ pub(crate) fn cast(
     // "If you cast a spell this way, it is a [subtype] in addition to its other types", "if you do, it gains [ability]" (Serra
     // Paragon), and the ability given to its card that it is cast by (CR 400.7g): as the offer judged it (`ops::as_cast`).
     if give_way_spell_effects(cx, by.by, player, card, spell) {
+        cx.state_changed();
+    }
+    // What the alternative cost it is cast for gives it (blitz's haste and draw, CR 702.152a, 611.3d).
+    if let Some((alternative, _)) = by.paid_by
+        && give_alternative_gains(cx, alternative, player, spell)
+    {
         cx.state_changed();
     }
     // A way a resolved ability gave for one card is used up by the cast (CR 611.2a).
@@ -645,6 +660,8 @@ pub(crate) fn cast(
         // An X its text bounds (CR 107.3a: "X can't be greater than ...", Winter's Chill) is announced no higher.
         let x_asker = Asker::spell(spell, player);
         let cap = cap.min(crate::x_rules::upper(cx, &x_asker, x_rule, targets));
+        // Cast now only by its own permission for an X that is no more than this, a greater X is no legal choice (CR 601.3b, 601.2e).
+        let cap = if of_x { cap.min(flash_x.unwrap_or(u32::MAX)) } else { cap };
         // An X that can't be 0 starts at 1 (CR 107.3a). A kicker's announces 0 as not kicking it (`kicked_by_x`), so a kicked
         // one has X 1 or more as it is.
         let least = if kicker.is_none() && less_each == 0 { u32::from(least_x(def.x_cant_be_zero)) } else { 0 };
@@ -769,6 +786,9 @@ pub(crate) fn cast(
     // CR 601.2b, 107.4f: which Phyrexian symbols are paid with life is announced before any target.
     let before = cost.mana;
     announce_twobrids_for(cx, player, spell, &mut cost.mana, any, None, Some(Costed::Spell(spell)))?;
+    if let Some(cast) = cx.g.cast_for.get_mut() {
+        cost::twobrids_announced(&mut cast.cost, &before, &cost.mana);
+    }
     let life = announce_life(cx, player, spell, &mut cost.mana, any, Some(CostFor::Spell))?;
     if any_type_part(&mana_cost_share) {
         on_announced(&mut mana_cost_share, &before, &cost.mana, &[]);
@@ -861,6 +881,14 @@ pub(crate) fn cast(
     if let Some(g) = by.by
         && let Some(PlayRule::LibraryTopSpells(f, _) | PlayRule::LibraryTopSpellsFor(f, _) | PlayRule::LibraryTopSpellsGaining(f, _)) = play_rule_at(cx.cards(), g.ability)
         && !f(&*cx, &play_rule_asker(&*cx, cx.cards(), player, g), spell)
+    {
+        return Err(Stop::Cancel);
+    }
+    // And so is one cast for a cost that is its mana cost, which the X announced for it leaves without the quality that gave it that
+    // cost (CR 601.4, 202.3e: Henzie "Toolbox" Torre's "each creature spell you cast with mana value 4 or greater has blitz").
+    if let Some((paid, instance)) = by.paid_by.filter(|_| x_symbols > 0)
+        && named_alternative(&*cx, cx.cards(), paid).is_some_and(|a| matches!(a.what.cost, InsteadOfManaCost::ItsManaCost))
+        && still_gives_alternative(cx, paid, AbilityInstance::new(paid.ability, instance).acquisition, player, spell).is_none()
     {
         return Err(Stop::Cancel);
     }
@@ -1447,7 +1475,7 @@ fn cast_during_resolution_inner(cx: &mut Cx, card: ObjectId, terms: CastTerms) -
         // Cast for a cost a permanent gives it, it is cast that way as it is with priority: what the way makes of the spell
         // and leaves behind is read by its grant (warp's exile at the next end step, CR 702.185a).
         way = choices[chosen].index;
-        by = choices[chosen].made_by(&*cx, cx.cards()).1;
+        by = choices[chosen].made_by(&*cx, cx.cards(), player).1;
     } else if pays_mana_cost && !face.has_cost {
         return Ok(false);
     } else if let Some(cost) = paid_instead {

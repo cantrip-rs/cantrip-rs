@@ -1,0 +1,83 @@
+# Soul Stair Expedition: three landfall quest counters (CR 603.2, 608.2d) let Bot1 remove them and sacrifice it, returning up to
+# two target creature cards from Bot1's graveyard to hand (CR 602.2b, 601.2c). An opponent's creature card in Bot2's graveyard
+# is refused. Bot2 bolts each of Bot1's Ornithopters on its own turn (T4 and T6); Bot2's own Ornithopter dies to a bolt on T2 to
+# be refused.
+
+[Bot1 Deck]
+Mox Jet
+Soul Stair Expedition
+Ornithopter
+Ornithopter
+Island x23
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Stair Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Soul Stair Expedition.Counters.Quest = 3
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Soul Stair Expedition.Activate
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Ornithopter#1; Bot1.Graveyard.Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Soul Stair Expedition
+Bot1.Hand.Count = 5
+Bot2.Graveyard.Count = 4

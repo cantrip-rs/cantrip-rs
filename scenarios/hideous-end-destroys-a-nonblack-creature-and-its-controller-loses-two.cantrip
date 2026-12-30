@@ -1,0 +1,55 @@
+# Hideous End: "Destroy target nonblack creature. Its controller loses 2 life." Bot2 casts Black Lotus and Savannah Lions on turn 2. On turn 3
+# Bot1 pays {1}{B}{B} from Swamp, Mox Jet and Mox Emerald; the white Lions dies and Bot2 goes from 20 to 18. CR 701.8, 119.3.
+
+[Bot1 Deck]
+Hideous End
+Mox Jet
+Mox Emerald
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Savannah Lions
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hideous End.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Savannah Lions; Black Lotus
+Bot2.Life = 18

@@ -1,0 +1,35 @@
+# Filigree Racer, Crew 1: Ornithopter (power 0) is refused; Memnite (power 1) crews it.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Filigree Racer
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Filigree Racer.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Filigree Racer.Activate(Ability: Crew; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Filigree Racer.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Filigree Racer.Types = Artifact; Creature
+Bot1.Battlefield.Memnite.Tapped = true

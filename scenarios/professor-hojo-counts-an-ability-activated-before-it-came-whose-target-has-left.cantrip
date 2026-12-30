@@ -1,0 +1,59 @@
+# "The first activated ability you activate during your turn that targets a creature you control" is the first whether or not Professor
+# Hojo was on the battlefield (CR 602.2b, 601.2f). On turn 3 Bot1 activates Shuko's equip {0} on Memnite and sacrifices Memnite to
+# Goblin Bombardment in response; then Hojo comes. An equip {3} on it that turn costs {3}: {W} alone can't pay it. On turn 5 the
+# first costs {1}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Shuko
+Accorder's Shield
+Memnite
+Goblin Bombardment
+Professor Hojo
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Accorder's Shield.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shuko.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shuko.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Professor Hojo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Accorder's Shield.Activate(Bot1.Battlefield.Professor Hojo; Ability: Equip; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Accorder's Shield.Activate(Bot1.Battlefield.Professor Hojo; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Professor Hojo.Toughness = 5

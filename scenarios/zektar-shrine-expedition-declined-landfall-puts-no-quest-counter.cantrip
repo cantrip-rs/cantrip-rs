@@ -1,0 +1,30 @@
+# Zektar Shrine Expedition: the landfall "may" declined: no quest counter is put on the enchantment (CR 603.2, 608.2d).
+
+[Bot1 Deck]
+Mox Ruby
+Zektar Shrine Expedition
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Zektar Shrine Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Decline
+? Bot1.Battlefield.Zektar Shrine Expedition.Counters.Quest = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Zektar Shrine Expedition.Counters.Quest = (absent)

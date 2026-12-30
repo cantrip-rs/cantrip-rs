@@ -443,6 +443,8 @@ mod tests {
             "Mistbind Clique | Champion a Faerie | rules text",
             "Nothic | Weird Insight | label",
             "Nova Chaser | Champion an Elemental | rules text",
+            "Outpost Siege | Dragons | label",
+            "Outpost Siege | \u{2022} Dragons | label",
             "Palace Siege | Dragons | label",
             "Palace Siege | \u{2022} Dragons | label",
             "Paladin's Arms | Lightbringer and Hero's Shield | label",
@@ -580,6 +582,7 @@ mod tests {
     #[test]
     fn a_cards_own_name_is_kept_only_where_its_text_uses_it_as_the_name() {
         const DECIDED: &[&str] = &[
+            "Assembly-Worker | Assembly-Worker | {T}: Target [Assembly-Worker] creature gets +1/+1 unt | type",
             "Atog | Atog | not in its text | -",
             "Aurochs | Aurochs | rn for each other attacking [Aurochs]. | type",
             "Bard, Heir of Girion | Bard | not in its text | -",
@@ -625,6 +628,9 @@ mod tests {
             "Splinter, Radical Rat | Splinter | not in its text | -",
             "Swamp | Swamp | not in its text | -",
             "Vulcan | Vulcan | not in its text | -",
+            "Wolverine, Best There Is | Wolverine |  on him. / {1}{G}: Regenerate [Wolverine]. (The next time he woul | name",
+            "Wolverine, Best There Is | Wolverine | inning of each end step, if [Wolverine] dealt damage to another | name",
+            "Wolverine, Best There Is | Wolverine | thality — Double all damage [Wolverine] would deal. / At the begi | name",
             "Wolverine, Fierce Fighter | Wolverine | Haste / When [Wolverine] enters, he fights up to | name",
             "Wolverine, Fierce Fighter | Wolverine | If damage would be dealt to [Wolverine], instead that damage is | name",
             "Wraith, Vicious Vigilante | Wraith | Double strike / Fear Gas \u{2014} [Wraith] can't be blocked. | name",
@@ -635,6 +641,7 @@ mod tests {
         // planeswalker types Garruk and Gideon (CR 612.2, 205.3j), nor the Feroz that begins the name of a Feroz's Ban token.
         let every = own_names(false);
         const TYPES: &[&str] = &[
+            "Assembly-Worker",
             "Aurochs",
             "Coward",
             "Feroz, Ulgrotha's Warden",

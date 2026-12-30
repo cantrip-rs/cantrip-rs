@@ -1,0 +1,57 @@
+# Rats of Rath: "{B}: Destroy target artifact, creature, or land you control." With {B} ready, Bot2's creature and
+# Bot2's land are refused, which Bot1 does not control, and so is Bot1's own Warmth, an enchantment and none of the
+# three types. Bot1's own Hill Giant, a creature and nothing else, is destroyed. Then white mana is refused for {B}
+# (CR 115.1, 602.2b).
+
+[Bot1 Deck]
+Rats of Rath
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Warmth
+Hill Giant
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rats of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Warmth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hill Giant.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Rats of Rath.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Battlefield.Rats of Rath.Activate(Bot2.Battlefield.Island)
+! Bot1.Battlefield.Rats of Rath.Activate(Bot1.Battlefield.Warmth)
+Bot1.Battlefield.Rats of Rath.Activate(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Rats of Rath.Activate(Bot1.Battlefield.Mox Ruby; Mana: short)
+
+[Expect]
+Bot1.Graveyard = Hill Giant
+Bot1.Battlefield.Count = 6
+Bot2.Graveyard.Count = 0

@@ -1,0 +1,58 @@
+# Cunning Nightbonder: a spell only cast as though it had flash (Leyline of Anticipation) has no flash, so it costs full and
+# can be countered; the other player's flash spell is not reduced.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Mox Sapphire
+Mox Jet
+Cunning Nightbonder
+Black Lotus
+Grizzly Bears
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Ashcoat Bear
+Counterspell
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cunning Nightbonder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+# Ashcoat Bear ({1}{G}) costs its caster two.
+! Bot2.Hand.Ashcoat Bear.Cast(Mana: short)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Grizzly Bears; Black Lotus

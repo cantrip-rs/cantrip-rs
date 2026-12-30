@@ -19,7 +19,7 @@ fn that_player_mills_and_makes_minions(g: &mut dyn Game, item: &StackItem) -> Re
     let Some(player) = item.subject.player() else {
         return Ok(());
     };
-    let milled = g.mill(player, 1);
+    let milled = g.mill_result(player, 1).milled;
     let x: u32 = milled.into_iter().map(|card| g.mana_value(card)).sum();
     g.end_sentence();
     tokens::create(g, player, &MINION, x)?;

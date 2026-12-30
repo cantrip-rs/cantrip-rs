@@ -1,0 +1,36 @@
+# The first Lotus Vale enters as Bot1 sacrifices its two untapped lands; the tapped Island isn't one of them. It taps for three mana of
+# one color. As the second would enter, that Vale is the only untapped land: nothing is sacrificed (CR 118.3; the owner's ruling,
+# 2026-12-29) and the second goes to the graveyard (the ruling of 2008-04-01).
+
+[Bot1 Deck]
+Island
+Swamp
+Mountain
+Lotus Vale
+Lotus Vale
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lotus Vale.Play
+? Bot1.Battlefield = Island; Lotus Vale
+Bot1.Battlefield.Lotus Vale.Activate(Color: Red)
+? Bot1.Mana = {U}{R}{R}{R}
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lotus Vale.Play
+
+[Expect]
+Turn = 9
+Bot1.Battlefield = Island; Lotus Vale
+Bot1.Battlefield.Lotus Vale.Tapped = false
+Bot1.Graveyard = Lotus Vale; Mountain; Swamp

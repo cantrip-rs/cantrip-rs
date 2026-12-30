@@ -1,0 +1,46 @@
+# Angel of Suffering: "If damage would be dealt to you, prevent that damage and mill twice that many cards." Bot1 casts it on
+# turn 3 with Black Lotus (black) and two Swamps. Bot2's Lightning Bolt for 3 is prevented, so Bot1 mills 6 cards. Bot1 stays at 20;
+# its graveyard holds the sacrificed Black Lotus and the six milled cards.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Angel of Suffering
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Angel of Suffering.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Life = 20
+Bot1.Battlefield.Angel of Suffering.Power = 5
+Bot1.Battlefield.Angel of Suffering.Keywords = Flying
+Bot1.Graveyard.Count = 7

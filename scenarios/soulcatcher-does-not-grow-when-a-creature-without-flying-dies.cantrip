@@ -1,0 +1,43 @@
+# Soulcatcher: a creature without flying dying is not a creature with flying dying. Disfigure kills Bot1's Memnite (1/1, no flying),
+# so Soulcatcher stays a 1/1 with no counter.
+
+[Bot1 Deck]
+Mox Jet
+Plains
+Soulcatcher
+Memnite
+Disfigure
+Island x24
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Soulcatcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Soulcatcher.Power = 1
+Bot1.Battlefield.Soulcatcher.Toughness = 1

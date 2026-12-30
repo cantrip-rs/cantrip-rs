@@ -1,0 +1,50 @@
+# Void Maw and Grizzly Bears are destroyed together by Damnation: the Bears are exiled (the 2006-07-15 ruling) and Void Maw
+# itself, which is not another creature, goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Void Maw
+Black Lotus
+Swamp
+Damnation
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Void Maw.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Damnation.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Graveyard = Damnation; Void Maw; Black Lotus; Black Lotus; Black Lotus
+Bot2.Graveyard = Black Lotus

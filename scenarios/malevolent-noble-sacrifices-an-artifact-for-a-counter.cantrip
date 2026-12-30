@@ -1,0 +1,43 @@
+# Malevolent Noble ({1}{B}, 2/2): "{2}, Sacrifice an artifact or another creature: Put a +1/+1 counter on this creature" (CR 118.3, 701.21, 122.1a). Bot1 casts
+# it on turn 3 with Mox Jet's {B} and a Swamp; on turn 5 it pays {2} with two Swamps and sacrifices Mox Jet, becoming 3/3.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Malevolent Noble
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Malevolent Noble.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Malevolent Noble.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Malevolent Noble.Power = 3
+Bot1.Battlefield.Malevolent Noble.Toughness = 3
+Bot1.Graveyard = Mox Jet

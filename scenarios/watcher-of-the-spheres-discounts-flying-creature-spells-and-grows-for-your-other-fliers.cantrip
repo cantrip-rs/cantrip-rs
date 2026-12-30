@@ -1,0 +1,73 @@
+# Watcher of the Spheres: Storm Crow ({1}{U}) costs {U}, Suntail Hawk ({W}) has no generic to lose, Grizzly Bears pays in
+# full; each of Bot1's other fliers gives it +1/+1 until end of turn. Bot2's Storm Crow costs full price and gives nothing.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Watcher of the Spheres
+Storm Crow
+Grizzly Bears
+Plains
+Mox Emerald
+Suntail Hawk
+Plains x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Storm Crow
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Watcher of the Spheres.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Storm Crow.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Watcher of the Spheres.Power = 3
+? Bot1.Battlefield.Watcher of the Spheres.Toughness = 3
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Watcher of the Spheres.Power = 2
+Bot2.Hand.Island.Play
+! Bot2.Hand.Storm Crow.Cast(Mana: short)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Watcher of the Spheres.Power = 2
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Suntail Hawk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Watcher of the Spheres.Power = 3
+Bot1.Hand.Grizzly Bears.Colors = Green

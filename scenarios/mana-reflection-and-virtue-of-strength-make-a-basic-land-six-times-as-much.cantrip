@@ -1,0 +1,45 @@
+# Mana Reflection with Virtue of Strength (CR 616.1): twice and three times multiply whatever order they apply in, so a basic Island makes six {U}. Sol Ring,
+# no basic land, is only doubled.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mana Reflection
+Virtue of Strength
+Island
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Mana Reflection.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Virtue of Strength.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Replace(twice)
+? Bot1.Mana = {U}{U}{U}{U}{U}{U}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+
+[Expect]
+Bot1.Mana = {C}{C}{C}{C}

@@ -1,0 +1,48 @@
+# Stensia Bloodhall: "{3}{B}{R}, {T}: This land deals 2 damage to target player or planeswalker." On turn five the pooled
+# mana (Mox Jet for {B}, Mox Ruby for {R}, and three more) pays the {3}{B}{R}; the Bloodhall taps and Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Stensia Bloodhall
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Stensia Bloodhall.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Battlefield.Stensia Bloodhall.Activate(Bot2; Ability: damage)
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Stensia Bloodhall.Tapped = true
+Bot1.Mana =

@@ -1,0 +1,8 @@
+{
+  "name": "Silent Assassin",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Human Mercenary Assassin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{3}{B}: Destroy target blocking creature at end of combat."
+}

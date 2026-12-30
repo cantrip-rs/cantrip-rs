@@ -1,0 +1,38 @@
+# Bot2 blocks Putrid Warrior (2/2) with two Memnites and Bot1 deals 1 damage to each. That is damage dealt once, so the ability triggers once:
+# each player gains 1 (21 and 21). No combat damage reaches Bot2.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Putrid Warrior
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Putrid Warrior.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Putrid Warrior > Bot2)
+Bot2.Block(Memnite#1 > Putrid Warrior; Memnite#2 > Putrid Warrior)
+Bot1.AssignDamage(Putrid Warrior > Memnite#1: 1; Putrid Warrior > Memnite#2: 1)
+Bot1.Modes(Each player gains 1 life.)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Life = 21
+Bot2.Battlefield = Island

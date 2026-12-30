@@ -1,0 +1,6 @@
+{
+  "name": "Evasive Action",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Domain — Counter target spell unless its controller pays {1} for each basic land type among lands you control."
+}

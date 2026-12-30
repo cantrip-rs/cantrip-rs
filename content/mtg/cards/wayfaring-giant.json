@@ -1,0 +1,8 @@
+{
+  "name": "Wayfaring Giant",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Giant",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Domain — This creature gets +1/+1 for each basic land type among lands you control."
+}

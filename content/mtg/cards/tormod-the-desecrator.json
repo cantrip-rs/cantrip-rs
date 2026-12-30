@@ -1,0 +1,8 @@
+{
+  "name": "Tormod, the Desecrator",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Zombie Wizard",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Whenever one or more cards leave your graveyard, create a tapped 2/2 black Zombie creature token.\nPartner (You can have two commanders if both have partner.)"
+}

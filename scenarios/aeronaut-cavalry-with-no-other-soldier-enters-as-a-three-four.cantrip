@@ -1,0 +1,44 @@
+# Aeronaut Cavalry (CR 603.3d): its enters trigger needs another Soldier you control. With none on the battlefield the trigger has no target; the
+# Cavalry, cast on turn 3 with Black Lotus (WWW) and two Plains, stays a 3/4 flyer.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Aeronaut Cavalry
+Plains
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Aeronaut Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Aeronaut Cavalry.Power = 3
+Bot1.Battlefield.Aeronaut Cavalry.Toughness = 4

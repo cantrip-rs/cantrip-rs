@@ -1,0 +1,79 @@
+# Everything Comes to Dust costs {7}{W}{W}{W}: with two Plains and no other white source, the cast is refused on the missing third white
+# mana even though the generic part is covered by Forest, Grizzly Bears and six convoking Memnites. Nothing is exiled.
+
+[Bot1 Deck]
+Forest
+Plains
+Plains
+Grizzly Bears
+Everything Comes to Dust
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Everything Comes to Dust.Cast(Convoke: Grizzly Bears, Memnite#1, Memnite#2, Memnite#3, Memnite#4, Memnite#5, Memnite#6; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Memnite#6.Tapped = false
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 0

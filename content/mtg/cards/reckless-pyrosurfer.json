@@ -1,0 +1,11 @@
+{
+  "name": "Reckless Pyrosurfer",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nLandfall — Whenever a land you control enters, this creature gains battle cry until end of turn. (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn. Each instance of battle cry triggers separately.)",
+  "keywords": [
+    "Haste"
+  ]
+}

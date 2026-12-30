@@ -1,0 +1,33 @@
+# Piranha Marsh enters tapped, so it cannot tap for mana on turn one. It untaps in turn three's untap step, and its {T} adds {B}.
+# The enters trigger targets Bot2 on the way in (Bot2 at 19).
+
+[Bot1 Deck]
+Piranha Marsh
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Piranha Marsh.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Piranha Marsh.Activate
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Mana = {B}
+Bot2.Life = 19
+Bot1.Battlefield.Piranha Marsh.Tapped = true

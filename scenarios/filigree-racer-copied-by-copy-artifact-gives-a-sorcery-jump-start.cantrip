@@ -1,0 +1,56 @@
+# Copy Artifact enters as a copy of Filigree Racer, and Bot1 gets four more energy counters. The copy attacks and gives Divination, a
+# sorcery, jump-start: Bot1 casts it from its graveyard, draws two cards, and Divination is exiled.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Mox Ruby
+Divination
+Copy Artifact
+Memnite
+Filigree Racer
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Filigree Racer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Copy Artifact.Cast
+Bot1.Accept
+Bot1.Target(Filigree Racer)
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+? Bot1.Energy = 8
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Filigree Racer#2.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+[Bot1.BeginCombat]
+Bot1.Attack(Filigree Racer#2 > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Divination.Cast
+Bot1.Choose(Island)
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Energy = 6
+Bot1.Hand.Count = 4
+Exile = Divination

@@ -1,0 +1,112 @@
+# The {1}{W} ability four times for Craw Wurm, naming white, blue, black and green. Blocked by a creature of each color, the Wurm is
+# dealt damage by the red one alone, Goblin Piker: 2.
+
+[Variant]
+Bot1: hand 15; maximum 30
+Bot2: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x13
+Avacyn, Guardian Angel
+Craw Wurm
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Eager Cadet
+Fugitive Wizard
+Muck Rats
+Woodland Druid
+Goblin Piker
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Avacyn, Guardian Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Craw Wurm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Eager Cadet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Woodland Druid.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Avacyn, Guardian Angel.Activate(Craw Wurm; Ability: {1}{W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Avacyn, Guardian Angel.Activate(Craw Wurm; Ability: {1}{W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Avacyn, Guardian Angel.Activate(Craw Wurm; Ability: {1}{W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Avacyn, Guardian Angel.Activate(Craw Wurm; Ability: {1}{W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Craw Wurm > Bot2)
+Bot2.Block(Eager Cadet > Craw Wurm; Fugitive Wizard > Craw Wurm; Muck Rats > Craw Wurm; Woodland Druid > Craw Wurm; Goblin Piker > Craw Wurm)
+Bot1.AssignDamage(Craw Wurm > Goblin Piker: 6)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Craw Wurm.Damage = 2
+Bot2.Graveyard = Goblin Piker

@@ -1,0 +1,47 @@
+# Explosive Entry (CR 608.2b): Bot2's Disfigure kills the targeted Memnite in response. The artifact is still a legal target, so Bot2's Mox Jet
+# is destroyed, though nobody gets a counter.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Explosive Entry
+Mountain
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Disfigure
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Explosive Entry.Cast
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Mox Jet; Disfigure
+Bot1.Graveyard = Explosive Entry; Memnite
+Bot2.Battlefield.Count = 1

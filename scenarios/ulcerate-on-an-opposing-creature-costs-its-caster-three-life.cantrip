@@ -1,0 +1,46 @@
+# Ulcerate is refused with {R}; with {B} added it is paid and leaves the {R}. Bot2's Giant Spider (2/4) is -1/1 until end of
+# turn, and the caster, not the Spider's controller, loses 3 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Ulcerate
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Giant Spider
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ulcerate.Cast(Bot2.Battlefield.Giant Spider; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ulcerate.Cast(Bot2.Battlefield.Giant Spider)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot2.Battlefield.Giant Spider.Power = -1
+? Bot2.Battlefield.Giant Spider.Toughness = 1
+? Bot1.Life = 17
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Giant Spider.Power = 2
+? Bot2.Battlefield.Giant Spider.Toughness = 4
+
+[Expect]
+Turn = 4
+Bot1.Life = 17
+Bot2.Life = 20

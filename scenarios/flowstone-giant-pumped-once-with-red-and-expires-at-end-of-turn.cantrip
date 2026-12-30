@@ -1,0 +1,39 @@
+# Flowstone Giant (3/3, {R}: +2/-2). Four Mountains cast it on turn 7. On turn 9 one Mountain pumps it to 5/1; on turn 10 it is 3/3 again.
+[Bot1 Deck]
+Mountain x6
+Flowstone Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Flowstone Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Flowstone Giant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flowstone Giant.Power = 5
+? Bot1.Battlefield.Flowstone Giant.Toughness = 1
+[T10 Bot2.Main1]
+? Bot1.Battlefield.Flowstone Giant.Power = 3
+? Bot1.Battlefield.Flowstone Giant.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Flowstone Giant.Power = 3
+Bot1.Battlefield.Flowstone Giant.Toughness = 3

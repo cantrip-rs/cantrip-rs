@@ -1,0 +1,80 @@
+# Calamity of Cinders ({5}{R}{R}, convoke, sorcery): on turn 9 two Mountains give RR and five Memnites pay the five generic (CR 702.51a).
+# It deals 6 damage to each UNTAPPED creature: the Memnites were tapped to pay and are spared, while Bot2's untapped Bedrock Tortoise (0/6)
+# takes all six and dies; Bot2's untapped Wall of Frost (0/7, cast on turn 6) survives with six damage. A five-damage Calamity would
+# leave the Tortoise alive; a seven-damage one would kill the Wall.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Calamity of Cinders
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Bedrock Tortoise
+Wall of Frost
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Wall of Frost.Cast
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Bedrock Tortoise.Cast
+Bot1.Pass
+[T9 Bot1.Main1]
+? Bot2.Battlefield.Bedrock Tortoise.Toughness = 6
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Calamity of Cinders.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4, Memnite#5)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot2.Battlefield.Bedrock Tortoise = (absent)
+Bot2.Battlefield.Wall of Frost.Toughness = 7
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#5.Tapped = true
+Bot1.Battlefield.Memnite#5.Power = 1

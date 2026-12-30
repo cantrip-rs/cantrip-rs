@@ -1,0 +1,60 @@
+# Burn from Within with X=1 on Darksteel Myr, the damage prevented by Healing Salve: no creature was dealt damage this way, so
+# the Myr keeps indestructible (Shatter does not destroy it) and, when Disfigure kills it later this turn, it goes to the
+# graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Swamp
+Burn from Within
+Shatter
+Disfigure
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Plains
+Darksteel Myr
+Healing Salve
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Burn from Within.Cast(Darksteel Myr; X: 1)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Darksteel Myr)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Darksteel Myr.Keywords = Indestructible
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Disfigure.Cast(Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard = Darksteel Myr; Healing Salve; Black Lotus

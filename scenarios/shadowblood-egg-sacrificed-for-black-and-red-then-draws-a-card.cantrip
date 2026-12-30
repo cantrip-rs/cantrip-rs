@@ -1,0 +1,49 @@
+# Shadowblood Egg's "{2}, {T}, Sacrifice this artifact: Add {B}{R}. Draw a card." is no mana ability, as it moves a card from a library
+# (CR 605.1a). On turn three Mox Sapphire and Mox Emerald pay the {2}: the Egg is sacrificed at once, and the ability waits on the
+# stack with no mana added yet. As it resolves the pool gets {B}{R}, and the Plains, the ninth card of the deck, is drawn: the opening
+# hand and the turn-three draw of the Forest come first.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Shadowblood Egg
+Island
+Forest
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadowblood Egg.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {U}{G}
+Bot1.Battlefield.Shadowblood Egg.Activate
+? Bot1.Graveyard = Shadowblood Egg
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{R}
+
+[Expect]
+Stack.Count = 0
+Bot1.Mana = {B}{R}
+Bot1.Graveyard = Shadowblood Egg
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Hand = Forest; Island; Plains
+Bot1.Life = 20

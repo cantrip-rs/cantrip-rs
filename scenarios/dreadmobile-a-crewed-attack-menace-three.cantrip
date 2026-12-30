@@ -1,0 +1,45 @@
+# Dreadmobile (cost 3, 3/3, Menace, Crew 1; "{1}, Sacrifice another artifact or creature: Put a +1/+1 counter on this Vehicle"): cast
+# on turn 1 with three Moxes. On turn 3 Juggernaut crews it and it attacks Bot2 for 3 with menace (CR 702.111), so Bot2 goes to 17.
+# No blocker exists, and the sacrifice ability is never activated.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Dreadmobile
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dreadmobile.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Dreadmobile.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Dreadmobile > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 12
+Bot1.Battlefield.Dreadmobile.Tapped = true

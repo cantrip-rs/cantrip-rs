@@ -1,0 +1,6 @@
+{
+  "name": "Scorching Lava",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\nScorching Lava deals 2 damage to any target. If this spell was kicked, that creature can't be regenerated this turn and if it would die this turn, exile it instead."
+}

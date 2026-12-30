@@ -4,14 +4,8 @@
 //! printed on it (CR 301.7a), every other type and its Vehicle subtype, needs no crew, and is as much a creature as any other
 //! while it is its controller's turn - it can attack, be targeted and die as one.
 
-use crate::statics::{artifact_too, creature_too, itself_during_your_turn};
+use crate::statics::{artifact_creature_too, itself_during_your_turn};
 use cantrip_api::*;
-
-/// "... is an artifact creature in addition to its other types" (CR 205.1b, 613.1d, layer 4): both types are added.
-fn artifact_creature_too(view: &dyn LayerQuery, object: ObjectId, chars: &mut Chars) {
-    artifact_too(view, object, chars);
-    creature_too(view, object, chars);
-}
 
 /// "Living metal": only the permanent itself, only while its controller is the active player (CR 102.1), asked again whenever
 /// characteristics are computed. The Vehicle faces of Ultra Magnus, Slicer, Goldbug and the other Transformers print it.

@@ -1,0 +1,45 @@
+# Thundering Chariot (cost 4, 3/3 first strike, trample, haste, Crew 1): cast on turn 1 with four Moxes. On turn 3 Juggernaut is cast
+# and taps to crew the Chariot, which becomes an artifact creature until end of turn and attacks Bot2 unblocked for 3 (CR 702.122a,
+# 510.1). Bot2 has no creatures, so no first-strike or trample interaction is needed; the Chariot's 3 power reaches Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Thundering Chariot
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thundering Chariot.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Thundering Chariot.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Thundering Chariot > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Thundering Chariot.Tapped = true
+Bot1.Battlefield.Juggernaut.Tapped = true

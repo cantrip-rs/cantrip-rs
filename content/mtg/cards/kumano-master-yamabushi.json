@@ -1,0 +1,8 @@
+{
+  "name": "Kumano, Master Yamabushi",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Human Shaman",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{1}{R}: Kumano deals 1 damage to any target.\nIf a creature dealt damage by Kumano this turn would die, exile it instead."
+}

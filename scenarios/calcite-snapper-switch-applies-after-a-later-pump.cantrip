@@ -1,0 +1,46 @@
+# Calcite Snapper's switch is applied after every other change to its power and toughness, whatever the order they were made
+# in (CR 613.4d). The landfall switch makes it 4/1; Inspired Charge then gives it +2/+1, so it is 3/5 switched to 5/3, not
+# 6/2. The next turn it is 1/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Calcite Snapper
+Mox Pearl
+Mox Sapphire
+Inspired Charge
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Calcite Snapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Calcite Snapper.Power = 4
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Inspired Charge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Calcite Snapper.Power = 5
+? Bot1.Battlefield.Calcite Snapper.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Calcite Snapper.Power = 1
+Bot1.Battlefield.Calcite Snapper.Toughness = 4

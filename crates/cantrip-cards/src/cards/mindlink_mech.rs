@@ -2,21 +2,8 @@ use cantrip_api::*;
 use cantrip_mechanics::{copy, crew, targets};
 use cantrip_oracle as oracle;
 
-/// "Whenever this Vehicle becomes crewed for the first time each turn" (CR 702.122, 603.2): a crew ability of it resolved, and none did
-/// earlier this turn, the history being as it was just before this event.
-fn this_becomes_crewed_for_the_first_time_each_turn(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::BecameCrewed { permanent, .. }
-            if *permanent == me.source && q.history().count(EventQuery::kind(EventMask::BECAME_CREWED).object(me.source).this_turn()) == 0 =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
-}
-
 const THIS_BECOMES_CREWED_FOR_THE_FIRST_TIME_EACH_TURN: Trigger =
-    when_asked(EventMask::BECAME_CREWED, this_becomes_crewed_for_the_first_time_each_turn).for_the_first_time();
+    when_asked(EventMask::BECAME_CREWED, crew::this_becomes_crewed_for_the_first_time_each_turn).for_the_first_time();
 
 /// "Target nonlegendary creature that crewed it this turn" (CR 115.1, 702.122).
 fn nonlegendary_creature_that_crewed_it(q: &dyn Query, asker: &Asker, t: Target) -> bool {

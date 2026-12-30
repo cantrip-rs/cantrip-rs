@@ -1,0 +1,43 @@
+# Jodah's Codex: a Tundra is two basic land types, so the draw ability costs {3}. On turn 3 two mana is refused; on turn 5 three draws Ponder.
+
+[Bot1 Deck]
+Jodah's Codex
+Black Lotus
+Mox Pearl
+Tundra
+Tundra
+Memnite
+Memnite
+Memnite
+Memnite
+Ponder
+Forest x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Hand.Jodah's Codex.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Jodah's Codex.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Jodah's Codex.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Memnite; Memnite; Memnite; Memnite; Ponder
+Bot1.Battlefield.Jodah's Codex.Tapped = true

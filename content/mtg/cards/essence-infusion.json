@@ -1,0 +1,6 @@
+{
+  "name": "Essence Infusion",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Put two +1/+1 counters on target creature. It gains lifelink until end of turn."
+}

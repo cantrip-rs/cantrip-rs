@@ -1,0 +1,40 @@
+# Razor Golem: only Plains reduce its cost. Bot1 controls one Plains, two Islands and Mox Pearl: cost {6} less one = {5}.
+# Four sources are one short of five, so the cast is refused. If the Islands counted the cost would be payable.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Island
+Island
+Razor Golem
+Island
+Plains
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Razor Golem.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Plains.Types = Land

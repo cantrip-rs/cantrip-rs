@@ -1,0 +1,55 @@
+# Hurricane for 6 kills Sower of Discord as it damages the chosen players: its ability still makes each chosen player's
+# partner lose that much (CR 603.10, 704.3; ruling). Bot1 and Bot2 are chosen, so each takes 6 damage and also loses 6.
+
+[Bot1 Deck]
+Sower of Discord
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Hurricane
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sower of Discord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot2)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hurricane.Cast(X: 6)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sower of Discord = (absent)
+Bot1.Life = 8
+Bot2.Life = 8

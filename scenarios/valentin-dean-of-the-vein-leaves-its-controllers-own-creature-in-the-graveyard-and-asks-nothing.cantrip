@@ -1,0 +1,35 @@
+# Valentin, Dean of the Vein covers only creatures an opponent controls: Bot1's own Memnite, killed by Bot1's own
+# Lightning Bolt, goes to Bot1's graveyard as it would without Valentin. No reflexive trigger is made, so there is no payment to ask and no Pest.
+# Bot1's graveyard holds three cards: the spent Black Lotus, the Memnite and the Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Valentin, Dean of the Vein
+Lightning Bolt
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Valentin, Dean of the Vein.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield = Valentin, Dean of the Vein; Mountain
+Bot1.Battlefield.Pest Token = (absent)
+Bot1.Life = 20

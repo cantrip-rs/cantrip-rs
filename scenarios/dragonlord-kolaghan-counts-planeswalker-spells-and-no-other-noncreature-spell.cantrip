@@ -1,0 +1,57 @@
+# An opponent's planeswalker spell counts too: Bot2's third Jace Beleren, one of the first two in the graveyard by the legend
+# rule, costs 10 life. A Black Lotus cast with another in the graveyard is neither a creature nor a planeswalker spell.
+
+[Bot1 Deck]
+Dragonlord Kolaghan
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Jace Beleren
+Jace Beleren
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragonlord Kolaghan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Jace Beleren#1)
+? Bot2.Life = 20
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 10

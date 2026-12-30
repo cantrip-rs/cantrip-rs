@@ -432,6 +432,18 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives cascade while four or more card types are among cards in its controller's graveyard, and the synthetic graveyards hold only creature cards; its scenarios show cascade with four types and none with three",
     ),
     (
+        "Colossal Rattlewurm",
+        "its effect gives it flash while its controller controls a Desert, and the synthetic boards hold none; its scenarios show flash with a Desert, on the stack and on the battlefield, and none without one",
+    ),
+    (
+        "Crashing Tide",
+        "its effect gives it flash on the stack while its controller controls a Merfolk, and the synthetic boards hold none; its scenarios show what looks for a spell with flash finding it with a Merfolk",
+    ),
+    (
+        "Take for a Ride",
+        "its effect gives it flash on the stack while its controller has committed a crime this turn, and the synthetic histories hold none; its scenarios show what looks for a spell with flash finding it after a crime and not before",
+    ),
+    (
         "Meatsqueak, Hoard Lord",
         "its effect counts every full seven Foods its controller controls, and the synthetic boards hold no Food; its scenarios show nothing for six Foods, +3/+3 for seven and +6/+6 for fourteen",
     ),
@@ -546,6 +558,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Evin, Waterdeep Opportunist",
         "its effect counts the Treasures its controller controls, and the synthetic boards hold none; its scenarios show the +2/+0 for each, with one and with two of them",
+    ),
+    (
+        "Filigree Racer (Jump-start)",
+        "the jump-start it gives a card changes no characteristic: the cast it allows looks for it on the card; its scenarios show the cast, the discard, the exile after, and none once the turn has ended",
     ),
     (
         "Outcaster Greenblade",
@@ -682,6 +698,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Omnath, Locus of the Void",
         "its effect counts the unspent mana of its controller, and no synthetic player has any; its scenario shows +1/+1 for each, restricted mana included, as it is added and kept",
+    ),
+    (
+        "Bruenor Battlehammer",
+        "its power effect counts the Equipment attached to each creature, and the synthetic boards hold no attachments; its scenario shows +2/+0 for each Equipment on two creatures and nothing for a creature without one",
     ),
 ];
 

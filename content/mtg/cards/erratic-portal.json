@@ -1,0 +1,6 @@
+{
+  "name": "Erratic Portal",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: Return target creature to its owner's hand unless its controller pays {1}."
+}

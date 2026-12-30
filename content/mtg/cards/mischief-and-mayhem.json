@@ -1,0 +1,6 @@
+{
+  "name": "Mischief and Mayhem",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "Up to two target creatures each get +4/+4 until end of turn."
+}

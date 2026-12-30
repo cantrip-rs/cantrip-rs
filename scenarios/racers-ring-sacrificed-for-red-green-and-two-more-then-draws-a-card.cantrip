@@ -1,0 +1,37 @@
+# "{2}{R}{G}, {T}, Sacrifice this land: Draw a card." (CR 701.21a): on turn three four Moxes pay exactly {2}{R}{G}: the Ruby's {R} and
+# the Emerald's {G}, with the Jet and the Pearl for the two generic. Racers' Ring is sacrificed as the ability is activated and Bot1
+# draws the next Island as it resolves. The pool is empty afterwards.
+
+[Bot1 Deck]
+Racers' Ring
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Racers' Ring.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}{R}{G}
+Bot1.Battlefield.Racers' Ring.Activate(Ability: Sacrifice)
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Racers' Ring
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Mana =
+Bot1.Hand.Count = 4

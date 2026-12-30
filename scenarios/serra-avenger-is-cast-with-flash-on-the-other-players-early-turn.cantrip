@@ -1,0 +1,34 @@
+# Serra Avenger: during another player's turn - Bot1's third turn of the game has not come - it can be cast if something gives
+# it flash (the ruling of 2006-09-25), here Leyline of Anticipation.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Mox Pearl
+Mox Pearl
+Serra Avenger
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Serra Avenger.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Serra Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Serra Avenger.Power = 3

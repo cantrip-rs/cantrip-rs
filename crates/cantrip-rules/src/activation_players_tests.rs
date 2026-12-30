@@ -133,6 +133,52 @@ fn an_activation_tells_the_card_types_of_the_permanent_before_its_costs() {
     activate_mana(&mut cx(&mut g),YOU,source,0,None,false,&[]).unwrap();
     assert!(g.log.iter().any(|r|matches!(r.event,Event::AbilityActivated {source:s,types,..} if s==source && types==TypeSet::of(&[CardType::Creature]))));
 }
+fn anything(_: &dyn Query, _: &Asker, t: Target) -> bool { t != Target::None }
+static AIMED: CardDef = CardDef {
+    name: "Shared targeting probe", types: TypeSet::of(&[CardType::Artifact, CardType::Creature]), power: Some(1), toughness: Some(1),
+    abilities: &[ability(SACRIFICE_THIS, nothing, "Sacrifice this: Nothing to three targets.").targets(&[target(anything), target(anything), target(anything)])], ..CardDef::BLANK
+};
+/// CR 601.2c by way of 602.2b, 115.10: the targets an ability was activated with are told of its own stack item, before its
+/// activation, each with the card types and the controller of the permanent it was then - here one the ability's own cost then
+/// sacrifices, and one another player controls - and none for a player or a card in a graveyard. A mana ability has no stack item.
+#[test]
+fn an_activation_is_tied_to_what_its_targets_were() {
+    static TABLE: OnceLock<CardTable> = OnceLock::new();
+    let cards = TABLE.get_or_init(|| CardTable::new([&AIMED, &MANA]));
+    let mut g = RulesGame::new(cards, &crate::Setup { decks: vec![vec![cards.id_of(&MANA); 20]; 2], ..Default::default() });
+    while !g.state.agenda.is_empty() { g.state.frame_remove(0); }
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    g.state.update_turn(|t| { t.active = YOU; t.priority = YOU; t.number = 1; t.set_step(Step::PrecombatMain); });
+    let source = put(&mut g, &AIMED, YOU, Zone::BATTLEFIELD);
+    let theirs = put(&mut g, &MANA, THEM, Zone::BATTLEFIELD);
+    let dead = put(&mut g, &MANA, THEM, Zone::graveyard(THEM));
+    let targets = [Target::Object(source), Target::Object(theirs), Target::Object(dead)];
+    let ability = AbilityRef { card: g.cards.id_of(&AIMED), index: 0 };
+    let mut left = targets.iter();
+    loop {
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let answer = match &r.kind {
+            RequestKind::Priority { .. } if left.len() == 0 => break,
+            RequestKind::Priority { options } => Answer::Act(Action::of(options.iter().find(|o| o.source == Some(source) && o.index == ability.index).expect("offered"))),
+            RequestKind::ChooseTarget { .. } => Answer::Targets(vec![*left.next().expect("three targets")]),
+            RequestKind::PayCosts { options, .. } => Answer::Act(Action::of(options.iter().find(|o| o.kind == ActionKind::ConfirmCasting).expect("a confirmation"))),
+            other => panic!("{other:?}"),
+        };
+        g.answer(r.id, r.player, answer).expect("a legal answer");
+    }
+    assert!(g.state.obj(source).became.is_some(), "its cost sacrificed it");
+    let on_stack = g.state.stack.last().unwrap().serial;
+    let activated = g.log.iter().position(|r| matches!(r.event, Event::AbilityActivated { serial, .. } if serial == on_stack)).expect("the activation names its stack item");
+    let told: Vec<_> = g.log.iter().take(activated).filter_map(|r| match r.event {
+        Event::BecameTarget { target, serial, types, whose, .. } if serial == on_stack => Some((target, types, whose)),
+        _ => None,
+    }).collect();
+    let artifact = TypeSet::of(&[CardType::Artifact]);
+    assert_eq!(told, [(targets[0], TypeSet::of(&[CardType::Artifact, CardType::Creature]), Some(YOU)), (targets[1], artifact, Some(THEM)), (targets[2], TypeSet::NONE, None)]);
+    activate_mana(&mut cx(&mut g), THEM, theirs, 0, None, false, &[]).unwrap();
+    assert!(g.log.iter().any(|r| matches!(r.event, Event::AbilityActivated { source, serial: 0, .. } if source == theirs)));
+}
 #[test]
 fn shared_sources_are_not_opponents_convoke_or_improvise_payers() {
     let mut g=board();let source=put(&mut g,&SHARED,YOU,Zone::BATTLEFIELD);

@@ -1,0 +1,44 @@
+# Pay No Heed: the chosen source is Bot2's Raging Goblin (1/1, haste) while it is a spell, and the damage the permanent it
+# becomes deals is prevented too (the ruling; CR 609.7a). Bot2's Shock deals its 2.
+
+[Variant]
+Bot1: hand 2; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x1
+Pay No Heed
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Raging Goblin
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Pay No Heed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin > Bot1)
+[T2 Bot2.Main2]
+? Bot1.Life = 20
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+[T2 Bot2.End]
+
+[Expect]
+Turn = 2
+Bot1.Life = 18

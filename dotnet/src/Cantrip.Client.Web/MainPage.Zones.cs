@@ -854,6 +854,12 @@ public sealed partial class MainPage
                 + "so it can be spent only on a legendary creature spell.",
             ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells =>
                 $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} creature spells or legendary creature spells.",
+            ManaSpendFilterView.KickedSpells => "Spend this mana only to cast kicked spells.",
+            ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells => "Spend this mana only to cast an instant or sorcery spell or a kicked spell.",
+            ManaSpendFilterView.MulticoloredSpells => "Spend this mana only to cast a multicolored spell.",
+            ManaSpendFilterView.PowerUpAbilities => "Spend this mana only to activate power-up abilities.",
+            ManaSpendFilterView.NotSpells => "This mana can't be spent to cast spells.",
+            ManaSpendFilterView.ColorlessSpellsOrAnyAbility => "Spend this mana only to cast a colorless spell or to activate an ability.",
             ManaSpendFilterView.Nothing => "This mana can't be spent on anything: what restricts it leaves nothing it may pay for.",
             ManaSpendFilterView.NotGenericCosts => "This mana can't be spent to pay generic mana costs.",
             ManaSpendFilterView.SpellsNotGenericCosts => "Spend this mana only to cast spells, and never to pay generic mana costs.",

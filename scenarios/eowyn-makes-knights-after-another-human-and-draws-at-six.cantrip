@@ -1,0 +1,64 @@
+# Eowyn's own entering is not another Human's: no knights on turn 1. On turn 3 three Eager Cadets enter and two Human
+# Knights are made: six Humans, counted with the knights, and Bot1 draws, its hand emptied by the Cadets. On turn 5 the only
+# Human to enter is Bot2's Humbling Elder: nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Éowyn, Shieldmaiden
+Eager Cadet
+Eager Cadet
+Eager Cadet
+Island x20
+
+[Bot2 Deck]
+Humbling Elder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Éowyn, Shieldmaiden.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 0
+? Bot1.Battlefield.Éowyn, Shieldmaiden.Keywords = FirstStrike
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Human Knight Token#2.Keywords = Haste; Trample
+? Bot1.Battlefield.Human Knight Token#1.Colors = Red
+? Bot1.Battlefield.Human Knight Token#1.Power = 2
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Humbling Elder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Éowyn, Shieldmaiden)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.BeginCombat]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Humbling Elder; Island
+Bot1.Hand.Count = 2

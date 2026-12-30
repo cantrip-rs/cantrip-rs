@@ -1,0 +1,34 @@
+# Worldly Counsel, "the rest on the bottom of your library in any order": Tundra and Badlands are four basic land types. Bot1 takes Ponder and
+# puts Opt, Shock and Brainstorm under the Sol Ring in that order.
+
+[Bot1 Deck]
+Worldly Counsel
+Tundra
+Badlands
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Ponder
+Brainstorm
+Opt
+Shock
+Sol Ring
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+Bot1.Battlefield.Tundra.Activate(Ability: {U})
+Bot1.Battlefield.Badlands.Activate(Ability: {B})
+Bot1.Hand.Worldly Counsel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ponder | Opt; Shock; Brainstorm)
+
+[Expect]
+Bot1.Library = Sol Ring; Opt; Shock; Brainstorm

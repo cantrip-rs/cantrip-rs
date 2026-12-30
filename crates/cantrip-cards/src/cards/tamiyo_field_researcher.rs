@@ -24,7 +24,7 @@ fn from_your_hand(q: &dyn Query, asker: &Asker, spell: ObjectId, player: PlayerI
 pub static EMBLEM: CardDef = CardDef {
     name: "Tamiyo, Field Researcher emblem",
     has_cost: false,
-    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: from_your_hand, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
+    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: from_your_hand, cost: InsteadOfManaCost::WithoutPaying, ..SpellAlternative::PLAIN }],
     text: "You may cast spells from your hand without paying their mana costs.",
     ..CardDef::BLANK
 };

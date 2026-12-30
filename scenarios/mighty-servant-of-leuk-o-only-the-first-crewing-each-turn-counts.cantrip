@@ -1,0 +1,49 @@
+# Mighty Servant of Leuk-o, "becomes crewed for the first time each turn": Juggernaut alone crews it first on turn 3. Two Grizzly Bears crew
+# it again, but that is the second time, so the hit draws nothing and Bot1 has only its draw step's Island.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Emerald x2
+Grizzly Bears x2
+Juggernaut
+Mighty Servant of Leuk-o
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Juggernaut.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mighty Servant of Leuk-o.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mighty Servant of Leuk-o.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mighty Servant of Leuk-o.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears#1; Grizzly Bears#2)
+[Bot1.BeginCombat]
+Bot1.Attack(Mighty Servant of Leuk-o > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand = Island
+Bot1.Battlefield.Grizzly Bears#1.Tapped = true
+Bot1.Battlefield.Grizzly Bears#2.Tapped = true

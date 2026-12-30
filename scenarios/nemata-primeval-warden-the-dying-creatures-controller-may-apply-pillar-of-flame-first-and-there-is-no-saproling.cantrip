@@ -1,0 +1,46 @@
+# Pillar of Flame's effect and Nemata's both apply to Bot2's Grizzly Bears as they would die, and Bot2, their controller,
+# chooses which does (CR 616.1). It chooses Pillar of Flame's: they are exiled, but not by Nemata, so Bot1 gets no Saproling.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Nemata, Primeval Warden
+Pillar of Flame
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Nemata, Primeval Warden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Pillar of Flame.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Replace(Pillar of Flame)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Grizzly Bears
+Bot1.Battlefield.Saproling Token = (absent)

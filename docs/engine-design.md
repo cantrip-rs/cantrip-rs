@@ -560,11 +560,16 @@ searches only the values those players have. An activated ability's defined X is
   Protection from permanents with corruption counters on them (`protection_corrupted`: Geyadrone Dihada) reads `Chars::corrupted`,
   a fact of the object that the layers fill in from its counters, so that it is kept as last known information too; protection from
   Ring-bearers (`protection_ring_bearers`: Lord of the Nazgûl) reads `Chars::ring_bearer`, filled in from the designation the same way.
+  Protection from spells (`protection_spells`: Emrakul, the World Anew) reads `Chars::spell`; from permanents that were cast this turn
+  (`protection_cast_this_turn`) reads the turn's history, by `layers::cast_this_turn_barred` beside `protected_from_by` at each of those sites.
   Protection whose effect "doesn't remove this Aura" or "doesn't
   remove Auras" (702.16n: Black Ward, Cho-Manno's Blessing, Tattoo Ward, Spectra Ward) is `Chars::protection_spared`
   (`Chars::protect_sparing`, `Spares`), from colors and card types, kept apart from `protection`: it is protection everywhere
   (`protection_colors`, `protection_card_types`), and only the Aura state-based action (704.5m, `attach::host_allows` not
-  attaching) asks `protection_removes_aura`, which leaves out the instances that spare that Aura. Another instance from the
+  attaching) asks `protection_removes`, which leaves out the instances that spare that Aura. "This effect doesn't remove Auras and
+  Equipment you control that are already attached to it" (702.16p: Benevolent Blessing) is `Spares::Already`: the moment its source
+  became attached there (`History::attached_since`, from `Event::Attached`, or `Event::PhasedIn` where it phased in there since: one moment for what one event attached or phased in) and who controls it
+  now; an Aura or Equipment of theirs attached no later stays (704.5m-n). Another instance from the
   same quality still removes it, two Auras each sparing only itself remove each other, and attaching an Aura (701.3b, 303.4i)
   or casting one at the creature is judged against every instance, as Spectra Ward's ruling has it. A text change is no copiable value (707.2), so a copy of a
   changed permanent has the printed text, and a permanent that leaves and returns is a new object with it too. An
@@ -1597,7 +1602,7 @@ turning up cannot suspend. Bubble Smuggler ("four +1/+1 counters") prints it; `c
 `cantrip-bench --games 128` measured 15.83 and 19.96 us per decision before and 16.27 and 16.70 after (a loaded shared machine,
 2026-11-17): a field read per turning up.
 
-Becoming a target is `Event::BecameTarget { target, by, controller }`, emitted by `ops::became_targets` as the targets
+Becoming a target is `Event::BecameTarget`, emitted by `ops::became_targets` as the targets
 of a spell being cast or an ability being activated are announced, before any cost is paid (CR 601.2c, 602.2b: what triggers on
 it triggers then, and waits; threshold reached by the cost comes too late, a creature the cost sacrifices was still targeted),
 as an ability is put on the stack, a copy put on the stack (CR 707.10) and targets changed or chosen anew (CR 115.7):
@@ -1607,6 +1612,10 @@ spell or ability once (CR 601.2c) - ward, Bonecrusher Giant and Pawpatch Recruit
 (`intrinsic::ward_matches`, CR 702.21a) names an ability as `Target::Ability(serial)` and a spell by its object, never an
 ability by its source - a source can have several abilities on the stack, and one whose target was changed (CR 115.7) need
 not be the top one. `intrinsic::ward_counter` counters that item wherever it is, and nothing once it has left the stack.
+`types` and `whose` are the card types and the controller of the permanent that became the target, as it did, so a question about
+a targeting past ("the first activated ability you activate during your turn that targets a creature you control", Professor
+Hojo) has its answer once the permanent has changed or left; `AbilityActivated::serial` ties an activation to the targets it was
+activated with, the `BecameTarget` records of that serial before it. Both fit in the 40 bytes an `Event` had.
 
 A card put onto the battlefield transformed (CR 712.11a) enters with its back face up as one entry, `ops::put_onto_battlefield_as`: the counters the instruction gives it ("with a finality counter on it", CR 122.6, 614.1c) are on its `Entering` record with those the face it enters with gives it (a Saga back face's lore counter, CR 715.3a; a planeswalker's loyalty), so the replacements of counters put on a permanent apply to all of them at once and they are announced as it enters - chapter I triggers, and two lore counters from Innkeeper's Talent trigger I and II. `Game::put_onto_battlefield_transformed_with_counters` is Esper Origins's (and would be Ojer Pakpatiq, Deepest Epoch's, tapped with three time counters). A finality counter is the rules' replacement (CR 122.1h) in `ops::move_together`. The benchmark measured 6.75 and 6.88 us per decision before and 6.91 and 7.64 us after on a busy machine (2026-10-16): the path is only reached by the cards that put a card onto the battlefield transformed.
 
@@ -2079,10 +2088,13 @@ permission as much as a cast - and so are its other terms (`permissions::permiss
 A permission may also be for the card's Adventure alone (`PlayGrant::adventure_only`, CR 716.3: Mosswood Dreadknight's "cast it
 from your graveyard as an Adventure"): neither the card itself nor another face of it is cast by it.
 It may be for some spells (`PlayGrant::spells`, CR 601.3e: Chandra, Dressed to Kill's "red spells", Chandra, Hope's Beacon's "an instant
-or sorcery spell", Arvinox, the Mind Flail's "permanent spells", Vivien, Champion of the Wilds' "if it's a creature spell", and none at all for The Omenkeel's "you may play lands from
+or sorcery spell", Arvinox, the Mind Flail's "permanent spells", Vivien, Champion of the Wilds' "if it's a creature spell", Chiss-Goria, Forge Tyrant's "an artifact spell", Nahiri, Forged in Fury's "Equipment spells", and none at all for The Omenkeel's "you may play lands from
 among those cards"), judged of the spell the card would be cast as - the face, a bestowed creature, one cast face down - and not of the card.
 The spells it casts may cost less generic mana (`PlayGrant::less`, CR 601.2f, 118.7a: Urianger Augurelt's "spells you cast this way cost
-{2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone.
+{2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone. So is the
+affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant).
+One ability may give two permissions for one card on terms that differ, told apart by `Grant::nth`: Nahiri, Forged in Fury's "you may play
+that card" and "you may cast Equipment spells this way without paying their mana costs" are two ways to cast an Equipment card.
 A spell cast by a permission may be paid for with life equal to its mana value rather than its mana cost
 (`PlayGrant::life_for_mana_value`, CR 118.9, 119.4: Inside Information), as Bolas's Citadel's rule pays for the top of a library
 (`cast::cost::life_for_mana_value`, the face cast, X as 0); no other alternative cost goes with it (CR 118.9a). The {X} of
@@ -2936,7 +2948,9 @@ and `cast` pays it without asking; at sorcery timing it is asked like any option
 not at instant speed; a given way for any time an instant could be cast (Ninja Teen's sneak, `GrantedWay::instant_speed`) is a
 permission of its own, so nothing is owed, nor where an effect casts it as it resolves (cascade, CR 608.2g), which only asks. "You may cast this spell as though it had flash if it targets [quality]"
 (`CardDef::flash_if_targets`: Timely Ward, Flash Photography) is offered by the target: at a time no sorcery could be cast, the ways that go at sorcery speed, which nothing else opens then,
-are offered with the targets the permission takes alone (`casts_by_target`, CR 601.3b), so what is announced is legal however it is answered. The optional cost is an additional cost, so it adds to the total
+are offered with the targets the permission takes alone (`casts_by_target`, CR 601.3b), so what is announced is legal however it is answered.
+"... if X is 3 or less" (`CardDef::flash_if_x_at_most`: Silver Scrutiny) lists the card with the instants, since X may always be 0, and where that
+permission is all that lets it be cast now (`flash_most_x`, and no `other_flash_permissions`) `cast` lets no greater X be announced; X is free otherwise. The optional cost is an additional cost, so it adds to the total
 with cost changes, other additional costs and alternative costs, and changes no mana value (CR 202.3). The cost need not be mana: a behold (Molten Exhale, "if you behold a Dragon as an additional cost", `OptionalCost { flash: true, ..behold::optional(..) }`) is owed the same way, and the cast is offered at instant speed only where it could be paid (`offer_costed` judges its parts that are not mana with `can_pay_other`). A kicker's cost may be more than mana (`Kicker::extra`, `multikicker_cost`: Squad--Exile four
 cards from your graveyard, CR 702.157a): the times it is paid are announced no higher than that whole cost can be paid (each
 count of it is 32-bit, `Cost::times`). The count is searched by halving - being payable is monotone in it - up to what the game
@@ -3378,7 +3392,7 @@ Zombie creature spells you cast" (Rooftop Storm), "you may cast spells from your
 (Omniscience) and "you may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If
 you cast a spell this way, you may cast it as though it had flash" (Primal Prayers) are `CardDef::spell_alternatives`
 (`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
-107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4) or an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
+107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4), an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat) or the mana cost itself (`ItsManaCost`, below), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
 cast the player may already make of a face for that face's mana cost - from a hand, a graveyard (Yawgmoth's Will, the card's
 own say-so, aftermath, retrace, Lurrus), exile (an Adventure, `ExileCast`, a `PlayPermission`), a library's top - as an
 option of its own (`paid_by`), and the cast goes on as that face's own with that cost as `instead`. A `flash` one's casts are
@@ -3395,6 +3409,19 @@ of Defiance's "you may cast that card") announces the cost as it is cast (CR 601
 `Label::ManaCost`, each of the card's own ways open from where it is (`Label::Way`: evoke from exile; flashback from its
 owner's graveyard only, CR 702.34a) and each `Label::AlternativeCost` that applies. The battlefield is searched for these once
 per offer, and only once something could be cast.
+A keyword with an alternative cost that a permanent gives to spells wherever they are cast from is one too, `kind` naming the
+keyword: Amazing Spider-Man's web-slinging, and "each creature spell you cast with mana value 4 or greater has blitz. The blitz
+cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`). That cost is announced as the mana cost is, its {X}
+too, so the card is offered where some X would give it the mana value, and the cast is taken back when the one announced doesn't
+(CR 601.4, 202.3e). What the keyword does to the spell comes of the giver's `delayed` abilities, as a `GrantedWay`'s does: `gains`
+(haste and the draw) is given as the spell is cast and stays with the permanent whatever becomes of the giver (CR 611.3d);
+`end_step_rider` (the sacrifice) is of a static ability that works as the spell resolves, so it is made only if the giver still
+gives the spell the keyword then (`kept_end_step_rider`, CR 608.3g, 611.3b). What reads or changes a keyword's cost - "blitz costs
+you pay cost {1} less", Catalyst Stone's flashback costs - asks `Query::casting_for(spell, kind)`, true of the card's own way, a
+given way and a given alternative cost alike, and answered for the advice as for the cast (`judged_for`, `Game::cast_for`). "[Keyword]
+costs cost {1} less" is `CostDelta::less_of_keyword` (the owner's ruling, 2026-12-29): it takes generic mana off that cost alone, X's and
+a {2/W}'s announced as {2} included (`CastFor::cost`), all such changes together no more than it has (`keyword_generic`), and none off the
+commander tax, another additional cost or an increase, which a reduction of the spell (`CostDelta::less`) reaches.
 One a resolved spell or ability gave the next spell ("the next red or green creature spell you cast this turn can be cast
 without paying its mana cost", World War Hulk's chapter I) is a player effect, `EffectKind::SpellAlternative` naming one of
 its card's `lasting_spell_alternatives` (`Game::next_spell_alternative_this_turn`, CR 611.2a/c): offered as a static one is,
@@ -3754,7 +3781,8 @@ alternative cost it has (Solitude's evoke), at the speed its type gives (a flash
 additional cost joins `extra` in `cast::cast`, read from the permission the action names as the cast begins (`CastBy`), so the
 permanent need not stay while the spell is paid for (Dawnhand Dissident's ruling). A permanent that has lost its abilities gives
 none, and "cards exiled with this" are those an ability of its own text linked (`Query::exiled_with`, CR 607.2a), so a
-flickered one finds none (CR 400.7). A card that a play permission of its own lets be cast, or a card on an Adventure, is cast by that instead; two
+flickered one finds none (CR 400.7). What "was exiled with this creature's delve ability" (Soulflayer) is about the past: the cards
+its spell's costs exiled, still in exile or not, read from the history (`LayerQuery::exiled_to_cast`). A card that a play permission of its own lets be cast, or a card on an Adventure, is cast by that instead; two
 such permissions on one card are not offered as a choice, since no card in content can have both. The host shows the
 permission's text on the card while it would allow the cast (`exile_cast_texts`). Rona, Disciple of Gix and Kheru Mind-Eater
 print the same kind of ability with no additional cost.
@@ -4038,6 +4066,10 @@ that hand is the payer's, CR 400.3; Interdimensional Web Watch's "spells from ex
 spells from your hand", Mm'menon's "only to cast a spell from anywhere other than your hand", Rootcoil Creeper's "spells from your graveyard"),
 `FlashbackSpellsFromGraveyards` only for casting a spell whose card had flashback in the graveyard it was cast from
 (`ManaPayment::Spell::flashback`, read as the cast begins: Altar of the Lost),
+`KickedSpells` only for casting a spell a printed kicker was paid for (`ManaPayment::Spell::kicked`, CR 702.33d: Elfhame Druid; `Obj::kicked`
+counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `MulticoloredSpells` only for one of two or more
+colors (CR 105.2b: Pillar of the Paruns), `PowerUpAbilities` only for a power-up ability (`ActivatedDef::power_up`: Quinjet Technician),
+`NotSpells` for anything but casting a spell (Thran Turbine),
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
 uncounterable where it says so, and where it says so also for activating an ability of a source with one of them
 (`SubtypeSpells::abilities`: Flamebraider's Elementals, Eclipsed Realms' chosen type; `ManaPayment::Ability` carries the
@@ -4943,6 +4975,8 @@ the effect resolves ("each attacking creature doesn't untap during its controlle
 `Duration::DuringItsControllersNextUntapStep` - whoever controls it at that untap step, per the Tamiyo, the Moon Sage ruling -
 or `Duration::DuringNextUntapStepOf(player)`, which applies in that player's untap step alone; both end as that untap step
 does (`turn::untap_step`).
+A lasting rule about one object waits the same way for a combat phase: with `Duration::DuringItsControllersNextCombatPhase` it says
+nothing until one begins for whoever controls the object then, and becomes `EndOfCombat` (`turn::begin_next_combat_rules`; Trench Behemoth).
 
 ### Blocks an effect requires
 
@@ -5251,9 +5285,10 @@ proliferate and `Event::PlayerCountersPut` apply to them as to the others; taken
 inherent triggered ability has no source and is controlled by the active player (CR 729.1, an exception to CR 113.8): the
 rules' own `intrinsic::RADIATION`, found by `designations::inherent_triggers` at `StepBegan { PrecombatMain }` (only the
 first main phase of a turn, CR 505.1a) when the active player has a rad counter, and asked again as it resolves (its
-intervening "if", CR 603.4). It mills through `Game::mill`, so mill replacements (The Water Crystal) and triggers see it, and
-counts the nonland cards among those the mill returns - the ones in a graveyard or, by a replacement, in another
-public zone: exile, or the command zone for a commander (CR 701.17c, 903.9b) - losing that much life at once and removing that many rad counters, at most those there are. The check is one
+intervening "if", CR 603.4). It mills through `Game::mill_result`, so mill replacements (The Water Crystal) and triggers see it, and
+counts the nonland cards among all it milled (`MillResult::milled`), wherever a replacement put them: exile, the command zone for a
+commander (CR 903.9b), or the library (Darksteel Colossus; the owner's ruling, 2026-12-29) - losing that much life at once and
+removing that many rad counters, at most those there are. The check is one
 comparison of the active player's count at the beginning of each precombat main phase. The engine has no shared team turns,
 so the ruling's one trigger for each player of the active team does not arise. The host sends rad counters among a player's
 named counters (`PlayerSummaryView::counters`, "rad"), which the client draws beside the life total; the dump key is

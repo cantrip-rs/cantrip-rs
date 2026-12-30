@@ -1,0 +1,63 @@
+# War of the Last Alliance: chapter I searches for a legendary creature card (a nonlegendary one is not offered); chapter II
+# may find nothing (CR 701.23b); chapter III gives Bot1's creatures, not Bot2's, double strike until end of turn and the Ring
+# tempts Bot1, whose Isamaru becomes the Ring-bearer. The Saga is then sacrificed.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+War of the Last Alliance
+Mox Sapphire
+Plains x3
+Isamaru, Hound of Konda
+Grizzly Bears
+Plains x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.War of the Last Alliance.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Isamaru, Hound of Konda)
+? Bot1.Hand = Isamaru, Hound of Konda; Mox Sapphire
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Search()
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Isamaru, Hound of Konda)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = DoubleStrike
+? Bot1.Battlefield.Isamaru, Hound of Konda.RingBearer = true
+? Bot1.RingTempted = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.War of the Last Alliance = (absent)
+Bot1.Graveyard = War of the Last Alliance
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)

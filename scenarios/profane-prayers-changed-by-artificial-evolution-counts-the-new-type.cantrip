@@ -1,0 +1,47 @@
+# Bot1 answers its own Profane Prayers with Artificial Evolution and changes Cleric to Construct in its text. It then counts Bot1's two
+# Memnites (Constructs) and not Cabal Evangel (a Human Cleric): X is 2, so Bot2 goes to 18 and Bot1 to 22.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Mox Sapphire
+Cabal Evangel
+Artificial Evolution
+Profane Prayers
+Memnite x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Profane Prayers.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Profane Prayers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cleric)
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot2.Life = 18

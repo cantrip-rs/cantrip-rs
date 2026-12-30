@@ -1,0 +1,11 @@
+{
+  "name": "Void Maw",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Trample\nIf another creature would die, exile it instead.\nPut a card exiled with this creature into its owner's graveyard: This creature gets +2/+2 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

@@ -1,0 +1,45 @@
+# Collar the Culprit ({3}{W}): four mana with no white is refused. The toughness is the creature's as it now is, not
+# the printed one: Bot2's Phyrexian Walker (0/3) with Holy Strength is 1/5, and is destroyed (CR 208.2, 613.4).
+
+[Bot1 Deck]
+Collar the Culprit
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Pearl
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Phyrexian Walker)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Collar the Culprit.Cast(Bot2.Battlefield.Phyrexian Walker; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Collar the Culprit.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Pearl
+Bot2.Graveyard = Holy Strength; Phyrexian Walker
+Bot1.Graveyard = Collar the Culprit

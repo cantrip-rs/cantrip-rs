@@ -1,0 +1,40 @@
+# Consume Spirit (CR 107.3, 601.2h): "Spend only black mana on X", so X 2 cannot be paid from Islands. On turn 7 Bot1 floats one Swamp (B) and
+# three Islands (UUU): X 2 may be announced, but the payment needs two black for X and one for {B}, and the pool holds one black. The
+# payment is refused as short, Bot1 cancels, so Bot2 stays at 20 and Bot1 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Island x3
+Consume Spirit
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Consume Spirit.Cast(Bot2; X: 2)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

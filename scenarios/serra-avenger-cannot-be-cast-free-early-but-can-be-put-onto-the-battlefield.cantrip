@@ -1,0 +1,41 @@
+# Serra Avenger on its owner's first two turns: Omniscience's free casting doesn't lift the restriction (CR 101.2), but Show
+# and Tell puts it onto the battlefield, which is no casting.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Omniscience
+Serra Avenger
+Memnite
+Show and Tell
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Omniscience.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Serra Avenger.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Serra Avenger.Cast
+Bot1.Hand.Show and Tell.Cast(Ability: without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Serra Avenger)
+Bot2.Choose()
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Serra Avenger.Power = 3

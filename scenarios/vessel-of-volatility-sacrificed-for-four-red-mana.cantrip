@@ -1,0 +1,45 @@
+# "{1}{R}, Sacrifice this enchantment: Add {R}{R}{R}{R}." Vessel of Volatility costs {1}{R}: on turn three Bot1 pays it from a
+# pooled {R} (Mountain) and {U} (Island). On turn five the Mountain and Plains pool {R}{W} pays the ability's {1}{R}; the Vessel is
+# sacrificed to the graveyard and the pool holds four red mana.
+
+[Bot1 Deck]
+Mountain
+Island
+Vessel of Volatility
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vessel of Volatility.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Vessel of Volatility.Activate
+? Bot1.Mana = {R}{R}{R}{R}
+
+[Expect]
+Bot1.Mana = {R}{R}{R}{R}
+Bot1.Graveyard = Vessel of Volatility
+Bot1.Battlefield = Island; Mountain; Plains

@@ -1,0 +1,57 @@
+# Embodiment of Fury: Bot1 accepts on turn 3, so the targeted Mountain is a 3/3 with haste until end of turn (CR 611.2a), and
+# has trample as a land creature Bot1 controls. It attacks unblocked: Bot2 is at 17. Bot1's Memnite, not a land, has no
+# trample. On turn 4 the Mountain has no keywords again.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Embodiment of Fury
+Mountain
+Mountain
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Embodiment of Fury.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot1.Battlefield.Mountain#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Mountain#1.Keywords = Haste; Trample
+? Bot1.Battlefield.Mountain#1.Power = 3
+? Bot1.Battlefield.Mountain#1.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mountain#1 > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Mountain#1.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Mountain#1.Keywords = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)

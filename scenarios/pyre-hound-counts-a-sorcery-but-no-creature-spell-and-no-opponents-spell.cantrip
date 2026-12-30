@@ -1,0 +1,56 @@
+# Pyre Hound: "Whenever you cast an instant or sorcery spell". Bot1's Memnite (a creature spell) and Bot2's Lightning Bolt make no trigger. Lava
+# Spike, a sorcery Bot1 casts on turn 3, gives the Hound its one counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Pyre Hound
+Memnite
+Lava Spike
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyre Hound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pyre Hound.Power = 2
+? Bot1.Battlefield.Pyre Hound.Toughness = 3
+? Bot1.Battlefield.Pyre Hound.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lava Spike.Cast(Bot2)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Battlefield.Pyre Hound.Power = 3
+Bot1.Battlefield.Pyre Hound.Toughness = 4
+Bot1.Battlefield.Pyre Hound.Counters.PlusOnePlusOne = 1

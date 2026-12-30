@@ -5,6 +5,7 @@ use std::borrow::Cow;
 use cantrip_api::*;
 
 use crate::layers::{self, live};
+use crate::permissions::{spell_alternatives_of, still_gives_alternative};
 use crate::{Cx, Flow, R, Stop, ops};
 
 /// The card a spell on the stack was cast as: its Adventure's or Omen's while it is cast as one (CR 716.3b, 721.3b), a
@@ -27,8 +28,9 @@ fn face(cards: &CardTable, state: &GameState, spell: ObjectId) -> CardId {
 /// carries - a copy has the original's, CR 707.10), or the one a way a permanent gave it leaves (`GrantedWay::end_step_rider`,
 /// Tannuk, Steadfast Second's warp), named by the cast's record (`Cast::by`). That way is the card's by an effect, kept by the
 /// spell the card became (CR 400.7g); a copy has only the copiable values (CR 707.2), which are the printed text and not what
-/// effects grant, and was not cast, so it has none of it.
-fn end_step_riders(cx: &mut Cx, item: &StackItem) {
+/// effects grant, and was not cast, so it has none of it. And `kept`, that of an alternative cost a permanent gave it
+/// (`kept_end_step_rider`).
+fn end_step_riders(cx: &mut Cx, item: &StackItem, kept: Option<AbilityRef>) {
     let spell = item.object;
     let face = face(cx.cards(), cx.s(), spell);
     let way = cx.s().obj(spell).cast_way;
@@ -38,7 +40,7 @@ fn end_step_riders(cx: &mut Cx, item: &StackItem) {
     // A spell that was cast, and not a copy (`StackItem::cast_known`, CR 707.10): a copy has no `Cast` record, so this spares
     // it a search of the whole history that would find nothing.
     let given = if item.cast_known != u32::MAX { granted_end_step_rider(cx, spell) } else { None };
-    for ability in given.into_iter().chain(own) {
+    for ability in given.into_iter().chain(kept).chain(own) {
         let since = cx.g.log.len() as u32;
         cx.st().delayed_push(cantrip_state::Delayed { chosen: None,
             when: DelayedWhen::Step { step: Step::End, on_turn_of: None },
@@ -70,6 +72,28 @@ fn granted_end_step_rider(cx: &Cx, spell: ObjectId) -> Option<AbilityRef> {
         None => card.permanent_way(grant.ability),
     }?;
     way.end_step_rider.map(|n| AbilityRef::delayed(grant.ability.card, n))
+}
+
+/// The delayed ability the spell `item`, about to resolve, leaves for the alternative cost another object gave it and that it was
+/// cast for (`SpellAlternative::end_step_rider`: the blitz Henzie "Toolbox" Torre gives): the static ability that makes it is one the
+/// spell has only while what gave it still does (CR 611.3a-b), so none once that is gone. None for a copy, which nothing gave it
+/// to and which has no `Cast` record. Asked before the permanent enters, of the spell on the stack (CR 608.3g).
+fn kept_end_step_rider(cx: &Cx, item: &StackItem) -> Option<AbilityRef> {
+    let spell = item.object;
+    if item.cast_known == u32::MAX || !spell_alternatives_of(cx.cards(), cx.s(), &cx.g.log).iter().any(|a| a.what.end_step_rider.is_some()) {
+        return None;
+    }
+    let history = cx.history();
+    let caster = history.all().iter().rev().find_map(|r| match &r.event {
+        Event::Cast(c) if c.spell == spell => Some(c.player),
+        _ => None,
+    })?;
+    let (by, instance) = history.all().iter().rev().find_map(|r| match r.event {
+        Event::PaidAlternative { spell: paid, by } if paid == spell => Some((by, history.instance_of(r))),
+        _ => None,
+    })?;
+    let given = still_gives_alternative(cx, by, instance, caster, spell)?;
+    given.what.end_step_rider.map(|n| AbilityRef::delayed(by.ability.card, n))
 }
 
 fn target_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> &'static [TargetSpec] {
@@ -534,8 +558,8 @@ impl Query for Given<'_> {
         self.q.has_given_flashback(card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
-        self.q.casting_for_flashback(spell)
+    fn casting_for(&self, spell: ObjectId, kind: WayKind) -> bool {
+        self.q.casting_for(spell, kind)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -731,9 +755,8 @@ impl Query for Reader<'_> {
         crate::permissions::has_given_flashback(self, self.cards, card)
     }
 
-    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
+    fn casting_for(&self, _: ObjectId, _: WayKind) -> bool {
         // Asked with no game at hand, so of no spell being cast.
-        let _ = spell;
         false
     }
 
@@ -873,8 +896,9 @@ pub(crate) fn its_own_exile(cx: &Cx, item: &StackItem, moving: ops::Moving, reas
 
 pub fn resolve(cx: &mut Cx) -> R<Flow> {
     let flow = resolve_inner(cx, false);
-    // Only a run that made such a control has one to end (`Takeback::controls_until_resolved`).
-    if cx.g.takeback.controls_until_resolved && matches!(flow, Ok(Flow::Done)) {
+    // Only a run that made such a control has one to end (`Takeback::controls_until_resolved`), or one that goes on from an
+    // earlier stage, which may have made it (`Game::ask_then`).
+    if matches!(flow, Ok(Flow::Done)) && (cx.g.takeback.controls_until_resolved || cx.s().agenda.get(cx.frame).is_some_and(|f| f.staged)) {
         end_resolving_control(cx);
     }
     flow
@@ -933,9 +957,11 @@ fn begin_resolution_control_now(cx: &mut Cx, item: &StackItem) {
             cx.g.takeback.controls_until_resolved = true;
         }
     }
-    // An effect that begins changes the game with no event (CR 603.8).
+    // An effect that begins changes the game with no event (CR 603.8). It is no instruction of the spell, which has carried
+    // out none yet (CR 608.2c), so it is judged before the first (`StateCheck`).
     cx.state_changed();
     ops::record_player_control(cx, &controllers);
+    cx.judge_if_due();
 }
 
 /// The stack item with `serial` has finished resolving (CR 608.2n, 608.3): the control of a player that lasted until then
@@ -945,6 +971,8 @@ fn end_resolution_control(cx: &mut Cx, serial: u32) {
     if !cx.s().effects.iter().any(ends) {
         return;
     }
+    // The last instruction of what resolved is done, and what it changed is judged apart from the control's end (`StateCheck`).
+    cx.judge_if_due();
     let controllers = player_controllers(cx.s());
     cx.st().effects_retain(|e| !ends(e));
     cx.state_changed();
@@ -1067,10 +1095,11 @@ fn resolve_checked(cx: &mut Cx, item: StackItem, mut fizzles: bool, summarize_te
                 if let Some(at) = on_stack(cx) {
                     ops::resolve_copy_as_token(cx, &item, at)?;
                     if cx.s().obj(item.object).became.is_some_and(|token| cx.s().obj(token).zone.is(ZoneKind::Battlefield)) {
-                        end_step_riders(cx, &item);
+                        end_step_riders(cx, &item, None);
                     }
                 }
             } else {
+                let kept = kept_end_step_rider(cx, &item);
                 // A permanent spell whose sneak cost was paid enters tapped and attacking what the creature returned to
                 // pay it was attacking (CR 702.190b), which the cast kept in `subject`.
                 let attacking = item.attacking;
@@ -1151,7 +1180,7 @@ fn resolve_checked(cx: &mut Cx, item: StackItem, mut fizzles: bool, summarize_te
                 if let Some(new) = cx.s().obj(item.object).became
                     && cx.s().obj(new).zone.is(ZoneKind::Battlefield)
                 {
-                    end_step_riders(cx, &item);
+                    end_step_riders(cx, &item, kept);
                     // "If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes
                     // sacrifices it at the beginning of the next cleanup step": a static ability that functions on the stack
                     // creates the rules' delayed triggered ability as the permanent is put onto the battlefield (CR 608.3g,

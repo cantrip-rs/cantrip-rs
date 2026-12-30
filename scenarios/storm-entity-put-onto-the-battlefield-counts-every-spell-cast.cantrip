@@ -1,0 +1,32 @@
+# Storm Entity (CR 614.1c): "each other spell cast this turn" leaves out only the Entity's own cast. Show and Tell puts it onto the
+# battlefield uncast, so Memnite, Black Lotus and Show and Tell all count: three counters, a 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Memnite
+Storm Entity
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Storm Entity)
+Bot2.Choose()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Storm Entity.Power = 4
+Bot1.Battlefield.Storm Entity.Toughness = 4
+Bot1.Battlefield.Storm Entity.Counters.PlusOnePlusOne = 3

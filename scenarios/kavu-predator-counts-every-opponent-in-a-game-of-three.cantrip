@@ -1,0 +1,47 @@
+# Kavu Predator in a game of three: "an opponent" is any opponent. Bot3's Soul Warden gains Bot3 1 life as Bot3's Ornithopter enters; Bot2's
+# life does not change, and Bot1's Predator gets one counter.
+
+[Bot1 Deck]
+Black Lotus
+Kavu Predator
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Bot3 Deck]
+Plains
+Soul Warden
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kavu Predator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Plains.Activate
+Bot3.Hand.Soul Warden.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot3.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 21
+Bot1.Battlefield.Kavu Predator.Power = 3
+Bot1.Battlefield.Kavu Predator.Toughness = 3
+Bot1.Battlefield.Kavu Predator.Counters.PlusOnePlusOne = 1

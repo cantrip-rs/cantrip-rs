@@ -1135,6 +1135,13 @@ impl StateDump {
                     if c.protection_ring_bearers {
                         d.set(format!("{key}.ProtectionFromRingBearers"), true);
                     }
+                    // Its protection from spells, and from permanents that were cast this turn (CR 702.16a).
+                    if c.protection_spells {
+                        d.set(format!("{key}.ProtectionFromSpells"), true);
+                    }
+                    if c.protection_cast_this_turn {
+                        d.set(format!("{key}.ProtectionFromCastThisTurn"), true);
+                    }
                     if c.is(CardType::Creature) {
                         d.set(format!("{key}.Power"), c.power.unwrap_or(0));
                         d.set(format!("{key}.Toughness"), c.toughness.unwrap_or(0));
@@ -1360,6 +1367,8 @@ const PERMANENT_KEYS: &[&str] = &[
     "ProtectionFromCorrupted",
     "ProtectionFromRingBearers",
     "ProtectionFromSpellTypes",
+    "ProtectionFromSpells",
+    "ProtectionFromCastThisTurn",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
     "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenColors", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
 ];

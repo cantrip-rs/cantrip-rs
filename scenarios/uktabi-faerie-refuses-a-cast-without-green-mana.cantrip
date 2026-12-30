@@ -1,0 +1,42 @@
+# Uktabi Faerie: "{1}{G}" to cast, then "{3}{G}, Sacrifice this creature: Destroy target artifact." On turn 1 Bot1 has only non-green
+# sources: a Plains and three Moxen (Pearl, Sapphire, Jet) give four mana, of which two would be the right amount for {1}{G} but
+# none is green. The cast is refused, the Faerie stays in hand, and nothing reaches the battlefield. CR 202.1a, 601.2h.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Uktabi Faerie
+Forest
+Forest x14
+
+[Bot2 Deck]
+Mox Emerald
+Forest x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Uktabi Faerie.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 0

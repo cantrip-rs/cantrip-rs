@@ -1,0 +1,6 @@
+{
+  "name": "Fight to the Death",
+  "manaCost": "{R}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy all blocking creatures and all blocked creatures."
+}

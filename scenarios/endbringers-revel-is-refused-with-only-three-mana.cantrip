@@ -1,0 +1,54 @@
+# Endbringer's Revel: with three untapped lands, Bot1 cannot pay {4}, so the activation is refused and the Ornithopter card stays in the graveyard (CR 602.2b).
+
+[Bot1 Deck]
+Swamp
+Ornithopter
+Endbringer's Revel
+Swamp x16
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Ornithopter > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Endbringer's Revel.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+! Bot1.Battlefield.Endbringer's Revel.Activate(Bot1.Graveyard.Ornithopter; Cost: short)
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Graveyard.Count = 1

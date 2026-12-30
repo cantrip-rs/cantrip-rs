@@ -1,0 +1,12 @@
+{
+  "name": "Necron Monolith",
+  "manaCost": "{7}",
+  "type": "Artifact — Vehicle",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Flying, indestructible\nEternity Gate — Whenever this Vehicle attacks, mill three cards. For each creature card milled this way, create a 2/2 black Necron Warrior artifact creature token.\nCrew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Flying",
+    "Indestructible"
+  ]
+}

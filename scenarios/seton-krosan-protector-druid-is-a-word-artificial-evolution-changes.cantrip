@@ -1,0 +1,48 @@
+# Artificial Evolution (CR 612.2) turns "Druid" into "Goblin" in the text and type line of Seton, Krosan Protector: "Tap an untapped
+# Goblin you control: Add {G}." Seton, now a Goblin, taps itself; Llanowar Elves, a Druid, then can't pay the cost; Raging Goblin does.
+
+[Bot1 Deck]
+Black Lotus
+Seton, Krosan Protector
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Raging Goblin
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Seton, Krosan Protector.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Seton, Krosan Protector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Druid)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seton, Krosan Protector.Activate(Tap: Seton, Krosan Protector)
+! Bot1.Battlefield.Seton, Krosan Protector.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seton, Krosan Protector.Activate
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Seton, Krosan Protector.Tapped = true

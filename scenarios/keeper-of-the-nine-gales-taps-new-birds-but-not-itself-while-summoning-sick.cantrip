@@ -1,0 +1,62 @@
+# Keeper of the Nine Gales: its {T} can't be paid the turn it arrives (CR 302.6). On turn 3 it can, and the two other Birds, which have no
+# {T} of their own to pay, may be ones that arrived that turn (CR 602.5a): it returns a land.
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+Keeper of the Nine Gales
+Birds of Paradise
+Birds of Paradise
+Birds of Paradise
+Birds of Paradise
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Keeper of the Nine Gales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Keeper of the Nine Gales.Activate(Bot1.Battlefield.Gleemox#1; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Birds of Paradise.Activate(Color: Green)
+Bot1.Battlefield.Birds of Paradise.Activate(Color: Green)
+! Bot1.Battlefield.Keeper of the Nine Gales.Activate(Bot2.Battlefield.Forest; Cost: short)
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Keeper of the Nine Gales.Activate(Bot2.Battlefield.Forest)
+? Bot1.Battlefield.Keeper of the Nine Gales.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Forest = (absent)
+Bot2.Hand.Count = 8

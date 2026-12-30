@@ -1,0 +1,62 @@
+# Bot1 takes Bot2's Memnite with Act of Treason and kills it with Lightning Bolt: it was an artifact Bot1 controlled, but it goes to Bot2's
+# graveyard, so Scrapheap gives nothing. Bot1's own Savannah Lions, killed on turn 5, goes to Bot1's graveyard but is neither an artifact
+# nor an enchantment, so it gives nothing either.
+
+[Bot1 Deck]
+Mountain x2
+Black Lotus
+Scrapheap
+Mox Pearl
+Act of Treason
+Lightning Bolt
+Mox Ruby
+Savannah Lions
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scrapheap.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Act of Treason.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot2.Graveyard = Memnite
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot1.Battlefield = Mountain; Mountain; Mox Pearl; Mox Ruby; Scrapheap

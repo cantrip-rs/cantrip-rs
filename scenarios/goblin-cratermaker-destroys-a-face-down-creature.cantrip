@@ -1,0 +1,37 @@
+# Goblin Cratermaker: a face-down creature has no color (CR 708.2a), so it is a colorless nonland permanent: Bot2's Battering
+# Craghorn, cast face down, is destroyed.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Goblin Cratermaker
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Battering Craghorn
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Cratermaker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Battering Craghorn.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield..FaceDown = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Goblin Cratermaker.Activate
+Bot1.Modes(Destroy target colorless nonland permanent)
+Bot1.Target(Bot2.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Battering Craghorn; Black Lotus

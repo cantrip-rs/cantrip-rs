@@ -1,0 +1,6 @@
+{
+  "name": "Lens Flare",
+  "manaCost": "{4}{W}",
+  "type": "Instant",
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nLens Flare deals 5 damage to target attacking or blocking creature."
+}

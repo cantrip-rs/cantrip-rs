@@ -1,0 +1,69 @@
+# Bot2 copies its mutating Cubwarden (3/5, lifelink) with Double Major. The copy goes over Ornithopter, and Bot1 counters Cubwarden
+# itself. The copy was not cast (CR 707.10), so neither was the creature it merged with: its 3 damage is dealt to Emrakul, and
+# Bot2 gains 3 life.
+
+[Bot1 Deck]
+Black Lotus x4
+Emrakul, the World Anew
+Pact of Negation
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Mox Pearl
+Cubwarden
+Mox Emerald
+Mox Sapphire
+Double Major
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emrakul, the World Anew.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Cubwarden.Cast(Ornithopter; Ability: Mutate)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Double Major.Cast(Stack.Cubwarden)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Hand.Pact of Negation.Cast(Stack.Cubwarden)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Cubwarden; Double Major; Black Lotus
+Bot2.Attack(Cubwarden > Bot1)
+Bot1.Block(Emrakul, the World Anew > Cubwarden)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Emrakul, the World Anew.Damage = 3
+Bot1.Life = 20
+Bot2.Life = 23

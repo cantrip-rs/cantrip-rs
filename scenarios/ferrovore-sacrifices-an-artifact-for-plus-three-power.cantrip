@@ -1,0 +1,52 @@
+# Ferrovore ({2}{R} 2/2): "{R}, Sacrifice an artifact: This creature gets +3/+0 until end of turn." Bot1 sacrifices its Ornithopter (an artifact, cast for {0}) and the Ferrovore becomes 5/2 until cleanup, when it returns to 2/2 (CR 602.2, 611.2a, 514.2).
+[Bot1 Deck]
+Ornithopter
+Ferrovore
+Mountain x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Ferrovore.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Ferrovore.Activate(Ability: {R}, Sacrifice an artifact; Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ferrovore.Power = 5
+? Bot1.Battlefield.Ferrovore.Toughness = 2
+? Bot1.Graveyard = Ornithopter
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ferrovore.Power = 2
+Bot1.Battlefield.Ferrovore.Toughness = 2
+Bot1.Graveyard = Ornithopter

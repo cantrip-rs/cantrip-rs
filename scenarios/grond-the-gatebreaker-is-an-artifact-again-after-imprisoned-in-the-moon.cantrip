@@ -1,0 +1,47 @@
+# Grond, the Gatebreaker, "is an artifact creature" (CR 205.1b, 613.8a): Imprisoned in the Moon makes the crewed Grond a land and nothing
+# else. Arcane Adaptation then makes Memnite an Army. Grond's effect depends on it, so it is applied after both and gives Grond the
+# types artifact and creature back beside land.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Grond, the Gatebreaker
+Hill Giant
+Memnite
+Imprisoned in the Moon
+Arcane Adaptation
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grond, the Gatebreaker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Grond, the Gatebreaker.Activate(Ability: Crew)
+Bot1.Choose(Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imprisoned in the Moon.Cast(Grond, the Gatebreaker)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Grond, the Gatebreaker.Types = Land
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Modes(Army)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grond, the Gatebreaker.Types = Artifact; Land; Creature

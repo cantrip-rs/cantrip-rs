@@ -1,0 +1,44 @@
+# Mole Module, "You may put a permanent card from among them onto the battlefield": Lightning Bolt, milled with Hill Giant and two
+# Islands, is no permanent card and is refused. Hill Giant enters under Bot1's control, and the other three stay in the graveyard.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mole Module
+Memnite x2
+Plains
+Lightning Bolt
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mole Module.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mole Module.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2)
+[Bot1.BeginCombat]
+Bot1.Attack(Mole Module > Bot2)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Hill Giant)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Graveyard = Island; Island; Lightning Bolt; Black Lotus

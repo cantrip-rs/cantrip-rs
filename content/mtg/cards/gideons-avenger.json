@@ -1,0 +1,8 @@
+{
+  "name": "Gideon's Avenger",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a creature an opponent controls becomes tapped, put a +1/+1 counter on this creature."
+}

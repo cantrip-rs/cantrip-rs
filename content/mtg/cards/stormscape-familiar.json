@@ -1,0 +1,11 @@
+{
+  "name": "Stormscape Familiar",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhite spells and black spells you cast cost {1} less to cast.",
+  "keywords": [
+    "Flying"
+  ]
+}

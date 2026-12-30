@@ -1,0 +1,50 @@
+# Two Hierophant's Chalices in Bot1's opening hand. The first is cast on turn 5 with three Islands (Bot2 19, Bot1 21). On turn 9 the
+# first Chalice's {T}: Add {C} plus Islands #4 and #5 pay the {3} of the second, which enters and drains one more (Bot2 18, Bot1 22).
+
+[Bot1 Deck]
+Island x5
+Hierophant's Chalice
+Hierophant's Chalice
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Hierophant's Chalice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Hierophant's Chalice.Activate
+? Bot1.Mana = {C}
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Hierophant's Chalice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 22
+Bot2.Life = 18

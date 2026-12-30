@@ -1,0 +1,7 @@
+{
+  "name": "Conclave's Blessing",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nEnchant creature\nEnchanted creature gets +0/+2 for each other creature you control.",
+  "convoke": true
+}

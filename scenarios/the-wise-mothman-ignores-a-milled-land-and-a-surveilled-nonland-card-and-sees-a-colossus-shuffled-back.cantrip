@@ -1,0 +1,93 @@
+# The Wise Mothman's second ability needs a nonland card that was milled (CR 701.17a). Bot1's Mothman gives each player one rad
+# counter as it enters. T2 Bot2's radiation mills a Forest, a land, so it costs Bot2 nothing and the counter stays; T3 Bot1's own
+# radiation mills an Island, then Bot1 surveils 1 with Consider and puts Grizzly Bears into the graveyard - surveil puts a card there,
+# it does not mill (CR 701.25a). Neither triggers it. T4 Bot2's radiation mills Darksteel Colossus, which its own replacement effect
+# shuffles into the library instead: it was milled all the same (the owner's ruling, 2026-12-29), so Bot2 loses 1 life and the
+# counter, and the Mothman triggers for one card.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+The Wise Mothman
+Consider
+Island
+Island
+Island
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Forest x7
+Forest
+Forest
+Forest
+Darksteel Colossus
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Wise Mothman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = 1
+? Bot2.Rad = 1
+[T2 Bot2.Main1]
+? Stack = (rules)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target
+? Stack.Count = 0
+? Bot2.Graveyard = Forest
+? Bot2.Life = 20
+? Bot2.Rad = 1
+[T3 Bot1.Main1]
+? Stack = (rules)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Stack.Count = 0
+? Bot1.Graveyard = Island
+? Bot1.Life = 20
+? Bot1.Rad = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Grizzly Bears)
+! Bot1.Target
+? Bot1.Graveyard = Consider; Grizzly Bears; Island
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Stack = (rules)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Bot2.Rad = (absent)
+Bot1.Target(The Wise Mothman)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Forest; Forest
+? Bot2.Library.Count = 11
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.The Wise Mothman.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Forest; Forest

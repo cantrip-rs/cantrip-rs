@@ -1,0 +1,6 @@
+{
+  "name": "Hindervines",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Prevent all combat damage that would be dealt this turn by creatures with no +1/+1 counters on them."
+}

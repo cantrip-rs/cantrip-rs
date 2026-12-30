@@ -1,0 +1,52 @@
+# Snapping Creeper: landfall counts a land put onto the battlefield by an effect (CR 603.2). On turn 3 Bot1 plays no land:
+# Rampant Growth (paid with a Mox and the turn-1 Forest) puts an Island onto the battlefield tapped, and the Creeper gains
+# vigilance (CR 701.23, 702.20b).
+
+[Bot1 Deck]
+Black Lotus
+Snapping Creeper
+Forest
+Mox Ruby
+Rampant Growth
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Snapping Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapping Creeper.Keywords = Vigilance
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Snapping Creeper.Keywords = (absent)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapping Creeper.Keywords = Vigilance
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Snapping Creeper.Keywords = (absent)
+Bot1.Battlefield.Island.Tapped = true

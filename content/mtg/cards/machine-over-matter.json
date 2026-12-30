@@ -1,0 +1,6 @@
+{
+  "name": "Machine Over Matter",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "This spell costs {1} less to cast if you control an artifact creature.\nReturn target nonland permanent to its owner's hand."
+}

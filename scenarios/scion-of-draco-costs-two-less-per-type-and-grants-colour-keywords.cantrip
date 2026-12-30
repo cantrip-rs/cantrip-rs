@@ -1,0 +1,68 @@
+# Scion of Draco, {12}: "costs {2} less for each basic land type among lands you control" (CR 601.2f, 118.7a). Four types (Forest, Plains, Island,
+# Swamp) make it {4}, so it is cast on turn 7 by tapping exactly four lands. Its static then gives the white Savannah Lions vigilance and the green
+# Grizzly Bears trample, while the colorless Scion itself keeps only its printed flying.
+
+[Bot1 Deck]
+Scion of Draco
+Forest
+Plains
+Island
+Swamp
+Grizzly Bears
+Savannah Lions
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Scion of Draco.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scion of Draco.Keywords = Flying
+Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+Bot1.Battlefield.Grizzly Bears.Keywords = Trample

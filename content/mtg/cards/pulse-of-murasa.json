@@ -1,0 +1,6 @@
+{
+  "name": "Pulse of Murasa",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Return target creature or land card from a graveyard to its owner's hand. You gain 6 life."
+}

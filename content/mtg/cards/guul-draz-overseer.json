@@ -1,0 +1,11 @@
+{
+  "name": "Guul Draz Overseer",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nLandfall — Whenever a land you control enters, other creatures you control get +1/+0 until end of turn. If that land is a Swamp, those creatures get +2/+0 until end of turn instead.",
+  "keywords": [
+    "Flying"
+  ]
+}

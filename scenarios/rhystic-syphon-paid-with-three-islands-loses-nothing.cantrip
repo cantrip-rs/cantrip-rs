@@ -1,0 +1,61 @@
+# Rhystic Syphon (CR 118.12a) cast by Bot1 on turn 7 at Bot2, who has three Islands untapped and taps all three for {3} in
+# response: Bot2 pays, so the spell does nothing else. Bot2 stays at 20 and Bot1 stays at 20, and the pool is empty after the payment.
+# Bot1 pays {3}{B}{B} from the Black Lotus (BBB) and two Swamps.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Black Lotus
+Rhystic Syphon
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Rhystic Syphon.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Pass
+Bot2.PayCost
+? Bot2.Mana =
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot2.Battlefield.Island#1.Tapped = true

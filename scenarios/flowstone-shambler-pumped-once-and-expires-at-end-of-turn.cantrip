@@ -1,0 +1,36 @@
+# Flowstone Shambler (2/2, {R}: +1/-1). Three Mountains cast it on turn 5. On turn 7 one Mountain pumps it to 3/1; on turn 8 it is 2/2 again.
+[Bot1 Deck]
+Mountain x6
+Flowstone Shambler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Flowstone Shambler.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Flowstone Shambler.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flowstone Shambler.Power = 3
+? Bot1.Battlefield.Flowstone Shambler.Toughness = 1
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Flowstone Shambler.Power = 2
+? Bot1.Battlefield.Flowstone Shambler.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Flowstone Shambler.Power = 2
+Bot1.Battlefield.Flowstone Shambler.Toughness = 2

@@ -1,0 +1,49 @@
+# Yotian Dissident (CR 603.3d): "target creature you control". Bot2's Memnite entering makes no trigger. On turn 3 Bot1's Ornithopter enters;
+# Bot2's Memnite is refused as the target, and Ornithopter gets the counter, not the Dissident.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Yotian Dissident
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yotian Dissident.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Yotian Dissident.Power = 1
+Bot1.Battlefield.Yotian Dissident.Toughness = 1
+Bot1.Battlefield.Yotian Dissident.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

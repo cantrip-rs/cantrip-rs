@@ -1,0 +1,8 @@
+{
+  "name": "Sword Dancer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Rebel",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{W}{W}: Target attacking creature gets -1/-0 until end of turn."
+}

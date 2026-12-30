@@ -1,0 +1,6 @@
+{
+  "name": "Wandering Stream",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Domain — You gain 2 life for each basic land type among lands you control."
+}

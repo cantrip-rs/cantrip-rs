@@ -1,0 +1,58 @@
+# Professor Hojo's {2} comes off generic mana only (CR 118.7a; the ruling), and off no more than there is. On turn 3 Cranial Plating's
+# {B}{B}, the turn's first ability to target Bot1's creature, can't be paid with one {B}. On turn 5 the first is its equip {1}, which
+# costs {0}. On turn 7 it is {B}{B} again, and two {B} pay it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Jet
+Professor Hojo
+Black Lotus
+Cranial Plating
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Professor Hojo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cranial Plating.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Cranial Plating.Activate(Bot1.Battlefield.Memnite; Ability: {B}{B}; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Cranial Plating.Activate(Bot1.Battlefield.Memnite; Ability: Equip {1})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cranial Plating.AttachedTo = Memnite
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Cranial Plating.Activate(Bot1.Battlefield.Professor Hojo; Ability: {B}{B})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Cranial Plating.AttachedTo = Professor Hojo

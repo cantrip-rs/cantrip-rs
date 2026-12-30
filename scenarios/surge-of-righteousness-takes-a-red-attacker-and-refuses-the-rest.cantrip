@@ -1,0 +1,48 @@
+# On turn 4 Bot2 attacks with red Dwarven Trader and green Llanowar Elves and leaves black Gravecrawler home. With two white mana in its
+# pool Bot1 is refused the Elves (attacking, but green) and the Gravecrawler (black, but not attacking), and destroys the Trader: Bot1
+# gains 2, and the Elves deal it 1 (20 -> 21).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Surge of Righteousness
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Emerald
+Mox Jet
+Dwarven Trader
+Llanowar Elves
+Gravecrawler
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dwarven Trader.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gravecrawler.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dwarven Trader > Bot1; Llanowar Elves > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Surge of Righteousness.Cast(Llanowar Elves)
+! Bot1.Hand.Surge of Righteousness.Cast(Gravecrawler)
+Bot1.Hand.Surge of Righteousness.Cast(Dwarven Trader)
+Bot1.Pass
+Bot2.Pass
+[Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 21
+Bot2.Graveyard = Dwarven Trader

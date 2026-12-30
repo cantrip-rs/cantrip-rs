@@ -503,7 +503,9 @@ public static class GameText
             or ManaSpendFilterView.SpellsNotGenericCosts or ManaSpendFilterView.MonocoloredWhiteSpells or ManaSpendFilterView.MonocoloredBlueSpells
             or ManaSpendFilterView.MonocoloredBlackSpells or ManaSpendFilterView.MonocoloredRedSpells or ManaSpendFilterView.MonocoloredGreenSpells
             or ManaSpendFilterView.ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts or ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts
-            or ManaSpendFilterView.ColoredSpellsWithoutX))
+            or ManaSpendFilterView.ColoredSpellsWithoutX
+            or ManaSpendFilterView.KickedSpells or ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells or ManaSpendFilterView.MulticoloredSpells
+            or ManaSpendFilterView.PowerUpAbilities or ManaSpendFilterView.NotSpells or ManaSpendFilterView.ColorlessSpellsOrAnyAbility))
         {
             string only = apart.Filter switch
             {
@@ -513,6 +515,12 @@ public static class GameText
                 ManaSpendFilterView.ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts =>
                     " (only for colorless spells, abilities of colorless permanents and costs that contain {C})",
                 ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts => " (only for colorless spells and spells whose cost contains {C})",
+                ManaSpendFilterView.KickedSpells => " (only for kicked spells)",
+                ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells => " (only for instant, sorcery and kicked spells)",
+                ManaSpendFilterView.MulticoloredSpells => " (only for multicolored spells)",
+                ManaSpendFilterView.PowerUpAbilities => " (only for power-up abilities)",
+                ManaSpendFilterView.NotSpells => " (can't be spent on spells)",
+                ManaSpendFilterView.ColorlessSpellsOrAnyAbility => " (only for colorless spells and abilities)",
                 ManaSpendFilterView.Nothing => " (can't be spent on anything)",
                 ManaSpendFilterView.NotGenericCosts => " (can't pay generic costs)",
                 ManaSpendFilterView.SpellsNotGenericCosts => " (only for spells, and can't pay generic costs)",

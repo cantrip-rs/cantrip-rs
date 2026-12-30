@@ -1,0 +1,34 @@
+# Crypt of the Eternals: "{T}: Add {C}" on turn 3 makes one colorless and costs nothing else. "{1}, {T}: Add {U}, {B}, or {R}" makes blue on
+# turn 5, black on turn 7 and red on turn 9, each time with one Island paying the {1}; the pool after each is that one mana.
+
+[Bot1 Deck]
+Crypt of the Eternals
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Crypt of the Eternals.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Crypt of the Eternals.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Crypt of the Eternals.Activate(Ability: {1}; Color: Blue)
+? Bot1.Mana = {U}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Crypt of the Eternals.Activate(Ability: {1}; Color: Black)
+? Bot1.Mana = {B}
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Crypt of the Eternals.Activate(Ability: {1}; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 9
+Bot1.Life = 21
+Bot1.Battlefield.Crypt of the Eternals.Tapped = true

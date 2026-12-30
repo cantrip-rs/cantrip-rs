@@ -1,0 +1,44 @@
+# Bennie Bracks, Zoologist looks at each end step, and at tokens Bot1 created. On turn 2 only Bot2 creates tokens: no card. On turn 4,
+# still Bot2's turn, Bot1 casts Recruit the Worthy and draws one card at that end step.
+
+[Bot1 Deck]
+Mox Pearl
+Memnite x3
+Bennie Bracks, Zoologist
+Plains
+Recruit the Worthy
+Island x18
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Recruit the Worthy
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bennie Bracks, Zoologist.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3)
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Recruit the Worthy.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Soldier Token.Power = 1
+? Bot1.Hand = Recruit the Worthy; Island
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Recruit the Worthy.Cast
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Hand = Island; Island; Island

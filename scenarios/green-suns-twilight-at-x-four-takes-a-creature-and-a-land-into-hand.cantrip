@@ -1,0 +1,47 @@
+# Green Sun's Twilight, X = 4: the top five cards are revealed, one creature card and one land card go into the hand (no choice
+# of the battlefield below 5), and the other three go to the bottom. The sixth card stays on top, and
+# Bot1 draws it next turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Green Sun's Twilight
+Island x2
+Grizzly Bears
+Forest
+Hill Giant
+Island
+Lightning Bolt
+Memnite
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Green Sun's Twilight.Cast(X: 4)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears; Hill Giant)
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Forest)
+! Bot1.Accept
+? Bot1.Library.Count = 12
+? Bot1.Library.Top = Memnite
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Grizzly Bears; Island; Island; Memnite
+Bot1.Battlefield.Grizzly Bears = (absent)

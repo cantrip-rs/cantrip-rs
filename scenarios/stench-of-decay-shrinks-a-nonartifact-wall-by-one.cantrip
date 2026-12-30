@@ -1,0 +1,36 @@
+# Stench of Decay gives each nonartifact creature -1/-1. Wall of Roots (0/5, {1}{G}) survives as -1/4. Its power and toughness are
+# probed while the effect lasts, so a break that takes one more power (-2/-1) shows up as Power -2.
+
+[Bot1 Deck]
+Forest
+Swamp x3
+Wall of Roots
+Stench of Decay
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Wall of Roots.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Stench of Decay.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Roots.Power = -1
+? Bot1.Battlefield.Wall of Roots.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Wall of Roots.Power = -1
+Bot1.Battlefield.Wall of Roots.Toughness = 4

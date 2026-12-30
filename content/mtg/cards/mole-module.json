@@ -1,0 +1,11 @@
+{
+  "name": "Mole Module",
+  "manaCost": "{5}",
+  "type": "Artifact — Vehicle",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Menace\nWhenever this Vehicle deals combat damage to a player, mill four cards. You may put a permanent card from among them onto the battlefield.\nCrew 2",
+  "keywords": [
+    "Menace"
+  ]
+}

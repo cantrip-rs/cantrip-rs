@@ -1,0 +1,32 @@
+# Cache Grab mills Darksteel Colossus, which is shuffled into the library instead, two Lightning Bolts and Forest. The Colossus was
+# milled, but in the library an effect can't find it (CR 701.17c), so Bot1 can take only the Forest.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Cache Grab
+Island x4
+Darksteel Colossus
+Lightning Bolt
+Lightning Bolt
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cache Grab.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Darksteel Colossus)
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Hand = Forest; Island; Island; Island; Island
+Bot1.Graveyard = Cache Grab; Lightning Bolt; Lightning Bolt
+Bot1.Library.Count = 9

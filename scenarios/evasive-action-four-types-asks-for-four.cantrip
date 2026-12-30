@@ -1,0 +1,49 @@
+# Evasive Action: Bot2's Tundra and Bayou are four basic land types, so Bot1 must pay {4}. With three mana the payment is refused; with a fourth
+# it is paid and Lightning Bolt deals 3 to Bot2.
+
+[Bot1 Deck]
+Lightning Bolt
+Mountain
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Evasive Action
+Tundra
+Bayou
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Bayou.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Tundra.Activate(Ability: {U})
+Bot2.Battlefield.Bayou.Activate(Ability: {B})
+Bot2.Hand.Evasive Action.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17

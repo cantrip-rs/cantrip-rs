@@ -1,0 +1,34 @@
+# Fractal Summoning (CR 107.3a, 704.5f): with X = 0 the 0/0 Fractal token gets no counters and is put into the graveyard as a state-based action,
+# where it ceases to exist. Essence Warden shows that a token did enter: Bot1 gains 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Essence Warden
+Fractal Summoning
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Essence Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fractal Summoning.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard = Fractal Summoning; Black Lotus

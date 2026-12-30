@@ -1,0 +1,70 @@
+# Three players. The trigger counts "a spell or ability an opponent controls": with Valkmira on Bot1's side, Bot2's and Bot3's
+# Shocks at Bot1 each ask that spell's own controller for {1} (CR 118.12a). Bot2 can't pay and its Shock is countered; Bot3 pays and
+# Bot1 takes 1. Bot3's Shock at Bot2 triggers nothing and deals 2.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 2; maximum 30
+Bot3: hand 5; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Reidane, God of the Worthy
+Island x30
+
+[Bot2 Deck]
+Gleemox x1
+Shock
+Island x30
+
+[Bot3 Deck]
+Gleemox x3
+Shock x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Reidane, God of the Worthy.Cast(Ability: back face)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+? Bot1.Life = 20
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Hand.Shock.Cast(Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.PayCost
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot2.Life = 18

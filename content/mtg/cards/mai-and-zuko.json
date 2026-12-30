@@ -1,0 +1,8 @@
+{
+  "name": "Mai and Zuko",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Creature — Human Noble Ally",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Firebending 3\nYou may cast Ally spells and artifact spells as though they had flash."
+}

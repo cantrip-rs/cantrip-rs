@@ -1,0 +1,44 @@
+# "Zombie" is a creature type word in both places (CR 612.2): changed to Soldier, Endless Ranks counts Bot1's two Eager
+# Cadets, not Walking Corpse, and makes a Soldier token.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Endless Ranks of the Dead
+Artificial Evolution
+Eager Cadet
+Eager Cadet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Endless Ranks of the Dead.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Endless Ranks of the Dead)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Soldier)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token.Power = 2
+Bot1.Battlefield = Eager Cadet; Eager Cadet; Endless Ranks of the Dead; Soldier Token

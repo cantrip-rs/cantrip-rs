@@ -1,0 +1,50 @@
+# Slag Strider: "{1}, Sacrifice an artifact: This creature deals 1 damage to any target" (CR 602.2, 701.21a). Bot1 casts four Moxen and a
+# Mountain on turn 1; on turn 3 a second Mountain and Mox Jet pay the Strider's {1}{R}{R} (the {5}{R}{R} less four artifacts). On turn 5
+# Mox Pearl pays the {1}, Mox Jet is sacrificed, and the Strider deals 1 damage to Bot2 (20 to 19). The Strider itself is not an artifact.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain
+Slag Strider
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slag Strider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Slag Strider.Activate(Bot2)
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Mox Jet
+Bot1.Battlefield.Slag Strider.Power = 3

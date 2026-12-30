@@ -1,0 +1,39 @@
+# Hammerhead, Maggia Boss ({1}{B}, 2/1): "Sacrifice another creature or artifact" (CR 118.3, 701.21). Sol Ring, a noncreature artifact, is a legal
+# sacrifice. Sol Ring is cast on turn 1 with a Swamp; on turn 3 Hammerhead is cast with two Swamps and sacrifices the Sol Ring for no mana: a 3/2, and Sol Ring is in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Hammerhead, Maggia Boss
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Hammerhead, Maggia Boss.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hammerhead, Maggia Boss.Activate
+Bot1.Choose(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hammerhead, Maggia Boss.Power = 3
+Bot1.Battlefield.Hammerhead, Maggia Boss.Toughness = 2
+Bot1.Graveyard = Sol Ring

@@ -1,0 +1,11 @@
+{
+  "name": "Rhet-Tomb Mystic",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Zombie Bird Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nEach creature card in your hand has cycling {1}{U}. ({1}{U}, Discard that card: Draw a card.)",
+  "keywords": [
+    "Flying"
+  ]
+}

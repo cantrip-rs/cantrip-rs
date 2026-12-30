@@ -603,6 +603,18 @@ public enum ManaSpendFilterView
     /// and only the second half is left.
     /// </summary>
     SubtypeCreatureSpellsOrLegendaryCreatureSpells = 65,
+    /// <summary>Only to cast kicked spells (CR 106.6, 702.33d): Elfhame Druid's.</summary>
+    KickedSpells = 66,
+    /// <summary>Only to cast an instant or sorcery spell or a kicked spell: Volshe Tideturner's.</summary>
+    InstantOrSorcerySpellsOrKickedSpells = 67,
+    /// <summary>Only to cast spells of two or more colors (CR 105.2b): Pillar of the Paruns'.</summary>
+    MulticoloredSpells = 68,
+    /// <summary>Only to activate power-up abilities, whatever has them: Quinjet Technician's.</summary>
+    PowerUpAbilities = 69,
+    /// <summary>Anything but casting spells: "this mana can't be spent to cast spells" (Thran Turbine).</summary>
+    NotSpells = 70,
+    /// <summary>Only to cast colorless spells or to activate abilities of any source: Sage of the Unknowable's.</summary>
+    ColorlessSpellsOrAnyAbility = 71,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

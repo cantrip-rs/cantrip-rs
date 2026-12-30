@@ -1,0 +1,73 @@
+# Turn the Tide is refused with {R}{R}. On turn 3, {1}{U} takes two of {U}{U}{U}: Bot2's Memnite and Bot3's Memnite are -1/1
+# until end of turn. Bot1's Memnite and an Ornithopter Bot3 casts after it has resolved are not affected (CR 611.2c).
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mox Ruby
+Black Lotus
+Turn the Tide
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Hand.Turn the Tide.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Turn the Tide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {U}
+? Bot2.Battlefield.Memnite.Power = -1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot3.Battlefield.Memnite.Power = -1
+? Bot3.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Ornithopter.Power = 0
+? Bot3.Battlefield.Ornithopter.Toughness = 2
+? Turn = 3
+[T4 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot3.Battlefield.Memnite.Power = 1
+? Bot3.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot3.Battlefield.Memnite.Power = 1

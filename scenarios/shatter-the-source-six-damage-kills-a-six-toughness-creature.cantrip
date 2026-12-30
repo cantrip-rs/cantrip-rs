@@ -1,0 +1,71 @@
+# Shatter the Source ({5}{R}, instant; "Choose one — Shatter the Source deals 6 damage to target creature, planeswalker, or battle"): on turn 9 Bot1
+# pays {R} from its Mountain and convokes five Memnites, and mode one deals 6 to Bot2's Bedrock Tortoise (0/6), which dies. Six is lethal here
+# and five would not be.
+
+[Bot1 Deck]
+Mountain
+Shatter the Source
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Bedrock Tortoise
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Battlefield.Forest#4.Activate
+Bot2.Hand.Bedrock Tortoise.Cast
+Bot1.Pass
+[T9 Bot1.Main1]
+? Bot2.Battlefield.Bedrock Tortoise.Toughness = 6
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shatter the Source.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4, Memnite#5)
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Bedrock Tortoise)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot2.Battlefield.Bedrock Tortoise = (absent)
+Bot1.Graveyard = Shatter the Source

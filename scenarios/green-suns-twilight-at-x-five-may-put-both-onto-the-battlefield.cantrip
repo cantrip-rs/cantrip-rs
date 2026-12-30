@@ -1,0 +1,48 @@
+# Green Sun's Twilight, X = 5: six cards are revealed; Dryad Arbor, both a creature and a land card, is taken as the creature and
+# can't be taken again as the land, so a Forest is the land. Both go onto the battlefield together (the choice is one for both).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Green Sun's Twilight
+Island
+Dryad Arbor
+Forest
+Island
+Island
+Island
+Lightning Bolt
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Green Sun's Twilight.Cast(X: 5)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dryad Arbor)
+! Bot1.Choose(Dryad Arbor)
+Bot1.Choose(Forest)
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Hand = Island
+Bot1.Library.Count = 12

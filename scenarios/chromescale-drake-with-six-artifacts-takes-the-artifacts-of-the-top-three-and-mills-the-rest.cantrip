@@ -1,0 +1,43 @@
+# Six artifacts take the {6} off Chromescale Drake's {6}{U}{U}{U}; Black Lotus pays the {U}{U}{U}. Its enters ability reveals the top three
+# cards, puts the two artifact cards (one of them a creature) into Bot1's hand and the Island into the graveyard. The fourth card, an
+# artifact too, stays on top of the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Memnite
+Chromescale Drake
+Ornithopter
+Island
+Bone Saw
+Welding Jar
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Chromescale Drake.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Ornithopter; Island; Bone Saw
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Chromescale Drake.Power = 3
+Bot1.Battlefield.Chromescale Drake.Toughness = 4
+Bot1.Hand = Ornithopter; Bone Saw
+Bot1.Graveyard = Island; Black Lotus
+Bot1.Library.Top = Welding Jar

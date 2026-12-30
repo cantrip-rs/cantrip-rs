@@ -1,0 +1,47 @@
+# With Isamaru, Hound of Konda on the battlefield, Sword of the Chosen is refused on either player's Memnite and on itself, a
+# legendary artifact that is no creature. It makes Isamaru 4/4 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Sword of the Chosen
+Isamaru, Hound of Konda
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sword of the Chosen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sword of the Chosen.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Sword of the Chosen.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Battlefield.Sword of the Chosen.Activate(Bot1.Battlefield.Sword of the Chosen)
+Bot1.Battlefield.Sword of the Chosen.Activate(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+? Bot1.Battlefield.Sword of the Chosen.Tapped = true
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2

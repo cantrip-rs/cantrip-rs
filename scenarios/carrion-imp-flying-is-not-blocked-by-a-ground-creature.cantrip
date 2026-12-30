@@ -1,0 +1,58 @@
+# Carrion Imp (2/3 flying) cast by Bot1 on turn 7 with four lands. On turn 9 it attacks Bot2, and Bot2's Memnite (no flying, no reach)
+# may not block it: the block is refused. The Imp deals 2 (20 -> 18 for Bot2). Bot1 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Carrion Imp
+Island x5
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Carrion Imp.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Carrion Imp > Bot2)
+! Bot2.Block(Memnite > Carrion Imp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 20
+Bot2.Life = 18

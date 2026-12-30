@@ -1,0 +1,95 @@
+# Colfenor's Urn (CR 603.4, 400.7, 607.2a; the rulings). Grizzly Bears pumped by Giant Growth to toughness 5 dies to Wrath of God with Craw Wurm and Serra Angel: the
+# toughness is the one it had as it last was on the battlefield, so three cards are exiled. At the end step Bot1 boomerangs the Urn in response: it is not sacrificed
+# and nothing returns. Recast on turn 3 it is a new object with no cards exiled with it: one more creature it exiles leaves it with one, and that end step does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Ancestral Recall
+Colfenor's Urn
+Boomerang
+Craw Wurm
+Serra Angel
+Grizzly Bears
+Giant Growth
+Wrath of God
+Murder
+Wall of Stone
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Colfenor's Urn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Serra Angel.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wrath of God.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Craw Wurm; Grizzly Bears; Serra Angel
+[Bot1.End]
+? Stack.Count = 1
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Colfenor's Urn; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Exile = Craw Wurm; Grizzly Bears; Serra Angel
+Bot1.Hand.Colfenor's Urn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wall of Stone.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Wall of Stone; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Colfenor's Urn.Tapped = false
+Exile = Craw Wurm; Grizzly Bears; Serra Angel; Wall of Stone

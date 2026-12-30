@@ -1,0 +1,22 @@
+# Pillar of the Paruns' mana is spent only on a multicolored spell (CR 105.2b, 106.6). Goblin Piker ({1}{R}) is red alone: Mox Ruby's
+# {R} pays its red, and the Pillar's {W} can't pay the generic mana that is left.
+
+[Bot1 Deck]
+Pillar of the Paruns
+Mox Ruby
+Goblin Piker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Pillar of the Paruns.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Pillar of the Paruns.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Goblin Piker.Cast(Mana: short)
+? Bot1.Mana = {R} {W} (MulticoloredSpells)
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Pillar of the Paruns

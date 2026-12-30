@@ -1,0 +1,55 @@
+# Mole Module (Crew 2, 6/6, Menace; "Whenever this Vehicle deals combat damage to a player, mill four cards. You may put a permanent
+# card from among them onto the battlefield."): the turn-3 draw is an Island, then the four milled cards are Memnite, Ornithopter,
+# Island, Island. Two permanent cards are eligible: choosing both is refused (up to one), choosing Memnite puts it onto the battlefield
+# untapped (CR 110.2, 701.17c), and Ornithopter stays in the graveyard. Bot2 goes from 20 to 14 (CR 510.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mole Module
+Juggernaut
+Island
+Island
+Memnite
+Ornithopter
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mole Module.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Mole Module.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Mole Module > Bot2)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 10
+Bot1.Battlefield.Mole Module.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Ornithopter = (absent)

@@ -1,0 +1,49 @@
+# Withdraw with its second target gone: in response Bot2 returns its own Ornithopter with Unsummon. The first target still returns
+# (CR 608.2b), and nobody is asked for {1}, though Bot2 has an untapped Gleemox.
+
+[Bot1 Deck]
+Gleemox x2
+Withdraw
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Ornithopter
+Unsummon
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Withdraw.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Ornithopter.Colors =
+Bot1.Pass
+Bot2.Pass
+! Bot2.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Hand.Memnite.Colors =
+Bot1.Graveyard = Withdraw

@@ -514,7 +514,8 @@ pub trait LayerQuery {
     }
     /// The definition the static ability being asked of `source` is printed on (CR 607.1): the one `source` has now
     /// (`CardTable::current`), or - for an ability of one of a merged permanent's other components (CR 702.140e) - that
-    /// component's card. What "the card's delayed ability" a static ability gives is named by.
+    /// component's card, or for one an effect gave `source` (CR 613.1f) the card that ability is of. What "the card's delayed
+    /// ability" a static ability gives is named by.
     fn text_of(&self, source: ObjectId) -> CardId {
         self.cards().current(self.state().obj(source))
     }
@@ -526,6 +527,9 @@ pub trait LayerQuery {
     fn exiled_with(&self, by: Linked) -> Vec<ObjectId> {
         crate::history::exiled_with(self.state(), by, || self.history())
     }
+    /// The cards exiled with `by` to pay for the spell its object was, still in exile or not (`history::exiled_to_cast`): "if a card was
+    /// exiled with this". `chars` of one that has left exile are as it last was there.
+    fn exiled_to_cast(&self, by: Linked) -> Vec<ObjectId>;
     /// Another object's characteristics, through the layers before the one being applied.
     fn chars(&self, id: ObjectId) -> Chars;
     /// Another object's characteristics with its own characteristic-defining abilities of power and toughness applied too
@@ -716,6 +720,13 @@ pub struct CostDelta {
     /// Gadgeteer, Zirda, the Dawnwaker). Applied to the cost every other increase and reduction has left, together, and
     /// leaving at least one mana where there was any; 0 for none.
     pub less_to_one: u32,
+    /// Generic mana taken off the cost of the keyword the spell is cast for, and off no other part of its total (the owner's ruling,
+    /// 2026-12-29): "blitz costs you pay cost {1} less" (Henzie "Toolbox" Torre), "flashback costs you pay cost {2} less" (Catalyst
+    /// Stone) reduce that cost, X's part of it included, and neither the commander tax (CR 903.8) nor another additional cost or
+    /// increase, as Memory Crystal's rulings say of buyback costs ("Does not apply to other parts of the cost"). All such changes
+    /// together take off no more generic mana than that cost has. Read only of a spell being cast for such a cost
+    /// (`Query::casting_for`).
+    pub less_of_keyword: u32,
     /// Loyalty added to a loyalty ability's cost (CR 606.4, 606.5): "planeswalkers' loyalty abilities you activate cost an
     /// additional [+1] to activate" (Carth the Lion) is 1. Every such change and the ability's own cost are one cost
     /// (CR 606.5), `Cost::with_loyalty_change`: [−3] is [−2], paid with two counters, [0] is [+1]. Read for a loyalty ability
@@ -725,7 +736,7 @@ pub struct CostDelta {
 
 impl CostDelta {
     /// No change.
-    pub const NONE: CostDelta = CostDelta { more: ManaCost::ZERO, less: ManaCost::ZERO, less_colored: [0; 5], life: 0, at_least: 0, less_to_one: 0, loyalty: 0 };
+    pub const NONE: CostDelta = CostDelta { more: ManaCost::ZERO, less: ManaCost::ZERO, less_colored: [0; 5], life: 0, at_least: 0, less_to_one: 0, less_of_keyword: 0, loyalty: 0 };
 
     /// "Costs {n} more": `n` generic mana added.
     pub const fn more(n: u32) -> CostDelta {
@@ -762,6 +773,11 @@ impl CostDelta {
     /// "Costs {n} less ... can't reduce the mana in that cost to less than one mana" (`less_to_one`).
     pub const fn less_to_one(n: u32) -> CostDelta {
         CostDelta { less_to_one: n, ..CostDelta::NONE }
+    }
+
+    /// "[Keyword] costs cost {n} less": `n` generic mana off that cost alone (`less_of_keyword`).
+    pub const fn less_of_keyword(n: u32) -> CostDelta {
+        CostDelta { less_of_keyword: n, ..CostDelta::NONE }
     }
 
     /// "Costs [n] mana to cast" where it would cost less: the total cost's least mana (CR 601.2f, `at_least`).
@@ -2018,6 +2034,7 @@ pub fn fused_half_unbuilt(half: &CardDef) -> Option<&'static str> {
         (half.cast_as_though_flash, "a cast as though it had flash"),
         (half.flash_if.is_some(), "a conditional cast as though it had flash"),
         (half.flash_if_targets.is_some(), "a cast as though it had flash for what it targets"),
+        (half.flash_if_x_at_most.is_some(), "a cast as though it had flash for its X"),
         (half.commander_tax_in_life, "its own commander tax"),
         (half.paradigm.is_some(), "paradigm"),
         (half.rebound, "rebound"),
@@ -3053,13 +3070,21 @@ pub enum InsteadOfManaCost {
     /// "By paying life equal to its mana value rather than paying its mana cost" (Access Maze): life equal to the mana value
     /// of the face cast (CR 119.4, 709.3a), no mana, and X is 0 (CR 107.3b). As `ExileCast::life_for_mana_value` pays.
     LifeForManaValue,
+    /// "The blitz cost is equal to its mana cost" (Henzie "Toolbox" Torre): the mana cost of the face cast, as an alternative cost
+    /// (CR 118.9), its {X} announced as the mana cost's would be (CR 107.3a). No spell with no mana cost is cast for it (CR 118.6).
+    /// `cost_for` gives it; `mana` and `cost`, which know no spell, give none of it.
+    ItsManaCost,
 }
 
 impl InsteadOfManaCost {
     /// The mana paid rather than the mana cost.
     pub const fn mana(self) -> ManaCost {
         match self {
-            InsteadOfManaCost::WithoutPaying | InsteadOfManaCost::Energy(_) | InsteadOfManaCost::LifeForManaValue | InsteadOfManaCost::XIsManaValue => ManaCost::ZERO,
+            InsteadOfManaCost::WithoutPaying
+            | InsteadOfManaCost::Energy(_)
+            | InsteadOfManaCost::LifeForManaValue
+            | InsteadOfManaCost::XIsManaValue
+            | InsteadOfManaCost::ItsManaCost => ManaCost::ZERO,
             InsteadOfManaCost::Mana(mana) => mana,
             InsteadOfManaCost::Cost(cost) => cost.mana,
         }
@@ -3080,11 +3105,12 @@ impl InsteadOfManaCost {
         matches!(self, InsteadOfManaCost::LifeForManaValue)
     }
 
-    /// The whole of what is paid rather than the mana cost of a spell whose mana value is `mana_value` (CR 601.2f), its {X}
-    /// defined as that where it is (`XIsManaValue`).
-    pub const fn cost_for(self, mana_value: u32) -> Cost {
+    /// The whole of what is paid rather than `mana_cost`, the mana cost of the face cast (CR 601.2f): its {X} defined as that
+    /// cost's mana value (`XIsManaValue`), or that cost itself (`ItsManaCost`).
+    pub fn cost_for(self, mana_cost: ManaCost) -> Cost {
         match self {
-            InsteadOfManaCost::XIsManaValue => Cost::mana(ManaCost::defined_x(mana_value)),
+            InsteadOfManaCost::XIsManaValue => Cost::mana(ManaCost::defined_x(mana_cost.mana_value())),
+            InsteadOfManaCost::ItsManaCost => Cost::mana(mana_cost),
             other => other.cost(),
         }
     }
@@ -3103,8 +3129,9 @@ impl InsteadOfManaCost {
 /// alternative cost of that cast (CR 118.9a), so it is not offered where the cast already is for one: flashback, a
 /// permission's own "without paying" or "rather than", life for its mana value, a card's own alternative cost (evoke,
 /// bestow, overload), a way a permanent grants. Additional costs (kicker, a permission's "in addition", CR 118.9d) and what
-/// raises or lowers the total (CR 601.2f) apply to it as to the mana cost; X is 0 (CR 107.3b). A card with no mana cost may
-/// be cast for it (CR 118.6a). It functions while the permanent is on the battlefield with its abilities.
+/// raises or lowers the total (CR 601.2f) apply to it as to the mana cost; X is 0 (CR 107.3b), but where the cost is the mana
+/// cost itself (`ItsManaCost`). A card with no mana cost may be cast for any other (CR 118.6a). It functions while the permanent
+/// is on the battlefield with its abilities.
 #[derive(Clone, Copy)]
 pub struct SpellAlternative {
     /// What the cast is called on the menu (and what a scenario's `Ability:` names it by): "Without paying its mana cost".
@@ -3112,7 +3139,9 @@ pub struct SpellAlternative {
     /// Whether `player` may cast `spell` for it (CR 118.9): asked of the permanent (`Asker`, its controller "you"), with the
     /// spell as the face that would be cast (a Room's door, an Adventure, a back face through a view of that face alone,
     /// CR 709.3a, 716.3a, 712.6a), in the zone it is cast from, before it moves (CR 601.2a). "Spells you cast" asks
-    /// `player == asker.controller`; "Dragon spells", the face's subtypes.
+    /// `player == asker.controller`; "Dragon spells", the face's subtypes. One for a cost that is the mana cost, or with an
+    /// `end_step_rider`, says which spells have a keyword, and is asked of the spell on the stack too: once its X is announced,
+    /// where it has one (CR 601.4, 202.3e), and as it resolves. So it names no zone.
     pub applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool,
     /// What is paid rather than the mana cost.
     pub cost: InsteadOfManaCost,
@@ -3124,6 +3153,28 @@ pub struct SpellAlternative {
     /// Spider-Man gives (`cantrip_mechanics::web_slinging::granted`), so a spell cast for it is known to have been cast using
     /// web-slinging (CR 702.188a) whatever zone it was cast from. `WayKind::Other` for a cost no keyword names.
     pub kind: WayKind,
+    /// The index in the granting card's `delayed` abilities of what the keyword gives the permanent whose cost was paid for it, as
+    /// `GrantedWay::gains`: the spell cast for this cost has it from then on, and so does the permanent it becomes, whether or not
+    /// what gave it is still there (CR 611.3d, 400.7b). Blitz's haste and draw (`cantrip_mechanics::blitz::granted`).
+    pub gains: Option<u8>,
+    /// The index in the granting card's `delayed` abilities of the delayed triggered ability the permanent leaves for the next end
+    /// step, as `GrantedWay::end_step_rider`: blitz's sacrifice. The static ability that makes it functions while the spell is
+    /// on the stack (CR 702.152a, 608.3g), so it makes one only where the spell still has that keyword from the same ability as it
+    /// resolves (CR 611.3a-b): what gave it is still there, and `applies` still holds.
+    pub end_step_rider: Option<u8>,
+}
+
+impl SpellAlternative {
+    /// An alternative cost that is no keyword's and gives the spell nothing, for the fields a card does not name.
+    pub const PLAIN: SpellAlternative = SpellAlternative {
+        text: "",
+        applies: |_, _, _, _| false,
+        cost: InsteadOfManaCost::WithoutPaying,
+        flash: false,
+        kind: WayKind::Other,
+        gains: None,
+        end_step_rider: None,
+    };
 }
 
 /// A static ability of a permanent that lets a player cast cards in exile (CR 601.3, 604.1): "you may cast spells from among
@@ -5297,6 +5348,11 @@ pub struct CardDef {
     /// be cast anyway, every legal target is offered. Only for a spell whose one target is announced with the cast. Timely Ward
     /// ("a commander") and Flash Photography ("a permanent you control") print it.
     pub flash_if_targets: Option<TargetFilter>,
+    /// "You may cast this spell as though it had flash if X is 3 or less" (CR 107.3a, 307.5, 601.3b, 702.8): the same permission for
+    /// a cast whose announced X is at most this. As X may always be 0, the cast may begin whenever an instant could be cast (CR
+    /// 601.3b); where nothing else lets it be cast then, no greater X can be announced for it, and at any other time, or by
+    /// another permission, X is free. Silver Scrutiny prints it.
+    pub flash_if_x_at_most: Option<u32>,
     /// Ascend (CR 702.131): while a permanent of this card is on the battlefield and its controller controls ten or more
     /// permanents, they get the city's blessing.
     pub ascend: bool,
@@ -5786,6 +5842,7 @@ impl CardDef {
         cast_as_though_flash: false,
         flash_if: None,
         flash_if_targets: None,
+        flash_if_x_at_most: None,
         ascend: false,
         storied: false,
         start_your_engines: false,
@@ -6069,6 +6126,13 @@ impl CardDef {
     /// The card has a kicker (CR 702.33a): a mana one (`kicker`) or one whose cost is not mana (`OptionalCost::kicker`).
     pub const fn has_kicker(&self) -> bool {
         self.kicker.is_some() || matches!(self.optional_cost, Some(OptionalCost { kicker: true, .. }))
+    }
+
+    /// Whether the card prints a kicker ability (CR 702.33a), multikicker being one (CR 702.33c). Its text says so, not its costs: buyback,
+    /// offspring, squad, replicate and a waterbend option are `CardDef::kicker`s too, and paying none of them is kicking the spell (CR
+    /// 702.33d).
+    pub fn prints_kicker(&self) -> bool {
+        self.text.lines().any(|line| line.starts_with("Kicker") || line.starts_with("Multikicker"))
     }
 
     /// The keywords the card prints: those it lists, morph or disguise where it prints a way of that keyword (CR 702.37a,

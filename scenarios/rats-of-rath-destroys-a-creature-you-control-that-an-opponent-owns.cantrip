@@ -1,0 +1,48 @@
+# Rats of Rath: "you control" asks who controls the permanent, not who owns it. Bot1 takes Bot2's Savannah Lions with
+# Threaten, and the Rats may then destroy it; it goes to its owner's graveyard, Bot2's (CR 108.4, 701.8a).
+
+[Bot1 Deck]
+Rats of Rath
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Threaten
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rats of Rath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Rats of Rath.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Threaten.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Rats of Rath.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Graveyard = Threaten

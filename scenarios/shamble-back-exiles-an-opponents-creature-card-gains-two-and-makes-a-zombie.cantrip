@@ -1,0 +1,53 @@
+# Bot1's Lightning Bolt kills Bot2's Memnite on turn 3, then Shamble Back on turn 5 exiles that creature card from Bot2's graveyard.
+# Bot1 gets a 2/2 Zombie token and gains 2 (20 -> 22); Bot2 stays at 20 and its graveyard has no Memnite left.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Swamp
+Shamble Back
+Island x3
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shamble Back.Cast(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Life = 22
+? Bot1.Battlefield.Zombie Token.Power = 2
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Graveyard =
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2

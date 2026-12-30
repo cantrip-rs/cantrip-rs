@@ -1,0 +1,56 @@
+# Silent Assassin names the creature that was blocking. Bot2 exiles its Memnite with Cloudshift before end of combat
+# and it returns a new object (CR 400.7), so the delayed trigger finds nothing to destroy and the new Memnite stays.
+
+[Bot1 Deck]
+Silent Assassin
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Phyrexian Walker
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Cloudshift
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silent Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Phyrexian Walker)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Silent Assassin.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Cloudshift.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Memnite
+Bot2.Graveyard = Cloudshift

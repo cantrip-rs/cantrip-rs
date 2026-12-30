@@ -1,0 +1,6 @@
+{
+  "name": "Drag to the Bottom",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Domain — Each creature gets -X/-X until end of turn, where X is 1 plus the number of basic land types among lands you control."
+}

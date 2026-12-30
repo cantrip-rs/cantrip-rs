@@ -1272,6 +1272,7 @@ mod tests {
         card: ObjectId::NONE,
         flashback: false,
         face_down: false,
+        kicked: false,
         symbols: CostSymbols::NONE,
     };
 

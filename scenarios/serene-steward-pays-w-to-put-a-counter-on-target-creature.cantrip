@@ -1,0 +1,49 @@
+# Serene Steward (2/2): "Whenever you gain life, you may pay {W}. If you do, put a +1/+1 counter on target creature." Bot1 gains 3
+# life from Healing Leaves and pays {W} from Plains to put a counter on Serene Steward itself (3/3).
+
+[Bot1 Deck]
+Mox Emerald
+Plains
+Serene Steward
+Healing Leaves
+Island x24
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Serene Steward.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Healing Leaves.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot1.Battlefield.Serene Steward.Power = 3
+Bot1.Battlefield.Serene Steward.Toughness = 3
+Bot1.Battlefield.Serene Steward.Counters.PlusOnePlusOne = 1

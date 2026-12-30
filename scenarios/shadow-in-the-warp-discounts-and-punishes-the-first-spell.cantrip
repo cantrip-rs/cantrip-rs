@@ -1,0 +1,73 @@
+# Shadow in the Warp: your first creature spell of the turn costs {2} less ({G} for Grizzly Bears, generic only), the second
+# full price; a creature spell cast before it came uses that up. An opponent's first noncreature spell of a turn, a creature
+# spell before it or not, deals 2 damage to them; their second does not, nor do yours (CR 601.2f, 603.2; rulings).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Shadow in the Warp
+Mox Emerald
+Grizzly Bears
+Grizzly Bears
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Shadow in the Warp.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Tapped = false
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16

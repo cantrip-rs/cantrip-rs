@@ -1,0 +1,61 @@
+# Sundial, a legendary creature, is no legal target and Bot2's Elvish Visionary is. Sol Ring enters as itself and doesn't use the
+# effect up; Memnite then enters as an Elvish Visionary, and the ability of the copied creature works: Bot1 draws a card.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Mystic Reflection
+Sundial, Dawn Tyrant
+Sol Ring
+Memnite
+Island
+Forest
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Elvish Visionary
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sundial, Dawn Tyrant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Elvish Visionary.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Mystic Reflection.Cast(Sundial, Dawn Tyrant)
+Bot1.Hand.Mystic Reflection.Cast(Bot2.Battlefield.Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Elvish Visionary.Power = 1

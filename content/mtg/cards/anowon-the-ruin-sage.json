@@ -1,0 +1,8 @@
+{
+  "name": "Anowon, the Ruin Sage",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Vampire Shaman",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "At the beginning of your upkeep, each player sacrifices a non-Vampire creature of their choice."
+}

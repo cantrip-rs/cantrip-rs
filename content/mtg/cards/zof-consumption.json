@@ -1,0 +1,12 @@
+{
+  "name": "Zof Consumption",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent loses 4 life and you gain 4 life.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Zof Bloodbog",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {B}."
+  }
+}

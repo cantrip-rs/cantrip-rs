@@ -1,0 +1,32 @@
+# Bot1 has two Ajani's Welcomes, a Savannah Lions and a Memnite in hand. Scent of Jasmine offers only the white cards (the Memnite is refused)
+# and "any number" of them: Bot1 reveals one Welcome and the Lions and gains 2 for each (20 -> 24). The cards stay in hand.
+
+[Bot1 Deck]
+Plains
+Scent of Jasmine
+Ajani's Welcome x2
+Savannah Lions
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Scent of Jasmine.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ajani's Welcome; Savannah Lions)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Revealed = Ajani's Welcome; Savannah Lions
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Scent of Jasmine

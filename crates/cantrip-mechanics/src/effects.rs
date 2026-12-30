@@ -2794,7 +2794,7 @@ pub fn that_player_discards_hand_then_draws_that_many(g: &mut dyn Game, item: &S
 ///
 /// Says how many cards were discarded, for a "draw a card for each card discarded this way" (CR 121.1) - which is settled
 /// before any card is drawn - or `None` when the player declined. Narset, Jeskai Waymaster, Vaultguard Trooper, Phyrexian
-/// Dragon Engine and U.S.S. Enterprise-C, Time-Tossed print it.
+/// Dragon Engine, Jackdaw and U.S.S. Enterprise-C, Time-Tossed print it.
 pub fn may_discard_hand(g: &mut dyn Game, item: &StackItem, question: &'static Question) -> Result<Option<u32>, Suspend> {
     let player = item.controller;
     if !ask_may(g, player, item.object, Purpose::Ask(question))? {
@@ -2966,6 +2966,33 @@ pub fn gain_life_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Resul
 /// two; Teacher's Pest and the Equipment and spell that grant it print one.
 pub const fn attacks_gain_life<const N: i32>(text: &'static str) -> AbilityDef {
     triggered(crate::triggers::THIS_ATTACKS, gain_life_amount::<N>, text)
+}
+
+/// "Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life." (CR
+/// 101.4, 121.2c, 119.3): every player in turn order chooses how many, from none to two, before anyone draws; then they draw in that
+/// order, and then the players who drew fewer than two gain the life together. What counts is the cards really drawn, as
+/// `history::drew_since` has it: a draw replaced by something else drew no card (CR 614.6), and one replaced by drawing more counts
+/// them all. Truce and Temporary Truce print it.
+pub fn each_player_may_draw_up_to_two_then_gains_two_for_each_card_short(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let everyone: Vec<PlayerId> = g.state().apnap().collect();
+    let mut draws = Vec::new();
+    crate::players::each_in_turn(g, &everyone, |g, player| {
+        draws.push((player, how_many_to_draw_up_to(g, player, item.object, 2)?));
+        Ok(())
+    })?;
+    let before = g.history().head() as usize;
+    for (player, n) in draws {
+        g.draw(player, n);
+    }
+    g.end_sentence();
+    let gains: Vec<Together> = everyone
+        .into_iter()
+        .map(|player| (player, g.history().all()[before..].iter().filter(|r| matches!(r.event, Event::Drew { player: p, .. } if p == player)).count()))
+        .filter(|&(_, drawn)| drawn < 2)
+        .map(|(player, drawn)| Together::Life { player, amount: 2 * (2 - drawn as i32) })
+        .collect();
+    g.together(&gains);
+    Ok(())
 }
 
 /// "You gain N life" as an effect function (CR 119.3), for abilities that do nothing else. Onulet and Haywire Mite gain it when
@@ -4176,7 +4203,7 @@ pub fn damage_first_target_that_much(g: &mut dyn Game, item: &StackItem) -> Resu
 /// "[Source] deals X damage to [target]" (CR 107.3a, 120.3), of a spell or of a "when you do" ability (CR 603.12): the X of the
 /// resolving item, what was announced or paid for it, dealt to its first target by the source, as it last existed if it has left
 /// (CR 113.7a, 608.2h). Electro, Assaulting Battery (target player), Leyline Tyrant ("that much damage to any target"), Yotia
-/// Declares War ("that much damage to target creature or planeswalker"), Fanning the Flames, Lava Burst and Devil's Play (any target) print it.
+/// Declares War ("that much damage to target creature or planeswalker"), Magma Pummeler ("that much damage to any target"), Fanning the Flames, Lava Burst and Devil's Play (any target) print it.
 pub fn damage_first_target_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::damage_target(g, item, 0, u32::from(item.x));
     Ok(())
@@ -5760,6 +5787,22 @@ const PAY_TO_RETURN_FIRST_TARGET_TO_HAND: Question =
 pub fn may_pay_to_return_first_target_to_hand(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
     if g.may_pay(g.item_asker(item, item.controller), item.object, cost, &PAY_TO_RETURN_FIRST_TARGET_TO_HAND)? {
         return_first_target_to_hand(g, item)?;
+    }
+    Ok(())
+}
+
+const RETURNED_UNLESS_ITS_CONTROLLER_PAYS: Question =
+    Question::new("ReturnedUnlessPaid", "pay {cost}, or {subject} is returned to its owner's hand?", "", "Pay {cost}", "Let it return");
+
+/// "Return target creature to its owner's hand unless its controller pays {1}" (CR 118.12, 608.2c): the target in `SLOT` is
+/// returned unless its controller pays {1}, which they may make mana for while asked (CR 118.12a); nothing is
+/// asked if that target is no longer a legal one (CR 608.2b). Each `SLOT` of one spell is judged on its own. Crystal Shard
+/// and Erratic Portal print it for the first target (`SLOT` 0), and Withdraw for its second (`SLOT` 1).
+pub fn return_target_to_hand_unless_its_controller_pays<const SLOT: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, SLOT) else { return Ok(()) };
+    let payer = g.controller(permanent);
+    if !g.may_pay_worded(g.item_asker(item, payer), permanent, Cost::mana(generic(1)), Wording::fixed(&RETURNED_UNLESS_ITS_CONTROLLER_PAYS))? {
+        g.return_to_hand(&[permanent]);
     }
     Ok(())
 }

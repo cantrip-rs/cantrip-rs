@@ -1,0 +1,6 @@
+{
+  "name": "Unsubstantiate",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Return target spell or creature to its owner's hand."
+}

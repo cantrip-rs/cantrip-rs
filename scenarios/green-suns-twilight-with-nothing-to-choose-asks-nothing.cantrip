@@ -1,0 +1,39 @@
+# Green Sun's Twilight, X = 5, with no creature or land card among the six revealed: nothing is chosen, nothing is asked about
+# the battlefield, and all six go to the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Green Sun's Twilight
+Island
+Lightning Bolt x6
+Forest x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Green Sun's Twilight.Cast(X: 5)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Library.Count = 14
+Stack.Count = 0

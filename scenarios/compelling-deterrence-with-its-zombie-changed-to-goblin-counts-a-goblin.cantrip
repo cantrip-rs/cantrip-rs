@@ -1,0 +1,45 @@
+# Artificial Evolution changes "Zombie" to "Goblin" in Compelling Deterrence (CR 612.2): Bot1 controls a Raging Goblin and no Zombie,
+# and Bot2 still discards a card once its Memnite is back in its hand.
+
+[Bot1 Deck]
+Gleemox x4
+Raging Goblin
+Compelling Deterrence
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Compelling Deterrence.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Compelling Deterrence)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Memnite

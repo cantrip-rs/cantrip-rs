@@ -1,0 +1,30 @@
+# Inquisitor Exarch ({W}{W}, 2/2) cast by Bot1 on turn 3 with two Plains; its enters trigger chooses the first mode, "You gain 2 life",
+# so Bot1 goes 20 -> 22. The opponent does not lose life (Bot2 stays at 20) and the Exarch is on the battlefield as a 2/2.
+
+[Bot1 Deck]
+Plains x2
+Inquisitor Exarch
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Inquisitor Exarch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(You gain 2 life.)
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Inquisitor Exarch.Power = 2
+Bot1.Battlefield.Inquisitor Exarch.Toughness = 2

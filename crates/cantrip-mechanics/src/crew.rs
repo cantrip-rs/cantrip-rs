@@ -37,3 +37,20 @@ fn crewed(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub const fn crew(power: u8, text: &'static str) -> AbilityDef {
     ability(part(&crate::tap_for_power::CREW, power as u32), crewed, text)
 }
+
+/// "Whenever this Vehicle becomes crewed" (CR 702.122e, 603.2): each time a crew ability of it resolves, whether or not it was
+/// already a creature (the ruling). Mobilizer Mech and Ghost Ark print it.
+pub fn this_becomes_crewed(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameCrewed { permanent, .. } if *permanent == source => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// "Whenever this Vehicle becomes crewed for the first time each turn" (CR 702.122e, 603.2): a crew ability of it resolved, and none
+/// did earlier this turn, the history being as it was just before this event. Mindlink Mech prints it, and Mighty Servant of Leuk-o
+/// with a condition of its own.
+pub fn this_becomes_crewed_for_the_first_time_each_turn(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    this_becomes_crewed(q, me.source, event)
+        .filter(|_| q.history().count(EventQuery::kind(EventMask::BECAME_CREWED).object(me.source).this_turn()) == 0)
+}

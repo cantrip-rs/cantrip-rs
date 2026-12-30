@@ -1,0 +1,55 @@
+# Flowstone Slide with X = 1 (5 mana) on turn 9: every creature gets +1/-1 until end of turn. Bot1's Grizzly Bears (2/2)
+# becomes 3/1 and lives; Bot2's Llanowar Elves (1/1) becomes 2/0 and dies. Next turn the Bears are 2/2 again.
+[Bot1 Deck]
+Forest x2
+Mountain x3
+Grizzly Bears
+Flowstone Slide
+Mountain x15
+
+[Bot2 Deck]
+Forest x2
+Llanowar Elves
+Forest x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Flowstone Slide.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 1
+[T10 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+
+[Expect]
+Bot2.Graveyard.Llanowar Elves.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Flowstone Slide

@@ -1,0 +1,36 @@
+# Matca Rioters ({2}{G}, */*): Forest, an Island and a Swamp are three basic land types, so it is a 3/3, and so is a second one in
+# the hand (CR 604.3).
+
+[Bot1 Deck]
+Matca Rioters
+Forest
+Island
+Swamp
+Matca Rioters
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Matca Rioters.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Matca Rioters.Power = 3
+Bot1.Battlefield.Matca Rioters.Toughness = 3
+Bot1.Hand.Matca Rioters.Power = 3
+Bot1.Hand.Matca Rioters.Toughness = 3

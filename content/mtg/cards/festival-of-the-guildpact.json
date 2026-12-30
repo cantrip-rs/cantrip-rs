@@ -1,0 +1,6 @@
+{
+  "name": "Festival of the Guildpact",
+  "manaCost": "{X}{W}",
+  "type": "Instant",
+  "oracleText": "Prevent the next X damage that would be dealt to you this turn.\nDraw a card."
+}

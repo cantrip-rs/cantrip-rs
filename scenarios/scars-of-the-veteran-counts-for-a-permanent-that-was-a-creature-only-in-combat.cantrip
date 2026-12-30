@@ -1,0 +1,59 @@
+# Jade Statue is a creature as Scars of the Veteran resolves on it in combat, and Lightning Bolt's 3 is prevented. At the end step it is
+# only an artifact again, and the delayed ability still affects it: it gets three +0/+1 counters (CR 603.7c).
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Jade Statue
+Scars of the Veteran
+Eager Cadet
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Jade Statue.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Jade Statue.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jade Statue.Types = Artifact; Creature
+Bot1.Hand.Scars of the Veteran.Cast(Jade Statue; Ability: Exile)
+Bot1.Choose(Eager Cadet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Jade Statue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jade Statue.Damage = 0
+[T1 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Jade Statue.Types = Artifact
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Jade Statue.Types = Artifact
+Bot1.Battlefield.Jade Statue.Counters.Plus0Plus1 = 3

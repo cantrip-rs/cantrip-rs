@@ -1,0 +1,57 @@
+# Backslide turns Battering Craghorn face down after Mystic Reflection chose it. Memnite enters as a copy of what it is then: a 2/2 with
+# no name, subtypes or color (CR 707.2, 708.2a), itself face up.
+
+[Variant]
+Bot1: hand 13; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Mystic Reflection
+Battering Craghorn
+Backslide
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Battering Craghorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mystic Reflection.Cast(Battering Craghorn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Backslide.Cast(Battering Craghorn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.#1.FaceDown = true
+Bot1.Battlefield.#2.FaceDown = (absent)
+Bot1.Battlefield.#2.Power = 2
+Bot1.Battlefield.#2.Toughness = 2
+Bot1.Battlefield.#2.Subtypes = (absent)

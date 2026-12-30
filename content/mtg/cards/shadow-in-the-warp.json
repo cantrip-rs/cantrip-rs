@@ -1,0 +1,6 @@
+{
+  "name": "Shadow in the Warp",
+  "manaCost": "{1}{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "The first creature spell you cast each turn costs {2} less to cast.\nWhenever an opponent casts their first noncreature spell each turn, this enchantment deals 2 damage to that player."
+}

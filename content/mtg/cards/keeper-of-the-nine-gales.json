@@ -1,0 +1,11 @@
+{
+  "name": "Keeper of the Nine Gales",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\n{T}, Tap two untapped Birds you control: Return target permanent to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

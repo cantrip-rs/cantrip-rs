@@ -1,0 +1,39 @@
+# Mask of Intolerance: nothing triggers at Bot2's upkeep on turns 2 and 4 (no lands) or at Bot1's on turn 3 (Tundra, two types). With Tundra and
+# Bayou, two lands of four basic land types, it triggers at Bot1's upkeep on turn 5 and deals 3 damage to Bot1.
+
+[Bot1 Deck]
+Mask of Intolerance
+Mox Pearl
+Mox Jet
+Tundra
+Bayou
+Plains x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mask of Intolerance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20

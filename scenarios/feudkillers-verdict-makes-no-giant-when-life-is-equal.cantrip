@@ -1,0 +1,28 @@
+# Bot2 starts at 30 life. Feudkiller's Verdict takes Bot1 from 20 to 30: that is as much life as Bot2 has, not more, so no Giant Warrior
+# token is made.
+
+[Life]
+Bot2: 30
+
+[Bot1 Deck]
+Black Lotus x2
+Feudkiller's Verdict
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Feudkiller's Verdict.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 30
+Bot2.Life = 30
+Bot1.Battlefield.Count = 0

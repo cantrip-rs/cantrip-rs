@@ -1,0 +1,61 @@
+# Chastise ({3}{W}): on turn 4 four mana with no white is refused, and Bot1 takes 2 from Memnite with Holy Strength.
+# On turn 6 Memnite attacks Bot1's Jace Beleren; it is an attacking creature all the same (CR 508.1b), and Chastise
+# destroys it. Its power as it last was on the battlefield counts, 2 (CR 608.2h): Bot1 goes from 18 to 20, and Jace
+# keeps his 3 loyalty.
+
+[Bot1 Deck]
+Chastise
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Jace Beleren
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Chastise.Cast(Bot2.Battlefield.Memnite; Mana: short)
+[T5 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Hand.Mox Pearl.Cast
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Jace Beleren)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chastise.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+Bot2.Graveyard = Holy Strength; Memnite

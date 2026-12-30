@@ -1,0 +1,43 @@
+# Tangle Golem: only Forests reduce its cost. Bot1 controls two Forests, an Island and Mox Pearl: cost {7} less two = {5}.
+# Four sources are one short of five, so the cast is refused. If the Island counted, cost four would be payable.
+# Bot2's Forests do not count either: they would bring the cost to four as well.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Forest
+Island
+Tangle Golem
+Island
+Island
+Island x17
+
+[Bot2 Deck]
+Forest
+Forest
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Tangle Golem.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island.Types = Land
+Bot1.Battlefield.Mox Pearl.Types = Artifact

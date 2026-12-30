@@ -1,0 +1,52 @@
+# The Indomitable, "as long as you control three or more tapped Pirates and/or Vehicles": Bot1 controls three Universal Automatons (every
+# creature type, so Pirates) and Smuggler's Copter. With one Automaton tapped it is refused, with {U}{U}{U}{U} to pay for it. Once the
+# other two are tapped as well, it may be cast, and it alone: Black Lotus in the same graveyard may not.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Mox Sapphire
+Entomb
+Universal Automaton x3
+Smuggler's Copter
+Island
+The Indomitable
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(The Indomitable)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Universal Automaton#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.The Indomitable.Cast
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Universal Automaton#2; Universal Automaton#3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Black Lotus.Cast
+Bot1.Graveyard.The Indomitable.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.The Indomitable.Tapped = false
+Bot1.Hand = Black Lotus; Island

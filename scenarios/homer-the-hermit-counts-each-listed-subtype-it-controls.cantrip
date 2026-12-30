@@ -1,0 +1,101 @@
+# Homer counts every Crab, Lobster, Nautilus, Starfish and Trilobite its controller has (CR 205.3m), so each listed subtype is
+# checked once: Homer (a Crab), Hermitic Nautilus, Sigiled Starfish, Scuttling Sliver (a Trilobite), Ragost (a Lobster): five
+# creatures, X is ten. Bot1 plays its Island on turn 11 with Homer on the battlefield, targets both players, and each mills ten
+# at once (CR 701.17). Ragost is cast last, after the Moxes are tapped, because it gives every artifact a second ability (a Food
+# sacrifice). Bot2 plays an Island each turn so it never discards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Homer, the Hermit
+Forest
+Hermitic Nautilus
+Sigiled Starfish
+Scuttling Sliver
+Ragost, Deft Gastronaut
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Homer, the Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hermitic Nautilus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sigiled Starfish.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Scuttling Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ragost, Deft Gastronaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+? Bot1.Graveyard.Count = 0
+Bot1.Hand.Island.Play
+Bot1.Target(Bot1; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+? Bot2.Graveyard.Count = 10
+
+[Expect]
+Bot1.Graveyard.Count = 10
+Bot2.Graveyard.Count = 10
+Bot1.Battlefield.Ragost, Deft Gastronaut.Power = 2

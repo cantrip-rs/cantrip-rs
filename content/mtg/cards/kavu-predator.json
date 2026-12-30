@@ -1,0 +1,11 @@
+{
+  "name": "Kavu Predator",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Kavu",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever an opponent gains life, put that many +1/+1 counters on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

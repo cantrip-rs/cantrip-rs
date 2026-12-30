@@ -1,0 +1,6 @@
+{
+  "name": "Ent-Draught Basin",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{X}, {T}: Put a +1/+1 counter on target creature with power X. Activate only as a sorcery."
+}

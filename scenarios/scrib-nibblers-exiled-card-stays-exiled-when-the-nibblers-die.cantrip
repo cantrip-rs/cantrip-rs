@@ -1,0 +1,46 @@
+# Scrib Nibblers: "{T}: Exile the top card of target player's library. If it's a land card, you gain 1 life" (CR 701.13a). The
+# exile has no "until" clause to bring it back (compare CR 610.3), so the card it exiled stays in exile when the Nibblers die.
+# Turn 1 Black Lotus pays for the Nibblers. Turn 3 it exiles Bot2's Black Lotus, Bot1 plays a Swamp, declines the untap, and
+# Disfigure kills the Nibblers. Bot2's card is still in exile.
+
+[Bot1 Deck]
+Black Lotus
+Scrib Nibblers
+Disfigure
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x8
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scrib Nibblers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scrib Nibblers.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Scrib Nibblers)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Exile.Count = 1
+Bot1.Graveyard.Count = 3

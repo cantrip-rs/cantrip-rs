@@ -1,0 +1,6 @@
+{
+  "name": "Tribal Flames",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Domain — Tribal Flames deals X damage to any target, where X is the number of basic land types among lands you control."
+}

@@ -1,0 +1,32 @@
+# Sky Cycle, "up to one target creature": Bot1 may choose none, and its own Memnite, the only creature there, lives.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Sky Cycle
+Memnite
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sky Cycle.Cast
+Bot1.Target()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Jet; Mox Emerald; Sky Cycle
+Bot1.Graveyard = Black Lotus

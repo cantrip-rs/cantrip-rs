@@ -1,0 +1,90 @@
+# The Council of Four (CR 121.1, 601.2i, 603.2). On Bot2's turn 2, Bot1 casts Ancestral Recall on itself: its second card of a turn that is not its own, no draw.
+# Bot2's draw step card and its own Ancestral Recall: its second card, so Bot1 draws, and the third draws nothing more. Bot2's second spell that turn makes a Knight,
+# the third none. On turn 3 Bot1 casts two spells after The Council of Four arrived on turn 1: the second, after a countered first, makes a Knight; then
+# Ancestral Recall draws Bot1 its second card of its own turn (the first was its draw step's), and it draws one more.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Council of Four
+Ancestral Recall
+Memnite
+Memnite
+Island
+Island
+Island
+Island
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Ancestral Recall
+Ornithopter
+Ornithopter
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.The Council of Four.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Hand.Ancestral Recall.Cast(Bot2; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast(Ability: Without paying)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast(Ability: Without paying)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot2.Hand.Counterspell.Cast(Stack.Memnite; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Library.Count = 16
+Bot1.Battlefield.Knight Token#1.Power = 2
+Bot1.Battlefield.Knight Token#2.Colors = White
+Bot1.Battlefield.Knight Token#3 = (absent)
+Bot2.Battlefield.Knight Token = (absent)

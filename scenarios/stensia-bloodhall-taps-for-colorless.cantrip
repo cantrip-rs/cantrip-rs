@@ -1,0 +1,19 @@
+# Stensia Bloodhall: "{T}: Add {C}." It has no summoning sickness and does not enter tapped, so on turn one Bot1 taps it for {C} and
+# the pool holds exactly one colourless mana; the Bloodhall ends tapped.
+
+[Bot1 Deck]
+Stensia Bloodhall
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Stensia Bloodhall.Play
+Bot1.Battlefield.Stensia Bloodhall.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Mana = {C}
+Bot1.Battlefield.Stensia Bloodhall.Tapped = true

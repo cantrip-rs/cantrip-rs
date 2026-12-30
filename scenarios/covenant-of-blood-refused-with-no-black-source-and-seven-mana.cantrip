@@ -1,0 +1,49 @@
+# Covenant of Blood ({6}{B}, convoke): on turn 9 Bot1 has seven mana worth of sources (four lands and three Memnites) but no black source, so the
+# {B} cannot be paid and the cast is refused (CR 601.2h). Nothing is tapped or put on the stack; both lives stay at 20.
+
+[Bot1 Deck]
+Covenant of Blood
+Forest
+Mountain
+Plains
+Island
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Covenant of Blood.Cast(Bot2; Convoke: Memnite#1, Memnite#2, Memnite#3; Mana: short)
+? Bot1.Mana = {W}{U}{R}{G}
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.Memnite#1.Tapped = false
+Bot1.Battlefield.Memnite#3.Tapped = false

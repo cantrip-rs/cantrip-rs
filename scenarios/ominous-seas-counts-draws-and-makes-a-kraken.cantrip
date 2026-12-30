@@ -1,0 +1,71 @@
+# Ominous Seas gets a foreshadow counter for each card drawn, its controller's only. Seven are not enough; with eight,
+# removing eight makes an 8/8 blue Kraken. A second Ominous Seas is cycled for {2}, and that draw counts (CR 121.2, 602.2b,
+# 702.29a).
+
+[Bot1 Deck]
+Ominous Seas
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Ancestral Recall
+Ancestral Recall
+Ominous Seas
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ominous Seas#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ominous Seas.Counters.Foreshadow = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ominous Seas.Counters.Foreshadow = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ominous Seas.Counters.Foreshadow = 7
+! Bot1.Battlefield.Ominous Seas.Activate(Cost: short)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ominous Seas.Counters.Foreshadow = 8
+Bot1.Battlefield.Ominous Seas.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kraken Token.Power = 8
+? Bot1.Battlefield.Kraken Token.Toughness = 8
+? Bot1.Battlefield.Kraken Token.Colors = Blue
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ominous Seas.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ominous Seas.Counters.Foreshadow = 1
+Bot1.Graveyard = Ominous Seas; Island; Ancestral Recall; Ancestral Recall; Black Lotus

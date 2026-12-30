@@ -1,0 +1,57 @@
+# Counterbalance with the split card Fire // Ice on top: its mana value is 4, both halves together (CR 709.4b, the ruling).
+# It counters Hill Giant (4), not Fire (2).
+
+[Bot1 Deck]
+Black Lotus
+Counterbalance
+Island
+Island
+Island
+Island
+Island
+Fire // Ice
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Fire // Ice
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Counterbalance.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fire // Ice.Cast(Ability: Fire)
+Bot2.Divide(Bot1: 2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 2
+Bot2.Graveyard = Hill Giant; Black Lotus; Fire // Ice; Black Lotus
+Bot1.Library.Top = Fire // Ice

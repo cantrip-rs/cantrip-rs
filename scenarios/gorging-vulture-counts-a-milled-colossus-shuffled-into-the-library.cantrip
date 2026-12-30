@@ -1,0 +1,33 @@
+# Gorging Vulture mills Darksteel Colossus, Grizzly Bears and two Swamps. The Colossus is shuffled into the library instead of being put
+# into the graveyard, and is a creature card milled this way all the same (the owner's ruling, 2026-12-29): Bot1 gains 2 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Gorging Vulture
+Swamp x3
+Darksteel Colossus
+Grizzly Bears
+Swamp x9
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorging Vulture.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard = Swamp; Swamp; Grizzly Bears
+Bot1.Library.Count = 8

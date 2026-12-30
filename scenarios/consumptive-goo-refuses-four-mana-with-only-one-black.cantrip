@@ -1,0 +1,39 @@
+# Consumptive Goo's ability costs {2}{B}{B}. With one black and three blue in the pool there is enough mana but one {B} too few, so the
+# activation is refused.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Consumptive Goo
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Consumptive Goo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}{B}
+! Bot1.Battlefield.Consumptive Goo.Activate(Mana: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Consumptive Goo.Power = 1
+Bot1.Battlefield.Consumptive Goo.Toughness = 1
+Bot1.Battlefield.Consumptive Goo.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)

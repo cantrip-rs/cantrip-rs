@@ -473,8 +473,8 @@ pub fn return_exiled_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Resul
 
 /// "Return those cards to the battlefield tapped under their owners' control at the beginning of the next end step" (CR 603.7,
 /// 110.2a): the cards the delayed ability carries that are still the cards they were and still in exile (CR 603.7c, 400.7; a
-/// token has ceased to exist, CR 111.7) enter together (CR 101.4), tapped, each under its owner's control. Morningtide's Light and
-/// Disorder in the Court print it.
+/// token has ceased to exist, CR 111.7) enter together (CR 101.4), tapped, each under its owner's control. Morningtide's Light,
+/// Disorder in the Court and Golden Argosy print it.
 pub fn return_exiled_tapped_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let cards = crate::library::still_exiled(g, g.event_objects(item));
     let entering: Vec<(ObjectId, PlayerId, bool)> = cards.into_iter().map(|c| (c, g.obj(c).owner, true)).collect();
