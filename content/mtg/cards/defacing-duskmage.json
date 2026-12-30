@@ -1,0 +1,17 @@
+{
+  "name": "Defacing Duskmage",
+  "manaCost": "{W}{B}",
+  "type": "Creature — Dog Warlock",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nWhenever an opponent draws their second card each turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+  "keywords": [
+    "Deathtouch"
+  ],
+  "prepare": {
+    "name": "Vandal's Edit",
+    "manaCost": "{1}{W}{B}",
+    "type": "Instant",
+    "oracleText": "Draw two cards. Each player loses 2 life."
+  }
+}

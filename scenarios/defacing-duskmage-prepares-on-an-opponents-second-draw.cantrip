@@ -1,0 +1,101 @@
+# Defacing Duskmage is prepared by an opponent's second draw of a turn: on turn 2 Bot2 has drawn for the turn, and Ancestral Recall draws
+# the second. Bot1 casts Vandal's Edit, the copy, paying for it: Bot1 draws two (its own second draw prepares nothing), each player
+# loses 2, and the Duskmage is unprepared. On turn 3 Bot2's Recall on Bot1's turn prepares it again. A second Duskmage cast after that
+# stays unprepared, and Bot2's next Recall, past the second card, doesn't prepare it.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Defacing Duskmage
+Black Lotus
+Black Lotus
+Defacing Duskmage
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Ancestral Recall
+Ancestral Recall
+Ancestral Recall
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Defacing Duskmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Defacing Duskmage.Prepared = (absent)
+[T2 Bot2.Main1]
+? Stack.Count = 0
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Defacing Duskmage.Prepared = true
+? Exile = Vandal's Edit
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Exile.Vandal's Edit.Cast
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Defacing Duskmage.Prepared = (absent)
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 18
+? Bot2.Life = 18
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Defacing Duskmage.Prepared = true
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Defacing Duskmage.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Defacing Duskmage#1.Prepared = true
+Bot1.Battlefield.Defacing Duskmage#2.Prepared = (absent)
+Exile = Vandal's Edit
+Bot2.Graveyard = Ancestral Recall; Ancestral Recall; Island; Island; Ancestral Recall; Black Lotus; Island; Ancestral Recall
