@@ -1,0 +1,37 @@
+# On Serra's Wings costs {3}{W}: with four green mana in the pool and nothing else to tap it is refused for want of
+# white, and the Grizzly Bears it would enchant stays an ordinary 2/2.
+
+[Variant]
+Bot1: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Grizzly Bears
+On Serra's Wings
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+! Bot1.Hand.On Serra's Wings.Cast(Mana: short; Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana = {G}{G}{G}{G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
