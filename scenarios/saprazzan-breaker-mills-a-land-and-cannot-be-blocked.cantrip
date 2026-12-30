@@ -1,0 +1,54 @@
+# Saprazzan Breaker ({4}{U}) is cast on turn 3 with two Islands and Black Lotus. On turn 5 {U} mills the top card of Bot1's library, an
+# Island: a land card was milled, so the Breaker can't be blocked this turn (CR 509.1b, 611.2a). Bot2's Grizzly Bears may not block it.
+
+[Bot1 Deck]
+Saprazzan Breaker
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Saprazzan Breaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Saprazzan Breaker.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Saprazzan Breaker > Bot2)
+! Bot2.Block(Grizzly Bears > Saprazzan Breaker)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2

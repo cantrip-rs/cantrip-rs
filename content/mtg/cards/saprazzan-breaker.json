@@ -1,0 +1,8 @@
+{
+  "name": "Saprazzan Breaker",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{U}: Mill a card. If a land card was milled this way, this creature can't be blocked this turn."
+}
