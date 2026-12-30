@@ -2072,6 +2072,13 @@ pub fn attacks_you_or_your_planeswalker(q: &dyn Query, asker: &Asker, target: Ta
     }
 }
 
+/// "Enchanted creature can't attack you or planeswalkers you control" (CR 508.1c, 303.4) as a `CardDef::attack_rules` entry: false for
+/// the creature the source enchants attacking the source's controller, whoever controls the creature, or a planeswalker they control. A
+/// rule of the Aura's, no ability of the creature (CR 113.1a). The Vows (of Duty, Flight, Malice, Torment and Wildness) print it.
+pub fn enchanted_creature_cant_attack_you_or_your_planeswalkers(q: &dyn Query, asker: &Asker, attacker: ObjectId, at: Target) -> bool {
+    q.attached_to(asker.source) != Some(attacker) || !attacks_you_or_your_planeswalker(q, asker, at)
+}
+
 /// "Artifacts and creatures entering don't cause abilities to trigger" (CR 603.2, 603.6a) as a `CardDef::trigger_rules` entry:
 /// an event that puts an artifact or a creature onto the battlefield, judged as it is there (the continuous effects applied),
 /// triggers no ability, the permanent's own enters abilities included. A land that is an artifact or a creature too stops a
