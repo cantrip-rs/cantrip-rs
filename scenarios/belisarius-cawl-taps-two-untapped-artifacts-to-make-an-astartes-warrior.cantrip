@@ -1,0 +1,51 @@
+# Ultima Founding: {T} waits for Bot1's next turn (CR 302.6). Then Memnite has attacked and Ornithopter is the only
+# other untapped artifact: Cawl itself, tapped for its {T}, can't be the second. Darksteel Relic, just cast, can.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Belisarius Cawl
+Memnite
+Ornithopter
+Darksteel Relic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Belisarius Cawl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Belisarius Cawl.Activate(Ability: Ultima Founding; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Belisarius Cawl.Activate(Ability: Ultima Founding; Cost: short)
+Bot1.Hand.Darksteel Relic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Belisarius Cawl.Activate(Ability: Ultima Founding)
+Bot1.Choose(Ornithopter; Darksteel Relic)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Astartes Warrior Token.Power = 2
+Bot1.Battlefield.Astartes Warrior Token.Toughness = 2
+Bot1.Battlefield.Astartes Warrior Token.Keywords = Vigilance
+Bot1.Battlefield.Astartes Warrior Token.Colors = White
+Bot1.Battlefield.Belisarius Cawl.Tapped = true
+Bot1.Battlefield.Darksteel Relic.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true
