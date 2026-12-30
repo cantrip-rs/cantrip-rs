@@ -1,0 +1,56 @@
+# Azorius Aethermage: a permanent returned to its OWNER's hand, not yours, does not set it off. Turn 2: Bot2's Memnite. Turn 3: Bot1's
+# Unsummon ({U}, off the Island) returns it to Bot2's hand, and Bot1 draws nothing: its hand is Memnite and nothing else.
+
+[Bot1 Deck]
+Azorius Aethermage
+Unsummon
+Memnite
+Mox Pearl
+Mox Jet
+Mox Emerald
+Island
+Forest
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Azorius Aethermage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Hand.Count = 1
