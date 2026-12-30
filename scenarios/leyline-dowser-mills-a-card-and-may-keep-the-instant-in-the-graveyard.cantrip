@@ -1,0 +1,41 @@
+# Leyline Dowser: the same setup as the other Dowser scenario, but on turn 5 Bot1 milled Lightning Bolt and declines to put it into hand.
+# Bolt stays in the graveyard: hand 5, library 10, graveyard 1.
+
+[Bot1 Deck]
+Leyline Dowser
+Island x8
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Leyline Dowser.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Leyline Dowser.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 10
+Bot1.Graveyard = Lightning Bolt

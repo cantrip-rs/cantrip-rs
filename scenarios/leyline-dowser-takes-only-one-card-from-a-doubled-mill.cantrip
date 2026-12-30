@@ -1,0 +1,45 @@
+# Bruvac doubles only opponents' mills, so Bot1 plays under Bot2's Bruvac. "You may put an instant or sorcery card
+# milled this way into your hand": Bot1 mills Shock and Lava Spike, taking both is refused, and one is taken.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Leyline Dowser
+Island x3
+Island
+Shock
+Lava Spike
+Island x8
+
+[Bot2 Deck]
+Black Lotus
+Bruvac the Grandiloquent
+Island x13
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Bruvac the Grandiloquent.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Leyline Dowser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Leyline Dowser.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shock; Lava Spike)
+Bot1.Choose(Lava Spike)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Lava Spike
+Bot1.Graveyard = Shock

@@ -1,0 +1,54 @@
+# Leyline Dowser's second ability ("Tap an untapped legendary creature you control: Untap this artifact."): Bot1 casts Bruce Banner
+# on turn 3. On turn 5 it casts Leyline Dowser, taps it for its first ability (it mills Lightning Bolt, the tenth card, and Bot1 declines it),
+# then taps Bruce Banner to untap the Dowser. Bruce is tapped, the Dowser is untapped, and Bolt stays in the graveyard.
+
+[Bot1 Deck]
+Leyline Dowser
+Bruce Banner
+Island x5
+Island x2
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Bruce Banner.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Leyline Dowser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Leyline Dowser.Activate(Ability: Mill a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Battlefield.Leyline Dowser.Activate(Ability: Tap an untapped)
+Bot1.Choose(Bruce Banner)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Leyline Dowser.Tapped = false
+Bot1.Battlefield.Bruce Banner.Tapped = true
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 10
+Bot1.Graveyard.Count = 1
