@@ -1,0 +1,8 @@
+{
+  "name": "Vraska's Conquistador",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks or blocks, if you control a Vraska planeswalker, target opponent loses 2 life and you gain 2 life."
+}
