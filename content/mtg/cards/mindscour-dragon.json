@@ -1,0 +1,11 @@
+{
+  "name": "Mindscour Dragon",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to an opponent, target player mills four cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

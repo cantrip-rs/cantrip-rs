@@ -1,0 +1,46 @@
+# "Target player mills four cards": the same Mindscour Dragon hit on turn 7, but Bot1 targets itself, so Bot1 mills four (its
+# library falls from 10 after three draws to 6) while Bot2, at 16, mills nothing (CR 603.3d, 701.17a). Bot1 keeps its life.
+
+[Bot1 Deck]
+Black Lotus
+Mindscour Dragon
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mindscour Dragon.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Attack(Mindscour Dragon > Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard.Count = 0
+Bot1.Life = 20
+Bot1.Library.Count = 6
+Bot1.Graveyard.Count = 5
