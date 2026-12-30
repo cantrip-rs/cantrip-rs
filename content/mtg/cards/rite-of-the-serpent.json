@@ -1,0 +1,6 @@
+{
+  "name": "Rite of the Serpent",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. If that creature had a +1/+1 counter on it, create a 1/1 green Snake creature token."
+}

@@ -1,0 +1,35 @@
+# Rite of the Serpent asks for a +1/+1 counter. Bot1's own Ornithopter has a -1/-1 counter from the cost of Lethal Sting: the Rite destroys it on
+# turn 5 and no Snake is created.
+[Bot1 Deck]
+Rite of the Serpent
+Lethal Sting
+Ornithopter
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp x14
+[Bot2 Deck]
+Memnite
+Forest x19
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lethal Sting.Cast(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rite of the Serpent.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Count = 6
