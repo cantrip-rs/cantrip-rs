@@ -1,0 +1,82 @@
+# Three Bounty Agents destroy Bot2's Isamaru, Hound of Konda, its Mox Amber and its Oath of Nissa. A Memnite is not legendary, and Karakas
+# and Liliana of the Veil are legendary but none of the three types.
+
+[Variant]
+Bot1: hand 9; maximum 20
+Bot2: hand 11; maximum 20
+
+[Bot1 Deck]
+Gleemox x6
+Bounty Agent
+Bounty Agent
+Bounty Agent
+Island x30
+
+[Bot2 Deck]
+Karakas
+Gleemox x5
+Isamaru, Hound of Konda
+Mox Amber
+Oath of Nissa
+Memnite
+Liliana of the Veil
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Bounty Agent.Cast
+Bot1.Hand.Bounty Agent.Cast
+Bot1.Hand.Bounty Agent.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bounty Agent#1.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Karakas.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Mox Amber.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Hand.Oath of Nissa.Cast
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Bounty Agent#1.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Battlefield.Bounty Agent#1.Activate(Bot2.Battlefield.Karakas)
+! Bot1.Battlefield.Bounty Agent#1.Activate(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Battlefield.Bounty Agent#1.Activate(Bot2.Battlefield.Isamaru, Hound of Konda)
+? Bot1.Graveyard = Bounty Agent
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bounty Agent#1.Activate(Bot2.Battlefield.Mox Amber)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bounty Agent#1.Activate(Bot2.Battlefield.Oath of Nissa)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Karakas; Liliana of the Veil; Memnite
+? Bot1.Graveyard = Bounty Agent; Bounty Agent; Bounty Agent
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Karakas; Liliana of the Veil; Memnite
+Bot1.Graveyard = Bounty Agent; Bounty Agent; Bounty Agent
