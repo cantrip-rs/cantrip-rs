@@ -1,0 +1,24 @@
+# "{T}: Add {C}." (CR 106.1b): Baldur's Gate taps for one colorless mana on its own, with no other Gate and no payment.
+
+[Bot1 Deck]
+Baldur's Gate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Baldur's Gate.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Baldur's Gate.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Baldur's Gate.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Baldur's Gate
+Bot1.Battlefield.Baldur's Gate.Tapped = true

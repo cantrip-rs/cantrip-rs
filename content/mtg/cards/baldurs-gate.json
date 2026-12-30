@@ -1,0 +1,5 @@
+{
+  "name": "Baldur's Gate",
+  "type": "Legendary Land — Gate",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}: Add X mana of any one color, where X is the number of other Gates you control."
+}

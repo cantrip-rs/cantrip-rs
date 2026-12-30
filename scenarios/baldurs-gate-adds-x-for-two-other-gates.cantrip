@@ -1,0 +1,43 @@
+# "X is the number of other Gates you control" (CR 608.2h): with two Gond Gates out, Baldur's Gate is not counted and X is 2, so the ability
+# adds {R}{R} for Bot1's chosen Red. Gond Gate is not legendary, so two of them can be on the battlefield together.
+
+[Bot1 Deck]
+Gond Gate
+Gond Gate
+Baldur's Gate
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gond Gate.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gond Gate.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Baldur's Gate.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Baldur's Gate.Activate(Ability: X mana of any one color; Color: Red)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Baldur's Gate; Gond Gate; Gond Gate; Mox Jet; Mox Sapphire
+Bot1.Battlefield.Baldur's Gate.Tapped = true
