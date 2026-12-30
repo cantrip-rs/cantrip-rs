@@ -1,0 +1,49 @@
+# Kalastria Healer: "Rally — Whenever this creature or another Ally you control enters, each opponent loses 1 life and you gain 1 life."
+# Bot1 casts one Healer on turn 3 (drains 1: 20 to 21, 20 to 19). On turn 5 a second Healer enters: it triggers itself and the first
+# Healer, so two drains happen: Bot1 gains 2 (23) and Bot2 loses 2 (17).
+
+[Bot1 Deck]
+Kalastria Healer
+Kalastria Healer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Kalastria Healer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Kalastria Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Kalastria Healer; Kalastria Healer)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
