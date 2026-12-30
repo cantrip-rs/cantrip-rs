@@ -1,0 +1,62 @@
+# Memnite could have been the creature spell, but once Sol Ring is cast as well Memnite must be: Grizzly Bears can't be cast. Mountain,
+# not put onto the battlefield, can't be played. Two lands can't be put down. The next turn nothing can be cast any more.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Aminatou's Augury
+Memnite
+Sol Ring
+Grizzly Bears
+Mountain
+Lightning Bolt
+Divination
+Forest
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Aminatou's Augury.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest; Swamp)
+Bot1.Choose()
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Grizzly Bears.Cast
+! Bot1.Exile.Mountain.Play
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.Main1]
+! Bot1.Exile.Divination.Cast
+
+[Expect]
+Turn = 3
+Exile = Divination; Forest; Grizzly Bears; Lightning Bolt; Mountain; Swamp
