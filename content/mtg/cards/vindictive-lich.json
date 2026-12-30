@@ -1,0 +1,8 @@
+{
+  "name": "Vindictive Lich",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "When this creature dies, choose one or more. Each mode must target a different player.\n• Target opponent sacrifices a creature of their choice.\n• Target opponent discards two cards.\n• Target opponent loses 5 life."
+}
