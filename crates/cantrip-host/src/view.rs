@@ -1285,6 +1285,8 @@ impl<'a> Projector<'a> {
                     format!("{} life total can't change", if p == self.viewer { "Your" } else { "Their" })
                 }
                 EffectKind::CantBecomeMonarch(q) if q == p => format!("{you} can't become the monarch"),
+                // "For that player to ignore this effect" (CR 116.2d): Leonin Arbiter.
+                EffectKind::IgnoresEffect(q) if q == p => format!("{you} ignore the effect of {}", self.game.name(e.source)),
                 EffectKind::PlayerCantGetCounters(q) if q == p => format!("{you} can't get counters"),
                 // "That player can't activate abilities" (CR 602.5) and "you may play lands and cast spells from that player's hand"
                 // (CR 601.3): Sen Triplets.

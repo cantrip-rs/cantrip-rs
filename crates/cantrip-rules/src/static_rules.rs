@@ -1873,7 +1873,7 @@ pub fn doesnt_lose(q: &dyn Query, cards: &'static CardTable, player: PlayerId, r
         || any_given_game_end(q, cards, |end, q, asker| (end.loses)(q, asker, player, reason))
 }
 
-/// The actions permanents let `player` take any time they have priority, whoever controls them (CR 116.2c,
+/// The actions permanents let `player` take any time they have priority, whoever controls them (CR 116.2d,
 /// `CardDef::any_player_actions`), in the battlefield's order: each permanent and the ability its text gives them. One that has
 /// lost its abilities gives none (CR 613.1f).
 pub fn any_player_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -> Vec<(ObjectId, AbilityRef)> {

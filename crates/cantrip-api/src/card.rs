@@ -4412,7 +4412,7 @@ pub type UnredirectableRule = fn(&dyn Query, &Asker, ObjectId, Target, bool) -> 
 /// is a layer 6 static granting `Keyword::CantBeCountered`, as a spell's own "can't be countered" is).
 pub type UncounterableAbilityRule = fn(&dyn Query, &Asker, &StackItem) -> bool;
 
-/// An action a permanent lets any player take any time they have priority (CR 116.2c), whoever controls the permanent: "any
+/// An action a permanent lets any player take any time they have priority (CR 116.2d), whoever controls the permanent: "any
 /// player may pay {2} for that player to ignore this effect until end of turn" (Leonin Arbiter). A special action, paid for by
 /// the player who takes it and done at once with no stack (CR 116.1).
 #[derive(Clone, Copy)]
@@ -5996,7 +5996,7 @@ pub struct CardDef {
     pub turn_begin: &'static [TurnBeginRule],
     /// Its replacements of its controller's draw step beginning (CR 614.10).
     pub step_begin: &'static [StepBeginRule],
-    /// Its actions any player may take any time they have priority (CR 116.2c), while it is on the battlefield with its
+    /// Its actions any player may take any time they have priority (CR 116.2d), while it is on the battlefield with its
     /// abilities.
     pub any_player_actions: &'static [AnyPlayerAction],
     /// The conditions of the "for as long as" durations its spells and abilities give their effects (CR 611.2b), which a
