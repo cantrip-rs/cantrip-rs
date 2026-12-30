@@ -1,1 +1,3 @@
 cards.sqlite*
+coverage*.csv
+coverage.xlsx

@@ -2,7 +2,10 @@
 
     python tools/maintenance/format-coverage.py cards [--cached]
     python tools/maintenance/format-coverage.py fetch [<format> ...] [--source S] [--days 45] [--cached]
+    python tools/maintenance/format-coverage.py add <file.json|file.jsonl|->
+    python tools/maintenance/format-coverage.py withdraw <key> --reason "..."
     python tools/maintenance/format-coverage.py score [--half-life 30]
+    python tools/maintenance/format-coverage.py summary
     python tools/maintenance/format-coverage.py export
     python tools/maintenance/format-coverage.py missing <format> [-n 40]
     python tools/maintenance/format-coverage.py why "Card Name"
@@ -15,15 +18,18 @@ The database is docs/formats/coverage/cards.sqlite, local and never committed, i
                 content/mtg/cards on origin/main has a file of that name (read with git, never entered). `cards`
                 refreshes both.
     sightings   the evidence. `lists` has a row for each deck, or for each aggregate a site publishes (an archetype's
-                page, EDHREC's top cards), and `sightings` a row for each card of it. `fetch` adds what is new; a list
-                read twice is stored once. The sources are in format-coverage-sources.py.
+                page, EDHREC's top cards), and `sightings` a row for each card of it. Nothing here is ever changed or
+                deleted: `fetch` (the sites format-coverage-sources.py reads) and `add` (what somebody found and wrote
+                down by hand, docs/formats/coverage/README.md) only add, a list met twice is stored once, and a wrong
+                one is withdrawn, which keeps it and leaves it out of the scores. What `add` stores is also written to
+                docs/formats/coverage/added.jsonl, which is committed: adding that file to a new database restores it.
     scores      a 0-100 value for each card and format, with what it was made from, computed from the sightings alone by
                 `score`, so the metric can change without reading a site again.
 
 The metric is in `score_format` below and in docs/formats/coverage/README.md. The view `status` says why a card has no
 value in a format: not legal, legal and never seen, or nothing read for the format. `export` writes coverage.csv,
-coverage-detail.csv and, where openpyxl is installed, coverage.xlsx. Formats: standard, pioneer, modern, legacy,
-vintage, pauper, oldschool, commander.
+coverage-detail.csv, coverage-summary.csv and, where openpyxl is installed, coverage.xlsx. Formats: standard, pioneer,
+modern, legacy, vintage, pauper, oldschool, commander.
 """
 
 import argparse
@@ -31,6 +37,7 @@ import collections
 import csv
 import datetime
 import gzip
+import hashlib
 import importlib.util
 import json
 import math
@@ -51,6 +58,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "docs", "formats", "coverage")
 DATABASE = os.path.join(OUT, "cards.sqlite")
+ADDED = os.path.join(OUT, "added.jsonl")
 FORMATS = {"standard": "Standard", "pioneer": "Pioneer", "modern": "Modern", "legacy": "Legacy", "vintage": "Vintage",
            "pauper": "Pauper", "oldschool": "Old School", "commander": "Commander"}
 
@@ -60,6 +68,7 @@ LEAGUE_WEIGHT = 0.25    # of breadth, for the league lists; the rest is tourname
 CORE_WEIGHT = 0.6   # what being in every deck of a large archetype is worth on its own
 HALF_SIZE = 0.005   # the metagame share at which an archetype counts for half
 NEAR = 0.5          # how alike (0-1) a deck and an archetype's page have to be for the deck to count as one of it
+FOUND_META = 0.0025 # the share of the format an archetype known only from lists added by hand counts as having
 Z = 1.28            # the confidence of the lower bound on "in x% of the archetype's decks" (90%, one-sided)
 
 SCHEMA = """
@@ -82,6 +91,7 @@ CREATE TABLE IF NOT EXISTS sightings(
 CREATE INDEX IF NOT EXISTS sightings_card ON sightings(oracle_id);
 CREATE TABLE IF NOT EXISTS unknown_names(
     list INTEGER NOT NULL, name TEXT NOT NULL, PRIMARY KEY(list, name)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS withdrawn(key TEXT PRIMARY KEY, reason TEXT NOT NULL, date TEXT NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS scores(
     oracle_id TEXT NOT NULL, format TEXT NOT NULL, score REAL NOT NULL, breadth REAL NOT NULL, core REAL NOT NULL,
     event_share REAL, deck_share REAL, league_share REAL, archetypes INTEGER NOT NULL, best_archetype TEXT,
@@ -92,7 +102,8 @@ DROP VIEW IF EXISTS evidence;
 CREATE VIEW evidence AS
     SELECT c.name AS card, l.format, l.source, l.kind, l.event, l.date, l.archetype, l.placing, s.main, s.side,
            s.decks, s.percent, l.url, s.oracle_id
-    FROM sightings s JOIN lists l ON l.id = s.list JOIN cards c ON c.oracle_id = s.oracle_id;
+    FROM sightings s JOIN lists l ON l.id = s.list JOIN cards c ON c.oracle_id = s.oracle_id
+    WHERE l.key NOT IN (SELECT key FROM withdrawn);
 DROP VIEW IF EXISTS status;
 CREATE VIEW status AS
     SELECT c.oracle_id, c.name, g.format, x.score,
@@ -131,9 +142,11 @@ NOT_CARD_SETS = {"token", "memorabilia", "minigame"}
 
 
 def is_card(card):
-    """Tokens, art cards, planes, schemes, dungeons and the like are in Scryfall's file and are not cards of a deck."""
+    """Tokens, art cards, planes, schemes, dungeons and the like are in Scryfall's file and are not cards of a deck; nor is
+    what two cards meld into, which is their backs (CR 713)."""
     types = card.get("type_line") or " // ".join(face.get("type_line", "") for face in card.get("card_faces", []))
-    return not (card["layout"] in NOT_CARD_LAYOUTS or card.get("set_type") in NOT_CARD_SETS
+    melded = any(part["component"] == "meld_result" and part["name"] == card["name"] for part in card.get("all_parts", []))
+    return not (melded or card["layout"] in NOT_CARD_LAYOUTS or card.get("set_type") in NOT_CARD_SETS
                 or re.match(r"(Card|Token|Emblem|Dungeon|Stickers|Plane|Phenomenon|Scheme|Vanguard|"
                             r"Ongoing Scheme|Hero|Boss)\b", types))
 
@@ -239,7 +252,8 @@ def refresh_cards(db, args):
     rows, legal, left_out = {}, [], collections.Counter()
     for card in objects:
         if not is_card(card):
-            left_out[card["layout"] if card["layout"] in NOT_CARD_LAYOUTS else card.get("set_type")] += 1
+            left_out["melded" if card["layout"] == "meld" else card["layout"] if card["layout"] in NOT_CARD_LAYOUTS
+                     else card.get("set_type")] += 1
             continue
         oracle = card.get("oracle_id") or card["card_faces"][0]["oracle_id"]
         faces = [face["name"] for face in card.get("card_faces", [])] or [card["name"]]
@@ -329,22 +343,16 @@ class Names:
 
 
 def store(db, names, entry):
-    """One list and its cards, in place of what an earlier read of the same list stored. False for a list that is
-    none: a post's standings read like a decklist, but their names are not cards."""
+    """Adds one list and its cards. False, and nothing stored, for a list the database has already (nothing in it is
+    ever changed) and for one that is none: a post's standings read like a decklist, but their names are not cards."""
+    if db.execute("SELECT 1 FROM lists WHERE key = ?", (entry["key"],)).fetchone():
+        return False
     if sum(names.find(card["name"]) is not None for card in entry["cards"]) < len(entry["cards"]) / 2:
-        db.execute("DELETE FROM sightings WHERE list IN (SELECT id FROM lists WHERE key = ?)", (entry["key"],))
-        db.execute("DELETE FROM unknown_names WHERE list IN (SELECT id FROM lists WHERE key = ?)", (entry["key"],))
-        db.execute("DELETE FROM lists WHERE key = ?", (entry["key"],))
         return False
     fields = ("key", "url", "source", "kind", "format", "event", "event_url", "date", "archetype", "placing", "players",
               "rules", "decks", "of")
-    values = [entry[field] for field in fields]
-    db.execute(f"INSERT INTO lists({','.join(fields)}) VALUES ({','.join('?' * len(fields))}) "
-               "ON CONFLICT(key) DO UPDATE SET "
-               + ", ".join(f"{field} = excluded.{field}" for field in fields[1:]), values)
-    number = db.execute("SELECT id FROM lists WHERE key = ?", (entry["key"],)).fetchone()[0]
-    db.execute("DELETE FROM sightings WHERE list = ?", (number,))
-    db.execute("DELETE FROM unknown_names WHERE list = ?", (number,))
+    number = db.execute(f"INSERT INTO lists({','.join(fields)}) VALUES ({','.join('?' * len(fields))})",
+                        [entry[field] for field in fields]).lastrowid
     rows = {}
     for card in entry["cards"]:
         oracle = names.find(card["name"])
@@ -383,11 +391,144 @@ def fetch(db, args):
                 print(f"{name}: stopped: {error}", file=sys.stderr)
                 failed = True
                 break
-            print(f"{name} {format_}: {count} lists", flush=True)
+            print(f"{name} {format_}: {count} new lists", flush=True)
     unknown = db.execute("SELECT name, COUNT(*) FROM unknown_names GROUP BY name ORDER BY 2 DESC, 1").fetchall()
     for name, count in unknown[:40]:
         print(f"unknown card: {name} ({count} lists)", file=sys.stderr)
     return 1 if failed else 0
+
+
+# What `add` takes: the kind of each list, and what it does to the scores.
+KINDS = {
+    "tournament": "a deck of an event; an event with eight or more of its decks here counts for breadth",
+    "league": "a deck of an online league, for breadth by the week",
+    "metagame": "a page summing up an archetype: `decks`, `of`, and a percent for each card",
+    "casual": "a deck somebody plays or recommends",
+    "budget": "a deck built to be cheap",
+    "mention": "cards an article or a player names for the format, with no deck: they count as seen",
+}
+
+
+def deck_text(text):
+    """The cards of a decklist as sites export it: "4 Lightning Bolt" lines, the sideboard after a line that says so or
+    each of its lines after "SB:"."""
+    pairs, side = [], False
+    for line in filter(None, (line.strip() for line in text.splitlines())):
+        match = re.match(r"^(SB:\s*)?(\d+)\s*x?\s+(.+)$", line)
+        if match:
+            pairs.append((match.group(3), int(match.group(2)), side or bool(match.group(1))))
+        elif re.match(r"(?i)side ?board\b", line):
+            side = True
+        elif not re.match(r"(?i)(main ?deck|deck|commander|companion)\b[^a-z]*$", line):
+            raise ValueError(f"neither a card with its count nor a heading: {line!r}")
+    return sources.deck_cards(pairs)
+
+
+def entry_of(names, given):
+    """The list one entry of an `add` file describes; ValueError says what is wrong with it."""
+    allowed = {"format", "kind", "source", "url", "date", "event", "archetype", "placing", "players", "rules", "decks",
+               "of", "cards", "note"}
+    if set(given) - allowed:
+        raise ValueError(f"unknown fields {sorted(set(given) - allowed)}; it takes {sorted(allowed)}")
+    for field in ("format", "kind", "source", "url", "date", "cards"):
+        if not given.get(field):
+            raise ValueError(f"no `{field}`")
+    if given["format"] not in FORMATS or given["kind"] not in KINDS:
+        raise ValueError(f"format is one of {', '.join(FORMATS)}; kind one of {', '.join(KINDS)}")
+    if not re.match(r"https?://", given["url"]):
+        raise ValueError("`url` is where it can be read again")
+    if datetime.date.fromisoformat(given["date"]) > datetime.date.today():
+        raise ValueError("`date` is when it was played or published, and is in the future")
+    summed = given["kind"] == "metagame"
+    if summed != bool(given.get("decks")) or summed != bool(given.get("of")):
+        raise ValueError("a metagame page, and nothing else, has `decks` (that it sums up) and `of` (all it counted)")
+    if summed and not (given.get("archetype") and 0 < given["decks"] <= given["of"]):
+        raise ValueError("a metagame page has an `archetype`, and `decks` is no more than `of`")
+    if given["kind"] in ("casual", "budget") and not given.get("archetype"):
+        raise ValueError(f"a {given['kind']} deck has an `archetype`: decks of one name are counted together")
+    cards = given["cards"]
+    if isinstance(cards, str):
+        cards = deck_text(cards)
+    cards = [{"name": card} if isinstance(card, str) else dict(card) for card in cards]
+    for card in cards:
+        if set(card) - {"name", "main", "side", "percent", "decks"} or not card.get("name"):
+            raise ValueError(f"a card is its name, main, side and, on a metagame page, percent: {card}")
+        if summed and not 0 < card.get("percent", 0) <= 100:
+            raise ValueError(f"{card['name']}: no percent of the archetype's decks")
+        card.setdefault("main", 0 if card.get("side") else 1)
+        card.setdefault("side", 0)
+        if summed:
+            card["decks"] = round(given["decks"] * card["percent"] / 100)
+    unknown = [card["name"] for card in cards if names.find(card["name"]) is None]
+    if unknown:
+        raise ValueError(f"no such card: {', '.join(unknown)}")
+    known = json.dumps([{k: v for k, v in given.items() if k not in ("cards", "note")},
+                        sorted((names.find(c["name"]), c["main"], c["side"], c.get("percent")) for c in cards)],
+                       sort_keys=True)
+    fields = {k: v for k, v in given.items() if k != "note"}
+    return sources.a_list(**{**fields, "cards": cards, "event_url": given["url"],
+                             "key": "added/" + hashlib.sha1(known.encode()).hexdigest()[:16]})
+
+
+def add(db, args):
+    """Stores what was found by hand: all the entries of a file, or none if one of them is wrong."""
+    text = sys.stdin.read() if args.file == "-" else open(args.file, encoding="utf-8").read()
+    try:
+        given = json.loads(text)
+        given = given if isinstance(given, list) else [given]
+    except json.JSONDecodeError:
+        given = [json.loads(line) for line in text.splitlines() if line.strip()]
+    names, entries, wrong = Names(db), [], 0
+    for number, one in enumerate(given, 1):
+        if "withdrawn" in one:  # a line `withdraw` wrote
+            entries.append(one)
+            continue
+        try:
+            entries.append(entry_of(names, one))
+        except (ValueError, TypeError) as error:
+            print(f"entry {number} ({one.get('url')}): {error}", file=sys.stderr)
+            wrong += 1
+    if wrong:
+        db.commit()  # the names Scryfall was asked for
+        print(f"nothing added: {wrong} of {len(given)} entries are wrong", file=sys.stderr)
+        return 1
+    new, lines = 0, []
+    with db:
+        for one, entry in zip(given, entries):
+            if "withdrawn" in one:
+                done = db.execute("INSERT OR IGNORE INTO withdrawn VALUES (?,?,?)",
+                                  (one["withdrawn"], one["reason"], one["date"])).rowcount
+            else:
+                done = store(db, names, entry)
+                if done:
+                    print(f"{entry['key']}  {entry['format']} {entry['kind']}: {entry['archetype'] or entry['event'] or ''}"
+                          f" ({len(entry['cards'])} cards)")
+            if done:
+                new += 1
+                lines.append(json.dumps(one, ensure_ascii=False))
+        log(lines)
+    print(f"{new} added, {len(given) - new} there already; `score` counts them")
+    return 0
+
+
+def log(lines):
+    """Writes what was added to added.jsonl, but for the lines it has (it is itself being added to a new database)."""
+    held = set()
+    if os.path.isfile(ADDED):
+        with open(ADDED, encoding="utf-8") as f:
+            held = set(f.read().splitlines())
+    with open(ADDED, "a", encoding="utf-8", newline="\n") as f:
+        f.writelines(line + "\n" for line in lines if line not in held)
+
+
+def withdraw(db, args):
+    if not db.execute("SELECT 1 FROM lists WHERE key = ?", (args.key,)).fetchone():
+        sys.exit(f"no list {args.key!r} (the view `evidence` has the url of each, the table `lists` its key)")
+    today = datetime.date.today().isoformat()
+    with db:
+        if db.execute("INSERT OR IGNORE INTO withdrawn VALUES (?,?,?)", (args.key, args.reason, today)).rowcount:
+            log([json.dumps({"withdrawn": args.key, "reason": args.reason, "date": today}, ensure_ascii=False)])
+    print(f"{args.key} is kept and no longer counted; `score` applies it")
 
 
 # ---- Scores --------------------------------------------------------------------------------------------------------
@@ -460,20 +601,23 @@ def score_format(db, format_, half_life=HALF_LIFE):
                   Commander has no events, so eight decks are drawn from all of EDHREC's.
         core      how much a real deck needs it: over the archetypes, the highest (lower bound of the share of its decks
                   that play the card) x (archetype's share of the format / (that share + 0.5%)). A commander is
-                  Commander's archetype.
+                  Commander's archetype. An archetype known only from decks added by hand counts as 0.25% of its format.
         score     100 x (1 - (1 - breadth) x (1 - 0.6 x core))
     """
-    lists = {row[0]: dict(zip(("kind", "date", "event", "url", "source", "archetype", "decks", "of"), row[1:]))
-             for row in db.execute("SELECT id, kind, date, COALESCE(event_url, url), url, source, archetype, decks, of "
-                                   "FROM lists WHERE format = ?", (format_,))}
+    lists = {row[0]: dict(zip(("kind", "date", "event", "url", "source", "archetype", "decks", "of", "key"), row[1:]))
+             for row in db.execute("SELECT id, kind, date, COALESCE(event_url, url), url, source, archetype, decks, of, "
+                                   "key FROM lists WHERE format = ? AND key NOT IN (SELECT key FROM withdrawn)",
+                                   (format_,))}
     if not lists:
         return []
-    # A site's aggregates are a picture of one day, so only its newest counts.
+    # A site's aggregates are a picture of one day, so only its newest counts; of pages added by hand, one by one, the
+    # newest of each archetype.
     latest = collections.defaultdict(str)
+    picture = lambda row: (row["source"], row["archetype"] if row["key"].startswith("added/") else None)
     for row in lists.values():
         if row["decks"]:
-            latest[row["source"]] = max(latest[row["source"]], row["date"])
-    lists = {number: row for number, row in lists.items() if not row["decks"] or row["date"] == latest[row["source"]]}
+            latest[picture(row)] = max(latest[picture(row)], row["date"])
+    lists = {number: row for number, row in lists.items() if not row["decks"] or row["date"] == latest[picture(row)]}
     legal = {row[0] for row in db.execute(
         "SELECT g.oracle_id FROM legalities g JOIN cards c USING(oracle_id) WHERE g.format = ? AND g.legality IN "
         "('legal', 'restricted') AND c.type_line NOT LIKE 'Basic %'", (format_,))}
@@ -520,6 +664,8 @@ def score_format(db, format_, half_life=HALF_LIFE):
     archetypes = []
     for kind in ("metagame", "commander", "budget"):
         for number, row in kinds[kind].items():
+            if not row["decks"]:
+                continue  # a single deck, below
             archetypes.append((row["archetype"] + (" (budget)" if kind == "budget" else ""), row["decks"],
                                row["decks"] / row["of"],
                                {card: value[3] / 100 for card, value in seen[number].items()}))
@@ -532,6 +678,14 @@ def score_format(db, format_, half_life=HALF_LIFE):
             playing = collections.Counter(card for number in members for card in seen[number])
             archetypes.append((name, len(members), len(members) / len(kinds["tournament"]),
                                {card: count / len(members) for card, count in playing.items()}))
+    found = collections.defaultdict(list)
+    for number, row in lists.items():
+        if row["archetype"] and not row["decks"] and row["key"].startswith("added/") and row["kind"] != "mention":
+            found[row["archetype"] + (" (budget)" if row["kind"] == "budget" else "")].append(number)
+    for name, members in found.items():
+        playing = collections.Counter(card for number in members for card in seen.get(number, ()))
+        archetypes.append((name, len(members), FOUND_META,
+                           {card: count / len(members) for card, count in playing.items()}))
     archetypes.sort(key=lambda a: (a[0], a[1]))
     # Cards Realm's pages leave out a card here and there (Tolarian Academy) and the rarest of an archetype's: for
     # those, the share is counted in the decks read that are most like the archetype.
@@ -581,8 +735,7 @@ def score(db, args):
         db.execute("INSERT OR REPLACE INTO meta VALUES ('half-life', ?)", (str(args.half_life),))
 
 
-# The proposed categories, first match wins (docs/formats/coverage/README.md). `categories` counts them; the exports
-# leave them out.
+# First match wins (docs/formats/coverage/README.md). Never stored: worked out from the scores wherever they are shown.
 CATEGORIES = ("Format Staple", "Archetype Staple", "Playable", "Niche", "Fringe")
 
 
@@ -624,27 +777,72 @@ DETAIL = ("score", "breadth", "core", "event_share", "deck_share", "league_share
           "last_seen")
 
 
+def categorized(db):
+    """{(oracle id, format): its category}."""
+    cursor = db.execute("SELECT * FROM scores")
+    columns = [column[0] for column in cursor.description]
+    rows = (dict(zip(columns, row)) for row in cursor)
+    return {(row["oracle_id"], row["format"]): category(row) for row in rows}
+
+
 def tables(db):
-    """The header and rows of the two exports: every card, the most critical first, and every score with its parts."""
-    values = collections.defaultdict(dict)
+    """The header and rows of the exports: every card, the most critical first; every score with its parts; and each
+    format as a whole."""
+    values, kinds = collections.defaultdict(dict), categorized(db)
     for card, format_, value in db.execute("SELECT oracle_id, format, score FROM scores"):
         values[card][format_] = value
     rows = []
     for oracle, name, implemented in db.execute("SELECT oracle_id, name, implemented FROM cards"):
         mine = values.get(oracle, {})
         order = (-max(mine.values(), default=0), -sum(mine.values()), name, oracle)
-        rows.append((order, [name, *(mine.get(format_) for format_ in FORMATS), bool(implemented)]))
+        rows.append((order, [name, *(mine.get(format_) for format_ in FORMATS), bool(implemented),
+                             *(kinds.get((oracle, format_)) for format_ in FORMATS)]))
     rows.sort(key=lambda row: row[0])
-    main = (["Card", *FORMATS.values(), "Implemented"], [row for _, row in rows])
+    main = (["Card", *FORMATS.values(), "Implemented", *(f"{name} category" for name in FORMATS.values())],
+            [row for _, row in rows])
     order = "CASE s.format " + " ".join(f"WHEN '{f}' THEN {i}" for i, f in enumerate(FORMATS)) + " END"
-    detail = [[row[0], FORMATS[row[1]], bool(row[2]), *row[3:]] for row in db.execute(
-        f"SELECT c.name, s.format, c.implemented, {', '.join('s.' + column for column in DETAIL)} FROM scores s "
-        f"JOIN cards c USING(oracle_id) ORDER BY {order}, s.score DESC, c.name, c.oracle_id")]
-    return main, (["Card", "Format", "Implemented", *(c.replace("_", " ").capitalize() for c in DETAIL)], detail)
+    detail = [[row[1], FORMATS[row[2]], bool(row[3]), kinds[row[0], row[2]], *row[4:]] for row in db.execute(
+        f"SELECT s.oracle_id, c.name, s.format, c.implemented, {', '.join('s.' + column for column in DETAIL)} "
+        f"FROM scores s JOIN cards c USING(oracle_id) ORDER BY {order}, s.score DESC, c.name, c.oracle_id")]
+    return (main, (["Card", "Format", "Implemented", "Category", *(c.replace("_", " ").capitalize() for c in DETAIL)],
+                   detail), totals(db, kinds))
+
+
+def totals(db, kinds):
+    """A row for each format: how much is implemented of every card legal in it, of the cards seen played, of those that
+    score 50 or more, and of each category."""
+    header = ["Format"]
+    for group in ("Legal cards", "Played cards", "Score 50+", *CATEGORIES):
+        header += [group, f"{group} implemented", f"{group} %"]
+    rows = []
+    for format_, title in FORMATS.items():
+        counts = [db.execute("SELECT COUNT(*), COALESCE(SUM(implemented), 0) FROM legalities JOIN cards USING(oracle_id) "
+                             "WHERE format = ? AND legality IN ('legal', 'restricted')", (format_,)).fetchone()]
+        played = db.execute("SELECT oracle_id, score, implemented FROM scores JOIN cards USING(oracle_id) "
+                            "WHERE format = ?", (format_,)).fetchall()
+        groups = [played, [row for row in played if row[1] >= 50]]
+        groups += [[row for row in played if kinds[row[0], format_] == name] for name in CATEGORIES]
+        counts += [(len(rows_), sum(row[2] for row in rows_)) for rows_ in groups]
+        row = [title]
+        for all_, have in counts:
+            row += [all_, have, round(100 * have / all_, 1) if all_ else None]
+        rows.append(row)
+    return header, rows
+
+
+def summary(db, args):
+    """The coverage of each format, as the Markdown table the README and the release show."""
+    header, rows = totals(db, categorized(db))
+    groups = header[1::3]
+    print("| Format | " + " | ".join("All legal cards" if group == "Legal cards" else group for group in groups) + " |")
+    print("|---" * (len(groups) + 1) + "|")
+    for row in rows:
+        cells = [f"{row[i + 1]:,} of {row[i]:,} ({row[i + 2]:.1f}%)" if row[i] else "-" for i in range(1, len(row), 3)]
+        print(f"| {row[0]} | " + " | ".join(cells) + " |")
 
 
 def export(db, args):
-    sheets = dict(zip(("coverage", "coverage-detail"), tables(db)))
+    sheets = dict(zip(("coverage", "coverage-detail", "coverage-summary"), tables(db)))
     for name, (header, rows) in sheets.items():
         with open(os.path.join(OUT, name + ".csv"), "w", encoding="utf-8", newline="") as f:
             writer = csv.writer(f, lineterminator="\n")
@@ -659,9 +857,13 @@ def export(db, args):
         print("coverage.xlsx not written: it needs openpyxl (python -m venv, then pip install openpyxl in it)")
         return
     book = openpyxl.Workbook(write_only=True)
-    for title, (header, rows), widths in (("Coverage", sheets["coverage"], {"Card": 42}),
+    for title, (header, rows), widths in (("Coverage", sheets["coverage"],
+                                           {"Card": 42, **{f"{name} category": 19 for name in FORMATS.values()}}),
+                                          ("Summary", sheets["coverage-summary"],
+                                           {name: 12 + len(name) // 2 for name in sheets["coverage-summary"][0]}),
                                           ("Detail", sheets["coverage-detail"],
-                                           {"Card": 42, "Best archetype": 32, "Kinds": 30, "Best archetype percent": 24,
+                                           {"Card": 42, "Category": 17, "Best archetype": 32, "Kinds": 30,
+                                            "Best archetype percent": 24,
                                             "Best archetype decks": 22, "Best archetype meta": 21})):
         sheet = book.create_sheet(title)
         sheet.freeze_panes = "B2"
@@ -745,16 +947,24 @@ def main():
     command.add_argument("--source", choices=sorted(sources.SOURCES), help="only this source")
     command.add_argument("--days", type=int, default=45, help="how far back events are read")
     command.add_argument("--cached", action="store_true", help="read only what is kept, ask no site")
+    command = commands.add_parser("add", help="store lists found by hand (docs/formats/coverage/README.md)",
+                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog="kinds:\n" + "\n".join(
+                                      f"  {kind:11} {text}" for kind, text in KINDS.items()))
+    command.add_argument("file", help="a JSON object, a list of them, or one a line; - for standard input")
+    command = commands.add_parser("withdraw", help="leave a wrong list out of the scores; it is kept")
+    command.add_argument("key")
+    command.add_argument("--reason", required=True)
     command = commands.add_parser("score", help="recompute every score from the sightings")
     command.add_argument("--half-life", type=float, default=HALF_LIFE,
                          help="days in which an event's weight halves; 0 for none")
-    commands.add_parser("export", help="write coverage.csv, coverage-detail.csv and coverage.xlsx")
+    commands.add_parser("summary", help="how much of each format is implemented")
+    commands.add_parser("export", help="write the coverage*.csv files and coverage.xlsx")
     command = commands.add_parser("missing", help="the highest-scoring cards that are not implemented")
     command.add_argument("format", choices=FORMATS)
     command.add_argument("-n", type=int, default=40)
     command = commands.add_parser("why", help="a card's value, or the reason for its blank, in each format")
     command.add_argument("name")
-    command = commands.add_parser("categories", help="count the proposed categories")
+    command = commands.add_parser("categories", help="count each category and show examples")
     command.add_argument("formats", nargs="*", metavar="format")
     command.add_argument("--examples", type=int, default=4)
     commands.add_parser("check", help="check the database against its sources")
@@ -763,7 +973,8 @@ def main():
         if format_ not in FORMATS:
             parser.error(f"no format {format_!r}: {', '.join(FORMATS)}")
     sources.cached = getattr(args, "cached", False)
-    run = {"cards": refresh_cards, "fetch": fetch, "score": score, "export": export, "missing": missing, "why": why,
+    run = {"cards": refresh_cards, "fetch": fetch, "add": add, "withdraw": withdraw,
+           "score": score, "summary": summary, "export": export, "missing": missing, "why": why,
            "categories": categories, "check": check}[args.command]
     sys.exit(run(database(), args) or 0)
 
