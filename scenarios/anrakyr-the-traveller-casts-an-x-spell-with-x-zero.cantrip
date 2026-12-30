@@ -1,0 +1,31 @@
+# Chalice of the Void costs {X}{X}: cast this way X can only be 0 (CR 107.3b, the ruling), so it costs no life and enters with no
+# charge counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Anrakyr the Traveller
+Chalice of the Void
+Island x3
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Anrakyr the Traveller.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Anrakyr the Traveller > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Chalice of the Void)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Chalice of the Void.Counters.Charge = (absent)

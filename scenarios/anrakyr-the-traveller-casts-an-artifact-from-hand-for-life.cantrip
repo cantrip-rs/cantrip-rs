@@ -1,0 +1,37 @@
+# Attacking, Bot1 may cast an artifact spell for life equal to its mana value: Juggernaut for 4, with no mana. Grizzly Bears is no
+# artifact and can't be chosen, nor can two cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Anrakyr the Traveller
+Juggernaut
+Grizzly Bears
+Sol Ring
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Anrakyr the Traveller.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Anrakyr the Traveller > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Juggernaut; Sol Ring)
+Bot1.Choose(Juggernaut)
+? Stack = Juggernaut
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Anrakyr the Traveller; Juggernaut
+Bot1.Life = 16
