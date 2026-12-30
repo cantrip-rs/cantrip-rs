@@ -1,15 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{attach, damage_target, library, targets};
+use cantrip_mechanics::{attach, damage_target, library, targets, tokens};
 use cantrip_oracle as oracle;
-
-/// The 1/1 white Kor Warrior creature token.
-static KOR_WARRIOR: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    ..token!(Kor Warrior)
-};
 
 /// −2: "Look at the top six cards of your library. You may reveal a Warrior or Equipment card from among them and put it into your
 /// hand. Put the rest on the bottom of your library in a random order." (CR 401.4, 701.20a): the two types are read through the
@@ -33,7 +24,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
             loyalty(1),
-            |g, item| attach::create_a_token_and_may_equip_it(g, item, &KOR_WARRIOR),
+            |g, item| attach::create_a_token_and_may_equip_it(g, item, &tokens::KOR_WARRIOR),
             "+1: Create a 1/1 white Kor Warrior creature token. You may attach an Equipment you control to it.",
         ),
         ability(
@@ -51,4 +42,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::NAHIRI_HEIR_OF_THE_ANCIENTS
 };
 
-pub static EXTRA: &[&CardDef] = &[&KOR_WARRIOR];
+pub static EXTRA: &[&CardDef] = &[&tokens::KOR_WARRIOR];
