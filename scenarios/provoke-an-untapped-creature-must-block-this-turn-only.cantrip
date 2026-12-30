@@ -1,0 +1,47 @@
+# Provoke needs a creature Bot1 doesn't control. Bot2's Grizzly Bears was untapped already; it still has to block this turn. On
+# turn 5 Bot2 may leave Memnite unblocked. Bot1 draws a card on turn 3: 4 with the turn's draw, minus Provoke, plus one = 4.
+
+[Bot1 Deck]
+Gleemox x2
+Memnite x2
+Provoke
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+! Bot1.Hand.Provoke.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Provoke.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Memnite; Provoke
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Turn = 5

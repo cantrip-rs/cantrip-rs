@@ -1,0 +1,6 @@
+{
+  "name": "Provoke",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Untap target creature you don't control. That creature blocks this turn if able.\nDraw a card."
+}
