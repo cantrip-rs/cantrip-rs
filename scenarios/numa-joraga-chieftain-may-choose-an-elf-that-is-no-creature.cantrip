@@ -1,0 +1,46 @@
+# The text says "target Elves", not "Elf creatures": Prowess of the Fair, a Kindred Enchantment and an Elf, gets the +1/+1
+# counter.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Numa, Joraga Chieftain
+Black Lotus
+Prowess of the Fair
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Numa, Joraga Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Prowess of the Fair.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.PayCost(X: 1)
+Bot1.Divide(Prowess of the Fair: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Prowess of the Fair.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Numa, Joraga Chieftain.Power = 2
