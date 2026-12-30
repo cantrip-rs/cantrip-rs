@@ -5358,7 +5358,9 @@ pub struct CardDef {
     /// `ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])`. A card in the command zone is controlled by no one, so
     /// the "you" its change reads (`Query::controller` of its source) is its owner (CR 108.4a, 109.5). Never asked for the
     /// spell it is on as that spell is cast: the card is on the stack by the time its total cost is determined (CR 601.2a,
-    /// 601.2f). Only the battlefield and the command zone (an emblem's are the command zone's whatever this says, CR 113.6p).
+    /// 601.2f). "As long as [this] is on the stack, spells that target it cost {2} more to cast" (Kaervek's Torch) is the stack
+    /// alone, where a spell and each copy of it has it. Only the battlefield, the command zone and the stack (an emblem's are
+    /// the command zone's whatever this says, CR 113.6p).
     /// The words are held to the declaration (`cantrip-cards/tests/functioning_zones_match_text.rs`).
     pub cost_changes_function_in: ZoneKinds,
     /// A spell's own cost changes (CR 601.2f): "this spell costs {1} less to cast for each ..." (affinity, Embercleave).
@@ -6781,6 +6783,9 @@ pub struct CardTable {
     /// Which cards have cost changes or cost additions that function in the command zone (`CardDef::cost_changes_function_in`,
     /// CR 113.6b: eminence): the command zone is looked at for their sources, as the board is for `cost_changes`'.
     pub command_cost_changes: Vec<bool>,
+    /// Which cards have cost changes that function while they are spells on the stack (`CardDef::cost_changes_function_in`,
+    /// CR 113.6b: Kaervek's Torch): the spells there are looked at for their sources too.
+    pub stack_cost_changes: Vec<bool>,
     /// Which cards give spells convoke, delve, improvise or assist (`CardDef::grants_pay_with`): their sources are found on the board.
     pub pay_with_grants: Vec<bool>,
     /// Which cards forbid activating abilities (CR 602.5): their sources are found on the board, as cost changes' are.
@@ -7660,13 +7665,13 @@ impl CardTable {
             cards.iter().map(|c| c.abilities.iter().any(|a| matches!(a, AbilityDef::Activated(d) if d.from == ZoneKind::Hand && d.is_mana_ability()))).collect();
         let any_cast_limit = cards.iter().any(|c| c.cast_limit > 0);
         // Where a card's cost changes function (`CardDef::cost_changes_function_in`): the zones the engine looks for their
-        // sources in, the battlefield and the command zone (CR 113.6b: eminence); one said to function anywhere else would
-        // never be asked, so none is made.
+        // sources in, the battlefield, the command zone (CR 113.6b: eminence) and the stack (Kaervek's Torch); one said to
+        // function anywhere else would never be asked, so none is made.
         let changes_costs = |c: &CardDef| !c.cost_changes.is_empty() || !c.cost_additions.is_empty() || !c.cost_options.is_empty();
-        let cost_zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Command]);
+        let cost_zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Command, ZoneKind::Stack]);
         for c in cards.iter() {
             let zones = c.cost_changes_function_in;
-            assert!(zones.0 != 0 && zones.0 & !cost_zones.0 == 0, "{}: cost changes function on the battlefield or in the command zone", c.name);
+            assert!(zones.0 != 0 && zones.0 & !cost_zones.0 == 0, "{}: cost changes function on the battlefield, in the command zone or on the stack", c.name);
             assert!(
                 zones == crate::ability::ON_THE_BATTLEFIELD || changes_costs(c),
                 "{}: it says where cost changes function, and has none",
@@ -7677,6 +7682,8 @@ impl CardTable {
             cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Battlefield)).collect();
         let command_cost_changes: Vec<bool> =
             cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Command)).collect();
+        let stack_cost_changes: Vec<bool> =
+            cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Stack)).collect();
         let pay_with_grants: Vec<bool> = cards.iter().map(|c| !c.grants_pay_with.is_empty()).collect();
         let activation_rules: Vec<bool> = cards.iter().map(|c| !c.activation_rules.is_empty()).collect();
         let trigger_rules: Vec<bool> = cards.iter().map(|c| !c.trigger_rules.is_empty() || !c.additional_triggers.is_empty()).collect();
@@ -7867,6 +7874,7 @@ impl CardTable {
             ability_grants,
             cost_changes,
             command_cost_changes,
+            stack_cost_changes,
             pay_with_grants,
             activation_rules,
             trigger_rules,

@@ -626,6 +626,8 @@ mod command_zone_tests;
 #[cfg(test)]
 mod command_zone_cost_tests;
 #[cfg(test)]
+mod stack_cost_tests;
+#[cfg(test)]
 mod way_cost_change_tests;
 mod validate;
 
