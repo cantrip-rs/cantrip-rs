@@ -1,0 +1,11 @@
+{
+  "name": "Bloodcrusher of Khorne",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Demon Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nDevastating Charge — Other creatures you control have trample.",
+  "keywords": [
+    "Trample"
+  ]
+}
