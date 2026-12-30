@@ -1,0 +1,40 @@
+# Elven Palisade targets an attacking creature. On turn 3 Memnite is not attacking yet, so aiming the ability at it is refused. Memnite then attacks
+# unshrunk and deals 1 (Bot2 to 19), and no Forest is sacrificed.
+
+[Bot1 Deck]
+Forest
+Memnite
+Elven Palisade
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Elven Palisade.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Elven Palisade.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 0

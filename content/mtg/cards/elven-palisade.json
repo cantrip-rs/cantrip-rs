@@ -1,0 +1,6 @@
+{
+  "name": "Elven Palisade",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice a Forest: Target attacking creature gets -3/-0 until end of turn."
+}
