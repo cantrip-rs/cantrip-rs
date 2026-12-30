@@ -2,8 +2,9 @@
 //! enters (CR 400.7a-b, 603.6a): an ability a permanent gives such spells, whatever they are cast for (`CardDef::spell_gains`),
 //! one the way it is cast by gives it (`GrantedWay::gains`), and one a resolved spell or ability gives those a player casts later in
 //! the turn (`CardDef::lasting_spell_gains`, CR 611.2f). One mechanism, an effect on the spell (`ops::carry_effects`),
-//! which layer 6 orders with every other (CR 613.7). Over test cards: an enters trigger given so, which no landed card
-//! gives (Ashling, the Limitless's evoke, Zinnia, Valley's Voice's offspring).
+//! which layer 6 orders with every other (CR 613.7). Over test cards: an enters trigger given so (Ashling, the Limitless's
+//! evoke), and one with an optional cost to pay as the spell is cast (`paid_as_it_is_cast_for_its_permanent`: the offspring
+//! Zinnia, Valley's Voice gives).
 
 use crate::{Cx, Game, Setup, ops, resolve};
 use cantrip_api::*;
@@ -178,11 +179,42 @@ const IMPROVISE: u8 = 0;
 static COSTLY: CardDef = CardDef { name: "Spell Gains Test Costly", cost: mana("{2}"), has_cost: true, text: "", ways: &[], ..ELEMENTAL };
 static RELIC: CardDef = CardDef { name: "Spell Gains Test Relic", types: TypeSet::of(&[CardType::Artifact, CardType::Creature]), text: "", ways: &[], ..ELEMENTAL };
 
+/// "Creature spells you cast gain 'You may pay an additional {1} as you cast this spell. If you do, when it enters, you gain 1
+/// life' as you cast them" (the shape of offspring, CR 702.175a).
+static OFFERER: CardDef = CardDef {
+    name: "Spell Gains Test Offerer",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    spell_gains: &[SpellGain { gains: |q, _, spell, _| q.chars(spell).is(CardType::Creature), ability: 0 }],
+    labels: &["Without it", "Pay {1}"],
+    delayed: &[paid_as_it_is_cast_for_its_permanent(
+        OptionalCost::new(Cost::mana(mana("{1}"))),
+        when(EventMask::ZONE_CHANGE, this_enters),
+        gain_one,
+        "When this permanent enters, if you paid its additional cost, you gain 1 life.",
+    )],
+    ..CardDef::BLANK
+};
+
+/// A creature with an ability of its own that offers an additional {1} and triggers as it is cast, for 10 life (the shape of
+/// casualty, CR 702.153a).
+static CASTER: CardDef = CardDef {
+    name: "Spell Gains Test Caster",
+    labels: &["Without it", "Pay {1}"],
+    abilities: &[paid_as_it_is_cast(OptionalCost::new(Cost::mana(mana("{1}"))), gain_ten, "When you cast this spell, if you paid, you gain 10 life.")],
+    text: "",
+    ways: &[],
+    ..ELEMENTAL
+};
+fn gain_ten(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.gain_life(item.controller, 10);
+    Ok(())
+}
+
 static FILLER: CardDef = CardDef { name: "Spell Gains Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &WAY_GIVER, &GIFT, &SELF_GIVER, &ELEMENTAL, &ADVENTURER, &ADVENTURE, &GOBLIN, &STRIPPER, &TAX, &WARDEN, &PAYER, &COSTLY, &RELIC])));
+        Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &WAY_GIVER, &GIFT, &SELF_GIVER, &ELEMENTAL, &ADVENTURER, &ADVENTURE, &GOBLIN, &STRIPPER, &TAX, &WARDEN, &PAYER, &COSTLY, &RELIC, &OFFERER, &CASTER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -634,4 +666,85 @@ fn the_next_spell_has_a_way_to_pay_given_by_a_resolved_effect() {
     // An effect that takes the spell's abilities takes improvise from it (CR 613.1f).
     cantrip_api::Game::add_effect(&mut cx(&mut g), spell, spell, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
     assert!(!paid_with(&mut g, spell).any());
+}
+
+/// Casts `card` with three {C} in the pool, answering each optional cost offered in turn by `pays`: the spell, and how many were
+/// offered.
+fn cast_paying(g: &mut Game, card: ObjectId, pays: &[bool]) -> (ObjectId, usize) {
+    g.state.add_mana(YOU, Mana::C, 3, ObjectId::NONE, None, ManaLasts::Step, false);
+    let option = casts(g, card).into_iter().find(plain).expect("the cast is offered");
+    let r = g.pending().cloned().expect("priority");
+    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+    let mut offered = 0;
+    loop {
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let answer = match &r.kind {
+            RequestKind::ChooseModes { additional_cost: true, .. } => {
+                offered += 1;
+                Answer::Modes(vec![u8::from(pays[offered - 1])])
+            }
+            RequestKind::PayCosts { options, .. } => {
+                let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("the pool pays");
+                Answer::Act(Action::of(pay))
+            }
+            _ => break,
+        };
+        g.answer(r.id, r.player, answer).expect("a legal answer");
+    }
+    (g.state.obj(card).became.expect("it was cast"), offered)
+}
+
+/// CR 702.175a, 607.2h: the permanent's enters trigger triggers once for each instance the spell had whose own cost was paid -
+/// neither, either or both of two - and not at all when none was.
+#[test]
+fn an_enters_trigger_with_a_cost_paid_as_the_spell_is_cast_is_for_its_own_payment() {
+    for (pays, gained) in [([false, false], 0), ([true, false], 1), ([false, true], 1), ([true, true], 2)] {
+        let mut g = game();
+        put(&mut g, &OFFERER, Zone::BATTLEFIELD);
+        put(&mut g, &OFFERER, Zone::BATTLEFIELD);
+        let card = put(&mut g, &GOBLIN, Zone::hand(YOU));
+        let before = life(&g);
+        let (_, offered) = cast_paying(&mut g, card, &pays);
+        assert_eq!(offered, 2);
+        assert_eq!(life(&g), before, "it is not for the cast");
+        settle(&mut g);
+        assert_eq!(life(&g), before + gained, "{pays:?}");
+    }
+}
+
+/// Beside an option of the spell's own that triggers on the cast (CR 702.153a), each is paid for itself, though the permanent has
+/// both abilities and the cast's trigger is over: the permanent's is announced first, whatever order the spell has them in.
+#[test]
+fn it_is_told_from_an_option_that_triggers_on_the_cast() {
+    for (pays, gained) in [([true, false], 1), ([false, true], 10), ([true, true], 11)] {
+        let mut g = game();
+        put(&mut g, &OFFERER, Zone::BATTLEFIELD);
+        let card = put(&mut g, &CASTER, Zone::hand(YOU));
+        let before = life(&g);
+        cast_paying(&mut g, card, &pays);
+        settle(&mut g);
+        assert_eq!(life(&g), before + gained, "{pays:?}");
+    }
+}
+
+/// The spell keeps what it gained and paid for once the giver has left (CR 610.5, 400.7a). One that has lost the ability as it
+/// enters has nothing to trigger (CR 603.6a), and a permanent that was never cast paid nothing (CR 607.2h).
+#[test]
+fn it_needs_the_ability_as_the_permanent_enters_and_not_its_giver() {
+    for (stripped, gained) in [(false, 1), (true, 0)] {
+        let mut g = game();
+        let giver = put(&mut g, &OFFERER, Zone::BATTLEFIELD);
+        let card = put(&mut g, &GOBLIN, Zone::hand(YOU));
+        let before = life(&g);
+        cast_paying(&mut g, card, &[true]);
+        meanwhile(&mut g, |cx| {
+            ops::move_to(cx, giver, Zone::graveyard(YOU));
+            if stripped {
+                put(cx.g, &STRIPPER, Zone::BATTLEFIELD);
+            }
+        });
+        settle(&mut g);
+        assert_eq!(life(&g), before + gained, "stripped {stripped}");
+    }
 }

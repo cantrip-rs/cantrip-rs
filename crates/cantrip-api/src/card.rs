@@ -2343,7 +2343,9 @@ pub struct TriggeredDef {
     /// paid" ability are kept as one, so each instance of the pair offers its own cost and triggers only on its own payment
     /// (CR 702.153b, 702.78b): the cost is announced as the spell is cast, after the printed one, and paid with its other
     /// costs; the ability triggers on the `SpellCast` whose `options` has the bit of its place among the spell's abilities
-    /// that have such a cost. The core owns the trigger: `listens` and `matches` are not used.
+    /// that have such a cost. The core owns that trigger: `matches` is not used. One that doesn't listen for the cast is linked to
+    /// an ability of the permanent the spell becomes ("if you do, when this creature enters", offspring, CR 702.175a): it triggers
+    /// on what it listens for and matches, if this instance's cost was paid for the spell that became its source.
     pub cast_option: Option<OptionalCost>,
 }
 
@@ -3868,6 +3870,12 @@ pub struct LastingRule {
 /// controls.
 pub type BlockerLimit = fn(&dyn Query, ObjectId, ObjectId) -> Option<usize>;
 
+/// A static ability that sets how few creatures may block an attacker (CR 509.1b), the counterpart of `BlockerLimit`: asked in the same
+/// way of each attacker, `Some(n)` saying it can't be blocked by fewer than `n` creatures. An attacker fewer than `n` creatures could
+/// block can't be blocked at all. "Can't be blocked unless all creatures defending player controls block it" (Tromokratis) names as many
+/// creatures as that player controls, those that can't block among them; a fixed number is a keyword (`Chars::minimum_blockers`).
+pub type BlockerMinimum = fn(&dyn Query, ObjectId, ObjectId) -> Option<usize>;
+
 /// A static ability that lets a creature block more than one attacker (CR 509.1a): asked, while the object that has it is on
 /// the battlefield with its abilities, of each creature that could block - the object as `source`, then the creature - and
 /// `Some` names how many more it can block. A creature's own "this creature can block any number of creatures" (Wall of
@@ -4404,6 +4412,18 @@ pub type UnredirectableRule = fn(&dyn Query, &Asker, ObjectId, Target, bool) -> 
 /// is a layer 6 static granting `Keyword::CantBeCountered`, as a spell's own "can't be countered" is).
 pub type UncounterableAbilityRule = fn(&dyn Query, &Asker, &StackItem) -> bool;
 
+/// An action a permanent lets any player take any time they have priority (CR 116.2c), whoever controls the permanent: "any
+/// player may pay {2} for that player to ignore this effect until end of turn" (Leonin Arbiter). A special action, paid for by
+/// the player who takes it and done at once with no stack (CR 116.1).
+#[derive(Clone, Copy)]
+pub struct AnyPlayerAction {
+    /// What is paid and done: the index of a `special_action` ability of the card's `delayed` list, whose controller, as its
+    /// effect is done, is the player taking it.
+    pub ability: u8,
+    /// Whether this player may take it now.
+    pub offered: fn(&dyn Query, &Asker, PlayerId) -> bool,
+}
+
 /// A static ability that says some unspent mana is not lost as steps and phases end (CR 106.4, 500.5): true for the mana
 /// of one type in a player's pool. "You don't lose unspent red mana as steps and phases end" (Electro, Assaulting Battery),
 /// "... green mana ..." (Omnath, Locus of Mana), "Players don't lose unspent mana ..." (Upwelling).
@@ -4516,6 +4536,10 @@ pub struct RollModifier {
 /// it would have them - `controller` its controller then, which for a permanent entering with counters is the player it
 /// enters under - and `kind`. Melira, Sylvok Outcast; Solemnity.
 pub type CounterBan = fn(&dyn Query, &Asker, ObjectId, PlayerId, CounterKind) -> bool;
+
+/// A static ability that says a permanent can't have counters of a kind removed from it (CR 122.1, 101.2): true for `object`,
+/// under `controller`, and `kind`. Fear of Sleep Paralysis.
+pub type CounterRemovalBan = fn(&dyn Query, &Asker, ObjectId, PlayerId, CounterKind) -> bool;
 
 /// A static ability that says cards in some zones can't enter the battlefield (CR 101.2): whether `card` may be put onto
 /// the battlefield from where it is now, false forbidding it. The card is judged as it exists in that zone, not as it would
@@ -5667,6 +5691,8 @@ pub struct CardDef {
     pub additional_blocks: &'static [AdditionalBlocks],
     /// Its static abilities that limit how many creatures may block an attacker (CR 509.1b), while it is on the battlefield.
     pub blocker_limits: &'static [BlockerLimit],
+    /// Its static abilities that set how few creatures may block an attacker (CR 509.1b), while it is on the battlefield.
+    pub blocker_minimums: &'static [BlockerMinimum],
     /// Its static abilities that let a creature block more than one attacker (CR 509.1a), while it is on the battlefield.
     pub block_capacities: &'static [BlockCapacityRule],
     /// Its static abilities that require creatures to block (CR 509.1c), while it is on the battlefield.
@@ -5811,6 +5837,10 @@ pub struct CardDef {
     /// "artifacts, creatures, enchantments, and lands can't have counters put on them". It entering with counters is
     /// counters being put on it too (CR 122.6).
     pub counter_bans: &'static [CounterBan],
+    /// Its static abilities that keep counters from being removed from permanents (CR 122.1, 101.2), while it is on the
+    /// battlefield with its abilities: Fear of Sleep Paralysis's "stun counters can't be removed from permanents your opponents
+    /// control". Nothing takes them off, moves them (CR 122.5) or pays a cost with them (CR 118.3).
+    pub counter_removal_bans: &'static [CounterRemovalBan],
     /// Its static abilities that say this permanent can't have more than N counters of a kind on it (CR 122.4), each that
     /// kind and its N: while it has more than N of that kind on it, all but N are removed from it as a state-based action
     /// (CR 704.5r). Nothing stops them being put on it first. Read off every rules text the permanent has while it has its
@@ -5966,6 +5996,9 @@ pub struct CardDef {
     pub turn_begin: &'static [TurnBeginRule],
     /// Its replacements of its controller's draw step beginning (CR 614.10).
     pub step_begin: &'static [StepBeginRule],
+    /// Its actions any player may take any time they have priority (CR 116.2c), while it is on the battlefield with its
+    /// abilities.
+    pub any_player_actions: &'static [AnyPlayerAction],
     /// The conditions of the "for as long as" durations its spells and abilities give their effects (CR 611.2b), which a
     /// `Duration::AsLongAs` names by index.
     pub lasting: &'static [Lasting],
@@ -6144,6 +6177,7 @@ impl CardDef {
         blocks_as_though_reach: &[],
         additional_blocks: &[],
         blocker_limits: &[],
+        blocker_minimums: &[],
         block_capacities: &[],
         block_requirements: &[],
         blocks_each_combat: &[],
@@ -6189,6 +6223,7 @@ impl CardDef {
         dice_rules: &[],
         roll_modifiers: &[],
         counter_bans: &[],
+        counter_removal_bans: &[],
         counter_ceilings: &[],
         enter_rules: &[],
         permanent_enter_rules: &[],
@@ -6232,6 +6267,7 @@ impl CardDef {
         exiles_found: &[],
         turn_begin: &[],
         step_begin: &[],
+        any_player_actions: &[],
         lasting: &[],
         may_not_untap: false,
         untap_in_others_untap_steps: &[],
@@ -6683,6 +6719,8 @@ rule_lists! {
         DiceRules => |d| d.dice_rules.len(),
         RollModifiers => |d| d.roll_modifiers.len(),
         CounterBans => |d| d.counter_bans.len(),
+        CounterRemovalBans => |d| d.counter_removal_bans.len(),
+        AnyPlayerActions => |d| d.any_player_actions.len(),
         PlayerCounterBans => |d| d.player_counter_bans.len(),
         CostBans => |d| d.cost_bans.len(),
         UntapBans => |d| d.untap_bans.len(),
@@ -7482,9 +7520,9 @@ impl ManaChanges {
 /// Whether a static ability of `card` could keep mana from being made while its permanent is on the battlefield, by what kind
 /// of rule it is: one that forbids activating abilities (Collector Ouphe, CR 602.5), paying a cost or sacrificing (CR
 /// 101.2), gaining life, which could pay for a mana ability (Rampaging Ferocidon beside The Great Henge and Mana Confluence, CR
-/// 119.7), putting a counter on something, or triggering (CR 603.2); one that changes who controls a permanent (Control Magic on
-/// the creature of a player its controller assists, CR 613.1b); one that changes the mana a permanent produces (Damping
-/// Sphere, CR 106.12b); or one that changes what objects are (Magus of the Moon, CR 305.7, 613.1c-e) or takes abilities away
+/// 119.7), putting a counter on something or removing one, or triggering (CR 603.2); one that changes who controls a permanent
+/// (Control Magic on the creature of a player its controller assists, CR 613.1b); one that changes the mana a permanent produces
+/// (Damping Sphere, CR 106.12b); or one that changes what objects are (Magus of the Moon, CR 305.7, 613.1c-e) or takes abilities away
 /// (613.1f). Not one that only gives something - an ability, power - which its permanent's leaving takes away: that could
 /// be used before. One that changes what things cost is asked what it changes (`cost_changes`), so it is not counted here.
 fn could_hold_mana_back(card: &CardDef) -> bool {
@@ -7493,6 +7531,7 @@ fn could_hold_mana_back(card: &CardDef) -> bool {
         || !card.sacrifice_bans.is_empty()
         || !card.cant_gain_life.is_empty()
         || !card.counter_bans.is_empty()
+        || !card.counter_removal_bans.is_empty()
         || !card.player_counter_bans.is_empty()
         || !card.trigger_rules.is_empty()
         || replacements_of(card).any(|r| r.kind == ReplacementKind::ManaProduction)
@@ -7873,7 +7912,7 @@ impl CardTable {
         let designators: Vec<bool> = cards.iter().map(|c| c.ascend || c.storied).collect();
         let engines: Vec<bool> = cards.iter().map(|c| c.start_your_engines).collect();
         let block_rules: Vec<bool> =
-            cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocks_as_though_reach.is_empty() || !c.blocker_limits.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
+            cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocks_as_though_reach.is_empty() || !c.blocker_limits.is_empty() || !c.blocker_minimums.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
         let attack_rules: Vec<bool> = cards.iter().map(|c| !c.attack_rules.is_empty()).collect();
         let goads: Vec<bool> = cards.iter().map(|c| !c.goads.is_empty()).collect();
         let wither_damage: Vec<bool> = cards.iter().map(|c| !c.wither_damage.is_empty()).collect();

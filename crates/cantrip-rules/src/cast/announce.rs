@@ -716,26 +716,29 @@ pub(super) fn announce_symbol_life_as(cx: &mut Cx, player: PlayerId, source: Obj
     Ok(SymbolLifePaid { symbols: paid_with, life, paid })
 }
 
-/// The optional costs to cast `spell` that its abilities offer (`TriggeredDef::cast_option`), in the order it has them, each
-/// with the object that gave it the ability (`layers::ability_givers`; `ObjectId::NONE` for one of its own): two Silverquills
-/// give it two instances of casualty, each paid or not on its own (CR 702.153b). The givers are worked out only for a spell
-/// that has one. A cost equal to the spell's mana cost (`OptionalCost::spells_mana_cost`) is read here, once for the announcement
-/// and the payment alike.
+/// The optional costs to cast `spell` that its abilities offer (`TriggeredDef::cast_option`), in the order of their places
+/// (`settle::option_place`: those linked to an ability of the permanent first, then as the spell has them), each with the
+/// object that gave it the ability (`layers::ability_givers`; `ObjectId::NONE` for one of its own): two Silverquills give it
+/// two instances of casualty, each paid or not on its own (CR 702.153b). The givers are worked out only for a spell that has
+/// one. A cost equal to the spell's mana cost (`OptionalCost::spells_mana_cost`) is read here, once for the announcement and
+/// the payment alike.
 pub(super) fn cast_options(cx: &Cx, spell: ObjectId) -> Vec<(AbilityRef, ObjectId, OptionalCost)> {
     let chars = cx.chars(spell);
-    let offered: Vec<(usize, AbilityRef, OptionalCost)> = (chars.abilities.iter().enumerate())
+    let mut offered: Vec<(usize, usize, AbilityRef, OptionalCost)> = (chars.abilities.iter().enumerate())
         .filter_map(|(slot, &a)| a.map(|a| (slot, a)))
-        .filter_map(|(slot, a)| match cx.cards().ability(a) {
-            AbilityDef::Triggered(t) => t.cast_option.map(|o| (slot, a, o)),
+        .enumerate()
+        .filter_map(|(nth, (slot, a))| match cx.cards().ability(a) {
+            AbilityDef::Triggered(t) => t.cast_option.map(|o| (nth, slot, a, o)),
             _ => None,
         })
         .collect();
     if offered.is_empty() {
         return Vec::new();
     }
+    offered.sort_by_key(|&(nth, ..)| crate::settle::option_place(cx, &chars, nth));
     let givers = layers::ability_givers(cx.cards(), cx.s(), &cx.g.log, spell);
     (offered.into_iter())
-        .map(|(slot, a, mut o)| {
+        .map(|(_, slot, a, mut o)| {
             if o.spells_mana_cost {
                 o.cost.mana = mana_cost_of(&|card| cx.card(card), cx.s().obj(spell), &chars);
             }
