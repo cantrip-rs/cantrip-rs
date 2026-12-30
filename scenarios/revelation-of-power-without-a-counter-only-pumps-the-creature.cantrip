@@ -1,0 +1,39 @@
+# Revelation of Power {1}{W}: Memnite cast on turn one has no counter on it, so Revelation only makes it 3/3 (+2/+2, CR 611.2a) and it
+# gains no flying or lifelink. The attack deals 3 to Bot2 and Bot1 gains nothing. Bot1's card in hand is a Plains, refused as a target
+# since Revelation needs a creature on the battlefield (CR 115.1).
+
+[Bot1 Deck]
+Memnite
+Plains
+Mox Pearl
+Island
+Island
+Island
+Island
+Revelation of Power
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Revelation of Power.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Revelation of Power.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17

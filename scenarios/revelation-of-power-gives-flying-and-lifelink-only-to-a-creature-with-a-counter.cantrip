@@ -1,0 +1,69 @@
+# Revelation of Power {1}{W} ("Target creature gets +2/+2 until end of turn. If it has a counter on it, it also gains flying and
+# lifelink until end of turn."). Entomb puts Memnite in Bot1's graveyard and Unbreakable Bond returns it on turn three with a lifelink
+# counter (CR 122.1b). Revelation is held from the opening hand and cast on turn five: Memnite becomes 3/3 with flying (new) and lifelink.
+# A graveyard creature card and a Plains are refused, since the target must be a creature on the battlefield (CR 115.1). Both the pump
+# and the flying end with the turn (CR 514.2).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Pearl
+Entomb
+Unbreakable Bond
+Plains
+Revelation of Power
+Memnite
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island x7
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unbreakable Bond.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.Lifelink = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Revelation of Power.Cast(Bot2.Graveyard.Memnite)
+! Bot1.Hand.Revelation of Power.Cast(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Revelation of Power.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Flying; Lifelink
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.Lifelink = 1
