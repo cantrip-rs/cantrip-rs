@@ -1,0 +1,66 @@
+# Against two opponents the Wall exiles the top two cards of Bot1's library face down, and Bot1 may not look at them
+# (the ruling). With Wall of Mourning, Memnite and Grizzly Bears, powers 0, 1 and 2, coven returns a random one at
+# Bot1's end step, none at Bot2's or Bot3's, and the last one at Bot1's next. The Wall can't attack.
+
+[Dice]
+2
+
+[Bot1 Deck]
+Wall of Mourning
+Memnite
+Grizzly Bears
+Gleemox x4
+Plains
+Shock
+Opt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Wall of Mourning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.FaceDown.Count = 2
+? Bot1.Sees.Bot1.FaceDownExile.Count = 0
+? Bot1.Hand = Plains
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.FaceDown.Count = 1
+? Bot1.Hand.Count = 2
+[T4 Bot1.Main1]
+? Exile.FaceDown.Count = 1
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Mourning > Bot2)
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot1.Hand = Island; Shock; Opt; Plains
