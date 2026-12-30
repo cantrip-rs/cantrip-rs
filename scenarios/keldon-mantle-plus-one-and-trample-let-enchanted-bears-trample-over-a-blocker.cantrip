@@ -1,0 +1,60 @@
+# Keldon Mantle's "{R}: Enchanted creature gets +1/+0 until end of turn." and "{G}: Enchanted creature gains trample until end of turn." (CR 611.2a, 702.19a): the Mantle on Grizzly Bears makes it a 3/2 trampler on turn 5, and a 1/1 Memnite blocking it lets 2 damage through, so Bot2 goes to 18 (without either clause it would be 19 or 20).
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Keldon Mantle
+Forest
+Mountain
+Forest
+Forest
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Keldon Mantle.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Keldon Mantle.Activate(Ability: +1/+0)
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Keldon Mantle.Activate(Ability: trample)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
