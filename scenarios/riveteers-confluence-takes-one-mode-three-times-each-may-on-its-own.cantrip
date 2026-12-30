@@ -1,0 +1,60 @@
+# Riveteers Confluence choosing the land mode three times (CR 700.2d, 608.2c, 608.2d): each instruction is its own "may". The
+# first puts a Strip Mine back from the graveyard, the second a Forest from the hand, and the third is declined with a Forest still
+# in hand. Both lands enter tapped.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Strip Mine
+Riveteers Confluence
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Strip Mine.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Strip Mine.Activate(Bot2.Battlefield.Island; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Riveteers Confluence.Cast
+Bot1.Modes(3; 3; 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Strip Mine)
+Bot1.Choose(Forest)
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Strip Mine.Tapped = true
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand = Forest; Island
+Bot1.Battlefield.Count = 7
