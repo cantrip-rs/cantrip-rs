@@ -1,0 +1,45 @@
+# "You may return those cards": Bot1 declines after both choices, and neither card moves.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dawnbreak Reclaimer
+Buried Alive
+Mox Sapphire
+Tome Scour
+Serra Angel
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Grizzly Bears
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Serra Angel; Memnite)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dawnbreak Reclaimer.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot2.Choose(Serra Angel)
+Bot1.Decline
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard.Serra Angel.Power = 4
+Bot2.Graveyard.Hill Giant.Power = 3
