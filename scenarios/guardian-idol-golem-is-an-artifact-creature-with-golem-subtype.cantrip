@@ -1,0 +1,50 @@
+# Guardian Idol's "{2}: becomes a 2/2 Golem artifact creature until end of turn" (CR 205.1b, 611.2a, 613.1): on turn 3 the Idol's types are
+# Artifact and Creature (not Enchantment) and its subtype is Golem (not Elf), and it is 2/2. On turn 5 it is only an Artifact again.
+
+[Bot1 Deck]
+Guardian Idol
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guardian Idol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Idol.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Guardian Idol.Tapped = false
+Bot1.Battlefield.Guardian Idol.Activate(Ability: Add)
+? Bot1.Mana = {C}
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Guardian Idol.Activate(Ability: {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Idol.Power = 2
+? Bot1.Battlefield.Guardian Idol.Toughness = 2
+? Bot1.Battlefield.Guardian Idol.Types = Artifact; Creature
+? Bot1.Battlefield.Guardian Idol.Subtypes = Golem
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Guardian Idol.Power = (absent)
+? Bot1.Battlefield.Guardian Idol.Types = Artifact
+
+[Expect]
+Bot1.Battlefield.Guardian Idol.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false

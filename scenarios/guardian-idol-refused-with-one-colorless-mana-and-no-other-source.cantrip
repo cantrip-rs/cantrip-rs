@@ -1,0 +1,43 @@
+# Guardian Idol enters tapped on turn 1 and is untapped on turn 3. On turn 3 Pearl and Jet pay its "{2}" (CR 602.2, 118.3) and it becomes a 2/2.
+# Tapped for {C} it has one mana, and both Moxen are already tapped, so a second "{2}" is refused (no other source is untapped); the pool keeps its {C}.
+
+[Bot1 Deck]
+Guardian Idol
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guardian Idol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Idol.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Guardian Idol.Tapped = false
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Guardian Idol.Activate(Ability: {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Idol.Power = 2
+Bot1.Battlefield.Guardian Idol.Activate(Ability: Add)
+? Bot1.Mana = {C}
+! Bot1.Battlefield.Guardian Idol.Activate(Ability: {2}; Cost: short)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Guardian Idol.Power = 2
+
+[Expect]
+Bot1.Battlefield.Guardian Idol.Power = 2
+Bot1.Battlefield.Guardian Idol.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = true

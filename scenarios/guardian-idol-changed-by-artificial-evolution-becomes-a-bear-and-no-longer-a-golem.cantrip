@@ -1,0 +1,49 @@
+# "Becomes a 2/2 Golem artifact creature" replaces the creature types the Idol has (CR 205.1b), and Golem is a word (CR 612.1). The Idol is a Golem
+# when Artificial Evolution changes Golem to Bear in its text; activated again, it is a Bear and nothing else, and still an artifact.
+
+[Bot1 Deck]
+Guardian Idol
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guardian Idol.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Guardian Idol.Activate(Ability: {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Idol.Subtypes = Golem
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Guardian Idol)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Golem)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Guardian Idol.Activate(Ability: {2})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Guardian Idol.Subtypes = Bear
+Bot1.Battlefield.Guardian Idol.Types = Artifact; Creature
+Bot1.Battlefield.Guardian Idol.Power = 2
