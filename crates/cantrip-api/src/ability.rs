@@ -1808,6 +1808,12 @@ pub const fn fixed_mana_replacement(minimum: u32, source: crate::ManaReplacement
         ..ReplacementDef::BLANK }
 }
 
+/// "As [a permanent] enters, it becomes ..." (CR 614.1c): a replacement effect on the entry `applies` says, which has the permanent enter
+/// as `what` says (`ReplacementDef::enters_as`).
+pub const fn enters_as_replacement(applies: ReplacementApplies, what: &'static crate::EntersAs, hint: &'static str) -> ReplacementDef {
+    ReplacementDef { hint, kind: ReplacementKind::ZoneChange, applies, enters_as: Some(what), ..ReplacementDef::BLANK }
+}
+
 impl ReplacementDef {
     /// "If this card would be put into a graveyard from anywhere" (CR 113.6b): it functions in every zone, on its own card.
     pub const fn own_everywhere(self) -> ReplacementDef {

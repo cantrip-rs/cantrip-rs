@@ -190,6 +190,10 @@ pub struct Entering {
     pub instead: Option<Zone>,
     /// What the effect putting it onto the battlefield says it is as it enters (CR 614.12, 613.1): `Game::put_onto_battlefield_as`.
     pub becomes: Option<Becomes>,
+    /// What a replacement effect says it becomes as it enters (CR 614.1c, 614.12, `ReplacementDef::enters_as`), over what
+    /// `becomes` says it is: Displaced Dinosaurs' "it becomes a 7/7 Dinosaur creature". Set by the engine as it applies that; a card
+    /// never reads or sets it.
+    pub also_becomes: Option<Becomes>,
     /// Its own "enters tapped / enters with / as it enters" replacements still to apply (`CardDef::enters` of the text it
     /// enters with: its face's, or that of what it enters as a copy of, CR 707.9a - one text, never both - with those of the texts
     /// that copy's exceptions add, `Copiable::with_text`: Flesh Duplicate's vanishing 3), set by the engine
@@ -255,6 +259,7 @@ impl Entering {
             haste_this_turn: false,
             instead: None,
             becomes: None,
+            also_becomes: None,
             own: None,
             melded: None,
             counters_if: None,
