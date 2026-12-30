@@ -118,6 +118,11 @@ fn opponents_once(q: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
     player != asker.controller && q.history().any(EventQuery::kind(EventMask::VENTURED).player(player).this_turn())
 }
 static SENTRY: CardDef = CardDef { name: "Dungeon Test Sentry", cant_venture: &[opponents_once], ..WARDED };
+/// "Room abilities of dungeons you own trigger an additional time."
+fn room_you_own(q: &dyn Query, asker: &Asker, _: &Event, triggering: &Triggering) -> bool {
+    q.obj(triggering.source).owner == asker.controller && q.chars(triggering.source).is(CardType::Dungeon)
+}
+static SEEKER: CardDef = CardDef { name: "Dungeon Test Seeker", additional_triggers: &[room_you_own], ..WARDED };
 static FILLER: CardDef = CardDef { name: "Dungeon Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 static EMBLEM: CardDef = CardDef { name: "Dungeon Test Emblem", has_cost: false, ..CardDef::BLANK };
 
@@ -126,7 +131,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 }
 
 fn game(players: usize) -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&DUNGEON, &PAINTER, &WARDED, &PALADIN, &DRIVER, &HERALD, &CRAWLER, &FILLER, &EMBLEM, &MINE, &ABYSS, &SENTRY])));
+    let table = Box::leak(Box::new(CardTable::new([&DUNGEON, &PAINTER, &WARDED, &PALADIN, &DRIVER, &HERALD, &CRAWLER, &FILLER, &EMBLEM, &MINE, &ABYSS, &SENTRY, &SEEKER])));
     Game::new(table, &Setup { decks: vec![vec![table.id_of(&FILLER); 20]; players], ..Default::default() })
 }
 
@@ -659,4 +664,21 @@ fn a_player_who_cant_venture_stays_where_they_are() {
     venture(&mut g, B);
     venture(&mut g, B);
     assert_eq!((inside(&mut g, B), ventures(&g, B)), (Some(("Undercity", 2)), 2));
+}
+
+/// A room ability is a triggered ability (CR 309.4c), so one that triggers an additional time does (CR 603.2d): the same room's once
+/// more for each such permanent, the marker moved once; another player's rooms are not that permanent's.
+#[test]
+fn a_room_ability_triggers_an_additional_time_for_each_permanent_that_says_so() {
+    let mut g = game(2);
+    put(&mut g, &SEEKER, A);
+    venture(&mut g, A);
+    venture(&mut g, B);
+    let (mine, theirs) = (dungeon(&mut g, A).unwrap(), dungeon(&mut g, B).unwrap());
+    assert_eq!(waiting(&g), [(mine, 0, A), (mine, 0, A), (theirs, 0, B)]);
+    assert_eq!(g.state.player(A).room, 1);
+    put(&mut g, &SEEKER, A);
+    venture(&mut g, A);
+    assert_eq!(waiting(&g)[3..], [(mine, 1, A); 3]);
+    assert_eq!(g.state.player(A).room, 2);
 }

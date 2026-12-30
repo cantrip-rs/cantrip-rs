@@ -47,13 +47,26 @@ pub(crate) fn dungeons_completed(cx: &mut Cx, dungeons: &[(PlayerId, CardId)]) {
 }
 
 /// `player`'s venture marker moves into `room` of `dungeon`, theirs, whose room ability triggers (CR 309.4c): the dungeon card
-/// is its source and the card's owner controls it.
+/// is its source and the card's owner controls it. It is a triggered ability like any other (CR 603.2), so what stops abilities
+/// triggering or makes them trigger again applies to it (CR 603.2d): "room abilities of dungeons you own trigger an additional
+/// time" (Hama Pashar, Ruin Seeker) puts the same room's on the stack again, the marker moved once.
 fn move_marker(cx: &mut Cx, player: PlayerId, dungeon: ObjectId, room: u8) {
     cx.st().update_player(player, |p| p.room = room + 1);
     let card = cx.s().obj(dungeon).card;
-    cx.st().trigger_push(PendingTrigger { chosen: None, cause: None, event_amount: None,
+    let ability = AbilityRef { card, index: room };
+    let AbilityDef::Triggered(def) = cx.cards().ability(ability) else { return };
+    // The move into the room is no event of the log: a rule is told of the venture that made it.
+    let event = Event::Ventured { player };
+    let triggering = Triggering { source: dungeon, controller: player, def, permanent: false, looks_back: false, condition: None };
+    let mut statics = crate::settle::TriggerStatics::new(None);
+    if statics.stop(cx, &event, &triggering) {
+        return;
+    }
+    let mut again = crate::settle::Again::new();
+    statics.additional(cx, &event, &triggering, &mut again);
+    let trigger = PendingTrigger { chosen: None, cause: None, event_amount: None,
         source: dungeon,
-        ability: AbilityRef { card, index: room },
+        ability,
         controller: player,
         subject: Target::None,
         data: [0; 2],
@@ -63,7 +76,11 @@ fn move_marker(cx: &mut Cx, player: PlayerId, dungeon: ObjectId, room: u8) {
         acquired: Acquired::OWN,
         instance: Acquired::OWN,
         words: None,
-    });
+    };
+    for _ in 0..again.len() {
+        cx.st().trigger_push(trigger.clone());
+    }
+    cx.st().trigger_push(trigger);
 }
 
 fn in_game(cx: &Cx, player: PlayerId) -> bool {
