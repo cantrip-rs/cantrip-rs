@@ -1,0 +1,11 @@
+{
+  "name": "Soot Imp",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Imp",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever a player casts a nonblack spell, that player loses 1 life.",
+  "keywords": [
+    "Flying"
+  ]
+}
