@@ -27,7 +27,7 @@ pub static MASK: CardDef = CardDef {
 fn create_a_mask(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
     let mask = g.card_id(&MASK);
-    g.create_token_attached(mask, item.controller, permanent)?;
+    g.create_token_attached(mask, item.controller, Target::Object(permanent))?;
     Ok(())
 }
 

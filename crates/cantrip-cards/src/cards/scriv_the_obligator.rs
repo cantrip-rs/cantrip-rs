@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 fn create_a_contract(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     let contract = g.card_id(&CONTRACT);
-    g.create_token_attached(contract, item.controller, creature)?;
+    g.create_token_attached(contract, item.controller, Target::Object(creature))?;
     Ok(())
 }
 

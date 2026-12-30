@@ -849,7 +849,8 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   no token.
   A permanent spell that was no Aura spell but enters as a copy of one (Copy Enchantment) targeted nothing: its controller chooses what it
   enchants as for an Aura put onto the battlefield (`attach::resolving_as_aura`, 303.4f), and with nothing to choose it goes to the
-  graveyard (303.4g).
+  graveyard (303.4g). A token created "attached to" a permanent or a player (`Game::create_tokens_attached`: a Role, Selenia's Curse)
+  is judged so too: an Aura that couldn't enchant its host is not created, and what is no Aura enters attached to no player.
 
 - **An effect that says what a card is as it enters is that from the start (614.12)**: `Game::put_onto_battlefield_as`
   takes an `EntersAs` ("It's an enchantment", the Enduring cycle; "It's an Aura enchantment with enchant Forest you control

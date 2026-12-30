@@ -2726,12 +2726,12 @@ pub trait Game: Query {
     /// reminder text is no rules text, CR 207.2a), so For Mirrodin!'s Rebel is made with `Words::NONE`, and so is every
     /// token `cantrip_mechanics::tokens::create_by_rule` makes.
     fn create_tokens_worded(&mut self, tokens: &[(CardId, PlayerId)], tapped: bool, attacking: Option<Target>, words: Words) -> Result<Vec<ObjectId>, Suspend>;
-    /// Creates a token "attached to" `host` (CR 111.1, 303.4): an Aura token enters attached to it, chosen by the effect
-    /// and not targeted, so hexproof and shroud do not matter (the Role rulings, 2023-09-01). If the Aura could not legally
-    /// enchant `host` - gone from the battlefield, or protected from it - it is not created (CR 303.4i); an Equipment token
+    /// Creates a token "attached to" `host`, a permanent or a player (CR 111.1, 303.4): an Aura token enters attached to it, chosen
+    /// by the effect and not targeted, so hexproof and shroud do not matter (the Role rulings, 2023-09-01). If the Aura could not legally
+    /// enchant `host` - gone from the battlefield or the game, or protected from it - it is not created (CR 303.4i); an Equipment token
     /// that could not equip it is created unattached (CR 301.5e), and any other token enters unattached (CR 303.4h). Every token a replacement makes of it
     /// (CR 614.1a) enters so. The tokens created. `create_tokens_attached` with one token.
-    fn create_token_attached(&mut self, def: CardId, controller: PlayerId, host: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
+    fn create_token_attached(&mut self, def: CardId, controller: PlayerId, host: Target) -> Result<Vec<ObjectId>, Suspend> {
         self.create_tokens_attached(&[(def, controller, host)])
     }
     /// Creates tokens, each "attached to" its own host, as one instruction (CR 101.4, 111.1, 303.4): `(def, controller,
@@ -2741,7 +2741,7 @@ pub trait Game: Query {
     /// (CR 614.1a): each token it makes is attached as the token asked for that it is one of "those tokens" for would be
     /// (two Roles on each Rat under Doubling Season), and a token it adds to the event ("those tokens plus a [token]") is
     /// attached to nothing. The tokens created.
-    fn create_tokens_attached(&mut self, tokens: &[(CardId, PlayerId, ObjectId)]) -> Result<Vec<ObjectId>, Suspend>;
+    fn create_tokens_attached(&mut self, tokens: &[(CardId, PlayerId, Target)]) -> Result<Vec<ObjectId>, Suspend>;
     /// Exiles cards together and remembers them as exiled with `by`, the ability exiling them (`Query::linked`; CR 607.2a,
     /// 610.3). With `until_leaves` they return to where they were exiled from the moment `by`'s object is no longer on the
     /// battlefield (CR 610.3), no stack and nothing

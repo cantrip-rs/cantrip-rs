@@ -303,7 +303,7 @@ pub fn create_role(g: &mut dyn Game, role: &'static CardDef, controller: PlayerI
 /// Dead After All's on each card of a merged permanent that returns. The tokens created.
 pub fn create_roles(g: &mut dyn Game, role: &'static CardDef, controller: PlayerId, creatures: &[ObjectId]) -> Result<Vec<ObjectId>, Suspend> {
     let role = g.card_id(role);
-    let tokens: Vec<(CardId, PlayerId, ObjectId)> = creatures.iter().map(|&creature| (role, controller, creature)).collect();
+    let tokens: Vec<(CardId, PlayerId, Target)> = creatures.iter().map(|&creature| (role, controller, Target::Object(creature))).collect();
     g.create_tokens_attached(&tokens)
 }
 

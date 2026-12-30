@@ -195,6 +195,7 @@ fn game() -> Game {
         &VALUE_PROTECTED,
         &FRONT_EQUIPMENT,
         &BACK_EQUIPMENT,
+        &CURSE,
     ])));
     Game::new(
         cards,
@@ -470,7 +471,7 @@ fn equipment_token_uses_prospective_battlefield_characteristics() {
         if animated { put(&mut g, &ARTIFACT_ANIMATOR, 0); }
         let host = put(&mut g, &PLAIN, 0);
         let card = g.cards.id_of(&EQUIPMENT);
-        let created = crate::ops::create_tokens_attached(&mut cx(&mut g), &[(card, PlayerId(0), host)]).unwrap();
+        let created = crate::ops::create_tokens_attached(&mut cx(&mut g), &[(card, PlayerId(0), Target::Object(host))]).unwrap();
         assert_eq!(created.len(), 1);
         let token = created[0];
         assert_eq!(g.chars(token).is(CardType::Creature), animated);
@@ -488,7 +489,7 @@ fn aura_token_that_would_be_a_creature_is_not_created() {
         if animated { put(&mut g, &ARTIFACT_ANIMATOR, 0); }
         let host = put(&mut g, &PLAIN, 0);
         let card = g.cards.id_of(&ARTIFACT_AURA);
-        let created = crate::ops::create_tokens_attached(&mut cx(&mut g), &[(card, PlayerId(0), host)]).unwrap();
+        let created = crate::ops::create_tokens_attached(&mut cx(&mut g), &[(card, PlayerId(0), Target::Object(host))]).unwrap();
         if animated {
             assert!(created.is_empty(), "an Aura creature cannot enchant and is not created");
         } else {
@@ -505,7 +506,7 @@ fn transformed_equipment_token_uses_prospective_mana_value_for_protection() {
         g.state.update_turn(|turn| turn.day_night = DayNight::Night);
         let host = put(&mut g, if protected { &VALUE_PROTECTED } else { &PLAIN }, 0);
         let card = g.cards.id_of(&FRONT_EQUIPMENT);
-        let created = crate::ops::create_tokens_attached(&mut cx(&mut g), &[(card, PlayerId(0), host)]).unwrap();
+        let created = crate::ops::create_tokens_attached(&mut cx(&mut g), &[(card, PlayerId(0), Target::Object(host))]).unwrap();
         assert_eq!(created.len(), 1);
         let token = created[0];
         assert!(g.state.obj(token).transformed);
@@ -527,11 +528,45 @@ fn tokens_attached_each_to_its_own_host_and_an_aura_whose_host_is_gone_is_not_cr
     g.state.zone_push(hand, gone);
     let card = g.cards.id_of(&ARTIFACT_AURA);
     let created =
-        crate::ops::create_tokens_attached(&mut cx(&mut g), &[(card, PlayerId(0), first), (card, PlayerId(0), gone), (card, PlayerId(0), second)])
-            .unwrap();
+        crate::ops::create_tokens_attached(&mut cx(&mut g), &[first, gone, second].map(|host| (card, PlayerId(0), Target::Object(host)))).unwrap();
     assert_eq!(created.len(), 2, "the Aura whose host is not on the battlefield is not created (CR 303.4i)");
     assert_eq!(g.state.obj(created[0]).attached_to, Some(first));
     assert_eq!(g.state.obj(created[1]).attached_to, Some(second));
+}
+
+fn a_player(_: &dyn Query, _: &Asker, target: Target) -> bool {
+    matches!(target, Target::Player(_))
+}
+static CURSE: CardDef = CardDef { name: "Attachment Curse", enchant: Some(target(a_player)), ..ARTIFACT_AURA };
+
+/// A token "attached to" a player (CR 303.4, 303.4h-i): an Aura that could enchant them enters attached to them; one that could not -
+/// it would be a creature, its enchant ability names no player, or the player has protection or has left the game - is not
+/// created; an Equipment and a creature enter unattached.
+#[test]
+fn a_token_attached_to_a_player_is_an_aura_that_could_enchant_them() {
+    let them = PlayerId(1);
+    let make = |g: &mut Game, def: &'static CardDef| {
+        let card = g.cards.id_of(def);
+        let made = crate::ops::create_tokens_attached(&mut cx(g), &[(card, PlayerId(0), Target::Player(them))]).unwrap();
+        made.iter().map(|&t| (g.state.obj(t).attached_player, g.state.obj(t).attached_to, g.state.obj(t).controller)).collect::<Vec<_>>()
+    };
+    let mut g = game();
+    assert_eq!(make(&mut g, &CURSE), [(Some(them), None, PlayerId(0))]);
+    assert_eq!(g.log.iter().filter(|r| matches!(r.event, Event::Attached { to: Target::Player(p), .. } if p == them)).count(), 1);
+    assert_eq!(make(&mut g, &AURA), [], "enchant creature");
+    assert_eq!(make(&mut g, &EQUIPMENT), [(None, None, PlayerId(0))]);
+    assert_eq!(make(&mut g, &PLAIN), [(None, None, PlayerId(0))]);
+    put(&mut g, &ARTIFACT_ANIMATOR, 0);
+    assert_eq!(make(&mut g, &CURSE), [], "it would be a creature");
+    let mut g = game();
+    let timestamp = g.state.timestamp();
+    let source = put(&mut g, &PLAIN, 1);
+    let kind = EffectKind::PlayerProtectionFromEverything;
+    g.state.effect_push(ContinuousEffect { source, controller: them, timestamp, affected: source, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+    assert_eq!(make(&mut g, &CURSE), [], "protection from everything (CR 702.16c)");
+    let mut g = game();
+    g.state.update_player(them, |p| p.lost = true);
+    assert_eq!(make(&mut g, &CURSE), [], "they have left the game");
 }
 
 /// `create_token_copies_attached` (CR 303.4i, 301.5e, 707.2): each token is a copy of its own values and enters attached to its

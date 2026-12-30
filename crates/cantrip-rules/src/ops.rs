@@ -4811,16 +4811,16 @@ pub fn create_tokens_worded(
     create_tokens_onto(cx, tokens, tapped, Copies::All(copy), with, words, spell, &[], attacking.map(AttackEntry::Defender))
 }
 
-/// Creates tokens, each "attached to" its own permanent, as one instruction (CR 111.1, 303.4, 101.4):
+/// Creates tokens, each "attached to" its own permanent or player, as one instruction (CR 111.1, 303.4, 101.4):
 /// `Game::create_tokens_attached`, with the words of the text making them (CR 612.4). All enter at once and what watches
 /// tokens entering sees one event (CR 603.2c).
-pub fn create_tokens_attached(cx: &mut Cx, tokens: &[(CardId, PlayerId, ObjectId)]) -> R<Vec<ObjectId>> {
+pub fn create_tokens_attached(cx: &mut Cx, tokens: &[(CardId, PlayerId, Target)]) -> R<Vec<ObjectId>> {
     let words = match cx.cause() {
         Cause::Spell(source) | Cause::Ability { source, .. } => Query::words(&*cx, source),
         _ => Words::NONE,
     };
     let made: Vec<(CardId, PlayerId)> = tokens.iter().map(|&(card, controller, _)| (card, controller)).collect();
-    let hosts: Vec<ObjectId> = tokens.iter().map(|&(_, _, host)| host).collect();
+    let hosts: Vec<Target> = tokens.iter().map(|&(_, _, host)| host).collect();
     create_tokens_onto(cx, &made, false, Copies::All(None), &[], words, None, &hosts, None)
 }
 
@@ -4829,7 +4829,7 @@ pub fn create_tokens_attached(cx: &mut Cx, tokens: &[(CardId, PlayerId, ObjectId
 pub fn create_token_copies_attached(cx: &mut Cx, copies: &[(Copiable, PlayerId, ObjectId)]) -> R<Vec<ObjectId>> {
     let made: Vec<(CardId, PlayerId)> = copies.iter().map(|&(values, controller, _)| (values.card, controller)).collect();
     let values: Vec<Copiable> = copies.iter().map(|&(values, ..)| values).collect();
-    let hosts: Vec<ObjectId> = copies.iter().map(|&(.., host)| host).collect();
+    let hosts: Vec<Target> = copies.iter().map(|&(.., host)| Target::Object(host)).collect();
     create_tokens_onto(cx, &made, false, Copies::Each(&values), &[], Words::NONE, None, &hosts, None)
 }
 
@@ -4838,7 +4838,8 @@ pub fn create_token_copies_attached(cx: &mut Cx, copies: &[(Copiable, PlayerId, 
 /// host of the token asked for that it is one of "those tokens" for, or that an effect added it for (`replace::token_batch`;
 /// a token an effect added for the whole event has none). An Aura only if it could legally enchant its host as it enters, and not created otherwise
 /// (CR 303.4i); an Equipment if it could equip it, and unattached otherwise (CR 301.5e); a Fortification follows the
-/// same rule for a land (CR 301.6); anything else enters unattached (CR 303.4h). The choice is the effect's, not a target
+/// same rule for a land (CR 301.6); anything else enters unattached (CR 303.4h). A player is a host for an Aura that could enchant
+/// them, and for nothing else. The choice is the effect's, not a target
 /// (hexproof does not matter).
 #[allow(clippy::too_many_arguments)]
 fn create_tokens_onto(
@@ -4849,7 +4850,7 @@ fn create_tokens_onto(
     with: &[(CounterKind, i32)],
     words: Words,
     spell: Option<&StackItem>,
-    hosts: &[ObjectId],
+    hosts: &[Target],
     defender: Option<AttackEntry<'_>>,
 ) -> R<Vec<ObjectId>> {
     let created = create_tokens_placed(cx, tokens, tapped, copies, with, words, spell, hosts, defender)?;
@@ -4866,7 +4867,7 @@ fn create_tokens_placed(
     with: &[(CounterKind, i32)],
     words: Words,
     spell: Option<&StackItem>,
-    hosts: &[ObjectId],
+    hosts: &[Target],
     defender: Option<AttackEntry<'_>>,
 ) -> R<Vec<(ObjectId, Option<usize>)>> {
     replace::event(cx, |cx| {
@@ -4887,7 +4888,7 @@ fn create_tokens_entering(
     with: &[(CounterKind, i32)],
     words: Words,
     spell: Option<&StackItem>,
-    hosts: &[ObjectId],
+    hosts: &[Target],
     defender: Option<AttackEntry<'_>>,
 ) -> R<Vec<(ObjectId, Option<usize>)>> {
     // No token is created under the control of a player who has left the game (CR 800.4b), who would own it too (CR 111.2,
@@ -5027,7 +5028,7 @@ fn token_entries(
     tapped: bool,
     with: &[(CounterKind, i32)],
     spell: Option<&StackItem>,
-    hosts: &[ObjectId],
+    hosts: &[Target],
     stands_for: &dyn Fn(usize) -> Option<usize>,
 ) -> R<Vec<TokenEntry>> {
     let outer_devouring = devours_begin(cx, tokens.len() > 1);
@@ -5042,7 +5043,7 @@ fn each_token_entry(
     tapped: bool,
     with: &[(CounterKind, i32)],
     spell: Option<&StackItem>,
-    hosts: &[ObjectId],
+    hosts: &[Target],
     stands_for: &dyn Fn(usize) -> Option<usize>,
 ) -> R<Vec<TokenEntry>> {
     // CR 614.12, 101.4: tokens created together enter together. Each one's entering choices and replacements are worked
@@ -5140,22 +5141,35 @@ fn each_token_entry(
                 AttachedEntry::Attached => {}
             }
         }
-        // "Create a token attached to [a permanent]" (CR 303.4h-i, 301.5e): an Aura that could not enchant it is not
+        // "Create a token attached to [a permanent or player]" (CR 303.4h-i, 301.5e): an Aura that could not enchant it is not
         // created; an Equipment that could not equip it is created unattached; anything else enters unattached.
-        if let Some(host) = stands_for(place).and_then(|asked| hosts.get(asked).copied()) {
+        let host = stands_for(place).and_then(|asked| hosts.get(asked).copied());
+        if let Some(Target::Player(player)) = host {
+            // Attached to a player: an Aura that could enchant them, seen as it would exist enchanting them (CR 303.4i, 614.12);
+            // nothing else can be attached to a player (CR 303.4h).
+            entering.attach_player = Some(player);
+            match attached_entry(cx, &entering, &[id]) {
+                AttachedEntry::Stays => continue,
+                AttachedEntry::Unattached => entering.attach_player = None,
+                AttachedEntry::Attached => {}
+            }
+        } else if let Some(host) = host {
             // CR 614.12: attachment legality is determined as the token would
             // exist on the battlefield, including entry changes and continuous effects.
+            let host = host.object();
             let prospective = as_it_would_exist(cx, &entering);
             let chars = prospective.chars;
-            let allowed = cx.s().obj(host).zone.is(ZoneKind::Battlefield)
-                && crate::attach::host_allows_as(&*cx, id, (&prospective).into(), entering.controller, || prospective.mana_value, host, true);
+            let allowed = host.is_some_and(|host| {
+                cx.s().obj(host).zone.is(ZoneKind::Battlefield)
+                    && crate::attach::host_allows_as(&*cx, id, (&prospective).into(), entering.controller, || prospective.mana_value, host, true)
+            });
             if chars.has_subtype(Subtype::Aura) {
                 if !allowed {
                     continue;
                 }
-                entering.attach = Some(host);
+                entering.attach = host;
             } else if (chars.has_subtype(Subtype::Equipment) || chars.has_subtype(Subtype::Fortification)) && allowed {
-                entering.attach = Some(host);
+                entering.attach = host;
             }
         } else if aura.is_none() {
             // An Aura token created attached to nothing in particular chooses what it enchants as it enters, as an Aura card put onto

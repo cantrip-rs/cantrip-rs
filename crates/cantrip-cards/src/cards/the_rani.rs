@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 fn create_a_mark(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     let mark = g.card_id(&MARK);
-    g.create_token_attached(mark, item.controller, creature)?;
+    g.create_token_attached(mark, item.controller, Target::Object(creature))?;
     Ok(())
 }
 

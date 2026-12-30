@@ -140,7 +140,8 @@ fn no_token_is_created_under_a_player_who_has_left() {
     assert_eq!(cx.g.log.len(), before, "nothing was created, and nothing said so");
     let made = ops::create_tokens_batch(&mut cx, &[(rock, P3), (rock, P1), (rock, P3), (rock, P2)], false, None, &[]).unwrap();
     assert_eq!(made.iter().map(|&t| cx.s().obj(t).controller).collect::<Vec<_>>(), vec![P1, P2]);
-    let made = ops::create_tokens_attached(&mut cx, &[(charm, P3, hosts[0]), (charm, P1, hosts[1]), (charm, P3, hosts[0]), (charm, P2, hosts[2])]).unwrap();
+    let asked = [(P3, hosts[0]), (P1, hosts[1]), (P3, hosts[0]), (P2, hosts[2])].map(|(player, host)| (charm, player, Target::Object(host)));
+    let made = ops::create_tokens_attached(&mut cx, &asked).unwrap();
     let attached: Vec<_> = made.iter().map(|&t| (cx.s().obj(t).controller, cx.s().obj(t).attached_to)).collect();
     assert_eq!(attached, vec![(P1, Some(hosts[1])), (P2, Some(hosts[2]))]);
 }
