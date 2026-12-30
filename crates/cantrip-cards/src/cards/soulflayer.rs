@@ -18,10 +18,11 @@ const NAMED_KEYWORDS: [Keyword; 11] = [
 ];
 
 /// "If a creature card with flying was exiled with this creature's delve ability, this creature has flying. The same is true for ..." (CR
-/// 613.1f, 607.2q): each named keyword a creature card its delve exiled has where it is, in exile. "Hexproof from [quality]" is a
+/// 613.1f, 607.2q): each named keyword a creature card its delve exiled has in exile, or last had there: "was exiled" is about the past, so
+/// one that has since left exile gives them still (the owner's ruling, 2026-12-29). "Hexproof from [quality]" is a
 /// hexproof ability (CR 702.11e), and it has that same one (the ruling).
 fn has_the_keywords_of_the_delved_creature_cards(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    for card in view.exiled_with(view.linked_to(source)) {
+    for card in view.exiled_to_cast(view.linked_to(source)) {
         let theirs = view.chars(card);
         if !theirs.is(CardType::Creature) {
             continue;
