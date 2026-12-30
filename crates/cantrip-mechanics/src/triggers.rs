@@ -394,6 +394,17 @@ pub fn valiant(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
 /// Valiant as a trigger condition: `triggered(VALIANT, ..)`.
 pub const VALIANT: Trigger = when_asked(EventMask::BECAME_TARGET, valiant).for_the_first_time();
 
+/// "Whenever this creature becomes the target of a spell you control" (CR 115.1, 603.2): a spell (not an ability) that this
+/// creature's controller cast, targeting this creature as it is put on the stack. Illuminator Virtuoso and Stormchaser Drake print it.
+pub fn targeted_by_a_spell_you_control(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameTarget { target: Target::Object(t), controller, ability: false, .. } if *t == me.source && *controller == me.controller => {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever this creature becomes the target of a spell or ability for the first time each turn" (CR 115.1, 603.2): the creature
 /// became the target of a spell or an ability, whoever controls it, and no earlier event this turn made it the target of one. The
 /// history is as it was just before this event (the same test `valiant` makes for its controller). Glyph Keeper, Jetting
