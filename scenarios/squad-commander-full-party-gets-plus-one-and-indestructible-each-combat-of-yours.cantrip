@@ -1,0 +1,58 @@
+# With a Cleric, a Rogue, a Warrior and a Wizard there are four Kor Warriors, and at the beginning of combat on Bot1's
+# turn its creatures get +1/+0 and indestructible until end of turn; Bot2's Memnite doesn't, nor does anything happen at
+# Bot2's combat.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus x4
+Soul Warden
+Merfolk Looter
+Prodigal Sorcerer
+Squad Commander
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Squad Commander.Cast
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Soul Warden.Power = 2
+? Bot1.Battlefield.Soul Warden.Toughness = 1
+? Bot1.Battlefield.Soul Warden.Keywords = Indestructible
+? Bot1.Battlefield.Kor Warrior Token#4.Power = 2
+? Bot1.Battlefield.Squad Commander.Power = 4
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Kor Warrior Token#4.Power = 1
+Bot1.Battlefield.Kor Warrior Token#5 = (absent)
+Bot1.Battlefield.Soul Warden.Keywords = (absent)
+Bot1.Battlefield.Squad Commander.Power = 3
