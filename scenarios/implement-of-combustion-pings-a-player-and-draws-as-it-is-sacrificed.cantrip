@@ -1,0 +1,46 @@
+# CR 602.2b, 603.10a, the rulings. The {R} can't be paid with a Mox Sapphire. Sacrificed for it, the Implement draws a card
+# before its 1 damage is dealt, to a player or planeswalker only, never to Bot2's Memnite.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Implement of Combustion
+Island
+Island
+Island
+Island
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Implement of Combustion.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Implement of Combustion.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Implement of Combustion.Activate(Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Implement of Combustion.Activate(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Implement of Combustion

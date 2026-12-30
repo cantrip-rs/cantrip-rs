@@ -1,0 +1,6 @@
+{
+  "name": "Implement of Combustion",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{R}, Sacrifice this artifact: It deals 1 damage to target player or planeswalker.\nWhen this artifact is put into a graveyard from the battlefield, draw a card."
+}
