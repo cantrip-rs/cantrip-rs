@@ -1,0 +1,6 @@
+{
+  "name": "Ultimate Alliance",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Ultimate Alliance deals damage equal to the number of creatures you control to target creature."
+}
