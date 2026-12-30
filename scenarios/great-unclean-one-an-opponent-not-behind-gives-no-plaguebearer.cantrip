@@ -1,0 +1,31 @@
+# Great Unclean One: after losing 2 life Bot3 has 20, as many as Bot1 and not less, so only Bot2 gives Bot1 a Plaguebearer of
+# Nurgle.
+
+[Life]
+Bot3: 22
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Great Unclean One
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Great Unclean One.Cast
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Battlefield.Plaguebearer of Nurgle.Power = 1
+Bot1.Battlefield.Plaguebearer of Nurgle#2 = (absent)
