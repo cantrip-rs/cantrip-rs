@@ -1,0 +1,45 @@
+# Aberrant Researcher: "At the beginning of your upkeep, mill a card. If an instant or sorcery card was milled this way, transform
+# this creature." Nothing happens at Bot2's upkeep. On turn 3 the sorcery Pyroclasm is milled and it transforms. Perfected Form
+# has no upkeep trigger, and Bot2's Memnite cannot block it, as it flies.
+
+[Bot1 Deck]
+Gleemox x4
+Aberrant Researcher
+Memnite
+Island
+Pyroclasm
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Aberrant Researcher.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Pyroclasm
+? Bot1.Battlefield.Perfected Form.Power = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Perfected Form; Memnite > Bot2)
+! Bot2.Block(Memnite > Perfected Form)
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Pyroclasm
+Bot2.Life = 14
+Bot1.Battlefield.Perfected Form.Toughness = 4

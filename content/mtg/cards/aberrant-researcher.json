@@ -1,0 +1,24 @@
+{
+  "name": "Aberrant Researcher",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Insect",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nAt the beginning of your upkeep, mill a card. If an instant or sorcery card was milled this way, transform this creature. (To mill a card, put the top card of your library into your graveyard.)",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Perfected Form",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Insect Horror",
+    "power": 5,
+    "toughness": 4,
+    "oracleText": "Flying",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}
