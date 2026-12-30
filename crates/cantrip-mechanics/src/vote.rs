@@ -1,9 +1,9 @@
 //! Vote (CR 701.38a): "Starting with a specified player and proceeding in turn order, each player votes for one of the
-//! given options." Only players still in the game vote (CR 800.4a), and none may abstain. The votes are for permanents or
+//! given options." Only players still in the game vote (CR 800.4a), and none may abstain unless the text says "up to one". The votes are for permanents or
 //! cards (`for_permanents`: Council's Judgment, Custodi Squire) or for words the card names, which have no other rules meaning
 //! (CR 701.38b; `for_options`), each told to the later voters as it is cast. "Each player secretly votes for ..., then those
-//! votes are revealed" is `secretly_for_options`, `secretly_for_players` and `secretly_for_permanents`: nobody learns a vote
-//! before all are cast.
+//! votes are revealed" is `secretly_for_options`, `secretly_for_players`, `secretly_for_permanents` and
+//! `secretly_for_up_to_one_permanent`: nobody learns a vote before all are cast.
 //!
 //! "Will of the council" over two words is `first_option_wins`; "council's dilemma" reads both lists of `for_options`.
 //!
@@ -213,6 +213,18 @@ pub fn secretly_for_players(g: &mut dyn Game, item: &StackItem, another: bool) -
 /// prints it.
 pub fn secretly_for_permanents(g: &mut dyn Game, item: &StackItem, candidates: &[ObjectId]) -> Result<Vec<u32>, Suspend> {
     let ballots = each_votes_in_secret(g, item.object, |g, _, chooser| ask_for_card(g, item.object, chooser, candidates))?;
+    Ok(tally(&ballots, candidates.len()))
+}
+
+/// "Each player secretly votes for up to one [permanent], then those votes are revealed": as `secretly_for_permanents`, but each
+/// voter may vote for none of them, and so is asked over a single candidate too. `noun` is what one of them is called. Vault 11:
+/// Voter's Dilemma prints it.
+pub fn secretly_for_up_to_one_permanent(g: &mut dyn Game, item: &StackItem, candidates: &[ObjectId], noun: &'static str) -> Result<Vec<u32>, Suspend> {
+    let ballots = each_votes_in_secret(g, item.object, |g, _, chooser| {
+        let rule = crate::select::cards(crate::select::up_to(1)).called(noun);
+        let voted = crate::choose::select(g, chooser, item.object, Purpose::Vote, candidates.to_vec(), rule)?;
+        Ok(voted.first().and_then(|&voted| candidates.iter().position(|&c| c == voted)))
+    })?;
     Ok(tally(&ballots, candidates.len()))
 }
 

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, library, select, top_of_library, triggers};
+use cantrip_mechanics::{attach, library, top_of_library, triggers};
 use cantrip_oracle as oracle;
 
 /// "Look at the top six cards of your library. You may put an Aura or Equipment card from among them onto the battlefield. If an
@@ -22,17 +22,7 @@ fn put_an_aura_or_equipment(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     let wanted = |_: &dyn Query, card: ObjectId| eligible.contains(&card);
     library::look_at_top_onto_battlefield_then(g, you, item.object, 6, 1, "Aura or Equipment", wanted, None, false, library::Rest::BottomRandom, |g, arrived| {
         for &entered in arrived {
-            if !g.is_on_battlefield(entered) || !g.chars(entered).has_subtype(equipment) {
-                continue;
-            }
-            let hosts: Vec<ObjectId> =
-                g.permanents_of(you).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && g.can_attach(entered, id)).collect();
-            if !hosts.is_empty() {
-                let rule = select::cards(select::up_to(1)).called("creature");
-                if let Some(&host) = choose::select(g, you, item.object, Purpose::Attach, hosts, rule)?.first() {
-                    g.attach(entered, host);
-                }
-            }
+            attach::may_attach_entered_equipment_to_a_creature(g, you, item.object, entered)?;
         }
         Ok(())
     })?;

@@ -248,6 +248,27 @@ pub fn may_attach_an_equipment_you_control_to(g: &mut dyn Game, player: PlayerId
     Ok(())
 }
 
+/// "If an Equipment is put onto the battlefield this way, you may attach it to a creature you control" (CR 701.3a, 608.2d): of
+/// `entered`, the permanent just put there, if it is an Equipment still on the battlefield. `player` chooses up to one creature it
+/// can be attached to among those they control, not targeting; with none, nobody is asked. Equipment is the word of `source`'s text
+/// (CR 612.2). Armored Skyhunter and Vault 101: Birthday Party print it.
+pub fn may_attach_entered_equipment_to_a_creature(g: &mut dyn Game, player: PlayerId, source: ObjectId, entered: ObjectId) -> Result<(), Suspend> {
+    let equipment = g.words(source).subtype(Subtype::Equipment);
+    if !g.is_on_battlefield(entered) || !g.chars(entered).has_subtype(equipment) {
+        return Ok(());
+    }
+    let hosts: Vec<ObjectId> =
+        g.permanents_of(player).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && g.can_attach(entered, id)).collect();
+    if hosts.is_empty() {
+        return Ok(());
+    }
+    let rule = select::cards(select::up_to(1)).called("creature");
+    if let Some(&host) = choose::select(g, player, source, Purpose::Attach, hosts, rule)?.first() {
+        g.attach(entered, host);
+    }
+    Ok(())
+}
+
 /// "Create a [`token`]. You may attach an Equipment you control to it." (CR 111.1, 701.3a): to each token made, should a replacement
 /// make more than one. Nahiri, Heir of the Ancients and Nahiri, the Lithomancer print it.
 pub fn create_a_token_and_may_equip_it(g: &mut dyn Game, item: &StackItem, token: &'static CardDef) -> Result<(), Suspend> {

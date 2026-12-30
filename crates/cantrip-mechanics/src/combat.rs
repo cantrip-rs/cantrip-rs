@@ -412,13 +412,18 @@ pub fn can_block_an_additional_creature(_: &dyn Query, source: ObjectId, blocker
 /// control this turn too), and the chosen ones are tapped together. None is a number too, so "you may tap any number" is the same
 /// instruction. Guild Summit, Jaddi Lifestrider, Orphans of the Wheat and Yotia Declares War print it.
 pub fn tap_any_number_you_control(g: &mut dyn Game, item: &StackItem, keep: ObjectFilter) -> Result<u32, Suspend> {
+    Ok(tap_any_number_of_yours(g, item, keep)?.len() as u32)
+}
+
+/// `tap_any_number_you_control`, and which permanents were "tapped this way". Urge to Feed puts a counter on each.
+pub fn tap_any_number_of_yours(g: &mut dyn Game, item: &StackItem, keep: ObjectFilter) -> Result<Vec<ObjectId>, Suspend> {
     let you = item.controller;
     let asker = g.item_asker(item, you);
     let untapped: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| !g.obj(id).tapped && keep(g, &asker, id)).collect();
     let chosen = crate::choose::select(g, you, item.object, Purpose::Tap, untapped.clone(), Selection::listed(crate::select::ANY_NUMBER, &untapped, untapped.clone()))?;
     g.tap_together(&chosen);
     g.end_sentence();
-    Ok(chosen.iter().filter(|&&id| g.obj(id).tapped).count() as u32)
+    Ok(chosen.into_iter().filter(|&id| g.obj(id).tapped).collect())
 }
 
 /// "Tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this
