@@ -1,0 +1,58 @@
+# Bot2 destroys Flickerform with its ability on the stack. The creature it was attached to is still exiled with the Aura on it (CR 608.2h) and both return;
+# Flickerform wasn't exiled this way and stays in the graveyard.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Flickerform
+Holy Strength
+Island x12
+
+[Bot2 Deck]
+Gleemox x2
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Flickerform.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Flickerform.Activate
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Flickerform)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Flickerform
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Holy Strength
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+Bot1.Graveyard = Flickerform
+Exile =
