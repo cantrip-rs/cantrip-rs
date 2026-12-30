@@ -1,0 +1,67 @@
+# Tempting Licid: "{G}, {T}: ... becomes an Aura enchantment with enchant creature. Attach it to target creature. You
+# may pay {G} to end this effect." and "All creatures able to block enchanted creature do so." {R} pays for neither.
+# Bot1's Phyrexian Walker wears it on turn 3: Bot2 must block it with both Memnite and Ornithopter (CR 509.1c). Once
+# {G} is paid on turn 5 Bot2 need not block it.
+
+[Bot1 Deck]
+Black Lotus
+Tempting Licid
+Mox Ruby
+Forest
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tempting Licid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Tempting Licid.Activate(Bot1.Battlefield.Phyrexian Walker; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Tempting Licid.Activate(Bot1.Battlefield.Forest)
+Bot1.Battlefield.Tempting Licid.Activate(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tempting Licid.Types = Enchantment
+? Bot1.Battlefield.Tempting Licid.Subtypes = Aura
+? Bot1.Battlefield.Tempting Licid.AttachedTo = Phyrexian Walker
+! Bot1.Tempting Licid.Activate(Mana: short)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+! Bot2.Block(Count: 0)
+! Bot2.Block(Memnite > Phyrexian Walker)
+Bot2.Block(Memnite > Phyrexian Walker; Ornithopter > Phyrexian Walker)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Tempting Licid.Activate
+? Bot1.Mana = {R}
+? Stack.Count = 0
+? Bot1.Battlefield.Tempting Licid.Types = Creature
+? Bot1.Battlefield.Tempting Licid.Subtypes = Licid
+? Bot1.Battlefield.Tempting Licid.AttachedTo = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Battlefield.Tempting Licid.Power = 2
