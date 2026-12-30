@@ -1,0 +1,52 @@
+# Teferi's Moat with Green chosen: Bot2's Scryb Sprites has flying and may attack Bot1; Llanowar Elves, green without
+# flying, can't attack Bot1 but may attack Bot1's Jace Beleren, for "can't attack you" doesn't cover a planeswalker (CR
+# 508.1c, 508.5).
+
+[Bot1 Deck]
+Black Lotus x3
+Teferi's Moat
+Jace Beleren
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Scryb Sprites
+Llanowar Elves
+Forest x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi's Moat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Scryb Sprites.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Scryb Sprites > Bot1; Llanowar Elves > Bot1)
+Bot2.Attack(Scryb Sprites > Bot1; Llanowar Elves > Bot1.Battlefield.Jace Beleren)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2

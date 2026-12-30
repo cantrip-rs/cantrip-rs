@@ -1,0 +1,57 @@
+# Teferi's Moat with Green chosen on turn 5: Bot2's Memnite is colorless, so it is not of the chosen color and may attack Bot1, who drops
+# from 20 to 19 (CR 508.1c, 105.2). Same board as the refused Llanowar Elves attack.
+
+[Bot1 Deck]
+Teferi's Moat
+Plains
+Island
+Mox Pearl
+Mox Sapphire
+Plains x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Teferi's Moat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+[T6 Bot2.BeginCombat]
+Bot2.Attack(Memnite > Bot1)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
