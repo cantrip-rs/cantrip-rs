@@ -1,0 +1,99 @@
+# The Day of the Doctor. I exiles down to Dr. Pulaski and puts the Memnite and the Ornithopter back (CR 701.13a). II, on turn 3, finds Karakas: Bot1 plays that land and casts Pulaski for {1}{W}, two
+# turns after she was exiled. III finds The Master, Gallifrey's End. IV, on turn 7: of four Doctors Bot1 spares three, one of them Bot2's; all other creatures are exiled and the Saga deals 13 damage
+# to Bot1. The Saga gone, The Master can't be cast any more (CR 611.2b).
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Day of the Doctor
+Cult Healer
+Federation Field Medic
+Grizzly Bears
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Ornithopter
+Dr. Pulaski, Cynical Clinician
+Island
+Island
+Karakas
+Island
+Island
+The Master, Gallifrey's End
+Island x25
+
+[Bot2 Deck]
+Emergency Medical Hologram
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Emergency Medical Hologram)
+Bot1.Hand.Cult Healer.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Federation Field Medic.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a +1/+1 counter on target creature. It gains vigilance until end of turn.)
+Bot1.Target(Bot1.Battlefield.Federation Field Medic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.The Day of the Doctor.Cast(Ability: Without paying)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Dr. Pulaski, Cynical Clinician
+? Bot1.Library.Count = 33
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile = Dr. Pulaski, Cynical Clinician; Karakas
+Bot1.Exile.Karakas.Play
+Bot1.Battlefield.Karakas.Activate(Ability: #1)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Exile.Dr. Pulaski, Cynical Clinician.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = The Master, Gallifrey's End
+[T7 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Dr. Pulaski, Cynical Clinician; Cult Healer; Federation Field Medic; Emergency Medical Hologram)
+Bot1.Choose(Dr. Pulaski, Cynical Clinician; Cult Healer; Emergency Medical Hologram)
+? Bot1.Life = 20
+Bot1.Accept
+? Bot1.Life = 7
+? Bot1.Battlefield.The Day of the Doctor = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Karakas.Activate(Ability: #1)
+! Bot1.Exile.The Master, Gallifrey's End.Cast
+
+[Expect]
+Bot1.Battlefield = Omniscience; Cult Healer; Gleemox; Gleemox; Gleemox; Karakas; Dr. Pulaski, Cynical Clinician
+Bot2.Battlefield = Emergency Medical Hologram
+Exile = The Master, Gallifrey's End; Federation Field Medic; Grizzly Bears; Memnite
