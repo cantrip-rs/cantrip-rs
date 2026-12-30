@@ -3355,7 +3355,8 @@ pub(crate) fn cleanup(cx: &mut Cx) -> R<()> {
                     Expiry::EndOfTurn => false,
                     // The turn had no combat phase to end the second at, if it still stands.
                     Expiry::EndOfYourNextTurn | Expiry::EndOfCombatOnYourNextTurn => !(p.player == active && number > p.turn),
-                    Expiry::UntilYourNextEndStep | Expiry::UntilYourNextStep(_) | Expiry::UntilNextTurnOf(_) | Expiry::WhileControls(_) | Expiry::UntilAnotherExiledWith(_) => true,
+                    Expiry::UntilYourNextEndStep | Expiry::UntilYourNextStep(_) | Expiry::UntilNextTurnOf(_) => true,
+                    Expiry::WhileControls(_) | Expiry::WhileOnBattlefield(_) | Expiry::UntilAnotherExiledWith(_) => true,
                 }
         });
     }

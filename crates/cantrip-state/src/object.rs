@@ -3292,6 +3292,11 @@ pub enum Expiry {
     /// Lightning, Security Sergeant (exile the top card of your library, play it) print it; Victor Mancha, Runaway, Taster
     /// of Wares, Hama, the Bloodbender and Kotose, the Silent Spider word theirs about other cards they exile.
     WhileControls(ObjectId),
+    /// "For as long as [this permanent] remains on the battlefield" (CR 611.2b): `WhileControls` whoever controls the object. It
+    /// ends for good the first time the object is not on the battlefield - it leaves (a returned one is a new object, CR 400.7)
+    /// or phases out (CR 702.26f) - and it does nothing if that is already so as it would begin. Another player gaining
+    /// control of it ends nothing. Intet, the Dreamer prints it.
+    WhileOnBattlefield(ObjectId),
     /// "Until [a player's] next turn" (CR 611.2a): it ends as that player's next turn begins, whoever holds it, as
     /// `Duration::UntilNextTurnOf` ends an effect. The player is the one the effect's words name (its controller's "your"), which
     /// is not always the holder: Memory Vessel lets each player play the cards they exiled until its controller's next turn.
@@ -3309,6 +3314,15 @@ impl Expiry {
         match self {
             Expiry::WhileControls(source) => Some(source),
             _ => None,
+        }
+    }
+
+    /// The permanent a "for as long as" permission tracks (CR 611.2b, 702.26f): the one the holder must control
+    /// (`controlled`), or the one that must remain on the battlefield (`Expiry::WhileOnBattlefield`), if it is either.
+    pub fn tracked(self) -> Option<ObjectId> {
+        match self {
+            Expiry::WhileOnBattlefield(source) => Some(source),
+            other => other.controlled(),
         }
     }
 }
