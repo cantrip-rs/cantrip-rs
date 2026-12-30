@@ -1,0 +1,56 @@
+# Foul Watcher with three card types in Bot1's graveyard, Bot2's four do not count: 1/2 flying. Surveil puts the Island into the graveyard, still three types.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Island
+Island
+Island
+Island
+Island
+Island
+Foul Watcher
+Island
+Island
+Island x5
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Foul Watcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+
+[Expect]
+Bot1.Battlefield.Foul Watcher.Power = 1
+Bot1.Battlefield.Foul Watcher.Toughness = 2
+Bot1.Battlefield.Foul Watcher.Keywords = Flying
+Bot1.Graveyard.Count = 7
