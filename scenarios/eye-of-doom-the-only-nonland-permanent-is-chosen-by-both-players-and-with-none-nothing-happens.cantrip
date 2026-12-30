@@ -1,0 +1,73 @@
+# "Each player chooses a nonland permanent": with only lands beside it both players choose Eye of Doom itself, which
+# gets two doom counters. A second Eye is destroyed in response to its ability, and the first left the battlefield
+# before, so nothing can be chosen and nothing happens.
+
+[Variant]
+Bot1: hand 8; maximum 20
+Bot2: hand 7; maximum 20
+
+[Bot1 Deck]
+Eye of Doom
+Eye of Doom
+Island x20
+
+[Bot2 Deck]
+Disenchant
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Eye of Doom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Eye of Doom)
+Bot2.Choose(Eye of Doom)
+? Bot1.Battlefield.Eye of Doom.Counters.Doom = 2
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Eye of Doom)
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Eye of Doom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Battlefield.Plains#4.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Eye of Doom)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Graveyard = Eye of Doom; Eye of Doom
