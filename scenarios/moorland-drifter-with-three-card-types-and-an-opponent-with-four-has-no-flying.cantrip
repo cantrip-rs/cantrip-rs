@@ -1,0 +1,50 @@
+# Moorland Drifter's delirium counts only "cards in YOUR graveyard" (CR 207.2c). Turn 1: Black Lotus pays for a Wheel of Fortune, which
+# puts Black Lotus (artifact), Wheel of Fortune (sorcery) and four Islands (land) into Bot1's graveyard: three card types, not four.
+# The same Wheel makes Bot2 discard Ornithopter (artifact creature), Lightning Bolt (instant) and Islands (land): Bot2's graveyard has
+# four types, which must not count, or the Drifter would fly. On turn 3 the Drifter is a plain 2/2 with no flying; on turn 5 it hits for 2.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Island
+Island
+Island
+Island
+Forest
+Moorland Drifter
+Island x5
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Moorland Drifter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moorland Drifter.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Moorland Drifter > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Moorland Drifter.Keywords = (absent)
+Bot1.Battlefield.Moorland Drifter.Power = 2
+Bot1.Battlefield.Moorland Drifter.Toughness = 2
+Bot1.Graveyard.Count = 6
