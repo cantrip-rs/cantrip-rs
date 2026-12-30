@@ -1,12 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::mana::aura_enters_choosing_a_color;
-use cantrip_mechanics::statics::{plus_pt, your_creatures};
+use cantrip_mechanics::statics::{plus_pt, your_creatures_of_the_chosen_color};
 use cantrip_oracle as oracle;
-
-/// "Creatures you control of the chosen color" (CR 613.4c), as the color layer made them.
-fn your_creatures_of_the_chosen_color(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    q.state().chosen_color(q.linked_to(source)).is_some_and(|color| so_far.colors.has(color)) && your_creatures(q, source, affected, so_far)
-}
 
 /// "Whenever a land's ability causes you to add one or more mana of the chosen color" (CR 106.4): any ability of a land, whoever
 /// controls it, once however much it adds. The land is asked as it last was if it is gone (CR 608.2h). Mana another permanent's
