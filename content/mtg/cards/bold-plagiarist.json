@@ -1,0 +1,11 @@
+{
+  "name": "Bold Plagiarist",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Vampire Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhenever an opponent puts one or more counters on a creature they control, they put the same number and kind of counters on this creature.",
+  "keywords": [
+    "Flash"
+  ]
+}

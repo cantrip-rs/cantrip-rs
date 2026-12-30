@@ -1,0 +1,45 @@
+# Battlegrowth on Bot2's own Grizzly Bears, a creature and no artifact, gives Bold Plagiarist a +1/+1 counter; the charge counter
+# Bot2's Everflowing Chalice, no creature, enters with gives none.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Bold Plagiarist
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Grizzly Bears
+Battlegrowth
+Everflowing Chalice
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bold Plagiarist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Battlegrowth.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Bold Plagiarist.Counters.PlusOnePlusOne = 1
