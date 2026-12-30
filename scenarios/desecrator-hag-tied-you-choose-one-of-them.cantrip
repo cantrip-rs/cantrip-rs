@@ -1,0 +1,36 @@
+# Serra Angel and Air Elemental tie at 4 power: Bot1 chooses one of those two, not none and not
+# Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Desecrator Hag
+Mox Jet
+Island
+Island
+Air Elemental
+Serra Angel
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Air Elemental; Serra Angel; Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Desecrator Hag.Cast
+! Bot1.Choose(Memnite)
+! Bot1.Choose()
+Bot1.Choose(Air Elemental)
+
+[Expect]
+Bot1.Hand = Air Elemental; Island; Island
+Bot1.Graveyard.Serra Angel.Power = 4

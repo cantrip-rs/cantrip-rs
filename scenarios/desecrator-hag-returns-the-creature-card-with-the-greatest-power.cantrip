@@ -1,0 +1,43 @@
+# Bot1's graveyard has Hill Giant (3), Serra Angel (4) and Memnite (1); the Angel comes back with nothing asked. Shivan Dragon (5) in
+# Bot2's graveyard is not "in your graveyard".
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Desecrator Hag
+Mox Jet
+Mox Sapphire
+Tome Scour
+Hill Giant
+Serra Angel
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x7
+Shivan Dragon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Hill Giant; Serra Angel; Memnite)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Desecrator Hag.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Serra Angel
+Bot1.Graveyard.Hill Giant.Power = 3
+Bot2.Graveyard.Shivan Dragon.Power = 5
