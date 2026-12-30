@@ -1,0 +1,51 @@
+# Bighorner Rancher: "Sacrifice this creature: You gain life equal to the greatest toughness among other creatures you control."
+# On turn 11 Memnite (toughness 1) is cast, then Bighorner Rancher (toughness 5) is sacrificed: Bot1 gains 1 life, not 5, so the creature itself does not count.
+
+[Bot1 Deck]
+Bighorner Rancher
+Forest x6
+Memnite
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bighorner Rancher.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bighorner Rancher.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Life = 21
+Bot1.Graveyard = Bighorner Rancher
+Bot1.Battlefield.Memnite.Power = 1
