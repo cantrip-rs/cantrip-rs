@@ -1,0 +1,51 @@
+# Pack's Disdain with Faerie chosen counts permanents, not creatures: Bot1's Bitterblossom, a Kindred Enchantment, is one
+# (CR 308.1). Bot2's Scryb Sprites, a Faerie too, isn't Bot1's: Bot2's Grizzly Bears gets -1/-1 until end of turn.
+
+[Bot1 Deck]
+Black Lotus x3
+Bitterblossom
+Pack's Disdain
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Scryb Sprites
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Scryb Sprites.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pack's Disdain.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Faerie)
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
