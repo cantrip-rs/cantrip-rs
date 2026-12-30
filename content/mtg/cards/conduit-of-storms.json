@@ -1,0 +1,15 @@
+{
+  "name": "Conduit of Storms",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Werewolf Horror",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, add {R} at the beginning of your next main phase this turn.\n{3}{R}{R}: Transform this creature.",
+  "backFace": {
+    "name": "Conduit of Emrakul",
+    "type": "Creature — Eldrazi Werewolf",
+    "power": 5,
+    "toughness": 4,
+    "oracleText": "Whenever this creature attacks, add {C}{C} at the beginning of your next main phase this turn."
+  }
+}

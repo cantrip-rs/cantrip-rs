@@ -1,0 +1,44 @@
+# "At the beginning of your next main phase this turn": Bot1 ends turn 3 in combat with Sundial of the Infinite, so turn 3 has no
+# more main phase. The first main phase of turn 5 adds no mana.
+
+[Bot1 Deck]
+Gleemox x4
+Conduit of Storms
+Sundial of the Infinite
+Mountain
+Mountain x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Conduit of Storms.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sundial of the Infinite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Conduit of Storms > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Delayed.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Sundial of the Infinite.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Mana =
+Turn = 5
+Delayed.Count = 0

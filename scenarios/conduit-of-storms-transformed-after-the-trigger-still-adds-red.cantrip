@@ -1,0 +1,43 @@
+# Conduit of Storms attacks and transforms after its attack trigger resolved. The ability that triggered was the front face's, so
+# it adds {R} and not {C}{C} at the second main phase (CR 603.7, 113.7a).
+
+[Bot1 Deck]
+Gleemox x6
+Conduit of Storms
+Mountain x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Conduit of Storms.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Conduit of Storms > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Conduit of Storms.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Conduit of Emrakul.Power = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Mana = {R}
+Bot2.Life = 15
