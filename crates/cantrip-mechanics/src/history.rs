@@ -902,6 +902,15 @@ pub fn creatures_died_in(history: History<'_>, state: &GameState, under: Option<
         .count()
 }
 
+/// "Each [subtype] that died this turn" (CR 700.4): every permanent put into a graveyard from the battlefield this turn that was of
+/// `subtype` as it last existed there (CR 608.2h), whoever controlled it. The subtype alone is any permanent of the type (CR 109.2), so
+/// a kindred artifact with changeling counts though it is no creature. The count of each Zubera's dies trigger, itself included.
+pub fn died_this_turn_with_subtype(q: &dyn Query, subtype: Subtype) -> u32 {
+    let died = EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).to(ZoneKind::Graveyard).this_turn();
+    let was_one = |old| q.state().last_known(old).is_some_and(|l| l.subtypes.has(subtype));
+    count_u32(q.history().select(died).filter(|r| matches!(r.event, Event::ZoneChange { old, .. } if was_one(old))).count())
+}
+
 /// "If a creature died this turn" as a condition (CR 603.4, 700.4): any creature's, a token's included, asked of the history as the
 /// trigger event happens and again as the ability resolves. Compy Swarm, Osai Vultures, Scorpion, Seething Striker and Slumbering
 /// Cerberus print it.
