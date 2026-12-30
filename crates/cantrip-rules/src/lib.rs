@@ -542,6 +542,8 @@ mod investigate_event_tests;
 #[cfg(test)]
 mod clash_tests;
 #[cfg(test)]
+mod villainous_tests;
+#[cfg(test)]
 mod vote_tests;
 #[cfg(test)]
 mod kinship_tests;
@@ -5342,6 +5344,18 @@ impl cantrip_api::Game for Cx<'_> {
             _ => {}
         });
         votes
+    }
+
+    fn additional_villainous_choices(&self, player: PlayerId) -> u32 {
+        let mut additional = 0;
+        for opponent in self.s().apnap().filter(|&p| p != player) {
+            permissions::each_play_rule(self, self.cards(), opponent, |_, rule| {
+                if let PlayRule::OpponentsAdditionalVillainousChoices(n) = rule {
+                    additional += u32::from(*n);
+                }
+            });
+        }
+        additional
     }
 
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool) {

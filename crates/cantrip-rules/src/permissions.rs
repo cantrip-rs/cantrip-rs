@@ -312,7 +312,7 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
     each_play_rule_named(cx, cx.cards(), player, |source, ability, rule| match rule {
         PlayRule::ExtraLandPlays(n) | PlayRule::PlayersExtraLandPlays(n) => rules.extra += *n as u32,
         PlayRule::AnyNumberOfLandPlays => rules.unlimited = true,
-        PlayRule::HandForetell | PlayRule::EchoForNothing => {}
+        PlayRule::HandForetell | PlayRule::EchoForNothing | PlayRule::OpponentsAdditionalVillainousChoices(_) => {}
         // About cards being drawn, not land plays: Booby Trap.
         PlayRule::RevealsCardsDrawn(_) => {}
         PlayRule::LandsFromGraveyard => {

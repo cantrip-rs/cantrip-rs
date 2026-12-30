@@ -4991,6 +4991,10 @@ pub enum PlayRule {
     /// creature turned face down after the rule began is seen too. Face-down spells on the stack stay hidden (the rulings
     /// of Found Footage and Lumbering Laundry). Found Footage; Lumbering Laundry's activated ability grants it.
     LookAtFaceDown(fn(&dyn Query, &Asker, ObjectId) -> bool),
+    /// "If an opponent would face a villainous choice, they face that choice an additional time" (CR 701.55c): each
+    /// opponent of the permanent's controller faces one this many more times, whoever says to face it (The Valeyard).
+    /// `Game::additional_villainous_choices`.
+    OpponentsAdditionalVillainousChoices(u8),
     /// "As long as [condition], [rules]": the rules apply only while the condition holds, asked with the permanent as source
     /// and its controller. A Case's "Solved - [static ability]" means "As long as this Case is solved, [static ability]"
     /// (CR 702.169b): `cantrip_mechanics::solved::play_rules`.
