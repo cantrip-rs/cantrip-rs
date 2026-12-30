@@ -1836,6 +1836,7 @@ impl<'a> Projector<'a> {
             SpellsAllowed::Creature => text.push_str(", as a creature spell"),
             SpellsAllowed::Artifact => text.push_str(", as an artifact spell"),
             SpellsAllowed::Equipment => text.push_str(", as an Equipment spell"),
+            SpellsAllowed::OneOfEachCardType => text.push_str(", one spell of each nonland card type"),
             SpellsAllowed::None => text.push_str(", as a land only"),
         }
         if grant.sorcery_speed {

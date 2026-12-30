@@ -3435,6 +3435,11 @@ pub enum SpellsAllowed {
     Artifact,
     /// "You may cast Equipment spells this way": Nahiri, Forged in Fury.
     Equipment,
+    /// "For each nonland card type, you may cast a spell of that type from among the exiled cards": Aminatou's Augury. The spells
+    /// cast by the permissions one spell or ability gave (`Cast::by`) this turn and this one, each with a nonland card type of its
+    /// own among the types it has: a spell of two types takes either, whichever leaves the others theirs, and no one declares
+    /// which. Nothing is asked of a turn before, so it goes with a permission for the turn.
+    OneOfEachCardType,
     /// "You may play lands from among those cards" (CR 305.1, `PlayGrant::lands`): no spell, whatever faces the card has. The Omenkeel.
     None,
 }

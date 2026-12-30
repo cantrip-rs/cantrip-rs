@@ -1252,6 +1252,8 @@ pub(crate) enum Allows {
     Any,
     /// The spells a play permission names (`PlayGrant::spells`): "you may cast red spells from among them".
     Spells(SpellsAllowed),
+    /// One spell of each nonland card type from among the cards this grant names (`SpellsAllowed::OneOfEachCardType`).
+    OnePerCardType(Grant),
     /// A permanent's permission to cast cards in exile (Dawnhand Dissident's "creature spells").
     Exile(Asker, &'static ExileCast),
     /// A permanent's rule for the top of the library (Mystic Forge's "artifact spells and colorless spells").
@@ -1272,12 +1274,25 @@ impl Allows {
             Allows::Spells(SpellsAllowed::Creature) => q.chars(card).is(CardType::Creature),
             Allows::Spells(SpellsAllowed::Artifact) => q.chars(card).is(CardType::Artifact),
             Allows::Spells(SpellsAllowed::Equipment) => q.chars(card).has_subtype(Subtype::Equipment),
-            Allows::Spells(SpellsAllowed::None) => false,
+            // Named by no grant, it is of no group of cards (`Route::permission`).
+            Allows::Spells(SpellsAllowed::OneOfEachCardType | SpellsAllowed::None) => false,
+            Allows::OnePerCardType(by) => {
+                let mut spells: Vec<TypeSet> = q.history().casts_by(player).filter(|c| c.by == by).map(|c| c.types).collect();
+                spells.push(q.chars(card).types);
+                each_has_a_card_type_of_its_own(&spells, TypeSet::of(&[CardType::Land]))
+            }
             Allows::Exile(asker, c) => (c.allows)(q, &asker, card, player),
             Allows::Top(asker, f) => allowed_with_some_x(q, &asker, f, card),
             Allows::Way(way, _) => way.usable_cost(q, card, player).is_some(),
         }
     }
+}
+
+/// Whether `spells` can each be given a card type it has that no other is given and `taken` hasn't: "for each nonland card type,
+/// you may cast a spell of that type" of all of them.
+fn each_has_a_card_type_of_its_own(spells: &[TypeSet], taken: TypeSet) -> bool {
+    let Some((first, rest)) = spells.split_first() else { return true };
+    first.iter().any(|t| !taken.has(t) && each_has_a_card_type_of_its_own(rest, taken.with(t)))
 }
 
 /// The most mana value a spell's X is tried up to before it is cast (`allowed_with_some_x`, `deltas_by_x`): no permission and no

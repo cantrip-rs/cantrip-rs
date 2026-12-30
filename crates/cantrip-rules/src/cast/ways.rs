@@ -64,9 +64,10 @@ impl Route {
     pub(super) const RULES: Route = Route { by: None, kind: RouteKind::Permission, terms: PlayGrant::CAST, additional: &Cost::NONE, allows: Allows::Any };
 
     const fn permission(by: Option<Grant>, terms: PlayGrant) -> Route {
-        let allows = match terms.spells {
-            SpellsAllowed::Any => Allows::Any,
-            some => Allows::Spells(some),
+        let allows = match (terms.spells, by) {
+            (SpellsAllowed::Any, _) => Allows::Any,
+            (SpellsAllowed::OneOfEachCardType, Some(by)) => Allows::OnePerCardType(by),
+            (some, _) => Allows::Spells(some),
         };
         Route { by, terms, allows, ..Route::RULES }
     }
@@ -122,7 +123,7 @@ impl Route {
     pub(super) fn choice(&self) -> &'static [ExtraCost] {
         match self.allows {
             Allows::Way(_, way) => way.additional_choice,
-            Allows::Any | Allows::Spells(_) | Allows::Exile(..) | Allows::Top(..) => &[],
+            Allows::Any | Allows::Spells(_) | Allows::OnePerCardType(_) | Allows::Exile(..) | Allows::Top(..) => &[],
         }
     }
 
