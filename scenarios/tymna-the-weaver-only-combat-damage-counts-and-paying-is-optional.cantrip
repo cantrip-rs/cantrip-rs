@@ -1,0 +1,53 @@
+# On turn 1 Lightning Bolt damages Bot2, which is no combat damage: X is 0, and nothing is asked or drawn. On turn 3 Tymna's lifelink
+# combat damage hits Bot2, 1 life would draw a card, and Bot1 declines. On turn 5 it pays.
+
+[Bot1 Deck]
+Gleemox x4
+Tymna the Weaver
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Tymna the Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tymna the Weaver > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Life = 22
+? Bot1.Hand.Count = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Tymna the Weaver > Bot2)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 5
+Bot1.Life = 23
+Bot1.Hand.Count = 4
+Bot2.Life = 13
