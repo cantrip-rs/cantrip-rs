@@ -1,0 +1,22 @@
+# Bot1 keeps its Mountain: the Volcano is sacrificed.
+
+[Bot1 Deck]
+Mountain
+Dormant Volcano
+Island x5
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Dormant Volcano.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot1.Graveyard = Dormant Volcano

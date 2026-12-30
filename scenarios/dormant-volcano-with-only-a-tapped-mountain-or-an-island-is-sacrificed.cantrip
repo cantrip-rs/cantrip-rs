@@ -1,0 +1,30 @@
+# The Mountain was tapped for mana with the ability on the stack, and an Island is no Mountain: Bot1 can't pay, and the Volcano goes.
+
+[Bot1 Deck]
+Mountain
+Island
+Dormant Volcano
+Exploration
+Mox Emerald
+Island x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Dormant Volcano.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Dormant Volcano
+
+[Expect]
+Bot1.Battlefield = Exploration; Island; Mountain; Mox Emerald
+Bot1.Graveyard = Dormant Volcano

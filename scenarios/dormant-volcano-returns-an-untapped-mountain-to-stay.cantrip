@@ -1,0 +1,31 @@
+# Bot1 returns the Mountain it chooses to its hand and Dormant Volcano, which entered tapped, stays. On turn 7 it makes {C}{R}.
+
+[Bot1 Deck]
+Mountain
+Snow-Covered Mountain
+Dormant Volcano
+Island x4
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Dormant Volcano.Play
+? Bot1.Battlefield.Dormant Volcano.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Snow-Covered Mountain)
+? Bot1.Battlefield = Dormant Volcano; Mountain
+? Bot1.Hand.Count = 7
+[T7 Bot1.Main1]
+Bot1.Battlefield.Dormant Volcano.Activate
+? Bot1.Mana = {R}{C}
+
+[Expect]
+Bot1.Battlefield.Dormant Volcano.Tapped = true
