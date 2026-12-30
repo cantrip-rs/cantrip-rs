@@ -1,0 +1,8 @@
+{
+  "name": "Heap Doll",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Exile target card from a graveyard."
+}
