@@ -1,0 +1,46 @@
+# Prowess of the Fair, a Kindred Enchantment, is an Elf that entered this turn. Dominion wins, the Ring tempts Bot1, and
+# Galadriel, its only creature, becomes the Ring-bearer and gets the +1/+1 counter: a 5/6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Galadriel, Elven-Queen
+Mox Jet
+Swamp
+Prowess of the Fair
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galadriel, Elven-Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prowess of the Fair.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(dominion)
+Bot2.Modes(dominion)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.RingTempted = 1
+Bot1.Battlefield.Galadriel, Elven-Queen.RingBearer = true
+Bot1.Battlefield.Galadriel, Elven-Queen.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Galadriel, Elven-Queen.Power = 5

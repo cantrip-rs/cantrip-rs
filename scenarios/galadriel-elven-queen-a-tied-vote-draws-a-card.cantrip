@@ -1,0 +1,40 @@
+# Same board as the dominion scenario, but Bot2 votes guidance against Bot1's dominion. The vote is tied, so Galadriel's controller draws a
+# card and the Ring does not tempt anyone. Bot1 has 3 cards in hand after casting Llanowar Elves and drawing for the tie.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Sol Ring
+Galadriel, Elven-Queen
+Llanowar Elves
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galadriel, Elven-Queen.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Modes(dominion)
+Bot2.Modes(guidance)
+
+[Expect]
+Bot1.RingTempted = (absent)
+Bot1.Hand.Count = 3

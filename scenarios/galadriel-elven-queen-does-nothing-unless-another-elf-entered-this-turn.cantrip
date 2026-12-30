@@ -1,0 +1,58 @@
+# Galadriel's trigger asks for another Elf that entered this turn (CR 603.4). On turn 1 only Galadriel herself has; on turn 3
+# Llanowar Elves entered on turn 1 (after combat) and Yeva, Nature's Herald, an Elf, entered this turn under Bot2's control. No
+# vote is held on either turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Galadriel, Elven-Queen
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Yeva, Nature's Herald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galadriel, Elven-Queen.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 0
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Yeva, Nature's Herald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Yeva, Nature's Herald.Power = 4
+Bot1.RingTempted = (absent)
+Bot1.Hand.Count = 3
