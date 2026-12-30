@@ -1,0 +1,83 @@
+# Three players: two Memnites hit Bot2 and one hits Bot3, two triggers, so two quest counters and two Foods. Sacrificing a
+# Food gives +2/+2; for the second, Sierra is killed with the ability on the stack and X is what it had (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Memnite
+Memnite
+Sierra, Nuka's Biggest Fan
+Mox Ruby
+Mox Jet
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Murder
+Island x14
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sierra, Nuka's Biggest Fan.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Sierra, Nuka's Biggest Fan.Types = Creature
+? Bot1.Battlefield.Sierra, Nuka's Biggest Fan.Supertypes = Legendary
+? Bot1.Battlefield.Sierra, Nuka's Biggest Fan.Subtypes = Citizen; Human
+? Bot1.Battlefield.Sierra, Nuka's Biggest Fan.Colors = White
+? Bot1.Battlefield.Sierra, Nuka's Biggest Fan.Power = 3
+? Bot1.Battlefield.Sierra, Nuka's Biggest Fan.Toughness = 4
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot3)
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Sierra, Nuka's Biggest Fan.Counters.Quest = 2
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Food Token#1.Activate
+Bot1.Target(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite#1.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 23
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Target(Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Sierra, Nuka's Biggest Fan)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sierra, Nuka's Biggest Fan = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot3.Life = 19
+Bot1.Battlefield.Memnite#2.Power = 3
+Bot1.Battlefield.Memnite#2.Toughness = 3
