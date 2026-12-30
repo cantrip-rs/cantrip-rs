@@ -1,0 +1,89 @@
+# Mobilized District with Isamaru, Hound of Konda, and Liliana of the Veil costs {2}. A Memnite, a legendary artifact that is no creature
+# (Umezawa's Jitte) and Bot2's Isamaru count for nothing, so one mana is short. It is a 3/3 Citizen land until end of turn, with vigilance.
+
+[Variant]
+Bot1: hand 13; maximum 20
+Bot2: hand 2; maximum 20
+
+[Bot1 Deck]
+Mobilized District
+Gleemox x7
+Isamaru, Hound of Konda
+Liliana of the Veil
+Memnite
+Umezawa's Jitte
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Isamaru, Hound of Konda
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mobilized District.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Hand.Umezawa's Jitte.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Mobilized District.Activate(Ability: Add)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Mobilized District.Activate(Ability: Citizen; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mobilized District.Activate(Ability: Citizen)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mobilized District.Types = Land; Creature
+? Bot1.Battlefield.Mobilized District.Subtypes = Citizen
+? Bot1.Battlefield.Mobilized District.Power = 3
+? Bot1.Battlefield.Mobilized District.Toughness = 3
+? Bot1.Battlefield.Mobilized District.Keywords = Vigilance
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Mobilized District.Types = Land
+? Bot1.Battlefield.Mobilized District.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mobilized District.Activate(Ability: Citizen)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mobilized District > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Battlefield.Mobilized District.Activate(Ability: Add)
+? Bot1.Mana = {C}
+? Turn = 5
+? Bot1.Battlefield.Mobilized District.Types = Land; Creature
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mobilized District.Types = Land; Creature
