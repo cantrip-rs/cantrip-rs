@@ -1,0 +1,54 @@
+# Bounty Hunter's first ability puts a bounty counter on Bot2's nonblack Ornithopter (CR 122.1); its second ability then destroys the creature that has the counter (Oracle text, CR 602.2).
+[Bot1 Deck]
+Bounty Hunter
+Mox Jet
+Forest
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bounty Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Bounty Hunter.Activate(Bot2.Battlefield.Ornithopter; Ability: Put a bounty counter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Counters.Bounty = 1
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Bounty Hunter.Activate(Bot2.Battlefield.Ornithopter; Ability: Destroy target creature)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Ornithopter
