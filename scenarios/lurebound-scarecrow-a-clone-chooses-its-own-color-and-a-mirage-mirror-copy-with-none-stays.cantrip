@@ -1,0 +1,59 @@
+# Bot1's Lurebound Scarecrow has White chosen and stays beside Savannah Lions. Clone enters as a copy, chooses Red (CR
+# 614.12) and is sacrificed: Bot1 controls nothing red. Mirage Mirror becomes a copy without entering as one, so no color
+# was chosen for it (CR 607.5a, 707.6) and it is never sacrificed: a Mirror again on the next turn.
+
+[Bot1 Deck]
+Black Lotus x4
+Savannah Lions
+Lurebound Scarecrow
+Clone
+Mirage Mirror
+Plains
+Plains x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lurebound Scarecrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirage Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Lurebound Scarecrow)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Lurebound Scarecrow; Mirage Mirror; Plains; Savannah Lions
+? Bot1.Graveyard = Clone; Black Lotus; Black Lotus; Black Lotus; Black Lotus
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Lurebound Scarecrow)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Lurebound Scarecrow; Lurebound Scarecrow; Plains; Plains; Savannah Lions
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Lurebound Scarecrow; Mirage Mirror; Plains; Plains; Savannah Lions

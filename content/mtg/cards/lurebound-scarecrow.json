@@ -1,0 +1,8 @@
+{
+  "name": "Lurebound Scarecrow",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "As this creature enters, choose a color.\nWhen you control no permanents of the chosen color, sacrifice this creature."
+}
