@@ -1,0 +1,73 @@
+# Witch's Vengeance ({1}{B}{B}) names the Dragon type on turn 9: Bot1's Moonveil Dragon (5/5, cost {3}{R}{R}{R}) gets -3/-3, so it is 2/2
+# that turn. A -2/-2 or power-only -2 version would leave it at 3/3 or 3/5, so both numbers are checked. On turn 10 it is 5/5 again.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Moonveil Dragon
+Mountain
+Witch's Vengeance
+Mountain
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Moonveil Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Witch's Vengeance.Cast
+Bot1.Pass
+Bot1.Modes(Dragon)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Moonveil Dragon.Power = 2
+? Bot1.Battlefield.Moonveil Dragon.Toughness = 2
+[T10 Bot2.Main1]
+? Bot1.Battlefield.Moonveil Dragon.Power = 5
+? Bot1.Battlefield.Moonveil Dragon.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Moonveil Dragon.Power = 5
+Bot1.Battlefield.Moonveil Dragon.Toughness = 5
