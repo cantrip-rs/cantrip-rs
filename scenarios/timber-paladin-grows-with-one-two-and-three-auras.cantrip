@@ -1,0 +1,43 @@
+# Flight changes no power. One Aura: 3/3. Two: 5/5 and vigilance. Three: 10/10, vigilance and trample.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Timber Paladin
+Flight
+Flight
+Flight
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Timber Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Timber Paladin.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flight.Cast(Timber Paladin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Timber Paladin.Power = 3
+? Bot1.Battlefield.Timber Paladin.Toughness = 3
+? Bot1.Battlefield.Timber Paladin.Keywords = Flying
+Bot1.Hand.Flight.Cast(Timber Paladin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Timber Paladin.Power = 5
+? Bot1.Battlefield.Timber Paladin.Keywords = Flying; Vigilance
+Bot1.Hand.Flight.Cast(Timber Paladin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Timber Paladin.Power = 10
+Bot1.Battlefield.Timber Paladin.Toughness = 10
+Bot1.Battlefield.Timber Paladin.Keywords = Flying; Trample; Vigilance
