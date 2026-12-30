@@ -1,0 +1,6 @@
+{
+  "name": "Coerced Confession",
+  "manaCost": "{4}{U/B}",
+  "type": "Sorcery",
+  "oracleText": "Target player mills four cards. You draw a card for each creature card put into their graveyard this way."
+}

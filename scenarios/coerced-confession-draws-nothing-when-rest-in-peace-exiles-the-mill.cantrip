@@ -1,0 +1,46 @@
+# "You draw a card for each creature card put into their graveyard this way": Bot2's Rest in Peace exiles the four
+# milled Grizzly Bears instead, so none was put into a graveyard and Bot1 draws nothing (CR 614.6, 701.17c).
+
+[Bot1 Deck]
+Black Lotus
+Coerced Confession
+Island x5
+Island
+Island x8
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Rest in Peace
+Island x5
+Grizzly Bears x4
+Forest
+Island x8
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Rest in Peace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coerced Confession.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 9
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 8

@@ -1,0 +1,36 @@
+# "Target player mills four cards. You draw a card for each creature card put into their graveyard this way": Black Lotus is cast on
+# turn 1, and on turn 3 Coerced Confession is cast for five mana (Lotus for three blue, two Islands) targeting Bot2. Bot2's library is
+# ordered so the four cards milled are Island, Grizzly Bears, Island and Island: one creature card, so Bot1 draws exactly one card
+# (CR 701.17a, 608.2c). Bot2 draws once, on turn 2, leaving 8 cards in its library.
+
+[Bot1 Deck]
+Black Lotus
+Coerced Confession
+Island x18
+
+[Bot2 Deck]
+Island x9
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Coerced Confession.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Island; Island; Grizzly Bears; Island
+Bot2.Library.Count = 8
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 11
