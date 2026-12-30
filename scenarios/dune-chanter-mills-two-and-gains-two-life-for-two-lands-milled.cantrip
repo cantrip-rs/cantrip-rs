@@ -1,0 +1,43 @@
+# Dune Chanter: "{T}: Mill two cards. You gain 1 life for each land card milled this way." The two cards milled on turn 7 are both
+# Swamps, so both are land cards and Bot1 gains two life (20 to 22). The Chanter stays on the battlefield (the ability is a tap).
+
+[Bot1 Deck]
+Dune Chanter
+Forest x3
+Lightning Bolt
+Island x2
+Island x3
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dune Chanter.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Dune Chanter.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 22
+Bot1.Graveyard = Swamp; Swamp
+Bot1.Battlefield.Dune Chanter.Power = 2
+Stack.Count = 0

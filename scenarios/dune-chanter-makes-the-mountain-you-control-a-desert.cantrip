@@ -1,0 +1,42 @@
+# Dune Chanter: "Lands you control and land cards you own that aren't on the battlefield are Deserts in addition to their other types."
+# Bot1's Mountain and the Dryad Arbor in its hand (a land card, CR 205.3i) are Deserts and keep their types; the Memnite in its hand is
+# no land and gets nothing. Bot2's Island on the battlefield and the Dryad Arbor in its hand are no Deserts.
+
+[Bot1 Deck]
+Dune Chanter
+Forest x2
+Mountain
+Memnite
+Dryad Arbor
+Plains
+Plains x2
+Island
+Plains x20
+
+[Bot2 Deck]
+Dryad Arbor
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dune Chanter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mountain.Subtypes = Desert; Mountain
+Bot1.Hand.Dryad Arbor.Subtypes = Desert; Dryad; Forest
+Bot1.Hand.Memnite.Subtypes = Construct
+Bot2.Battlefield.Island.Subtypes = Island
+Bot2.Hand.Dryad Arbor.Subtypes = Dryad; Forest
+Bot1.Battlefield.Dune Chanter.Keywords = Reach

@@ -1,0 +1,43 @@
+# Dune Chanter: "Lands you control have '{T}: Add one mana of any color.'" (layer 6, granted to every land you control). Bot1 casts
+# Dune Chanter with three Forests on turn 5, then on turn 7 plays an Island and taps it for red; the red pays for Lightning Bolt, so
+# Bot2 takes 3. Without the grant an Island makes only blue mana and the red Activate is refused (CR 605.1a).
+
+[Bot1 Deck]
+Dune Chanter
+Forest x3
+Lightning Bolt
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dune Chanter.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Battlefield.Dune Chanter.Power = 2
+Stack.Count = 0
