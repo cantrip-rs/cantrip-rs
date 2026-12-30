@@ -1,0 +1,25 @@
+# Vitality Charm's first mode ("Create a 1/1 green Insect creature token", CR 111.1): cast for {G} on turn 1, Bot1 has one 1/1 Insect token and
+# the Forest it was paid with, and nothing else on the battlefield.
+[Bot1 Deck]
+Forest
+Vitality Charm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Vitality Charm.Cast
+Bot1.Modes(Create a 1/1 green Insect creature token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Insect Token
+Bot1.Battlefield.Insect Token.Power = 1
+Bot1.Battlefield.Insect Token.Toughness = 1
+Bot1.Battlefield.Insect Token.Colors = Green
+Bot1.Battlefield.Insect Token.Types = Creature
+Bot1.Battlefield.Insect Token.Subtypes = Insect
