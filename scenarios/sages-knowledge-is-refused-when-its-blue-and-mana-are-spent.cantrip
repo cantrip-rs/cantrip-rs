@@ -1,0 +1,40 @@
+# Sage's Knowledge (CR 115.1, 107.4): a sorcery costing {2}{U}. Bot1 spends its Island (blue), Mox Ruby and Forest on Divination; the Divination in
+# Bot1's graveyard is a legal target, but no mana is left, so Sage's Knowledge is refused. Divination draws two Forests when it resolves.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Divination
+Sage's Knowledge
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Divination
+! Bot1.Hand.Sage's Knowledge.Cast(Bot1.Graveyard.Divination; Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Divination
