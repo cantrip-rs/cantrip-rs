@@ -1,0 +1,33 @@
+# "Target opponent discards two cards, mills a card, and loses 1 life. You gain 1 life.": Mind Drain, cast on turn 1 off Black
+# Lotus with Bot2 as its target. Bot2 chooses two Islands to discard, its top Island goes to its graveyard, and it loses 1 life;
+# then Bot1 gains 1 life (CR 701.9a, 701.17a, 119.3). Bot2 is at 19 with 5 cards in hand, 12 in its library and 3 in its
+# graveyard; Bot1 is at 21. Bot1, no opponent of itself, is refused as the target.
+
+[Bot1 Deck]
+Black Lotus
+Mind Drain
+Swamp x5
+Forest
+Mountain
+Plains x2
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Mind Drain.Cast(Bot1)
+Bot1.Hand.Mind Drain.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island#1; Island#2)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 3
+Bot2.Library.Count = 12
