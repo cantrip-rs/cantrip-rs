@@ -1,0 +1,18 @@
+# Blighted Fen: {T} adds {C} (CR 605.1a, 106.4) and the Fen is a land. The colorless mana stays in the pool until the phase ends.
+
+[Bot1 Deck]
+Blighted Fen
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blighted Fen.Play
+? Bot1.Battlefield.Blighted Fen.Types = Land
+Bot1.Battlefield.Blighted Fen.Activate(Ability: Add)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Blighted Fen.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Blighted Fen.Tapped = true
