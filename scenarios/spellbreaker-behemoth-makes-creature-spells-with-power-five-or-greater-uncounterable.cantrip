@@ -1,0 +1,71 @@
+# Spellbreaker Behemoth is on the battlefield from turn 1. On turn 7 Bot1 casts Craw Wurm, a 6/4 creature spell with power 6 (CR 112.2), and
+# Bot2's Counterspell cannot counter it: the static "Creature spells you control with power 5 or greater can't be countered" applies to
+# the spell on the stack. The Craw Wurm resolves as a 6/4. Bot2 draws on turn 6, which the script passes through, and with eight cards
+# discards a Forest to its hand size at cleanup (CR 514.1), so that Forest is in its graveyard beside the Counterspell.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Forest
+Spellbreaker Behemoth
+Forest
+Grizzly Bears
+Craw Wurm
+Forest x10
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Forest x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spellbreaker Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Craw Wurm)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Craw Wurm.Power = 6
+Bot1.Battlefield.Craw Wurm.Toughness = 4
+Bot1.Battlefield.Spellbreaker Behemoth.Power = 5
+Bot2.Graveyard = Counterspell; Forest

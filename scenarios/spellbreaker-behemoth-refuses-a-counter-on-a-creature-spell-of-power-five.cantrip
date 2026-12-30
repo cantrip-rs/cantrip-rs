@@ -1,0 +1,67 @@
+# Spellbreaker Behemoth is on the battlefield from turn 1. On turn 5 Bot1 casts Baneslayer Angel, a 5/5 creature spell with power exactly
+# five ({3}{W}{W}: Mox Pearl and the turn-3 Plains give the two white). The static covers power five or greater, so Bot2's Counterspell
+# resolves without countering the Angel, so the Angel stays a 5/5 (the Counterspell itself goes to the graveyard).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Forest
+Spellbreaker Behemoth
+Plains
+Baneslayer Angel
+Forest x10
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Forest x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spellbreaker Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Baneslayer Angel.Cast
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Baneslayer Angel)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Baneslayer Angel.Power = 5
+Bot2.Graveyard = Counterspell
+Bot1.Battlefield.Spellbreaker Behemoth.Power = 5

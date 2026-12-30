@@ -1,0 +1,60 @@
+# Spellbreaker Behemoth, a 5/5 for {1}{R}{G}{G} with "This spell can't be countered" (the keyword), is cast on turn 5 with Bot2 holding
+# Counterspell and both Islands untapped. Bot2's Counterspell is cast on it and does nothing: the Behemoth resolves and stays on the
+# battlefield as a 5/5 (CR 101.2, 701.5a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Forest
+Spellbreaker Behemoth
+Forest
+Grizzly Bears
+Craw Wurm
+Forest x10
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Forest x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spellbreaker Behemoth.Cast
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Spellbreaker Behemoth)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Spellbreaker Behemoth.Power = 5
+Bot1.Battlefield.Spellbreaker Behemoth.Toughness = 5
+Bot2.Graveyard = Counterspell
