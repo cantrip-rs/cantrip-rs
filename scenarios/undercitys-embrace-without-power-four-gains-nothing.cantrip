@@ -1,0 +1,48 @@
+# Undercity's Embrace (CR 608.2c): Bot2's only creature, Alpha Myr, is sacrificed, but Bot1 controls no creature with power 4 or greater,
+# so Bot1 gains no life and stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Swamp
+Undercity's Embrace
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Alpha Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Alpha Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Undercity's Embrace.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Alpha Myr = (absent)
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Alpha Myr = (absent)

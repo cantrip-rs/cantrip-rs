@@ -1,0 +1,59 @@
+# Undercity's Embrace (CR 608.2c): Bot2's only creature, Alpha Myr, is sacrificed, and Bot1 controls Dross Harvester (4/4), so Bot1 gains 4.
+# Dross Harvester also gains Bot1 2 life when Alpha Myr dies, and its end step costs 4 life after Bot1's turn 3: 20 - 4 + 2 + 4 = 22.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Swamp
+Dross Harvester
+Undercity's Embrace
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Alpha Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Alpha Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Dross Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Undercity's Embrace.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Alpha Myr = (absent)
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Battlefield.Alpha Myr = (absent)
