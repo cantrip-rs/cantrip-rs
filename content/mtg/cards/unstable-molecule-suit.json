@@ -1,0 +1,6 @@
+{
+  "name": "Unstable Molecule Suit",
+  "manaCost": "{3}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +2/+2 and has indestructible.\nEquip commander {2}\nEquip {4}"
+}
