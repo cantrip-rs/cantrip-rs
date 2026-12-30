@@ -1,0 +1,38 @@
+# Abolish destroys Bot2's Mox Pearl when paid with {1}{W}{W}, from Mox Pearl and two Plains (Oracle text: destroy target artifact or enchantment).
+[Bot1 Deck]
+Abolish
+Mox Pearl
+Plains
+Plains
+Plains
+Forest
+Forest
+Plains x20
+[Bot2 Deck]
+Mox Pearl
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Abolish.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot1.Graveyard = Abolish
