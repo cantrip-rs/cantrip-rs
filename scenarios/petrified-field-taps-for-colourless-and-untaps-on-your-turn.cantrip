@@ -1,0 +1,25 @@
+# Petrified Field: "{T}: Add {C}." is its only mana ability, so tapping it gives {C} and leaves it tapped. It untaps in the next untap
+# step (turn 3, Bot1's turn) and can tap for {C} again.
+
+[Bot1 Deck]
+Petrified Field
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Petrified Field.Play
+Bot1.Battlefield.Petrified Field.Activate(Ability: {T}: Add {C}.)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Petrified Field.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Petrified Field.Tapped = false
+Bot1.Battlefield.Petrified Field.Activate(Ability: {T}: Add {C}.)
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Petrified Field.Tapped = true
