@@ -7,6 +7,7 @@ use cantrip_engine::*;
 use cantrip_host::handles::HandleSpace;
 use cantrip_host::protocol::*;
 use cantrip_host::view::player_view;
+use cantrip_mechanics::{choose, players};
 
 const YOU: PlayerId = PlayerId(0);
 const THEM: PlayerId = PlayerId(1);
@@ -62,10 +63,30 @@ static NUMBERS: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "{0}: Secretly choose an opponent." - as Stalking Leonin chooses, as an ability resolves.
+fn choose_an_opponent(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponents = g.state().opponents(item.controller).collect();
+    let chosen = players::unannounced(g, |g| choose::player(g, item.controller, item.object, opponents, "is the chosen player", 0))?;
+    let by = g.linked(item);
+    g.remember_secret_player(by, chosen.expect("an opponent"), item.controller);
+    Ok(())
+}
+
+static STALKER: CardDef = CardDef {
+    name: "Secret View Stalker",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[ability(Cost::NONE, choose_an_opponent, "{0}: Secretly choose an opponent.")],
+    ..CardDef::BLANK
+};
+
 fn game() -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &ENCHANTMENT, &WATCHER, &NUMBERS])));
+    game_of(2)
+}
+
+fn game_of(players: usize) -> (Game, ObjectId) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &ENCHANTMENT, &WATCHER, &NUMBERS, &STALKER])));
     let deck = || vec![table.id_of(&FILLER); 20];
-    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+    let mut g = Game::new(table, &Setup { decks: (0..players).map(|_| deck()).collect(), ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
     }
@@ -107,7 +128,7 @@ fn activate(g: &mut Game, source: ObjectId, index: u8, subtype: Subtype, resolvi
             RequestKind::Priority { .. } if g.state.stack.is_empty() || !resolving => break,
             RequestKind::Priority { .. } => g.answer(r.id, r.player, Answer::Pass).expect("a legal answer"),
             RequestKind::ChooseSubtype { .. } => g.answer(r.id, r.player, Answer::Subtype(subtype)).expect("a legal answer"),
-            RequestKind::ChooseNumber { .. } => break,
+            RequestKind::ChooseNumber { .. } | RequestKind::ChoosePlayer { .. } => break,
             RequestKind::PayCosts { options, .. } => {
                 let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("it costs nothing").clone();
                 g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
@@ -142,6 +163,33 @@ fn a_number_chosen_in_secret_shows_nowhere_before_the_reveal() {
     let zero = shown(0);
     assert_eq!(zero, shown(6));
     assert_eq!(zero, shown(u32::MAX));
+}
+
+/// Whichever opponent is chosen in secret as an ability resolves, the others are shown the same - the whole view, and the same records
+/// in the log - and the player who chose is shown whom.
+#[test]
+fn a_player_chosen_in_secret_as_an_ability_resolves_shows_to_no_other_player() {
+    let shown = |chosen: PlayerId| {
+        let (mut g, id) = game_of(3);
+        let card = g.cards.id_of(&STALKER);
+        g.state.update_obj(id, |o| o.card = card);
+        activate(&mut g, id, 0, Subtype::Goblin, true);
+        let r = g.pending().cloned().expect("your choice");
+        g.answer(r.id, YOU, Answer::Player(chosen)).expect("an opponent");
+        g.run();
+        let names = vec!["You".to_string(), "Them".to_string(), "Third".to_string()];
+        let views = [PlayerId(0), PlayerId(1), PlayerId(2)].map(|viewer| {
+            let view = player_view(&g, viewer, &mut HandleSpace::new(), &names, &[false; 3], &HashSet::new(), &HashSet::new(), &HashSet::new());
+            serde_json::to_string(&view).expect("a view is JSON")
+        });
+        (views, format!("{:?}", g.log))
+    };
+    let (them, log) = shown(PlayerId(1));
+    let (third, other_log) = shown(PlayerId(2));
+    assert_eq!(them[1..], third[1..]);
+    assert_eq!(log, other_log);
+    assert!(them[0].contains("secret player") && them[0] != third[0], "the chooser sees whom they chose");
+    assert!(!them[1].contains("secret player"));
 }
 
 /// The player who chose is shown the type; the other player is shown nothing of it - in no key, no value.

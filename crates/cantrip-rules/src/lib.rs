@@ -4844,6 +4844,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::remember_chosen(self, by, cantrip_state::Kept::secret_subtype(subtype, among, player));
     }
 
+    fn remember_secret_player(&mut self, by: Linked, chosen: PlayerId, player: PlayerId) {
+        ops::remember_chosen(self, by, cantrip_state::Kept::SecretPlayer(chosen, player));
+    }
+
     fn move_together(&mut self, moves: &[(ObjectId, Zone)], reason: MoveReason) -> Vec<ObjectId> {
         let moves: Vec<ops::Moving> =
             moves.iter().filter(|&&(id, to)| !to.is(ZoneKind::Exile) || ops::exilable(self, id)).map(|&(id, to)| ops::Moving::to(id, to)).collect();

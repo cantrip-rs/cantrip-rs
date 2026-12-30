@@ -2944,6 +2944,12 @@ pub trait Game: Query {
     /// revealed as a cost is paid (`pay::source::REVEAL_SECRET_TYPE`). A later choice by the same ability replaces it. Nothing if the
     /// permanent is no longer on the battlefield. `among` is what it was chosen among, which every player knows.
     fn remember_secret_subtype(&mut self, by: Linked, subtype: Subtype, among: [Subtype; 3], player: PlayerId);
+    /// A player `player` chose in secret as `by`, an ability of a permanent, resolved: "When this creature enters, secretly choose an
+    /// opponent" (Stalking Leonin). What `Entering::secret_player` is for a choice made as the permanent enters, kept as
+    /// `remember_secret_subtype` keeps a type: read with `GameState::secret_player`, never as a plain chosen player, and shown to no
+    /// other player until it is revealed as a cost is paid (`pay::source::REVEAL_SECRET_PLAYER`). A later choice by the same
+    /// ability replaces it. Nothing if the permanent is no longer on the battlefield.
+    fn remember_secret_player(&mut self, by: Linked, chosen: PlayerId, player: PlayerId);
     fn exile(&mut self, object: ObjectId) -> ObjectId {
         let owner = self.obj(object).owner;
         self.move_to(object, Zone::exile(owner))
