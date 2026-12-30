@@ -1,0 +1,46 @@
+# Exhilarating Elocution: "Other creatures you control get +1/+1 until end of turn." (CR 611.2c) The Elocution's pump is for the creatures its
+# controller controls, so Bot2's Grizzly Bears (2/2) are not pumped; Bot1's Memnite (1/1) is, to 2/2.
+[Bot1 Deck]
+Plains
+Memnite
+Savannah Lions
+Black Lotus
+Swamp
+Exhilarating Elocution
+Plains
+Plains x16
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x24
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Exhilarating Elocution.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Savannah Lions.Power = 4

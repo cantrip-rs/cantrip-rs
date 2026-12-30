@@ -1,0 +1,40 @@
+# Exhilarating Elocution: "Put two +1/+1 counters on target creature you control. Other creatures you control get +1/+1 until end of turn." (CR 122.1a,
+# 611.2c) Bot1 targets its Memnite, an artifact creature: two counters, 3/3, and no pump on the target. Savannah Lions is the other creature and
+# is not an artifact: it gets +1/+1 until end of turn, so 3/2.
+[Bot1 Deck]
+Plains
+Memnite
+Savannah Lions
+Black Lotus
+Swamp
+Exhilarating Elocution
+Plains
+Plains x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Exhilarating Elocution.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
