@@ -1,0 +1,9 @@
+{
+  "name": "Raze to the Ground",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "This spell can't be countered.\nDestroy target artifact. If its mana value was 1 or less, draw a card.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
