@@ -1,0 +1,48 @@
+# Clan Crafter ({1}{U}) gives commander creatures you own "{2}, Sacrifice an artifact: Put a +1/+1 counter on this creature and draw a
+# card." Bot1's commander is Isamaru, Hound of Konda (cast for {W} from the command zone on turn 1). On turn 3 Island and Mox Sapphire pay
+# {2}, Mox Jet is sacrificed, and Isamaru becomes a 3/3 with a counter and Bot1 draws a card.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Island
+Clan Crafter
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clan Crafter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Isamaru, Hound of Konda.Activate
+Bot1.Choose(Mox Jet)
+? Bot1.Graveyard = Mox Jet
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 3
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Mox Jet
