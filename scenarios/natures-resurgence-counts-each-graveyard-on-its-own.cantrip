@@ -1,0 +1,59 @@
+# Nature's Resurgence: "Each player draws a card for each creature card in their graveyard." Windfall discards three hands. Bot1
+# has two creature cards in its graveyard beside four that are none, Bot2 has one and Bot3 three, so they draw two, one and
+# three cards. Libraries of 13 become 11, 12 and 10.
+
+[Bot1 Deck]
+Black Lotus
+Windfall
+Memnite
+Memnite
+Lightning Bolt
+Island
+Island
+Island
+Black Lotus
+Mox Emerald
+Nature's Resurgence
+Island x4
+Forest x13
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Bot3 Deck]
+Memnite x3
+Lightning Bolt
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Windfall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Library.Count = 13
+? Bot2.Library.Count = 13
+? Bot3.Library.Count = 13
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nature's Resurgence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Library.Count = 11
+Bot2.Library.Count = 12
+Bot3.Library.Count = 10
