@@ -1,0 +1,31 @@
+# Black Lotus is sacrificed for its mana, so it is a graveyard card. Gaea's Blessing (sorcery, {1}{G}) targets Bot1 and that Lotus:
+# Bot1 shuffles it into its library and draws a card, so its hand goes from 4 to 5 after the Blessing leaves it.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Gaea's Blessing
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Blessing.Cast
+Bot1.Target(Bot1)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Gaea's Blessing
+Bot1.Hand.Count = 5

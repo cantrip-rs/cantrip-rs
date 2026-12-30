@@ -1,0 +1,46 @@
+# The cards are "from their graveyard", the target player's: with Bot1 the player, Bot2's Black Lotus is refused and Bot1's Lotus
+# is taken. Bot1's library is shuffled with it, Bot2's is not.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Mox Emerald
+Gaea's Blessing
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gaea's Blessing.Cast
+Bot1.Target(Bot1)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Gaea's Blessing
+? Bot1.Shuffles = 1
+? Bot1.Library.Count = 16
+? Bot2.Shuffles = 0
+
+[Expect]
+Bot1.Graveyard = Gaea's Blessing
+Bot2.Graveyard = Black Lotus
+Bot1.Library.Count = 16

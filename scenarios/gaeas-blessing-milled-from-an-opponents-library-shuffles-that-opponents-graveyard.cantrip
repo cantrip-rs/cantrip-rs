@@ -1,0 +1,34 @@
+# Bot1's Tome Scour mills five cards of Bot2's library, Gaea's Blessing among them. It is Bot2's graveyard that the trigger
+# shuffles into Bot2's library; Tome Scour stays in Bot1's.
+
+[Bot1 Deck]
+Mox Sapphire
+Tome Scour
+Island x20
+
+[Bot2 Deck]
+Island x7
+Forest
+Gaea's Blessing
+Forest
+Forest
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 25
+Bot2.Shuffles = 1
+Bot1.Graveyard = Tome Scour

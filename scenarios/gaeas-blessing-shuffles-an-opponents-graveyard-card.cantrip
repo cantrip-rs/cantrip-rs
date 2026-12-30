@@ -1,0 +1,46 @@
+# Bot2's Black Lotus goes to Bot2's graveyard on turn 2. On turn 3 Gaea's Blessing targets Bot2 and that Lotus, so Bot2's graveyard is
+# shuffled into its library. Bot1 draws for the Blessing: the hand is Forest, Island x4 and the Island drawn on turn 3, then the Blessing and
+# its draw, leaving 6 cards.
+
+[Bot1 Deck]
+Forest
+Forest
+Gaea's Blessing
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Gaea's Blessing.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 6
