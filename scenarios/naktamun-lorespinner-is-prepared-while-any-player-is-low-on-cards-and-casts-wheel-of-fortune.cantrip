@@ -1,0 +1,60 @@
+# Naktamun Lorespinner: at Bot1's turn 3 upkeep Bot1 holds three cards and Bot2 two, so it isn't prepared. At turn 5, with
+# Bot2 down to one card, it is; the Wheel of Fortune copy is cast for {2}{R}, each player discarding their hand and drawing seven.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Mox Ruby
+Naktamun Lorespinner
+Ancestral Recall
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Naktamun Lorespinner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+? Bot2.Hand.Count = 2
+? Bot1.Battlefield.Naktamun Lorespinner.Prepared = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Naktamun Lorespinner.Prepared = true
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Exile.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Naktamun Lorespinner.Prepared = (absent)

@@ -1,0 +1,14 @@
+{
+  "name": "Naktamun Lorespinner",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Jackal Wizard",
+  "oracleText": "At the beginning of your upkeep, if a player has one or fewer cards in hand, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+  "power": 3,
+  "toughness": 3,
+  "prepare": {
+    "name": "Wheel of Fortune",
+    "manaCost": "{2}{R}",
+    "type": "Sorcery",
+    "oracleText": "Each player discards their hand, then draws seven cards."
+  }
+}

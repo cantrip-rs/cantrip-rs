@@ -1,0 +1,53 @@
+# Naktamun Lorespinner: Bot2 has one card at Bot1's upkeep, so it triggers; Ancestral Recall gives Bot2 three more in response
+# and, with no player at one or fewer as it resolves, it doesn't become prepared (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Mox Ruby
+Naktamun Lorespinner
+Ancestral Recall
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Naktamun Lorespinner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 4
+Bot1.Battlefield.Naktamun Lorespinner.Prepared = (absent)
