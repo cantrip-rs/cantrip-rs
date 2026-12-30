@@ -1,0 +1,6 @@
+{
+  "name": "Noxious Assault",
+  "manaCost": "{3}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Creatures you control get +2/+2 until end of turn. Whenever a creature blocks this turn, its controller gets a poison counter."
+}

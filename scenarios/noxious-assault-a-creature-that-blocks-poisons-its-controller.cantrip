@@ -1,0 +1,64 @@
+# Crimson Honor Guard (4/5) is Bot1's commander on the battlefield from turn 1. On turn 5 Bot1 casts Noxious Assault ({3}{G}{G}) in its
+# first main phase, with Mox Ruby, Black Lotus, Sol Ring and two Forests. Bot1 attacks with Crimson Honor Guard; Bot2's Memnite blocks it.
+# "Whenever a creature blocks this turn, its controller gets a poison counter": Bot2, the Memnite's controller, gets one poison counter.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Crimson Honor Guard
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Sol Ring
+Forest
+Forest
+Noxious Assault
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Crimson Honor Guard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Noxious Assault.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Crimson Honor Guard > Bot2)
+Bot2.Block(Memnite > Crimson Honor Guard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Poison = 1

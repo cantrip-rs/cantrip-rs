@@ -1,0 +1,55 @@
+# Same line as the pump scenario: Noxious Assault resolves on turn 5, pumping Crimson Honor Guard to 6/7. The "until end of turn" effect
+# ends in cleanup, so on Bot1's turn 7 the Guard is its printed 4/5 again.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Crimson Honor Guard
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Sol Ring
+Forest
+Forest
+Noxious Assault
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Crimson Honor Guard.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Noxious Assault.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Crimson Honor Guard.Power = 4
+Bot1.Battlefield.Crimson Honor Guard.Toughness = 5
