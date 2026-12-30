@@ -1,0 +1,5 @@
+{
+  "name": "Terrain Generator",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}: You may put a basic land card from your hand onto the battlefield tapped."
+}

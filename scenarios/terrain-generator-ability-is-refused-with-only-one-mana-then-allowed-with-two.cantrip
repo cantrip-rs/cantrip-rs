@@ -1,0 +1,36 @@
+# Terrain Generator's ability costs {2} in addition to tapping itself: with only Mox Emerald's mana the activation is refused (Mana: short), and
+# the Forest stays in hand. Mox Jet is cast only after that refusal; once its mana joins the pool the same activation goes through and the
+# Forest enters tapped.
+
+[Bot1 Deck]
+Terrain Generator
+Mox Emerald
+Mox Jet
+Forest
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Terrain Generator.Play
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Terrain Generator.Activate(Ability: {2}; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Terrain Generator.Activate(Ability: {2})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Terrain Generator.Tapped = true
+Bot1.Hand = Lightning Bolt; Lightning Bolt; Lightning Bolt; Island
+Bot1.Mana =
