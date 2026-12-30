@@ -1,0 +1,8 @@
+{
+  "name": "Prakhata Pillar-Bug",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Insect",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{B}: This creature gains lifelink until end of turn. (Damage dealt by this creature also causes you to gain that much life.)"
+}
