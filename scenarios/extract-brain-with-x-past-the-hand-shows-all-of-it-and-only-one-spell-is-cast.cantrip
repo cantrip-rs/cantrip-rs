@@ -1,0 +1,50 @@
+# X is 5 and Bot2 holds three cards: it chooses them all (CR 609.3). Bot1 casts Divination and draws its two cards; "a spell", so Memnite
+# isn't cast too, and the Island is no spell.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 3
+
+[Bot1 Deck]
+Gleemox x8
+Extract Brain
+Island x20
+
+[Bot2 Deck]
+Divination
+Memnite
+Island x21
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Extract Brain.Cast(Bot2; X: 5)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Divination; Island; Memnite)
+? Bot1.Looked = Divination; Island; Memnite
+! Bot1.Choose(Island)
+! Bot1.Choose(Divination; Memnite)
+Bot1.Choose(Divination)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island
+Bot2.Hand = Island; Memnite
+Bot2.Graveyard = Divination
