@@ -1,0 +1,50 @@
+# Wheel of Sun and Moon on Bot1 puts the milled Forest on the bottom of its library instead of into its graveyard. It was milled this way
+# all the same (the owner's ruling, 2026-12-29), so Bot2's Memnite can't block Saprazzan Breaker, and Bot2 takes 3 damage.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Sun and Moon
+Black Lotus
+Saprazzan Breaker
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Forest
+Island x6
+
+[Bot2 Deck]
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Wheel of Sun and Moon.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Saprazzan Breaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Saprazzan Breaker.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+? Bot1.Library.Count = 8
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Saprazzan Breaker > Bot2)
+! Bot2.Block(Memnite > Saprazzan Breaker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
