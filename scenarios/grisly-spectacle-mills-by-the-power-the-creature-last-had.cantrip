@@ -1,0 +1,42 @@
+# "Its controller mills cards equal to that creature's power": in response, Giant Growth makes Bot2's Isamaru, Hound
+# of Konda, a 5/5. Its power as it last was on the battlefield (CR 608.2h) counts, so Bot2 mills five cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Grisly Spectacle
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Mox Emerald
+Giant Growth
+Island x4
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grisly Spectacle.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 7
+Bot2.Battlefield.Isamaru, Hound of Konda = (absent)

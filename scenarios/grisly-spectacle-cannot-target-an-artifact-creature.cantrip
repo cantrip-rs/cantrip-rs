@@ -1,0 +1,52 @@
+# "Destroy target nonartifact creature": Ornithopter (an artifact creature) cannot be targeted (CR 115.1), so Bot1 targets
+# Grizzly Bears instead. Bot2 casts Ornithopter for free on turn 2, so it is still in play when the Spectacle resolves; the
+# Bears' two-power mill leaves Bot2 with 10 cards in its library.
+
+[Bot1 Deck]
+Grisly Spectacle
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Grisly Spectacle.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Grisly Spectacle.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot2.Library.Count = 10
+Bot2.Battlefield.Ornithopter.Tapped = false
