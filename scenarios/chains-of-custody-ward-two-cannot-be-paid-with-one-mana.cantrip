@@ -1,0 +1,92 @@
+# Chains of Custody gives Memnite "ward {2}" and exiles Bot2's Mox Sapphire on turn 5, as in the ward-two scenario. Bot2 then has three
+# lands on turn 8 (Plains, Plains, Island; no fourth land is played). It taps Plains and Island for Disenchant ({1}{W}), leaving the other Plains,
+# so one mana cannot pay the {2} ward. Bot2 taps that spare Plains while the ward trigger is on the stack, so its one mana sits in the
+# pool when the ward asks for payment. The "!" refuses Bot2's PayCost, and the ward counters Disenchant (Bot2 declines to pay), so Memnite
+# survives as a 1/1 with Chains of Custody attached. A ward {1} would be payable from that pool mana, so the "!" catches it.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Memnite
+Chains of Custody
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Plains
+Disenchant
+Mox Sapphire
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Chains of Custody.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Chains of Custody.AttachedTo = Memnite

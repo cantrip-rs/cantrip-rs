@@ -1,0 +1,88 @@
+# Chains of Custody gives Memnite "ward {2}". Mox Sapphire is exiled on turn 5, so on turn 8 Bot2 has four lands (Plains, Plains, Island,
+# Island). It taps all four: two pay Disenchant ({1}{W}) and two are left for the ward, which Bot2 pays. Disenchant resolves and
+# destroys Memnite, which goes to Bot1's graveyard. Chains of Custody leaves with it, and Mox Sapphire returns to Bot2. A ward
+# of {3} could not be paid from the two lands left.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Memnite
+Chains of Custody
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Plains
+Disenchant
+Mox Sapphire
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Chains of Custody.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Memnite)
+Bot2.PayCost
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Chains of Custody; Memnite
+Bot2.Graveyard = Disenchant
+Bot2.Battlefield = Island; Island; Mox Sapphire; Plains; Plains
