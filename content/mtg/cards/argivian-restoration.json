@@ -1,0 +1,6 @@
+{
+  "name": "Argivian Restoration",
+  "manaCost": "{2}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return target artifact card from your graveyard to the battlefield."
+}
