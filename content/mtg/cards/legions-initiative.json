@@ -1,0 +1,6 @@
+{
+  "name": "Legion's Initiative",
+  "manaCost": "{R}{W}",
+  "type": "Enchantment",
+  "oracleText": "Red creatures you control get +1/+0.\nWhite creatures you control get +0/+1.\n{R}{W}, Exile this enchantment: Exile all creatures you control. At the beginning of the next combat, return those cards to the battlefield under their owner's control and those creatures gain haste until end of turn."
+}

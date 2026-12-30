@@ -1,0 +1,56 @@
+# Legion's Initiative activated during Bot2's main phase: the cards return at the beginning of Bot2's combat, the next one,
+# though Bot2 attacks with nothing, and the haste is gone on Bot1's turn. The Memnite, put into the graveyard from exile by
+# Pull from Eternity meanwhile, is another object (CR 400.7) and stays there.
+
+[Bot1 Deck]
+Plateau
+Savannah Lions
+Plateau
+Legion's Initiative
+Plateau
+Memnite
+Pull from Eternity
+Plateau x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plateau.Play
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plateau.Play
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Hand.Legion's Initiative.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plateau.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Battlefield.Legion's Initiative.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions = (absent)
+? Exile = Legion's Initiative; Memnite; Savannah Lions
+Bot2.Pass
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Hand.Pull from Eternity.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Pull from Eternity; Memnite
+[T6 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Haste
+? Bot1.Battlefield.Memnite = (absent)
+? Step = BeginCombat
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Graveyard = Pull from Eternity; Memnite

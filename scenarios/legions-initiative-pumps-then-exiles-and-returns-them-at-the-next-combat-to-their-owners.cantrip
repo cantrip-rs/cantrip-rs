@@ -1,0 +1,98 @@
+# Legion's Initiative: red creatures you control get +1/+0, white +0/+1, a red and white one both. "{R}{W}, Exile this
+# enchantment: Exile all creatures you control. At the beginning of the next combat, return those cards under their owner's
+# control and those creatures gain haste until end of turn." Bot1 steals Bot2's Grizzly Bears with Act of Treason first:
+# it returns to Bot2 with haste, and the Raise the Alarm tokens don't return. Bot2's own Savannah Lions is neither pumped
+# nor exiled.
+
+[Bot1 Deck]
+Plateau
+Savannah Lions
+Plateau
+Goblin Piker
+Plateau
+Boros Swiftblade
+Plateau
+Legion's Initiative
+Plateau
+Raise the Alarm
+Plateau
+Act of Treason
+Plateau x10
+
+[Bot2 Deck]
+Savannah
+Savannah Lions
+Savannah
+Grizzly Bears
+Savannah x18
+
+[Actions]
+Bot1.Hand.Plateau.Play
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Savannah.Play
+Bot2.Battlefield.Savannah.Activate(Ability: {W})
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plateau.Play
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Hand.Goblin Piker.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Savannah.Play
+Bot2.Battlefield.Savannah.Activate(Ability: {G})
+Bot2.Battlefield.Savannah.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plateau.Play
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Hand.Boros Swiftblade.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Plateau.Play
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Hand.Legion's Initiative.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Plateau.Play
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Hand.Raise the Alarm.Cast
+[T11 Bot1.Main1]
+Bot1.Hand.Plateau.Play
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Hand.Act of Treason.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+? Bot1.Battlefield.Goblin Piker.Power = 3
+? Bot1.Battlefield.Goblin Piker.Toughness = 1
+? Bot1.Battlefield.Boros Swiftblade.Power = 2
+? Bot1.Battlefield.Boros Swiftblade.Toughness = 3
+? Bot2.Battlefield.Savannah Lions.Power = 2
+? Bot2.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Battlefield.Plateau.Activate(Ability: {W})
+Bot1.Battlefield.Legion's Initiative.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker = (absent)
+? Bot1.Battlefield.Grizzly Bears = (absent)
+? Bot2.Battlefield.Savannah Lions.Power = 2
+[T11 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Keywords = Haste
+? Bot1.Battlefield.Goblin Piker.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Keywords = Haste
+Bot1.Attack(Goblin Piker > Bot2)
+
+[Expect]
+Bot1.Battlefield.Boros Swiftblade.Power = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Soldier Token = (absent)
+Exile = Legion's Initiative
