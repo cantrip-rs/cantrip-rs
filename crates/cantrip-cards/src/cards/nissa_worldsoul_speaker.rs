@@ -20,6 +20,8 @@ pub static CARD: CardDef = CardDef {
         cost: InsteadOfManaCost::Energy(8),
         flash: false,
         kind: WayKind::Other,
+        gains: None,
+        end_step_rider: None,
     }],
     ..oracle::NISSA_WORLDSOUL_SPEAKER
 };
