@@ -1,0 +1,57 @@
+# You Find Some Prisoners, Interrogate Them, three players: the top three cards of Bot2's library are exiled and Bot1 chooses Shivan Dragon, {4}{R}{R}, which on turn 4 it casts with blue mana. The two others
+# stay in exile and can't be played: Island, with a land play open, and Memnite.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 7; maximum 30
+Bot3: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+You Find Some Prisoners
+Swamp x25
+
+[Bot2 Deck]
+Island x7
+Shivan Dragon
+Memnite
+Island
+Mountain x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.You Find Some Prisoners.Cast
+Bot1.Modes(Interrogate Them)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Shivan Dragon)
+? Exile = Shivan Dragon; Memnite; Island
+! Bot1.Exile.Memnite.Cast
+[T4 Bot1.Main1]
+! Bot1.Exile.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Exile.Shivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Shivan Dragon.Power = 5
+Exile = Memnite; Island
