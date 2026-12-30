@@ -1,0 +1,92 @@
+# Radagast has ward {1}, and Storm Crow, a Bird Bot1 controls, has it from Radagast: Bot2 doesn't pay for the first Shock, pays for the second. Grizzly Bears has no ward, and neither has Bot2's Storm Crow.
+
+[Bot1 Deck]
+Gleemox x6
+Radagast, Wizard of Wilds
+Storm Crow
+Grizzly Bears
+Shock
+Plains x15
+
+[Bot2 Deck]
+Gleemox x5
+Storm Crow
+Shock
+Shock
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Radagast, Wizard of Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Storm Crow.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Storm Crow)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Storm Crow = (absent)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Radagast, Wizard of Wilds)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Storm Crow)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Radagast, Wizard of Wilds.Damage = 0
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Storm Crow = (absent)
+Bot2.Hand.Shock.Colors = Red
