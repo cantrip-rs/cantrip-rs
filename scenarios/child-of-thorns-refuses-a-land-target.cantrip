@@ -1,0 +1,36 @@
+# Child of Thorns' ability targets a creature, so Bot1 aiming it at its own Forest is refused. It then targets Bot2's Ornithopter (0/2),
+# which becomes 1/3 until end of turn, and the Child goes to the graveyard.
+
+[Bot1 Deck]
+Forest
+Child of Thorns
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Child of Thorns.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Child of Thorns.Activate(Bot1.Battlefield.Forest)
+Bot1.Battlefield.Child of Thorns.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot1.Graveyard = Child of Thorns
