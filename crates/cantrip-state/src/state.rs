@@ -722,21 +722,41 @@ impl GameState {
         !self.players[p.index()].lost
     }
 
-    /// The player who makes `player`'s choices and decisions now (CR 724.5): the one controlling them, by the last effect
-    /// created that gives control of them (CR 724.1a), or `player` themselves (724.8, 724.9). Only the routing of
-    /// questions and what a seat sees follow it: every request is still asked of `player`, who keeps their objects and
-    /// stays the active player (724.3).
+    /// The player who makes `player`'s choices and decisions now (CR 724.5): the one controlling them (`controlled_by`), or
+    /// `player` themselves (724.8, 724.9). A player makes the decisions of one they control as "all choices and decisions
+    /// the controlled player is allowed to make", so where that player is controlled in turn, theirs go to who controls them.
+    /// Only the routing of questions and what a seat sees follow it: every request is still asked of `player`, who keeps
+    /// their objects and stays the active player (724.3).
     pub fn player_controller(&self, player: PlayerId) -> PlayerId {
-        self.player_controller_counting(player, &[])
+        self.controllers_of(player).last().unwrap_or(player)
     }
 
-    /// Who controlled `player` before `leavers` left the game together (CR 800.4a): `player_controller` with them still
+    /// Who controls `player`, who controls that player, and so on (CR 724.5), nearest first; empty for a player nobody else
+    /// controls.
+    fn controllers_of(&self, player: PlayerId) -> impl Iterator<Item = PlayerId> + '_ {
+        let mut met = 1u32 << player.0;
+        let next = move |of: &PlayerId| {
+            let by = self.controlled_by(*of);
+            let new = met & (1 << by.0) == 0;
+            met |= 1 << by.0;
+            new.then_some(by)
+        };
+        std::iter::successors(Some(player), next).skip(1)
+    }
+
+    /// The player who controls `player` now, by the last effect created that gives control of them (CR 724.1a), or `player`
+    /// themselves: whoever may control that player in turn (`player_controller`).
+    pub fn controlled_by(&self, player: PlayerId) -> PlayerId {
+        self.controlled_by_counting(player, &[])
+    }
+
+    /// Who controlled `player` before `leavers` left the game together (CR 800.4a): `controlled_by` with them still
     /// counted, while the effects that gave them control have not yet ended.
-    pub fn player_controller_before_leaving(&self, player: PlayerId, leavers: &[PlayerId]) -> PlayerId {
-        self.player_controller_counting(player, leavers)
+    pub fn controlled_by_before_leaving(&self, player: PlayerId, leavers: &[PlayerId]) -> PlayerId {
+        self.controlled_by_counting(player, leavers)
     }
 
-    fn player_controller_counting(&self, player: PlayerId, leavers: &[PlayerId]) -> PlayerId {
+    fn controlled_by_counting(&self, player: PlayerId, leavers: &[PlayerId]) -> PlayerId {
         let mut by = player;
         let mut latest = None;
         for e in &self.effects {
@@ -751,10 +771,10 @@ impl GameState {
         by
     }
 
-    /// Whether `viewer` sees what `player` sees of the game now (CR 724.4): `player` themselves, or the player controlling
-    /// them.
+    /// Whether `viewer` sees what `player` sees of the game now (CR 724.4): `player` themselves, the player controlling
+    /// them, or one controlling that player in turn.
     pub fn sees_as(&self, viewer: PlayerId, player: PlayerId) -> bool {
-        viewer == player || self.player_controller(player) == viewer
+        viewer == player || self.controllers_of(player).any(|by| by == viewer)
     }
 
     /// The players still in the game in turn order starting from the active one (APNAP, CR 101.4, 800.4a).

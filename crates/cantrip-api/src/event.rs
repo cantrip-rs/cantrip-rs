@@ -860,7 +860,8 @@ pub enum Event {
     /// The player who controls `player` changed (CR 724.1): `controller` makes their choices and sees what they see from
     /// now on (724.4, 724.5), or `player` themselves again when `controller` is `player` - the control ended as the next
     /// turn began (724.1) or its controller left the game (CR 800.4a). Recorded only, so the history says who saw which
-    /// hidden card when (`GameState::player_controller` is who controls them now).
+    /// hidden card when (`GameState::controlled_by` is who controls them now). Where `controller` is controlled in turn (CR
+    /// 724.5), their own record says by whom.
     PlayerControlled { player: PlayerId, controller: PlayerId },
     /// A permanent came under `controller`'s control from `from`'s without entering the battlefield (CR 108.4, 613.1b): a
     /// control-changing effect began to apply, or ended and control went back. The same object (CR 110.2). The one record of

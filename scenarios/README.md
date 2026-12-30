@@ -820,7 +820,7 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.TurnsToSkip` (`3`), the turns an effect still makes the player skip (CR 500.11, 614.10), absent when none; likewise
   `BotN.UntapStepsToSkip` and `BotN.CombatPhasesToSkip`, for "skips their next untap step / combat phase", and
   `BotN.SkipsCombat` (`next turn`, `this turn`), for "skips all combat phases of their next turn"
-- `BotN.ControlledBy` (`Bot1`), the player controlling them now (CR 724), through a whole turn or only through one combat phase (it is absent again once that combat phase ends), absent while they make their own decisions; and
+- `BotN.ControlledBy` (`Bot1`), the player who makes their decisions now, controlling them or the player who does (CR 724.5), through a whole turn or only through one combat phase (it is absent again once that combat phase ends), absent while they make their own decisions; and
   `BotN.NextTurnControlledBy` (`Bot1, Bot3+extra, Bot1+combat, Bot1+resolving`), the effects waiting to control them during their next turn or combat phase, or while a spell on the stack resolves (Word of Command), oldest
   first, the last made the one that works wherever their windows overlap (CR 724.1a), `+extra` on one that gives an extra turn after it, `+combat` on one for only their next combat phase; absent when none
 - `BotN.Speed` (`1` to `4`), once the player has a speed (CR 702.179) and absent while they have none (CR 702.179b)

@@ -206,7 +206,7 @@ fn advance(game: &mut Game) {
         // The control of a player for this combat phase ends with it (CR 724.1, `take_controlled`): what it ends is recorded.
         let controllers: Option<Vec<PlayerId>> = game.state.effects.iter()
             .any(|e| ended(e) && matches!(e.kind, EffectKind::ControlsPlayer(_)))
-            .then(|| (0..game.state.players.len()).map(|i| game.state.player_controller(PlayerId(i as u8))).collect());
+            .then(|| crate::resolve::player_controllers(&game.state));
         if game.state.effects.iter().any(ended) {
             game.state.effects_retain(|e| !ended(e));
         }
@@ -756,7 +756,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             }
             // The turn begins: the control of a player for the turn before ends (CR 724.1), lasting through its cleanup and
             // any turn skipped since, and the effects waiting to control this turn's player during it apply.
-            let controllers: Vec<PlayerId> = (0..cx.s().players.len()).map(|i| cx.s().player_controller(PlayerId(i as u8))).collect();
+            let controllers = crate::resolve::player_controllers(cx.s());
             if cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::ControlsPlayer(_))) {
                 cx.st().effects_retain(|e| !matches!(e.kind, EffectKind::ControlsPlayer(_)));
             }
@@ -891,7 +891,7 @@ fn take_controlled_combat(cx: &mut Cx, player: PlayerId) {
     if !cx.s().effects.iter().any(waiting) {
         return;
     }
-    let controllers: Vec<PlayerId> = (0..cx.s().players.len()).map(|i| cx.s().player_controller(PlayerId(i as u8))).collect();
+    let controllers = crate::resolve::player_controllers(cx.s());
     take_controlled(cx, player, |w| w == ControlWindow::CombatPhase, Duration::EndOfCombat);
     ops::record_player_control(cx, &controllers);
 }

@@ -2289,12 +2289,16 @@ overwritten effect gives its turn too (its rulings).
 
 The engine changes nothing else: every request is still asked of the controlled player, who stays the active player and
 controls their objects (724.3), and pays with their own resources (724.5a). Who answers is
-`GameState::player_controller(player)` (724.5, 724.8), which the host routes by (`visibility::answering`: the request goes
-to that seat with `ForSeat`, in that seat's handles, docs/host-protocol.md) and the scenario harness drives by (a script's
-lines still answer as the player asked). What a seat sees follows `GameState::sees_as` (724.4): the controller looks into
-the controlled player's hand, knows the faces they know, sees the top of their library when they may, and is shown what
-their questions name - never the cards they own outside the game, which they therefore can't be made to choose from while
-controlled (`Query::outside_the_game` is empty then). Conceding stays the seat's own (724.6).
+`GameState::player_controller(player)` (724.5, 724.8): the player controlling them (`GameState::controlled_by`), and
+where that player is controlled in turn, whoever controls that one, as the decisions a player makes for a player they
+control are decisions they make (a player under Mindslaver whose Word of Command controls a third). The rules don't say
+who decides for two players who control each other; the control is followed once round, so each makes the other's. The
+host routes by it (`visibility::answering`: the request goes to that seat with `ForSeat`, in that seat's handles,
+docs/host-protocol.md) and the scenario harness drives by (a script's lines still answer as the player asked). What a
+seat sees follows `GameState::sees_as` (724.4): the controller looks into the controlled player's hand, knows the faces
+they know, sees the top of their library when they may, and is shown what their questions name - never the cards they
+own outside the game, which they therefore can't be made to choose from while controlled (`Query::outside_the_game` is
+empty then). Conceding stays the seat's own (724.6).
 
 Word of Command (724.2) controls a player for the length of a resolution. "You control that player until Word of Command
 finishes resolving" is `Game::control_until_resolved`: a `ControlsPlayer` with `Duration::UntilResolved(serial)`, the

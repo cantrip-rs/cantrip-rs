@@ -9592,7 +9592,7 @@ pub(crate) fn can_win(cx: &Cx, player: PlayerId) -> bool {
 pub(crate) fn record_player_control(cx: &mut Cx, before: &[PlayerId]) {
     for (i, &was) in before.iter().enumerate() {
         let player = PlayerId(i as u8);
-        let controller = cx.s().player_controller(player);
+        let controller = cx.s().controlled_by(player);
         if controller != was {
             cx.record(Event::PlayerControlled { player, controller });
         }
@@ -9687,7 +9687,7 @@ pub(crate) fn leave_game(cx: &mut Cx, players: &[PlayerId], before: Option<crate
         _ => false,
     };
     if cx.s().effects.iter().any(gave) {
-        let controllers: Vec<PlayerId> = (0..cx.s().players.len()).map(|i| cx.s().player_controller_before_leaving(PlayerId(i as u8), players)).collect();
+        let controllers: Vec<PlayerId> = (0..cx.s().players.len()).map(|i| cx.s().controlled_by_before_leaving(PlayerId(i as u8), players)).collect();
         let effects_before = cx.s().effects.len();
         cx.st().effects_retain(|e| !gave(e));
         // An effect that ends changes the game with no event (CR 603.8).

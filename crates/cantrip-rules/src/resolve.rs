@@ -922,7 +922,7 @@ pub(crate) fn resolve_for_mana_capability(cx: &mut Cx) -> R<Flow> {
 
 /// Who controls each seat now (CR 724), in seat order: what `ops::record_player_control` compares with afterwards.
 pub(crate) fn player_controllers(s: &GameState) -> Vec<PlayerId> {
-    s.seats().map(|p| s.player_controller(p)).collect()
+    s.seats().map(|p| s.controlled_by(p)).collect()
 }
 
 /// The spell `item` begins to resolve (CR 608.2): every effect waiting to control a player while it resolves

@@ -933,9 +933,10 @@ impl<'a> Projector<'a> {
         if let Some(companion) = revealed_companion(s, p) {
             summary.companion = handles.handle(companion);
         }
-        let controller = s.player_controller(p);
+        let controller = s.controlled_by(p);
         if controller != p {
-            summary.controlled_by = seat(controller);
+            // Who makes the player's decisions: the one controlling them, or whoever controls that player in turn (CR 724.5).
+            summary.controlled_by = seat(s.player_controller(p));
             let (who, whose) = if p == self.viewer { ("you", "your") } else { ("them", "their") };
             let verb = if controller == self.viewer { "control" } else { "controls" };
             // The control that works is the newest (724.1a): of a combat phase, of the turn, or of a resolution (CR 724.2).

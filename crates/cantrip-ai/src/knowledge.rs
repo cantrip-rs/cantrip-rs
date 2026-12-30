@@ -150,9 +150,11 @@ impl Knowledge {
         self.seen.iter().filter(move |((p, _), _)| *p == opponent).map(|(&(_, card), &n)| (card, n))
     }
 
-    /// Whether the seat saw what `player` saw as of the records folded (CR 724.4: `GameState::sees_as` then).
+    /// Whether the seat saw what `player` saw as of the records folded (CR 724.4: `GameState::sees_as` then): they are the
+    /// seat, or it controls them, or a player who does, and so on. Each player has one controller, so as many steps as there are
+    /// controlled players visit all.
     fn sees_as(&self, player: PlayerId) -> bool {
-        player == self.seat || self.controllers.get(&player) == Some(&self.seat)
+        std::iter::successors(Some(player), |p| self.controllers.get(p).copied()).take(self.controllers.len() + 1).any(|p| p == self.seat)
     }
 
     fn looks_into(&self, zone: Zone) -> bool {
