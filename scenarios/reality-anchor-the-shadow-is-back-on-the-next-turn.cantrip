@@ -1,0 +1,33 @@
+# Reality Anchor takes shadow away "until end of turn". Bot1's Dauthi Ghoul has none after the spell on turn 3 and has it again
+# on turn 4.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Dauthi Ghoul
+Reality Anchor
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dauthi Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dauthi Ghoul.Keywords = Shadow
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Reality Anchor.Cast(Bot1.Battlefield.Dauthi Ghoul)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dauthi Ghoul.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Dauthi Ghoul.Keywords = Shadow

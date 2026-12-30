@@ -1,0 +1,42 @@
+# Reality Anchor: "Target creature loses shadow until end of turn. Draw a card." It may target any creature. Here it targets Bot2's Ornithopter,
+# which has no shadow, so nothing changes for that creature, but the card still draws: hand 5, library 11. Bot1's Dauthi Ghoul keeps its
+# shadow, so the flying Ornithopter cannot block it and Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Dauthi Ghoul
+Reality Anchor
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dauthi Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Reality Anchor.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Dauthi Ghoul > Bot2)
+! Bot2.Block(Ornithopter > Dauthi Ghoul)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 11
