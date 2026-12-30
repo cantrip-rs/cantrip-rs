@@ -113,7 +113,12 @@ pub fn copy_this_spell_for_each_time_cast<const NEW_TARGETS: bool>(g: &mut dyn G
 /// zone, of a commander they own, all of a player's commanders together, a cast later countered included (the rulings); a copy
 /// is not cast (CR 707.10). Fury Storm prints it, as do the other Commander storms and Henzie "Toolbox" Torre.
 pub fn times_cast_from_the_command_zone(q: &dyn Query, player: PlayerId) -> u32 {
-    let state = q.state();
+    casts_of_your_commander(q.state(), q.history(), player)
+}
+
+/// `times_cast_from_the_command_zone`, read from the state and its history, so that a static ability counts it too
+/// (`LayerQuery::history`): Vanguard of the Restless's +1/+1 for each.
+pub fn casts_of_your_commander(state: &GameState, history: History<'_>, player: PlayerId) -> u32 {
     let theirs = |spell: ObjectId| state.obj(spell).commander_id.is_some() && state.obj(spell).owner == player;
-    q.history().all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && theirs(c.spell))).count() as u32
+    history.all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && theirs(c.spell))).count() as u32
 }
