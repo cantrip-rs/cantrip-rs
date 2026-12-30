@@ -25,20 +25,11 @@ exports are published with the GitHub release
 file has its front face's). **A blank** is a card that is not legal in the format (banned and rotated cards included), a
 legal card no list read plays, or a basic land, which is left out of the values; `why` says which.
 
-## How much is implemented (2026-12-30)
+## How much is implemented
 
-| Format | All legal cards | Played cards | Score 50+ |
-|---|---|---|---|
-| Standard | 5,459 of 5,459 (100.0%) | 938 of 938 (100.0%) | 232 of 232 (100.0%) |
-| Pioneer | 12,637 of 15,371 (82.2%) | 1,087 of 1,136 (95.7%) | 241 of 241 (100.0%) |
-| Modern | 18,290 of 23,003 (79.5%) | 1,072 of 1,153 (93.0%) | 264 of 274 (96.4%) |
-| Legacy | 25,201 of 32,427 (77.7%) | 953 of 1,025 (93.0%) | 244 of 252 (96.8%) |
-| Vintage | 25,270 of 32,497 (77.8%) | 508 of 537 (94.6%) | 172 of 179 (96.1%) |
-| Pauper | 8,703 of 10,986 (79.2%) | 808 of 926 (87.3%) | 195 of 217 (89.9%) |
-| Old School | 975 of 978 (99.7%) | 281 of 284 (98.9%) | 108 of 109 (99.1%) |
-| Commander | 25,312 of 32,599 (77.6%) | 14,302 of 16,922 (84.5%) | 126 of 126 (100.0%) |
-
-A played card is one that some list read plays. A format's legal cards include the ones nobody plays.
+The release has the newest figures for each format, and `summary` prints them: all legal cards, played cards, those
+scoring 50 or more, and each category. A played card is one that some list read plays; a format's legal cards include
+the ones nobody plays.
 
 ## Adding what you find
 
