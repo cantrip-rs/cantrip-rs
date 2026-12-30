@@ -1,0 +1,42 @@
+# Twins of Maurer Estate ({4}{B}) has madness {2}{B} of its own and madness {4}{B} from Falkenrath Gorger. Its owner chooses which one exiles it (the ruling of 2016-04-08):
+# with its own, it is cast for {2}{B}.
+
+[Bot1 Deck]
+Gleemox x4
+Falkenrath Gorger
+Faithless Looting
+Twins of Maurer Estate
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Falkenrath Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Twins of Maurer Estate; Plains)
+Bot1.Replace(Twins of Maurer Estate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Twins of Maurer Estate.Power = 3
