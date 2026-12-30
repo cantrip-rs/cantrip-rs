@@ -1,0 +1,73 @@
+# Sculpting Steel entering as a copy of Seal of the Guildpact chooses its own two colors (CR 614.12): the first Seal has Red
+# and White, the second Red and Green, so Hill Giant ({3}{R}) costs {1}{R}. The Mycosynth Gardens then becomes a copy of a
+# Seal without entering as one: no colors are chosen for it (CR 607.5a, 707.6), and the next Hill Giant still costs {1}{R}.
+
+[Bot1 Deck]
+Gleemox x5
+Seal of the Guildpact
+Sculpting Steel
+The Mycosynth Gardens
+Hill Giant
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Seal of the Guildpact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(White)
+[T3 Bot1.Main1]
+Bot1.Hand.The Mycosynth Gardens.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Seal of the Guildpact)
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.The Mycosynth Gardens.Activate(Ability: becomes; X: 5)
+Bot1.Target(Bot1.Battlefield.Seal of the Guildpact#1)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Hill Giant; Seal of the Guildpact; Seal of the Guildpact; Seal of the Guildpact
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Hill Giant; Hill Giant; Seal of the Guildpact; Seal of the Guildpact; Seal of the Guildpact
