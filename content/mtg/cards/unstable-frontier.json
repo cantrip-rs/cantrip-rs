@@ -1,0 +1,5 @@
+{
+  "name": "Unstable Frontier",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Target land you control becomes the basic land type of your choice until end of turn."
+}
