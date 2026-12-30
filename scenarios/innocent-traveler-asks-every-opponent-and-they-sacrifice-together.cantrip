@@ -1,0 +1,76 @@
+# Innocent Traveler, three players: "any opponent may sacrifice a creature of their choice. If no one does, transform this
+# creature." On turn 4 Bot2 sacrifices a Memnite; Bot3 is still asked and declines, and the Traveler stays. On turn 7 both choose
+# one: Bot2's Ornithopter is still on the battlefield as Bot3 chooses, as the chosen creatures are sacrificed together (ruling).
+# On turn 10 nobody sacrifices and it transforms. Neither a land nor two creatures can be chosen.
+
+[Bot1 Deck]
+Gleemox x4
+Innocent Traveler
+Swamp x2
+Swamp x25
+
+[Bot2 Deck]
+Memnite x2
+Ornithopter
+Island x4
+Island x25
+
+[Bot3 Deck]
+Memnite x2
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Innocent Traveler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Island)
+! Bot2.Choose(Memnite#1; Memnite#2)
+Bot2.Choose(Memnite#1)
+Bot3.Choose()
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Innocent Traveler.Power = 1
+? Bot2.Battlefield = Island; Memnite; Ornithopter
+? Bot3.Battlefield = Memnite; Memnite
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Ornithopter)
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot3.Choose(Memnite#1)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Innocent Traveler.Power = 1
+? Bot2.Battlefield = Island; Memnite
+? Bot3.Battlefield = Memnite
+[T10 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose()
+Bot3.Choose()
+[T10 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Malicious Invader.Power = 3
+Bot1.Battlefield.Malicious Invader.Keywords = Flying
+Bot2.Battlefield = Island; Memnite
+Bot3.Battlefield = Memnite

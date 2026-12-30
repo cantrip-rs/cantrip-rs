@@ -1,0 +1,21 @@
+{
+  "name": "Innocent Traveler",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "At the beginning of your upkeep, any opponent may sacrifice a creature of their choice. If no one does, transform this creature.",
+  "backFace": {
+    "name": "Malicious Invader",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Vampire",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Flying\nThis creature gets +2/+0 as long as an opponent controls a Human.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

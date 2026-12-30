@@ -1,0 +1,50 @@
+# Innocent Traveler: an opponent may sacrifice a creature at the upkeep, and if one does, the Traveler does not transform. Bot2 casts
+# Ornithopter (no mana) on turn 2. On turn 9 Bot2 sacrifices it, so Ornithopter leaves Bot2 battlefield and the Traveler stays a 1/3.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Innocent Traveler
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Innocent Traveler.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot2.Choose(Ornithopter)
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Innocent Traveler.Power = 1
+Bot1.Battlefield.Innocent Traveler.Toughness = 3
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Malicious Invader = (absent)

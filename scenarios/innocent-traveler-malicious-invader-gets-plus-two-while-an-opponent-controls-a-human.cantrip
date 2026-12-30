@@ -1,0 +1,53 @@
+# Malicious Invader: "This creature gets +2/+0 as long as an opponent controls a Human." Bot2 casts Elite Vanguard (Human Soldier) on
+# turn 2 and declines to sacrifice it at Bot1's turn-9 upkeep, so the Traveler transforms. Bot2 still controls a Human, so the
+# 3/3 Invader is 5/3.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Innocent Traveler
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Island x5
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Innocent Traveler.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot2.Choose()
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Malicious Invader.Power = 5
+Bot1.Battlefield.Malicious Invader.Toughness = 3
+Bot2.Battlefield.Elite Vanguard.Power = 2
