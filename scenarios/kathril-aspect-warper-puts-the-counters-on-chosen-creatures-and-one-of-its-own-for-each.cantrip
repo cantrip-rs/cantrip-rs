@@ -1,0 +1,105 @@
+# Bot1's graveyard has Serra Angel, Vampire Nighthawk and Knight of Grace: flying, first strike, deathtouch, hexproof
+# from black (the ruling), lifelink and vigilance, each once and each on a creature Bot1 chooses. Six counters, so
+# Kathril gets six +1/+1 counters. Darksteel Ingot there is no creature card and Bot2's Darksteel Myr isn't in Bot1's
+# graveyard, so there is no indestructible counter; Bot2's creature can't be chosen. Bot2's black Murder can't target
+# Memnite but its Shock can.
+
+[Variant]
+Bot1: hand 16; maximum 16
+Bot2: hand 9; maximum 9
+
+[Bot1 Deck]
+Kathril, Aspect Warper
+Buried Alive
+Entomb
+Memnite
+Gleemox x9
+Swamp x18
+Serra Angel
+Vampire Nighthawk
+Knight of Grace
+Darksteel Ingot
+
+[Bot2 Deck]
+Entomb
+Mox Jet x4
+Mox Ruby
+Murder
+Shock
+Memnite
+Island x20
+Darksteel Myr
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Serra Angel; Vampire Nighthawk; Knight of Grace)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Darksteel Ingot)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Darksteel Myr)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Kathril, Aspect Warper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Choose(Bot1.Battlefield.Kathril, Aspect Warper)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Choose(Bot1.Battlefield.Kathril, Aspect Warper)
+? Bot1.Battlefield.Kathril, Aspect Warper.Counters.PlusOnePlusOne = 6
+? Bot1.Battlefield.Kathril, Aspect Warper.Keywords = Deathtouch; Vigilance
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike; Flying; Lifelink
+? Bot1.Battlefield.Memnite.Counters.HexproofFromBlack = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Jet#3.Activate
+Bot2.Battlefield.Mox Jet#4.Activate
+! Bot2.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite; Entomb; Darksteel Ingot; Buried Alive; Knight of Grace; Vampire Nighthawk; Serra Angel
+Bot1.Battlefield.Kathril, Aspect Warper.Power = 9
