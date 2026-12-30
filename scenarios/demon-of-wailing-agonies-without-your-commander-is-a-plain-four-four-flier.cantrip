@@ -1,0 +1,61 @@
+# Demon of Wailing Agonies (4/4 flying): without the commander on the battlefield the Lieutenant ability does nothing. Raging Goblin stays in the
+# command zone, the Demon is 4/4 with no sacrifice trigger, so on turn 3 its 4 damage leaves Bot2 at 36 and Memnite stays on the battlefield.
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Demon of Wailing Agonies
+Black Lotus
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demon of Wailing Agonies.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Demon of Wailing Agonies.Power = 4
+? Bot1.Battlefield.Demon of Wailing Agonies.Toughness = 4
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Demon of Wailing Agonies > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 36
+Bot2.Battlefield = Island; Memnite
+Bot1.Command = Raging Goblin

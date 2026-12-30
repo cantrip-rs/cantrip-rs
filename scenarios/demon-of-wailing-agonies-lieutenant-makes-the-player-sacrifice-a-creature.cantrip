@@ -1,0 +1,72 @@
+# Demon of Wailing Agonies (4/4 flying): with the commander Raging Goblin on the battlefield (Lieutenant, CR 903.3d) the Demon is 6/6 and has
+# "Whenever this creature deals combat damage to a player, that player sacrifices a creature of their choice." Bot1 pays {3}{B}{B} with Black Lotus
+# (BBB), Mox Jet and a Swamp, and the Goblin's {R} with Mox Ruby. On turn 3 the Demon is unblocked, Bot2 (40 life in a commander game) takes 6 and sacrifices its only creature, Llanowar Elves. Mox Pearl is Bot2's only other artifact, so an artifact-only sacrifice would take it.
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Demon of Wailing Agonies
+Black Lotus
+Mox Jet
+Mox Ruby
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demon of Wailing Agonies.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Demon of Wailing Agonies.Power = 6
+? Bot1.Battlefield.Demon of Wailing Agonies.Toughness = 6
+? Bot1.Battlefield.Demon of Wailing Agonies.Keywords = Flying
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Demon of Wailing Agonies > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 34
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield = Swamp; Mox Jet; Mox Ruby; Raging Goblin; Demon of Wailing Agonies
