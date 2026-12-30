@@ -1583,7 +1583,9 @@ the page and the language model player word every question with it: "Pay replica
 | --- | --- | --- | --- |
 | Pri-3 | Won't fix: beyond practical scale | cards (`exponential_growth.rs`) | 2026-12-29, Exponential Growth |
 
-**Notes.** A creature's power is a 32-bit number. The doubling that would push it past 2,147,483,647 in either direction, and
-those after it, are not done, so the power stays at the last value that fits. A power of 1 gets there at the 31st doubling, an X of
-31 and so 66 mana. Nothing a game does with a power past a billion differs: it deals lethal damage to any player, planeswalker or
-creature that play can build.
+**Notes.** A creature's power is a signed 32-bit number. The doubling that would take it past what that holds, and those after it, are
+not done, so the power stays at the last value that fits, always more than a billion. A power of 1 gets there at the 31st doubling: an X
+of 31, 64 mana. Mana can be gathered to that size by hand, so the spell stops there instead of wrapping to a negative power. What play
+cannot reach is a game that tells the two powers apart: a life total, a toughness or a loyalty above a billion, which a life total of 40
+needs twenty-five doublings for. Only this spell stops: another effect that then doubles the same power, or triples its damage, is
+plain 32-bit arithmetic and would wrap.
