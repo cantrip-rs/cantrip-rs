@@ -1,0 +1,6 @@
+{
+  "name": "Faith's Fetters",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant permanent\nWhen this Aura enters, you gain 4 life.\nEnchanted permanent can't attack or block, and its activated abilities can't be activated unless they're mana abilities."
+}

@@ -1,0 +1,53 @@
+# Faith's Fetters: "its activated abilities can't be activated unless they're mana abilities" (CR 602.5). Sensei's Divining Top has a
+# {1} ability (look at the top three) and a {T} ability (draw, then put it on top). Bot2 casts the Top on turn 2; Bot1 puts the Aura on it
+# on turn 3. On turn 4 Bot2 has a Plains untapped to pay {1}, and the look ability is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Faith's Fetters
+Memnite
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Sensei's Divining Top
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sensei's Divining Top.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faith's Fetters.Cast(Bot2.Battlefield.Sensei's Divining Top)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+! Bot2.Battlefield.Sensei's Divining Top.Activate(Ability: {1})
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Faith's Fetters.AttachedTo = Sensei's Divining Top
+Bot2.Battlefield.Sensei's Divining Top.Tapped = false
