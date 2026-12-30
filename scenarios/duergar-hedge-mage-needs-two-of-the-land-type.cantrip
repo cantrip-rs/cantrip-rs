@@ -1,0 +1,32 @@
+# One Mountain and no Plains: neither ability triggers, and Bot2's artifact and enchantment stay.
+
+[Bot1 Deck]
+Mountain
+Duergar Hedge-Mage
+Black Lotus
+Island x4
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Accorder's Shield
+Glorious Anthem
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Accorder's Shield.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Duergar Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Accorder's Shield; Glorious Anthem

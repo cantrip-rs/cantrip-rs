@@ -1,0 +1,43 @@
+# Two Plateaus are two Mountains and two Plains: both abilities trigger, and Bot1 destroys Accorder's Shield and Glorious Anthem.
+
+[Bot1 Deck]
+Plateau
+Plateau
+Duergar Hedge-Mage
+Mox Ruby
+Island x3
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Accorder's Shield
+Glorious Anthem
+Island x17
+
+[Actions]
+Bot1.Hand.Plateau.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Accorder's Shield.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plateau.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plateau#1.Activate(Ability: {R})
+Bot1.Battlefield.Plateau#2.Activate(Ability: {R})
+Bot1.Hand.Duergar Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Accorder's Shield)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 3
