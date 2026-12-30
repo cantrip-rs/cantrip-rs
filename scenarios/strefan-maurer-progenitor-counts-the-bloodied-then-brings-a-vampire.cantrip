@@ -1,0 +1,70 @@
+# Strefan, Maurer Progenitor with three players. At Bot1's end step Bot1 and Bot2 have lost life this turn, though Bot1 gained as much back (its ruling), and Bot3 hasn't: two Blood tokens. On turn 4 Strefan attacks, Bot1 sacrifices both, and
+# Vampire Neonate, not Grizzly Bears, is put onto the battlefield tapped and attacking (CR 508.4) with indestructible until end of turn.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Strefan, Maurer Progenitor
+Lightning Helix
+Lightning Bolt
+Vampire Neonate
+Grizzly Bears
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot3.Choose()
+Bot1.Hand.Strefan, Maurer Progenitor.Cast(Ability: Without paying)
+Bot1.Hand.Lightning Bolt.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Helix.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 20
+[T1 Bot1.End]
+? Bot1.Battlefield.Strefan, Maurer Progenitor.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Omniscience; Strefan, Maurer Progenitor; Blood Token; Blood Token
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 4
+[T4 Bot1.Main1]
+Bot1.Attack(Strefan, Maurer Progenitor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Choose(Blood Token#1; Blood Token#2)
+? Bot1.Battlefield = Omniscience; Strefan, Maurer Progenitor
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Vampire Neonate)
+Bot1.Target(Bot3)
+? Bot1.Battlefield.Vampire Neonate.Tapped = true
+? Combat.Attackers = Strefan, Maurer Progenitor > Bot2; Vampire Neonate > Bot3
+? Bot1.Battlefield.Vampire Neonate.Keywords = Indestructible
+[T5 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Vampire Neonate.Keywords = (absent)
+Bot2.Life = 14
