@@ -1,0 +1,34 @@
+# Traxos is cast for {4} from four Mox Pearls on Bot1's turn 1. It enters tapped and does not untap during Bot1's untap step on turn 3,
+# because nothing historic was cast in between (CR 614.1d, 614.12, 502.3). It keeps its 7/7 trample body.
+
+[Bot1 Deck]
+Mox Pearl x4
+Traxos, Scourge of Kroog
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Traxos, Scourge of Kroog.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Traxos, Scourge of Kroog.Tapped = true
+Bot1.Battlefield.Traxos, Scourge of Kroog.Power = 7
+Bot1.Battlefield.Traxos, Scourge of Kroog.Keywords = DoesNotUntap; Trample
