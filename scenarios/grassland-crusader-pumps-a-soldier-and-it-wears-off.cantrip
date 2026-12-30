@@ -1,0 +1,62 @@
+# Grassland Crusader ({5}{W}) is cast on turn 5 with Black Lotus (three white) and three Plains. On turn 7 its {T} ability gives Shield Mate
+# (a Soldier, 1/1) +2/+2: 3/3 that turn, back to 1/1 on turn 8.
+
+[Bot1 Deck]
+Black Lotus
+Grassland Crusader
+Shield Mate
+Memnite
+Plains
+Plains
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Shield Mate.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Grassland Crusader.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Grassland Crusader.Power = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Grassland Crusader.Activate(Bot1.Battlefield.Shield Mate)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Shield Mate.Power = 3
+? Bot1.Battlefield.Shield Mate.Toughness = 3
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Shield Mate.Power = 1
+? Bot1.Battlefield.Shield Mate.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Shield Mate.Power = 1
+Bot1.Battlefield.Grassland Crusader.Power = 2

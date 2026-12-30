@@ -1,0 +1,57 @@
+# Artificial Evolution changes "Elf" in Grassland Crusader's ability to "Construct" (CR 612.2): Bot2's Llanowar Elves is refused as the
+# target, and Memnite (a Construct) gets +2/+2.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Sapphire
+Plains
+Grassland Crusader
+Memnite
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grassland Crusader.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Grassland Crusader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Construct)
+! Bot1.Battlefield.Grassland Crusader.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Grassland Crusader.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot2.Battlefield.Llanowar Elves.Power = 1
