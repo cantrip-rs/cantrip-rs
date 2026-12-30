@@ -1,0 +1,88 @@
+# Leyline of Lifeforce: Bot1 begins the game with it from the opening hand (CR 103.6a). Creature spells of either player
+# can't be countered: Bot2's Grizzly Bears resolves through Bot1's Counterspell, and Bot1's Memnite through Bot2's
+# Counterspell. A noncreature spell is countered as usual.
+
+[Bot1 Deck]
+Leyline of Lifeforce
+Gleemox
+Gleemox
+Gleemox
+Counterspell
+Memnite
+Black Lotus
+Counterspell
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Grizzly Bears
+Counterspell
+Divination
+Island x16
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Stack.Divination)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Divination; Counterspell
+Bot2.Hand.Count = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
