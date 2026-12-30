@@ -1,0 +1,71 @@
+# "At the beginning of each end step": on Bot2's turn 2 Bot1 activates Reassembling Skeleton's ability from its graveyard (CR 113.6) and
+# draws a card at the end step of that turn. On turn 3 it activates only an ability of a permanent, Prodigal Sorcerer's, and draws none.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Laboratory Drudge
+Entomb
+Prodigal Sorcerer
+Island x3
+Reassembling Skeleton
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Laboratory Drudge.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Reassembling Skeleton)
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 0
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Graveyard.Reassembling Skeleton.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield.Reassembling Skeleton.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+[T3 Bot1.End]
+? Bot1.Hand.Count = 2
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 2
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 2
