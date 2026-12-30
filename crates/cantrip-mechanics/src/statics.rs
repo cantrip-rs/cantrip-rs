@@ -122,6 +122,14 @@ pub fn other_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affecte
     affected != source && your_creatures(q, source, affected, so_far)
 }
 
+/// "As long as you control exactly one creature, that creature ..." (CR 604.1, 613.6) as `StaticDef::affects`: `your_creatures`,
+/// while the source's controller controls no other creature, as the earlier layers leave who controls what and what is a creature.
+/// Homicidal Seclusion and Deadly Wanderings print it.
+pub fn exactly_one_creature_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    your_creatures(q, source, affected, so_far)
+        && !q.state().battlefield().iter().any(|&id| other_creatures_you_control(q, affected, id, &q.chars(id)))
+}
+
 /// "A transformed permanent" (CR 701.27h): a double-faced permanent with its back face up, however it came to show it, a modal
 /// double-faced one included: the 2023-04-14 rulings, that those never are, are of the rules before modal double-faced cards could
 /// transform (the 2025-09-19 rulings: "a change from previous rules"). A melded or merged permanent is none, whatever its
