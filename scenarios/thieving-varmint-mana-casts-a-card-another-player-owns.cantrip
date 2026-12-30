@@ -1,0 +1,71 @@
+# Thieving Varmint: "{T}, Pay 1 life: Add two mana of any one color. Spend this mana only to cast spells you don't own."
+# Hostage Taker exiles Bot2's Hill Giant, which Bot1 may cast. The Varmint's {R}{R} costs 1 life and pays for half of
+# the Giant, a spell Bot2 owns.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 5; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Thieving Varmint
+Hostage Taker
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Thieving Varmint.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thieving Varmint.Keywords = Deathtouch; Lifelink
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Hostage Taker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Exile = Hill Giant
+Bot1.Battlefield.Thieving Varmint.Activate(Color: Red)
+? Bot1.Battlefield.Thieving Varmint.Tapped = true
+? Bot1.Life = 19
+? Bot1.Mana = {R}{R} (SpellsYouDontOwn)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Exile.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot1.Battlefield.Hill Giant.Power = 3
