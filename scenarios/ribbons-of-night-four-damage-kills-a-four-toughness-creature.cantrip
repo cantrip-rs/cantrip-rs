@@ -1,0 +1,63 @@
+# Ribbons of Night: "deals 4 damage to target creature and you gain 4 life." Bot2's Barrow Ghoul is a 4/4, so 4 damage kills it. Bot1
+# pays {4}{B} with five Moxes (Sapphire spends {U}, so a card is drawn too, not checked here) and gains 4 (20 to 24). With 3 damage the
+# Ghoul would survive, so the graveyard check tells the amounts apart.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Ribbons of Night
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Barrow Ghoul
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Barrow Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Ribbons of Night.Cast(Bot2.Battlefield.Barrow Ghoul)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Graveyard = Ribbons of Night
+Bot2.Graveyard = Barrow Ghoul
