@@ -1,0 +1,37 @@
+# Soul Diviner: its ability needs a counter to remove from an artifact, creature, land, or planeswalker you control. Bot1 has none
+# (no Walking Ballista, no counters on the Moxen or Islands), so on turn 5 the ability is refused: Soul Diviner stays untapped and
+# nothing is drawn.
+
+[Bot1 Deck]
+Island x2
+Mox Sapphire
+Mox Jet
+Soul Diviner
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Soul Diviner.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 4
+! Bot1.Battlefield.Soul Diviner.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Soul Diviner.Tapped = false
+Bot1.Hand.Count = 4

@@ -1,0 +1,8 @@
+{
+  "name": "Soul Diviner",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}, Remove a counter from an artifact, creature, land, or planeswalker you control: Draw a card."
+}

@@ -1,0 +1,111 @@
+# Soul Diviner: "{T}, Remove a counter from an artifact, creature, land, or planeswalker you control: Draw a card." One counter
+# from each kind of permanent the ability can touch, one turn each, and each removal succeeds: a non-creature artifact (Everflowing
+# Chalice, Charge 1, kicked once), a land (Gemstone Mine, Mining), a creature that is not an artifact (Grizzly Bears, +1/+1 from
+# Winterthorn Blessing), and a planeswalker (Jace Beleren, Loyalty). Soul Diviner's own draws move the library along; the cards
+# Bot1 needs are reached in time (Blessing by the T5 activation, Jace by the T7 draw, the Island by the T9 activation).
+
+[Bot1 Deck]
+Island
+Forest
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Soul Diviner
+Everflowing Chalice
+Gemstone Mine
+Grizzly Bears
+Winterthorn Blessing
+Jace Beleren
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Soul Diviner.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul Diviner.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Hand.Gemstone Mine.Play
+Bot1.Battlefield.Soul Diviner.Activate
+Bot1.RemoveCounters(Gemstone Mine: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gemstone Mine.Counters.Mining = 2
+? Bot1.Hand.Count = 2
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Soul Diviner.Activate
+Bot1.RemoveCounters(Everflowing Chalice: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Everflowing Chalice.Counters.Charge = (absent)
+Bot1.Hand.Winterthorn Blessing.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Soul Diviner.Activate
+Bot1.RemoveCounters(Grizzly Bears: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Soul Diviner.Activate
+Bot1.RemoveCounters(Jace Beleren: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2
+
+[Expect]
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = (absent)
+Bot1.Battlefield.Gemstone Mine.Counters.Mining = 2
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2
+Bot1.Battlefield.Soul Diviner.Tapped = true
