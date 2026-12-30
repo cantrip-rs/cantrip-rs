@@ -1,0 +1,71 @@
+# Nightmare Unmaking, {3}{B}{B}, first mode: "Exile each creature with power greater than the number of cards in your hand."
+# (CR 608.2h.) Nightmare Unmaking is on the stack as it resolves, so Bot1's hand is one card, the Shock it kept (the
+# rulings). Bot1's Grizzly Bears and Bot2's Hill Giant are exiled together; Memnite (power 1, equal) and Ornithopter (0) stay.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Grizzly Bears
+Nightmare Unmaking
+Swamp
+Swamp
+Shock
+Divination
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Hill Giant
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nightmare Unmaking.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Shock
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Hill Giant = (absent)
+Exile.Count = 2
