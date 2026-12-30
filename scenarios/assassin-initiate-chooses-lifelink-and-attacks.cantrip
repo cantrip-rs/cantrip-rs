@@ -1,0 +1,38 @@
+# Assassin Initiate's {1} ability gives it your choice of flying, deathtouch or lifelink until end of turn. Choosing lifelink, the
+# 1/1 attacks and gains Bot1 one life as it deals one damage to Bot2.
+
+[Bot1 Deck]
+Swamp
+Assassin Initiate
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Assassin Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Assassin Initiate.Activate
+Bot1.Modes(Lifelink)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Assassin Initiate.Keywords = Lifelink
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Assassin Initiate > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 21
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
