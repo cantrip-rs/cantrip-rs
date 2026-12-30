@@ -332,6 +332,9 @@ stops there (`?` carries the `Suspend` out). Once the question is answered, the 
   the core judges the answer, and the client each pick, by the rule. The older `choose::{card, cards, card_from, cards_from,
   cards_from_kind, any_number_of, cards_within_total}`, `search_library` and `library::Find` / `search_to_*` are kept for
   existing cards.
+- **What a target must be only as the spell is cast** ("You can't choose an untapped permanent as this spell's target as you cast it",
+  Dream Leash) is `.chosen_as_cast(filter)` on the slot (`TargetSpec::as_cast`): asked as the target is chosen for the cast, never as the
+  spell resolves, as its target is changed, or of what an Aura that was not cast enters attached to.
 - **Targets judged together are a set rule** (`TargetSpec::together`, CR 601.2c): "any number of target creature cards
   that each have a different mana value X or less" is a filter for "creature card in your graveyard with mana value X or
   less" - a quality of each target, reading `q.announced_x()` (none while only asked whether some X could have a target, and always none in a

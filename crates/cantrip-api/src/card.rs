@@ -1004,6 +1004,12 @@ pub struct TargetSpec {
     pub min: u32,
     pub max: u32,
     pub filter: TargetFilter,
+    /// "You can't choose an untapped permanent as this spell's target as you cast it" (CR 601.2c, 101.1): what a target must pass beside
+    /// `filter` as the spell is cast, and only then (`TargetSpec::chosen_as_cast`). It is no part of what the spell may target, so it is not
+    /// asked as the spell resolves (CR 608.2b), as its target is changed or a copy's is chosen anew (CR 115.7, 707.10c), nor of what an
+    /// Aura that was not cast enters attached to (CR 303.4f): `rules::targets::item_target_candidates` leaves it out, and nothing else
+    /// but the choosing of a target reads it. Dream Leash and Enthralling Hold.
+    pub as_cast: Option<TargetFilter>,
     /// What the slot is for, said to the player choosing it: "Spell or permanent to return to its owner's hand". Empty when the card's one slot says
     /// it all. "{player}" stands for the opponent whose slot it is (`EACH_OPPONENT`).
     pub label: &'static str,

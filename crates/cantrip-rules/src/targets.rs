@@ -52,9 +52,11 @@ pub fn target_candidates_with_text(
 /// The candidates for target `slot_player`'s slot of `item`, a spell or ability on the stack, after the slots before it chose
 /// `earlier`, as its targets are changed or chosen anew (CR 115.7, 707.10c): judged by its own text - an ability's as it was
 /// put on the stack (`resolve::item_text`, CR 113.7a) - with what it triggered on and the X it was announced with.
+/// What a target must be only as the spell is cast (`TargetSpec::as_cast`) is not asked.
 pub fn item_target_candidates(q: &dyn Query, asker: &Asker, spec: &TargetSpec, earlier: &[Target], item: &StackItem, slot_player: Option<PlayerId>) -> Vec<Target> {
     let data = crate::resolve::judged_data(q.state(), q.events(), item);
-    candidates(q, asker, spec, earlier, item.subject, data, slot_player, crate::resolve::announced_x(item), false, crate::resolve::item_text(item))
+    let spec = TargetSpec { as_cast: None, ..*spec };
+    candidates(q, asker, &spec, earlier, item.subject, data, slot_player, crate::resolve::announced_x(item), false, crate::resolve::item_text(item))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -141,9 +143,10 @@ fn each_candidate(
     }
     let s = q.state();
     let cx = &crate::resolve::Given { q, earlier, subject, slot_player, gift, x, data, text, chosen: None, members: cantrip_state::Span::default() };
+    let legal = |t: Target| (spec.filter)(cx, asker, t) && spec.as_cast.is_none_or(|allowed| allowed(cx, asker, t)) && cx.can_target(asker, t);
     for p in s.seats() {
         let t = Target::Player(p);
-        if (spec.filter)(cx, asker, t) && cx.can_target(asker, t) && !visit(t) {
+        if legal(t) && !visit(t) {
             return false;
         }
     }
@@ -161,7 +164,7 @@ fn each_candidate(
                 continue;
             }
             let t = Target::Object(id);
-            if (spec.filter)(cx, asker, t) && cx.can_target(asker, t) && !visit(t) {
+            if legal(t) && !visit(t) {
                 return false;
             }
         }
@@ -169,7 +172,7 @@ fn each_candidate(
     // Abilities on the stack (CR 115.1), oldest first.
     for item in s.stack.iter().filter(|i| i.kind != StackKind::Spell) {
         let t = Target::Ability(item.serial);
-        if (spec.filter)(cx, asker, t) && cx.can_target(asker, t) && !visit(t) {
+        if legal(t) && !visit(t) {
             return false;
         }
     }

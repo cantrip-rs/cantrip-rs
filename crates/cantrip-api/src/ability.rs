@@ -1346,17 +1346,17 @@ pub const fn spell(targets: &'static [TargetSpec], effect: Effect) -> Option<Spe
 
 /// One target that passes the filter (CR 115.1).
 pub const fn target(filter: TargetFilter) -> TargetSpec {
-    TargetSpec { min: 1, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
+    TargetSpec { min: 1, max: 1, filter, as_cast: None, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
 }
 
 /// "Up to one target" (CR 115.1d).
 pub const fn up_to_one(filter: TargetFilter) -> TargetSpec {
-    TargetSpec { min: 0, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
+    TargetSpec { min: 0, max: 1, filter, as_cast: None, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
 }
 
 /// "Up to N targets" (CR 115.1d).
 pub const fn up_to(n: u32, filter: TargetFilter) -> TargetSpec {
-    TargetSpec { min: 0, max: n, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
+    TargetSpec { min: 0, max: n, filter, as_cast: None, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
 }
 
 impl TargetSpec {
@@ -1416,6 +1416,12 @@ impl TargetSpec {
     /// random" and Goblin Test Pilot's "any target chosen at random".
     pub const fn chosen_at_random(self) -> TargetSpec {
         TargetSpec { at_random: true, ..self }
+    }
+
+    /// "You can't choose [another thing] as this spell's target as you cast it" (CR 601.2c): the same slot of a spell, its target one that also
+    /// passes `filter` as it is chosen for the cast, and then alone (`TargetSpec::as_cast`).
+    pub const fn chosen_as_cast(self, filter: TargetFilter) -> TargetSpec {
+        TargetSpec { as_cast: Some(filter), ..self }
     }
 }
 
