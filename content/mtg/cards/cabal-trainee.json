@@ -1,0 +1,8 @@
+{
+  "name": "Cabal Trainee",
+  "manaCost": "{B}",
+  "type": "Creature — Human Minion",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Target creature gets -2/-0 until end of turn."
+}

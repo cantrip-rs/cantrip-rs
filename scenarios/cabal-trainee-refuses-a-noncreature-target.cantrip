@@ -1,0 +1,33 @@
+# Cabal Trainee's ability targets a creature. Bot1 tries to aim it at its own Swamp: refused, so Trainee stays on the battlefield.
+# Then Bot1 aims it at Bot2's Ornithopter (power 0), which goes to -2.
+
+[Bot1 Deck]
+Swamp
+Cabal Trainee
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cabal Trainee.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cabal Trainee.Activate(Bot1.Battlefield.Swamp)
+Bot1.Battlefield.Cabal Trainee.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Power = -2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = -2
+Bot1.Graveyard.Count = 1
