@@ -1,0 +1,42 @@
+# Conclave Evangelist (4/4) with myriad (CR 702.116a): three players. Bot1 attacks Bot2; myriad makes a tapped and attacking token copy
+# aimed at Bot3. Both hit for 4, and each hit makes a non-attacking copy of the Evangelist (the token has the copy trigger too).
+# The myriad token is exiled at end of combat, so Bot1 keeps the original plus two copies.
+[Bot1 Deck]
+Conclave Evangelist
+Black Lotus
+Mox Emerald
+Forest x20
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Conclave Evangelist.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Conclave Evangelist > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 16
+Bot1.Battlefield = Forest; Mox Emerald; Conclave Evangelist; Conclave Evangelist; Conclave Evangelist

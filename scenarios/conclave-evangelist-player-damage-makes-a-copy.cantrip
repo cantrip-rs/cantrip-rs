@@ -1,0 +1,40 @@
+# Conclave Evangelist (4/4): "Whenever this creature deals combat damage to a player, create a token that's a copy of this creature." Bot1 casts it on
+# turn 1 for {3}{G/W}{G/W} with Forest, Black Lotus (GGG) and Mox Emerald. On turn 3 it is unblocked, Bot2 takes 4 and a 4/4 copy joins it.
+[Bot1 Deck]
+Conclave Evangelist
+Black Lotus
+Mox Emerald
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Conclave Evangelist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Conclave Evangelist > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Forest; Mox Emerald; Conclave Evangelist; Conclave Evangelist
