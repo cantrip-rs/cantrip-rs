@@ -1,0 +1,35 @@
+# Sleight of Mind changes black to green in Goham Djinn's text (CR 612.2). The Djinn is the only colored permanent and it is black, so green
+# is not the most common color and the Djinn is 5/5 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Goham Djinn
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Goham Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goham Djinn.Power = 3
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Goham Djinn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Goham Djinn.Power = 5
+Bot1.Battlefield.Goham Djinn.Toughness = 5
