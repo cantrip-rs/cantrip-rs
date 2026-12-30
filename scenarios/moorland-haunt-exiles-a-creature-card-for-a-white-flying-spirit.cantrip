@@ -1,0 +1,45 @@
+# Moorland Haunt: "{W}{U}, {T}, Exile a creature card from your graveyard: Create a 1/1 white Spirit creature token with flying."
+# Entomb buries a Memnite on turn 1. On turn 3 Mox Pearl (white) and an Island (blue) pay {W}{U}; the Haunt taps and exiles the
+# Memnite as the cost, and a 1/1 white Spirit token appears.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Entomb
+Moorland Haunt
+Island
+Island
+Island
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Moorland Haunt.Play
+? Bot1.Battlefield.Moorland Haunt.Tapped = false
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Moorland Haunt.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Colors = White
+
+[Expect]
+Bot1.Battlefield.Moorland Haunt.Tapped = true
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Exile = Memnite
+Bot1.Graveyard = Entomb
