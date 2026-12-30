@@ -1,0 +1,56 @@
+# Quarry Beetle, declined: the same set-up as the accepted scenario (Bot1 mills a Forest and an Island, Bot2 mills two Islands, turn 3
+# Black Lotus, Mox Emerald and a Forest pay for the Beetle). The trigger takes the Forest as its target, and Bot1 declines the "may":
+# the Forest stays in Bot1's graveyard, with the Island, Thought Scour and Black Lotus, and nothing enters the battlefield.
+
+[Bot1 Deck]
+Island
+Thought Scour
+Quarry Beetle
+Mox Emerald
+Black Lotus
+Forest
+Forest
+Forest
+Island
+Lightning Bolt
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island
+Thought Scour
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Quarry Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard = Thought Scour; Island; Island

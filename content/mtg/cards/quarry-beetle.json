@@ -1,0 +1,8 @@
+{
+  "name": "Quarry Beetle",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Insect",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you may return target land card from your graveyard to the battlefield."
+}
