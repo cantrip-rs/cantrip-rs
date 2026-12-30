@@ -1,0 +1,51 @@
+# Adherent of Hope: the "if you control a Basri planeswalker" is checked again as the ability resolves (CR 603.4). At the beginning of combat on
+# turn 3 Bot1 controls Basri Ket, so the ability triggers; in response Bot2's Lightning Bolt removes Basri Ket's last loyalty. No counter.
+
+[Bot1 Deck]
+Plains
+Plains
+Black Lotus
+Basri Ket
+Adherent of Hope
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Basri Ket.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Adherent of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Basri Ket)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Basri Ket = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Adherent of Hope.Power = 2
+Bot1.Battlefield.Adherent of Hope.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,45 @@
+# Adherent of Hope: Ajani Resolute is a planeswalker but not a Basri one, so Bot1 controls a planeswalker and the beginning-of-combat
+# trigger still does not happen (CR 603.4). Turn 1 Adherent is cast with Black Lotus (white); turn 3 Ajani Resolute is cast with two
+# Plains; turn 5 Adherent goes to combat and stays a 2/1 with no counter.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Adherent of Hope
+Ajani Resolute
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Adherent of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ajani Resolute.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Adherent of Hope.Power = 2
+Bot1.Battlefield.Adherent of Hope.Toughness = 1
+Bot1.Battlefield.Adherent of Hope.Counters.PlusOnePlusOne = (absent)

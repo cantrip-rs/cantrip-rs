@@ -1,0 +1,42 @@
+# Adherent of Hope: "if you control a Basri planeswalker" means a planeswalker you control. Bot2 casts Basri Ket on turn 2 from two Black
+# Lotus; at the beginning of combat on Bot1's turn 3 Bot1 has no Basri, so the trigger does not trigger and Adherent stays a 2/1 (CR 603.4).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Adherent of Hope
+Plains x20
+
+[Bot2 Deck]
+Black Lotus x2
+Basri Ket
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Adherent of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Basri Ket.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Basri Ket
+Bot1.Battlefield.Adherent of Hope.Power = 2
+Bot1.Battlefield.Adherent of Hope.Toughness = 1
