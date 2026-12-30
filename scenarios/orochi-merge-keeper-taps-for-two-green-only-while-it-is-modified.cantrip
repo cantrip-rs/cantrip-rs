@@ -1,0 +1,50 @@
+# Modified (CR 700.9): an Equipment, an Aura its controller controls or a counter. With none, and with an opponent's
+# Pacifism on it, Orochi Merge-Keeper has only "{T}: Add {G}"; with Bot1's Rancor it has the other ability too, and
+# keeps the first.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Orochi Merge-Keeper
+Rancor
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Orochi Merge-Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Orochi Merge-Keeper)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Orochi Merge-Keeper.Activate(Ability: Add {G}{G})
+Bot1.Battlefield.Orochi Merge-Keeper.Activate
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Orochi Merge-Keeper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Orochi Merge-Keeper.Activate(Ability: #2)
+? Bot1.Mana = {G}{G}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Orochi Merge-Keeper.Activate(Ability: #1)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 7
