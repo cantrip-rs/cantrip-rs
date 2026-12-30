@@ -1,0 +1,53 @@
+# CR 608.2c: Flickering Ward gives Bruna protection from blue. Darksteel Mutation is moved onto Bruna first, which takes the protection
+# away, and then Flight, blue, could enchant Bruna and enters from the hand attached to it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bruna, Light of Alabaster
+Mox Pearl
+Flickering Ward
+Flight
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Mox Sapphire
+Darksteel Mutation
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bruna, Light of Alabaster.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flickering Ward.Cast(Bruna, Light of Alabaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Bruna, Light of Alabaster.ProtectionFrom = Blue
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Darksteel Mutation.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Attack(Bruna, Light of Alabaster > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Darksteel Mutation)
+Bot1.Choose(Flight)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Darksteel Mutation.AttachedTo = Bruna, Light of Alabaster
+Bot1.Battlefield.Flight.AttachedTo = Bruna, Light of Alabaster
+Bot1.Battlefield.Flickering Ward.AttachedTo = Bruna, Light of Alabaster
+Bot2.Battlefield.Memnite.Power = 1

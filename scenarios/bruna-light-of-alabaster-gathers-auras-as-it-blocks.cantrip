@@ -1,0 +1,37 @@
+# Bruna blocks: Unholy Strength is on it before damage, and an Aura may be put there though none is on the battlefield to move.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bruna, Light of Alabaster
+Unholy Strength
+Island x3
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bruna, Light of Alabaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Bruna, Light of Alabaster > Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Unholy Strength)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Unholy Strength.AttachedTo = Bruna, Light of Alabaster
+Bot1.Battlefield.Bruna, Light of Alabaster.Power = 7
+Bot2.Graveyard = Memnite
+Bot1.Life = 20
+Bot1.Battlefield.Bruna, Light of Alabaster.Keywords = Flying; Vigilance
