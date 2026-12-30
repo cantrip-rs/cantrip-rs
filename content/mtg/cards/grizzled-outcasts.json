@@ -1,0 +1,18 @@
+{
+  "name": "Grizzled Outcasts",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Human Werewolf",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "backFace": {
+    "name": "Krallenhorde Wantons",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 7,
+    "toughness": 7,
+    "oracleText": "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+  }
+}
