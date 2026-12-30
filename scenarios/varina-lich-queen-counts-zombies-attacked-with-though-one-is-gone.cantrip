@@ -1,0 +1,60 @@
+# Varina, Lich Queen: "that many" is the number of Zombies you attacked with, though Diregraf Ghoul is Murdered with the trigger on the stack
+# (the 2018 ruling): Bot1 still draws two, discards two and gains 2 life. Memnite attacking alone on turn 5 triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Varina, Lich Queen
+Diregraf Ghoul
+Memnite
+Swamp
+Island
+Plains
+Forest
+Island x16
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Murder
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Varina, Lich Queen.Cast(Ability: Without paying)
+Bot1.Hand.Diregraf Ghoul.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Varina, Lich Queen > Bot2; Diregraf Ghoul > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Diregraf Ghoul)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Plains)
+? Bot1.Life = 22
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 15
+Bot1.Hand.Count = 3

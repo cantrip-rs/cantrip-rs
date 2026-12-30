@@ -1,0 +1,45 @@
+# Varina, Lich Queen: attacking on turn 3 with Varina and Diregraf Ghoul, two Zombies, and Memnite, one trigger (CR 603.2c) draws two cards,
+# discards two chosen from the whole hand, and gains 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Varina, Lich Queen
+Diregraf Ghoul
+Memnite
+Swamp
+Island
+Plains
+Forest
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Varina, Lich Queen.Cast(Ability: Without paying)
+Bot1.Hand.Diregraf Ghoul.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Attack(Varina, Lich Queen > Bot2; Diregraf Ghoul > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Choose(Swamp; Plains)
+? Bot1.Life = 22
+? Bot1.Hand = Forest; Island
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 13
+Bot1.Graveyard = Plains; Swamp; Show and Tell; Black Lotus
