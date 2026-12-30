@@ -1,0 +1,6 @@
+{
+  "name": "Shoot Down",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Exile target artifact, enchantment, or creature with flying."
+}

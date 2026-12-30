@@ -1,0 +1,48 @@
+# Shoot Down ({3}{G}): "Exile target artifact, enchantment, or creature with flying." On turn three Bot1 spends Black Lotus (green) and Mox Pearl. Bot2 has Authority of the Consuls (an enchantment), Ornithopter (a flying artifact creature), Savannah Lions (a creature that is neither an artifact nor flying) and a Plains. Savannah Lions and the Plains are refused; the Authority is exiled.
+
+[Bot1 Deck]
+Shoot Down
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Authority of the Consuls
+Ornithopter
+Savannah Lions
+Mox Pearl
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Shoot Down.Cast(Bot2.Battlefield.Savannah Lions)
+! Bot1.Hand.Shoot Down.Cast(Bot2.Battlefield.Plains)
+Bot1.Hand.Shoot Down.Cast(Bot2.Battlefield.Authority of the Consuls)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Authority of the Consuls
+Bot2.Battlefield = Plains; Ornithopter; Savannah Lions; Mox Pearl
+Bot1.Graveyard.Count = 2
