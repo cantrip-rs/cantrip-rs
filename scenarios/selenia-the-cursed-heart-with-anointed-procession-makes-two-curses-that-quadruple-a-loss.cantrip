@@ -1,0 +1,79 @@
+# Anointed Procession makes two Selenia's Curse tokens of the one, each attached to Bot2 (CR 614.1a). They are legendary, and Mirror
+# Gallery lets both stay: each applies once to a loss (CR 614.5), so Lightning Bolt takes 12 life. As the Gallery is destroyed Bot1 keeps
+# one of them (CR 704.5j), and the next Bolt takes 6.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Selenia, the Cursed Heart
+Mirror Gallery
+Anointed Procession
+Black Lotus
+Carrion Feeder
+Lightning Bolt
+Lightning Bolt
+Disenchant
+Plains x15
+
+[Bot2 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Selenia, the Cursed Heart.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Mirror Gallery.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Anointed Procession.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Selenia, the Cursed Heart)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Selenia's Curse#1.AttachedTo = Bot2
+? Bot1.Battlefield.Selenia's Curse#2.AttachedTo = Bot2
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 8
+[T13 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Mirror Gallery)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Turn = 13
+Bot2.Life = 2
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Anointed Procession; Carrion Feeder; Selenia's Curse

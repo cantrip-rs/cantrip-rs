@@ -1,0 +1,48 @@
+# Bot2 pays 19 life for Toxic Deluge (20 -> 1), before there is a Curse: Selenia, the Cursed Heart dies of it and Selenia's Curse is
+# attached to Bot2. A payment needs only a life total of at least the payment (CR 119.4), not of what a replacement effect makes of the
+# loss: at 1 life Bot2 may still pay 1 for Marsh Flats, loses 2 (1 -> -1), and has lost the game (CR 704.5a).
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Selenia, the Cursed Heart
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Toxic Deluge
+Marsh Flats
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Selenia, the Cursed Heart.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Marsh Flats.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Toxic Deluge.Cast(X: 19)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Selenia's Curse.AttachedTo = Bot2
+Bot2.Battlefield.Marsh Flats.Activate
+
+[Expect]
+Turn = 2
+Bot2.Life = -1
+Bot2.Status = Lost

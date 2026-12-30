@@ -1,0 +1,67 @@
+# Bot2 takes Selenia, the Cursed Heart with Act of Treason. "You" is Bot2: her 2 combat damage to Bot1 gains Bot2 4 life. Bot2
+# sacrifices her to Carrion Feeder, so the trigger and Selenia's Curse are Bot2's and the opponent it is attached to is Bot1, who owns
+# the card: Bot2's Lightning Bolt takes 6 life from Bot1 (18 -> 12). Bot1 loses its own Curse's 6 for a Lightning Bolt of its own, too.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Selenia, the Cursed Heart
+Lightning Bolt
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Act of Treason
+Carrion Feeder
+Lightning Bolt
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Selenia, the Cursed Heart.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Selenia, the Cursed Heart)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Selenia, the Cursed Heart > Bot1)
+[T2 Bot2.Main2]
+? Bot1.Life = 18
+? Bot2.Life = 24
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Hand.Carrion Feeder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Carrion Feeder.Activate
+Bot2.Choose(Selenia, the Cursed Heart)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Selenia's Curse.AttachedTo = Bot1
+? Bot1.Graveyard = Selenia, the Cursed Heart; Black Lotus
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Life = 12
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+
+[Expect]
+Bot1.Life = 6
+Bot2.Life = 24

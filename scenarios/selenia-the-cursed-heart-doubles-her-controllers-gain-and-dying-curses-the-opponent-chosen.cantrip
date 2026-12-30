@@ -1,0 +1,112 @@
+# Selenia, the Cursed Heart with three players. She attacks Bot2 past Memnite, which can't block a flyer: 2 damage, and lifelink's gain of 2 is
+# doubled (20 -> 24). Sacrificed to Carrion Feeder she dies, and Selenia's Curse, a black legendary Aura Curse token of Bot1's, is
+# attached to the opponent chosen, Bot2. Bot2 then loses twice as much for damage (Lightning Bolt: 18 -> 12), for a loss of life (Sign in
+# Blood: 12 -> 8) and for life paid (Marsh Flats: 8 -> 6). Bot3 loses what the Bolt says, and Bot1's own loss from Sign in Blood is 2; with
+# Selenia gone Bot1's gain from Healing Salve is the 3 it says.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Selenia, the Cursed Heart
+Carrion Feeder
+Lightning Bolt
+Lightning Bolt
+Sign in Blood
+Sign in Blood
+Healing Salve
+Plains x15
+
+[Bot2 Deck]
+Memnite
+Marsh Flats
+Wastes x20
+
+[Bot3 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Selenia, the Cursed Heart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Selenia, the Cursed Heart > Bot2)
+! Bot2.Block(Memnite > Selenia, the Cursed Heart)
+[T4 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 24
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Selenia, the Cursed Heart)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Selenia's Curse.AttachedTo = Bot2
+? Bot1.Battlefield.Selenia's Curse.Token = true
+? Bot1.Battlefield.Selenia's Curse.Colors = Black
+? Bot1.Battlefield.Selenia's Curse.Supertypes = Legendary
+? Bot1.Battlefield.Selenia's Curse.Types = Enchantment
+? Bot1.Battlefield.Selenia's Curse.Subtypes = Aura; Curse
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 12
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+[T5 Bot2.Main1]
+? Bot3.Life = 17
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Sign in Blood.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 8
+[T8 Bot2.Main1]
+Bot2.Hand.Marsh Flats.Play
+Bot2.Battlefield.Marsh Flats.Activate
+? Bot2.Life = 6
+[T10 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Sign in Blood.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 22
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 10
+Bot1.Life = 25
+Bot2.Life = 6
+Bot3.Life = 17
