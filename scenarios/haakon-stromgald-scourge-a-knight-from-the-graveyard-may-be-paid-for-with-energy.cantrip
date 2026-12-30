@@ -1,0 +1,48 @@
+# "You may cast Knight spells from your graveyard" lets Bot1 cast Black Knight, and Primal Prayers lets it pay {E} rather
+# than the mana cost (CR 118.9a). Haakon himself was cast from the graveyard for {E} too.
+
+[Bot1 Deck]
+Black Lotus x2
+Show and Tell
+Primal Prayers
+Entomb x2
+Island x4
+Haakon, Stromgald Scourge
+Black Knight
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Primal Prayers)
+Bot2.Choose()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Haakon, Stromgald Scourge)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Black Knight)
+Bot1.Graveyard.Haakon, Stromgald Scourge.Cast(Ability: Pay {E})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Graveyard.Black Knight.Cast(Ability: Pay {E})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield = Black Knight; Haakon, Stromgald Scourge; Primal Prayers

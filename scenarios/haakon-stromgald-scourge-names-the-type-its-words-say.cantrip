@@ -1,0 +1,59 @@
+# Artificial Evolution makes Haakon's Knight read Goblin (CR 612.2): Raging Goblin can be cast from the graveyard and
+# White Knight can't, with the mana for either.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Entomb x3
+Artificial Evolution
+Mox Sapphire
+Mox Ruby
+Haakon, Stromgald Scourge
+White Knight
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Haakon, Stromgald Scourge)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(White Knight)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Raging Goblin)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Haakon, Stromgald Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Haakon, Stromgald Scourge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Graveyard.White Knight.Cast(Ability: As long as Haakon)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Raging Goblin.Cast(Ability: As long as Haakon)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Graveyard.White Knight.Power = 2
