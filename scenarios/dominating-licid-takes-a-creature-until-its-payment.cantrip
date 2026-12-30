@@ -1,0 +1,64 @@
+# Dominating Licid: "{1}{U}{U}, {T}: ... becomes an Aura enchantment with enchant creature. Attach it to target
+# creature. You may pay {U} to end this effect." and "You control enchanted creature." {R}{R}{U} does not pay
+# {1}{U}{U}, nor {R} the {U}. Bot1 takes Bot2's Memnite on turn 3 (CR 613.1b) and attacks with it on turn 5, then pays
+# {U}: Memnite is Bot2's again and the Licid stays, a creature.
+
+[Bot1 Deck]
+Black Lotus
+Dominating Licid
+Mox Ruby
+Mox Sapphire
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dominating Licid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Dominating Licid.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Dominating Licid.Activate(Bot1.Battlefield.Island)
+Bot1.Battlefield.Dominating Licid.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dominating Licid.Types = Enchantment
+? Bot1.Battlefield.Dominating Licid.Subtypes = Aura
+? Bot1.Battlefield.Dominating Licid.AttachedTo = Memnite
+! Bot1.Dominating Licid.Activate(Mana: short)
+? Bot2.Battlefield.Memnite = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Dominating Licid.Activate
+? Bot1.Mana = {R}
+? Stack.Count = 0
+? Bot1.Battlefield.Dominating Licid.Types = Creature
+? Bot1.Battlefield.Dominating Licid.Subtypes = Licid
+? Bot1.Battlefield.Dominating Licid.AttachedTo = (absent)
+
+[Expect]
+Turn = 5
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Dominating Licid; Island; Mountain; Mox Ruby; Mox Sapphire

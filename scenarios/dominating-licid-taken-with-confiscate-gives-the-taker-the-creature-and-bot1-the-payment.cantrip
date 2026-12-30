@@ -1,0 +1,66 @@
+# Bot1's Dominating Licid enchants Bot2's Memnite. Bot2 takes the Aura with Confiscate, so "you" of "You control
+# enchanted creature" is Bot2 and Memnite Bot2's again. The payment is for the one whose ability made the effect,
+# whoever controls the Licid (CR 116.2c, 611.2a): Bot2 can't pay, Bot1 does, on Bot2's turn, and the Licid is a
+# creature under Bot2's control.
+
+[Bot1 Deck]
+Gleemox x5
+Dominating Licid
+Island x20
+
+[Bot2 Deck]
+Memnite
+Gleemox x6
+Confiscate
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Dominating Licid.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Dominating Licid.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Dominating Licid)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dominating Licid.AttachedTo = Memnite
+? Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Gleemox#6.Activate(Color: Blue)
+! Bot2.Dominating Licid.Activate
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Dominating Licid.Activate
+? Bot1.Mana =
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Dominating Licid.Types = Creature
+Bot2.Battlefield.Dominating Licid.AttachedTo = (absent)
+Bot2.Battlefield.Memnite.Power = 1
