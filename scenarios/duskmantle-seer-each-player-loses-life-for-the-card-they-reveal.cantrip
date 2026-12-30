@@ -1,0 +1,49 @@
+# Duskmantle Seer: "At the beginning of your upkeep, each player reveals the top card of their library, loses life equal to that
+# card's mana value, then puts it into their hand." Three players: on turn 4 Bot1 reveals Divination and loses 3 life, Bot2
+# Island and loses none, Bot3 Colossal Dreadmaw and loses 6. Each has the card in hand (CR 701.20a, 119.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Duskmantle Seer
+Island x5
+Divination
+Island x20
+
+[Bot2 Deck]
+Island x8
+Island
+Island x20
+
+[Bot3 Deck]
+Island x8
+Colossal Dreadmaw
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duskmantle Seer.Cast
+[T4 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot3.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Turn = 4
+? Step = Upkeep
+? Bot1.Revealed = Divination
+? Bot2.Revealed = Island
+? Bot3.Revealed = Colossal Dreadmaw
+? Bot2.Hand.Count = 8
+? Bot3.Hand.Count = 8
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot3.Life = 14
+Bot1.Hand = Divination; Island; Island; Island; Island; Island
+Bot3.Library.Count = 20
+Bot1.Battlefield.Duskmantle Seer.Keywords = Flying
