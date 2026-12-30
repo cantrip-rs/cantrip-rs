@@ -1,0 +1,48 @@
+# Unbreathing Horde returned from the graveyard by Unearth counts itself among the Zombie cards there (its ruling): with nothing else it has one counter. Glorious Anthem keeps it alive after Shock
+# removes that one, and Lightning Bolt's damage is still prevented with no counter left (its ruling).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Entomb
+Unearth
+Glorious Anthem
+Shock
+Lightning Bolt
+Unbreathing Horde
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Entomb.Cast(Ability: Without paying)
+Bot1.Search(Unbreathing Horde)
+Bot1.Hand.Glorious Anthem.Cast(Ability: Without paying)
+Bot1.Hand.Unearth.Cast(Bot1.Graveyard.Unbreathing Horde; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Unbreathing Horde.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Unbreathing Horde; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Unbreathing Horde; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Unbreathing Horde.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Unbreathing Horde.Power = 1
+Bot1.Battlefield.Unbreathing Horde.Damage = 0
