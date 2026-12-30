@@ -1,0 +1,59 @@
+# Izzet Chemister's two abilities are linked (CR 607.2a), and Mairsil has both: on turn 3 it exiles Shock from Bot1's
+# graveyard, on turn 5 it is sacrificed itself and Shock is cast free (the ruling).
+
+[Variant]
+Bot1: hand 12; maximum 12
+
+[Bot1 Deck]
+Mairsil, the Pretender
+Izzet Chemister
+Shock
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Mairsil, the Pretender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Izzet Chemister)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Mairsil, the Pretender.Activate(Bot1.Graveyard.Shock; Ability: Exile target)
+Bot1.Pass
+Bot2.Pass
+? Exile = Izzet Chemister; Shock
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Mairsil, the Pretender.Activate(Ability: Cast any number)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Exile = Izzet Chemister
+Bot1.Graveyard = Shock; Mairsil, the Pretender
