@@ -1,0 +1,84 @@
+# Nyxborn Behemoth: "{1}{G}, Sacrifice another enchantment: This creature gains indestructible until end of turn."
+# Blanket of Night is the only other enchantment Bot1 controls, so it is the one sacrificed. The Behemoth costs {7}{G}{G} on
+# turn 17 (Blanket's mana value 3 comes off the {10}{G}{G}), paid with 9 lands. On turn 19 the ability is activated.
+
+[Bot1 Deck]
+Blanket of Night
+Swamp x4
+Forest x2
+Nyxborn Behemoth
+Swamp x4
+Swamp x2
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blanket of Night.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate(Ability: #1)
+Bot1.Battlefield.Forest.Activate(Ability: #1)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nyxborn Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: #1)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nyxborn Behemoth.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nyxborn Behemoth.Keywords = Indestructible; Trample
+# The Behemoth is an enchantment itself, and not "another" one: with {G}{B} in the pool and no other enchantment left it is refused.
+Bot1.Battlefield.Forest#2.Activate(Ability: #1)
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Nyxborn Behemoth.Activate(Cost: short)
+[T20 Bot2.Main1]
+
+[Expect]
+Turn = 20
+Bot1.Battlefield.Blanket of Night = (absent)
+Bot1.Battlefield.Nyxborn Behemoth.Keywords = Trample
+Stack.Count = 0
