@@ -1,0 +1,48 @@
+# Prison Term ({1}{W}{W}, Enchant creature): "its activated abilities can't be activated" (CR 602.5). Bot1's Skyship Stalker
+# (cast on turn 1 for four mana) gets Prison Term on turn 3, paid with Mox Pearl, a Plains and Mox Jet. The Mountain and Mox Ruby stay
+# untapped, so {R} is available, and the Stalker's "{R}: gets +1/+0" is refused. Its power stays 3.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Skyship Stalker
+Prison Term
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skyship Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prison Term.Cast(Bot1.Battlefield.Skyship Stalker)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Skyship Stalker.Activate(Ability: gets +1/+0)
+? Bot1.Battlefield.Skyship Stalker.Power = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Prison Term.AttachedTo = Skyship Stalker
+Bot1.Battlefield.Skyship Stalker.Power = 3

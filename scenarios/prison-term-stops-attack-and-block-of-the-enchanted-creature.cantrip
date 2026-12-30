@@ -1,0 +1,52 @@
+# Prison Term ({1}{W}{W}, Enchant creature): the enchanted Savannah Lions can neither block (CR 509.1b) nor attack (CR 508.1c).
+# Black Lotus (white) pays the cost on turn 3. Bot1's Memnite attacks: the Lions' block is refused, the Ornithopter may block.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Prison Term
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Plains
+Plains
+Savannah Lions
+Ornithopter
+Plains x16
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Prison Term.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prison Term.AttachedTo = Savannah Lions
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Savannah Lions > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.Prison Term.AttachedTo = Savannah Lions
