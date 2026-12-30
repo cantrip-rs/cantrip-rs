@@ -1,0 +1,43 @@
+# Serra Advocate has flying, so Bot2's Memnite cannot block it on turn 3: the block is refused and Serra deals 2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Serra Advocate
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serra Advocate.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Serra Advocate > Bot2)
+! Bot2.Block(Memnite > Serra Advocate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Serra Advocate.Power = 2

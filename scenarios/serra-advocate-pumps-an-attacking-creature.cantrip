@@ -1,0 +1,52 @@
+# Serra Advocate ({T}: target attacking or blocking creature gets +2/+2) taps to pump Memnite while Memnite attacks on turn 5: 3/3, dealing 3 to Bot2
+# (20 to 17). Serra Advocate was cast on turn 1 for Black Lotus's three white and a Plains, so it can tap on turn 5. Memnite is 1/1 again on turn 6.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Serra Advocate
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serra Advocate.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Serra Advocate.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 1
