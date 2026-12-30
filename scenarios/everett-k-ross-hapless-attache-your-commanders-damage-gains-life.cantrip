@@ -1,0 +1,41 @@
+# Lifelink shown by a life gain (CR 702.15b): on turn 3 Bot1's commander Isamaru, a 3/3 with Everett K. Ross on the battlefield, attacks beside
+# Memnite. Bot2 loses 4 life (40 to 36) and Bot1 gains 3, for Isamaru's damage alone (43).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Everett K. Ross, Hapless Attaché
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Everett K. Ross, Hapless Attaché.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 43
+Bot2.Life = 36
