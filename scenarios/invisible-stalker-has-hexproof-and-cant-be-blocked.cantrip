@@ -1,0 +1,40 @@
+# CR 702.11b, 509.1b. Bot2 can't target Invisible Stalker with Shock, Bot1 can with Giant Growth, and it attacks past Bot2's
+# untapped Memnite, which can't block it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Invisible Stalker
+Giant Growth
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invisible Stalker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Invisible Stalker)
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Invisible Stalker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Invisible Stalker > Bot2)
+! Bot2.Block(Memnite > Invisible Stalker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Invisible Stalker.Keywords = CantBeBlocked; Hexproof
