@@ -1,0 +1,57 @@
+# Slippery Bogbonder has flash and hexproof: on Bot2's turn, with Shock aimed at Memnite, Bot1 casts it, gives Memnite
+# the hexproof counter and moves nothing. Shock has no legal target when it would resolve (CR 608.2b). Bot2 can't target
+# the Bogbonder itself with a second Shock.
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Bot1 Deck]
+Slippery Bogbonder
+Memnite
+Gleemox x4
+Walking Ballista
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Slippery Bogbonder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#2.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Slippery Bogbonder)
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite.Counters.Hexproof = 1
+Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Graveyard = Shock
