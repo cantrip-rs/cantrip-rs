@@ -1,0 +1,58 @@
+# From Under the Floorboards cast for its madness cost with X = 0: no Zombies and no life. A second one can't be cast with {R}{R}: its madness cost needs {B}{B}.
+
+[Bot1 Deck]
+Gleemox x6
+From Under the Floorboards
+Faithless Looting
+From Under the Floorboards
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(From Under the Floorboards; Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 20
+? Bot1.Battlefield.Zombie Token = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(From Under the Floorboards; Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+
+[Expect]
+Exile = Faithless Looting
+Bot1.Graveyard = From Under the Floorboards; Plains; From Under the Floorboards; Plains
+Bot1.Life = 20
+Stack.Count = 0
+Bot1.Battlefield.Zombie Token = (absent)
