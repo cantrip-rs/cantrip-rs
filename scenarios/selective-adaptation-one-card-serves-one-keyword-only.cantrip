@@ -1,0 +1,46 @@
+# Among the seven are Wind Drake (flying), White Knight (first strike), Vampire Nighthawk (flying, deathtouch, lifelink), Raging Goblin
+# (haste), Giant Spider (reach), Grizzly Bears and an Island. A card with more than one of the keywords is chosen for one of them (its
+# ruling): Nighthawk for deathtouch or lifelink leaves flying to the Drake, so all five creatures with a keyword are chosen and neither of
+# the others can be. Bot1 puts the Nighthawk onto the battlefield, the other four into its hand and the rest into its graveyard.
+
+[Bot1 Deck]
+Gleemox x6
+Selective Adaptation
+Wind Drake
+White Knight
+Vampire Nighthawk
+Raging Goblin
+Giant Spider
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Selective Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wind Drake; White Knight; Vampire Nighthawk; Raging Goblin; Giant Spider)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Vampire Nighthawk)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Giant Spider; Raging Goblin; White Knight; Wind Drake
+Bot1.Battlefield.Vampire Nighthawk.Tapped = false
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 20
