@@ -1,0 +1,29 @@
+# Reckless Air Strike's first mode deals 3 damage: Bot2's Updraft Elemental (1/4 flying) survives with exactly 3 marked.
+[Bot1 Deck]
+Reckless Air Strike
+Mountain x19
+[Bot2 Deck]
+Updraft Elemental
+Mox Sapphire
+Mox Pearl
+Island x17
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Updraft Elemental.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reckless Air Strike.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Updraft Elemental)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Battlefield.Updraft Elemental.Damage = 3
