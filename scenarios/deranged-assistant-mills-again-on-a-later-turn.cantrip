@@ -1,0 +1,43 @@
+# Deranged Assistant is cast on turn 3, then taps on turn 5 (milling an Island, {C} added) and again on turn 7, once it has untapped
+# (CR 602.2b, 605.1a). Two cards are milled in total; the second activation shows the creature is reusable after it untaps.
+
+[Bot1 Deck]
+Deranged Assistant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Deranged Assistant.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Deranged Assistant.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Deranged Assistant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 9
