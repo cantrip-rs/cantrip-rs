@@ -73,6 +73,16 @@ pub fn planeswalker_type_now(g: &mut dyn Game, player: PlayerId, source: ObjectI
     Ok(chosen)
 }
 
+/// "Creatures of the creature type of your choice get +`P`/+`T` until end of turn" (CR 608.2d, 611.2c): the type is asked of `item`'s
+/// controller as the spell resolves (`creature_type_now`), then every creature on the battlefield of that type, whoever controls it,
+/// gets the change as one instruction, and no creature that enters later. Tribal Unity (+X/+X, X read from the spell), Defensive
+/// Maneuvers (+0/+4) and Witch's Vengeance (-3/-3) print it.
+pub fn creatures_of_chosen_type_get(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32) -> Result<(), Suspend> {
+    let chosen = creature_type_now(g, item.controller, item.object)?;
+    crate::effects::pump_creatures_where(g, item.object, |q, id| q.chars(id).has_subtype(chosen), power, toughness);
+    Ok(())
+}
+
 /// `choose_creature_type` as a card's `enters`. Chronicle of Victory, Door of Destinies, Obelisk of Urd and Patchwork Banner print exactly this.
 pub fn enters_choosing_a_creature_type(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     choose_creature_type(g, entering)?;
