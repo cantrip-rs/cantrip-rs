@@ -1,0 +1,89 @@
+# Only creature tokens are kept: Yawgmoth Demon's ability has Bot1 sacrifice its Treasure token. And only Bot1's own
+# abilities are stopped: Bot2's Banisher Priest exiles Bot1's Soldier token.
+
+[Variant]
+Bot1: hand 20; maximum 20
+
+[Bot1 Deck]
+The Master, Multiplied
+Yawgmoth Demon
+Strike It Rich
+Raise the Alarm
+Gleemox x16
+Island x20
+
+[Bot2 Deck]
+Banisher Priest
+Mox Pearl x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.The Master, Multiplied.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#15.Activate(Color: Black)
+Bot1.Hand.Yawgmoth Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Hand.Banisher Priest.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Soldier Token#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Soldier Token#2 = (absent)
+? Bot1.Battlefield.Soldier Token.Power = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Treasure Token)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Yawgmoth Demon.Tapped = false
+Bot1.Life = 20

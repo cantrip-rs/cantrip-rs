@@ -1,0 +1,8 @@
+{
+  "name": "The Master, Multiplied",
+  "manaCost": "{4}{B}{R}",
+  "type": "Legendary Creature — Time Lord Rogue",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Myriad\nThe \"legend rule\" doesn't apply to creature tokens you control.\nTriggered abilities you control can't cause you to sacrifice or exile creature tokens you control."
+}
