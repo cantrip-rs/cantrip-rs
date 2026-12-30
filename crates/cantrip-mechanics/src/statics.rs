@@ -17,6 +17,13 @@ pub fn your_creatures_of_the_chosen_color(q: &dyn LayerQuery, source: ObjectId, 
     q.state().chosen_color(q.linked_to(source)).is_some_and(|color| so_far.colors.has(color)) && your_creatures(q, source, affected, so_far)
 }
 
+/// "Commander creatures you control" (CR 903.3, 613.1f): `your_creatures` that are commanders, whoever owns them (rulings, 2015-11-04).
+/// The commander flag is read from the object, not from what the earlier layers made it, so a commander stays a commander when it
+/// stops being a creature. Bloodsworn Steward prints it as `StaticDef::affects`.
+pub fn your_commander_creatures(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    your_creatures(q, source, affected, so_far) && q.state().obj(affected).commander
+}
+
 /// "Creatures you control but don't own" (CR 108.3, 109.4, 613.1): `your_creatures` whose owner is another player. A token is owned by the
 /// player who created it (CR 111.2), so one of yours is not. Laughing Jasper Flint, Garland, Royal Kidnapper and Don Andres, the
 /// Renegade print it, as `StaticDef::affects`.
