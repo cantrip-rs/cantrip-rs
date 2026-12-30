@@ -1,0 +1,33 @@
+# Urabrask the Hidden {3}{R}{R}: three green from one Black Lotus is refused (Mana: short, and no red at all), so the card stays in
+# hand. Two more Black Lotus make red; with the green pool it is cast for its full cost, and it is on the battlefield with haste.
+
+[Format]
+Commander
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Urabrask the Hidden
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Urabrask the Hidden.Cast(Mana: short)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Urabrask the Hidden.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Urabrask the Hidden.Power = 4
+Bot1.Battlefield.Urabrask the Hidden.Keywords = Haste
+Bot1.Hand.Urabrask the Hidden = (absent)

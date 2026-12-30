@@ -1,0 +1,53 @@
+# Urabrask the Hidden (CR 702.10, 614.1d): Bot1's Grizzly Bears is cast in its main phase and attacks the same turn, since
+# Urabrask gives it haste. Urabrask itself has haste. Bot2's Grizzly Bears enters tapped under Bot2 and has no haste.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Urabrask the Hidden
+Grizzly Bears
+Black Lotus
+Black Lotus
+Forest
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Urabrask the Hidden.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Urabrask the Hidden.Keywords = Haste
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Urabrask the Hidden.Keywords = Haste
+Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
