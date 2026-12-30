@@ -1,0 +1,70 @@
+# Ever After ({4}{B}{B}): Grizzly Bears and Memnite return to the battlefield untapped, each a black Zombie in addition to its other colors and types. Neither Buried
+# Alive, no creature card, nor Bot2's Hill Giant can be a target, and three creature cards are too many. Ever After goes to the bottom of the library, not to the graveyard.
+
+[Bot1 Deck]
+Gleemox x4
+Buried Alive
+Ever After
+Black Lotus
+Plains x15
+Grizzly Bears
+Memnite
+Glory Seeker
+
+[Bot2 Deck]
+Gleemox
+Entomb
+Island x20
+Hill Giant
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Memnite; Glory Seeker)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Hill Giant)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+? Bot1.Library.Count = 14
+Bot1.Hand.Ever After.Cast
+! Bot1.Target(Bot1.Graveyard.Buried Alive)
+! Bot1.Target(Bot2.Graveyard.Hill Giant)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Memnite; Bot1.Graveyard.Glory Seeker)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Library.Count = 15
+? Bot1.Library.Top = Plains
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Buried Alive; Glory Seeker
+Bot1.Battlefield.Grizzly Bears.Colors = Black; Green
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Zombie
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Memnite.Colors = Black
+Bot1.Battlefield.Memnite.Subtypes = Construct; Zombie
+Exile.Count = 0
