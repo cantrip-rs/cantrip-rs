@@ -1,0 +1,37 @@
+# Baxter, Fly in the Ointment: "each creature you control with a counter on it gains flying". Turn 1 Bot1 casts Memnite, then Baxter, with
+# Black Lotus and Mox Sapphire. Neither Memnite nor Baxter has a counter when Baxter's enters trigger resolves, so nothing gains flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Baxter, Fly in the Ointment
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Baxter, Fly in the Ointment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Baxter, Fly in the Ointment.Keywords = (absent)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Baxter, Fly in the Ointment.Keywords = (absent)
