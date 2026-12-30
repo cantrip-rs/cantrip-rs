@@ -1,0 +1,6 @@
+{
+  "name": "Become the Pilot",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant noncommander creature\nYou control enchanted creature.\nEnchanted creature gets +2/+2 and can't be blocked unless it's attacking its owner or a permanent its owner controls."
+}

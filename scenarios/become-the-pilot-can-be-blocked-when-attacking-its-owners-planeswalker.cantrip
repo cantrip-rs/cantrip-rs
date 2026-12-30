@@ -1,0 +1,56 @@
+# "unless it's attacking its owner or a permanent its owner controls" (CR 509.1b, 508.5): on turn 5 Bot2's Memnite, which Bot1 pilots,
+# attacks Bot2's Narset. Bot2, its owner, controls Narset, so their other Memnite may block, and Narset keeps her five loyalty counters.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Become the Pilot
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Narset, Parter of Veils
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Become the Pilot.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2.Battlefield.Narset, Parter of Veils)
+Bot2.Block(Memnite > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 5

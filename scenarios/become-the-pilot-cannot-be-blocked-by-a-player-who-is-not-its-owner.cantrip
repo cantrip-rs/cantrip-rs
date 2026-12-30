@@ -1,0 +1,56 @@
+# "can't be blocked unless it's attacking its owner or a permanent its owner controls" (CR 509.1b): Bot1 pilots Bot2's Memnite and on turn
+# 7 attacks Bot3, who doesn't own it. Bot3's Memnite can't block it, though it may block Bot1's Grizzly Bears beside it.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+Bot3: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Become the Pilot
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Become the Pilot.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot3; Grizzly Bears > Bot3)
+! Bot3.Block(Memnite > Memnite)
+Bot3.Block(Memnite > Grizzly Bears)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 17
+Bot2.Life = 20
