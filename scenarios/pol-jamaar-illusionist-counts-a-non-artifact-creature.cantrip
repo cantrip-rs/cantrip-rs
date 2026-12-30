@@ -1,0 +1,51 @@
+# Pol Jamaar, Illusionist counts every creature of the chosen type, not only artifact creatures: Bot1's Dwarven Provisioner (a Dwarf, not an
+# artifact) is counted, so Pol draws one card on entering with Dwarf chosen (CR 603.6a, 121.1). Hand at the end: Island, plus the drawn Island.
+
+[Bot1 Deck]
+Pol Jamaar, Illusionist
+Dwarven Provisioner
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island x22
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dwarven Provisioner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Pol Jamaar, Illusionist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Life = 20

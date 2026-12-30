@@ -1,0 +1,11 @@
+{
+  "name": "Pol Jamaar, Illusionist",
+  "manaCost": "{4}{U}{U}",
+  "type": "Legendary Creature — Human Illusion Wizard",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen Pol Jamaar enters, choose a creature type. Draw a card for each creature you control of that type.",
+  "keywords": [
+    "Flying"
+  ]
+}

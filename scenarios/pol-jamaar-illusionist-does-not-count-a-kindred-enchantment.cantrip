@@ -1,0 +1,33 @@
+# Pol Jamaar, Illusionist counts creatures, not permanents: with Faerie chosen, Bot1's Bitterblossom, a Kindred Enchantment
+# with that type (CR 308.1), draws nothing.
+
+[Bot1 Deck]
+Black Lotus x3
+Bitterblossom
+Pol Jamaar, Illusionist
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Pol Jamaar, Illusionist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Faerie)
+
+[Expect]
+Bot1.Battlefield = Bitterblossom; Pol Jamaar, Illusionist
+Bot1.Hand.Count = 2
