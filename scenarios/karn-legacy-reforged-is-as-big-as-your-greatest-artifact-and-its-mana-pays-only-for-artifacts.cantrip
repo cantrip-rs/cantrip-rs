@@ -1,0 +1,92 @@
+# Karn, Legacy Reforged: P/T equal to the greatest mana value among artifacts you control (himself 5; Platinum Angel 7; not
+# Bot2's Triskelion, 6). At your upkeep add {C} for each artifact you control, not Bot2's; it can't cast a nonartifact spell
+# (Divination refused), casts artifact spells, pays for a nonartifact permanent's ability (Mishra's Factory, the ruling), and
+# stays past steps until the turn ends.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Karn, Legacy Reforged
+Mox Pearl
+Mox Sapphire
+Mind Stone
+Platinum Angel
+Divination
+Island
+Mishra's Factory
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Triskelion
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Karn, Legacy Reforged.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Triskelion.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Triskelion.ManaValue = 6
+? Bot1.Battlefield.Karn, Legacy Reforged.Power = 5
+? Bot1.Battlefield.Karn, Legacy Reforged.Toughness = 5
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Mana = {C}{C}{C} (NotNonartifactSpells lasting {C}{C}{C})
+Bot1.Hand.Mind Stone.Cast
+? Bot1.Mana = {C} (NotNonartifactSpells lasting {C})
+[T3 Bot1.End]
+? Bot1.Mana = {C} (NotNonartifactSpells lasting {C})
+[T4 Bot2.Main1]
+? Bot1.Mana =
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mind Stone.Activate(Ability: {C})
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Mana = {C}{C}{C}{C} (NotNonartifactSpells lasting {C}{C}{C}{C})
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Divination.Cast(Mana: short)
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Factory.Power = 2
+? Bot1.Mana = {C}{C}{C} (NotNonartifactSpells lasting {C}{C}{C})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mind Stone.Activate(Ability: {C})
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Platinum Angel.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Karn, Legacy Reforged.Power = 7
+Bot1.Battlefield.Karn, Legacy Reforged.Toughness = 7
