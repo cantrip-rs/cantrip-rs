@@ -1,0 +1,11 @@
+{
+  "name": "Obscura Initiate",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Citizen",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{1}{W/B}: This creature gains lifelink until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
