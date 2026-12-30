@@ -2829,6 +2829,8 @@ pub trait Game: Query {
     /// together, each of them what `values` lists. For each object, in the order given, the permanent it became, or None if it did not
     /// enter face down.
     fn put_all_onto_battlefield_face_down_as(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend>;
+    /// `put_all_onto_battlefield_face_down_as`, the permanents entering tapped (CR 110.5b, 614.1): Missy.
+    fn put_all_onto_battlefield_face_down_as_tapped(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend>;
     /// `put_onto_battlefield_face_down` for several objects at once (CR 110.2a): they enter together, so each sees the others
     /// enter (CR 603.6a). For each object, the permanent it became, or None if it did not enter face down.
     fn put_all_onto_battlefield_face_down(&mut self, objects: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Vec<Option<ObjectId>>, Suspend>;
