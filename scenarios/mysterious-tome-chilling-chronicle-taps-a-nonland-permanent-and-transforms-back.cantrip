@@ -1,0 +1,39 @@
+# Mysterious Tome: the back face Chilling Chronicle, "{1}, {T}: Tap target nonland permanent. Transform this artifact." On turn 3 the Tome
+# draws and becomes the Chronicle. On turn 5 the untapped Chronicle pays {1} with Mox Jet and taps Bot1's own Mox Pearl; its transformation
+# turns it back into Mysterious Tome, so Chilling Chronicle is absent at the end.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mysterious Tome
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mysterious Tome.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mysterious Tome.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Chilling Chronicle.Activate(Bot1.Battlefield.Mox Pearl)
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Mysterious Tome.Tapped = true
+Bot1.Battlefield.Chilling Chronicle = (absent)

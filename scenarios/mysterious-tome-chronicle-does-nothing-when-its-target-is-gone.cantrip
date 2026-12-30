@@ -1,0 +1,62 @@
+# Chilling Chronicle: "{1}, {T}: Tap target nonland permanent. Transform this artifact." A land is refused as the target. On turn
+# 5 Bot2 kills the target, its own Memnite, in response: the ability does not resolve, so the Chronicle does not transform (CR
+# 608.2b). On turn 7 it taps Bot2's Gleemox and is the Tome again.
+
+[Bot1 Deck]
+Gleemox x2
+Black Lotus
+Mysterious Tome
+Mountain x3
+Mountain x25
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Shock
+Island x4
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mysterious Tome.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Mysterious Tome.Activate(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mysterious Tome.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chilling Chronicle.Tapped = true
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Chilling Chronicle.Activate(Bot2.Battlefield.Island)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Chilling Chronicle.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Chilling Chronicle.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Chilling Chronicle.Activate(Bot2.Battlefield.Gleemox)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Gleemox.Tapped = true
+Bot1.Battlefield.Mysterious Tome.Tapped = true
+Bot1.Battlefield.Chilling Chronicle = (absent)

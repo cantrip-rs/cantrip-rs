@@ -1,0 +1,36 @@
+# Mysterious Tome: "{2}, {T}: Draw a card. Transform this artifact." Turn 1 Bot1 casts the Tome ({2}{U}) from three Moxen (Mox Sapphire
+# gives the U). On turn 3 the Moxen pay {2} and {T} for the ability, which draws a card and transforms the artifact into Chilling Chronicle.
+# On turn 5 the Chronicle is still on the battlefield, untapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mysterious Tome
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mysterious Tome.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mysterious Tome.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Chilling Chronicle.Tapped = false
+Bot1.Battlefield.Mysterious Tome = (absent)

@@ -1,0 +1,14 @@
+{
+  "name": "Mysterious Tome",
+  "manaCost": "{2}{U}",
+  "type": "Artifact — Book",
+  "oracleText": "{2}, {T}: Draw a card. Transform this artifact.",
+  "backFace": {
+    "name": "Chilling Chronicle",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Artifact — Book",
+    "oracleText": "{1}, {T}: Tap target nonland permanent. Transform this artifact."
+  }
+}
