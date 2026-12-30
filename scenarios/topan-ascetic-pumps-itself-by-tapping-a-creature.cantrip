@@ -1,0 +1,54 @@
+# Topan Ascetic ({2}{G}) is cast on turn 5 with three Forests. Its ability taps an untapped creature Bot1 controls (Memnite) as its cost and
+# gives Topan Ascetic +1/+1 until end of turn: 3/3 that turn, 2/2 on turn 6, and Memnite stays tapped.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Topan Ascetic
+Memnite
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Topan Ascetic.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Topan Ascetic.Power = 2
+Bot1.Battlefield.Topan Ascetic.Activate(Tap: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Topan Ascetic.Power = 3
+? Bot1.Battlefield.Topan Ascetic.Toughness = 3
+? Bot1.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Topan Ascetic.Power = 2
+
+[Expect]
+Bot1.Battlefield.Topan Ascetic.Power = 2
+Bot1.Battlefield.Memnite.Tapped = true
