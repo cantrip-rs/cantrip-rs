@@ -2016,6 +2016,24 @@ pub(crate) fn maximum_blockers(cx: &Cx, attacker: ObjectId, rule_sources: &[Obje
     most
 }
 
+/// The fewest creatures that may block `attacker` (CR 509.1b): its own menace or "except by three or more creatures"
+/// (`Chars::minimum_blockers`), and each minimum a static ability of a permanent among `rule_sources` sets for it
+/// (`CardDef::blocker_minimums`: Tromokratis's every creature the defending player controls). The restrictions are cumulative: the
+/// greatest holds.
+pub(crate) fn minimum_blockers(cx: &Cx, attacker: ObjectId, rule_sources: &[ObjectId]) -> usize {
+    let mut fewest = cx.chars(attacker).minimum_blockers();
+    let _others = cx.others_text();
+    for &id in rule_sources {
+        let minimums: Vec<_> = cx.cards().texts(cx.s(), cx.s().obj(id)).flat_map(|card| cx.card(card).blocker_minimums.iter().copied()).collect();
+        for minimum in minimums {
+            if let Some(n) = minimum(cx, id, attacker) {
+                fewest = fewest.max(n);
+            }
+        }
+    }
+    fewest
+}
+
 /// How many attackers `blocker` can block (CR 509.1a): one, and what each resolved "can block any number of creatures this
 /// turn" or "an additional creature" on it (`EffectKind::BlockCapacity`) and each static ability of a permanent among
 /// `rule_sources` (`CardDef::block_capacities`, its own among them) adds (`BlockCapacity::total`); `u32::MAX` for any number.
@@ -2245,7 +2263,7 @@ pub(crate) fn block_reassignment_allowed(cx: &Cx, ending: &[(ObjectId, ObjectId)
         groups: crate::static_rules::combat_groups(cx,CombatRole::Blocker,&blockers),
         required: graph.iter().map(|&(b,a)| RequiredBlock {blocker:Some(b),attacker:Some(a), exactly_one: false}).collect(),
         bands: cx.s().attackers.iter().filter(|a| a.band != 0).map(|a| (a.id,a.band)).collect(),
-        limits: changed_attackers.iter().copied().map(|a| (a,count_u32(cx.chars(a).minimum_blockers()),u32::try_from(maximum_blockers(cx,a,&sources)).unwrap_or(u32::MAX))).collect(),
+        limits: changed_attackers.iter().copied().map(|a| (a,count_u32(minimum_blockers(cx,a,&sources)),u32::try_from(maximum_blockers(cx,a,&sources)).unwrap_or(u32::MAX))).collect(),
         capacities: blockers.iter().copied().map(|b| (b,if changed_blockers.contains(&b) {block_capacity(cx,b,&sources)} else {u32::MAX})).collect(),
         ..Default::default()
     };
@@ -2357,7 +2375,7 @@ fn ask_blocks(cx: &mut Cx, defender: PlayerId, taken_back: bool) -> R<Asked> {
         .iter()
         .copied()
         .filter(|&a| {
-            let fewest = cx.chars(a).minimum_blockers();
+            let fewest = minimum_blockers(cx, a, &rule_sources);
             allowed.iter().filter(|p| p.1 == a).count() < fewest || fewest > maximum_blockers(cx, a, &rule_sources)
         })
         .collect();
@@ -2570,7 +2588,7 @@ fn block_rules(cx: &Cx, attackers: &[ObjectId], allowed: &[(ObjectId, ObjectId)]
 fn block_limits(cx: &Cx, attackers: &[ObjectId], allowed: &[(ObjectId, ObjectId)], rule_sources: &[ObjectId]) -> BlockRequirements {
     let limits = attackers
         .iter()
-        .map(|&a| (a, count_u32(cx.chars(a).minimum_blockers()), u32::try_from(maximum_blockers(cx, a, rule_sources)).unwrap_or(u32::MAX)))
+        .map(|&a| (a, count_u32(minimum_blockers(cx, a, rule_sources)), u32::try_from(maximum_blockers(cx, a, rule_sources)).unwrap_or(u32::MAX)))
         .collect();
     // The creatures that can block more than one attacker (CR 509.1a): none without a static ability that limits or widens
     // blocking or a resolved effect that widens it.

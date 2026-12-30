@@ -3772,6 +3772,12 @@ pub struct LastingRule {
 /// controls.
 pub type BlockerLimit = fn(&dyn Query, ObjectId, ObjectId) -> Option<usize>;
 
+/// A static ability that sets how few creatures may block an attacker (CR 509.1b), the counterpart of `BlockerLimit`: asked in the same
+/// way of each attacker, `Some(n)` saying it can't be blocked by fewer than `n` creatures. An attacker fewer than `n` creatures could
+/// block can't be blocked at all. "Can't be blocked unless all creatures defending player controls block it" (Tromokratis) names as many
+/// creatures as that player controls, those that can't block among them; a fixed number is a keyword (`Chars::minimum_blockers`).
+pub type BlockerMinimum = fn(&dyn Query, ObjectId, ObjectId) -> Option<usize>;
+
 /// A static ability that lets a creature block more than one attacker (CR 509.1a): asked, while the object that has it is on
 /// the battlefield with its abilities, of each creature that could block - the object as `source`, then the creature - and
 /// `Some` names how many more it can block. A creature's own "this creature can block any number of creatures" (Wall of
@@ -5511,6 +5517,8 @@ pub struct CardDef {
     pub additional_blocks: &'static [AdditionalBlocks],
     /// Its static abilities that limit how many creatures may block an attacker (CR 509.1b), while it is on the battlefield.
     pub blocker_limits: &'static [BlockerLimit],
+    /// Its static abilities that set how few creatures may block an attacker (CR 509.1b), while it is on the battlefield.
+    pub blocker_minimums: &'static [BlockerMinimum],
     /// Its static abilities that let a creature block more than one attacker (CR 509.1a), while it is on the battlefield.
     pub block_capacities: &'static [BlockCapacityRule],
     /// Its static abilities that require creatures to block (CR 509.1c), while it is on the battlefield.
@@ -5972,6 +5980,7 @@ impl CardDef {
         blocks_as_though_reach: &[],
         additional_blocks: &[],
         blocker_limits: &[],
+        blocker_minimums: &[],
         block_capacities: &[],
         block_requirements: &[],
         blocks_each_combat: &[],
@@ -7670,7 +7679,7 @@ impl CardTable {
         let designators: Vec<bool> = cards.iter().map(|c| c.ascend || c.storied).collect();
         let engines: Vec<bool> = cards.iter().map(|c| c.start_your_engines).collect();
         let block_rules: Vec<bool> =
-            cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocks_as_though_reach.is_empty() || !c.blocker_limits.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
+            cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocks_as_though_reach.is_empty() || !c.blocker_limits.is_empty() || !c.blocker_minimums.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
         let attack_rules: Vec<bool> = cards.iter().map(|c| !c.attack_rules.is_empty()).collect();
         let goads: Vec<bool> = cards.iter().map(|c| !c.goads.is_empty()).collect();
         let wither_damage: Vec<bool> = cards.iter().map(|c| !c.wither_damage.is_empty()).collect();
