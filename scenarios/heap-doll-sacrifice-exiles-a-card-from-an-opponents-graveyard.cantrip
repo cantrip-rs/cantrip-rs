@@ -1,0 +1,43 @@
+# Heap Doll: "Sacrifice this creature: Exile target card from a graveyard." Bot1 casts Heap Doll on turn 1 (Island pays {1}) after
+# its Dark Ritual. Bot2's Dark Ritual reaches its graveyard on turn 2. On turn 3 Bot1 sacrifices the Doll (no tap, so it may act)
+# and exiles Bot2's Dark Ritual, the opponent's card; Bot1's own Ritual stays in its graveyard beside the Doll.
+
+[Bot1 Deck]
+Mox Jet
+Dark Ritual
+Heap Doll
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Dark Ritual
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Heap Doll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Heap Doll.Activate(Bot2.Graveyard.Dark Ritual)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dark Ritual
+Exile.Count = 1
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Heap Doll = (absent)

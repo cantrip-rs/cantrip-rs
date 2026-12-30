@@ -1,0 +1,28 @@
+# Heap Doll's sacrifice needs a legal target (CR 602.2b): with no card in any graveyard, activating it at the battlefield Island is
+# refused, and the Doll stays on the battlefield with power one.
+
+[Bot1 Deck]
+Heap Doll
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Heap Doll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Heap Doll.Activate(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Heap Doll.Power = 1
