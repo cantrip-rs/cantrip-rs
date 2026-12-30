@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::greatest_power;
 use cantrip_oracle as oracle;
 
 /// "{T}: Add X mana of any one color, where X is the greatest toughness among other creatures you control." (CR 605.1a, 208.1):
@@ -6,16 +7,7 @@ use cantrip_oracle as oracle;
 /// toughness, CR 107.1b) it adds none. The color is chosen as it is activated (CR 106.5).
 fn add_x_of_other_toughness(g: &mut dyn Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
     let Some(color) = color else { return Ok(()) };
-    let x = g
-        .permanents_of(asker.controller)
-        .into_iter()
-        .filter(|&id| id != asker.source)
-        .map(|id| g.chars(id))
-        .filter(|c| c.is(CardType::Creature))
-        .filter_map(|c| c.toughness)
-        .max()
-        .unwrap_or(0)
-        .max(0);
+    let x = greatest_power::greatest_toughness_among_other_creatures_you_control(g, asker.controller, asker.source).max(0);
     g.add_mana(asker.controller, color.mana(), x as u32);
     Ok(())
 }

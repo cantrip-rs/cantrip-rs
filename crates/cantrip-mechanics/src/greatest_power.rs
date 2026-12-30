@@ -29,6 +29,21 @@ pub fn among_creatures_you_control_where(q: &dyn Query, player: PlayerId, keep: 
         .unwrap_or(0)
 }
 
+/// The greatest toughness among the creatures `player` controls other than `except` (CR 208.1), read as the characteristics
+/// are now (CR 608.2h): a creature that has left the battlefield is not one of them. With none, or none with a toughness, the
+/// value is 0; a negative one is returned as it is, and its caller floors it where it is an amount (CR 107.1b). Arbor Adherent's
+/// mana, Flourishing Hunter's life and Bighorner Rancher's ask it, each with itself as `except`.
+pub fn greatest_toughness_among_other_creatures_you_control(q: &dyn Query, player: PlayerId, except: ObjectId) -> i32 {
+    q.permanents_of(player)
+        .into_iter()
+        .filter(|&id| id != except)
+        .map(|id| q.chars(id))
+        .filter(|c| c.is(CardType::Creature))
+        .filter_map(|c| c.toughness)
+        .max()
+        .unwrap_or(0)
+}
+
 /// Whether `player` controls a creature with the greatest power among all creatures on the battlefield, or tied for it (CR
 /// 208.1), read as the characteristics are now: every creature counts, the player's own included. With no creature on the
 /// battlefield there is none to control, so the answer is no. Summon Fenrir's Ecliptic Growl, Thickest in the Thicket's end
