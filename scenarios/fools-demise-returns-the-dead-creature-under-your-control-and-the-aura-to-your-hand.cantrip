@@ -1,0 +1,51 @@
+# Fool's Demise is cast on turn 3 with five Moxes on Bot2's Llanowar Elves (CR 303.4). When Bot1's Lightning Bolt kills the Elves on
+# turn 5, the Elves are returned under Bot1's control (the Aura's controller, CR 110.2a), though Bot2 owns them. The Aura is put into
+# the graveyard from the battlefield and returns to Bot1's hand. Bot2 keeps no card in its graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Fool's Demise
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fool's Demise.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand.Count = 3
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield = Forest
