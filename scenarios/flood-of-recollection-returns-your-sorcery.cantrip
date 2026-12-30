@@ -1,0 +1,44 @@
+# Flood of Recollection: "instant or sorcery". Bot1 casts Faithless Looting (a sorcery, {R}) on turn 1; it draws two Swamps and discards two
+# Swamps, so Looting and the two discards are in Bot1's graveyard. On turn 5 Flood returns Looting, a sorcery, to hand and is exiled.
+# The two discarded Swamps stay in the graveyard, so the graveyard count is 2 and not 0.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Flood of Recollection
+Island
+Island
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Swamp; Swamp)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flood of Recollection.Cast(Bot1.Graveyard.Faithless Looting)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 2
+Exile = Flood of Recollection
