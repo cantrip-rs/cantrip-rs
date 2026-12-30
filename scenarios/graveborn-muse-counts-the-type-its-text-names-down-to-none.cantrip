@@ -1,0 +1,63 @@
+# Graveborn Muse with Gravecrawler: turn 3's upkeep draws two and loses 2. Artificial Evolution then changes "Zombie" to "Goblin" in
+# her text and type line: turn 5's upkeep counts her alone, not the Zombie Gravecrawler. On turn 7 a Lightning Bolt kills her in
+# response: Bot1 controls no Goblin, so X is 0 and nothing is drawn or lost.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Graveborn Muse
+Gravecrawler
+Artificial Evolution
+Swamp x21
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Graveborn Muse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gravecrawler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Graveborn Muse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Graveborn Muse)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Gravecrawler; Mox Jet; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Life = 17
+Bot1.Library.Count = 15

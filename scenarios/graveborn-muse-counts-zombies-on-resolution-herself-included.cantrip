@@ -1,0 +1,62 @@
+# Graveborn Muse, at her controller's upkeep, draws X and loses X, X being the Zombies Bot1 controls as it resolves; Bot2's own
+# Zombie counts for nothing. Turn 3: the Muse and Gravecrawler, two cards and 2 life. On turn 5 a Lightning Bolt kills the Muse in
+# response to her trigger, and X counts the Gravecrawler alone.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Graveborn Muse
+Gravecrawler
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mox Jet
+Gravecrawler
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Graveborn Muse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gravecrawler.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Hand.Count = 4
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Graveborn Muse)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Gravecrawler; Mox Jet; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 17

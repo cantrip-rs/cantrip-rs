@@ -1,0 +1,8 @@
+{
+  "name": "Graveborn Muse",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Zombie Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of your upkeep, you draw X cards and lose X life, where X is the number of Zombies you control."
+}
