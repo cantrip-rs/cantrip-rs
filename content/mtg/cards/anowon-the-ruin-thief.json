@@ -1,0 +1,8 @@
+{
+  "name": "Anowon, the Ruin Thief",
+  "manaCost": "{2}{U}{B}",
+  "type": "Legendary Creature — Vampire Rogue",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Other Rogues you control get +1/+1.\nWhenever one or more Rogues you control deal combat damage to a player, that player mills a card for each 1 damage dealt to them. If the player mills at least one creature card this way, you draw a card. (To mill a card, a player puts the top card of their library into their graveyard.)"
+}
