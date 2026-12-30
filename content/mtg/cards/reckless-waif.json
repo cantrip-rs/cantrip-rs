@@ -1,0 +1,18 @@
+{
+  "name": "Reckless Waif",
+  "manaCost": "{R}",
+  "type": "Creature — Human Rogue Werewolf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "At the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "backFace": {
+    "name": "Merciless Predator",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 3,
+    "toughness": 2,
+    "oracleText": "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+  }
+}
