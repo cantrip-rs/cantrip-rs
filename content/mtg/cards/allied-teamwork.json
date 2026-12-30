@@ -1,0 +1,6 @@
+{
+  "name": "Allied Teamwork",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create a 1/1 white Ally creature token.\nAllies you control get +1/+1."
+}

@@ -1,0 +1,46 @@
+# Allied Teamwork, {2}{W}: "When this enchantment enters, create a 1/1 white Ally creature token. Allies you control get
+# +1/+1." (CR 613.4c.) The token is a 2/2; Bot2's Kyoshi Warriors token stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Allied Teamwork
+Memnite
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Kyoshi Warriors
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Allied Teamwork.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ally Token.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Kyoshi Warriors.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ally Token.Power = 2
+Bot1.Battlefield.Ally Token.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ally Token.Power = 1
