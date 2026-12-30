@@ -1,0 +1,6 @@
+{
+  "name": "Prismatic Boon",
+  "manaCost": "{X}{W}{U}",
+  "type": "Instant",
+  "oracleText": "Choose a color. X target creatures gain protection from the chosen color until end of turn."
+}
