@@ -1,0 +1,61 @@
+# Solfatara's "can't play lands" lasts this turn only (CR 611.2a): on turn 8, Bot2's next turn, Bot2 plays the Forest it held back on
+# turn 6, so the restriction is not a permanent loss of the land drop.
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Solfatara
+Island
+Island
+Mountain
+Island x15
+
+[Bot2 Deck]
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Hand.Solfatara.Cast(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+! Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Solfatara

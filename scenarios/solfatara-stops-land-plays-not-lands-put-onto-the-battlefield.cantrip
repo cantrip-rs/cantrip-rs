@@ -1,0 +1,45 @@
+# Bot1 targets itself with Solfatara. It can't play the Forest this turn, but Gretchen Titchwillow's ability still puts it onto the
+# battlefield (that is no land play, CR 305.4). Bot1 draws Solfatara's card in Bot2's upkeep: the card from Gretchen and
+# that one = 2.
+
+[Bot1 Deck]
+Gleemox x4
+Gretchen Titchwillow
+Solfatara
+Forest
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Gretchen Titchwillow.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Solfatara.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gretchen Titchwillow.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Tapped = false
+? Bot1.Hand.Count = 1
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 2
+
+[Expect]
+Turn = 4
