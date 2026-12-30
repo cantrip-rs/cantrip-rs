@@ -1,0 +1,34 @@
+# Shared Triumph with Elf chosen: Bot1's Memnite, a Construct, stays 1/1 on both sides (CR 205.3m). Only creatures of the chosen type
+# get the bonus.
+
+[Bot1 Deck]
+Memnite
+Shared Triumph
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Shared Triumph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1

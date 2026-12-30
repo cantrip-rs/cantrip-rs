@@ -1,0 +1,34 @@
+# Shared Triumph, cast for two from two Plains on turn 3, makes Construct the chosen type: Bot1's Memnite and Bot2's Memnite, both
+# Constructs, each get +1/+1 (CR 205.3m, 613.4c). The effect does not care who controls the creature.
+
+[Bot1 Deck]
+Memnite
+Shared Triumph
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Shared Triumph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Toughness = 2

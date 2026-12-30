@@ -1,0 +1,6 @@
+{
+  "name": "Shared Triumph",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a creature type.\nCreatures of the chosen type get +1/+1."
+}
