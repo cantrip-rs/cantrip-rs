@@ -1,0 +1,6 @@
+{
+  "name": "Enslave",
+  "manaCost": "{4}{B}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nYou control enchanted creature.\nAt the beginning of your upkeep, enchanted creature deals 1 damage to its owner."
+}
