@@ -1,0 +1,53 @@
+# The trigger also fires at the beginning of Bot1's own upkeep on turn 9. Bot1 has cast the Muse and holds five Islands then, so
+# the trigger mills five cards (CR 603.2, 608.2h). Bot1 draws on turn 9 after the trigger: 21 - 7 opening - 3 draws - 5 milled
+# - 1 draw leaves five cards in its library. Bot2 plays an Island on turn 8 so its hand stays at seven.
+
+[Bot1 Deck]
+Dreamborn Muse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dreamborn Muse.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 5

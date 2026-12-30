@@ -1,0 +1,8 @@
+{
+  "name": "Dreamborn Muse",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of each player's upkeep, that player mills X cards, where X is the number of cards in their hand."
+}
