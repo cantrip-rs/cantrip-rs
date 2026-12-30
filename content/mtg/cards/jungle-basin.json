@@ -1,0 +1,5 @@
+{
+  "name": "Jungle Basin",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you return an untapped Forest you control to its owner's hand.\n{T}: Add {C}{G}."
+}

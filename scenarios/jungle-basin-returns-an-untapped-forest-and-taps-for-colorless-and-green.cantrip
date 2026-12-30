@@ -1,0 +1,28 @@
+# Jungle Basin enters tapped (CR 614.13); Bot1 returns its untapped Forest to its owner's hand (CR 118.12), so the Basin
+# stays and on turn 5 one tap adds {C}{G}.
+
+[Bot1 Deck]
+Forest
+Jungle Basin
+Mountain x18
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Jungle Basin.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Forest)
+? Bot1.Battlefield = Jungle Basin
+? Bot1.Battlefield.Jungle Basin.Tapped = true
+? Bot1.Hand.Count = 7
+[T5 Bot1.Main1]
+Bot1.Battlefield.Jungle Basin.Activate
+? Bot1.Mana = {G}{C}
+
+[Expect]
+Turn = 5
