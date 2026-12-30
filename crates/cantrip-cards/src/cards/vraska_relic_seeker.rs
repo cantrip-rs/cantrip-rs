@@ -2,19 +2,8 @@ use cantrip_api::*;
 use cantrip_mechanics::{destroy_target, effects, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// The 2/2 black Pirate creature token with menace (CR 111.1, 111.4). No other card makes it yet.
-pub static PIRATE_2_2_BLACK_MENACE: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    keywords: Keywords::of(&[Keyword::Menace]),
-    text: "Menace",
-    ..token!(Pirate)
-};
-
 fn create_a_pirate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &PIRATE_2_2_BLACK_MENACE, 1)?;
+    tokens::create(g, item.controller, &tokens::PIRATE_2_2_BLACK_MENACE, 1)?;
     Ok(())
 }
 
@@ -40,4 +29,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::VRASKA_RELIC_SEEKER
 };
 
-pub static EXTRA: &[&CardDef] = &[&PIRATE_2_2_BLACK_MENACE, &tokens::TREASURE];
+pub static EXTRA: &[&CardDef] = &[&tokens::PIRATE_2_2_BLACK_MENACE, &tokens::TREASURE];
