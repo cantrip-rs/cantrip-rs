@@ -45,8 +45,11 @@ pub fn shuffle(state: &mut GameState, zone: Zone) {
 }
 
 /// Shuffles a player's library (`Event::Shuffled`): whatever anyone knew of its order is gone, and what triggers on a player
-/// shuffling does.
+/// shuffling does. A player who has left the game has no library and shuffles nothing (CR 800.4a).
 pub fn shuffle_library(cx: &mut Cx, player: PlayerId) {
+    if !cx.s().in_game(player) {
+        return;
+    }
     crate::library_visibility::conceal(cx, player);
     shuffle_in(cx, Zone::library(player));
     cx.emit(Event::Shuffled { player, with_move: None });

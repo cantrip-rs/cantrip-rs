@@ -44,7 +44,7 @@ public static class GameText
         }
         else if (client.Me is { ControlledBy: > 0 } me && me.ControlledBy != client.Seat)
         {
-            text.Append(CultureInfo.InvariantCulture, $" {Seat(client, me.ControlledBy)} controls you this turn and makes your decisions.");
+            text.Append(CultureInfo.InvariantCulture, $" {Seat(client, me.ControlledBy)} controls you and makes your decisions.");
         }
 
         if (view.DayNight != DayNightView.Neither)

@@ -69,7 +69,7 @@ impl RuleText {
 /// definition it has one in: a merged permanent has its other components' (CR 702.140e, `CardTable::texts`). In battlefield
 /// order, from the permanents the layers' sources for the position list as having such texts (`layers::rule_sources`) - the
 /// ones a walk of the battlefield would find them on - each judged as it is asked (`source_texts`: abilities lost).
-fn sources<'a>(cx: &'a Cx, kinds: &[RuleList]) -> impl Iterator<Item = RuleText> + 'a {
+pub(crate) fn sources<'a>(cx: &'a Cx, kinds: &[RuleList]) -> impl Iterator<Item = RuleText> + 'a {
     sources_where(cx, kinds, |_| true)
 }
 

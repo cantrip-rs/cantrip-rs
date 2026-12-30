@@ -15,7 +15,8 @@ use cantrip_oracle as oracle;
 ///
 /// A library search the spell can't cause (`Game::may_search`, CR 101.2: an opponent's Ashiok, Dream Render) is not made:
 /// the five are chosen from the graveyard alone, and "the rest" is still every other card of both zones, as it is when only
-/// the library's top cards are searched instead (`searched_portion`, CR 701.23f: Aven Mindcensor).
+/// the library's top cards are searched instead (`searched_portion`, CR 701.23f: Aven Mindcensor). Where the five are exiled as they are
+/// found (`Game::searching`: an opponent's Opposition Agent), the rest are exiled all the same and nothing is put on top.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let who = item.controller;
     let mut all = searched_cards(g, who);
@@ -23,11 +24,9 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let unsearched = all.len() - if searches { searched_portion(g, who, who).len() } else { 0 };
     all.extend_from_slice(g.state().zone(Zone::graveyard(who)));
     // The library is searched whatever is in it or chosen.
-    if searches {
-        g.searched(who, who);
-    }
+    let chosen = g.searching(&[LibrarySearch::own(who)], &mut |g| Ok(vec![choose::cards(g, who, item.object, Purpose::PutOnTop, all[unsearched..].to_vec(), 5, false)?]))?;
+    let chosen = chosen.concat();
     if !all.is_empty() {
-        let chosen = choose::cards(g, who, item.object, Purpose::PutOnTop, all[unsearched..].to_vec(), 5, false)?;
         let rest: Vec<ObjectId> = all.iter().copied().filter(|c| !chosen.contains(c)).collect();
         g.exile_all(&rest);
 

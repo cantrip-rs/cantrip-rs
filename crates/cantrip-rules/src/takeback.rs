@@ -221,6 +221,9 @@ pub(crate) struct Takeback {
     /// Whether the run has made a control of a player that lasts until a resolution is over (`Duration::UntilResolved`):
     /// only then, or where an earlier stage may have, is one looked for to end as the resolution finishes (`resolve::resolve`).
     pub(crate) controls_until_resolved: bool,
+    /// The players searching their own libraries at this point of the run (`searching::carry_out`), which lasts while they are asked
+    /// what to find: what `searching::renew_control` gives control of.
+    pub(crate) searching: Vec<PlayerId>,
     /// The mana the ability resolving now has had each player add so far (`pay::window::noting_mana_added`, CR 106.4), the
     /// innermost one's: `Some` only while an ability in the game could trigger on it.
     pub(crate) added: Option<Vec<(PlayerId, ManaTally)>>,
@@ -251,6 +254,7 @@ impl Takeback {
             self.end_searches();
         }
         self.controls_until_resolved = false;
+        self.searching.clear();
         self.added = None;
     }
 

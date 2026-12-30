@@ -4271,6 +4271,24 @@ pub type CauseRule = fn(&dyn Query, &Asker, PlayerId, PlayerId, CauseKind) -> bo
 /// searches the top four cards of that library instead."
 pub type SearchPortionRule = fn(&dyn Query, &Asker, PlayerId, PlayerId) -> Option<u32>;
 
+/// A static ability by which the permanent's controller controls players while they search their own libraries (CR 724.2, 724.5): whether
+/// it controls the player given, who is searching. "You control your opponents while they're searching their libraries."
+pub type ControlsSearchersRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
+
+/// A static ability by which players searching their own libraries exile each card they find, in place of what the instruction does
+/// with it (CR 614.1a): "While an opponent is searching their library, they exile each card they find. You may play those cards for as
+/// long as they remain exiled, and you may spend mana as though it were mana of any color to cast them." The engine exiles the
+/// cards and gives the permanent's controller, then, a permission for each (`Game::searching`).
+#[derive(Clone, Copy)]
+pub struct ExilesFound {
+    /// Whether what the player given finds, searching their library, is exiled.
+    pub applies: fn(&dyn Query, &Asker, PlayerId) -> bool,
+    /// What the permanent's controller may do with each card exiled.
+    pub grant: PlayGrant,
+    /// What it does, for the choice among several (CR 616.1).
+    pub hint: &'static str,
+}
+
 /// A static ability that says some damage can't be prevented (CR 615.12): true for the damage a source is about to deal to
 /// a recipient - whom the damage would be dealt to now, as the effects applied so far have left it (CR 616.1f) - `combat`
 /// or not. "Combat damage that would be dealt by creatures you control can't be prevented"; "if Lava Burst would deal
@@ -5770,6 +5788,10 @@ pub struct CardDef {
     /// Its replacements of a library search with a search of the library's top cards (CR 701.23f), read by `search_portion`. Aven
     /// Mindcensor prints it.
     pub search_portions: &'static [SearchPortionRule],
+    /// Its static abilities that control players while they search their own libraries (CR 724.2). Opposition Agent prints it.
+    pub controls_searchers: &'static [ControlsSearchersRule],
+    /// Its static abilities that have players exile the cards they find in their own libraries (CR 614.1a). Opposition Agent prints it.
+    pub exiles_found: &'static [ExilesFound],
     /// Its replacements of a turn beginning (CR 614.10): its controller's, or another player's.
     pub turn_begin: &'static [TurnBeginRule],
     /// Its replacements of its controller's draw step beginning (CR 614.10).
@@ -6028,6 +6050,8 @@ impl CardDef {
         activate_as_though_haste: &[],
         cause_rules: &[],
         search_portions: &[],
+        controls_searchers: &[],
+        exiles_found: &[],
         turn_begin: &[],
         step_begin: &[],
         lasting: &[],
@@ -6486,6 +6510,8 @@ rule_lists! {
         ExhaustAsThoughUnactivated => |d| usize::from(d.exhaust_as_though_unactivated),
         CastLimit => |d| usize::from(d.cast_limit > 0),
         UntapChoices => |d| d.untap_choices.len(),
+        ControlsSearchers => |d| d.controls_searchers.len(),
+        ExilesFound => |d| d.exiles_found.len(),
     }
     asked {
         CauseRules => |d| d.cause_rules.len(),

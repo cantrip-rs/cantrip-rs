@@ -326,6 +326,21 @@ pub fn may_cause(q: &dyn Query, causer: PlayerId, player: PlayerId, kind: CauseK
     true
 }
 
+/// One player's search of one library (CR 701.23): the library of `library`, which `searcher` looks through - "searches their library"
+/// where the two are the same player.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct LibrarySearch {
+    pub searcher: PlayerId,
+    pub library: PlayerId,
+}
+
+impl LibrarySearch {
+    /// `player` searches their own library.
+    pub fn own(player: PlayerId) -> LibrarySearch {
+        LibrarySearch { searcher: player, library: player }
+    }
+}
+
 /// How many of the top cards of `library`'s library `searcher` searches when they would search it (CR 701.23f), or none when they
 /// search all of it: what the abilities of the permanents on the battlefield replace the search with (`CardDef.search_portions`, CR
 /// 614.1a). Of several the smallest portion is searched: each replaces the search with one of so many of the library's own top cards,
@@ -2557,12 +2572,20 @@ pub trait Game: Query {
     /// The library recipes ask it (`cantrip_mechanics::search_library`, `library::ask_may_search`): a card that picks
     /// cards out of a library some other way asks it itself (Doomsday).
     fn may_search(&self, searcher: PlayerId, library: PlayerId) -> bool;
-    /// Records that `player` searched the library of `library` (CR 701.23: a player may search another player's
-    /// library, and "searches their library" is only the case where the two are the same), for whatever
-    /// watches searches. Called for every search instruction: one that the resolving spell or ability gives again, of the
-    /// same library to the same player before that library is shuffled, is part of the search already made and records
-    /// nothing (CR 701.23h), which the engine decides from the history.
-    fn searched(&mut self, player: PlayerId, library: PlayerId);
+    /// Carries out `searches`, made at once (CR 701.23, 701.23i): `find` lists the cards, asks each searcher what they find and gives
+    /// back what was found, of each search in order, in whatever zones it was of; what comes back is what the instruction goes on with.
+    /// Every search of a library goes through this - `cantrip_mechanics::library`'s do, and a card that picks cards out of a
+    /// library some other way calls it itself (Doomsday, Turtles Forever) - for what is true only during one:
+    ///
+    /// - whoever controls a player while they search their own library (CR 724.2, `CardDef.controls_searchers`: Opposition Agent) does
+    ///   from its beginning until the cards found are dealt with. Whether to search ("you may search") is asked before it, and what
+    ///   happens to the cards and the shuffle come after it. `find` reads what depends on it (`outside_the_game`) itself;
+    /// - the search is recorded for whatever watches searches: once for every search one effect has a player make of one library
+    ///   before it is shuffled (CR 701.23h), and none that the effect can't cause (`may_search`), for which `find` is carried
+    ///   out all the same: it finds cards only in the other zones the instruction names;
+    /// - the cards found that an effect has the searcher exile (`CardDef.exiles_found`) are exiled together, and left out of what
+    ///   comes back: the rest of the instruction does nothing with them and learns nothing of them (Opposition Agent's rulings).
+    fn searching(&mut self, searches: &[LibrarySearch], find: &mut dyn FnMut(&mut dyn Game) -> Result<Vec<Vec<ObjectId>>, Suspend>) -> Result<Vec<Vec<ObjectId>>, Suspend>;
     /// Records that `player` scried `count`, having looked at `looked` cards (CR 701.22a, 701.22d), for whatever watches
     /// scries: `cantrip_mechanics::scry` calls it once the scry is complete, and never for scry 0 (CR 701.22b).
     fn scried(&mut self, player: PlayerId, count: u32, looked: u32);

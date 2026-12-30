@@ -9780,6 +9780,10 @@ pub(crate) fn leave_game(cx: &mut Cx, players: &[PlayerId], before: Option<crate
     // Their permanents that left with them leave what they exiled or phased out "until" they left to come back
     // (CR 610.3, 610.4).
     takeback::returns(cx);
+    // What controls a player searching their library may have left with them, or come to another player (CR 724.2).
+    if !cx.g.takeback.searching.is_empty() {
+        crate::searching::renew_control(cx);
+    }
 }
 
 #[cfg(test)]

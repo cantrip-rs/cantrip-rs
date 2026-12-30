@@ -1,7 +1,7 @@
 //! "An effect may instruct a player to search a library for one or more cards more than once before instructing a player to
 //! shuffle that library. This is the same as a single instruction for that player to search that library for all those cards.
 //! The player searches that library only once." (CR 701.23h, `Cx::search_goes_on`.) Every search instruction calls
-//! `Game::searched`; the engine records one `Event::Searched` for all of one effect's searches of one library by one player
+//! `Game::searching`; the engine records one `Event::Searched` for all of one effect's searches of one library by one player
 //! until that library is shuffled. Over test cards: a sorcery of YOU's resolving, and an artifact's activated ability resolving
 //! twice, one activation after the other.
 
@@ -61,6 +61,11 @@ fn cx(g: &mut Game, frame: usize) -> Cx<'_> {
     cx
 }
 
+/// `searcher` searches `library`'s library and finds nothing.
+fn search(cx: &mut Cx, searcher: PlayerId, library: PlayerId) {
+    cantrip_api::Game::searching(cx, &[LibrarySearch { searcher, library }], &mut |_| Ok(vec![Vec::new()])).expect("nothing is asked");
+}
+
 /// How many searches of `library`'s library by `player` the history holds.
 fn searches(g: &Game, player: PlayerId, library: PlayerId) -> usize {
     g.log.iter().filter(|r| matches!(r.event, Event::Searched { player: p, library: l } if p == player && l == library)).count()
@@ -73,9 +78,9 @@ fn a_second_search_of_one_library_before_it_is_shuffled_is_the_same_search() {
     let mut g = game();
     let frame = spell_resolving(&mut g);
     let mut cx = cx(&mut g, frame);
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
+    search(&mut cx, YOU, YOU);
+    search(&mut cx, YOU, YOU);
+    search(&mut cx, YOU, YOU);
     assert_eq!(searches(&g, YOU, YOU), 1, "the player searches that library only once (CR 701.23h)");
 }
 
@@ -85,10 +90,10 @@ fn a_search_after_that_library_is_shuffled_is_another_search() {
     let mut g = game();
     let frame = spell_resolving(&mut g);
     let mut cx = cx(&mut g, frame);
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
+    search(&mut cx, YOU, YOU);
     cantrip_api::Game::shuffle(&mut cx, YOU);
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
+    search(&mut cx, YOU, YOU);
+    search(&mut cx, YOU, YOU);
     assert_eq!(searches(&g, YOU, YOU), 2);
 }
 
@@ -99,13 +104,13 @@ fn another_library_or_another_searcher_is_its_own_search() {
     let mut g = game();
     let frame = spell_resolving(&mut g);
     let mut cx = cx(&mut g, frame);
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
-    cantrip_api::Game::searched(&mut cx, YOU, THEM);
-    cantrip_api::Game::searched(&mut cx, THEM, YOU);
+    search(&mut cx, YOU, YOU);
+    search(&mut cx, YOU, THEM);
+    search(&mut cx, THEM, YOU);
     cantrip_api::Game::shuffle(&mut cx, THEM);
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
-    cantrip_api::Game::searched(&mut cx, THEM, YOU);
-    cantrip_api::Game::searched(&mut cx, YOU, THEM);
+    search(&mut cx, YOU, YOU);
+    search(&mut cx, THEM, YOU);
+    search(&mut cx, YOU, THEM);
     assert_eq!(searches(&g, YOU, YOU), 1, "THEM's library shuffled does not end YOU's search of YOU's");
     assert_eq!(searches(&g, THEM, YOU), 1);
     assert_eq!(searches(&g, YOU, THEM), 2, "THEM's library was shuffled between YOU's two searches of it");
@@ -135,8 +140,8 @@ fn two_resolutions_of_one_ability_are_two_searches() {
             }
         };
         let mut cx = cx(&mut g, frame);
-        cantrip_api::Game::searched(&mut cx, YOU, YOU);
-        cantrip_api::Game::searched(&mut cx, YOU, YOU);
+        search(&mut cx, YOU, YOU);
+        search(&mut cx, YOU, YOU);
         let serial = cx.resolving().expect("resolving").serial;
         cx.record(Event::Resolved { source: relic, ability, serial });
         g.state.stack_pop();
@@ -153,14 +158,14 @@ fn a_search_that_is_not_the_resolving_effects_own_is_its_own_search() {
     let mut g = game();
     let frame = spell_resolving(&mut g);
     let mut cx = cx(&mut g, frame);
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
+    search(&mut cx, YOU, YOU);
     cx.g.check.replacement_callback = true;
-    cantrip_api::Game::searched(&mut cx, YOU, YOU);
+    search(&mut cx, YOU, YOU);
     cx.g.check.replacement_callback = false;
     assert_eq!(searches(&g, YOU, YOU), 2);
     let priority = g.state.agenda.len() - 2;
     let mut outside = Cx { g: &mut g, frame: priority, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
-    cantrip_api::Game::searched(&mut outside, THEM, THEM);
-    cantrip_api::Game::searched(&mut outside, THEM, THEM);
+    search(&mut outside, THEM, THEM);
+    search(&mut outside, THEM, THEM);
     assert_eq!(searches(&g, THEM, THEM), 2);
 }

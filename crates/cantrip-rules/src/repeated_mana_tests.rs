@@ -865,7 +865,7 @@ static SCRYING: CardDef = mox("Repeated Mana Scrying", &[mana_ability(TAP, add(M
 }), "{T}: Scry 1. If it was a nonland card, add {G} and you gain 1 life.")]);
 static SEARCHING: CardDef = mox("Repeated Mana Searching", &[mana_ability(TAP, add(Mana::G).by(|g, asker, _| {
     let (_, nonland) = top(g, asker);
-    g.searched(asker.controller, asker.controller);
+    g.searching(&[LibrarySearch::own(asker.controller)], &mut |_| Ok(vec![Vec::new()]))?;
     green_and_a_life_if(g, asker, nonland)
 }), "{T}: Search your library for a nonland card. If you find one, add {G} and you gain 1 life.")]);
 static SPYING: CardDef = mox("Repeated Mana Spying", &[mana_ability(TAP, add(Mana::G).by(|g, asker, _| {

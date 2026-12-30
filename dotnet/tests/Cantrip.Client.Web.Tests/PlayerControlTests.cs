@@ -47,7 +47,7 @@ public sealed class PlayerControlTests(WebClient web)
         await using TablePage table = await TablePage.OpenAsync(web, $"prompt={Fixture}", WebClient.Pictures(nameof(PlayerControlTests)));
 
         TableState opened = await table.SettledAsync(state => state.Fixture == Fixture && state.Detail.Length > 0);
-        Assert.Equal("Bot 2 controls you this turn and makes your decisions", opened.Detail);
+        Assert.Equal("Bot 2 controls you and makes your decisions", opened.Detail);
         PlayerState me = Assert.Single(opened.Players ?? [], player => player.Seat == 1);
         Assert.Contains(me.Facts ?? [], fact => fact.Contains("Bot 2 controls you during your turn", StringComparison.Ordinal));
         await table.PictureAsync("controlled");

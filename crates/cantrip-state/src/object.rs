@@ -2875,8 +2875,8 @@ pub enum EffectKind {
     /// until the next turn begins (724.1) - through any turn skipped meanwhile, which never begins - and for a combat phase
     /// it has `Duration::EndOfCombat` and ends as the phase does; for the resolution of a spell or ability (CR 724.2: Word of
     /// Command's "until Word of Command finishes resolving", "while that spell is resolving") it has `Duration::UntilResolved`
-    /// and ends as that spell or ability finishes resolving (CR 608.2n, 608.3); any of them ends at once if its controller
-    /// leaves the game (CR 800.4a). Of several, the newest works (724.1a), and the older resume when it ends.
+    /// and ends as that spell or ability finishes resolving (CR 608.2n, 608.3); for a search of `player`'s library (Opposition Agent)
+    /// it has `Duration::WhileSearching`. Any of them ends at once if its controller leaves the game (CR 800.4a). Of several, the newest works (724.1a), and the older resume when it ends.
     ControlsPlayer(PlayerId),
     /// "The 'legend rule' doesn't apply to permanents [this player] controls" (CR 704.5j, 611.2c) for as long as it lasts:
     /// Hall of Echoes's "this turn". About the player, so it reaches legends that arrive later and outlives its `affected`
@@ -3247,6 +3247,10 @@ pub enum Duration {
     /// did with it on the way (CR 608.2m). Only player control lasts so (`EffectKind::ControlsPlayer`, CR 724.2): Word of
     /// Command's "you control that player until Word of Command finishes resolving", and "while that spell is resolving".
     UntilResolved(u32),
+    /// "While they're searching their libraries" (CR 701.23, 724.2): for as long as the player it is about searches their own library.
+    /// Only player control lasts so (`EffectKind::ControlsPlayer`), Opposition Agent's: the engine makes it as the search begins,
+    /// with the timestamp of the permanent whose static ability it is (CR 613.7a), and ends it as the search does (`Game::searching`).
+    WhileSearching,
 }
 
 impl Duration {

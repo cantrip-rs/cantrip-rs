@@ -44,7 +44,7 @@ pub fn exile_your_top_card_with_this(g: &mut dyn Game, item: &StackItem) -> Resu
 /// `searched_portion`, CR 701.23f), and the searcher is told the cards found go to `destination`. Asked whenever
 /// the library has cards, even when the rule can take none of them: to search a zone is to look at all the cards in it
 /// (CR 701.23a), so a search for zero cards, as Settle the Wreckage can make, still shows the library. The search is
-/// recorded either way (`Game::searched`: a further search of the library that the same effect makes before it is shuffled
+/// recorded either way (`Game::searching`: a further search of the library that the same effect makes before it is shuffled
 /// is part of the first, and the engine records it once, CR 701.23h). A search the spell or ability can't cause (`Game::may_search`, CR 101.2) is not made: nothing is
 /// asked or found and no search is recorded, and the caller's "then shuffle" still shuffles (Ashiok, Dream Render's
 /// ruling). What becomes of the cards, and the shuffle, are the caller's.
@@ -70,7 +70,17 @@ pub fn search_exile_and_shuffle(g: &mut dyn Game, item: &StackItem, rule: Select
 /// (`Game::may_search`), the library then left out - of the cards shown, of the cards `rule` lists as eligible and of the
 /// zones the searcher is told are searched alike, so no card of the library is named anywhere in the question (its objects
 /// are shown to the searcher).
-pub fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: ObjectId, destination: SearchDestination, mut rule: Selection, also: &[Zone]) -> Result<Vec<ObjectId>, Suspend> {
+///
+/// The cards found that an effect has the searcher exile instead (Opposition Agent) are not among those given back (`Game::searching`).
+pub fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: ObjectId, destination: SearchDestination, rule: Selection, also: &[Zone]) -> Result<Vec<ObjectId>, Suspend> {
+    let search = LibrarySearch { searcher, library: owner };
+    let found = g.searching(&[search], &mut |g| Ok(vec![find_among(g, search, source, destination, rule.clone(), also)?]))?;
+    Ok(found.into_iter().next().unwrap_or_default())
+}
+
+/// What the searcher finds of the cards of the library and the zones `also`, in a search under way (`Game::searching`): the question of
+/// `search_with`.
+fn find_among(g: &mut dyn Game, LibrarySearch { searcher, library: owner }: LibrarySearch, source: ObjectId, destination: SearchDestination, mut rule: Selection, also: &[Zone]) -> Result<Vec<ObjectId>, Suspend> {
     let may_search = g.may_search(searcher, owner);
     let also_zones = also.iter().fold(ZoneKinds::NONE, |kinds, zone| kinds.with(zone.kind()));
     let zones = if may_search { also_zones.with(ZoneKind::Library) } else { also_zones };
@@ -82,18 +92,13 @@ pub fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source
         among.retain(|card| library.contains(card));
     }
     // Every card searched is looked at (CR 701.23a), even when the rule can take none of them.
-    let found = if library.is_empty() {
-        Vec::new()
-    } else {
-        match g.ask(searcher, RequestKind::SearchLibrary { source, library, rule: Box::new(rule), destination, zones })? {
-            Answer::Cards(cards) => cards,
-            _ => Vec::new(),
-        }
-    };
-    if may_search {
-        g.searched(searcher, owner);
+    if library.is_empty() {
+        return Ok(Vec::new());
     }
-    Ok(found)
+    match g.ask(searcher, RequestKind::SearchLibrary { source, library, rule: Box::new(rule), destination, zones })? {
+        Answer::Cards(cards) => Ok(cards),
+        _ => Ok(Vec::new()),
+    }
 }
 
 /// "Each [of `players`] may search their library" (CR 101.4, 608.2e, 701.23i): those who will, each asked `ask` in the order given
@@ -114,15 +119,36 @@ pub fn each_may_search(g: &mut dyn Game, players: &[PlayerId], source: ObjectId,
 
 /// Each of `players` searches their own library at once (CR 701.23i): what each found of the cards `rule` allows them, in the order
 /// given - turn order from the active player, in which they decide which cards to find, each knowing how many those before found and
-/// not which (CR 101.4a-b). What becomes of the cards, together, and the shuffles are the caller's. A player who has left the game
-/// by their turn to choose is not among those given back (CR 800.4a). Field of Ruin, Noble Benefactor and Scheming Symmetry print it.
+/// not which (CR 101.4a-b). What becomes of the cards, together, and the shuffles are the caller's. A player who leaves the game
+/// before their turn to choose has looked at their library with the others, and so searched it (CR 800.4i), and found nothing. Field of Ruin, Noble Benefactor and Scheming Symmetry print it.
 pub fn search_together(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, destination: SearchDestination, rule: &dyn Fn(PlayerId) -> Selection) -> Result<Vec<(PlayerId, Vec<ObjectId>)>, Suspend> {
-    let mut found: Vec<(PlayerId, Vec<ObjectId>)> = Vec::new();
-    crate::players::each_in_turn(g, players, |g, player| {
-        found.push((player, search(g, player, player, source, destination, rule(player))?));
-        Ok(())
+    let searches: Vec<LibrarySearch> = players.iter().map(|&player| LibrarySearch::own(player)).collect();
+    let found = g.searching(&searches, &mut |g| {
+        look_together(g, players);
+        let mut found = vec![Vec::new(); searches.len()];
+        crate::players::each_in_turn(g, players, |g, player| {
+            for (at, search) in searches.iter().enumerate().filter(|(_, s)| s.searcher == player) {
+                found[at] = find_among(g, *search, source, destination, rule(player), &[])?;
+            }
+            Ok(())
+        })?;
+        Ok(found)
     })?;
-    Ok(found)
+    Ok(players.iter().copied().zip(found).collect())
+}
+
+/// "Each of those players looks at the appropriate cards at the same time" (CR 701.23i), in searches of `players` under way: a player
+/// deciding for several of them - Opposition Agent's controller - has seen every one's library, which they see as they do (CR
+/// 724.4), before deciding for the first. Each is shown again to who decides as that player is asked, so for a player nobody
+/// decides two searches for there is nothing to look at ahead of it.
+fn look_together(g: &mut dyn Game, players: &[PlayerId]) {
+    for (at, &player) in players.iter().enumerate() {
+        let decides = g.state().player_controller(player);
+        if players[..at].iter().any(|&before| g.state().player_controller(before) == decides) && g.may_search(player, player) {
+            let library = searched_portion(g, player, player);
+            g.look_at(player, &library);
+        }
+    }
 }
 
 /// "Search target player's library for three cards and exile them. Then that player shuffles" (CR 701.23a, 701.13a, 701.24a): the
@@ -700,8 +726,13 @@ fn exile_named_from_graveyard_hand_and_library(
     let shown: Vec<ObjectId> = graveyard_and_hand.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).filter(|&c| g.obj(c).is_card()).chain(searched_cards(g, owner)).collect();
     let eligible: Vec<ObjectId> = shown.iter().copied().filter(|&c| named(g, c) && !must.contains(&c)).collect();
     let rule = Selection::listed(count, &shown, eligible);
-    let mut found = must;
-    found.extend(search_with(g, searcher, owner, source, SearchDestination::Exile, rule, &graveyard_and_hand)?);
+    let search = LibrarySearch { searcher, library: owner };
+    let found = g.searching(&[search], &mut |g| {
+        let mut found = must.clone();
+        found.extend(find_among(g, search, source, SearchDestination::Exile, rule.clone(), &graveyard_and_hand)?);
+        Ok(vec![found])
+    })?;
+    let found = found.concat();
     let from_hand: Vec<bool> = found.iter().map(|&c| g.obj(c).zone == Zone::hand(owner)).collect();
     let moves: Vec<(ObjectId, Zone)> = found.iter().map(|&c| (c, Zone::exile(g.obj(c).owner))).collect();
     let moved = g.move_together(&moves, MoveReason::Exile);

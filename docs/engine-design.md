@@ -1856,8 +1856,9 @@ asked together, before any leaves. A loss for drawing from an empty library that
 
 A player searching a library may be limited to a part of it (CR 701.23f): `CardDef::search_portions` ("that player searches the top
 four cards of that library instead", Aven Mindcensor), read by `cantrip_api::search_portion` in the one function that offers the cards of
-a searched library (`cantrip_mechanics::library::searched_portion`). It is still a search, and the whole library is shuffled. Several
-searches by one effect before the shuffle are one (CR 701.23h), so a later one is of what is left of the same cards.
+a searched library (`cantrip_mechanics::library::searched_portion`), within `Game::searching` (Controlling another player,
+below). It is still a search, and the whole library is shuffled. Several searches by one effect before the shuffle are one (CR
+701.23h), so a later one is of what is left of the same cards.
 
 Which effects come first is CR 616.1a-f's order. One that would change under whose control something enters (`of_whose_control`, CR
 616.1b) is chosen before every other but a self-replacement effect, and those left are looked at again for the new controller. For
@@ -2308,8 +2309,20 @@ player while that spell is resolving" is `Game::control_while_spell_resolves`: a
 `ControlWindow::Resolution` whose `affected` object is that spell, so it ends with the spell if it leaves the stack any
 other way (CR 400.7; it is not among `EffectKind::outlives_affected`'s), and as the spell begins to resolve - not if it
 fizzles (CR 608.2b) - becomes a `ControlsPlayer` until it finishes (`resolve::begin_resolution_control`), with the timestamp
-it was made with. `Event::PlayerControlled` is recorded at each end. Opposition Agent's "while they're searching their
-libraries" is not built.
+it was made with. `Event::PlayerControlled` is recorded at each end.
+
+Opposition Agent controls each opponent for the length of a search ("while they're searching their libraries",
+`CardDef::controls_searchers`) and has them exile what they find (`CardDef::exiles_found`). Both are done by the one procedure
+every library search goes through, `Game::searching(searches, find)` (`cantrip-rules/src/searching.rs`): it is given who searches
+whose library, all of the searches made at one time together (CR 701.23i), and the closure that looks and asks, and gives back what
+was found of each - without the cards exiled, so that the rest of the instruction does nothing with them and no card's file knows of it.
+A search is what happens in there: "you may search" is answered before it, by the searcher, and the shuffle comes after. A search
+the effect can't cause (CR 101.2) or of another player's library is none of the searcher's own. The control is a
+`ControlsPlayer` with `Duration::WhileSearching` and its permanent's timestamp (CR 613.7a), one for each such ability, so the newest
+effect controlling the player works, Mindslaver's included; it is made again when a player leaves the game during the search, the
+only thing that changes the board then. With exiles of several players the card's owner chooses one for each card (CR 616.1),
+which is their controller's decision. The question says that what is found is exiled (`searching::told`), and the
+exile's controller gets a `PlayPermission` with the grant the ability prints, which outlasts the permanent.
 
 What the controlled player is made to play: "the player plays that card if able" is a land played by another player as
 the effect resolves (`Game::land_ways_during_resolution_by` and `play_land_during_resolution_by`: only in that player's

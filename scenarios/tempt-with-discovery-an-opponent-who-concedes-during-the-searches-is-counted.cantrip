@@ -1,7 +1,6 @@
-# Bot2 and Bot3 accept; Bot3 concedes as Bot2 is searching, before its own search (CR 800.4a). Bot3 never searched a library this
-# way, so one opponent searched and Bot1 searches once more (the Plains), not twice: its Forest stays in the library (the
-# count is of opponents who searched, not who accepted). Bot1 is asked no third search, which an unscripted one finding
-# nothing would hide.
+# Bot2 and Bot3 accept, so both look at their libraries at the same time and then decide in turn order (CR 701.23i). Bot3
+# concedes as Bot2 is deciding: they have searched their library, an action the effect still finds (CR 800.4i), though they find
+# nothing and have no library to shuffle. Two opponents searched this way, so Bot1 searches twice more (the Plains, then the Forest) and isn't asked a third time.
 
 [Bot1 Deck]
 Forest
@@ -36,16 +35,17 @@ Bot3.Accept
 Bot3.Concede
 Bot2.Search(Mountain)
 Bot1.Search(Plains)
+Bot1.Search(Forest)
 ! Bot1.Search
 [T1 Bot1.Main2]
 ? Stack.Count = 0
 
 [Expect]
-Bot1.Battlefield = Forest; Swamp; Plains
-Bot1.Library.Count = 11
+Bot1.Battlefield = Forest; Forest; Plains; Swamp
+Bot1.Library.Count = 10
 Bot2.Battlefield = Mountain
 Bot1.Searches = 1
 Bot2.Searches = 1
-Bot3.Searches = 0
+Bot3.Searches = 1
 Bot2.Shuffles = 1
 Bot3.Shuffles = 0

@@ -573,6 +573,7 @@ mod replace;
 mod resolve;
 #[cfg(test)]
 mod sacrifice_controller_tests;
+mod searching;
 #[cfg(test)]
 mod short_choice_tests;
 mod settle;
@@ -3511,7 +3512,7 @@ impl<'a> Cx<'a> {
     }
 
     /// Whether a search of `library`'s library by `player` now is part of a search the effect being carried out has already
-    /// had them make (`Game::searched`): "An effect may instruct a player to search a library for one or more cards more than
+    /// had them make (`Game::searching`): "An effect may instruct a player to search a library for one or more cards more than
     /// once before instructing a player to shuffle that library. This is the same as a single instruction for that player to
     /// search that library for all those cards. The player searches that library only once." (CR 701.23h). The effect is the
     /// resolving spell's or ability's own instructions (`instructing`): a search a replacement effect or a mana ability has a
@@ -4036,12 +4037,17 @@ impl Cx<'_> {
     /// Gives `player` a permission to play `what` under `grant` (CR 601.3, 305.1), made by the spell or ability resolving,
     /// which a cast or land play by it is recorded as made by - or, outside a resolution, by `fallback`'s own card.
     fn permit(&mut self, what: Playable, fallback: ObjectId, player: PlayerId, grant: PlayGrant) {
-        let turn = self.g.state.turn.number;
         let by = match self.cause() {
             Cause::Spell(spell) => Grant::new(spell, AbilityRef::spell(self.g.state.obj(spell).card)),
             Cause::Ability { source, ability, .. } => Grant::new(source, ability),
             _ => Grant::new(fallback, AbilityRef::spell(self.g.state.obj(fallback).card)),
         };
+        self.permit_by(what, by, player, grant);
+    }
+
+    /// `permit`, for a permission `by` made, whatever is resolving: a static ability's (Opposition Agent's, `searching`).
+    pub(crate) fn permit_by(&mut self, what: Playable, by: Grant, player: PlayerId, grant: PlayGrant) {
+        let turn = self.g.state.turn.number;
         // Named apart from the permission the same ability gives for one card: the two may differ in what they let be paid. So
         // are the two foretell costs one card may have.
         let by = match what {
@@ -4238,7 +4244,13 @@ fn changes_zones(purpose: Purpose) -> bool {
 }
 
 impl cantrip_api::Game for Cx<'_> {
-    fn ask(&mut self, player: PlayerId, kind: RequestKind) -> Result<Answer, Suspend> {
+    fn ask(&mut self, player: PlayerId, mut kind: RequestKind) -> Result<Answer, Suspend> {
+        // What a player searching their library is asked to find: who leaves the game at this question leaves before it says what
+        // becomes of the cards, which may have been theirs to decide (CR 800.4a).
+        if !self.g.takeback.searching.is_empty() {
+            self.concessions_here();
+            searching::told(self, player, &mut kind);
+        }
         match self.as_allowed(player, kind) {
             Ok(kind) => {
                 // A choice made as one of several players in turn is published (CR 101.4b).
@@ -5260,12 +5272,8 @@ impl cantrip_api::Game for Cx<'_> {
         self.effect_controller().is_none_or(|causer| cantrip_api::may_cause(self, causer, searcher, CauseKind::Search { library }))
     }
 
-    fn searched(&mut self, player: PlayerId, library: PlayerId) {
-        // CR 701.23h: a further search of the same library by the same player that the same effect instructs before that
-        // library is shuffled is part of the search already made, which is recorded once.
-        if !self.search_goes_on(player, library) {
-            self.emit(Event::Searched { player, library });
-        }
+    fn searching(&mut self, searches: &[LibrarySearch], find: &mut dyn FnMut(&mut dyn cantrip_api::Game) -> Result<Vec<Vec<ObjectId>>, Suspend>) -> Result<Vec<Vec<ObjectId>>, Suspend> {
+        searching::carry_out(self, searches, find)
     }
 
     fn scried(&mut self, player: PlayerId, count: u32, looked: u32) {

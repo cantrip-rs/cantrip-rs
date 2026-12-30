@@ -949,6 +949,10 @@ impl<'a> Projector<'a> {
                     let what = s.stack.iter().find(|i| i.serial == serial).map_or("it", |i| self.game.name(i.object));
                     format!("{} {verb} {who} until {what} finishes resolving.", self.player_name(controller))
                 }
+                Some(Duration::WhileSearching) => {
+                    let (they, whose) = if p == self.viewer { ("you", "your") } else { ("they", "their") };
+                    format!("{} {verb} {who} while {they} search {whose} library.", self.player_name(controller))
+                }
                 _ => format!("{} {verb} {who} during {whose} turn.", self.player_name(controller)),
             };
             summary.pending_effects.push(text);

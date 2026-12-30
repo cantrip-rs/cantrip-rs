@@ -252,10 +252,10 @@ public sealed partial class MainPage
                 FillAssignDamage(client, assign);
                 break;
 
-            // This seat's player is controlled by another (CR 724): that player makes its decisions this turn, and the page
-            // says so rather than that it waits for itself.
+            // This seat's player is controlled by another (CR 724) - for a turn, a combat phase, a resolution or a search of their
+            // library: that player makes its decisions meanwhile, and the page says so rather than that it waits for itself.
             case null when client.Me is { ControlledBy: > 0 } me && me.ControlledBy != client.Seat:
-                Prompt(Moment(client), $"{NameOf(client, me.ControlledBy)} controls you this turn and makes your decisions");
+                Prompt(Moment(client), $"{NameOf(client, me.ControlledBy)} controls you and makes your decisions");
                 break;
 
             case null:
@@ -1949,6 +1949,12 @@ public sealed partial class MainPage
                 if (shared.Tapped)
                 {
                     seen.Add("tapped");
+                }
+
+                // Two players' permanents of one name (Opposition Agents): whose it is decides who gains by it.
+                if (prompt.Sources.Any(other => client.Object(other) is { } like && like.Name == shared.Name && like.Controller != shared.Controller))
+                {
+                    seen.Add($"{NameOf(client, shared.Controller)}'s");
                 }
 
                 source = seen.Count > 0 ? $"{source} ({string.Join(", ", seen)})" : source;
