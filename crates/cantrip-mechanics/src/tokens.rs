@@ -3754,6 +3754,25 @@ pub static WARRIOR_WHITE: CardDef = CardDef {
     ..token!(Warrior)
 };
 
+/// The 2/2 white Astartes Warrior creature token with vigilance (CR 111.4). Thunderhawk Gunship, Birth of the Imperium, Defenders
+/// of Humanity, Marneus Calgar and Belisarius Cawl make it.
+pub static ASTARTES_WARRIOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Vigilance]),
+    text: "Vigilance",
+    ..token!(Astartes Warrior)
+};
+
+/// "Create N 2/2 white Astartes Warrior creature tokens with vigilance." (CR 111.1) as an effect: `ASTARTES_WARRIOR`s under `item`'s
+/// controller, the card file listing it in its `EXTRA`. Thunderhawk Gunship, Marneus Calgar and Belisarius Cawl print it.
+pub fn create_astartes_warriors<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ASTARTES_WARRIOR, N)?;
+    Ok(())
+}
+
 /// The 1/1 white Mouse creature token (CR 111.1). Three Blind Mice and Enchanted Carriage make it; the card file lists it in its
 /// `EXTRA`.
 pub static MOUSE: CardDef = CardDef {

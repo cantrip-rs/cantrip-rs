@@ -2,23 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{creatures_you_control, effects, tokens};
 use cantrip_oracle as oracle;
 
-/// The 2/2 white Astartes Warrior creature token with vigilance (CR 111.4): made by chapter I, one for each opponent. No other
-/// implemented card prints it, so it lives here.
-pub static ASTARTES_WARRIOR: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    keywords: Keywords::of(&[Keyword::Vigilance]),
-    text: "Vigilance",
-    ..token!(Astartes Warrior)
-};
-
 /// I: "Create a 2/2 white Astartes Warrior creature token with vigilance for each opponent you have." (CR 111.1, 701.7): the
 /// opponents are counted as the chapter resolves, and all the tokens are made at once, as one event.
 fn create_an_astartes_warrior_for_each_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents = g.state().opponents(item.controller).count() as u32;
-    tokens::create(g, item.controller, &ASTARTES_WARRIOR, opponents)?;
+    tokens::create(g, item.controller, &tokens::ASTARTES_WARRIOR, opponents)?;
     Ok(())
 }
 
@@ -31,7 +19,7 @@ fn draw_two_for_each_opponent_who_controls_fewer_creatures_than_you(g: &mut dyn 
     Ok(())
 }
 
-pub static EXTRA: &[&CardDef] = &[&ASTARTES_WARRIOR];
+pub static EXTRA: &[&CardDef] = &[&tokens::ASTARTES_WARRIOR];
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
