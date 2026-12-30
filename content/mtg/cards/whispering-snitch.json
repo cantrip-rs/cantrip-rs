@@ -1,0 +1,8 @@
+{
+  "name": "Whispering Snitch",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you surveil for the first time each turn, this creature deals 1 damage to each opponent and you gain 1 life."
+}
