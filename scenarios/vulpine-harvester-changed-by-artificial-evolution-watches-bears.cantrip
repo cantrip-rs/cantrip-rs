@@ -1,0 +1,51 @@
+# "Phyrexian" changed to Bear in Vulpine Harvester's text (CR 612.2): Phyrexian Walker attacking alone triggers nothing on turn 3; Grizzly Bears attacking on turn 5 returns Sol Ring.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vulpine Harvester
+Phyrexian Walker
+Grizzly Bears
+Entomb
+Artificial Evolution
+Sol Ring
+Sol Ring
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vulpine Harvester.Cast(Ability: Without paying)
+Bot1.Hand.Phyrexian Walker.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.Entomb.Cast(Ability: Without paying)
+Bot1.Search(Sol Ring)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Vulpine Harvester; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Phyrexian)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Phyrexian Walker > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Target(Bot1.Graveyard.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Omniscience; Vulpine Harvester; Phyrexian Walker; Grizzly Bears; Sol Ring
