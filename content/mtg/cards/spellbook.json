@@ -1,0 +1,6 @@
+{
+  "name": "Spellbook",
+  "manaCost": "{0}",
+  "type": "Artifact — Book",
+  "oracleText": "You have no maximum hand size."
+}

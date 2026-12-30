@@ -1,0 +1,43 @@
+# "You have no maximum hand size" (CR 402.2, 514.1): Bot1, with Spellbook (cost {0}), keeps eight cards through its turn-5
+# cleanup step while Bot2 discards down to seven. On turn 9 Harmless Offering gives Spellbook to Bot2: Bot1, with eight
+# cards left, discards down to seven, and Bot2, its controller now though not its owner, keeps eight on turn 10.
+[Bot1 Deck]
+Spellbook
+Harmless Offering
+Black Lotus
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Spellbook.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Hand.Count = 7
+[T6 Bot2.Main1]
+? Bot1.Hand.Count = 8
+[T9 Bot1.Main1]
+? Bot1.Hand.Count = 10
+? Bot2.Hand.Count = 7
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+[T11 Bot1.Upkeep]
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 8
+Bot2.Battlefield.Spellbook.Types = Artifact
+Bot1.Battlefield =

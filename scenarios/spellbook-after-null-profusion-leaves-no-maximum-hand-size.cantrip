@@ -1,0 +1,60 @@
+# Effects on a maximum hand size apply in timestamp order (CR 613.11; Spellbook's ruling): Null Profusion ("your maximum
+# hand size is two") is on the battlefield first and Spellbook enters after it, so Bot1 has no maximum and discards nothing
+# in the turn-1 cleanup step with five cards in hand.
+[Bot1 Deck]
+Black Lotus
+Mox Jet x3
+Null Profusion
+Spellbook
+Mox Sapphire
+Ancestral Recall
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Null Profusion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spellbook.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Hand.Count = 5
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Spellbook.Types = Artifact
+Bot1.Battlefield.Spellbook.Subtypes = Book
+Bot1.Battlefield.Null Profusion.Types = Enchantment
