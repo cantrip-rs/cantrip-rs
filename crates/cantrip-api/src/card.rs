@@ -4427,6 +4427,10 @@ pub struct RollModifier {
 /// enters under - and `kind`. Melira, Sylvok Outcast; Solemnity.
 pub type CounterBan = fn(&dyn Query, &Asker, ObjectId, PlayerId, CounterKind) -> bool;
 
+/// A static ability that says a permanent can't have counters of a kind removed from it (CR 122.1, 101.2): true for `object`,
+/// under `controller`, and `kind`. Fear of Sleep Paralysis.
+pub type CounterRemovalBan = fn(&dyn Query, &Asker, ObjectId, PlayerId, CounterKind) -> bool;
+
 /// A static ability that says cards in some zones can't enter the battlefield (CR 101.2): whether `card` may be put onto
 /// the battlefield from where it is now, false forbidding it. The card is judged as it exists in that zone, not as it would
 /// exist on the battlefield (Grafdigger's Cage's ruling: a Phyrexian Metamorph in a graveyard is a creature card whatever it
@@ -5656,6 +5660,10 @@ pub struct CardDef {
     /// "artifacts, creatures, enchantments, and lands can't have counters put on them". It entering with counters is
     /// counters being put on it too (CR 122.6).
     pub counter_bans: &'static [CounterBan],
+    /// Its static abilities that keep counters from being removed from permanents (CR 122.1, 101.2), while it is on the
+    /// battlefield with its abilities: Fear of Sleep Paralysis's "stun counters can't be removed from permanents your opponents
+    /// control". Nothing takes them off, moves them (CR 122.5) or pays a cost with them (CR 118.3).
+    pub counter_removal_bans: &'static [CounterRemovalBan],
     /// Its static abilities that say this permanent can't have more than N counters of a kind on it (CR 122.4), each that
     /// kind and its N: while it has more than N of that kind on it, all but N are removed from it as a state-based action
     /// (CR 704.5r). Nothing stops them being put on it first. Read off every rules text the permanent has while it has its
@@ -6024,6 +6032,7 @@ impl CardDef {
         dice_rules: &[],
         roll_modifiers: &[],
         counter_bans: &[],
+        counter_removal_bans: &[],
         counter_ceilings: &[],
         enter_rules: &[],
         permanent_enter_rules: &[],
@@ -6505,6 +6514,7 @@ rule_lists! {
         DiceRules => |d| d.dice_rules.len(),
         RollModifiers => |d| d.roll_modifiers.len(),
         CounterBans => |d| d.counter_bans.len(),
+        CounterRemovalBans => |d| d.counter_removal_bans.len(),
         PlayerCounterBans => |d| d.player_counter_bans.len(),
         CostBans => |d| d.cost_bans.len(),
         UntapBans => |d| d.untap_bans.len(),
@@ -7295,9 +7305,9 @@ impl ManaChanges {
 /// Whether a static ability of `card` could keep mana from being made while its permanent is on the battlefield, by what kind
 /// of rule it is: one that forbids activating abilities (Collector Ouphe, CR 602.5), paying a cost or sacrificing (CR
 /// 101.2), gaining life, which could pay for a mana ability (Rampaging Ferocidon beside The Great Henge and Mana Confluence, CR
-/// 119.7), putting a counter on something, or triggering (CR 603.2); one that changes who controls a permanent (Control Magic on
-/// the creature of a player its controller assists, CR 613.1b); one that changes the mana a permanent produces (Damping
-/// Sphere, CR 106.12b); or one that changes what objects are (Magus of the Moon, CR 305.7, 613.1c-e) or takes abilities away
+/// 119.7), putting a counter on something or removing one, or triggering (CR 603.2); one that changes who controls a permanent
+/// (Control Magic on the creature of a player its controller assists, CR 613.1b); one that changes the mana a permanent produces
+/// (Damping Sphere, CR 106.12b); or one that changes what objects are (Magus of the Moon, CR 305.7, 613.1c-e) or takes abilities away
 /// (613.1f). Not one that only gives something - an ability, power - which its permanent's leaving takes away: that could
 /// be used before. One that changes what things cost is asked what it changes (`cost_changes`), so it is not counted here.
 fn could_hold_mana_back(card: &CardDef) -> bool {
@@ -7306,6 +7316,7 @@ fn could_hold_mana_back(card: &CardDef) -> bool {
         || !card.sacrifice_bans.is_empty()
         || !card.cant_gain_life.is_empty()
         || !card.counter_bans.is_empty()
+        || !card.counter_removal_bans.is_empty()
         || !card.player_counter_bans.is_empty()
         || !card.trigger_rules.is_empty()
         || replacements_of(card).any(|r| r.kind == ReplacementKind::ManaProduction)

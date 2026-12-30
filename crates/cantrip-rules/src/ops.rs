@@ -8546,9 +8546,16 @@ pub(crate) fn note_statics(cx: &mut Cx, id: ObjectId) {
     }
 }
 
-/// Whether untapping is possible before replacement effects (CR 118.3, 101.2, 701.26b). Stun replaces a payable
-/// action rather than prohibiting it (CR 118.11, 122.1d). Shared by effects and the public cost-payability query.
+/// Whether untapping `id` is possible before replacement effects (CR 118.3, 101.2, 701.26b), to pay a cost or for an effect that
+/// may. Stun replaces a payable action rather than prohibiting it (CR 118.11, 122.1d), unless its counter can't be removed: then
+/// nothing would come of the untap (`static_rules::stun_counter_stays`).
 pub fn can_untap(q: &dyn Query, cards: &CardTable, id: ObjectId) -> bool {
+    may_become_untapped(q, cards, id) && !crate::static_rules::stun_counter_stays(q, cards, id)
+}
+
+/// Whether `id` is tapped with nothing keeping it from becoming untapped: what an untap acts on, its replacements - a stun
+/// counter's among them - then applied to it (CR 614.6).
+fn may_become_untapped(q: &dyn Query, cards: &CardTable, id: ObjectId) -> bool {
     live(q.state(), id)
         && q.obj(id).zone.is(ZoneKind::Battlefield)
         && q.obj(id).tapped
@@ -8575,7 +8582,7 @@ pub fn untap_together(cx: &mut Cx, ids: &[ObjectId]) {
 pub(crate) fn untap_together_in(cx: &mut Cx, ids: &[ObjectId], untap_step: Option<PlayerId>) {
     let mut plan: Vec<ObjectId> = Vec::new();
     for &id in ids {
-        if !plan.contains(&id) && can_untap(cx, cx.cards(), id) {
+        if !plan.contains(&id) && may_become_untapped(cx, cx.cards(), id) {
             plan.push(id);
         }
     }

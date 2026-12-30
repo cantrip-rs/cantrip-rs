@@ -562,6 +562,8 @@ mod toxic_tests;
 #[cfg(test)]
 mod remove_up_to_tests;
 #[cfg(test)]
+mod counter_removal_ban_tests;
+#[cfg(test)]
 mod counters_removed_tests;
 #[cfg(test)]
 mod room_copy_tests;

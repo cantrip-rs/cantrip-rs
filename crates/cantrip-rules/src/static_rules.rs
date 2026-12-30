@@ -1962,6 +1962,21 @@ pub fn counters_banned(q: &dyn Query, cards: &'static CardTable, object: ObjectI
     any_static(q, cards, RuleList::CounterBans, |d| d.counter_bans, |rule, asker| rule(q, asker, object, controller, kind))
 }
 
+/// Whether `kind` counters can't be removed from the permanent `id` (CR 122.1, 101.2): Fear of Sleep Paralysis's "stun counters
+/// can't be removed from permanents your opponents control" (`CardDef::counter_removal_bans`).
+pub fn counter_removal_banned(q: &dyn Query, cards: &CardTable, id: ObjectId, kind: CounterKind) -> bool {
+    let obj = q.obj(id);
+    obj.zone.is(ZoneKind::Battlefield)
+        && any_static(q, cards, RuleList::CounterRemovalBans, |d| d.counter_removal_bans, |rule, asker| rule(q, asker, id, obj.controller, kind))
+}
+
+/// Whether `id` has a stun counter that can't be removed (CR 122.1d, 101.2). It then can't be untapped to pay a cost (CR 118.3):
+/// the untap would be replaced by removing that counter, which can't be done, so nothing would be paid (the ruling on Fear of
+/// Sleep Paralysis). An effect untapping it still has the replacement, and does nothing.
+pub fn stun_counter_stays(q: &dyn Query, cards: &CardTable, id: ObjectId) -> bool {
+    q.obj(id).counters(CounterKind::Stun) > 0 && counter_removal_banned(q, cards, id, CounterKind::Stun)
+}
+
 /// Whether a permanent on the battlefield has a rule about the counters a permanent can't have put on it
 /// (`CardDef::counter_bans`), whatever its abilities: the guard of judging a permanent about to enter with counters as it
 /// would exist on the battlefield (CR 614.12, 122.6).

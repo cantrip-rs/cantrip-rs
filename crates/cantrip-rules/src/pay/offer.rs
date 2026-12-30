@@ -339,6 +339,7 @@ fn can_pay_other_judged(cx: &Cx, asker: &Asker, cost: &Cost, judged: Judged, pai
         let mana_first = || feeds && judged != Judged::Nested && !(cost.mana.is_zero() && cost.mana.x == 0);
         if summoning_sick(cx.cards(), cx.s(), &cx.g.log, source) && !static_rules::activates_as_though_haste(cx, controller, source)
             || static_rules::cant_become_untapped(cx, cx.cards(), source)
+            || static_rules::stun_counter_stays(cx, cx.cards(), source)
             || !obj.tapped && !(mana_first() && tappable_for_mana(cx, controller).contains(&source))
         {
             return false;
@@ -927,13 +928,15 @@ pub(crate) fn mana_ability_payable(cx: &Cx, asker: &Asker, def: &ActivatedDef, c
 
 /// The largest X a source-counter payment can take (CR 118.3), shared by Tetravus's resolving payment and the
 /// storage lands' activations. Fixed removals consume their counters first; repeated variable parts share X.
-/// A departed incarnation or phased-out source supplies no counters. No mana-X picker limit applies to this count.
+/// A departed incarnation or phased-out source supplies no counters, and neither does one whose counters can't be removed. No
+/// mana-X picker limit applies to this count.
 /// `None` when the fixed removals alone take more counters than the source has, or leave fewer than the least X ("one or more",
 /// `PayRule::least`): no X at all is payable (CR 118.3).
 pub(crate) fn source_counter_x_limit(cx: &Cx, source: ObjectId, kind: CounterKind, cost: &Cost) -> Option<u32> {
     let obj = cx.s().obj(source);
     // A count of counters is never below none (`Obj::remove_counters` stops there; the put path adds no negative count).
-    let available = if live(cx.s(), source) && !obj.zone.is(ZoneKind::PhasedOut) { obj.counters(kind) as u32 } else { 0 };
+    let there = live(cx.s(), source) && !obj.zone.is(ZoneKind::PhasedOut) && crate::counters::removable(cx, source, kind);
+    let available = if there { obj.counters(kind) as u32 } else { 0 };
     let (fixed, copies) = cost.parts.iter().fold((0u32, 0u32), |(fixed, copies), p| {
         if p.x_counters() == Some(kind) {
             (fixed, copies + 1)
@@ -979,7 +982,8 @@ pub(crate) fn pays_permanents(cx: &Cx, taps: bool, part: &pay::PayPart, asker: &
 pub(crate) fn permanent_allowed(cx: &Cx, taps: bool, part: &pay::PayPart, asker: &Asker, id: ObjectId, paid: Option<CostFor>) -> bool {
     let paying = pay::Payment::of(*asker, None, part, &[]);
     !(part.rule.does.act == pay::Act::Tap && taps && id == asker.source)
-        && !(part.rule.does.act == pay::Act::Untap && static_rules::cant_become_untapped(cx, cx.cards(), id))
+        && !(part.rule.does.act == pay::Act::Untap
+            && (static_rules::cant_become_untapped(cx, cx.cards(), id) || static_rules::stun_counter_stays(cx, cx.cards(), id)))
         && paying.passes(cx, id)
         && bans::may_take_for(cx, paid, &paying, part.rule, id)
 }
