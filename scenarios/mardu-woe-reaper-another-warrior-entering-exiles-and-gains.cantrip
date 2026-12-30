@@ -1,0 +1,55 @@
+# Mardu Woe-Reaper: "Whenever this creature or another Warrior you control enters, you may exile target creature card from a graveyard.
+# If you do, you gain 1 life." Turn 1 Bot1 discards Memnite and Ornithopter to Careful Study. Turn 3 Woe-Reaper enters first: its own
+# entry exiles Memnite (20 to 21). Then Dromoka Warrior (a vanilla Human Warrior) enters, and the Woe-Reaper's "another Warrior" trigger
+# exiles Ornithopter (21 to 22). A Zombie or Elf condition would not see the Warrior enter and Bot1 would stay at 21.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Careful Study
+Memnite
+Ornithopter
+Mardu Woe-Reaper
+Dromoka Warrior
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Choose(Memnite; Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mardu Woe-Reaper.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dromoka Warrior.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dromoka Warrior.Power = 3
+? Bot1.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Mardu Woe-Reaper.Power = 2
