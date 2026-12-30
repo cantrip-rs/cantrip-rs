@@ -1,0 +1,52 @@
+# Consign to the Pit's {B} cannot be paid by six mana of other colours; a Swamp played for the B lets the same cast pay exactly (CR 107.4, 601.2f).
+[Bot1 Deck]
+Consign to the Pit
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Swamp x20
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest x20
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Consign to the Pit.Cast(Bot2.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Consign to the Pit.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Swamp.Tapped = true
