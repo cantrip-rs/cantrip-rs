@@ -1,0 +1,53 @@
+# Baleful Force costs {5}{B}{B}{B}: Mox Jet (1), four Swamps (4) and Black Lotus (BBB, 3) on turn 7. On Bot2's upkeep on turn 8 Bot1
+# draws (library 10 to 9) and loses 1 life (20 to 19).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Baleful Force
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Baleful Force.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 9
+Bot1.Life = 19
