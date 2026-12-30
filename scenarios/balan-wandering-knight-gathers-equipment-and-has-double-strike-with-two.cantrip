@@ -1,0 +1,36 @@
+# {1}{W} attaches Bonesplitter and Accorder's Shield to Balan: with two Equipment it has double strike beside first strike.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Balan, Wandering Knight
+Mox Pearl
+Bonesplitter
+Accorder's Shield
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Accorder's Shield.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Balan, Wandering Knight.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balan, Wandering Knight.Keywords = FirstStrike
+Bot1.Battlefield.Balan, Wandering Knight.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Balan, Wandering Knight.Keywords = DoubleStrike; FirstStrike; Vigilance
+Bot1.Battlefield.Balan, Wandering Knight.Power = 5
+Bot1.Battlefield.Balan, Wandering Knight.Toughness = 6
