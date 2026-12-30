@@ -1,0 +1,47 @@
+# Stamina is refused on a Mox. Its sacrifice makes one shield (CR 701.19a): Ornithopter is saved from the first Shock, and with Stamina gone
+# the second Shock destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Stamina
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Stamina.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Stamina.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Battlefield.Stamina.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Ornithopter.Damage = 0
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Ornithopter; Stamina; Black Lotus
