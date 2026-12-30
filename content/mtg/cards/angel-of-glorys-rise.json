@@ -1,0 +1,11 @@
+{
+  "name": "Angel of Glory's Rise",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Flying\nWhen this creature enters, exile all Zombies, then return all Human creature cards from your graveyard to the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}
