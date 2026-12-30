@@ -1,0 +1,64 @@
+# Resuscitate's granted regeneration lasts until end of turn (CR 611.2a). On Bot1's turn 5 the granted ability is used (the positive
+# control: it exists and is payable), then on turn 7 Bot1 has four untapped lands and the ability is refused because it is gone.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Resuscitate
+Forest
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Resuscitate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Grizzly Bears.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Grizzly Bears.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
