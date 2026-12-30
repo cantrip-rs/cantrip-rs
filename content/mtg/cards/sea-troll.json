@@ -1,0 +1,8 @@
+{
+  "name": "Sea Troll",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Troll",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{U}: Regenerate this creature. Activate only if this creature blocked or was blocked by a blue creature this turn."
+}

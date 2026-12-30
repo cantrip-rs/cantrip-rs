@@ -1,0 +1,45 @@
+# Sea Troll asks whether the creature that blocked it was blue then (CR 608.2i): Bot1's Cerulean Wisps makes Memnite blue only after it has
+# blocked, so the ability is refused and the Troll is destroyed by Shock.
+
+[Bot1 Deck]
+Black Lotus
+Sea Troll
+Mox Sapphire
+Cerulean Wisps
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea Troll.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sea Troll > Bot2)
+Bot2.Block(Memnite > Sea Troll)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cerulean Wisps.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Colors = Blue
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Sea Troll.Activate
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Sea Troll)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sea Troll = (absent)
