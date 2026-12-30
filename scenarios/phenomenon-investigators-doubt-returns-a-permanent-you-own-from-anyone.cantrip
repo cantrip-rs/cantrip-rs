@@ -1,0 +1,81 @@
+# Bot1 chooses Doubt. Its Ornithopter is Bot2's to control after Harmless Offering, but Bot1 owns it: at Bot1's end step it returns to
+# Bot1's hand and Bot1 draws a card. A land or Bot2's own Memnite can't be chosen, nor two permanents. With Doubt a creature that dies makes
+# no Horror. On turn 5 Bot1 returns nothing and draws nothing.
+
+[Variant]
+Bot1: hand 12
+
+[Bot1 Deck]
+Gleemox x7
+Phenomenon Investigators
+Ornithopter
+Harmless Offering
+Shock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Phenomenon Investigators.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Doubt)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite; Ornithopter
+[T3 Bot1.End]
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Battlefield.Island)
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Ornithopter; Phenomenon Investigators)
+Bot1.Choose(Ornithopter)
+? Bot1.Hand.Count = 4
+? Bot2.Battlefield = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.End]
+? Bot1.Battlefield.Horror Token = (absent)
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3

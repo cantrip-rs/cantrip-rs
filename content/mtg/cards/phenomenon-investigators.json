@@ -1,0 +1,8 @@
+{
+  "name": "Phenomenon Investigators",
+  "manaCost": "{2}{U}{B}",
+  "type": "Creature — Human Detective",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "As this creature enters, choose Believe or Doubt.\n• Believe — Whenever a nontoken creature you control dies, create a 2/2 black Horror enchantment creature token.\n• Doubt — At the beginning of your end step, you may return a nonland permanent you own to your hand. If you do, draw a card."
+}
