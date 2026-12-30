@@ -1,0 +1,39 @@
+# Blur of Heroism enters on turn 1 and Bot1 draws a card (Brave Brawler and the drawn card: 2). "You may cast Hero spells":
+# Bot2 can't cast its own Brave Brawler in Bot1's turn.
+
+[Bot1 Deck]
+Gleemox x5
+Blur of Heroism
+Brave Brawler
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Brave Brawler
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Blur of Heroism.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Turn = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+! Bot2.Hand.Brave Brawler.Cast
+
+[Expect]
+Turn = 3
