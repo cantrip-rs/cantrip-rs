@@ -1,0 +1,32 @@
+# Mobilization's ability costs {2}{W}: three black mana can't pay it (CR 602.2b, 601.2g-h), and with a white mana added
+# it is paid and makes a 1/1 white Soldier.
+
+[Bot1 Deck]
+Black Lotus x2
+Mobilization
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mobilization.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mobilization.Activate(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mobilization.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Mobilization.Tapped = false
