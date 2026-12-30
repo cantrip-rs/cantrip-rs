@@ -1,0 +1,8 @@
+{
+  "name": "Orochi Merge-Keeper",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Snake Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G}.\nAs long as this creature is modified, it has \"{T}: Add {G}{G}.\" (Equipment, Auras you control, and counters are modifications.)"
+}
