@@ -1,0 +1,8 @@
+{
+  "name": "Detective of the Month",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Detective",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nAs long as you have the city's blessing, Detectives you control can't be blocked.\nWhenever you draw your second card each turn, create a 2/2 white and blue Detective creature token."
+}
