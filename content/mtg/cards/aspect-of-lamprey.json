@@ -1,0 +1,6 @@
+{
+  "name": "Aspect of Lamprey",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature you control\nWhen this Aura enters, target opponent discards two cards.\nEnchanted creature has lifelink."
+}
