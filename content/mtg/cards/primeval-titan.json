@@ -1,0 +1,11 @@
+{
+  "name": "Primeval Titan",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Giant",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhenever this creature enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.",
+  "keywords": [
+    "Trample"
+  ]
+}
