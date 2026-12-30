@@ -1,0 +1,51 @@
+# Hazezon, Shaper of Sand has desertwalk (CR 702.14c): on turn 3 Bot2, whose Desert entered on turn 2, can't block it with
+# Memnite. That Desert, which Bot1 doesn't control, made no Sand Warriors. Bot2 can't play Desert from its own graveyard: it is
+# Hazezon's controller who may. (Desert's own ability, a {T} one, is not used.)
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Hazezon, Shaper of Sand
+Island x20
+
+[Bot2 Deck]
+Desert
+Desert
+Memnite
+Mox Ruby
+Faithless Looting
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hazezon, Shaper of Sand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Desert.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hazezon, Shaper of Sand > Bot2)
+[T3 Bot1.DeclareBlockers]
+? Bot1.Battlefield.Hazezon, Shaper of Sand.Keywords = Desertwalk
+! Bot2.Block(Memnite > Hazezon, Shaper of Sand)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Desert; Island)
+! Bot2.Graveyard.Desert.Play
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Sand Warrior Token = (absent)
+Bot2.Battlefield.Sand Warrior Token = (absent)

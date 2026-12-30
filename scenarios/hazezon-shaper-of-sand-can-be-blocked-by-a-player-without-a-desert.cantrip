@@ -1,0 +1,36 @@
+# Hazezon, Shaper of Sand: with no Desert under Bot2's control desertwalk does nothing (CR 702.14c), and Memnite blocks. A
+# Desert Bot1 plays from hand makes two Sand Warriors as well.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Hazezon, Shaper of Sand
+Desert
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hazezon, Shaper of Sand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Desert.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hazezon, Shaper of Sand > Bot2)
+Bot2.Block(Memnite > Hazezon, Shaper of Sand)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Sand Warrior Token#2.Power = 1
+Bot1.Battlefield.Sand Warrior Token#3 = (absent)
