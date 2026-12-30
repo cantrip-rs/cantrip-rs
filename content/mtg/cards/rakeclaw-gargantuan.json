@@ -1,0 +1,8 @@
+{
+  "name": "Rakeclaw Gargantuan",
+  "manaCost": "{2}{R}{G}{W}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "{1}: Target creature with power 5 or greater gains first strike until end of turn."
+}

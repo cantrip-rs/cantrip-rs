@@ -1,0 +1,65 @@
+# The first strike from Rakeclaw Gargantuan's {1} ability lasts until end of turn (CR 611.2a): the Gargantuan has first strike on turn 7 and
+# none on turn 8.
+
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Sol Ring
+Black Lotus
+Rakeclaw Gargantuan
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Rakeclaw Gargantuan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Rakeclaw Gargantuan.Activate(Ability: first strike; Rakeclaw Gargantuan)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rakeclaw Gargantuan.Keywords = FirstStrike
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Rakeclaw Gargantuan.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Rakeclaw Gargantuan.Keywords = (absent)
