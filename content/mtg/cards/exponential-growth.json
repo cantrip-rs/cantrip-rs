@@ -1,0 +1,6 @@
+{
+  "name": "Exponential Growth",
+  "manaCost": "{X}{X}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Until end of turn, double target creature's power X times."
+}
