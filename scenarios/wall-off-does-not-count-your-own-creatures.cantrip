@@ -1,0 +1,31 @@
+# Wall Off costs {1} less for each creature your opponents control (CR 601.2f). Bot1's own Memnite and Ornithopter do not count, so
+# with two Plains the cast is refused.
+
+[Bot1 Deck]
+Plains
+Plains
+Memnite
+Ornithopter
+Wall Off
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Wall Off.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 4
