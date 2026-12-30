@@ -1,0 +1,86 @@
+# Nalia de'Arnise ({1}{W}{B}, 3/3): from the top of the library Bot1 casts Soul Warden, a Cleric, Vampire Cutthroat, a Rogue, Goblin Piker, a Warrior, and Prodigal Sorcerer, a Wizard, each for its own cost. Bot1 looks at the top card at any time, Bot2 doesn't see it.
+# Grizzly Bears, Opt and a Plains on top can't be cast or played from there. The four and Nalia are a full party from turn 5 on: by turn 9 each has two
+# +1/+1 counters.
+
+[Bot1 Deck]
+Gleemox x7
+Nalia de'Arnise
+Soul Warden
+Vampire Cutthroat
+Goblin Piker
+Plains
+Prodigal Sorcerer
+Grizzly Bears
+Opt
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+? Bot1.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Nalia de'Arnise.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Sees.Bot1.LibraryTop = Soul Warden
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Library.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Library.Vampire Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Library.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Library.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Library.Top = Grizzly Bears
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Library.Grizzly Bears.Cast
+[T7 Bot1.Main1]
+? Bot1.Library.Top = Opt
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Library.Opt.Cast
+[T9 Bot1.Main1]
+? Bot1.Library.Top = Plains
+! Bot1.Library.Plains.Play
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Soul Warden.Power = 3
+Bot1.Battlefield.Vampire Cutthroat.Power = 3
+Bot1.Battlefield.Goblin Piker.Power = 4
+Bot1.Battlefield.Prodigal Sorcerer.Power = 3

@@ -1,0 +1,47 @@
+# Artificial Evolution changes Wizard to Construct in Nalia de'Arnise's text (CR 612.2): Memnite is cast from the top of the library, and Prodigal Sorcerer can't be.
+
+[Bot1 Deck]
+Gleemox x6
+Nalia de'Arnise
+Artificial Evolution
+Memnite
+Prodigal Sorcerer
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Nalia de'Arnise.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Memnite
+! Bot1.Library.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Nalia de'Arnise)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wizard)
+Bot1.Modes(Construct)
+Bot1.Library.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Prodigal Sorcerer
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Library.Prodigal Sorcerer.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 1
