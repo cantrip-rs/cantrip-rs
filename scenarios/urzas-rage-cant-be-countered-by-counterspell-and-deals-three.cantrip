@@ -1,0 +1,43 @@
+# Urza's Rage ({2}{R} instant, "This spell can't be countered", 3 damage to any target unkicked): turn 1 Bot1 plays a Mountain and casts
+# Black Lotus. On turn 2 Bot2 plays an Island and casts Mox Sapphire, so {U}{U} is open for Counterspell. On turn 3 Bot1 sacrifices the
+# Lotus for three red and casts Urza's Rage at Bot2 unkicked. Bot2 may still cast Counterspell targeting it (the engine offers it; the
+# keyword stops the counter from working), and the Counterspell resolves without countering anything. Urza's Rage then deals its 3 damage:
+# Bot2 goes from 20 to 17, and the Counterspell is in Bot2's graveyard while the Lotus and the Rage are in Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Urza's Rage
+Island x21
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Urza's Rage.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Urza's Rage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Counterspell

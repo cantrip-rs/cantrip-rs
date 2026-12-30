@@ -1,0 +1,37 @@
+# Urza's Rage unkicked deals 3 damage, and nothing says that damage can't be prevented (that is the kicked text only, CR
+# 615.1): Bot2 answers with Healing Salve, "Prevent the next 3 damage", on Bot2, and stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Urza's Rage
+Island x20
+
+[Bot2 Deck]
+Plains
+Healing Salve
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Urza's Rage.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Graveyard = Urza's Rage; Black Lotus
+Bot2.Graveyard = Healing Salve
