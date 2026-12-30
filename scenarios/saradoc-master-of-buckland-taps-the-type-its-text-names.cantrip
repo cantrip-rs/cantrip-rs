@@ -1,0 +1,78 @@
+# Saradoc and two Halfling tokens (his own and Memnite's). Artificial Evolution changes "Halfling" to "Goblin" in his text: the two
+# Halfling tokens can no longer be tapped, and a Raging Goblin now entering makes a Goblin token; the two Goblins pay for +2/+0, which
+# is over by turn 7. Then Cackling Counterpart makes a token copy of Saradoc, which has his printed "Halfling" and makes a Halfling
+# for itself entering.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Saradoc, Master of Buckland
+Memnite
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Raging Goblin
+Cackling Counterpart
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Saradoc, Master of Buckland.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Saradoc, Master of Buckland)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Halfling)
+Bot1.Modes(Goblin)
+! Bot1.Battlefield.Saradoc, Master of Buckland.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Saradoc, Master of Buckland.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saradoc, Master of Buckland.Power = 4
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Saradoc, Master of Buckland.Power = 2
+? Bot1.Battlefield.Saradoc, Master of Buckland.Keywords = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cackling Counterpart.Cast(Bot1.Battlefield.Saradoc, Master of Buckland)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Saradoc, Master of Buckland#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Goblin Token; Halfling Token; Halfling Token; Halfling Token; Memnite; Mox Pearl; Mox Ruby; Mox Sapphire; Raging Goblin; Saradoc, Master of Buckland
