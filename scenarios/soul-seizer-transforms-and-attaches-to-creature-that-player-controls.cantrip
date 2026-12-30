@@ -1,0 +1,68 @@
+# Soul Seizer hits Bot2 unblocked on turn 11 (flying; Llanowar Elves cannot block it). Bot1 accepts the may; the Seizer becomes
+# Ghastly Haunting, attached to Llanowar Elves, which Bot1 now controls. Bot2 takes 1 (20 -> 19).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Soul Seizer
+Island x13
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Soul Seizer.Cast
+Bot1.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+[T11 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Soul Seizer.Keywords = Flying
+Bot1.Attack(Soul Seizer > Bot2)
+Bot1.Accept
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Ghastly Haunting.AttachedTo = Llanowar Elves
+Bot1.Battlefield.Soul Seizer = (absent)
+Bot2.Battlefield.Llanowar Elves = (absent)
