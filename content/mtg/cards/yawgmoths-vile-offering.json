@@ -1,0 +1,6 @@
+{
+  "name": "Yawgmoth's Vile Offering",
+  "manaCost": "{4}{B}",
+  "type": "Legendary Sorcery",
+  "oracleText": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nPut up to one target creature or planeswalker card from a graveyard onto the battlefield under your control. Destroy up to one target creature or planeswalker. Exile Yawgmoth's Vile Offering."
+}

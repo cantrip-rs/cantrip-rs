@@ -1,0 +1,86 @@
+# Yawgmoth's Vile Offering takes planeswalkers too, and your own graveyard. Turn 5: Bot1's Liliana of the Veil is destroyed; the Black
+# Lotus in the graveyard is no card to return. Turn 7: she comes back from Bot1's graveyard with three loyalty. Turn 9: Bot2 exiles
+# its own graveyard with Tormod's Crypt, the Memnite to return with it, and Liliana is destroyed all the same.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Isamaru, Hound of Konda
+Liliana of the Veil
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Yawgmoth's Vile Offering
+Yawgmoth's Vile Offering
+Yawgmoth's Vile Offering
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Battlefield.Liliana of the Veil.Activate(Ability: Each player)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Bot2.Graveyard = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yawgmoth's Vile Offering.Cast
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Liliana of the Veil; Black Lotus
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yawgmoth's Vile Offering.Cast
+Bot1.Target(Bot1.Graveyard.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yawgmoth's Vile Offering.Cast
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot1.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield = Isamaru, Hound of Konda; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Liliana of the Veil; Black Lotus
+Exile = Island; Island; Memnite; Tormod's Crypt; Yawgmoth's Vile Offering;Yawgmoth's Vile Offering; Yawgmoth's Vile Offering
