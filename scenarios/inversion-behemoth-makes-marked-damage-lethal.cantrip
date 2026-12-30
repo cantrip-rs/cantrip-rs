@@ -1,0 +1,65 @@
+# The switch applies after every other power and toughness effect (CR 613.4d, the ruling): Bot2's Wall of Air, a 1/5 with Lightning Bolt's 3 damage on it from
+# this turn, becomes a 5/1 and is destroyed (CR 704.5g). Giant Growth cast after the switch on Memnite, a 1/1 switched, makes a 4/4.
+
+[Bot1 Deck]
+Gleemox x3
+Sol Ring
+Inversion Behemoth
+Lightning Bolt
+Memnite
+Giant Growth
+Swamp x12
+
+[Bot2 Deck]
+Gleemox x3
+Wall of Air
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Inversion Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Wall of Air.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Wall of Air)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Air.Damage = 3
+[T3 Bot1.BeginCombat]
+Bot1.Target(Wall of Air; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Air = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Inversion Behemoth.Power = 2

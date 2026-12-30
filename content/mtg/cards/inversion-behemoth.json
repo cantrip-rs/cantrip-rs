@@ -1,0 +1,8 @@
+{
+  "name": "Inversion Behemoth",
+  "manaCost": "{2}{C}{C}",
+  "type": "Creature — Eldrazi",
+  "power": 2,
+  "toughness": 9,
+  "oracleText": "At the beginning of combat on your turn, switch the power and toughness of each of any number of target creatures until end of turn."
+}
