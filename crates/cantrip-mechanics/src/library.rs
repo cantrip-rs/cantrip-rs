@@ -2431,15 +2431,34 @@ pub fn reveal_until_n(
 
 /// "Reveal cards from the top of your library until you reveal a card that `qualifies`. Put that card into your hand and exile
 /// all other cards revealed this way" (CR 701.20a): two actions in the order written (CR 608.2c), the others going to exile
-/// together. A miss reveals and exiles the whole library. Sacred Guide (a white card), and Demonic Consultation and Divining
-/// Witch (the named card), print it.
-pub fn reveal_until_to_hand_rest_exiled(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool) {
+/// together. A miss reveals and exiles the whole library. The cards that did reach exile, for "lose 1 life for each of the
+/// exiled cards" (one a replacement sends elsewhere is not an exiled card). Sacred Guide (a white card), Demonic Consultation
+/// and Divining Witch (the named card), and Spoils of the Vault (the named card, with that life) print it.
+pub fn reveal_until_to_hand_rest_exiled(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool) -> Vec<ObjectId> {
     let (found, rest) = reveal_until(g, player, qualifies);
     if let Some(card) = found {
         g.return_to_hand_revealed(&[card]);
     }
     let moves: Vec<(ObjectId, Zone)> = rest.into_iter().map(|card| (card, Zone::exile(player))).collect();
-    g.move_together_revealed(&moves, MoveReason::Other);
+    let mut exiled = g.move_together_revealed(&moves, MoveReason::Other);
+    exiled.retain(|&card| g.obj(card).zone.is(ZoneKind::Exile));
+    exiled
+}
+
+/// "Reveal cards from the top of your library until you reveal an artifact card. Put that card onto the battlefield and the rest
+/// on the bottom of your library in a random order. [This] deals damage to you equal to the number of cards revealed this way"
+/// (CR 701.20a, 401.4, 120.3a): the artifact card is one of the cards counted, one that can't enter among them, and with no
+/// artifact card in the library every card is. Audacious Reshapers and Madcap Experiment print it.
+pub fn reveal_until_artifact_onto_battlefield_rest_to_bottom_then_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let (artifact, others) = reveal_until(g, you, &|q, card| q.chars(card).is(CardType::Artifact));
+    if let Some(card) = artifact {
+        g.put_onto_battlefield(card, you, false)?;
+    }
+    rest_to_bottom_in_random_order(g, you, &others);
+    let revealed = artifact.iter().count() + others.len();
+    g.damage(item.object, Target::Player(you), revealed as u32);
+    Ok(())
 }
 
 /// "Exile target [permanent]. Reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that
