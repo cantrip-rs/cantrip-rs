@@ -1,0 +1,48 @@
+# Emergency Weld ({1}{B}): on T3 Bot1 has only blue mana (Island and Mox Sapphire), so casting Weld on its own Memnite is refused.
+# After Bot1 plays a Swamp, the same cast is paid exactly and the Memnite returns to hand beside a 1/1 Soldier artifact token.
+
+[Bot1 Deck]
+Memnite
+Emergency Weld
+Mox Sapphire
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Emergency Weld.Cast(Bot1.Graveyard.Memnite; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Emergency Weld.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token.Power = 1
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
+Bot1.Hand = Island; Island; Island; Memnite
+Bot1.Graveyard = Emergency Weld
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot2.Graveyard = Lightning Bolt
+Bot2.Graveyard.Count = 1
