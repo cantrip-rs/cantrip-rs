@@ -1,0 +1,37 @@
+# Enchanted and equipped but with no counter on it, Kosei deals its damage and nothing more happens.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Kosei, Penitent Warlord
+Bonesplitter
+Unholy Strength
+Island
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kosei, Penitent Warlord.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Kosei, Penitent Warlord)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Battlefield.Bonesplitter.Activate(Kosei, Penitent Warlord)
+[T4 Bot1.Main1]
+Bot1.Attack(Kosei, Penitent Warlord > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 20
+Bot1.Hand.Count = 3
