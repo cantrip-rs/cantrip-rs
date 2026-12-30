@@ -1,0 +1,60 @@
+# Flowstone Embrace's {T} gives the enchanted creature +2/-2. Bot1's Aquamoeba (1/3) becomes 3/1 on turn 7, so it survives, and is 1/3 again
+# on turn 8. A +1/+2 or -1/-2 version would not leave it at exactly 3/1.
+
+[Bot1 Deck]
+Island
+Aquamoeba
+Mountain
+Mountain
+Flowstone Embrace
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Aquamoeba.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Flowstone Embrace.Cast(Bot1.Battlefield.Aquamoeba)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Aquamoeba.Power = 1
+? Bot1.Battlefield.Aquamoeba.Toughness = 3
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Flowstone Embrace.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Aquamoeba.Power = 3
+? Bot1.Battlefield.Aquamoeba.Toughness = 1
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Aquamoeba.Power = 1
+? Bot1.Battlefield.Aquamoeba.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Aquamoeba.Power = 1
+Bot1.Battlefield.Aquamoeba.Toughness = 3
