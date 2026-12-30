@@ -1,0 +1,60 @@
+# Bot1 loses 3 life to its own Lightning Bolt and gains 1 for Memnite: Greven has +3/+0, not +2 (the ruling).
+# Sacrificing Elite Vanguard as it attacks draws two cards for its power and loses 1 life for its toughness, making it
+# 9/5. The bonus is gone the next turn.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Greven, Predator Captain
+Elite Vanguard
+Memnite
+Lightning Bolt
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Greven, Predator Captain.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Battlefield.Greven, Predator Captain.Power = 8
+? Bot1.Hand.Count = 1
+Bot1.Attack(Greven, Predator Captain > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Greven, Predator Captain)
+Bot1.Choose(Elite Vanguard)
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Greven, Predator Captain.Power = 9
+? Bot1.Battlefield.Greven, Predator Captain.Toughness = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 11
+Bot1.Battlefield.Greven, Predator Captain.Power = 5
