@@ -1,0 +1,45 @@
+# Grindclock gets a charge counter on turn 1. On turn 3 Bot2 destroys it with Shatter in response to its mill ability.
+# X is the number of charge counters it had as it last was on the battlefield (CR 608.2h), one, and Bot2 mills one
+# card on top of its Shatter.
+
+[Bot1 Deck]
+Black Lotus
+Grindclock
+Island x13
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island x5
+Forest
+Plains
+Island x6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grindclock.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Grindclock.Activate(Ability: Put a charge counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grindclock.Counters.Charge = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Grindclock.Activate(Bot2; Ability: Target player mills)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Grindclock)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Forest; Shatter
+Bot1.Graveyard = Grindclock; Black Lotus

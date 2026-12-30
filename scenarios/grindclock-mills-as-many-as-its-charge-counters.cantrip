@@ -1,0 +1,44 @@
+# "{T}: Put a charge counter on this artifact" and "{T}: Target player mills X cards, where X is the number of charge counters on
+# this artifact": Grindclock is cast on turn 3 for two Islands and gets a counter that turn, then another on turn 5. On turn 7 it
+# mills Bot2 for X = 2 (CR 608.2h, 701.17a). Bot2 draws on turns 2, 4 and 6, leaving 8 cards in its library.
+
+[Bot1 Deck]
+Grindclock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Grindclock.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Grindclock.Activate(Ability: Put a charge counter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Grindclock.Activate(Ability: Put a charge counter)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Grindclock.Activate(Bot2; Ability: Target player mills)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Library.Count = 8
+Bot2.Life = 20
