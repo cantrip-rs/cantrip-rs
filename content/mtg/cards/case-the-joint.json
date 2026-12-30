@@ -1,0 +1,6 @@
+{
+  "name": "Case the Joint",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Draw two cards, then look at the top card of each player's library."
+}
