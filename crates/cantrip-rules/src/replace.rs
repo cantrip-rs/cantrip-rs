@@ -6766,6 +6766,7 @@ mod tests {
             is_card: true,
             madness: false,
             pays_characteristic: false,
+            cycled: false,
             exiled_with: Some(linked),
             sent_by: ObjectId::NONE,
             flashback: false,

@@ -48,9 +48,25 @@ static LAND: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn a_card_not_cycled(_: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.is_card && z.to.is(ZoneKind::Graveyard) && !z.cycled)
+}
+fn exile_it(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        z.to = Zone::exile(YOU);
+    }
+}
+/// "If a card would be put into a graveyard and it wasn't cycled, exile it instead." (Abandoned Sarcophagus)
+static EXILER: CardDef = CardDef {
+    name: "Cycled Test Exiler",
+    types: TypeSet::of(&[CardType::Artifact]),
+    replacements: &[replacement(ReplacementKind::ZoneChange, a_card_not_cycled, exile_it, "If it wasn't cycled, exile it instead.")],
+    ..CardDef::BLANK
+};
+
 /// A game at your first main phase with `def` in your hand, and that card.
 fn game(def: &'static CardDef) -> (Game, ObjectId) {
-    let table = Box::leak(Box::new(CardTable::new([&CYCLER, &CHANNELER, &DEAR_CYCLER, &FREE, &LAND])));
+    let table = Box::leak(Box::new(CardTable::new([&CYCLER, &CHANNELER, &DEAR_CYCLER, &FREE, &LAND, &EXILER])));
     let filler = table.id_of(&LAND);
     let mut game = Game::new(table, &Setup { decks: vec![vec![filler; 30], vec![filler; 30]], ..Default::default() });
     let card = game.state.push_obj(Obj::new(table.id_of(def), YOU, Zone::hand(YOU)));
@@ -124,4 +140,23 @@ fn an_alternative_to_a_cycling_cost_still_cycles_the_card() {
     assert!(rest.discards_self() && rest.life() == 0, "the discard is left, the life is not");
     let (whole, _) = crate::activate::activation_cost(&g, YOU, card, def, None).expect("its own cost");
     assert_eq!(whole, cost("{9}{U}").mana);
+}
+
+/// A replacement effect of the card's move sees whether it is cycled (`ZoneChange::cycled`, CR 614.1a, 702.29c): the discard of a
+/// cycling cost is, the same discard for another ability's cost is not, and nor is the card going there later any other way.
+#[test]
+fn a_replacement_of_the_discard_knows_a_cycle() {
+    for (def, to) in [(&CYCLER, ZoneKind::Graveyard), (&CHANNELER, ZoneKind::Exile)] {
+        let (mut g, card) = game(def);
+        let exiler = g.state.push_obj(Obj::new(g.cards.id_of(&EXILER), YOU, Zone::BATTLEFIELD));
+        g.state.zone_push(Zone::BATTLEFIELD, exiler);
+        g.state.see_statics();
+        // The question was asked before the permanent was there: it is asked again.
+        let at = g.state.agenda.len() - 1;
+        g.state.update_frame(at, |f| f.pending = None);
+        g.run();
+        activate(&mut g, card);
+        let now = g.state.obj(card).became.expect("it was discarded");
+        assert!(g.state.obj(now).zone.is(to), "{}: {:?}", def.name, g.state.obj(now).zone);
+    }
 }

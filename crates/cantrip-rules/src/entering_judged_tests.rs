@@ -288,6 +288,7 @@ fn it_is_judged_again_after_a_replacement_changes_how_it_enters() {
         is_card: true,
         madness: false,
         pays_characteristic: false,
+        cycled: false,
         exiled_with: None,
         sent_by: ObjectId::NONE,
         flashback: false,
