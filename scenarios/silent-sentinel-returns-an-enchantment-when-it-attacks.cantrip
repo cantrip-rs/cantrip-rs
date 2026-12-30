@@ -1,0 +1,133 @@
+# Silent Sentinel: "Flying. Whenever this creature attacks, you may return target enchantment card from your graveyard to the battlefield."
+# Bot2 Dawns Bot1's first Absolute Grace on T4 and the second on T6, so both are in Bot1's graveyard. On T7 Bot1 casts Dawn to Dusk (drawn on
+# T3) to destroy Bot2's Absolute Law, which leaves Dawn to Dusk, a sorcery, in Bot1's graveyard. Bot1 casts Silent Sentinel on T9 (seven mana)
+# and attacks on T11: the Law in Bot2's graveyard is refused, and so is Dawn to Dusk (not an enchantment, with two enchantments legal), and
+# the first Absolute Grace returns to the battlefield, leaving the second and Dawn to Dusk in Bot1's graveyard.
+
+[Bot1 Deck]
+Gleemox
+Mox Pearl
+Silent Sentinel
+Absolute Grace
+Absolute Grace
+Plains
+Plains
+Dawn to Dusk
+Plains x4
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Absolute Law
+Dawn to Dusk
+Dawn to Dusk
+Dawn to Dusk
+Plains
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Absolute Grace.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Absolute Law.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Dawn to Dusk.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot1.Battlefield.Absolute Grace)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Absolute Grace.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Dawn to Dusk.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot1.Battlefield.Absolute Grace)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Dawn to Dusk.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2.Battlefield.Absolute Law)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard.Count = 3
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 3
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Silent Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silent Sentinel.Power = 4
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Silent Sentinel > Bot2)
+! Bot1.Target(Bot2.Graveyard.Absolute Law)
+! Bot1.Target(Bot1.Graveyard.Dawn to Dusk)
+Bot1.Target(Bot1.Graveyard.Absolute Grace#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T11 Bot1.Main2]
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Silent Sentinel.Power = 4
+Bot1.Battlefield.Silent Sentinel.Toughness = 6
+Bot1.Battlefield.Silent Sentinel.Keywords = Flying
+Bot1.Graveyard = Dawn to Dusk; Absolute Grace
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 3
