@@ -1,0 +1,40 @@
+# Aluren (CR 118.9, 702.8a): Bot1 casts a mana value 3 Gray Ogre for nothing; a mana value 4 Hill Giant and a noncreature
+# Bolt are not offered that way; Bot2 casts its Grizzly Bears free in Bot1's turn, as though it had flash.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Aluren
+Gray Ogre
+Hill Giant
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Aluren.Cast
+Bot1.Pass
+! Bot1.Hand.Hill Giant.Cast(Ability: Without)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without)
+Bot1.Hand.Gray Ogre.Cast(Ability: Without)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without)
+Bot2.Pass
+Bot1.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Gray Ogre.Power = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Count = 3
