@@ -1,0 +1,8 @@
+{
+  "name": "Resistance Squad",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, if you control another Human, draw a card."
+}

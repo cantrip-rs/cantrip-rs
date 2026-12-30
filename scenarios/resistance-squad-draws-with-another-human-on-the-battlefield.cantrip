@@ -1,0 +1,40 @@
+# Resistance Squad: "When this creature enters, if you control another Human, draw a card." Turn 1 Bot1 casts Akrasan Squire (a Human) with a Plains.
+# Turn 5 Bot1 casts Resistance Squad with three Plains; the other Human is on the battlefield, so the enters trigger draws (Library 11 to 10).
+
+[Bot1 Deck]
+Akrasan Squire
+Resistance Squad
+Plains x3
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Resistance Squad.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 10

@@ -1,0 +1,38 @@
+# Resistance Squad: "if you control another Human". Akrasan Squire, a Human, is Bot2's. The Squad's ability does not trigger and
+# nothing is drawn. Library 13, 12 after the turn's draw.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Resistance Squad
+Island x16
+
+[Bot2 Deck]
+Plains
+Akrasan Squire
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Akrasan Squire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Resistance Squad.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Resistance Squad.Power = 3
+Bot2.Battlefield.Akrasan Squire.Power = 1
+Bot1.Library.Count = 12

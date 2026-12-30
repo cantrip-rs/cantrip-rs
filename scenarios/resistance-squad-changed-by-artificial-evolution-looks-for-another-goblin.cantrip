@@ -1,0 +1,43 @@
+# Artificial Evolution changes "Human" to "Goblin" on the Resistance Squad spell (CR 612.1), so it enters looking for another
+# Goblin. Bot1's Goblin Piker is one and a card is drawn, with no Human on the battlefield. Omniscience makes the spells free.
+# Library 14, 13 after the draw.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Artificial Evolution
+Resistance Squad
+Goblin Piker
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Goblin Piker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Resistance Squad.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Resistance Squad; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Omniscience; Goblin Piker; Resistance Squad
+Bot1.Library.Count = 13
