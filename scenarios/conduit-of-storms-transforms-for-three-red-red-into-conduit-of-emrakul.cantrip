@@ -1,0 +1,40 @@
+# Conduit of Storms: "{3}{R}{R}: Transform this creature." On turn 3 Bot1 plays a Mountain and casts Mox Sapphire, so five sources (Mox Ruby and
+# the Mountain for the two R, and three more) pay {3}{R}{R}; the 2/3 becomes Conduit of Emrakul, a 5/4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Conduit of Storms
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Conduit of Storms.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Conduit of Storms.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Conduit of Emrakul.Power = 5
+Bot1.Battlefield.Conduit of Emrakul.Toughness = 4
+Bot1.Battlefield.Conduit of Storms = (absent)
