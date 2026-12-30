@@ -1,0 +1,42 @@
+# Moldgraf Scavenger's delirium (CR 207.2c, 604.1): on turn 1 Black Lotus pays for a Wheel of Fortune. The Wheel puts Black Lotus (artifact),
+# Wheel of Fortune (sorcery), Ornithopter (artifact creature) and three Islands (land) into Bot1's graveyard: exactly four card types.
+# On turn 3 the Scavenger (printed 0/4) is cast for {1}{G} with a Plains and a Forest. With delirium it is 3/4: +3/+0, toughness unchanged.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Forest
+Moldgraf Scavenger
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Moldgraf Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moldgraf Scavenger.Power = 3
+? Bot1.Battlefield.Moldgraf Scavenger.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Moldgraf Scavenger.Power = 3
+Bot1.Battlefield.Moldgraf Scavenger.Toughness = 4
+Bot1.Graveyard.Count = 6
