@@ -1,0 +1,49 @@
+# Rolling Stones: "Wall creatures can attack as though they didn't have defender." Both players' Wall of Wood attacks;
+# Bot1's Sylvan Caryatid, a defender that is no Wall, can't.
+
+[Bot1 Deck]
+Black Lotus
+Rolling Stones
+Wall of Wood
+Sylvan Caryatid
+Forest x17
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rolling Stones.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Sylvan Caryatid.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Attack(Sylvan Caryatid > Bot2)
+Bot1.Attack(Wall of Wood > Bot2)
+[T8 Bot2.Main1]
+Bot2.Attack(Wall of Wood > Bot1)
+
+[Expect]
+Bot2.Battlefield.Wall of Wood.Tapped = true
+Bot1.Life = 20
+Bot2.Life = 20

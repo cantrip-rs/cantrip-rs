@@ -1,0 +1,6 @@
+{
+  "name": "Rolling Stones",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Wall creatures can attack as though they didn't have defender."
+}
