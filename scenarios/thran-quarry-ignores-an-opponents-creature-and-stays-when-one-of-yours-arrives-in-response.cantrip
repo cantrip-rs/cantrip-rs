@@ -1,0 +1,36 @@
+# "If you control no creatures" is asked twice (CR 603.4). Bot2's Memnite is not a creature you control, so the trigger goes on the stack at Bot1's
+# end step. Bot1 answers with Raise the Alarm: as the trigger resolves Bot1 has two Soldiers, and the Quarry stays.
+
+[Bot1 Deck]
+Thran Quarry
+Mox Pearl
+Mox Jet
+Raise the Alarm
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Thran Quarry.Play
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Mox Jet; Mox Pearl; Soldier Token; Soldier Token; Thran Quarry
