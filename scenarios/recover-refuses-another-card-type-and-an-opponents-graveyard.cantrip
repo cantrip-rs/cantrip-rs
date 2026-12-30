@@ -1,0 +1,37 @@
+# Recover: "target creature card from your graveyard". Bot1's graveyard holds Lightning Bolt and Bot2's holds Memnite, so there
+# is no legal target and the spell can't be cast, though its {2}{B} is there.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Lightning Bolt
+Recover
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Recover.Cast
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard = Memnite
+Bot1.Hand = Recover; Island; Island

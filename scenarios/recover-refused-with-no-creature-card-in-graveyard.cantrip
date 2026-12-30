@@ -1,0 +1,27 @@
+# Recover: "Return target creature card from your graveyard to your hand." With no creature card in Bot1's graveyard the spell has no legal
+# target and cannot be cast, even with {2}{B} available from Mox Jet, Mox Pearl and a Swamp on turn 1. Bot1 keeps Recover and draws nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Recover
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Recover.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 13
