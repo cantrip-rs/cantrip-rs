@@ -1,0 +1,36 @@
+# Sea Gate: "This land enters tapped. As this land enters, choose a color other than Blue" and "{T}: Add {U} or one mana of the
+# chosen color" (CR 614.1c-d, 614.12a, 605.1a, 106.5, 607.2d). Bot1 plays it on turn 1: Blue is refused for the choice, Red is
+# chosen and the land is tapped. On turn 3 its ability makes {U}, while Green is refused; on turn 5 it makes {R}, the color chosen.
+
+[Bot1 Deck]
+Sea Gate
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sea Gate.Play
+! Bot1.Colors(Blue)
+Bot1.Colors(Red)
+? Bot1.Battlefield.Sea Gate.Tapped = true
+? Bot1.Battlefield.Sea Gate.ChosenColor = Red
+? Bot1.Battlefield.Sea Gate.Types = Land
+! Bot1.Battlefield.Sea Gate.Activate(Color: Blue)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sea Gate.Activate(Color: Green)
+Bot1.Battlefield.Sea Gate.Activate(Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sea Gate.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Sea Gate.ChosenColor = Red
+Bot1.Battlefield.Sea Gate.Tapped = true
