@@ -1,0 +1,50 @@
+# Urborg Skeleton kicked (Kicker {3}, CR 702.33d) enters with a +1/+1 counter (CR 614.1c): a 0/1 becomes a 1/2. A Swamp's black mana pays its "{B}: Regenerate this creature." (CR 701.19a), so the lethal Shock on turn 4 leaves it tapped with no damage.
+[Bot1 Deck]
+Black Lotus
+Urborg Skeleton
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Urborg Skeleton.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Urborg Skeleton.Power = 1
+? Bot1.Battlefield.Urborg Skeleton.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Urborg Skeleton)
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Urborg Skeleton.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Urborg Skeleton.Tapped = true
+Bot1.Battlefield.Urborg Skeleton.Damage = 0
+Bot1.Battlefield.Urborg Skeleton.Power = 1
+Bot1.Battlefield.Urborg Skeleton.Toughness = 2
