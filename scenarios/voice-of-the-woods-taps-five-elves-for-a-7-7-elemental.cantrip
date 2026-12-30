@@ -1,0 +1,67 @@
+# On turn 5 Bot1 controls five untapped Elves, two of them (Elvish Mystic) summoning sick: the cost is not {T}, so all five may be
+# tapped. One 7/7 green Elemental token with trample is created.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Llanowar Elves
+Llanowar Elves
+Black Lotus
+Voice of the Woods
+Elvish Mystic
+Elvish Mystic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Voice of the Woods.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Voice of the Woods.Activate
+Bot1.Choose(Llanowar Elves; Llanowar Elves; Voice of the Woods; Elvish Mystic; Elvish Mystic)
+? Bot1.Battlefield.Voice of the Woods.Tapped = true
+? Bot1.Battlefield.Llanowar Elves#2.Tapped = true
+? Bot1.Battlefield.Elvish Mystic#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Elemental Token.Power = 7
+Bot1.Battlefield.Elemental Token.Toughness = 7
+Bot1.Battlefield.Elemental Token.Keywords = Trample
+Bot1.Battlefield.Elemental Token.Colors = Green
+Bot1.Battlefield.Elemental Token.Subtypes = Elemental
