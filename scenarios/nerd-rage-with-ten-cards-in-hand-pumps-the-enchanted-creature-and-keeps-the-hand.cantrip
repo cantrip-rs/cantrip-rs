@@ -1,0 +1,56 @@
+# Nerd Rage on Bot1's Llanowar Elves: "When this Aura enters, draw two cards" (CR 603.6a), then the Elves get "You have no maximum hand
+# size" and "Whenever this creature attacks, if you have ten or more cards in hand, it gets +10/+10 until end of turn" (CR 113.8, 603.4).
+# Turn 1 casts four Moxes, the Elves and the Aura (which draws the two Ancestral Recalls below). Turn 3 Ancestral Recall is cast with Mox
+# Sapphire and then with an Island: each draws three, so Bot1 holds seven cards. Turn 5 draws to eight, the third Ancestral Recall takes
+# it to ten, and the Elves attack as 11/11. At cleanup Bot1 still holds ten cards: the granted "no maximum hand size" keeps all of them.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Nerd Rage
+Ancestral Recall
+Ancestral Recall
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nerd Rage.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 11
+? Bot1.Battlefield.Llanowar Elves.Toughness = 11
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 10
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
