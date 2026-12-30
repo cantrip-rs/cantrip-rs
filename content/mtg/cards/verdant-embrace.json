@@ -1,0 +1,6 @@
+{
+  "name": "Verdant Embrace",
+  "manaCost": "{3}{G}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +3/+3 and has \"At the beginning of each upkeep, create a 1/1 green Saproling creature token.\""
+}
