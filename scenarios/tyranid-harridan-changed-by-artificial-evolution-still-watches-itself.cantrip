@@ -1,0 +1,40 @@
+# Tyranid Harridan with "Tyranid" changed to Bear (CR 612.2): the Harridan triggers, and Grizzly Bears as another Bear, and
+# Venomthrope, a Tyranid, no longer; the token a "Bear Gargoyle" (CR 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Tyranid Harridan
+Venomthrope
+Grizzly Bears
+Artificial Evolution
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Tyranid Harridan.Cast(Ability: Without paying)
+Bot1.Hand.Venomthrope.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Tyranid Harridan; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tyranid)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Tyranid Harridan > Bot2; Venomthrope > Bot2; Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Bear Gargoyle Token#1.Subtypes = Bear; Gargoyle
