@@ -1,0 +1,79 @@
+# In Bot1's upkeep Bot2's Mirage Mirror becomes a copy of Bot1's Iona, Shield of Emeria. It didn't enter as one, so no color
+# was chosen (CR 607.5a, 707.6) and it bars nothing: Bot1 casts Lightning Bolt. On turn 4 Bot2's Clone enters as a copy and
+# chooses its own color, Red (CR 614.12): Bot1 can't cast the second Bolt but casts the white Savannah Lions.
+
+[Bot1 Deck]
+Black Lotus x3
+Iona, Shield of Emeria
+Lightning Bolt x2
+Savannah Lions
+Mountain
+Plains
+Plains x12
+
+[Bot2 Deck]
+Mirage Mirror
+Clone
+Black Lotus x2
+Mox Sapphire
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Iona, Shield of Emeria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mirage Mirror.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Iona, Shield of Emeria)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Iona, Shield of Emeria.ChosenColor = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Colors(Red)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Iona, Shield of Emeria.ChosenColor = Black
+Bot2.Battlefield.Iona, Shield of Emeria.ChosenColor = Red
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Life = 17

@@ -1,0 +1,64 @@
+# Iona, Shield of Emeria with Black chosen on turn 5 (nine mana: Black Lotus for three white, five Moxes, a Plains). On turn 6 Bot2 cannot
+# cast Pack's Disdain, a black spell, so the cast is refused (CR 101.2, 601.3, 105.2). Bot2 stays at 20 and Bot1 at 20.
+
+[Bot1 Deck]
+Iona, Shield of Emeria
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Pack's Disdain
+Lightning Bolt
+Swamp
+Mountain
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Iona, Shield of Emeria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Pack's Disdain.Cast(Bot1.Battlefield.Iona, Shield of Emeria)
+
+[Expect]
+Bot1.Battlefield.Iona, Shield of Emeria.ChosenColor = Black
+Bot1.Life = 20
+Bot2.Life = 20
