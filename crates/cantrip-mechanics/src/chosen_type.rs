@@ -86,26 +86,29 @@ pub fn add_chosen_type(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) 
     }
 }
 
-/// "Creatures you control ... The same is true for creature spells you control and creature cards you own that aren't on
-/// the battlefield" (CR 611.3a, 613.1d): the `affects` of a static ability declared `.everywhere()`, judged on what the layers
-/// before made the object - a creature on the battlefield under the source's controller, a creature spell on the stack they
-/// control, and a creature card they own anywhere else that is not the battlefield (a hand, a library, a graveyard, exile,
-/// the stack under another player's control: a spell is a card there, CR 112.1, 108.2). A token or a copy of a card off
-/// the battlefield is no card; a card outside the game the layers leave alone (CR 400.11c). Arcane Adaptation, Conspiracy
-/// and Maskwood Nexus print it; Rukarumel, Biologist does off the battlefield, with a clause of its own on it.
-pub fn your_creatures_spells_and_cards(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    if !so_far.is(CardType::Creature) {
-        return false;
-    }
-    let s = q.state();
-    let o = s.obj(affected);
-    let you = s.obj(source).controller;
+/// "[Permanents] you control ... The same is true for [permanent] spells you control and [permanent] cards you own that aren't
+/// on the battlefield" (CR 611.3a), whose object it is, of a static ability declared `.everywhere()`: a permanent on the
+/// battlefield under the source's controller, a spell on the stack they control, and a card they own anywhere else that is not
+/// the battlefield (a hand, a library, a graveyard, exile, the command zone, the stack under another player's control: a spell
+/// is a card there, CR 112.1, 108.2). A token or a copy of a card off the battlefield is no card; a card outside the game the
+/// layers leave alone (CR 400.11c). `your_creatures_spells_and_cards` and Encroaching Mycosynth ask it.
+pub fn your_permanent_spell_or_card(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId) -> bool {
+    let you = q.controller(source);
+    let o = q.state().obj(affected);
     let your_card = o.owner == you && !o.token && !o.card_copy;
     match o.zone.kind() {
-        ZoneKind::Battlefield => o.controller == you,
-        ZoneKind::Stack => o.controller == you || your_card,
+        ZoneKind::Battlefield => q.controller(affected) == you,
+        ZoneKind::Stack => q.controller(affected) == you || your_card,
         _ => your_card,
     }
+}
+
+/// "Creatures you control ... The same is true for creature spells you control and creature cards you own that aren't on
+/// the battlefield" (CR 611.3a, 613.1d): the `affects` of a static ability declared `.everywhere()`, judged on what the layers
+/// before made the object - a creature that is `your_permanent_spell_or_card`. Arcane Adaptation, Conspiracy
+/// and Maskwood Nexus print it; Rukarumel, Biologist does off the battlefield, with a clause of its own on it.
+pub fn your_creatures_spells_and_cards(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && your_permanent_spell_or_card(q, source, affected)
 }
 
 /// "Whenever you cast a spell of the chosen type" (CR 603.2): the spell's own subtypes on the stack (CR 205.3), the type
