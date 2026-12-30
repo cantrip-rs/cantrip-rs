@@ -1,0 +1,84 @@
+# Infest would kill White Knight, Knight of Malice, Raging Goblin and Memnite: each is exiled with a blood counter
+# instead, and no graveyard gets one (CR 614.1a). Rayami then has their first strike, haste, protection from black and
+# hexproof from white (CR 702.11e): Murder can't target it, nor Bot2's Swords to Plowshares, while Lightning Bolt can.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 13; maximum 30
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Rayami, First of the Fallen
+Infest
+Black Lotus
+Murder
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Ruby
+Mox Jet
+White Knight
+Knight of Malice
+Raging Goblin
+Memnite
+Swords to Plowshares
+Lightning Bolt
+Mox Pearl
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rayami, First of the Fallen.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.White Knight.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Knight of Malice.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infest.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rayami, First of the Fallen.Power = 3
+? Bot2.Graveyard = Black Lotus
+? Bot2.Exile.Memnite.Counters.Blood = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Murder.Cast(Bot1.Battlefield.Rayami, First of the Fallen)
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Rayami, First of the Fallen)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rayami, First of the Fallen)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Exile = Knight of Malice; Memnite; Raging Goblin; White Knight
+Bot1.Battlefield.Rayami, First of the Fallen.Damage = 3
+Bot1.Battlefield.Rayami, First of the Fallen.Keywords = FirstStrike; Haste
