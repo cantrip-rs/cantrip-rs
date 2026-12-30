@@ -1,0 +1,47 @@
+# Urborg Skeleton's "{B}: Regenerate this creature": blue mana is refused. The shield (CR 701.19a) saves the 0/1 Skeleton from the first Shock
+# and not from the second.
+
+[Bot1 Deck]
+Mox Jet
+Urborg Skeleton
+Mox Sapphire
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Urborg Skeleton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Urborg Skeleton.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Urborg Skeleton)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Urborg Skeleton.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Urborg Skeleton.Tapped = true
+? Bot1.Battlefield.Urborg Skeleton.Damage = 0
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Urborg Skeleton)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Urborg Skeleton = (absent)
