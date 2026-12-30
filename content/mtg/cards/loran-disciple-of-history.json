@@ -1,0 +1,8 @@
+{
+  "name": "Loran, Disciple of History",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever Loran or another legendary creature you control enters, return target artifact card from your graveyard to your hand."
+}
