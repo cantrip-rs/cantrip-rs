@@ -1,0 +1,39 @@
+# Reverse brings Shock, Lightning Bolt and Nyxborn Rollicker, an enchantment creature, to the top. The Rollicker enters with the
+# creatures; Bot1 puts the other two on the bottom with the Bolt lowest.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Warp World
+Memnite
+Memnite
+Memnite
+Island x4
+Nyxborn Rollicker
+Lightning Bolt
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+Keep
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Warp World.Cast
+Bot1.Arrange(Shock; Lightning Bolt)
+
+[Expect]
+Bot1.Battlefield = Nyxborn Rollicker
+Bot1.Library = Island; Island; Island; Island; Memnite; Memnite; Memnite; Shock; Lightning Bolt
