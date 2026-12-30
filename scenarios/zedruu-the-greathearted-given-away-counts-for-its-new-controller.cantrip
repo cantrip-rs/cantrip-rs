@@ -1,0 +1,51 @@
+# Zedruu gives itself to Bot2. At Bot2's upkeep it counts what Bot2 owns and its opponents control, nothing; at Bot1's upkeep nothing
+# triggers, though Bot2 controls a card Bot1 owns.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Zedruu the Greathearted
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Zedruu the Greathearted.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Zedruu the Greathearted.Activate
+Bot1.Target(Zedruu the Greathearted)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Zedruu the Greathearted
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Hand = Plains
+Bot2.Hand.Count = 7
