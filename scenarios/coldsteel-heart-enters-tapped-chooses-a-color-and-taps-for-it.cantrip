@@ -1,0 +1,39 @@
+# Coldsteel Heart: "This artifact enters tapped. As this artifact enters, choose a color. {T}: Add one mana of the chosen color"
+# (CR 614.1c-d, 614.12a, 605.1a, 106.5). Bot1 casts it on turn 3 with two Islands; the color is chosen as it resolves and kept
+# on the artifact, which enters tapped. On turn 5 it makes blue, the color chosen, and red is refused.
+
+[Bot1 Deck]
+Coldsteel Heart
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coldsteel Heart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Coldsteel Heart.Tapped = true
+? Bot1.Battlefield.Coldsteel Heart.ChosenColor = Blue
+? Bot1.Battlefield.Coldsteel Heart.Types = Artifact
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Coldsteel Heart.Activate(Color: Red)
+Bot1.Battlefield.Coldsteel Heart.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Coldsteel Heart.ChosenColor = Blue
+Bot1.Battlefield.Coldsteel Heart.Tapped = true
