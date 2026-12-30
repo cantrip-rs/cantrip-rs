@@ -1,0 +1,6 @@
+{
+  "name": "Widespread Panic",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a spell or ability causes its controller to shuffle their library, that player puts a card from their hand on top of their library."
+}

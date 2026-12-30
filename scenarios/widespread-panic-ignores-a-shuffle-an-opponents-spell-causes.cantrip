@@ -1,0 +1,45 @@
+# Widespread Panic: Bot1's Path to Exile has Bot2, not its controller, shuffle: no trigger. On turn 3 Bot1's Demonic Tutor finds the one card in its hand, which goes back on top.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Widespread Panic
+Path to Exile
+Demonic Tutor
+Memnite
+Island
+Sol Ring
+Island x16
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Widespread Panic.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Path to Exile.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot2.Accept
+Bot2.Search(Island)
+? Bot2.Battlefield = Island
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Demonic Tutor.Cast(Ability: Without paying)
+Bot1.Search(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 17
