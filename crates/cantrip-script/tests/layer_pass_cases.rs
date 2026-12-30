@@ -660,6 +660,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the enchantments its controller controls, and the synthetic boards hold none; its scenario shows none, one and two Alms counted for the creature the Helm is on, and an opponent's Alms not counted",
     ),
     (
+        "Callaphe, Beloved of the Sea (Spells your opponents cast",
+        "the ability it gives is only a mark that its cost change looks for, so its own effect writes nothing on any object; its scenarios show the {1} more for each permanent with it that an opponent's spell targets, and none once the permanent has lost it",
+    ),
+    (
         "Commander's Plate",
         "its protection effect reads its controller's commanders' color identity, and no synthetic object is a commander; its scenarios show the colors outside a white commander's identity and two partners', and none with no commander",
     ),
