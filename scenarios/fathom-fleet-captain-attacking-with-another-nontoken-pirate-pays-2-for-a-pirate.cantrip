@@ -1,0 +1,62 @@
+# Fathom Fleet Captain ({1}{B}): Bot1 controls Siren Stormtamer, another nontoken Pirate, so as the Captain attacks it may pay {2}: it does on turn 3 and gets a 2/2 black Pirate
+# with menace; on turn 5 it doesn't pay. On turn 7, with the Stormtamer dead, the token is the only other Pirate and nothing triggers.
+
+[Bot1 Deck]
+Gleemox x3
+Fathom Fleet Captain
+Siren Stormtamer
+Shock
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Fathom Fleet Captain.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fathom Fleet Captain.Keywords = Menace
+? Bot1.Mana =
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fathom Fleet Captain > Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Fathom Fleet Captain > Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana = {R}{R}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Siren Stormtamer)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Fathom Fleet Captain > Bot2)
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Pirate Token.Power = 2
+Bot1.Battlefield.Pirate Token.Toughness = 2
+Bot1.Battlefield.Pirate Token.Colors = Black
+Bot1.Battlefield.Pirate Token.Keywords = Menace
+Bot1.Battlefield.Pirate Token.Subtypes = Pirate
+Bot1.Battlefield.Pirate Token#2 = (absent)

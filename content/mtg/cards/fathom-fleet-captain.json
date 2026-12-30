@@ -1,0 +1,11 @@
+{
+  "name": "Fathom Fleet Captain",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Menace\nWhenever this creature attacks, if you control another nontoken Pirate, you may pay {2}. If you do, create a 2/2 black Pirate creature token with menace.",
+  "keywords": [
+    "Menace"
+  ]
+}
