@@ -1,0 +1,31 @@
+# Goblin Soothsayer's ability has {T} in its cost. Cast on turn 3, it is summoning sick, so the first activation is refused (even with a
+# Mountain free to pay {R}). Once that is refused, the Soothsayer stays on the battlefield as a 1/1.
+
+[Bot1 Deck]
+Mountain
+Goblin Soothsayer
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Goblin Soothsayer.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Goblin Soothsayer.Activate(Cost: short)
+? Bot1.Battlefield.Goblin Soothsayer.Power = 1
+
+[Expect]
+Bot1.Battlefield.Goblin Soothsayer.Power = 1

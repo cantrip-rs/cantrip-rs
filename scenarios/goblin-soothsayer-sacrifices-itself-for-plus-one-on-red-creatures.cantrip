@@ -1,0 +1,68 @@
+# Goblin Soothsayer ({R}, {T}, sacrifice a Goblin) is cast on turn 1. On turn 5 it sacrifices itself (it is a Goblin) for {R}: every red creature
+# gets +1/+1, so Bot1's Pack Mastiff and Bot2's Pack Mastiff are 3/3, while colourless Memnite stays 1/1. All are back on turn 6.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Goblin Soothsayer
+Pack Mastiff
+Memnite
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Pack Mastiff
+Mountain
+Mountain
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Goblin Soothsayer.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Pack Mastiff.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Pack Mastiff.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Goblin Soothsayer.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Goblin Soothsayer = (absent)
+? Bot1.Battlefield.Pack Mastiff.Power = 3
+? Bot2.Battlefield.Pack Mastiff.Power = 3
+? Bot2.Battlefield.Pack Mastiff.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Pack Mastiff.Power = 2
+? Bot2.Battlefield.Pack Mastiff.Power = 2
+
+[Expect]
+Bot1.Battlefield.Pack Mastiff.Power = 2
+Bot2.Battlefield.Pack Mastiff.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
