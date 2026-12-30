@@ -1,0 +1,40 @@
+# Bot2 gains hexproof from blue with Veil of Summer in response, so Intuition's only target is illegal and it does not resolve
+# (CR 608.2b): no search, no shuffle.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Intuition
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Veil of Summer
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Intuition.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Veil of Summer.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Intuition
+Bot1.Searches = 0
+Bot1.Shuffles = 0

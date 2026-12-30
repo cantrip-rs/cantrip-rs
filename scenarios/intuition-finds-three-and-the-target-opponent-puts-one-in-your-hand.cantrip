@@ -1,0 +1,45 @@
+# Intuition, {2}{U}: "Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your
+# hand and the rest into your graveyard. Then shuffle." (CR 701.23, 701.20, 115.1.) You can't target yourself. The search states no
+# quality, so three cards must be found (CR 701.23d): finding two is refused. Bot2 chooses Shock: it goes to Bot1's hand, the other
+# two and Intuition to Bot1's graveyard. The library is shuffled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Intuition
+Island x3
+Lightning Bolt
+Shock
+Memnite
+Divination
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Intuition.Cast(Bot1)
+Bot1.Hand.Intuition.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Lightning Bolt; Shock)
+Bot1.Search(Lightning Bolt; Shock; Memnite)
+? Bot1.Revealed = Lightning Bolt; Memnite; Shock
+Bot2.Choose(Bot1.Library.Shock)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Shock
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 1
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot2.Graveyard.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Intuition",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle."
+}

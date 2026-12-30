@@ -1,0 +1,37 @@
+# Intuition with a library of two cards: both must be found (CR 701.23d), Bot2 chooses one of them for Bot1's hand and the other
+# goes to the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Intuition
+Island x3
+Shock
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Intuition.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search()
+Bot1.Search(Shock; Memnite)
+Bot2.Choose(Bot1.Library.Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Memnite
+Bot1.Graveyard = Intuition; Shock
+Bot1.Library.Count = 0
+Bot1.Shuffles = 1
