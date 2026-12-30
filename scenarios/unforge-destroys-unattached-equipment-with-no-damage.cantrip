@@ -1,0 +1,33 @@
+# Unforge destroys an Equipment that is attached to nothing, so no creature takes damage and Bot1's Ornithopter survives (Oracle text, 701.8a).
+[Bot1 Deck]
+Unforge
+Bonesplitter
+Ornithopter
+Mountain
+Forest
+Swamp
+Swamp x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Unforge.Cast(Bot1.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Ornithopter.Power = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Unforge",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target Equipment. If that Equipment was attached to a creature, Unforge deals 2 damage to that creature."
+}
