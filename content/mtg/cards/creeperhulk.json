@@ -1,0 +1,11 @@
+{
+  "name": "Creeperhulk",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Plant Elemental",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\n{1}{G}: Until end of turn, target creature you control has base power and toughness 5/5 and gains trample.",
+  "keywords": [
+    "Trample"
+  ]
+}
