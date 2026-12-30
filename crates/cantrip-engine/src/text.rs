@@ -417,6 +417,8 @@ mod tests {
             "Changeling Berserker | Champion a creature | rules text",
             "Changeling Hero | Champion a creature | rules text",
             "Changeling Titan | Champion a creature | rules text",
+            "Citadel Siege | Dragons | label",
+            "Citadel Siege | \u{2022} Dragons | label",
             "Cloud's Limit Break | {0} | rules text",
             "Cloud's Limit Break | {1} | rules text",
             "Cloud's Limit Break | {3}{W} | rules text",

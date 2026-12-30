@@ -1,0 +1,63 @@
+# Citadel Siege, Khans: "At the beginning of combat on your turn, put two +1/+1 counters on target creature you control." Cast for {2}{W}{W} on turn 1, it
+# makes Memnite 3/3 in that turn's combat. On Bot2's turn nothing triggers. On turn 3 Bot2's Grizzly Bears is no target; the Ornithopter gets the two.
+
+[Bot1 Deck]
+Gleemox x4
+Citadel Siege
+Memnite
+Ornithopter
+Plains x15
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Citadel Siege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Khans)
+? Bot1.Mana =
+? Bot1.Battlefield.Citadel Siege.ChosenOption = Khans
+[T1 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
