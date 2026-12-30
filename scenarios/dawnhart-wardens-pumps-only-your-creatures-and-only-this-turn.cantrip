@@ -1,0 +1,55 @@
+# Dawnhart Wardens: "creatures you control get +1/+0 until end of turn." On turn 3 Bot1's Memnite, Grizzly Bears and
+# Wardens have 2, 3 and 4 power after combat begins and Bot2's Memnite keeps 1; on turn 4 the pump is gone (CR 514.2)
+# and Bot2's combat, not one "on your turn", brings no new one.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Memnite
+Grizzly Bears
+Dawnhart Wardens
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dawnhart Wardens.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Dawnhart Wardens.Power = 4
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Dawnhart Wardens.Power = 3

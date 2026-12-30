@@ -1,0 +1,38 @@
+# Dawnhart Wardens (3/3 vigilance, {1}{G}{W}): the beginning-of-combat pump needs coven (CR 207.2c, "if you control
+# three or more creatures with different powers"). Bot1 has only the Wardens, so at the beginning of combat nothing is
+# pumped: it stays a 3/3 in the second main phase.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Dawnhart Wardens
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dawnhart Wardens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Dawnhart Wardens.Power = 3
+Bot1.Battlefield.Dawnhart Wardens.Keywords = Vigilance
