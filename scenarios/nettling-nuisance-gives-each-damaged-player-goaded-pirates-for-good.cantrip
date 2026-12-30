@@ -1,0 +1,92 @@
+# Three players, Bot2 with Doubling Season. Bot1's Faeries damage Bot2 (two of them) and Bot3 (the Nuisance itself, beside a Memnite):
+# Bot2 makes one trigger's Pirate, doubled to two, Bot3 one. The Pirates can't block and are goaded by Bot1 for the rest of
+# the game: they can't attack Bot1, not even turns later. The Memnite, no Faerie, hitting Bot3 alone makes no Pirate.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Gleemox
+Nettling Nuisance
+Faerie Miscreant
+Faerie Miscreant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Doubling Season
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nettling Nuisance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faerie Miscreant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Faerie Miscreant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Doubling Season.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Faerie Miscreant#1 > Bot2; Faerie Miscreant#2 > Bot2; Nettling Nuisance > Bot3; Memnite > Bot3)
+[T4 Bot1.Main2]
+? Bot2.Life = 18
+? Bot3.Life = 16
+? Bot2.Battlefield = Doubling Season; Mox Emerald; Mox Jet; Pirate Token; Pirate Token
+? Bot3.Battlefield = Pirate Token
+? Bot2.Battlefield.Pirate Token#1.Keywords = CantBlock
+? Bot2.Battlefield.Pirate Token#1.Power = 4
+? Bot2.Battlefield.Pirate Token#1.Toughness = 2
+? Bot2.Battlefield.Pirate Token#1.Colors = Red
+? Bot1.Battlefield.Nettling Nuisance.Keywords = Flying
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack(Pirate Token#1 > Bot1)
+Bot2.Attack(Pirate Token#1 > Bot3; Pirate Token#2 > Bot3)
+[T6 Bot3.DeclareAttackers]
+! Bot3.Attack(Pirate Token > Bot1)
+Bot3.Attack(Pirate Token > Bot2)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot3)
+[T7 Bot1.Main2]
+? Bot3.Life = 7
+? Bot3.Battlefield = Pirate Token
+[T8 Bot2.DeclareAttackers]
+! Bot2.Attack(Pirate Token#1 > Bot1)
+
+[Expect]
+Bot1.Life = 20

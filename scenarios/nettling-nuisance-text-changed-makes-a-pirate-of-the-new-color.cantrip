@@ -1,0 +1,34 @@
+# Sleight of Mind makes Nuisance's "red" read "green" (CR 612.4): the Pirate it gives Bot2 is green.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Nettling Nuisance
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nettling Nuisance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Nettling Nuisance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nettling Nuisance > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Pirate Token.Colors = Green
+Bot2.Life = 17
