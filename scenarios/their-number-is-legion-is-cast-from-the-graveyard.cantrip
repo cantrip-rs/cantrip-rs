@@ -1,0 +1,36 @@
+# Entomb puts it into the graveyard, from which Bot1 may cast it with X = 1 for its mana cost.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus x2
+Entomb
+Island
+Island
+Island
+Their Number Is Legion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Their Number Is Legion)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Their Number Is Legion.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Necron Warrior Token.Tapped = true
+Bot1.Battlefield.Necron Warrior Token#2 = (absent)
+Bot1.Life = 22
+Exile = Their Number Is Legion
