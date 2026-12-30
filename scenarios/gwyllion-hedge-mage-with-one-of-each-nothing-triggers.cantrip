@@ -1,0 +1,34 @@
+# Gwyllion Hedge-Mage: with one Plains and one Swamp under your control neither intervening "if" is true as it enters, so
+# nothing triggers (CR 603.4). Bot2's two Plains and two Swamps don't count.
+
+[Bot1 Deck]
+Scrubland
+Memnite
+Black Lotus
+Gwyllion Hedge-Mage
+Island x20
+
+[Bot2 Deck]
+Scrubland x2
+Island x20
+
+[Actions]
+Bot1.Hand.Scrubland.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Scrubland.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Scrubland.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gwyllion Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gwyllion Hedge-Mage.Power = 2
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Memnite.Counters.MinusOneMinusOne = (absent)
