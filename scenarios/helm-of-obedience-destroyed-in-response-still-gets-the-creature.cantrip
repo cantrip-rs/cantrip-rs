@@ -1,0 +1,45 @@
+# Helm of Obedience destroyed in response to its own ability: it can't be sacrificed, and the creature card is put onto the
+# battlefield all the same (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Helm of Obedience
+Mox Ruby
+Shatter
+Mox Jet
+Mox Pearl
+Island x13
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Helm of Obedience.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Helm of Obedience.Activate(Bot2; X: 1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Helm of Obedience)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Shatter; Helm of Obedience; Black Lotus
+Bot2.Library.Count = 12
