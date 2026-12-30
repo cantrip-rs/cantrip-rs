@@ -1,0 +1,60 @@
+# On Serra's Wings ({3}{W} Legendary Enchantment - Aura; "Enchant creature. Enchanted creature is legendary, gets +1/+1, and has flying,
+# vigilance, and lifelink."). Turn 1 Bot1 casts four Moxen, taps Mox Emerald and Mox Jet to cast Grizzly Bears (2/2). Turn 3 Bot1 taps all
+# four Moxen (Mox Pearl gives the {W}) and casts the Aura on Grizzly Bears: a legendary 3/3 with flying, vigilance and lifelink. A refusal
+# first: the Aura cannot enchant Mox Pearl (not a creature). Then the 3/3 attacks Bot2 unblocked: 3 damage, and Bot1 gains 3 life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Grizzly Bears
+On Serra's Wings
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.On Serra's Wings.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.On Serra's Wings.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Supertypes = Legendary
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying; Lifelink; Vigilance
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Grizzly Bears.Supertypes = Legendary
+Bot1.Battlefield.Grizzly Bears.Keywords = Flying; Lifelink; Vigilance
