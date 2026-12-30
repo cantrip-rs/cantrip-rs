@@ -1,0 +1,11 @@
+{
+  "name": "Vrestin, Menoptra Leader",
+  "manaCost": "{X}{G}{G}{W}",
+  "type": "Legendary Creature — Alien Insect Scout",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flying\nVrestin enters with X +1/+1 counters on it.\nWhen Vrestin enters, create X 1/1 green and white Alien Insect creature tokens with flying.\nWhenever you attack with one or more Insects, put a +1/+1 counter on each of them.",
+  "keywords": [
+    "Flying"
+  ]
+}

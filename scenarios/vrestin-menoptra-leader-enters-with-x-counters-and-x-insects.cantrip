@@ -1,0 +1,45 @@
+# Vrestin, Menoptra Leader cast with X = 2 (CR 107.3m): it enters with two +1/+1 counters as a 2/2 and makes two 1/1 green and white Alien Insects
+# with flying. On turn 3 Vrestin and one of them attack with Memnite: one trigger puts a counter on each attacking Insect and on
+# nothing else (CR 603.2c).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Memnite
+Vrestin, Menoptra Leader
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Vrestin, Menoptra Leader.Cast(X: 2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Vrestin, Menoptra Leader.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Vrestin, Menoptra Leader.Power = 2
+? Bot1.Battlefield.Vrestin, Menoptra Leader.Keywords = Flying
+? Bot1.Battlefield.Alien Insect Token#1.Power = 1
+? Bot1.Battlefield.Alien Insect Token#1.Toughness = 1
+? Bot1.Battlefield.Alien Insect Token#1.Colors = Green; White
+? Bot1.Battlefield.Alien Insect Token#1.Keywords = Flying
+? Bot1.Battlefield.Alien Insect Token#1.Subtypes = Alien; Insect
+? Bot1.Battlefield.Count = 6
+[T3 Bot1.Main1]
+Bot1.Attack(Vrestin, Menoptra Leader > Bot2; Alien Insect Token#1 > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Vrestin, Menoptra Leader.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Alien Insect Token#1.Power = 2
+Bot1.Battlefield.Alien Insect Token#2.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
