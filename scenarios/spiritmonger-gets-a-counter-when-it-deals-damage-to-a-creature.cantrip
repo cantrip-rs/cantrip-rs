@@ -1,0 +1,68 @@
+# Spiritmonger: "Whenever this creature deals damage to a creature, put a +1/+1 counter on this creature" (CR 120.3, 603.2). It is
+# cast on turn 3 with all five mana, attacks on turn 5, and is blocked by Bot2's Grizzly Bears: 6 damage to the Bears puts one
+# counter on Spiritmonger, which becomes 7/7.
+
+[Bot1 Deck]
+Forest
+Swamp
+Forest
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Spiritmonger
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spiritmonger.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Spiritmonger)
+Bot2.Block(Grizzly Bears > Spiritmonger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Spiritmonger.Power = 7
+Bot1.Battlefield.Spiritmonger.Toughness = 7

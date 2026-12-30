@@ -1,0 +1,75 @@
+# Spiritmonger's "{B}: Regenerate this creature" (CR 701.19a): Bot2 bolts it twice on turn 6, for 6 damage in all. Bot1 kept its
+# Swamp untapped from turn 5, pays {B} while the second Bolt is on the stack, and Spiritmonger is tapped with no damage instead of dying.
+
+[Bot1 Deck]
+Forest
+Swamp
+Forest
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Spiritmonger
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Spiritmonger.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spiritmonger)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spiritmonger)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Spiritmonger.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spiritmonger.Tapped = true
+Bot1.Battlefield.Spiritmonger.Damage = 0
+Bot1.Battlefield.Spiritmonger.Power = 6

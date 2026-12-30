@@ -1,0 +1,28 @@
+# Spiritmonger's trigger is for damage to a creature: unblocked, it deals 6 to Bot2 and gets no counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Spiritmonger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spiritmonger.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spiritmonger > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Bot1.Battlefield.Spiritmonger.Power = 6
