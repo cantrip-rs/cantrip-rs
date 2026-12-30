@@ -1,0 +1,52 @@
+# An-Zerrin Ruins on turn 1 with Zombie chosen. Bot2's Memnite is a Construct, not a Zombie, so it untaps in Bot2's untap step on turn 6
+# after attacking on turn 4 (CR 502.3). The untap ban does not apply.
+
+[Bot1 Deck]
+An-Zerrin Ruins
+Black Lotus
+Mox Ruby
+Mountain
+Island x21
+
+[Bot2 Deck]
+Memnite
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.An-Zerrin Ruins.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Life = 19

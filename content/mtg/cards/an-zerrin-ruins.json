@@ -1,0 +1,6 @@
+{
+  "name": "An-Zerrin Ruins",
+  "manaCost": "{2}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a creature type.\nCreatures of the chosen type don't untap during their controllers' untap steps."
+}
