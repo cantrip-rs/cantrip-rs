@@ -1,0 +1,6 @@
+{
+  "name": "Righteous Authority",
+  "manaCost": "{3}{W}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +1/+1 for each card in its controller's hand.\nAt the beginning of the draw step of enchanted creature's controller, that player draws an additional card."
+}
