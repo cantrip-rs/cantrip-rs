@@ -1,0 +1,54 @@
+# Lethal Protection destroys Bot2's Ornithopter and returns Bot1's Llanowar Elves from its graveyard to Bot1's hand (Oracle text, CR 603.1, 608.2b).
+[Bot1 Deck]
+Lethal Protection
+Vendetta
+Llanowar Elves
+Mox Jet
+Forest
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vendetta.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lethal Protection.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard.Count = 2
+Bot1.Life = 19
