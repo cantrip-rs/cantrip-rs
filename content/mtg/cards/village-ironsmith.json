@@ -1,0 +1,24 @@
+{
+  "name": "Village Ironsmith",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Werewolf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "First strike\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "keywords": [
+    "FirstStrike"
+  ],
+  "backFace": {
+    "name": "Ironfang",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 3,
+    "toughness": 1,
+    "oracleText": "First strike\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "keywords": [
+      "FirstStrike"
+    ]
+  }
+}

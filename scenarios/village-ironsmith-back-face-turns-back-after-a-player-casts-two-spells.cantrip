@@ -1,0 +1,46 @@
+# "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature" (CR 603.4):
+# Ironfang, transformed on turn 3, casts two spells on turn 3 itself, so the upkeep of turn 4 turns it back into Village Ironsmith (1/1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Village Ironsmith
+Sol Ring
+Sol Ring
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Village Ironsmith.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Village Ironsmith.Power = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ironfang.Power = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Village Ironsmith.Power = 1
+Bot1.Battlefield.Village Ironsmith.Toughness = 1
+Bot1.Battlefield.Ironfang = (absent)
