@@ -1,0 +1,67 @@
+# Convulsing Licid: "{R}, {T}: ... becomes an Aura enchantment with enchant creature. Attach it to target creature.
+# You may pay {R} to end this effect." and "Enchanted creature can't block." {W} pays for neither. On turn 3 Bot2's
+# Memnite can't block Bot1's Phyrexian Walker and its Ornithopter can. On turn 5 the effect is ended and the Licid
+# attacks: Memnite blocks it and dies (CR 116.2c, 704.5p).
+
+[Bot1 Deck]
+Black Lotus
+Convulsing Licid
+Mox Pearl
+Mountain
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Convulsing Licid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Convulsing Licid.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Convulsing Licid.Activate(Bot1.Battlefield.Mountain)
+Bot1.Battlefield.Convulsing Licid.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Convulsing Licid.Types = Enchantment
+? Bot1.Battlefield.Convulsing Licid.Subtypes = Aura
+? Bot1.Battlefield.Convulsing Licid.AttachedTo = Memnite
+! Bot1.Convulsing Licid.Activate(Mana: short)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+! Bot2.Block(Memnite > Phyrexian Walker)
+Bot2.Block(Ornithopter > Phyrexian Walker)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Convulsing Licid.Activate
+? Bot1.Mana = {W}
+? Stack.Count = 0
+? Bot1.Battlefield.Convulsing Licid.Types = Creature
+? Bot1.Battlefield.Convulsing Licid.Subtypes = Licid
+? Bot1.Battlefield.Convulsing Licid.AttachedTo = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Convulsing Licid > Bot2)
+Bot2.Block(Memnite > Convulsing Licid)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Convulsing Licid.Types = Creature
