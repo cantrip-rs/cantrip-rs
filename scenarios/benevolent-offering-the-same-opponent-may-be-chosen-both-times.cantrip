@@ -1,0 +1,32 @@
+# Three players: Bot3 is chosen twice (the ruling) and gains 6 life for the three Spirits it was just given; Bot2 gets
+# nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Benevolent Offering
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benevolent Offering.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.ChoosePlayer(Bot3)
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 20
+Bot3.Life = 26
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield.Count = 3
