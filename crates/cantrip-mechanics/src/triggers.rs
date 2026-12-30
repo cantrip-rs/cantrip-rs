@@ -3032,6 +3032,20 @@ pub fn a_player_casts_a_spell_of_color<const COLOR: u8>(q: &dyn Query, me: &Aske
     }
 }
 
+/// "Whenever a player casts a spell of the chosen color" (CR 603.2, 601.2i, 607.2d): a spell any player casts, judged on the spell as
+/// it stands on the stack once cast. The subject is the player who cast it ("that player", Curse of Wizardry). Jeweled Torque prints
+/// it too.
+pub fn a_player_casts_a_spell_of_chosen_color(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. }
+            if q.state().chosen_color(q.linked_to(me)).is_some_and(|color| q.chars(*spell).colors.has(color)) =>
+        {
+            Fired::about(Target::Player(*player))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever you cast a [color] spell" (CR 603.2, 601.2i): a spell its controller casts, judged on the spell as it stands on the
 /// stack once cast. `COLOR` is a `Color` as `u8`, a word of this permanent's own text (CR 612.2). Hydro-Man, Fluid Felon (blue)
 /// and Mountain Titan (black) print it.
