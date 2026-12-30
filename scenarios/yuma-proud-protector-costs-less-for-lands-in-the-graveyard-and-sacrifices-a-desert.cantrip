@@ -1,0 +1,57 @@
+# Yuma, Proud Protector: "This spell costs {1} less to cast for each land card in your graveyard." Tome Scour puts four
+# Mountains and Memnite there, so Yuma costs {1}{R}{G}{W} (CR 601.2f): four mana pay for it and three don't. "Whenever Yuma
+# enters or attacks, you may sacrifice a land. If you do, draw a card.": Bot1 sacrifices Desert, a card put into its graveyard,
+# so "Whenever a Desert card is put into your graveyard from anywhere, create a 4/2 green Plant Warrior creature token with
+# reach." makes one token.
+
+[Bot1 Deck]
+Mox Sapphire
+Tome Scour
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Yuma, Proud Protector
+Desert
+Mountain x4
+Memnite
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Yuma, Proud Protector.Cast(Mana: short)
+Bot1.Hand.Desert.Play
+Bot1.Battlefield.Desert.Activate(Ability: Add {C})
+Bot1.Hand.Yuma, Proud Protector.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Desert)
+? Bot1.Hand = Swamp
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Plant Warrior Token.Power = 4
+Bot1.Battlefield.Plant Warrior Token.Toughness = 2
+Bot1.Battlefield.Plant Warrior Token.Colors = Green
+Bot1.Battlefield.Plant Warrior Token.Keywords = Reach
+Bot1.Battlefield.Plant Warrior Token.Subtypes = Plant; Warrior
+Bot1.Battlefield.Plant Warrior Token#2 = (absent)
+Bot1.Graveyard.Count = 7

@@ -1,0 +1,49 @@
+# Yuma, Proud Protector: Bot2's Jokulhaups destroys Yuma and Bot1's Desert together. Yuma must be on the battlefield for its last
+# ability to trigger (the ruling), so the Desert card put into the graveyard with it makes no Plant Warrior (CR 603.6c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Desert
+Mox Pearl
+Yuma, Proud Protector
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Jokulhaups
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Desert.Play
+Bot1.Hand.Yuma, Proud Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Jokulhaups.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 0
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 0
