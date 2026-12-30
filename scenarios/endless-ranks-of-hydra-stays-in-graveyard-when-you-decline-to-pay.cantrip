@@ -1,0 +1,42 @@
+# Turn 1: Endless Ranks of HYDRA is cast and resolves into the graveyard. On turn 3 Bot1 casts Memnite as its commander from the command zone;
+# the commander entering triggers the graveyard card, which asks whether to pay {1}{B}. Bot1 declines, so the card must stay in the
+# graveyard and must not return to hand.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Endless Ranks of HYDRA
+Island x4
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Endless Ranks of HYDRA.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Command.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Endless Ranks of HYDRA; Black Lotus
+Bot1.Hand.Count = 4
