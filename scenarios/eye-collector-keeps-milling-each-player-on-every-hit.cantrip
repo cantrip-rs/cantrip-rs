@@ -1,0 +1,40 @@
+# Two hits: Eye Collector attacks on turn 3 and again on turn 5. Each hit mills one card from each player, the newest on top
+# (CR 603.2, 701.17a): Bot1 mills Mountain then Plains, Bot2 mills Forest then Plains, and Bot2 is at 18.
+
+[Bot1 Deck]
+Swamp x6
+Eye Collector
+Island
+Mountain
+Forest
+Plains
+Swamp x10
+
+[Bot2 Deck]
+Island x8
+Forest
+Island
+Plains
+Island x9
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Eye Collector.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Eye Collector > Bot2)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Eye Collector > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Plains; Mountain
+Bot2.Graveyard = Plains; Forest

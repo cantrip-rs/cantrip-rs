@@ -1,0 +1,11 @@
+{
+  "name": "Eye Collector",
+  "manaCost": "{B}",
+  "type": "Creature — Faerie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, each player mills a card. (Each player puts the top card of their library into their graveyard.)",
+  "keywords": [
+    "Flying"
+  ]
+}

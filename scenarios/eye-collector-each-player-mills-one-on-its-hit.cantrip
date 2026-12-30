@@ -1,0 +1,36 @@
+# "Whenever this creature deals combat damage to a player, each player mills a card": Eye Collector, cast on turn 1, attacks on
+# turn 3 and is unblocked. Its 1 combat damage takes Bot2 to 19, and both players mill one card together (CR 510.2, 603.2, 101.4):
+# Bot1 mills its ninth card, the Mountain, and Bot2 its ninth, the Forest (CR 701.17a).
+
+[Bot1 Deck]
+Swamp x6
+Eye Collector
+Island
+Mountain
+Forest
+Plains
+Swamp x10
+
+[Bot2 Deck]
+Island x8
+Forest
+Island
+Plains
+Island x9
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Eye Collector.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Eye Collector > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Mountain
+Bot2.Graveyard = Forest
