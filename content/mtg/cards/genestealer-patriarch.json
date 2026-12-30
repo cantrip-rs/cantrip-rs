@@ -1,0 +1,8 @@
+{
+  "name": "Genestealer Patriarch",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Tyranid",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Genestealer's Kiss — Whenever this creature attacks, put an infection counter on target creature defending player controls.\nChildren of the Cult — Whenever a creature with an infection counter on it dies, you create a token that's a copy of that creature, except it's a Tyranid in addition to its other types."
+}
