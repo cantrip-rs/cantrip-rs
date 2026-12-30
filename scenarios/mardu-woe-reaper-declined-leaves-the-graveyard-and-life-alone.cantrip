@@ -1,0 +1,42 @@
+# Mardu Woe-Reaper, {W}: the same Careful Study discard as the exile scenario, but Bot1 declines the "you may" as the trigger
+# resolves. Memnite stays in the graveyard and Bot1 gains no life.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Careful Study
+Memnite
+Ornithopter
+Mardu Woe-Reaper
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Hand.Mardu Woe-Reaper.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Mardu Woe-Reaper.Power = 2
