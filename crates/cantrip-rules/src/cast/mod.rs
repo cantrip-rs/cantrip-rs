@@ -693,7 +693,7 @@ pub(crate) fn cast(
             bent: bent_generic,
             takes: takes_a_permanent(&cost) || takes_a_permanent(&extra) || extra_parts.iter().any(|(_, c)| takes_a_permanent(c)),
         });
-        let announced = match crate::x_rules::choose(cx, &x_asker, x_rule, least, cap, paid.as_ref())? {
+        let announced = match crate::x_rules::choose(cx, &x_asker, x_rule, least, cap)? {
             Some(n) => n,
             None => announce_x(cx, player, spell, base, kicker, paid.as_ref(), least, cap, false, less_each,
                 // How many "sacrifice any number" takes is captioned by the reduction it buys (`advice::sacrifices_for_reduction`).

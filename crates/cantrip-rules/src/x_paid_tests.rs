@@ -1,8 +1,7 @@
 //! The X a spell is announced with (CR 601.2b) judged by everything that may pay for that spell, as the offer of the cast and
 //! its payment are, over test cards: the mana the permission it is cast by lets be spent (CR 609.4b, `XCost::any`), what pays
 //! instead of mana (convoke, delve, assist, a waterbend cost's taps) and mana limited by the spell's mana value, in the most X
-//! said to be payable (`most_affordable_x`) and in an X its text defines (CR 107.3c, `x_rules::choose`), which is taken back
-//! where it could not be paid.
+//! said to be payable (`most_affordable_x`) and in the payment of an X its text defines (CR 107.3c, `x_rules::choose`).
 
 use crate::advice::{most_affordable_x, Advice};
 use crate::{Game, Setup};

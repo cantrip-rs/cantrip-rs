@@ -1,7 +1,6 @@
 //! Printed X definitions and limits (CR 107.3, 601.2b). Ordinary X retains its existing announcement path.
 use crate::{Cx, R, Stop};
 use cantrip_api::*;
-use cantrip_state::XCost;
 
 pub(crate) enum Values {
     Range(std::ops::RangeInclusive<u32>),
@@ -55,35 +54,21 @@ pub(crate) fn defines(rule: Option<XRule>) -> bool {
     matches!(rule, Some(XRule::OfPlayer { .. }))
 }
 /// A text-defined X is not a freely announced number. A player's count is read once as the spell is cast.
-/// The choice of player is not a target, and uses the existing typed player-choice protocol.
+/// The choice of player is not a target, and uses the existing typed player-choice protocol. Every player the text allows is
+/// offered, whatever X is theirs: whether it can be paid is found by the payment (CR 601.2h), which may be given up.
 pub(crate) fn choose(
     cx: &mut Cx,
     asker: &Asker,
     rule: Option<XRule>,
     minimum: u32,
     cap: u32,
-    paid: Option<&XCost>,
 ) -> R<Option<u32>> {
     match rule {
         Some(XRule::OfPlayer { players, value }) => {
             let candidates: Vec<_> = cx
                 .s()
                 .apnap()
-                .filter(|&p| players(cx, asker, p))
-                .filter(|&p| {
-                    let n = value(cx, asker, p);
-                    n >= minimum
-                        && n <= cap
-                        && paid.is_none_or(|paid| {
-                            crate::cast::payable::defined_x_payable(
-                                cx,
-                                asker.controller,
-                                asker.source,
-                                paid,
-                                n,
-                            )
-                        })
-                })
+                .filter(|&p| players(cx, asker, p) && (minimum..=cap).contains(&value(cx, asker, p)))
                 .collect();
             let player = match candidates.as_slice() {
                 [] => return Err(Stop::Cancel),

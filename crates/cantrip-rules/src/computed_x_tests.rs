@@ -208,7 +208,7 @@ fn choosing_an_opponent_defines_x_from_that_graveyard_as_cast() {
     assert_eq!(g.state.stack.last().unwrap().x, 3, "as cast is frozen");
 }
 #[test]
-fn a_player_choice_with_an_unpayable_defined_value_is_not_offered() {
+fn a_player_whose_value_looks_unpayable_may_be_chosen_all_the_same() {
     let mut g = board();
     let s = put(&mut g, &PLAYER, A, Zone::hand(A));
     put(&mut g, &FILL, B, Zone::graveyard(B));
@@ -217,6 +217,12 @@ fn a_player_choice_with_an_unpayable_defined_value_is_not_offered() {
     }
     pool(&mut g, 1);
     act(&mut g, s, 0, vec![]);
+    let r = next(&mut g);
+    let RequestKind::ChoosePlayer { candidates, .. } = &r.kind else {
+        panic!("{:?}", r.kind)
+    };
+    assert_eq!(candidates.len(), 2, "the payment decides, not the choice (CR 601.2h)");
+    answer(&mut g, Answer::Player(B));
     pay(&mut g);
     assert_eq!(g.state.stack.last().unwrap().x, 1);
 }

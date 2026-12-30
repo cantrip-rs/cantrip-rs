@@ -735,22 +735,18 @@ pub(crate) fn x_available(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XC
     a.for_activation(cx, player, source, instance, payment).unwrap_or(a)
 }
 
-/// Whether `player` could pay for the announcement `paid` with X announced as `n` (advice, CR 601.2g), by the steps the cast
-/// or activation takes once X is announced: the total `x_total` gives, the modes where they come after X, the targets - some
-/// legal announcement of them (CR 601.2c), as `some_announcement` finds it - and the cost they add
-/// (`CardDef::cost_of_targets`), the cost changes applied as they are then (CR 601.2f, `change_any`: each way the payer
-/// could announce a reduction's hybrid symbols), the life they add payable (CR 118.8, 119.4), the reduction announced
-/// before X, and the least the total may come to. Past `ANNOUNCEMENT_BUDGET` it answers no: never more X than can be paid.
-pub(crate) fn defined_x_payable(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XCost, n: u32) -> bool {
-    x_payable(cx, &x_available(cx, player, source, paid, n), player, source, paid, n)
-}
-
 /// The way the spell `spell` is being cast by (`StackItem::way`).
 pub(super) fn cast_by(cx: &Cx, spell: ObjectId) -> u8 {
     cx.s().stack.iter().rev().find(|i| i.kind == StackKind::Spell && i.object == spell).map_or(0, |i| i.way)
 }
 
-/// `defined_x_payable` by `a`, what there is to pay with.
+/// Whether `player` could pay for the announcement `paid` with X announced as `n` (advice, CR 601.2g), by the steps the cast
+/// or activation takes once X is announced: the total `x_total` gives, the modes where they come after X, the targets - some
+/// legal announcement of them (CR 601.2c), as `some_announcement` finds it - and the cost they add
+/// (`CardDef::cost_of_targets`), the cost changes applied as they are then (CR 601.2f, `change_any`: each way the payer
+/// could announce a reduction's hybrid symbols), the life they add payable (CR 118.8, 119.4), the reduction announced
+/// before X, and the least the total may come to. Past `ANNOUNCEMENT_BUDGET` it answers no: never more X than can be paid. `a` is
+/// what there is to pay with (`x_available`).
 pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &XCost, n: u32) -> bool {
     let (costed, by, spell, ability, asks) = match paid.costed {
         XCosted::Spell => (Costed::Spell(source), None, true, None, Asking::Spell),
