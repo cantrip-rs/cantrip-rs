@@ -1,0 +1,8 @@
+{
+  "name": "Akki Scrapchomper",
+  "manaCost": "{R}",
+  "type": "Creature — Phyrexian Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{R}, {T}, Sacrifice an artifact or land: Draw a card."
+}

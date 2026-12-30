@@ -1,0 +1,24 @@
+# Akki Scrapchomper: "{1}{R}, {T}, Sacrifice an artifact or land: Draw a card." On turn 1 Akki was cast this turn, so its {T} cost cannot be paid (summoning
+# sickness, CR 302.6). The ability is refused even with an artifact and mana available; no card is drawn (Library 13, Hand 4).
+
+[Bot1 Deck]
+Akki Scrapchomper
+Memnite
+Mountain x2
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akki Scrapchomper.Cast
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Akki Scrapchomper.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 13
