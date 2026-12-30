@@ -1,0 +1,43 @@
+# Three players: Bot2, chosen for Soldevi Sentry's shield, leaves the game before the shield is used. The Sentry still regenerates from Murder
+# (CR 701.19a), and nobody draws a card.
+
+[Bot1 Deck]
+Mox Jet
+Soldevi Sentry
+Mox Ruby
+Black Lotus
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soldevi Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Soldevi Sentry.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Concede
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Soldevi Sentry)
+Bot1.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Soldevi Sentry.Tapped = true
+Bot1.Hand.Count = 3
+Bot3.Hand.Count = 7
