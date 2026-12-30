@@ -1,0 +1,8 @@
+{
+  "name": "Emmara, Soul of the Accord",
+  "manaCost": "{G}{W}",
+  "type": "Legendary Creature — Elf Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever Emmara becomes tapped, create a 1/1 white Soldier creature token with lifelink."
+}
