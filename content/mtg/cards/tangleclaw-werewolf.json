@@ -1,0 +1,18 @@
+{
+  "name": "Tangleclaw Werewolf",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Werewolf Horror",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "This creature can block an additional creature each combat.\n{6}{G}: Transform this creature.",
+  "backFace": {
+    "name": "Fibrous Entangler",
+    "type": "Creature — Eldrazi Werewolf",
+    "power": 4,
+    "toughness": 6,
+    "oracleText": "Vigilance\nThis creature must be blocked if able.\nThis creature can block an additional creature each combat.",
+    "keywords": [
+      "Vigilance"
+    ]
+  }
+}

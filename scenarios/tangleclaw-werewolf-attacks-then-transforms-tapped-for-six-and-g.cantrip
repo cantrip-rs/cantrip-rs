@@ -1,0 +1,53 @@
+# "{6}{G}: Transform this creature" (CR 701.27, no tap in the cost). Tangleclaw Werewolf is cast on turn 1 as in the sibling
+# scenario, then attacks on turn 3 and is tapped when Bot1 pays {6}{G} from seven mana (two Forests and five Moxen) in the second
+# main phase.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Tangleclaw Werewolf
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tangleclaw Werewolf.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tangleclaw Werewolf > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Tangleclaw Werewolf.Tapped = true
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tangleclaw Werewolf.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Fibrous Entangler.Power = 4
+Bot1.Battlefield.Fibrous Entangler.Toughness = 6
+Bot1.Battlefield.Fibrous Entangler.Keywords = Vigilance
+Bot1.Battlefield.Tangleclaw Werewolf = (absent)

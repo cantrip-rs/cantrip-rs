@@ -1,0 +1,66 @@
+# Fibrous Entangler's "This creature must be blocked if able" (CR 509.1c), printed on the back face. Turn 1 Bot1 casts the
+# Werewolf; turn 3 Bot1 pays {6}{G} from seven mana (two Forests and five Moxen) and it becomes Fibrous Entangler (4/6,
+# vigilance). It attacks Bot2 while Bot2's Memnite (1/1, untapped since turn 2) can block: declaring no blockers is refused, so
+# the Memnite must block it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Tangleclaw Werewolf
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tangleclaw Werewolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tangleclaw Werewolf.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fibrous Entangler > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Count: 0)
+Bot2.Block(Memnite > Fibrous Entangler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Fibrous Entangler.Power = 4
+Bot1.Battlefield.Fibrous Entangler.Toughness = 6
+Bot1.Battlefield.Tangleclaw Werewolf = (absent)
