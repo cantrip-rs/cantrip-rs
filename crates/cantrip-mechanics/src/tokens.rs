@@ -2047,6 +2047,22 @@ pub static ANGEL_WARRIOR: CardDef = CardDef {
     ..token!(Angel Warrior)
 };
 
+/// The 2/2 black Horror enchantment creature token (CR 111.4). Defiled Crypt and Phenomenon Investigators make it.
+pub static HORROR_ENCHANTMENT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Horror)
+};
+
+/// "Create a 2/2 black Horror enchantment creature token" (CR 701.7a, 111.2): one `HORROR_ENCHANTMENT` under `item`'s controller.
+/// Defiled Crypt and Phenomenon Investigators print it.
+pub fn create_a_horror_enchantment(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &HORROR_ENCHANTMENT, 1)?;
+    Ok(())
+}
+
 /// The 3/2 colorless Eldrazi Horror creature token (CR 111.4). Wharf Infiltrator and Hanweir, the Writhing Township make it.
 pub static ELDRAZI_HORROR: CardDef = CardDef {
     colors: Some(ColorSet::NONE),
