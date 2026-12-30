@@ -1,0 +1,48 @@
+# A merged permanent has every ability of each card that represents it (CR 702.140e): Dreamtail Heron, an Elemental Bird mutated over Bot2's
+# Galedrifter, has the Galedrifter's disturb. Thraben Exorcism exiles it, and both cards with it.
+
+[Bot1 Deck]
+Gleemox x2
+Thraben Exorcism
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Galedrifter
+Dreamtail Heron
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Galedrifter.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Dreamtail Heron.Cast(Bot2.Battlefield.Galedrifter; Ability: Mutate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Dreamtail Heron.Subtypes = Bird; Elemental
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Thraben Exorcism.Cast(Bot2.Battlefield.Dreamtail Heron)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Dreamtail Heron; Galedrifter

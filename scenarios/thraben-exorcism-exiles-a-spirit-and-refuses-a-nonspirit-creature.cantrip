@@ -1,0 +1,49 @@
+# Bot2 has Hana Kami (a Spirit) and Savannah Lions (not a Spirit) on the battlefield. Thraben Exorcism is refused against the Lions and against a Forest, then exiles Hana Kami.
+
+[Bot1 Deck]
+Thraben Exorcism
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Hana Kami
+Savannah Lions
+Forest
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hana Kami.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Thraben Exorcism.Cast(Bot2.Battlefield.Savannah Lions)
+! Bot1.Hand.Thraben Exorcism.Cast(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Exorcism.Cast(Bot2.Battlefield.Hana Kami)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Hana Kami
+Exile.Count = 1
+Bot1.Graveyard = Thraben Exorcism
+Bot2.Battlefield = Forest; Plains; Savannah Lions
