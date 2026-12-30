@@ -1,0 +1,45 @@
+# Artificial Evolution changes Plant to Construct in Kirri's text (CR 612.2): Memnite, a Construct, gets +2/+0, Wall of Vines, a Plant, nothing any more.
+
+[Bot1 Deck]
+Gleemox x5
+Kirri, Talented Sprout
+Memnite
+Artificial Evolution
+Wall of Vines
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Kirri, Talented Sprout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Wall of Vines.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Vines.Power = 2
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kirri, Talented Sprout)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plant)
+Bot1.Modes(Construct)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Wall of Vines.Power = 0
