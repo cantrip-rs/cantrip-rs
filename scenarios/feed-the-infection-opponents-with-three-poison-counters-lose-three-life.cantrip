@@ -1,0 +1,49 @@
+# Three players: Bot1 draws three cards and loses 3 life; Bot2, dealt combat damage by an infect creature, has three
+# poison counters and loses 3 life, and Bot3, with one, loses none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Glistener Elf
+Giant Growth
+Feed the Infection
+Black Lotus
+Prologue to Phyresis
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glistener Elf.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Glistener Elf > Bot2)
+[T4 Bot1.DeclareAttackers]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Glistener Elf)
+[T4 Bot1.Main2]
+? Bot2.Poison = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Feed the Infection.Cast
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand.Count = 4
+Bot2.Life = 17
+Bot3.Life = 20

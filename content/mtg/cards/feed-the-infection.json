@@ -1,0 +1,6 @@
+{
+  "name": "Feed the Infection",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "You draw three cards and you lose 3 life.\nCorrupted — Each opponent who has three or more poison counters loses 3 life."
+}
