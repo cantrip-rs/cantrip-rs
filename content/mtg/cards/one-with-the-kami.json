@@ -1,0 +1,9 @@
+{
+  "name": "One with the Kami",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature you control\nWhenever enchanted creature or another modified creature you control dies, create X 1/1 colorless Spirit creature tokens, where X is that creature's power. (Equipment, Auras you control, and counters are modifications.)",
+  "keywords": [
+    "Flash"
+  ]
+}
