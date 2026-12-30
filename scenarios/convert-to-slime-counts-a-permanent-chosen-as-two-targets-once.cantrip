@@ -1,0 +1,53 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). Bot1 chooses
+# Bot2's Cathodion, an artifact creature with mana value 3, as both the artifact and the creature. It is destroyed once and
+# counted once: the Ooze is 3/3 (CR 701.8a, 202.3).
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp
+Convert to Slime
+Island
+Island x20
+
+[Bot2 Deck]
+Island x7
+Black Lotus
+Cathodion
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Cathodion.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Convert to Slime.Cast
+Bot1.Target(Bot2.Battlefield.Cathodion)
+Bot1.Target(Bot2.Battlefield.Cathodion)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Ooze Token.Power = 3
+Bot1.Battlefield.Ooze Token.Toughness = 3
