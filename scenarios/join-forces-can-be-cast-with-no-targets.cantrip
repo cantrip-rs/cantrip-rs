@@ -1,0 +1,36 @@
+# Join Forces says "up to two", so it can be cast with no targets. It resolves and changes nothing: Memnite, tapped by its attack, stays tapped and 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Memnite
+Join Forces
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Join Forces.Cast
+Bot1.Target(Count: 0)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Join Forces; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Tapped = true
