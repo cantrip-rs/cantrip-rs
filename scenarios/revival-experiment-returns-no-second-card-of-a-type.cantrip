@@ -1,0 +1,34 @@
+# Grizzly Bears and Hill Giant are both only creatures: one of them at most. Memnite may come back beside the Giant, as the artifact card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Revival Experiment
+Island x2
+Grizzly Bears
+Hill Giant
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Grizzly Bears; Hill Giant; Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Revival Experiment.Cast
+! Bot1.Choose(Grizzly Bears; Hill Giant)
+Bot1.Choose(Hill Giant; Memnite)
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Memnite
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Life = 14
