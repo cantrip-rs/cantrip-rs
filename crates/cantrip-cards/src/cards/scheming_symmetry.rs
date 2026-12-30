@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, players, select, targets};
+use cantrip_mechanics::{library, select, targets};
 use cantrip_oracle as oracle;
 
 /// "Choose two target players. Each of them searches their library for a card, then shuffles and puts that card on top." (CR
@@ -8,12 +8,7 @@ use cantrip_oracle as oracle;
 fn both_search_to_top(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let targeted = targets::legal_players(g, item);
     let searchers: Vec<PlayerId> = g.state().apnap().filter(|player| targeted.contains(player)).collect();
-    let mut found = Vec::new();
-    players::each_in_turn(g, &searchers, |g, player| {
-        found.push((player, library::search(g, player, player, item.object, SearchDestination::TopOfLibrary, select::CARD)?));
-        Ok(())
-    })?;
-    for (player, cards) in found {
+    for (player, cards) in library::search_together(g, &searchers, item.object, SearchDestination::TopOfLibrary, &|_| select::CARD)? {
         library::shuffle_and_put_on_top(g, player, &cards);
     }
     Ok(())

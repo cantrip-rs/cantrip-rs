@@ -96,6 +96,35 @@ pub fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source
     Ok(found)
 }
 
+/// "Each [of `players`] may search their library" (CR 101.4, 608.2e, 701.23i): those who will, each asked `ask` in the order given
+/// (turn order from the active player) and told what those before chose (CR 101.4b). Whether to search is the choice of one action
+/// and what is found that of the next, which they carry out at once, so all of them have answered before any looks at a library:
+/// `search_together` is the searches. A player whose search the effect can't cause isn't asked and doesn't search (`ask_may_search`).
+/// Veteran Explorer, Noble Benefactor and Borderland Explorer print it.
+pub fn each_may_search(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, ask: &'static Question) -> Result<Vec<PlayerId>, Suspend> {
+    let mut searching: Vec<PlayerId> = Vec::new();
+    crate::players::each_in_turn(g, players, |g, player| {
+        if ask_may_search(g, player, source, ask)? {
+            searching.push(player);
+        }
+        Ok(())
+    })?;
+    Ok(searching)
+}
+
+/// Each of `players` searches their own library at once (CR 701.23i): what each found of the cards `rule` allows them, in the order
+/// given - turn order from the active player, in which they decide which cards to find, each knowing how many those before found and
+/// not which (CR 101.4a-b). What becomes of the cards, together, and the shuffles are the caller's. A player who has left the game
+/// by their turn to choose is not among those given back (CR 800.4a). Field of Ruin, Noble Benefactor and Scheming Symmetry print it.
+pub fn search_together(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, destination: SearchDestination, rule: &dyn Fn(PlayerId) -> Selection) -> Result<Vec<(PlayerId, Vec<ObjectId>)>, Suspend> {
+    let mut found: Vec<(PlayerId, Vec<ObjectId>)> = Vec::new();
+    crate::players::each_in_turn(g, players, |g, player| {
+        found.push((player, search(g, player, player, source, destination, rule(player))?));
+        Ok(())
+    })?;
+    Ok(found)
+}
+
 /// "Search target player's library for three cards and exile them. Then that player shuffles" (CR 701.23a, 701.13a, 701.24a): the
 /// controller finds three cards of any kind, or all there are when the library has fewer (CR 701.23d), and they are exiled face up
 /// together; nothing if the player is no longer a legal target (CR 608.2b). Jester's Cap and Earwig Squad (an opponent's) print it.

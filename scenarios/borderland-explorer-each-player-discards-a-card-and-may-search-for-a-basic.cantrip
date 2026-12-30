@@ -1,7 +1,8 @@
 # Borderland Explorer ({1}{G}): "When this creature enters, each player may discard a card. Each player who discarded a card this way may search their
 # library for a basic land card, reveal it, put it into their hand, then shuffle." Bot1 discards a Mountain and fetches an Island; Bot2 discards
 # an Island and fetches an Island. Bot1 has one Island more than it had before the discard. The lands
-# are revealed together: Bot2 is asked to search before Bot1's Island is shown.
+# are revealed together: Bot2 finds its land before Bot1's Island is shown. Both say that they search before either looks at a
+# library (CR 608.2e, 701.23i).
 
 [Bot1 Deck]
 Borderland Explorer
@@ -35,9 +36,8 @@ Bot2.Pass
 Bot1.Choose(Bot1.Hand.Mountain)
 Bot2.Choose(Bot2.Hand.Island)
 Bot1.Accept
-Bot1.Search(Island)
-? Bot1.Revealed = (absent)
 Bot2.Accept
+Bot1.Search(Island)
 ? Bot1.Revealed = (absent)
 Bot2.Search(Island)
 

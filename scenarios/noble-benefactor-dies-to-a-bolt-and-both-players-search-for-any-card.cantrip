@@ -1,5 +1,5 @@
-# Noble Benefactor dies to Bot2's Lightning Bolt on turn 2 (Bot2 is the active player). Bot2 is asked first and finds a
-# Mountain, then Bot1 finds the Lightning Bolt (CR 101.4). While Bot1 is choosing, Bot2 has not yet shuffled: the cards go to
+# Noble Benefactor dies to Bot2's Lightning Bolt on turn 2 (Bot2 is the active player). Both say whether they search,
+# Bot2 first, before either looks at a library (CR 608.2e, 701.23i); then Bot2 finds a Mountain and Bot1 the Lightning Bolt (CR 101.4). While Bot1 is choosing, Bot2 has not yet shuffled: the cards go to
 # the hands together, and then each player who searched shuffles.
 
 [Bot1 Deck]
@@ -41,9 +41,9 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Pass
 Bot2.Accept
+Bot1.Accept
 Bot2.Search(Mountain)
 ? Bot2.Shuffles = 0
-Bot1.Accept
 Bot1.Search(Lightning Bolt)
 
 [Expect]

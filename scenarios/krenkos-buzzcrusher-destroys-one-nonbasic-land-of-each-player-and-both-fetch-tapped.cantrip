@@ -44,9 +44,9 @@ Bot1.Choose(Bot1.Battlefield.Tundra)
 ! Bot1.Choose(Bot2.Battlefield.Island)
 Bot1.Choose(Bot2.Battlefield.Bazaar of Baghdad)
 Bot1.Accept
+Bot2.Accept
 ! Bot1.Search(Tundra)
 Bot1.Search(Mountain)
-Bot2.Accept
 Bot2.Search(Forest)
 
 [Expect]

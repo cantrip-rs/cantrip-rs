@@ -1,7 +1,7 @@
 # Veteran Explorer in a three-player game: "each player may search their library for up to two basic land cards". Explorer and
-# Bot2's Memnite die in combat on turn 4. The players are asked in turn order from the active player (CR 101.4): Bot1 accepts
-# and finds two Forests, with three Islands refused as more than two; Bot2 declines, and neither searches nor shuffles; Bot3
-# accepts and takes only one Island. Bot1 and Bot3 shuffle.
+# Bot2's Memnite die in combat on turn 4. The players are asked in turn order from the active player (CR 101.4): Bot1 accepts,
+# Bot2 declines, and neither searches nor shuffles, and Bot3 accepts. Only then does anyone look at a library (CR 608.2e, 701.23i): Bot1
+# finds two Forests, with three Islands refused as more than two, and Bot3 takes only one Island. Bot1 and Bot3 shuffle.
 
 [Bot1 Deck]
 Forest
@@ -62,10 +62,10 @@ Bot2.Pass
 Bot3.Pass
 ? Bot1.Hand = Forest; Forest; Forest; Forest; Island; Island; Island
 Bot1.Accept
-! Bot1.Search(Island; Island; Island)
-Bot1.Search(Forest; Forest)
 Bot2.Decline
 Bot3.Accept
+! Bot1.Search(Island; Island; Island)
+Bot1.Search(Forest; Forest)
 Bot3.Search(Island)
 
 [Expect]

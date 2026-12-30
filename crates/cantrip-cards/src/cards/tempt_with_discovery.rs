@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, players, select, tempting_offer};
+use cantrip_mechanics::{library, select, tempting_offer};
 use cantrip_oracle as oracle;
 
 /// What "each opponent may search their library for a land card and put it onto the battlefield" asks.
@@ -43,19 +43,13 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     }
     g.end_sentence();
     let accepted = tempting_offer::accepting_opponents(g, me, |g, opponent| library::ask_may_search(g, opponent, source, &OFFER))?;
-    let mut lands: Vec<(ObjectId, PlayerId, bool)> = Vec::new();
     let searching: Vec<PlayerId> = g.state().apnap().filter(|p| accepted.contains(p)).collect();
-    let mut opponents_searched: Vec<PlayerId> = Vec::new();
-    players::each_in_turn(g, &searching, |g, opponent| {
-        let found = library::search(g, opponent, opponent, source, SearchDestination::Battlefield, select::LAND_CARD)?;
-        lands.extend(found.into_iter().map(|land| (land, opponent, false)));
-        opponents_searched.push(opponent);
-        Ok(())
-    })?;
+    let found = library::search_together(g, &searching, source, SearchDestination::Battlefield, &|_| select::LAND_CARD)?;
+    let lands: Vec<(ObjectId, PlayerId, bool)> = found.iter().flat_map(|(opponent, lands)| lands.iter().map(|&land| (land, *opponent, false))).collect();
     g.put_all_onto_battlefield_as(&lands)?;
-    searched.extend(opponents_searched.iter().copied());
+    searched.extend(found.iter().map(|&(opponent, _)| opponent));
     g.end_sentence();
-    for _ in &opponents_searched {
+    for _ in &found {
         search_land(g, me, source)?;
     }
     g.end_sentence();
