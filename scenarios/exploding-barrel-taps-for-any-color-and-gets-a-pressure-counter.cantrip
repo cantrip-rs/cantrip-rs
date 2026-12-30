@@ -1,0 +1,37 @@
+# Exploding Barrel: "{T}: Add one mana of any color. Put a pressure counter on this artifact." Bot1 casts the Barrel on turn 1 with three
+# Moxes, then taps it for {R} (Color: Red) on turn 1. It has one pressure counter, and the {R} is in the pool.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Exploding Barrel
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Exploding Barrel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Exploding Barrel.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Exploding Barrel.Tapped = true
+Bot1.Battlefield.Exploding Barrel.Counters.Pressure = 1
