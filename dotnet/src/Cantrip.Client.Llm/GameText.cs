@@ -505,7 +505,8 @@ public static class GameText
             or ManaSpendFilterView.ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts or ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts
             or ManaSpendFilterView.ColoredSpellsWithoutX
             or ManaSpendFilterView.KickedSpells or ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells or ManaSpendFilterView.MulticoloredSpells
-            or ManaSpendFilterView.PowerUpAbilities or ManaSpendFilterView.NotSpells or ManaSpendFilterView.ColorlessSpellsOrAnyAbility))
+            or ManaSpendFilterView.PowerUpAbilities or ManaSpendFilterView.NotSpells or ManaSpendFilterView.ColorlessSpellsOrAnyAbility
+            or ManaSpendFilterView.SpellsYouDontOwn))
         {
             string only = apart.Filter switch
             {
@@ -521,6 +522,7 @@ public static class GameText
                 ManaSpendFilterView.PowerUpAbilities => " (only for power-up abilities)",
                 ManaSpendFilterView.NotSpells => " (can't be spent on spells)",
                 ManaSpendFilterView.ColorlessSpellsOrAnyAbility => " (only for colorless spells and abilities)",
+                ManaSpendFilterView.SpellsYouDontOwn => " (only for spells another player owns)",
                 ManaSpendFilterView.Nothing => " (can't be spent on anything)",
                 ManaSpendFilterView.NotGenericCosts => " (can't pay generic costs)",
                 ManaSpendFilterView.SpellsNotGenericCosts => " (only for spells, and can't pay generic costs)",

@@ -4141,7 +4141,8 @@ spells from your hand", Mm'menon's "only to cast a spell from anywhere other tha
 (`ManaPayment::Spell::flashback`, read as the cast begins: Altar of the Lost),
 `KickedSpells` only for casting a spell a printed kicker was paid for (`ManaPayment::Spell::kicked`, CR 702.33d: Elfhame Druid; `Obj::kicked`
 counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `MulticoloredSpells` only for one of two or more
-colors (CR 105.2b: Pillar of the Paruns), `PowerUpAbilities` only for a power-up ability (`ActivatedDef::power_up`: Quinjet Technician),
+colors (CR 105.2b: Pillar of the Paruns), `SpellsYouDontOwn` only for one another player owns (`ManaPayment::Spell::own_card`, wherever it
+is cast from: Thieving Varmint), `PowerUpAbilities` only for a power-up ability (`ActivatedDef::power_up`: Quinjet Technician),
 `NotSpells` for anything but casting a spell (Thran Turbine),
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
 uncounterable where it says so, and where it says so also for activating an ability of a source with one of them

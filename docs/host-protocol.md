@@ -493,6 +493,9 @@ Pillar of the Paruns), `PowerUpAbilities` (69) only for activating power-up abil
 of the Unknowable). The pool chips read "kicked spells", "instants, sorceries & kicked spells", "multicolored spells", "power-up
 abilities", "not spells" and "colorless spells & abilities". Version 281.
 
+**Mana for spells you don't own** (CR 106.6, 108.3). `SpellsYouDontOwn` (72) is mana only for casting a spell another player owns, from
+whatever zone it is cast (Thieving Varmint). The pool chip reads "spells you don't own". Version 284.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -817,6 +820,9 @@ unchanged.
 Protocol 281 adds the mana spend filters `KickedSpells` (66), `InstantOrSorcerySpellsOrKickedSpells` (67), `MulticoloredSpells` (68),
 `PowerUpAbilities` (69), `NotSpells` (70) and `ColorlessSpellsOrAnyAbility` (71; CR 106.6), for Elfhame Druid, Volshe Tideturner, Pillar
 of the Paruns, Quinjet Technician, Thran Turbine and Sage of the Unknowable. Prior filter values are unchanged.
+
+Protocol 284 adds the mana spend filter `SpellsYouDontOwn` (72; CR 106.6, 108.3), for Thieving Varmint. Prior filter values are
+unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

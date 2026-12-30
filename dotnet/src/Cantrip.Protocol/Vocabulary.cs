@@ -615,6 +615,8 @@ public enum ManaSpendFilterView
     NotSpells = 70,
     /// <summary>Only to cast colorless spells or to activate abilities of any source: Sage of the Unknowable's.</summary>
     ColorlessSpellsOrAnyAbility = 71,
+    /// <summary>Only to cast spells another player owns (CR 106.6, 108.3): Thieving Varmint's.</summary>
+    SpellsYouDontOwn = 72,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

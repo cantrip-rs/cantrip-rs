@@ -493,6 +493,8 @@ pub enum ManaSpendFilterView {
     /// Only to cast colorless spells or to activate abilities of any source: "spend this mana only to cast a colorless spell or to
     /// activate an ability" (Sage of the Unknowable).
     ColorlessSpellsOrAnyAbility,
+    /// Only to cast spells another player owns: "spend this mana only to cast spells you don't own" (CR 106.6, 108.3; Thieving Varmint).
+    SpellsYouDontOwn,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
