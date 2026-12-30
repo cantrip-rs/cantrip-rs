@@ -1,0 +1,38 @@
+# Syndicate Trafficker: "Sacrifice an artifact" (CR 701.21a, 602.2): a Plains is not an artifact, so it is refused as the sacrifice. Bot1 then
+# sacrifices Mox Pearl, the artifact, and the Trafficker is a 4/2 with its counter.
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Syndicate Trafficker
+Plains
+Mox Jet
+Swamp
+Plains
+Plains x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Syndicate Trafficker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Syndicate Trafficker.Activate
+! Bot1.Choose(Plains)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Syndicate Trafficker.Power = 4
+Bot1.Battlefield.Syndicate Trafficker.Toughness = 2
+Bot1.Battlefield.Mox Pearl = (absent)

@@ -1,0 +1,38 @@
+# Syndicate Trafficker: "{1}, Sacrifice an artifact: Put a +1/+1 counter on this creature. It gains indestructible until end of turn." (CR 122.1,
+# 602.2, 701.21a) Bot1 casts the Trafficker (3/1) on turn 3 with the Swamp and a Plains. Its ability costs {1} (Mox Jet's black) and sacrifices
+# Mox Pearl, an artifact: the Trafficker gets a counter and is a 4/2. Mox Pearl is gone from the battlefield.
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Syndicate Trafficker
+Plains
+Mox Jet
+Swamp
+Plains
+Plains x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Syndicate Trafficker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Syndicate Trafficker.Activate(Sacrifice: Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Syndicate Trafficker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Syndicate Trafficker.Power = 4
+Bot1.Battlefield.Syndicate Trafficker.Toughness = 2
+Bot1.Battlefield.Mox Pearl = (absent)
