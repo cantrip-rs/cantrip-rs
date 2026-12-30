@@ -1,0 +1,52 @@
+# Chime of Night enchants Bot2's black Cabal Evangel; Bot1's Destructive Revelry destroys the Chime, and its leave trigger has no nonblack target, so it does nothing and the black Evangel survives (Oracle text: destroy target nonblack creature).
+[Bot1 Deck]
+Chime of Night
+Destructive Revelry
+Swamp
+Mountain
+Forest
+Swamp
+Swamp x20
+[Bot2 Deck]
+Forest
+Cabal Evangel
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Cabal Evangel.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chime of Night.Cast(Bot2.Battlefield.Cabal Evangel)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Destructive Revelry.Cast(Bot1.Battlefield.Chime of Night)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Cabal Evangel.Power = 2
+Bot2.Graveyard.Count = 0
