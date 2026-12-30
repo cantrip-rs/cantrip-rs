@@ -1,0 +1,11 @@
+{
+  "name": "Angel of Flight Alabaster",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your upkeep, return target Spirit card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
