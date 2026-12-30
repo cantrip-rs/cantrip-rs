@@ -1,0 +1,58 @@
+# Artificial Evolution changes "Human" to "Elf" in Innocent Traveler's text (CR 612.2), and the change stays as it transforms.
+# Malicious Invader gets +2/+0 while Bot2 controls Llanowar Elves, and only Elite Vanguard, a Human, is not enough. Nothing is
+# asked of Bot2 at its own upkeep.
+
+[Bot1 Deck]
+Gleemox x4
+Innocent Traveler
+Artificial Evolution
+Shock
+Swamp x25
+
+[Bot2 Deck]
+Gleemox x2
+Llanowar Elves
+Elite Vanguard
+Island x3
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Innocent Traveler.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Innocent Traveler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose()
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Malicious Invader.Power = 5
+? Bot1.Battlefield.Malicious Invader.Toughness = 3
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Malicious Invader.Power = 3
+Bot2.Battlefield.Elite Vanguard.Power = 2

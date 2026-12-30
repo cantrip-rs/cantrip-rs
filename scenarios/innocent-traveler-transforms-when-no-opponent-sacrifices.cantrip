@@ -1,0 +1,47 @@
+# Innocent Traveler: "At the beginning of your upkeep, any opponent may sacrifice a creature of their choice. If no one does, transform
+# this creature." Bot1 plays four Swamps by turn 7 and casts the Traveler ({2}{B}{B}). Bot2 has no creature to sacrifice, so no one
+# sacrifices and on turn 9 the Traveler transforms into Malicious Invader, a 3/3 flyer with no Human on the opponent's side (no +2/+0).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Innocent Traveler
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Innocent Traveler.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Innocent Traveler = (absent)
+Bot1.Battlefield.Malicious Invader.Power = 3
+Bot1.Battlefield.Malicious Invader.Toughness = 3
+Bot1.Battlefield.Malicious Invader.Keywords = Flying

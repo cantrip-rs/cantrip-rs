@@ -1,0 +1,50 @@
+# Malicious Invader: "This creature gets +2/+0 as long as an opponent controls a Human." Bot2's only creature is Aegis Turtle,
+# which is not a Human, and Bot2 declines to sacrifice it at Bot1's turn-9 upkeep, so the Traveler transforms. The only Human is
+# Bot1's own Elite Vanguard, and Bot1 is no opponent of itself: the Invader is a plain 3/3.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Innocent Traveler
+Plains
+Elite Vanguard
+Swamp x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x5
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Innocent Traveler.Cast
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose()
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Malicious Invader.Power = 3
+Bot1.Battlefield.Malicious Invader.Toughness = 3
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot2.Battlefield.Aegis Turtle.Tapped = false
