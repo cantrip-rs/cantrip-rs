@@ -1,0 +1,65 @@
+# Pact Weapon, {3}{B}: "As long as this Equipment is attached to a creature, you don't lose the game for having 0 or less life.
+# Whenever equipped creature attacks, draw a card and reveal it. The creature gets +X/+X until end of turn and you lose X life,
+# where X is that card's mana value. Equip—Discard a card." (CR 104.3b, 202.3, 701.20a.) Bot1 is at 3 life. The equipped
+# Memnite attacks: Bot1 draws Hill Giant (mana value 4), loses 4 to -1 and lives, and the Memnite deals 5. On Bot2's turn
+# Bot2 Shocks the Memnite: the Weapon is no longer attached, and Bot1 loses at once.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Memnite
+Pact Weapon
+Island
+Island
+Island
+Island
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pact Weapon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pact Weapon.Activate(Bot1.Battlefield.Memnite)
+Bot1.Choose(Island#1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = -1
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Status = (absent)
+? Bot2.Life = 15
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Status = Lost
+Bot1.Life = -1

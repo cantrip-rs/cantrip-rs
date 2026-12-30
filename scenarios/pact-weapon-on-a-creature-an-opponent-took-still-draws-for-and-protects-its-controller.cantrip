@@ -1,0 +1,70 @@
+# Pact Weapon on a creature Bot2 gains control of with Act of Treason (the rulings): when it attacks, Bot1, who still controls
+# the Weapon, draws, reveals and loses the life, and the creature gets the bonus. Bot1, at 3, goes to -1 then -6 and doesn't
+# lose, the Weapon being attached to a creature. On Bot1's turn the creature attacks again and reveals Exponential Growth,
+# {X}{X}{G}{G}: X is 0 there (CR 202.3e), so its mana value is 2.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Memnite
+Pact Weapon
+Island
+Island
+Island
+Hill Giant
+Shock
+Exponential Growth
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pact Weapon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pact Weapon.Activate(Bot1.Battlefield.Memnite)
+Bot1.Choose(Island#1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 5
+? Bot1.Life = -1
+? Bot2.Life = 20
+[T3 Bot1.Main1]
+? Bot1.Life = -6
+? Bot1.Status = (absent)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = -8
+Bot2.Life = 17
+Bot1.Status = (absent)
