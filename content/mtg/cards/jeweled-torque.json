@@ -1,0 +1,6 @@
+{
+  "name": "Jeweled Torque",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "As this artifact enters, choose a color.\nWhenever a player casts a spell of the chosen color, you may pay {2}. If you do, you gain 2 life."
+}
