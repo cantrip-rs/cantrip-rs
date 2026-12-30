@@ -1,0 +1,11 @@
+{
+  "name": "Duskborne Skymarcher",
+  "manaCost": "{W}",
+  "type": "Creature — Vampire Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{W}, {T}: Target attacking Vampire gets +1/+1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
