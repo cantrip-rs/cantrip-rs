@@ -1,0 +1,67 @@
+# Gliding Licid: "{U}, {T}: ... becomes an Aura enchantment with enchant creature. Attach it to target creature. You
+# may pay {U} to end this effect." and "Enchanted creature has flying." {R} pays for neither. Bot1's Phyrexian Walker
+# wears it on turn 3: Bot2's Memnite can't block it, its Ornithopter can (CR 702.9b). Once {U} is paid on turn 5
+# Memnite blocks the Walker.
+
+[Bot1 Deck]
+Black Lotus
+Gliding Licid
+Mox Ruby
+Island
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gliding Licid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Gliding Licid.Activate(Bot1.Battlefield.Phyrexian Walker; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Gliding Licid.Activate(Bot1.Battlefield.Island)
+Bot1.Battlefield.Gliding Licid.Activate(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gliding Licid.Types = Enchantment
+? Bot1.Battlefield.Gliding Licid.Subtypes = Aura
+? Bot1.Battlefield.Gliding Licid.AttachedTo = Phyrexian Walker
+! Bot1.Gliding Licid.Activate(Mana: short)
+? Bot1.Battlefield.Phyrexian Walker.Keywords = Flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+! Bot2.Block(Memnite > Phyrexian Walker)
+Bot2.Block(Ornithopter > Phyrexian Walker)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Gliding Licid.Activate
+? Bot1.Mana = {R}
+? Stack.Count = 0
+? Bot1.Battlefield.Gliding Licid.Types = Creature
+? Bot1.Battlefield.Gliding Licid.Subtypes = Licid
+? Bot1.Battlefield.Gliding Licid.AttachedTo = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot2.Block(Memnite > Phyrexian Walker)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Battlefield.Phyrexian Walker.Keywords = (absent)
