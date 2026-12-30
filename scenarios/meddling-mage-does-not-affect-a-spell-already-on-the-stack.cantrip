@@ -1,0 +1,45 @@
+# Meddling Mage: a spell with the chosen name already on the stack as it enters isn't affected (the ruling). On turn 3 Bot1 casts
+# Lightning Bolt at Bot2 and, with it on the stack, puts the Mage onto the battlefield with Sneak Attack, naming Lightning Bolt: the
+# Bolt still resolves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Sneak Attack
+Lightning Bolt
+Meddling Mage
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Meddling Mage)
+Bot1.Name(Lightning Bolt)
+? Bot1.Battlefield.Meddling Mage.Power = 2
+? Stack.Count = 1
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
