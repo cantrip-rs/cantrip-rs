@@ -1,0 +1,44 @@
+# Bot2's Triskelion enters with three +1/+1 counters (CR 122.6a) and Bold Plagiarist gets three. The loyalty counters
+# Jace Beleren enters with aren't put on a creature.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Bold Plagiarist
+Island x20
+
+[Bot2 Deck]
+Black Lotus x3
+Triskelion
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bold Plagiarist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 3
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Triskelion.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Triskelion.Power = 4
+Bot1.Battlefield.Bold Plagiarist.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Bold Plagiarist.Power = 5
