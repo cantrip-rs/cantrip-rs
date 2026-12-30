@@ -1,0 +1,56 @@
+# Artificial Evolution changes Warrior to Soldier in its text (CR 612.2): Elite Vanguard's combat damage draws a card,
+# and a turn later that of Goblin Piker, a Warrior, doesn't.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Black Lotus
+Mindblade Render
+Elite Vanguard
+Artificial Evolution
+Goblin Piker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mindblade Render.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Mindblade Render)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Soldier)
+[T3 Bot1.Main1]
+Bot1.Attack(Elite Vanguard > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 19
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Goblin Piker > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 16
+Bot1.Hand.Count = 3
