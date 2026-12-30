@@ -1,0 +1,51 @@
+# Moriok Rigger {2}{B} 2/2: "Whenever an artifact is put into a graveyard from the battlefield, you may put a +1/+1 counter on this creature."
+# Bot2's Savannah Lions is a creature card that is not an artifact. On turn 5 Bot1 bolts it: it goes from the battlefield to Bot2's
+# graveyard, an opponent's graveyard from Moriok's view, but it is not an artifact, so no trigger and no question. Moriok stays 2/2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Moriok Rigger
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moriok Rigger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Savannah Lions = (absent)
+Bot1.Battlefield.Moriok Rigger.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Moriok Rigger.Power = 2
