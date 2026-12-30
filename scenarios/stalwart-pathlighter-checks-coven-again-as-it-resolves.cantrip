@@ -1,0 +1,56 @@
+# Stalwart Pathlighter: the "if" is checked again as the ability resolves (CR 603.4). On turn 3 Bot1 has powers 1, 2 and
+# 3 as combat begins and the ability triggers; Bot2 kills Grizzly Bears with Lightning Bolt in response, so only powers
+# 1 and 3 are left and nothing gains indestructible.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Memnite
+Grizzly Bears
+Stalwart Pathlighter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stalwart Pathlighter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield.Stalwart Pathlighter.Keywords = Vigilance
+Bot1.Battlefield.Memnite.Keywords = (absent)
