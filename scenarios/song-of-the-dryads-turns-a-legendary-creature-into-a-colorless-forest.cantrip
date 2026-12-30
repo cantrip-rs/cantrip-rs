@@ -1,0 +1,63 @@
+# Song of the Dryads on Bot2's Isamaru, Hound of Konda, which wears Holy Strength: it is a colorless legendary Forest land and no creature
+# (CR 205.1a, 305.7), taps for {G} for Bot2, and Holy Strength, enchanting no creature, is put into the graveyard (CR 704.5m).
+# With the Song gone it is a white 2/2 again.
+
+[Bot1 Deck]
+Gleemox x4
+Song of the Dryads
+Naturalize
+Forest x12
+
+[Bot2 Deck]
+Plains
+Gleemox x2
+Isamaru, Hound of Konda
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Song of the Dryads.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Types = Land
+? Bot2.Battlefield.Isamaru, Hound of Konda.Subtypes = Forest
+? Bot2.Battlefield.Isamaru, Hound of Konda.Supertypes = Legendary
+? Bot2.Battlefield.Isamaru, Hound of Konda.Colors = (absent)
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = (absent)
+? Bot2.Graveyard = Holy Strength
+[T4 Bot2.Main1]
+Bot2.Battlefield.Isamaru, Hound of Konda.Activate
+? Bot2.Mana = {G}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Naturalize.Cast(Bot1.Battlefield.Song of the Dryads)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Isamaru, Hound of Konda.Types = Creature
+Bot2.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog
+Bot2.Battlefield.Isamaru, Hound of Konda.Colors = White
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
