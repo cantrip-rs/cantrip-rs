@@ -1,0 +1,49 @@
+# The Night of the Doctor: chapter I destroys all creatures, both players'; on turn 3 chapter II returns Isamaru, Hound of Konda, a legendary creature card, never Memnite, and
+# Bot1 puts its choice of a vigilance counter on it, which gives it vigilance (CR 122.1b). The Saga is sacrificed after II (CR 715.4).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Night of the Doctor
+Isamaru, Hound of Konda
+Kari Zev, Skyship Raider
+Memnite
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Isamaru, Hound of Konda.Cast(Ability: Without paying)
+Bot1.Hand.Kari Zev, Skyship Raider.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.The Night of the Doctor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Omniscience; The Night of the Doctor
+? Bot2.Battlefield.Count = 0
+[T3 Bot1.Draw]
+! Bot1.Target(Memnite)
+Bot1.Target(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vigilance counter)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = false
+Bot1.Battlefield = Isamaru, Hound of Konda; Omniscience
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Vigilance
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.Vigilance = 1
+Bot1.Graveyard.Count = 5
