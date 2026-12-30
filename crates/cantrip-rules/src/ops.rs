@@ -95,6 +95,8 @@ pub struct Moving {
     pub revealed: bool,
     /// It is discarded to pay a cost that specifies a characteristic of it (`ZoneChange::pays_characteristic`, CR 701.9c).
     pub pays_characteristic: bool,
+    /// It is discarded to pay the cost of its cycling ability (`ZoneChange::cycled`, CR 702.29a): set by `cycle`.
+    pub cycled: bool,
     /// A spell leaving the stack, its own replacements of that move (`ZoneChange::flashback`, `ZoneChange::exile_instead`):
     /// set by the spell's leaving (`resolve::leave_stack`, `resolve::send_spell`).
     pub flashback: bool,
@@ -118,7 +120,7 @@ pub struct Moving {
 
 impl Moving {
     pub fn to(id: ObjectId, to: Zone) -> Moving {
-        Moving { id, to, entering: None, attacking: None, put_by: PutBy::Current, reason: None, revealed: false, pays_characteristic: false, flashback: false, exile_instead: ExileInsteads::NONE, countered_to: None, adventure: false, omen: false, rebound: false, destroy: false, aura_host_left: None, face_down: false }
+        Moving { id, to, entering: None, attacking: None, put_by: PutBy::Current, reason: None, revealed: false, pays_characteristic: false, cycled: false, flashback: false, exile_instead: ExileInsteads::NONE, countered_to: None, adventure: false, omen: false, rebound: false, destroy: false, aura_host_left: None, face_down: false }
     }
 }
 
@@ -400,6 +402,7 @@ fn moving_proposal(cx: &Cx, mut m: Moving, reason: ZoneReason) -> (Moving, ZoneC
         is_card: !old.token && !old.card_copy,
         madness: false,
         pays_characteristic: m.pays_characteristic,
+        cycled: m.cycled,
         exiled_with: None,
         sent_by: ObjectId::NONE,
         flashback: m.flashback,
@@ -6576,7 +6579,11 @@ pub fn discard_at_random(cx: &mut Cx, cards: &[ObjectId], revealed: bool) -> Vec
 /// a card" sees one batch (CR 702.29d), and a card put into a hidden zone unrevealed has nothing of its own trigger (CR
 /// 701.9c, `Event::Discarded::undefined`).
 pub fn cycle(cx: &mut Cx, player: PlayerId, card: ObjectId) {
-    let (new, mut events) = discard_events(cx, &[card], &[], false);
+    let mut moves = discard_moves(cx, &[card], &[], false);
+    for m in &mut moves {
+        m.cycled = true;
+    }
+    let (new, mut events) = make_discard(cx, &moves);
     events.extend(new.iter().map(|&card| Event::Cycled { card, player }));
     cx.emit_batch(&events, None);
 }
@@ -6592,8 +6599,13 @@ fn discard_moving(cx: &mut Cx, cards: &[ObjectId], paying: &[ObjectId], revealed
 /// batch.
 fn discard_events(cx: &mut Cx, cards: &[ObjectId], paying: &[ObjectId], revealed: bool) -> (Vec<ObjectId>, Vec<Event>) {
     let moves = discard_moves(cx, cards, paying, revealed);
-    let (new, seen) = move_together_seen(cx, &moves, ZoneReason::Discard);
-    (new, discarded_events(cx, &moves, &seen))
+    make_discard(cx, &moves)
+}
+
+/// Makes the `moves` of a discard (`discard_moves`), for `discard_events` and `cycle`.
+fn make_discard(cx: &mut Cx, moves: &[Moving]) -> (Vec<ObjectId>, Vec<Event>) {
+    let (new, seen) = move_together_seen(cx, moves, ZoneReason::Discard);
+    (new, discarded_events(cx, moves, &seen))
 }
 
 /// The moves of a discard: each card still the card it was (CR 400.7) to its owner's graveyard - but one an opponent's spell
