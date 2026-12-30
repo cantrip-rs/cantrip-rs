@@ -1,0 +1,8 @@
+{
+  "name": "Krakilin",
+  "manaCost": "{X}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with X +1/+1 counters on it.\n{1}{G}: Regenerate this creature."
+}

@@ -1,0 +1,51 @@
+# Krakilin: cast for X=2 (Black Lotus and a Forest pay {2}{G}{G}) it enters as a 2/2 (CR 614.1c, 122.6), and its "{1}{G}: Regenerate this creature." (CR 701.19a) paid from two untapped Forests replaces the lethal Shock on turn 4: it stays, tapped, with no damage.
+[Bot1 Deck]
+Black Lotus
+Krakilin
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Krakilin.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Krakilin.Power = 2
+? Bot1.Battlefield.Krakilin.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Krakilin)
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Krakilin.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Krakilin.Tapped = true
+Bot1.Battlefield.Krakilin.Damage = 0
+Bot1.Battlefield.Krakilin.Power = 2
+Bot1.Battlefield.Krakilin.Toughness = 2
