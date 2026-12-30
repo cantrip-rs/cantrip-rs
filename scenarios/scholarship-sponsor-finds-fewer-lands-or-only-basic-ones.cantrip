@@ -1,0 +1,40 @@
+# Bot2 has two lands less than Bot1 and may find any number up to two: it takes one Island. Plateau is no basic land card and can't be found.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Exploration
+Mox Emerald
+Plains
+Scholarship Sponsor
+Mox Pearl
+Plains x12
+
+[Bot2 Deck]
+Memnite x7
+Plateau
+Plateau
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scholarship Sponsor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Search(Plateau)
+Bot2.Search(Island)
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Battlefield.Island.Tapped = true
+Bot2.Library.Count = 13
