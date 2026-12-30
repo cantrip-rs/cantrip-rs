@@ -1,0 +1,62 @@
+# Smoldering Werewolf: "{4}{R}{R}: Transform this creature." One red among six mana does not pay it. On turn 5 it transforms after
+# it was declared as an attacker, so Erupting Dreadwolf's "Whenever this creature attacks" does not trigger (CR 508.3a) and 6
+# damage is all Bot2 takes. On turn 7 it attacks and deals 2 damage to the creature chosen.
+
+[Bot1 Deck]
+Gleemox x6
+Smoldering Werewolf
+Mountain x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Smoldering Werewolf.Cast
+Bot1.Target()
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Smoldering Werewolf.Activate(Mana: short)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Smoldering Werewolf > Bot2)
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Smoldering Werewolf.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Erupting Dreadwolf.Power = 6
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Erupting Dreadwolf > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 8
