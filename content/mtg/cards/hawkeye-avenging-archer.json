@@ -1,0 +1,11 @@
+{
+  "name": "Hawkeye, Avenging Archer",
+  "manaCost": "{2}{U}{R}",
+  "type": "Legendary Creature — Human Archer Hero",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Reach\nWhenever a creature an opponent controls dies, if Hawkeye dealt damage to it this turn, draw a card.\n{T}: Hawkeye deals 1 damage to any target.",
+  "keywords": [
+    "Reach"
+  ]
+}
