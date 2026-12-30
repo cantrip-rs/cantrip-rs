@@ -1,0 +1,49 @@
+# Alloy Golem with Blue chosen, cast on turn 3 for six: it is blue, the color chosen as it entered (CR 105.3, 613.1e).
+
+[Bot1 Deck]
+Alloy Golem
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alloy Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+
+[Expect]
+Bot1.Battlefield.Alloy Golem.ChosenColor = Blue
+Bot1.Battlefield.Alloy Golem.Colors = Blue
+Bot1.Battlefield.Alloy Golem.Power = 4
+Bot1.Battlefield.Alloy Golem.Toughness = 4
