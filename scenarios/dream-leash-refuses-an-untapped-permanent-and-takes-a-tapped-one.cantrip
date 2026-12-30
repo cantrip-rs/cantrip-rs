@@ -1,0 +1,47 @@
+# "You can't choose an untapped permanent as this spell's target as you cast it" (CR 601.2c): Bot2's Mox Emerald is untapped and is
+# refused, though the tapped Mox Ruby and Mox Jet are there to choose. Bot1 takes the Ruby, which stays tapped.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Dream Leash
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+! Bot1.Hand.Dream Leash.Cast(Bot2.Battlefield.Mox Emerald)
+Bot1.Hand.Dream Leash.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Dream Leash.AttachedTo = Mox Ruby
+Bot2.Battlefield.Mox Ruby = (absent)

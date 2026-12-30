@@ -1,0 +1,52 @@
+# "as you cast it" (CR 601.2c, 608.2b): Bot2 untaps their Mox Ruby with Twiddle after it was chosen. The restriction is on the choice
+# alone, so the Ruby is still a legal target, and Bot1 takes it untapped.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Dream Leash
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Mox Ruby
+Twiddle
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Dream Leash.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Twiddle.Cast(Bot2.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Untap)
+? Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Dream Leash.AttachedTo = Mox Ruby
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot2.Battlefield.Mox Ruby = (absent)
