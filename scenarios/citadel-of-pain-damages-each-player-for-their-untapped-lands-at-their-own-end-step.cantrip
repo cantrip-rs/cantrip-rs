@@ -1,0 +1,41 @@
+# Citadel of Pain: at each player's end step it deals that player damage equal to the untapped lands they control, counted on
+# resolution. Turn 1: Bot1 has no land, 0. Turn 2: Bot2 has one untapped Island, 1. Turn 3: Bot1 taps its one Mountain in
+# response, 0. Turn 4: Bot2 has two, 2. Turn 5: Bot1 has two untapped, 2.
+
+[Bot1 Deck]
+Black Lotus
+Citadel of Pain
+Mountain
+Mountain x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Citadel of Pain.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 19
+Bot1.Hand.Mountain.Play
+[T3 Bot1.End]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+? Bot2.Life = 17
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+? Bot1.Life = 18
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 18

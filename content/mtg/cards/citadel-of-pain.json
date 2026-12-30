@@ -1,0 +1,6 @@
+{
+  "name": "Citadel of Pain",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each player's end step, this enchantment deals X damage to that player, where X is the number of untapped lands they control."
+}
