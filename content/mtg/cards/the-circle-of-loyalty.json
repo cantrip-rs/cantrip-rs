@@ -1,0 +1,6 @@
+{
+  "name": "The Circle of Loyalty",
+  "manaCost": "{4}{W}{W}",
+  "type": "Legendary Artifact",
+  "oracleText": "Affinity for Knights (This spell costs {1} less to cast for each Knight you control.)\nCreatures you control get +1/+1.\nWhenever you cast a legendary spell, create a 2/2 white Knight creature token with vigilance.\n{3}{W}, {T}: Create a 2/2 white Knight creature token with vigilance."
+}

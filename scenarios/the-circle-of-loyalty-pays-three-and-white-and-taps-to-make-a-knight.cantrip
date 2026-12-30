@@ -1,0 +1,40 @@
+# {3}{W}, {T}: four black mana can't pay the {W}; with white it makes one 2/2 white Knight with vigilance, 3/3 under the
+# Circle.
+
+[Bot1 Deck]
+Black Lotus x3
+The Circle of Loyalty
+Mox Jet
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Circle of Loyalty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.The Circle of Loyalty.Activate(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Battlefield.The Circle of Loyalty.Tapped = false
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.The Circle of Loyalty.Activate
+? Bot1.Battlefield.The Circle of Loyalty.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Knight Token.Power = 3
+Bot1.Battlefield.Knight Token.Colors = White
+Bot1.Battlefield.Knight Token.Keywords = Vigilance
