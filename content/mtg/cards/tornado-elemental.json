@@ -1,0 +1,8 @@
+{
+  "name": "Tornado Elemental",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When this creature enters, it deals 6 damage to each creature with flying.\nYou may have this creature assign its combat damage as though it weren't blocked."
+}
