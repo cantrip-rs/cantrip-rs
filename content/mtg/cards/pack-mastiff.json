@@ -1,0 +1,8 @@
+{
+  "name": "Pack Mastiff",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{R}: Each creature you control named Pack Mastiff gets +1/+0 until end of turn."
+}
