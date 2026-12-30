@@ -1,0 +1,44 @@
+# Shadowgrange Archfiend's madness cost has "Pay 8 life" in it: at 7 life Bot1 cannot pay it (CR 118.3, 119.4), though
+# the {2}{B} is in the pool. The cast is given up, so the card goes from exile to the graveyard (CR 702.35a) and Bot1
+# still has 7 life.
+
+[Life]
+Bot1: 7
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Shadowgrange Archfiend
+Mana Crypt
+Mox Jet
+Forest x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shadowgrange Archfiend; Forest)
+Bot1.Accept
+? Bot1.Life = 7
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Life = 7
+Bot1.Graveyard = Shadowgrange Archfiend; Faithless Looting; Forest
+Exile.Count = 0
