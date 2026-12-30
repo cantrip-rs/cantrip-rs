@@ -150,16 +150,11 @@ pub fn each_player_gains_control_of_the_creatures_they_own(g: &mut dyn Game, ite
     each_player_gains_control_of_those_they_own(g, item, |g, id| g.chars(id).is(CardType::Creature))
 }
 
-/// "Each player gains control of all nontoken permanents they own." (CR 613.1b, 108.3, 111.1): the sibling of
-/// `each_player_gains_control_of_the_creatures_they_own`. A token stays with whoever controls it, a nontoken permanent that is
-/// a copy goes home. Brooding Saurian's end-step trigger prints it.
-pub fn each_player_gains_control_of_the_nontoken_permanents_they_own(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    each_player_gains_control_of_those_they_own(g, item, |g, id| !g.obj(id).token)
-}
-
-/// The one instruction behind the two above: every permanent on the battlefield that `which` holds for, to its owner. A player who
-/// has left the game owns nothing on it (CR 800.4a).
-fn each_player_gains_control_of_those_they_own(
+/// "Each player gains control of all [permanents] they own" (CR 613.1b, 108.3, 611.2a): every permanent on the battlefield that
+/// `which` holds for, to its owner, as one instruction with no duration. A token's owner is the player who created it (CR 111.2),
+/// and a player who has left the game owns nothing there (CR 800.4a). Brooding Saurian (nontoken permanents) and The Fall of Lord
+/// Konda (all permanents) print it, besides the creatures of `each_player_gains_control_of_the_creatures_they_own`.
+pub fn each_player_gains_control_of_those_they_own(
     g: &mut dyn Game,
     item: &StackItem,
     which: fn(&dyn Game, ObjectId) -> bool,

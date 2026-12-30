@@ -7,19 +7,9 @@ fn opponents_creature_with_mana_value_4_or_greater(q: &dyn Query, asker: &Asker,
     targets::creature_with_mana_value_at_least::<4>(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
 }
 
-/// "Each player gains control of all permanents they own" (CR 108.3, 613.1b, 611.2a): every permanent on the battlefield, all in one
-/// instruction and for good, so a control effect that lasted until end of turn, or one of an Aura still attached, no longer
-/// decides who controls it. A token's owner is the player who created it (CR 111.2).
+/// "Each player gains control of all permanents they own" (CR 108.3): tokens too.
 fn each_player_gains_control_of_all_they_own(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let players: Vec<PlayerId> = g.state().apnap().collect();
-    let permanents: Vec<ObjectId> = g.state().battlefield().to_vec();
-    instruction(g, |g| {
-        for player in players {
-            let owned: Vec<ObjectId> = permanents.iter().copied().filter(|&id| g.obj(id).owner == player).collect();
-            g.gain_control_of_all(item.object, &owned, player, Duration::Indefinite);
-        }
-    });
-    Ok(())
+    effects::each_player_gains_control_of_those_they_own(g, item, |_, _| true)
 }
 
 pub static BACK: CardDef = CardDef {

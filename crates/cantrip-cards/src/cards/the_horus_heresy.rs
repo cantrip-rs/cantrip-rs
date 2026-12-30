@@ -34,11 +34,11 @@ fn draw_for_each_creature_you_dont_own(g: &mut dyn Game, item: &StackItem) -> Re
 /// knows what was chosen before. Nothing is targeted. All that were chosen are destroyed at once.
 fn each_player_chooses_a_creature_to_destroy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let order: Vec<PlayerId> = g.state().turn_order_from(item.controller).collect();
-    let creatures: Vec<ObjectId> = effects::creatures_on_the_battlefield(g).into_iter().collect();
     let mut chosen: Vec<ObjectId> = Vec::new();
     players::each_in_turn(g, &order, |g, player| {
+        let creatures = effects::creatures_on_the_battlefield(g);
         let one = select::cards(select::exactly(1)).called("creature");
-        for id in choose::select(g, player, item.object, Purpose::Destroy, creatures.clone(), one)? {
+        for id in choose::select(g, player, item.object, Purpose::Destroy, creatures, one)? {
             if !chosen.contains(&id) {
                 chosen.push(id);
             }

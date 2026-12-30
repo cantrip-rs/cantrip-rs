@@ -1,0 +1,38 @@
+# Desertion on Sword of the Realms, the artifact back face of Halvar, God of Battle: "If an effect puts a double-faced card onto the
+# battlefield, it enters with its front face up." (2021-02-05.) Bot1 has Halvar, a 4/4.
+
+[Bot1 Deck]
+Gleemox x5
+Desertion
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Halvar, God of Battle
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Halvar, God of Battle.Cast(Ability: back face)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Desertion.Cast(Stack.Sword of the Realms)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Halvar, God of Battle.Power = 4
+Bot2.Graveyard.Count = 0

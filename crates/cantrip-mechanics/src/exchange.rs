@@ -1,5 +1,5 @@
-//! Exchange (CR 701.12): the keyword action, for life totals (CR 701.12c) and for control of permanents and spells
-//! (CR 701.12b).
+//! Exchange (CR 701.12): the keyword action, for life totals (CR 701.12c), for control of permanents and spells
+//! (CR 701.12b), and for the powers of two creatures.
 
 use cantrip_api::*;
 
@@ -190,4 +190,20 @@ pub fn zones(g: &mut dyn Game, player: PlayerId, a: ZoneKind, b: ZoneKind) {
         moves.extend(g.state().zone(from).iter().filter(|&&id| g.obj(id).is_card()).map(|&card| (card, to)));
     }
     g.move_together(&moves, MoveReason::Other);
+}
+
+/// `a` and `b` exchange powers for `duration`, by `source`'s ability (CR 701.12a, 701.12g): the power each has now is set for the other
+/// (layer 7b, CR 613.4b), by one effect, so what modifies a power goes on applying to the one it was given. If either has left the
+/// battlefield, phased out (CR 702.26b) or has no power (a noncreature permanent, CR 208.3), no part of the exchange happens.
+/// Whether it did. Serene Master prints it.
+pub fn powers(g: &mut dyn Game, source: ObjectId, a: ObjectId, b: ObjectId, duration: Duration) -> bool {
+    if !g.is_on_battlefield(a) || !g.is_on_battlefield(b) {
+        return false;
+    }
+    let (Some(power_a), Some(power_b)) = (g.chars(a).power, g.chars(b).power) else { return false };
+    instruction(g, |g| {
+        g.add_effect(source, a, EffectKind::SetPower(power_b), duration);
+        g.add_effect(source, b, EffectKind::SetPower(power_a), duration);
+    });
+    true
 }

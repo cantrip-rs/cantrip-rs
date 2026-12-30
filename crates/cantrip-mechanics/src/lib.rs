@@ -12,6 +12,7 @@ pub mod ascend;
 pub mod assist;
 pub mod assimilate;
 pub mod attach;
+pub mod aura_swap;
 pub mod attractions;
 pub mod bargain;
 pub mod balance;
