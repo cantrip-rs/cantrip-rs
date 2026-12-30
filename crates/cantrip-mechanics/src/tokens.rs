@@ -1635,6 +1635,10 @@ pub static ZOMBIE: CardDef = CardDef {
     ..token!(Zombie)
 };
 
+/// The X/X blue Zombie creature token (CR 111.4): its size is given as it is made (`create_sized`). Geralf, Visionary Stitcher and
+/// Stitcher Geralf make it.
+pub static BLUE_ZOMBIE: CardDef = CardDef { colors: Some(ColorSet::of(Color::Blue)), power: Some(0), toughness: Some(0), ..ZOMBIE };
+
 /// The 2/2 black Zombie creature token with decayed (CR 111.4, 702.147a): `ZOMBIE` with that keyword. Curse of the Restless Dead,
 /// Ghoulish Procession and Hobbling Zombie make it.
 pub static ZOMBIE_DECAYED: CardDef = CardDef {
@@ -1717,6 +1721,26 @@ pub static KITHKIN: CardDef = CardDef {
     power: Some(1),
     toughness: Some(1),
     ..token!(Kithkin)
+};
+
+/// The 1/1 white Kithkin Soldier creature token (CR 111.4). Cenn's Enlistment, Gwyllion Hedge-Mage and Patrol Signaler make it.
+pub static KITHKIN_SOLDIER: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Kithkin Soldier)
+};
+
+/// The 4/2 green Plant Warrior creature token with reach (CR 111.4). Vengeful Regrowth and Yuma, Proud Protector make it.
+pub static PLANT_WARRIOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Reach]),
+    text: "Reach",
+    ..token!(Plant Warrior)
 };
 
 /// The 1/1 colorless Hero creature token. Job select (Astrologian's Planisphere, Dark Knight's Greatsword, Samurai's Katana)
@@ -2353,6 +2377,17 @@ pub static CAT_GREEN: CardDef = CardDef {
 /// A 1/1 green Cat creature token (CR 111.1). Rin and Seri, Inseparable and Waiting in the Weeds create this exact token.
 pub static CAT_GREEN_1_1: CardDef = CardDef { power: Some(1), toughness: Some(1), ..CAT_GREEN };
 
+/// The 1/1 white Cat Soldier creature token with vigilance (CR 111.4, 702.20). Brimaz, King of Oreskos and Vanguard of Brimaz make it.
+pub static CAT_SOLDIER: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Vigilance]),
+    text: "Vigilance",
+    ..token!(Cat Soldier)
+};
+
 /// "Create [COUNT] 1/1 white Cat creature tokens with lifelink" (CR 701.7, 111.1): every token is made at once, as one event,
 /// under the ability's controller, the card file listing `CAT_LIFELINK` in its `EXTRA`. Basri, Tomorrow's Champion makes one;
 /// Cubwarden and Regal Caracal make two.
@@ -2466,6 +2501,19 @@ pub static VAMPIRE_DEMON: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::Flying]),
     text: "Flying",
     ..token!(Vampire Demon)
+};
+
+/// "A 1/3 black Demon creature token named Plaguebearer of Nurgle" (CR 111.4: its name is given, not made of its subtypes). Great
+/// Unclean One and Nurgle's Rot make it.
+pub static PLAGUEBEARER_OF_NURGLE: CardDef = CardDef {
+    name: "Plaguebearer of Nurgle",
+    has_cost: false,
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Demon]),
+    power: Some(1),
+    toughness: Some(3),
+    ..CardDef::BLANK
 };
 
 /// A 1/2 white Moogle creature token with lifelink (CR 111). Moogles' Valor and Mog, Moogle Warrior create this exact token.
@@ -2912,6 +2960,18 @@ pub static PHYREXIAN_ZOMBIE: CardDef = CardDef {
     ..token!(Phyrexian Zombie)
 };
 
+/// The 2/2 black Zombie Knight creature token with menace (CR 111.4, 702.111). Josu Vess, Lich Knight and Bladewing, Deathless
+/// Tyrant make it.
+pub static ZOMBIE_KNIGHT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Menace]),
+    text: "Menace",
+    ..token!(Zombie Knight)
+};
+
 /// The 1/1 colorless Phyrexian Myr artifact creature token (CR 111.4). Myr Sire and Parasitic
 /// Implant make it.
 pub static PHYREXIAN_MYR: CardDef = CardDef {
@@ -3308,7 +3368,7 @@ pub static SOLDIER_RED_HASTE: CardDef = CardDef {
 };
 
 /// The 0/1 red Kobold creature token named Kobolds of Kher Keep (CR 111.4: a token's name is the one the effect gives it, so it is
-/// not named "Kobold"). Kher Keep and Rosnakht, Heir of Rohgahh make it.
+/// not named "Kobold"). Kher Keep, Prossh, Skyraider of Kher and Rosnakht, Heir of Rohgahh make it.
 pub static KOBOLDS_OF_KHER_KEEP: CardDef = CardDef {
     name: "Kobolds of Kher Keep",
     has_cost: false,
@@ -3682,6 +3742,16 @@ pub fn create_a_fractal_with_x_counters(g: &mut dyn Game, item: &StackItem) -> R
 /// The 1/1 red Elemental creature token. Seasoned Pyromancer and Chandra, Acolyte of Flame make it.
 pub static ELEMENTAL_1_1_RED: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Elemental)
+};
+
+/// The 1/1 blue and red Elemental creature token (CR 111.4). Invasion of Mercadia (Kyren Flamewright) and Joyful Stormsculptor
+/// make it.
+pub static ELEMENTAL_1_1_BLUE_RED: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Blue).0 | ColorSet::of(Color::Red).0)),
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),

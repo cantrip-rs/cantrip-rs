@@ -417,7 +417,8 @@ pub fn you_control_two_or_more_tapped_creatures(q: &dyn Query, asker: &Asker) ->
 
 /// An intervening "if you control two or more [subtype]s" (CR 603.4), as the subtype's number (`lands::sub`), read through the
 /// source's own text (CR 612.2): checked as the ability triggers and again as it resolves, the permanents need not be the same ones.
-/// Ubul Sar Gatekeepers and Saruli Gatekeepers (Gates) and Selkie Hedge-Mage (Forests, Islands) print it.
+/// Ubul Sar Gatekeepers and Saruli Gatekeepers (Gates), Gwyllion Hedge-Mage (Plains, Swamps) and Selkie Hedge-Mage (Forests,
+/// Islands) print it.
 pub fn you_control_two_or_more<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker) -> bool {
     let subtype = crate::lands::word(q, asker.source, SUBTYPE);
     crate::permanents_with_subtype_you_control(q, asker.controller, subtype) >= 2

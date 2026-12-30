@@ -2,19 +2,10 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// A 1/1 blue and red Elemental creature token (CR 111.4).
-pub static ELEMENTAL_1_1_BLUE_RED: CardDef = CardDef {
-    colors: Some(ColorSet(ColorSet::of(Color::Blue).0 | ColorSet::of(Color::Red).0)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    ..token!(Elemental)
-};
-
 /// "Create two 1/1 blue and red Elemental creature tokens. Creatures you control get +1/+0 and gain haste until end of turn."
 /// (CR 111.1, 611.2): the tokens come first, so the pump and haste reach them too.
 fn create_two_elementals_then_pump_and_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &ELEMENTAL_1_1_BLUE_RED, 2)?;
+    tokens::create(g, item.controller, &tokens::ELEMENTAL_1_1_BLUE_RED, 2)?;
     g.end_sentence();
     effects::creatures_you_control_get_and_gain::<1, 0, { Keywords::of(&[Keyword::Haste]).0 }>(g, item)
 }
@@ -40,5 +31,5 @@ pub static CARD: CardDef = CardDef {
     ..oracle::INVASION_OF_MERCADIA
 };
 
-/// The card-local token the Kyren ability creates, registered in the card table.
-pub static EXTRA: &[&CardDef] = &[&ELEMENTAL_1_1_BLUE_RED];
+/// The token the Kyren ability creates, registered in the card table.
+pub static EXTRA: &[&CardDef] = &[&tokens::ELEMENTAL_1_1_BLUE_RED];
