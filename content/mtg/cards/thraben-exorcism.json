@@ -1,0 +1,6 @@
+{
+  "name": "Thraben Exorcism",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target Spirit, creature with disturb, or enchantment."
+}

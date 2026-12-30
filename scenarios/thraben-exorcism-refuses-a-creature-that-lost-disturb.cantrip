@@ -1,0 +1,50 @@
+# Turn to Frog has one of Bot2's two Malevolent Hermits lose all its abilities until end of turn, disturb with them (CR 613.1f): Thraben
+# Exorcism is refused against it, a blue Frog, and exiles the Hermit that still has disturb.
+
+[Bot1 Deck]
+Gleemox x4
+Turn to Frog
+Thraben Exorcism
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Malevolent Hermit x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Malevolent Hermit.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Malevolent Hermit.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Turn to Frog.Cast(Bot2.Battlefield.Malevolent Hermit#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Malevolent Hermit#1.Power = 1
+? Bot2.Battlefield.Malevolent Hermit#2.Power = 2
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+! Bot1.Hand.Thraben Exorcism.Cast(Bot2.Battlefield.Malevolent Hermit#1)
+Bot1.Hand.Thraben Exorcism.Cast(Bot2.Battlefield.Malevolent Hermit#2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Malevolent Hermit.Power = 1
+
+[Expect]
+Exile = Malevolent Hermit

@@ -1,0 +1,48 @@
+# "Creature with disturb" is a creature on the battlefield (CR 109.2): the Malevolent Hermit card Lightning Bolt put into Bot2's
+# graveyard has disturb and is refused; the second Hermit, a Human Wizard on the battlefield, is exiled.
+
+[Bot1 Deck]
+Gleemox x3
+Lightning Bolt
+Thraben Exorcism
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Malevolent Hermit x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Malevolent Hermit.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Malevolent Hermit.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Malevolent Hermit#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Malevolent Hermit
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+! Bot1.Hand.Thraben Exorcism.Cast(Bot2.Graveyard.Malevolent Hermit)
+Bot1.Hand.Thraben Exorcism.Cast(Bot2.Battlefield.Malevolent Hermit)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Malevolent Hermit
+Bot2.Graveyard = Malevolent Hermit
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox
