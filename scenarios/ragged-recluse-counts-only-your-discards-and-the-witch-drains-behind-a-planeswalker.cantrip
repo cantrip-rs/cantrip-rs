@@ -1,0 +1,65 @@
+# Ragged Recluse: "if you discarded a card this turn." On turn 3 Bot1's Mind Rot makes Bot2 discard two cards and nothing triggers
+# at the end step. On turn 5 Bot1 discards to Faithless Looting and it transforms. On turn 7 Odious Witch attacks Jace Beleren:
+# Bot2, the defending player, loses 1 life and Bot1 gains 1 (CR 508.5).
+
+[Variant]
+Bot1: hand 10; maximum 40
+Bot2: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Ragged Recluse
+Mind Rot
+Faithless Looting
+Swamp x2
+Swamp x25
+
+[Bot2 Deck]
+Gleemox x3
+Jace Beleren
+Island x4
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ragged Recluse.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Mind Rot.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+[T3 Bot1.End]
+? Bot2.Graveyard = Island; Island
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ragged Recluse.Power = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Swamp; Swamp)
+[T5 Bot1.End]
+? Stack.Count = 1
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Odious Witch > Bot2.Battlefield.Jace Beleren)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot2.Battlefield.Jace Beleren = (absent)

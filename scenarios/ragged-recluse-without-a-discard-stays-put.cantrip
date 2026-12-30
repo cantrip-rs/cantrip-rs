@@ -1,0 +1,38 @@
+# Ragged Recluse, {1}{B} 2/1: with no discard this turn, the end step trigger's intervening "if" is false, so Ragged Recluse stays
+# a 2/1 and does not transform.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Ragged Recluse
+Hymn to Tourach
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ragged Recluse.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Ragged Recluse.Power = 2
+Bot1.Battlefield.Ragged Recluse.Toughness = 1
+Bot1.Battlefield.Odious Witch = (absent)

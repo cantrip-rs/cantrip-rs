@@ -1,0 +1,18 @@
+{
+  "name": "Ragged Recluse",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Peasant",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "At the beginning of your end step, if you discarded a card this turn, transform this creature.",
+  "backFace": {
+    "name": "Odious Witch",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Human Warlock",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Whenever this creature attacks, defending player loses 1 life and you gain 1 life."
+  }
+}
