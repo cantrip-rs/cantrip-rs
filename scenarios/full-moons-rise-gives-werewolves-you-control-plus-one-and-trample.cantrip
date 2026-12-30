@@ -1,0 +1,66 @@
+# Full Moon's Rise's static ("Werewolf creatures you control get +1/+0 and have trample", CR 613.1f, 702.19a): Bot1's Treacherous Werewolf (2/2)
+# is 3/2 with trample on turn 5 once the enchantment resolves, while Llanowar Elves (not a Werewolf) stays at 1 power. Bot2's own Treacherous
+# Werewolf, cast on turn 6, stays at 2 power, since the enchantment's controller is Bot1 (CR 109.5).
+[Bot1 Deck]
+Forest
+Swamp
+Swamp
+Llanowar Elves
+Treacherous Werewolf
+Full Moon's Rise
+Island x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Swamp
+Treacherous Werewolf
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Treacherous Werewolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Full Moon's Rise.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treacherous Werewolf.Power = 3
+? Bot1.Battlefield.Treacherous Werewolf.Keywords = Trample
+? Bot1.Battlefield.Treacherous Werewolf.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Swamp#3.Activate
+Bot2.Hand.Treacherous Werewolf.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Treacherous Werewolf.Power = 2
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Treacherous Werewolf.Power = 3
+Bot2.Battlefield.Treacherous Werewolf.Power = 2
