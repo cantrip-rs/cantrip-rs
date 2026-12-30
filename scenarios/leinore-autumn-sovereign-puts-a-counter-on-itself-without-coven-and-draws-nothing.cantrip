@@ -1,0 +1,40 @@
+# Leinore, Autumn Sovereign ({2}{G}{W}, 0/4): at the beginning of combat on your turn, a +1/+1 counter goes on up to one target creature you
+# control, then if you control three creatures with different powers, you draw. Bot1 casts Leinore on turn 1 with Black Lotus (green x3) and
+# Mox Pearl (white). Leinore is the only creature, so there is no coven, and the only target is Leinore itself: it becomes a 1/5 and
+# Bot1 draws nothing (the library keeps all sixteen Islands).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Leinore, Autumn Sovereign
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Leinore, Autumn Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Leinore, Autumn Sovereign)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Leinore, Autumn Sovereign.Power = 1
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Leinore, Autumn Sovereign.Power = 1
+Bot1.Library.Count = 16

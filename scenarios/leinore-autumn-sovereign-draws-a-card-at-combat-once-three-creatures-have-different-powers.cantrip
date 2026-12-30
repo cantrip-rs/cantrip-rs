@@ -1,0 +1,69 @@
+# Leinore, Autumn Sovereign: coven on turn 3. Bot1 has Llanowar Elves (1 power, cast turn 1 with Mox Emerald) and, on turn 3, casts Grizzly
+# Bears (2 power) beside Leinore (0 power). At the beginning of combat the +1/+1 counter goes on the Bears (3 power), so Bot1 controls
+# creatures with powers 0, 1 and 3: three different powers, so Bot1 draws a card. Bot1 draws Island in the turn 3 draw step too.
+# Bot2's combat on turn 4 is not one "on your turn": coven still holds and Bot1 draws nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Leinore, Autumn Sovereign
+Black Lotus
+Mox Pearl
+Mox Ruby
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Leinore, Autumn Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Grizzly Bears; Llanowar Elves)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Library.Count = 18
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Library.Count = 18
+Bot1.Hand.Count = 2

@@ -1,0 +1,8 @@
+{
+  "name": "Leinore, Autumn Sovereign",
+  "manaCost": "{2}{G}{W}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Coven — At the beginning of combat on your turn, put a +1/+1 counter on up to one target creature you control. Then if you control three or more creatures with different powers, draw a card."
+}
