@@ -1,0 +1,45 @@
+# Darien, King of Kjeldor: Memnite and Grizzly Bears deal Bot1 1 and 2 combat damage at the same time (CR 510.2). The ability
+# triggers once for all of it (CR 603.2c), and one answer gives three Soldiers. Damage dealt to Bot2 triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Darien, King of Kjeldor
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Memnite
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Darien, King of Kjeldor.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Soldier Token = (absent)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Grizzly Bears > Bot1)
+Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Soldier Token#3.Power = 1
+Bot1.Battlefield.Soldier Token#4 = (absent)
