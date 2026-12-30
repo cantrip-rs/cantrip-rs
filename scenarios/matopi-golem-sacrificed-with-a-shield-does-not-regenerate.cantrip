@@ -1,0 +1,38 @@
+# A regeneration shield replaces a destruction, not a sacrifice (CR 701.21a): with its shield made, Matopi Golem is sacrificed for Village
+# Rites. It is in the graveyard, and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Matopi Golem
+Mox Jet
+Village Rites
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Matopi Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Matopi Golem.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Village Rites.Cast
+Bot1.Choose(Matopi Golem)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Matopi Golem = (absent)
+Bot1.Graveyard.Count = 4
