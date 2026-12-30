@@ -1,0 +1,67 @@
+# "If this artifact has fewer than three charge counters" is asked twice (CR 603.4): with two counters Bot1 casts Opt
+# and another Opt in response. Both abilities triggered, the later one makes it three, and the earlier one then does
+# nothing.
+
+[Variant]
+Bot1: hand 24; maximum 24
+
+[Bot1 Deck]
+Adaptive Training Post
+Opt x4
+Gleemox x12
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Adaptive Training Post.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Adaptive Training Post.Counters.Charge = 2
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Adaptive Training Post.Counters.Charge = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Adaptive Training Post.Counters.Charge = 3
