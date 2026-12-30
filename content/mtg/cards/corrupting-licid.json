@@ -1,0 +1,8 @@
+{
+  "name": "Corrupting Licid",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Licid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{B}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {B} to end this effect.\nEnchanted creature has fear. (It can't be blocked except by artifact creatures and/or black creatures.)"
+}

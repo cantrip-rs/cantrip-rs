@@ -1,0 +1,80 @@
+# Corrupting Licid: "{B}, {T}: ... becomes an Aura enchantment with enchant creature. Attach it to target creature.
+# You may pay {B} to end this effect." and "Enchanted creature has fear." {R} pays for neither. Bot1's Phyrexian
+# Walker wears it: Bot2's Llanowar Elves can't block it (CR 702.36b), its Ornithopter (artifact) does on turn 3 and
+# its Festering Goblin (black) on turn 5. Once {B} is paid the Walker has no fear, and on turn 7 the Elves block it.
+
+[Bot1 Deck]
+Black Lotus
+Corrupting Licid
+Mox Ruby
+Swamp
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Emerald
+Llanowar Elves
+Festering Goblin
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Corrupting Licid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Festering Goblin.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Corrupting Licid.Activate(Bot1.Battlefield.Phyrexian Walker; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Corrupting Licid.Activate(Bot2.Battlefield.Mox Emerald)
+Bot1.Battlefield.Corrupting Licid.Activate(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Corrupting Licid.Types = Enchantment
+? Bot1.Battlefield.Corrupting Licid.Subtypes = Aura
+? Bot1.Battlefield.Corrupting Licid.AttachedTo = Phyrexian Walker
+! Bot1.Corrupting Licid.Activate(Mana: short)
+? Bot1.Battlefield.Phyrexian Walker.Keywords = Fear
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+! Bot2.Block(Llanowar Elves > Phyrexian Walker)
+Bot2.Block(Ornithopter > Phyrexian Walker)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+! Bot2.Block(Llanowar Elves > Phyrexian Walker)
+Bot2.Block(Festering Goblin > Phyrexian Walker)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Corrupting Licid.Activate
+? Bot1.Mana = {R}
+? Stack.Count = 0
+? Bot1.Battlefield.Corrupting Licid.Types = Creature
+? Bot1.Battlefield.Corrupting Licid.Subtypes = Licid
+? Bot1.Battlefield.Corrupting Licid.AttachedTo = (absent)
+? Bot1.Battlefield.Phyrexian Walker.Keywords = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot2.Block(Llanowar Elves > Phyrexian Walker)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot1.Battlefield = Corrupting Licid; Mox Ruby; Phyrexian Walker; Swamp
