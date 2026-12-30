@@ -1,0 +1,8 @@
+{
+  "name": "Deathcap Cultivator",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Druid",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Add {B} or {G}.\nDelirium — This creature has deathtouch as long as there are four or more card types among cards in your graveyard."
+}
