@@ -1,0 +1,87 @@
+# Convert to Slime (CR 608.2c) with only three card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune; land:
+# discarded Plains and Islands, no creature). The same three permanents are destroyed as in the four-type scenario, but the delirium clause
+# creates no token.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Plains
+Island
+Island
+Island
+Forest
+Swamp
+Convert to Slime
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x7
+Forest
+Crop Sigil
+Memnite x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Crop Sigil.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Convert to Slime.Cast
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Target(Bot2.Battlefield.Memnite#2)
+Bot1.Target(Bot2.Battlefield.Crop Sigil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Crop Sigil = (absent)
+Bot1.Battlefield.Ooze Token = (absent)
