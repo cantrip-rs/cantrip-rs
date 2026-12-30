@@ -1,0 +1,6 @@
+{
+  "name": "Illusion of Choice",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "You choose how each player votes this turn.\nDraw a card."
+}

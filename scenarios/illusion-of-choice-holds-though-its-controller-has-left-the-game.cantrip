@@ -1,0 +1,59 @@
+# Illusion of Choice's rule lasts for the turn though its controller leaves the game (CR 611.2a, 800.4a). In a game of four Bot2
+# casts it in response to Bot1's Plea for Power and concedes once it has resolved. The choices that were Bot2's are made by
+# another player, whom Bot1, the controller of Plea for Power, chooses for each (CR 800.4g): Bot3 chooses Bot1's vote and
+# Bot3's, knowledge both times, and Bot4 its own, time. Each choice is known to the players choosing later (CR 101.4b). Knowledge
+# wins: Bot1 draws three cards and takes no extra turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Plea for Power
+Island x17
+
+[Bot2 Deck]
+Mox Sapphire
+Illusion of Choice
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Bot4 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Library.Count = 11
+Bot1.Hand.Plea for Power.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Illusion of Choice.Cast
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+? Stack = Plea for Power
+Bot2.Concede
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Modes(knowledge)
+? Bot3.Chose = knowledge
+Bot1.ChoosePlayer(Bot3)
+Bot3.Modes(knowledge)
+? Bot3.Chose = knowledge; knowledge
+Bot1.ChoosePlayer(Bot4)
+Bot4.Modes(time)
+? Bot1.Library.Count = 8
+[T6 Bot3.Main1]
+
+[Expect]
+Bot2.LostTo = Conceded
+Bot1.Library.Count = 8

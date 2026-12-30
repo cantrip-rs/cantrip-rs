@@ -122,6 +122,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-195](#ki-195-a-question-about-putting-more-than-255-counters-says-255) | A question about putting more than 255 counters says 255 | Pri-3 | Open |
 | [KI-197](#ki-197-a-freely-chosen-amount-of-damage-is-at-most-10000000) | A freely chosen amount of damage is at most 10,000,000 | Pri-3 | Won't fix: beyond practical scale |
 | [KI-198](#ki-198-nihiloors-question-doesnt-say-which-opponent-the-creature-is-tapped-for) | Nihiloor's question doesn't say which opponent the creature is tapped for | Pri-2 | Open |
+| [KI-319](#ki-319-illusion-of-choices-questions-dont-say-whose-vote-is-chosen) | Illusion of Choice's questions don't say whose vote is chosen | Pri-2 | Open |
 
 ## Issues
 
@@ -1509,6 +1510,21 @@ theirs the same way. Display only.
 **Notes.** `Purpose::PutCounters(CounterKind, u8)` carries the number the question shows, so past 255 the caption says 255 (Yuna,
 Vastwood Hydra, Soulstinger, bolster, amass). Every counter is put on: the effect has its own number. The fix is a 32-bit number in
 the purpose and what the host sends. Display only.
+
+### KI-319: Illusion of Choice's questions don't say whose vote is chosen
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | protocol (`crates/cantrip-state/src/decision.rs`, `RequestKind`), mechanics (`crates/cantrip-mechanics/src/vote.rs`) | 2026-12-29, review of Illusion of Choice |
+
+**Notes.** "You choose how each player votes this turn" asks its controller for every vote, in turn order. `ChooseModes`, `ChooseCards`
+and `ChoosePlayer` name no voter, so the same question comes once for each vote and only the turn order tells them apart; the caption
+of a vote for a player ("gets your vote") reads as the chooser's own. The engine gives each vote to the right voter. The fix is a player
+in the request that the host sends and the client's caption names, the same as KI-198's. Display only.
+
+**Scenarios.**
+- [`scenarios/illusion-of-choice-chooses-every-secret-vote-in-a-three-player-game.cantrip`](../scenarios/illusion-of-choice-chooses-every-secret-vote-in-a-three-player-game.cantrip) -
+  one player asked for three votes
 
 ### KI-198: Nihiloor's question doesn't say which opponent the creature is tapped for
 
