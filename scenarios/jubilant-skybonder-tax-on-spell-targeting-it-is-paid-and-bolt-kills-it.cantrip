@@ -1,0 +1,43 @@
+# Jubilant Skybonder: "Spells your opponents cast that target this creature cost {2} more to cast." Bot1 casts the 2/2 flier on turn 1
+# with three Moxes. On turn 2 Bot2 pays the {2} more (Lightning Bolt costs {R}, so {2}{R} in all), with Mox Ruby, Mox Emerald and a
+# Mountain, and the Bolt kills the Skybonder.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Jubilant Skybonder
+Island x16
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Mox Emerald
+Mountain
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jubilant Skybonder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jubilant Skybonder)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jubilant Skybonder = (absent)
+Bot1.Graveyard = Jubilant Skybonder
