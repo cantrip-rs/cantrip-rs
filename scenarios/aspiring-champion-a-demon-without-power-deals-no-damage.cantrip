@@ -1,0 +1,43 @@
+# Artificial Evolution changes Demon to Thopter in Aspiring Champion's text (CR 612.2): Ornithopter, a Thopter with power 0, enters and deals no damage.
+
+[Bot1 Deck]
+Gleemox x5
+Aspiring Champion
+Artificial Evolution
+Plains
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Aspiring Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Aspiring Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Demon)
+Bot1.Modes(Thopter)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aspiring Champion > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Graveyard = Aspiring Champion; Artificial Evolution
