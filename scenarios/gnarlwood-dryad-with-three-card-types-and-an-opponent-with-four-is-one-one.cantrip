@@ -1,0 +1,55 @@
+# Gnarlwood Dryad's delirium counts only cards in YOUR graveyard (CR 207.2c). Turn 1 Black Lotus pays for a Wheel of Fortune, which puts
+# Black Lotus (artifact), Wheel of Fortune (sorcery) and four Islands (land) into Bot1's graveyard: three card types, not four. The same
+# Wheel makes Bot2 discard Ornithopter (artifact creature), Lightning Bolt (instant) and Islands (land): four types in Bot2's graveyard,
+# which must not count. The Dryad cast on turn 7 stays a 1/1 with deathtouch.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Island
+Island
+Island
+Island
+Forest
+Plains
+Gnarlwood Dryad
+Forest
+Forest
+Island x5
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gnarlwood Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gnarlwood Dryad.Power = 1
+
+[Expect]
+Bot1.Battlefield.Gnarlwood Dryad.Power = 1
+Bot1.Battlefield.Gnarlwood Dryad.Toughness = 1
+Bot1.Battlefield.Gnarlwood Dryad.Keywords = Deathtouch
+Bot1.Graveyard.Count = 6
