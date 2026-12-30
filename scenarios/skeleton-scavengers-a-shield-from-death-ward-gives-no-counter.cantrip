@@ -1,0 +1,46 @@
+# Death Ward's shield saves Skeleton Scavengers from Murder, but it did not regenerate "this way" (CR 701.19a), so nothing triggers and it
+# keeps its one counter. With no shield left, the second Murder destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Skeleton Scavengers
+Mox Pearl
+Death Ward
+Black Lotus
+Murder
+Black Lotus
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skeleton Scavengers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Death Ward.Cast(Bot1.Battlefield.Skeleton Scavengers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Skeleton Scavengers)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Skeleton Scavengers.Tapped = true
+? Bot1.Battlefield.Skeleton Scavengers.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Skeleton Scavengers)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Skeleton Scavengers = (absent)
