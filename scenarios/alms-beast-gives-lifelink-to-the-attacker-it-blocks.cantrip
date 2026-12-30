@@ -1,0 +1,65 @@
+# Bot2's Grizzly Bears attacks and Alms Beast blocks it: the Bears are blocked by the Beast, so they have lifelink and gain Bot2 2 (20 to 22); the Beast has no lifelink.
+[Bot1 Deck]
+Plains
+Swamp
+Plains
+Swamp
+Alms Beast
+Plains
+Swamp
+Plains x20
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Alms Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Alms Beast > Grizzly Bears)
+[T8 Bot2.EndCombat]
+? Bot1.Battlefield.Alms Beast.Keywords = (absent)
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main2]
+[Expect]
+Bot2.Life = 22
+Bot1.Life = 20
