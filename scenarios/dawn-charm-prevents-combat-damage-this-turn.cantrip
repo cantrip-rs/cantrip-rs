@@ -1,0 +1,34 @@
+# Dawn Charm's first mode ("Prevent all combat damage that would be dealt this turn"): Llanowar Elves attacks Bot2 unblocked on turn 3, and the Charm
+# cast after attackers are declared, paid by Plains and Forest, prevents its combat damage so Bot2 stays at 20.
+[Bot1 Deck]
+Forest
+Plains
+Llanowar Elves
+Dawn Charm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Dawn Charm.Cast
+Bot1.Modes(Prevent all combat damage)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Graveyard = Dawn Charm
