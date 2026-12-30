@@ -1,0 +1,6 @@
+{
+  "name": "Steely Resolve",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a creature type.\nCreatures of the chosen type have shroud. (They can't be the targets of spells or abilities.)"
+}

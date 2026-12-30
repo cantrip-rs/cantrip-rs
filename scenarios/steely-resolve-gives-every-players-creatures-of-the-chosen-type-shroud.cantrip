@@ -1,0 +1,72 @@
+# Steely Resolve naming Elf: both players' Llanowar Elves get shroud, so even their controller can't target them, while a
+# Holy Strength already on Bot1's Elves stays. Bot2's Grizzly Bears are no Elf and stay targetable.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Holy Strength
+Steely Resolve
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Llanowar Elves
+Grizzly Bears
+Forest
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Steely Resolve.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Keywords = Shroud
+? Bot2.Battlefield.Llanowar Elves.Keywords = Shroud
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Steely Resolve.Types = Enchantment
+Bot1.Battlefield.Steely Resolve.Colors = Green
