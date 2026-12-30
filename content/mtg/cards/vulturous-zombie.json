@@ -1,0 +1,11 @@
+{
+  "name": "Vulturous Zombie",
+  "manaCost": "{3}{B}{G}",
+  "type": "Creature — Plant Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever a card is put into an opponent's graveyard from anywhere, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

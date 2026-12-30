@@ -1,0 +1,54 @@
+# Vulturous Zombie: "from anywhere", and one trigger for each card (CR 603.2c). On turn 3 Bot1's Tome Scour puts five cards of Bot2's library into
+# Bot2's graveyard (five counters), and Mind Rot makes Bot2 discard two cards (two more). Bot1's own two spells go to Bot1's graveyard and do
+# not count: the Zombie is a 10/10.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gleemox
+Vulturous Zombie
+Tome Scour
+Mind Rot
+Plains x12
+
+[Bot2 Deck]
+Forest
+Mountain
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vulturous Zombie.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mind Rot.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest; Mountain)
+
+[Expect]
+Bot2.Graveyard.Count = 7
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Vulturous Zombie.Counters.PlusOnePlusOne = 7
+Bot1.Battlefield.Vulturous Zombie.Power = 10
