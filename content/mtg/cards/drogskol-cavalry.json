@@ -1,0 +1,11 @@
+{
+  "name": "Drogskol Cavalry",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Spirit Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever another Spirit you control enters, you gain 2 life.\n{3}{W}: Create a 1/1 white Spirit creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
