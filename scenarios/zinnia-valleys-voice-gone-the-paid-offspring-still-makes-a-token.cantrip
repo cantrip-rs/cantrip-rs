@@ -1,0 +1,61 @@
+# Bot2 kills Zinnia with Memnite on the stack, its offspring paid: the spell keeps the ability it gained as it was cast, so Memnite's trigger still comes. Bot2 kills Memnite
+# too with that on the stack: the token is still made, a 1/1 copy of Memnite as it was (the ruling).
+
+[Bot1 Deck]
+Gleemox x5
+Zinnia, Valley's Voice
+Memnite
+Memnite
+Mountain x12
+
+[Bot2 Deck]
+Gleemox x2
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Zinnia, Valley's Voice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Modes(pay an additional)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Zinnia, Valley's Voice)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Zinnia, Valley's Voice
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Token = true
+Bot1.Hand.Memnite.Cast
+! Bot1.Modes
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite#3 = (absent)
