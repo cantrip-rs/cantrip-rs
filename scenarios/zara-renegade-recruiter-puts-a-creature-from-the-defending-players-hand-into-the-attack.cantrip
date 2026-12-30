@@ -1,0 +1,58 @@
+# Zara, 4/3 flying, attacks Bot3: Bot1 looks at Bot3's hand and puts Serra Angel onto the battlefield tapped and attacking (4 + 4 damage). Disenchant is no creature card,
+# Bot2's Memnite isn't in that hand, and two creature cards are too many. At the beginning of the next end step the Angel returns to Bot3's hand.
+
+[Bot1 Deck]
+Gleemox x5
+Zara, Renegade Recruiter
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Serra Angel
+Disenchant
+Grizzly Bears
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Zara, Renegade Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Zara, Renegade Recruiter > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Disenchant)
+! Bot1.Choose(Serra Angel; Grizzly Bears)
+Bot1.Choose(Serra Angel)
+? Bot1.Battlefield.Serra Angel.Tapped = true
+? Stack.Count = 0
+[T4 Bot1.Main2]
+? Bot3.Life = 12
+? Bot2.Life = 20
+[T4 Bot1.End]
+? Bot1.Battlefield.Serra Angel.Power = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot3.Hand.Serra Angel.Power = 4
+Bot1.Battlefield.Serra Angel = (absent)
+Bot1.Battlefield.Zara, Renegade Recruiter.Power = 4
