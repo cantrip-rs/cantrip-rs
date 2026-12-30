@@ -1,0 +1,74 @@
+# Two of Brago's Representative give Bot1 three votes (CR 701.38d, the rulings: each gives one more), the same choice or different ones, all
+# before Bot2 votes; the additional vote of Tivit, Seller of Secrets comes after them and is declined. Votes for evidence, bribery and
+# evidence, then Bot2's for evidence: three Clues and one Treasure. As Tivit deals combat damage on turn 7 it is accepted: evidence,
+# bribery, bribery, bribery and Bot2's evidence, two more Clues and three more Treasures.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gleemox
+Brago's Representative
+Brago's Representative
+Tivit, Seller of Secrets
+Gleemox
+Gleemox
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Brago's Representative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Brago's Representative.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Tivit, Seller of Secrets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(evidence)
+Bot1.Modes(bribery)
+Bot1.Modes(evidence)
+Bot1.Decline
+Bot2.Modes(evidence)
+? Bot1.Battlefield = Brago's Representative; Brago's Representative; Gleemox; Gleemox; Gleemox; Tivit, Seller of Secrets; Clue Token; Clue Token; Clue Token; Treasure Token
+[T7 Bot1.Main1]
+Bot1.Attack(Tivit, Seller of Secrets > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(evidence)
+Bot1.Modes(bribery)
+Bot1.Modes(bribery)
+Bot1.Accept
+Bot1.Modes(bribery)
+Bot2.Modes(evidence)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Brago's Representative; Brago's Representative; Gleemox; Gleemox; Gleemox; Tivit, Seller of Secrets; Clue Token; Clue Token; Clue Token; Clue Token; Clue Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token
+Bot1.Battlefield.Brago's Representative#1.Power = 1
+Bot1.Battlefield.Brago's Representative#1.Toughness = 4

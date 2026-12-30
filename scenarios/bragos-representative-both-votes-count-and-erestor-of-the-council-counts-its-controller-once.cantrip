@@ -1,0 +1,89 @@
+# Bot2 has Brago's Representative and casts Plea for Power, Bot1 has Erestor of the Council. Bot2 votes for time and for knowledge, Bot1
+# for knowledge: knowledge has two votes to one, so Bot2 draws three cards. Bot2 voted for the choice Bot1 voted for (a Treasure) and for
+# another one (Bot1 scries 1 and draws). On turn 4 Bot2 votes for time twice and Bot1 for knowledge: time wins, two votes to one, and
+# Bot2 takes an extra turn; Bot2 is one opponent who voted otherwise, however many votes that was, so Bot1 scries 1 and draws one card.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Erestor of the Council
+Island
+Island
+Island
+Memnite
+Plains
+Ornithopter
+Swamp
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Brago's Representative
+Plea for Power
+Plea for Power
+Wastes x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Erestor of the Council.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Brago's Representative.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Plea for Power.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(time)
+Bot2.Modes(knowledge)
+Bot1.Modes(knowledge)
+? Bot2.Hand.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Memnite)
+? Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Brago's Representative; Treasure Token
+? Bot1.Hand = Island; Island; Island; Plains
+[T4 Bot2.Main1]
+? Bot1.Hand = Island; Island; Island; Plains; Ornithopter
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Plea for Power.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(time)
+Bot2.Modes(time)
+Bot1.Modes(knowledge)
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Swamp)
+? Bot1.Hand = Island; Island; Island; Plains; Ornithopter; Mountain
+? Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Brago's Representative; Treasure Token
+[T5 Bot2.Main1]
+
+[Expect]
+Turn = 5
