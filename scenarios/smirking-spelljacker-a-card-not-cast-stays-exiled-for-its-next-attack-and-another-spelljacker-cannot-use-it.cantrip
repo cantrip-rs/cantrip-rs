@@ -1,0 +1,73 @@
+# The first Spelljacker exiles Memnite, cast by Bot2. The second one's ability has no target. Both attack on turn 5:
+# only the first has a card exiled with it, so one ability triggers, and Bot1 leaves Memnite in exile. On turn 7 it
+# triggers again and Bot1 casts Memnite, under its own control.
+
+[Variant]
+Bot1: hand 12; maximum 12
+
+[Bot1 Deck]
+Smirking Spelljacker
+Smirking Spelljacker
+Gleemox x10
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Smirking Spelljacker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Smirking Spelljacker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Smirking Spelljacker#1 > Bot2; Smirking Spelljacker#2 > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.Main2]
+? Exile = Memnite
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Smirking Spelljacker#1 > Bot2; Smirking Spelljacker#2 > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Exile.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 8
