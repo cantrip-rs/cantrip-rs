@@ -1,0 +1,42 @@
+# "X is the number of oil counters on this artifact": under Solemnity Font of Progress enters with no counters, so X is
+# 0 and Bot2 mills nothing. The {3} and the tap are paid all the same.
+
+[Bot1 Deck]
+Black Lotus
+Solemnity
+Mox Sapphire
+Font of Progress
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Font of Progress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Font of Progress.Activate(Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 8
+Bot1.Battlefield.Font of Progress.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true

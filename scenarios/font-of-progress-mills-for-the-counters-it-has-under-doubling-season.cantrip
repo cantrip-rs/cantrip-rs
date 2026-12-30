@@ -1,0 +1,45 @@
+# "This artifact enters with two oil counters on it": under Doubling Season it enters with four (CR 614.1c), and X is
+# the number it has as the ability resolves, so Bot2 mills four cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Doubling Season
+Mox Sapphire
+Font of Progress
+Island
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Font of Progress.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Font of Progress.Counters.Oil = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Font of Progress.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Font of Progress.Counters.Oil = 4
