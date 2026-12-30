@@ -1,0 +1,51 @@
+# Gnottvold Hermit: "{5}{U/P}: Transform this creature. Activate only as a sorcery." Turn 1 Bot1 casts the Hermit from four Moxen
+# (Emerald supplies the green). On turn 3 the Hermit attacks Bot2, which has no creature, and is tapped in the second main phase.
+# The Forest and five Moxen pay {5} and the U of {U/P}, so Bot1.Life stays 20.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Gnottvold Hermit
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gnottvold Hermit.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gnottvold Hermit > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Gnottvold Hermit.Tapped = true
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gnottvold Hermit.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Chrome Host Hulk.Power = 5
+Bot1.Battlefield.Chrome Host Hulk.Toughness = 5
+Bot1.Battlefield.Gnottvold Hermit = (absent)
+Bot1.Life = 20
