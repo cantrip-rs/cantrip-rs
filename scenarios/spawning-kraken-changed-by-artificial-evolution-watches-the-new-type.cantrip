@@ -1,0 +1,40 @@
+# "Leviathan" is a creature type word in Spawning Kraken's text (CR 612.2): changed to Bear by Artificial Evolution, Grizzly Bears that connects makes a Kraken and
+# Nemesis of Reason, a Leviathan, that connects beside it makes none.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Spawning Kraken
+Nemesis of Reason
+Grizzly Bears
+Artificial Evolution
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Spawning Kraken.Cast(Ability: Without paying)
+Bot1.Hand.Nemesis of Reason.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Spawning Kraken; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Leviathan)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Nemesis of Reason > Bot2; Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Kraken Token.Power = 9
+Bot1.Battlefield.Count = 5
