@@ -1,0 +1,30 @@
+# Grasping Dunes' {T}: Add {C} (CR 605.1a): the Dunes is a land with a colorless mana ability, and it is not a creature, so it is not
+# a creature to sacrifice for anything. Played on turn 1, it taps for one colorless mana, and the pool empties at the end of the phase.
+
+[Bot1 Deck]
+Grasping Dunes
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Grasping Dunes.Play
+Bot1.Battlefield.Grasping Dunes.Activate(Ability: Add)
+? Bot1.Mana = {C}
+[T1 Bot1.End]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Grasping Dunes.Tapped = true
+Bot1.Battlefield.Grasping Dunes.Types = Land
+Bot1.Battlefield.Grasping Dunes.Power = (absent)
+Bot1.Mana =

@@ -1,0 +1,37 @@
+# Grasping Dunes' {1}, {T}, sacrifice ability (CR 118.3, 602.2b) puts one -1/-1 counter on Bot1's own Grizzly Bears (2/2): it survives as a
+# 1/1 on turn 5, where two counters would have killed it. The {1} is paid by one Forest, and the Dunes is sacrificed as a sorcery (CR 602.5d).
+
+[Bot1 Deck]
+Forest
+Forest
+Grizzly Bears
+Grasping Dunes
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Grasping Dunes.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Grasping Dunes.Activate(Ability: {1}; Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Power = 1
+Bot1.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Battlefield.Grasping Dunes = (absent)
+Bot1.Graveyard = Grasping Dunes
