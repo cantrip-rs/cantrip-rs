@@ -1,0 +1,51 @@
+# Defensive Maneuvers ({3}{W} instant: creatures of the type of your choice get +0/+4) is cast on turn 3 naming Thopter. Both Ornithopters,
+# Bot1's and Bot2's, become 0/6, since the pump is not limited to your creatures. Memnite, a Construct, stays 1/1. All are back on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Memnite
+Ornithopter
+Defensive Maneuvers
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Defensive Maneuvers.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot1.Modes(Thopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 6
+? Bot2.Battlefield.Ornithopter.Toughness = 6
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite.Toughness = 1
