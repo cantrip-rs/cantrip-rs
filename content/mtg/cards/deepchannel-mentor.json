@@ -1,0 +1,8 @@
+{
+  "name": "Deepchannel Mentor",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Blue creatures you control can't be blocked."
+}
