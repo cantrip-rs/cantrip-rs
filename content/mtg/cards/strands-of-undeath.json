@@ -1,0 +1,6 @@
+{
+  "name": "Strands of Undeath",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, target player discards two cards.\n{B}: Regenerate enchanted creature."
+}

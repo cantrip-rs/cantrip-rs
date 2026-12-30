@@ -1,0 +1,62 @@
+# Strands of Undeath's regeneration is refused on turn 8 when Mox Jet, the only black source, is already tapped (it was tapped on turn 7
+# and does not untap until Bot1's next untap step): the Shock is lethal and the 0/2 Ornithopter dies. The same board pays {B} and
+# regenerates in the regeneration scenario, which is the positive control.
+[Bot1 Deck]
+Mox Jet
+Strands of Undeath
+Ornithopter
+Plains
+Plains
+Plains
+Island
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island
+Island
+Island
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Strands of Undeath.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Plains; Island)
+[T5 Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+! Bot1.Battlefield.Strands of Undeath.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Graveyard.Count = 2
