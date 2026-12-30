@@ -1,0 +1,39 @@
+# Gift of the Woods on Bot1's Memnite. Turn 3, Bot1's enchanted Memnite attacks and Bot2's Ornithopter (0/2) blocks it: the creature
+# becomes blocked, so the trigger fires once, gives it +0/+3 and gains Bot1 1 life (20 -> 21). Ornithopter deals no damage.
+
+[Bot1 Deck]
+Memnite
+Mox Emerald
+Gift of the Woods
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gift of the Woods.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
