@@ -1,0 +1,71 @@
+# Artificial Evolution makes the Plants of Dowsing Dagger's text Elves while it is a spell, and Bot2 gets two Elf tokens
+# (CR 612.2a). Bot2 destroys the Dagger with Shatter while its combat damage ability waits: it stays in the graveyard, and
+# no Lost Vale appears.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Memnite
+Dowsing Dagger
+Artificial Evolution
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Shatter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dowsing Dagger.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Dowsing Dagger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plant)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elf Token#2.Subtypes = Elf
+? Bot2.Battlefield.Plant Token = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Dowsing Dagger.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Dowsing Dagger)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Lost Vale = (absent)
+Bot1.Graveyard = Dowsing Dagger; Black Lotus; Artificial Evolution

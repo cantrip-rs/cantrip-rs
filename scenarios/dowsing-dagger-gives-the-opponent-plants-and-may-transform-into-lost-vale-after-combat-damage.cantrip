@@ -1,0 +1,58 @@
+# Dowsing Dagger, {2}: "When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with
+# defender. Equipped creature gets +2/+1. Whenever equipped creature deals combat damage to a player, you may transform
+# this Equipment. Equip {2}." (CR 111.2, 701.27a.) The Plants are Bot2's. The equipped Memnite is a 3/2 and, unblocked,
+# deals 3 to Bot2; Bot1 accepts, and Lost Vale, which is a land and attached to nothing, adds three red mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Dowsing Dagger
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dowsing Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Plant Token#2.Toughness = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Dowsing Dagger.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+Bot1.Battlefield.Lost Vale.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Lost Vale.Types = Land
+Bot1.Battlefield.Dowsing Dagger = (absent)
+Bot1.Battlefield.Plant Token = (absent)
+Bot2.Battlefield.Plant Token#1.Power = 0
+Bot2.Battlefield.Plant Token#1.Colors = Green
+Bot2.Battlefield.Plant Token#1.Keywords = Defender
