@@ -1,0 +1,54 @@
+# Bot2's Universal Automaton, a Hero, gets neither trample nor a counter as Memnite blocks it. Bot1's own She-Hulk then attacks unblocked and nothing triggers.
+
+[Bot1 Deck]
+Gleemox x6
+She-Hulk, Wallbreaker
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Gleemox
+Universal Automaton
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.She-Hulk, Wallbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Universal Automaton.Keywords = Changeling
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Universal Automaton > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Memnite > Universal Automaton)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(She-Hulk, Wallbreaker > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.She-Hulk, Wallbreaker.Counters.PlusOnePlusOne = (absent)

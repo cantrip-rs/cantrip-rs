@@ -1,0 +1,11 @@
+{
+  "name": "She-Hulk, Wallbreaker",
+  "manaCost": "{5}{R}",
+  "type": "Legendary Creature — Gamma Hero",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nOther Heroes you control have trample.\nWhenever a Hero you control becomes blocked, put a +1/+1 counter on that Hero for each creature blocking it.",
+  "keywords": [
+    "Trample"
+  ]
+}
