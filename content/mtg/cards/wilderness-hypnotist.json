@@ -1,0 +1,8 @@
+{
+  "name": "Wilderness Hypnotist",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Target red or green creature gets -2/-0 until end of turn."
+}

@@ -1,0 +1,49 @@
+# Sleight of Mind changes "red" in Wilderness Hypnotist's ability to "blue" (CR 612.2): Bot2's red Raging Goblin is refused as the
+# target, and the blue Hypnotist itself (1/3) can be chosen: it is -1/3.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mox Sapphire
+Wilderness Hypnotist
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wilderness Hypnotist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Wilderness Hypnotist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+! Bot1.Battlefield.Wilderness Hypnotist.Activate(Bot2.Battlefield.Raging Goblin)
+Bot1.Battlefield.Wilderness Hypnotist.Activate(Bot1.Battlefield.Wilderness Hypnotist)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Wilderness Hypnotist.Power = -1
+Bot1.Battlefield.Wilderness Hypnotist.Toughness = 3
+Bot2.Battlefield.Raging Goblin.Power = 1
