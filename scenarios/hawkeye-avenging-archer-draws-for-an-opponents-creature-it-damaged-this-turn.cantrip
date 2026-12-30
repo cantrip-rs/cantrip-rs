@@ -1,0 +1,75 @@
+# Hawkeye deals 1 damage to Bot2's Memnite, which dies: Bot1 draws a card. On turn 5 it deals 1 to Grizzly Bears and Shock does the rest:
+# any damage by Hawkeye this turn will do (CR 603.4). Bot2's Ornithopter, killed by Lightning Bolt alone the same turn, draws nothing.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Gleemox x6
+Hawkeye, Avenging Archer
+Shock
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Hawkeye, Avenging Archer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Hawkeye, Avenging Archer.Keywords = Reach
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Hawkeye, Avenging Archer.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Hawkeye, Avenging Archer.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Ornithopter; Memnite
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 4
+Bot2.Graveyard = Grizzly Bears; Ornithopter; Memnite
