@@ -1,0 +1,72 @@
+# Redemption Choir: "return target permanent card with mana value 3 or less from your graveyard to the battlefield",
+# whenever it "enters or attacks". On turn 3 Bot1 has powers 1, 2 and 3. Hill Giant (mana value 4) and Buried Alive (a
+# sorcery) are refused as targets and Savannah Lions comes back. On turn 5 the Choir attacks and a Black Lotus comes
+# back.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Memnite
+Grizzly Bears
+Buried Alive
+Redemption Choir x10
+Savannah Lions
+Hill Giant
+Redemption Choir x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Savannah Lions; Hill Giant)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Redemption Choir.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Hill Giant)
+! Bot1.Target(Buried Alive)
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Redemption Choir > Bot2)
+Bot1.Target(Black Lotus#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Battlefield = Black Lotus; Grizzly Bears; Memnite; Mox Emerald; Mox Pearl; Redemption Choir; Savannah Lions
+Bot1.Graveyard = Buried Alive; Hill Giant; Black Lotus
