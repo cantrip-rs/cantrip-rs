@@ -1,0 +1,39 @@
+# Brimaz, King of Oreskos: "Whenever Brimaz attacks, create a 1/1 white Cat Soldier creature token with vigilance that's
+# attacking." Three players: Brimaz attacks Bot2 and its controller has the token attack Bot3 (CR 508.4). The token enters
+# untapped.
+
+[Bot1 Deck]
+Black Lotus
+Brimaz, King of Oreskos
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Brimaz, King of Oreskos.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Brimaz, King of Oreskos > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Combat.Attackers = Brimaz, King of Oreskos > Bot2; Cat Soldier Token > Bot3
+? Bot1.Battlefield.Cat Soldier Token.Tapped = false
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 19
+Bot1.Battlefield.Cat Soldier Token.Keywords = Vigilance
+Bot1.Battlefield.Cat Soldier Token.Colors = White
+Bot1.Battlefield.Cat Soldier Token.Subtypes = Cat; Soldier
+Bot1.Battlefield.Cat Soldier Token.Power = 1
+Bot1.Battlefield.Cat Soldier Token.Toughness = 1
+Bot1.Battlefield.Brimaz, King of Oreskos.Keywords = Vigilance
