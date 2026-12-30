@@ -1,0 +1,73 @@
+# Slaughter Pact: "Destroy target nonblack creature. At the beginning of your next upkeep, pay {2}{B}. If you don't, you lose the
+# game." On Bot2's turn Bot1 casts two for nothing at Bot2's Memnites, having been refused the black Walking Corpse. At Bot1's next
+# upkeep two triggers wait, one per Pact: Bot1 pays one with exactly {2}{B} and declines the other with a Black Lotus still
+# untapped, and loses (CR 118.12, 104.3e).
+
+[Bot1 Deck]
+Slaughter Pact x2
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Memnite x2
+Walking Corpse
+Swamp
+Swamp x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot2.Pass
+! Bot1.Hand.Slaughter Pact.Cast(Bot2.Battlefield.Walking Corpse)
+Bot1.Hand.Slaughter Pact.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Slaughter Pact.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mox Jet; Mox Emerald; Walking Corpse
+[T3 Bot1.Upkeep]
+Bot1.Triggers(Slaughter Pact; Slaughter Pact)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{B}
+Bot1.PayCost
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Result = Bot2 won
+Turn = 3
