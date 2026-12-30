@@ -1,0 +1,62 @@
+# Hama Pashar, Ruin Seeker as Bot1's commander meets the legend rule with a Clone of it: the Clone stays, Hama goes back to the command
+# zone, and the Clone's copy of the ability makes Trapped Entry trigger twice: each player loses 2 life, and Bot1 gains 3 for Radiant Solar.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Commander]
+Hama Pashar, Ruin Seeker
+
+[Bot1 Deck]
+Gleemox x8
+Clone
+Radiant Solar
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Hama Pashar, Ruin Seeker.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Choose(Hama Pashar, Ruin Seeker#2)
+Bot1.Accept
+? Bot1.Command = Hama Pashar, Ruin Seeker
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Battlefield.Hama Pashar, Ruin Seeker.Power = 2
+? Bot1.Life = 41
+? Bot2.Life = 38
+? Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Hama Pashar, Ruin Seeker.Power = 2
+Bot1.Life = 41
+Bot2.Life = 38
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
