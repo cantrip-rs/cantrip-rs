@@ -1,0 +1,66 @@
+# Ludevic's Test Subject: "{1}{U}: Put a hatchling counter on this creature. Then if there are five or more hatchling counters on it,
+# remove all of them and transform it." Bot1 casts the Subject on turn 3 and activates it once on each of turns 5, 7, 9, 11 and 13.
+# The fifth counter (turn 13) takes all five off and transforms it into Ludevic's Abomination (13/13 trample).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Ludevic's Test Subject
+Island x30
+
+[Bot2 Deck]
+Mountain x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ludevic's Test Subject.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ludevic's Test Subject.Activate
+
+[Expect]
+Bot1.Battlefield.Ludevic's Abomination.Power = 13
+Bot1.Battlefield.Ludevic's Abomination.Toughness = 13
+Bot1.Battlefield.Ludevic's Abomination.Counters.Hatchling = (absent)

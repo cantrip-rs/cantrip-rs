@@ -1,0 +1,25 @@
+# Ludevic's Test Subject's front face is a 0/3 with Defender, cast for {1}{U} with Mox Sapphire and Mox Ruby.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Ludevic's Test Subject
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ludevic's Test Subject.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ludevic's Test Subject.Power = 0
+[Expect]
+Bot1.Battlefield.Ludevic's Test Subject.Power = 0
+Bot1.Battlefield.Ludevic's Test Subject.Toughness = 3
+Bot1.Battlefield.Ludevic's Test Subject.Keywords = Defender
