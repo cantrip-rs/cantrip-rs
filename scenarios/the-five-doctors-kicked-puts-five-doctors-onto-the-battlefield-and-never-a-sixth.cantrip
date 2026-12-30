@@ -1,0 +1,68 @@
+# Kicked for {5} more, the cards go onto the battlefield instead of Bot1's hand, and Bot1 reveals them first. Six
+# Doctors are there to find, but Bot1 may take no more than five.
+
+[Variant]
+Bot1: hand 13; maximum 13
+
+[Bot1 Deck]
+The Five Doctors
+Entomb
+Gleemox x11
+The Ninth Doctor
+The Tenth Doctor
+The War Doctor
+The Third Doctor
+The Seventh Doctor
+The Fugitive Doctor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(The Ninth Doctor)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Green)
+Bot1.Hand.The Five Doctors.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(The Ninth Doctor; The Tenth Doctor; The War Doctor; The Third Doctor; The Seventh Doctor; The Fugitive Doctor)
+Bot1.Search(The Ninth Doctor; The Tenth Doctor; The War Doctor; The Third Doctor; The Fugitive Doctor)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.The Ninth Doctor.Types = Creature
+Bot1.Battlefield.The Tenth Doctor.Types = Creature
+Bot1.Battlefield.The War Doctor.Types = Creature
+Bot1.Battlefield.The Third Doctor.Types = Creature
+Bot1.Battlefield.The Fugitive Doctor.Types = Creature
+Bot1.Battlefield.The Seventh Doctor = (absent)
+Bot1.Revealed = The Fugitive Doctor; The Ninth Doctor; The Tenth Doctor; The Third Doctor; The War Doctor
+Bot1.Shuffles = 2
