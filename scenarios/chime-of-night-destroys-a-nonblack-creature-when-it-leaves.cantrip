@@ -1,0 +1,50 @@
+# Chime of Night's leave-the-battlefield trigger destroys Bot2's nonblack Memnite after Vendetta destroys the enchanted Ornithopter; Bot1 loses 2 life to Vendetta (Oracle text, CR 603.10a, 700.2).
+[Bot1 Deck]
+Chime of Night
+Vendetta
+Swamp
+Swamp
+Forest
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Chime of Night.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vendetta.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2

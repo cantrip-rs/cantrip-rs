@@ -1,0 +1,6 @@
+{
+  "name": "Chime of Night",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura is put into a graveyard from the battlefield, destroy target nonblack creature."
+}
