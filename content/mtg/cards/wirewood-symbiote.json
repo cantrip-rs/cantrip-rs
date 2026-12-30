@@ -1,0 +1,8 @@
+{
+  "name": "Wirewood Symbiote",
+  "manaCost": "{G}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Return an Elf you control to its owner's hand: Untap target creature. Activate only once each turn."
+}

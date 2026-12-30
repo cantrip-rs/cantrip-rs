@@ -1,0 +1,42 @@
+# Wirewood Symbiote's ability is "activate only once each turn". On turn 3 it returns Elvish Mystic and untaps Llanowar Elves; a second
+# activation the same turn, targeting Wirewood Symbiote itself, is refused. Hand at the end: Swamp, Island, Island and the Mystic, 4 cards.
+
+[Bot1 Deck]
+Forest
+Forest
+Llanowar Elves
+Elvish Mystic
+Wirewood Symbiote
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Wirewood Symbiote.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wirewood Symbiote.Activate(Target: Llanowar Elves)
+Bot1.Choose(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Wirewood Symbiote.Activate(Target: Wirewood Symbiote)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Hand.Count = 4

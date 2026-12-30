@@ -1,0 +1,26 @@
+# With no Elf on the battlefield, Wirewood Symbiote's return-an-Elf cost cannot be paid, so the ability is refused on turn 1 and Wirewood
+# stays a 1/1 Insect.
+
+[Bot1 Deck]
+Forest
+Wirewood Symbiote
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wirewood Symbiote.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Wirewood Symbiote.Activate(Cost: short; Target: Wirewood Symbiote)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wirewood Symbiote.Power = 1
+Bot1.Battlefield.Wirewood Symbiote.Toughness = 1
+Stack.Count = 0
