@@ -1,0 +1,66 @@
+# Timothar ({4}{B}{B}, 4/4): Vampire Nighthawk dies, Bot1 pays {1} and exiles it for a 1/1 black Bat with flying. As the Bat deals combat damage to Bot2 it is sacrificed and Vampire Nighthawk returns tapped.
+
+[Bot1 Deck]
+Gleemox x6
+Timothar, Baron of Bats
+Vampire Nighthawk
+Murder
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Timothar, Baron of Bats.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+? Exile = Vampire Nighthawk
+? Bot1.Battlefield.Bat Token.Power = 1
+? Bot1.Battlefield.Bat Token.Colors = Black
+? Bot1.Battlefield.Bat Token.Keywords = Flying
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Bat Token > Bot2)
+[T7 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Bat Token = (absent)
+Bot1.Battlefield.Vampire Nighthawk.Tapped = true
+Exile.Count = 0

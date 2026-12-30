@@ -1,0 +1,46 @@
+# Timothar: "another nontoken Vampire you control". The 1/1 Vampire token of Legion's Landing dies to Shock, and nothing triggers.
+
+[Bot1 Deck]
+Gleemox x6
+Timothar, Baron of Bats
+Legion's Landing
+Shock
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Timothar, Baron of Bats.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Legion's Landing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Token.Power = 1
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Vampire Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Token = (absent)
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Timothar, Baron of Bats.Power = 4
