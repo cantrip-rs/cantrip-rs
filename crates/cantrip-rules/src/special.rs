@@ -263,6 +263,11 @@ pub(crate) fn granted_special_actions(s: &GameState, player: PlayerId) -> impl I
         EffectKind::PlayerSpecialAction { ability, about, timing } => {
             Some(OwnSpecialAction { source: effect.source, ability, about, timing, effect: Some(effect) })
         }
+        // "You may pay [cost] to end this effect": the player is told which by what the permanent it made an Aura is attached to.
+        EffectKind::PayToEnd(ability) if live(s, effect.affected) => {
+            let about = s.obj(effect.affected).attached_to.map_or(Target::None, Target::Object);
+            Some(OwnSpecialAction { source: effect.source, ability, about, timing: SpecialActionTiming::Priority, effect: Some(effect) })
+        }
         _ => None,
     })
 }
@@ -338,7 +343,8 @@ pub(crate) fn player_special_action_options(cx: &Cx, player: PlayerId, options: 
 /// Taking the action the `n`th of `own_special_actions` lets `player` take (CR 116.2c): a special action, its cost paid and
 /// its effect done at once, about what the effect names (`EffectKind::PlayerSpecialAction`). An action that stops a delayed
 /// triggered ability from triggering (CR 116.2c, `Delayed::unless`) then does: that ability is gone, and the effect that
-/// allowed the action, having done what it allowed, ends with it.
+/// allowed the action, having done what it allowed, ends with it. One that ends the effect it is a part of
+/// (`EffectKind::PayToEnd`) ends all of it, and no other effect.
 pub(crate) fn player_special_action(cx: &mut Cx, player: PlayerId, n: u8) -> R<()> {
     let Some(&OwnSpecialAction { source, ability, about, effect, timing: SpecialActionTiming::Priority }) = own_special_actions(cx, cx.cards(), player).get(usize::from(n)) else { return Err(Stop::Cancel) };
     let named = [about];
@@ -348,6 +354,11 @@ pub(crate) fn player_special_action(cx: &mut Cx, player: PlayerId, n: u8) -> R<(
     {
         cx.st().delayed_remove(at);
         cx.st().effects_retain(|e| *e != effect);
+    }
+    if let Some(ContinuousEffect { kind: EffectKind::PayToEnd(_), timestamp, .. }) = effect {
+        cx.st().effects_retain(|e| e.timestamp != timestamp);
+        cx.g.check.unsettled = true;
+        cx.state_changed();
     }
     Ok(())
 }

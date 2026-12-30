@@ -3191,6 +3191,14 @@ unless they pay {1} before that draw step") is made with it by `Game::delayed_tr
 effect by its timestamp (`Delayed::unless`), and taking the action takes away that ability and ends the effect, which allowed
 the action once.
 
+"You may pay [cost] to end this effect" (CR 116.2c: the Licids) is `EffectKind::PayToEnd`, a part of the effect it ends: made in
+the one instruction with the effect's other parts, it has their timestamp (`begin_effect`), and the action, offered as the
+others are, ends every part with that timestamp and nothing else. So a Licid that became an Aura twice, each time by an
+activation of its own, is two effects, each paid for alone, and what the effect changed comes back as each ends: the
+permanent is no Aura and is a creature again, and the state-based actions unattach it (CR 704.5p). It is about the
+permanent, so it goes with it (CR 400.7), unlike `PlayerSpecialAction`, which is about the player. "This creature loses this
+ability" is another part, `EffectKind::LoseAbility`: that ability alone, every instance of it (CR 113.10b), in layer 6.
+
 "As an additional cost to cast this spell, you may sacrifice any number of nonland permanents. This spell costs {1} less
 to cast for each permanent sacrificed this way" (Rottenmouth Viper) is `pay::chosen::SACRIFICE` measured, its number the
 announcement, with `Cost::less_each`: how many is announced as the spell is cast (CR 601.2b), no X though it is announced as

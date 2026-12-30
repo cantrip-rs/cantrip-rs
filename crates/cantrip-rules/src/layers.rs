@@ -1783,7 +1783,7 @@ fn granted_statics(cards: &CardTable, object_timestamp: u32, fx: &[ContinuousEff
 }
 
 /// The abilities `fx`, an object's own effects in timestamp order, granted it (`EffectKind::AddAbility`, CR 613.1f) that a
-/// later "loses all abilities" effect has not taken (CR 613.7), of those `wanted` accepts, oldest first: each with the
+/// later "loses all abilities" or "loses this ability" effect has not taken (CR 613.7), of those `wanted` accepts, oldest first: each with the
 /// timestamp its effect has (CR 613.7a: the later of the object's, `object_timestamp`, and the granting effect's) and the
 /// effect as its giver. A grant of the same ability twice is two. What a static ability took is not looked at: the caller
 /// asks the object's abilities for that. The granted static abilities the layers apply (`granted_statics`,
@@ -1798,6 +1798,7 @@ pub(crate) fn effect_grants<'a>(
         match e.kind {
             EffectKind::AddAbility(ability) if wanted(ability) => granted.push((e.timestamp.max(object_timestamp), ability, Giver::of_effect(e))),
             EffectKind::LoseAllAbilities => granted.clear(),
+            EffectKind::LoseAbility(lost) => granted.retain(|&(_, ability, _)| ability != lost),
             _ => {}
         }
     }
@@ -2411,6 +2412,7 @@ fn part_rank(kind: &EffectKind) -> u8 {
         | EffectKind::LoseProtection
         | EffectKind::LoseWard
         | EffectKind::LoseEnchant(_)
+        | EffectKind::LoseAbility(_)
         | EffectKind::LosePrevention { .. }
         | EffectKind::SetColors(_) => 1,
         EffectKind::AddTypes(_) | EffectKind::AddSupertypes(_) => 2,
@@ -4377,6 +4379,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::AddAbility(_)
         | EffectKind::Enchant(_)
         | EffectKind::LoseEnchant(_)
+        | EffectKind::LoseAbility(_)
         | EffectKind::LosePrevention { .. }
         | EffectKind::MustAttack
         | EffectKind::Toxic(_) => Layer::Ability,
@@ -4446,6 +4449,16 @@ fn lose_ward(cards: &CardTable, chars: &mut Chars) {
             *slot = None;
         }
     }
+}
+
+/// One ability lost (CR 613.1f), every instance of it (CR 113.10b); the abilities after it close up, in order, as those
+/// "loses all abilities except mana abilities" keeps do.
+fn lose_ability(lost: AbilityRef, chars: &mut Chars) {
+    let mut kept = [None; cantrip_state::MAX_ABILITIES];
+    for (slot, ability) in chars.abilities.iter().flatten().filter(|a| **a != lost).enumerate() {
+        kept[slot] = Some(*ability);
+    }
+    chars.abilities = kept;
 }
 
 /// CR 113.10b: every instance of the prevention ability `card` prints `index`th that it was given (`AbilityDef::Prevention`) by this
@@ -4589,16 +4602,8 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
                     chars.abilities[slot] = Some(AbilityRef::enchant_given(card));
                 }
             }
-            // An enchant ability lost (CR 613.1f), every instance of it (CR 113.10b); the abilities after it close up, in
-            // order, as those "loses all abilities except mana abilities" keeps do.
-            (Layer::Ability, EffectKind::LoseEnchant(card)) => {
-                let lost = AbilityRef::enchant(card);
-                let mut kept = [None; cantrip_state::MAX_ABILITIES];
-                for (slot, ability) in chars.abilities.iter().flatten().filter(|a| **a != lost).enumerate() {
-                    kept[slot] = Some(*ability);
-                }
-                chars.abilities = kept;
-            }
+            (Layer::Ability, EffectKind::LoseEnchant(card)) => lose_ability(AbilityRef::enchant(card), chars),
+            (Layer::Ability, EffectKind::LoseAbility(ability)) => lose_ability(ability, chars),
             // A prevention ability lost: the instances given it by now go here, one given later is kept (CR 613.7, 113.10c). The printed
             // one, which every such effect is later than, is no field of `Chars`: `CardTable::lost_prevention` answers for it.
             (Layer::Ability, EffectKind::LosePrevention { card, index }) => lose_prevention(cards, card, index, chars),

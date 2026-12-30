@@ -557,7 +557,8 @@ as an `ActivateAbility` option numbered `PLAYER_SPECIAL_ACTION + n`, below `PLAY
 with more such effects at once is offered the first 136, and the later ones not at all - never another effect's action.
 Each is one Guardian Angel or Channel (or a copy of one) resolved this turn, since the effect lasts until end of turn (a
 Channel's is offered in the mana-ability windows, under the same numbering): 137 in a turn, by hand on a clock, is out of
-reach.
+reach. A Licid's effect (`EffectKind::PayToEnd`) is offered the same way and lasts until it is paid for, but takes the Licid's ability
+away: more than one of a Licid needs an untap in response for each.
 
 **Scenarios.** None: no game played by hand reaches it.
 

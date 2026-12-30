@@ -2433,6 +2433,10 @@ pub enum EffectKind {
     /// An enchant ability is read only off the object's abilities (`attach::enchants`), so taking it from them is all
     /// the loss is.
     LoseEnchant(CardId),
+    /// It loses this ability (CR 113.10, 613.1f), layer 6, at its timestamp: every instance of it (CR 113.10b), whether its own
+    /// card's, a copy effect's or one another effect gave it; one given after it is kept, and so is every other ability. "This creature
+    /// loses this ability" (the Licids).
+    LoseAbility(AbilityRef),
     /// Goaded by the effect's controller (CR 701.15a): attacks each combat if able, and attacks a player other than
     /// the goader if able (CR 701.15b). An effect, not an ability: a goaded creature that loses its abilities is still goaded.
     Goaded,
@@ -2782,6 +2786,12 @@ pub enum EffectKind {
     /// turn, you may pay {1} any time you could cast an instant. If you do, prevent the next 1 damage that would be dealt to
     /// that permanent or player this turn".
     PlayerSpecialAction { ability: AbilityRef, about: Target, timing: SpecialActionTiming },
+    /// "You may pay [cost] to end this effect" (CR 116.2c): for as long as the effect it is a part of lasts, the effect's controller may
+    /// pay the cost of the `special_action` ability of the source card's `delayed` list, any time they have priority, and then
+    /// that whole effect ends: every part of it, which one instruction made together (`Game::one_instruction`) and which share
+    /// its timestamp (CR 613.7b), and no other effect, the same ability's earlier or later one among them. About the
+    /// `affected` object, so it ends with that object, as the other parts do. The Licids.
+    PayToEnd(AbilityRef),
     /// A copy effect (CR 707.2, layer 1) on the `affected` permanent, for its duration (CR 611.2b): it holds the copiable
     /// values it was applied over, put back when it ends (or handed to the next later copy effect on the permanent, CR
     /// 613.7: `GameState::effect_remove`). The copy the latest one makes is in `Obj::copy`. `entered`: it is the one the permanent

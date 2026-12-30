@@ -288,6 +288,8 @@ mod opponent_modes_tests;
 #[cfg(test)]
 mod pawprint_tests;
 #[cfg(test)]
+mod pay_to_end_tests;
+#[cfg(test)]
 mod special_action_cost_tests;
 #[cfg(test)]
 mod slot_targets_cost_tests;
@@ -2958,7 +2960,8 @@ impl<'a> Cx<'a> {
         // `effect_scope`); the layers apply those from one source on one object as one effect (CR 613.6,
         // `layers::collect_entries`). A replacement or prevention effect, found by its timestamp, has one of its own, as
         // does what a mana ability activated within the instruction makes (`with_mana_interval` begins its own scope).
-        let layered = layers::effect_layer(kind).is_some();
+        // "You may pay [cost] to end this effect" names the effect it is a part of by that timestamp (CR 116.2c).
+        let layered = layers::effect_layer(kind).is_some() || matches!(kind, EffectKind::PayToEnd(_));
         let timestamp = match self.g.effect_scope {
             Some(Some(shared)) if layered => shared,
             Some(None) if layered => {

@@ -1118,6 +1118,13 @@ impl<'a> Projector<'a> {
                 let text = crate::prompt::players_own_text(game, self.viewer, ability, about);
                 summary.pending_effects.push(if p == self.viewer { format!("{name}: {text}") } else { format!("Their {name}'s effect: {text}") });
             }
+            // "You may pay [cost] to end this effect" (CR 116.2c): the Licids', told by what each is attached to.
+            if let EffectKind::PayToEnd(ability) = e.kind {
+                let name = game.cards.get(ability.card).name;
+                let about = s.obj(e.affected).attached_to.map_or(Target::None, Target::Object);
+                let text = crate::prompt::players_own_text(game, self.viewer, ability, about);
+                summary.pending_effects.push(if p == self.viewer { format!("{name}: {text}") } else { format!("Their {name}'s effect: {text}") });
+            }
         }
         // "Whenever [event] this turn" / "when you next [event] this turn" / "until your next turn, whenever [event]" (CR 603.7b):
         // a delayed triggered ability that waits for its event, on no object, so the page says it beside its controller's life
