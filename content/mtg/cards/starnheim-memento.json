@@ -1,0 +1,6 @@
+{
+  "name": "Starnheim Memento",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {W}.\n{1}{W}, {T}: Target creature gets +1/+1 and gains flying until end of turn. Activate only as a sorcery."
+}

@@ -1,0 +1,42 @@
+# "Activate only as a sorcery" (CR 602.5d) refuses the pump in Bot1's own beginning of combat and in Bot2's main phase, each time with an
+# untapped Island and three Moxen to pay {1}{W}. On turn 5, a main phase, the Pearl is tapped in the first main phase: in the second the
+# Island, the Jet and the Ruby are three mana without white, so {1}{W} cannot be paid.
+
+[Bot1 Deck]
+Starnheim Memento
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Memnite
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Starnheim Memento.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Starnheim Memento.Activate(Ability: {1}{W}, {T}; Bot1.Battlefield.Memnite)
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Starnheim Memento.Activate(Ability: {1}{W}, {T}; Bot1.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Starnheim Memento.Activate(Ability: {1}{W}, {T}; Mana: short; Bot1.Battlefield.Memnite)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Starnheim Memento.Tapped = false
+Bot1.Battlefield.Memnite.Power = 1
