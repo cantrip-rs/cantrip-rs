@@ -1,0 +1,6 @@
+{
+  "name": "Withering Gaze",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent reveals their hand. You draw a card for each Forest and green card in it."
+}

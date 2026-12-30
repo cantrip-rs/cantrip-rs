@@ -1,0 +1,31 @@
+# Withering Gaze on Bot2's hand of Dryad Arbor (a green Forest: one card), Grizzly Bears (green), Forest and four Islands: Bot1 draws
+# three cards. The whole hand is revealed. Bot1 itself is no target.
+
+[Bot1 Deck]
+Gleemox x3
+Withering Gaze
+Island x20
+
+[Bot2 Deck]
+Dryad Arbor
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+! Bot1.Hand.Withering Gaze.Cast(Bot1)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Withering Gaze.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Dryad Arbor; Grizzly Bears; Forest; Island; Island; Island; Island
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
