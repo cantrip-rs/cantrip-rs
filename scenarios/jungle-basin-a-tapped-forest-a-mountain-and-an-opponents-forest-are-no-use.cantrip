@@ -1,0 +1,30 @@
+# Only an untapped Forest its controller controls can be returned: Bot1 has a tapped Forest and an untapped Mountain and
+# Bot2 an untapped Forest, so Jungle Basin is sacrificed without a question.
+
+[Bot1 Deck]
+Forest
+Mountain
+Jungle Basin
+Mountain x18
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Jungle Basin.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Forest; Mountain
+Bot1.Graveyard = Jungle Basin
+Bot2.Battlefield = Forest
