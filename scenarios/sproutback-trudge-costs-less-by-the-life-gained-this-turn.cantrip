@@ -1,0 +1,47 @@
+# Sproutback Trudge: "This spell costs {X} less to cast, where X is the amount of life you gained this turn." Healing Salve gains
+# Bot1 3 life, so the Trudge costs {4}{G}{G} (six mana) rather than {7}{G}{G}. Black Lotus gives WWW, one W pays for the Salve,
+# and four Forests pay the rest (CR 601.2f, 118.7a). The Trudge is cast from hand and lands on the battlefield as a 9/7.
+
+[Bot1 Deck]
+Black Lotus
+Healing Salve
+Sproutback Trudge
+Forest x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Sproutback Trudge.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Sproutback Trudge.Power = 9
+Bot1.Battlefield.Sproutback Trudge.Toughness = 7
