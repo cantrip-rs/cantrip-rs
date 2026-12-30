@@ -1,0 +1,6 @@
+{
+  "name": "Synchronized Strike",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Untap up to two target creatures. They each get +2/+2 until end of turn."
+}
