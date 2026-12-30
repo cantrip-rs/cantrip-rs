@@ -1,0 +1,97 @@
+# Quakebringer, foretold on turn 1 and cast from exile on turn 4, is a Giant on the battlefield: at turn 7's upkeep it triggers once
+# and deals 2 damage to Bot2 and Bot3, not on their upkeeps. Bot2's Healing Salve gains nothing; Bot1's gains 3. On turn 7 Conspiracy
+# makes it an Elf: at turn 10's upkeep it still triggers, no Giant there (the ruling), and Bot1 returns it to the hand with Unsummon in
+# response: the 2 damage is dealt all the same.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Lotus
+Quakebringer
+Healing Salve
+Conspiracy
+Unsummon
+Mox Sapphire
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quakebringer.Foretell
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Exile.Quakebringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 20
+Bot2.Hand.Mox Pearl.Cast
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 23
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Conspiracy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Quakebringer.Subtypes = Elf
+[T10 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Quakebringer)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Quakebringer = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 10
+Bot1.Life = 23
+Bot2.Life = 16
+Bot3.Life = 16

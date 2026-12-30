@@ -1,0 +1,88 @@
+# Quakebringer in the graveyard: Bot1 murders it on turn 1, and turn 3's upkeep triggers nothing without a Giant of Bot1's own (Bot2
+# has one). Bot1 casts Hill Giant on turn 3, and turn 5's upkeep triggers; Bot2's Lightning Bolt kills that Giant in response, and the
+# 2 damage is dealt all the same. Its first ability does not work there: Bot2's Healing Salve gains 3. Turn 7's upkeep, with no Giant
+# left, triggers nothing.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Quakebringer
+Murder
+Mox Jet
+Black Lotus
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Black Lotus
+Mox Ruby
+Hill Giant
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Quakebringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Quakebringer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hill Giant = (absent)
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 21
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot2.Life = 21
+Bot1.Graveyard.Count = 7

@@ -194,7 +194,8 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
         && itself(subject, subject.len(), name)
     {
         zones = zones.with(ZoneKind::Graveyard);
-        if after.starts_with(" or on the battlefield") {
+        // Or the battlefield named first: "... is on the battlefield or if [this] is in your graveyard" (Quakebringer).
+        if after.starts_with(" or on the battlefield") || before.ends_with(&format!("if {subject} is on the battlefield or if {subject}")) {
             zones = zones.with(ZoneKind::Battlefield);
         }
     }
@@ -206,6 +207,7 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
 fn the_reader_reads_the_printed_forms() {
     let both = ZoneKinds(ON_THE_STACK.0 | ON_THE_BATTLEFIELD.0);
     for (text, name, zones) in [
+        ("At the beginning of your upkeep, Quakebringer deals 2 damage to each opponent. This ability triggers only if Quakebringer is on the battlefield or if Quakebringer is in your graveyard and you control a Giant.", "Quakebringer", ZoneKinds(IN_A_GRAVEYARD.0 | ON_THE_BATTLEFIELD.0)),
         ("At the beginning of your upkeep, if this card is exiled with a scream counter on it, remove a scream counter from it.", "All Hallow's Eve", ZoneKinds::of(&[ZoneKind::Exile])),
         ("When this card is exiled, you gain 1 life.", "Test", ON_THE_BATTLEFIELD),
         ("When you cast this spell, take an extra turn after this one.", "Emrakul, the Aeons Torn", ON_THE_STACK),
@@ -222,6 +224,8 @@ fn the_reader_reads_the_printed_forms() {
         ("Whenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.", "Vengevine", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if this card is in your graveyard, you may pay 1 life. If you do, return it to your hand.", "Master of Death", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if Firemane Angel is in your graveyard or on the battlefield, you may gain 1 life.", "Firemane Angel", ZoneKinds(IN_A_GRAVEYARD.0 | ON_THE_BATTLEFIELD.0)),
+        // Another object on the battlefield is no zone of this one's.
+        ("At the beginning of your upkeep, if your commander is on the battlefield or if this card is in your graveyard, you gain 1 life.", "Test", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if Firemane Angel is in your graveyard, you may gain 1 life.", "Firemane Angel", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if your commander is in your graveyard or on the battlefield, you gain 1 life.", "Test", ON_THE_BATTLEFIELD),
         // CR 113.6m's exception: the condition puts the card into the graveyard, so it functions where it triggers from.
