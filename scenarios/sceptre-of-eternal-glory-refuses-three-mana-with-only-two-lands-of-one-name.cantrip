@@ -1,0 +1,49 @@
+# Sceptre of Eternal Glory: "{T}: Add three mana of any one color. Activate only if you control three or more lands with the same name."
+# On turn 9 Bot1 controls two Forests, two Islands and one Mountain: no name has three, so the three-mana ability is refused,
+# while the one-mana ability still adds {R}.
+
+[Bot1 Deck]
+Sceptre of Eternal Glory
+Forest
+Forest
+Island
+Mountain
+Island
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sceptre of Eternal Glory.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Sceptre of Eternal Glory.Activate(Ability: #2; Color: Red)
+Bot1.Battlefield.Sceptre of Eternal Glory.Activate(Ability: #1; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Sceptre of Eternal Glory.Tapped = true
