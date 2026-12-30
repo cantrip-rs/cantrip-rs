@@ -1,0 +1,41 @@
+# Nature's Resurgence on turn 5 with both Memnites still on the battlefield, so no creature card is in either graveyard: no player draws.
+# Bot1 library 13 to 11 (turn 3 and turn 5 draws); Bot2 library 13 to 12 (turn 2) to 11 (turn 4).
+
+[Bot1 Deck]
+Forest x4
+Memnite
+Black Lotus
+Nature's Resurgence
+Forest x13
+
+[Bot2 Deck]
+Memnite
+Plains x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nature's Resurgence.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 11
+Bot2.Library.Count = 11

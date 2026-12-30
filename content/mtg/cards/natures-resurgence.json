@@ -1,0 +1,6 @@
+{
+  "name": "Nature's Resurgence",
+  "manaCost": "{2}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Each player draws a card for each creature card in their graveyard."
+}
