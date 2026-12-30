@@ -1,0 +1,44 @@
+# Mythos of Nethroi destroys Bot2's Llanowar Elves, a creature that is not an artifact, because it is a creature (Oracle text: destroy target nonland permanent if it's a creature or if {G}{W} was spent to cast this spell).
+[Bot1 Deck]
+Mythos of Nethroi
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mythos of Nethroi.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Graveyard = Mythos of Nethroi

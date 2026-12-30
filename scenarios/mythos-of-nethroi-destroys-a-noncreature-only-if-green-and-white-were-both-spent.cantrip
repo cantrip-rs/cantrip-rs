@@ -1,0 +1,54 @@
+# Mythos of Nethroi ({2}{B}), three of them aimed at Bot2's Mox Sapphire, no creature. Paid {G}{R}{B} on turn 3 and {W}{R}{B} on turn 5 the Mox stays:
+# only one of the two colors was spent. Paid {G}{W}{B} on turn 7, {G}{W} for the generic part, {G}{W} was spent (CR 601.2h) and the Mox is destroyed.
+[Bot1 Deck]
+Mythos of Nethroi
+Mythos of Nethroi
+Mythos of Nethroi
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Swamp x13
+[Bot2 Deck]
+Mox Sapphire
+Island x19
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mythos of Nethroi.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+? Bot2.Battlefield.Mox Sapphire.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mythos of Nethroi.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+? Bot2.Battlefield.Mox Sapphire.Tapped = false
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mythos of Nethroi.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 7
+Bot2.Graveyard = Mox Sapphire
+Bot1.Graveyard.Count = 3
