@@ -1,0 +1,45 @@
+# Roar of the Crowd with Dwarf chosen, the same board as the Construct scenario: Bot1 controls no Dwarf, so the number of permanents of the
+# chosen type is zero and Bot2 stays at 20 (CR 608.2d, 205.3m, 120.3). Two Constructs on Bot1's side do not count.
+
+[Bot1 Deck]
+Roar of the Crowd
+Memnite x2
+Mountain
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Roar of the Crowd.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+
+[Expect]
+Bot2.Life = 20

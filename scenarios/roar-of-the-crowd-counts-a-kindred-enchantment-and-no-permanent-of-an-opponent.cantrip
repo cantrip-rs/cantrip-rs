@@ -1,0 +1,41 @@
+# Roar of the Crowd with Faerie chosen counts permanents, not creatures: Bot1's Bitterblossom, a Kindred Enchantment, is one
+# (CR 308.1). Bot2's Scryb Sprites, a Faerie too, isn't Bot1's. Bot2 is dealt 1.
+
+[Bot1 Deck]
+Black Lotus x3
+Bitterblossom
+Roar of the Crowd
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Forest
+Scryb Sprites
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Scryb Sprites.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Roar of the Crowd.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Faerie)
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
