@@ -1,0 +1,45 @@
+# "Whenever this creature deals combat damage to an opponent, target player mills four cards": Mindscour Dragon, cast on turn 5
+# off Black Lotus and three Islands, attacks on turn 7 and is unblocked; its 4 combat damage takes Bot2 to 16 and Bot1 targets Bot2,
+# which mills four Islands (CR 510.2, 603.2, 603.3d, 701.17a). Bot2 plays a land each turn, so its hand never exceeds seven.
+
+[Bot1 Deck]
+Black Lotus
+Mindscour Dragon
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mindscour Dragon.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Attack(Mindscour Dragon > Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Mindscour Dragon.Power = 4

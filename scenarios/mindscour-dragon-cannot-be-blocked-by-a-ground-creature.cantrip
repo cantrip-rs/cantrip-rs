@@ -1,0 +1,48 @@
+# Mindscour Dragon ({4}{U}{U}, 4/4 flying) is cast on turn 1 off two Black Lotuses (six blue). On turn 3 it attacks, and Bot2's Memnite
+# has no flying, so it cannot block (CR 702.9b): the block is refused and the Dragon's 4 damage takes Bot2 from 20 to 16. Its combat
+# damage trigger targets Bot2, which mills four cards (CR 510.2, 603.2, 603.3d, 701.17a).
+
+[Bot1 Deck]
+Mindscour Dragon
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Mindscour Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mindscour Dragon > Bot2)
+! Bot2.Block(Memnite > Mindscour Dragon)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard.Count = 4
