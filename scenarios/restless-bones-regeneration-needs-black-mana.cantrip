@@ -1,0 +1,49 @@
+# Restless Bones' "{1}{B}: Regenerate this creature." (CR 701.19a): Bot1 taps Mox Jet on turn 3, the only black source, so on turn 4 Bot2's Shock
+# is lethal and the regeneration is refused for mana: the Bones die and no shield is made. The positive control is the sibling scenario that pays with Mox Jet.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Restless Bones
+Memnite
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Restless Bones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Restless Bones)
+Bot2.Pass
+! Bot1.Battlefield.Restless Bones.Activate(Ability: Regenerate; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Restless Bones
