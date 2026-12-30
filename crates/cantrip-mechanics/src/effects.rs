@@ -6748,10 +6748,19 @@ pub fn damage_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem
 
 /// "[This] deals `n` damage to each creature defending player controls" (CR 508.5, 120.2): one damage event for every creature
 /// controlled by the player `item`'s attacking source attacks as the effect is carried out, all dealt together. Lord of
-/// Shatterskull Pass (6), Ronin Cliffrider (1) and Swathcutter Giant (1) print it.
+/// Shatterskull Pass (6) and Ronin Cliffrider (1, if you wish) use it; `this_damages_each_creature_defending_player_controls` is
+/// the same with a printed number, as the whole of an ability.
 pub fn damage_each_creature_defending_player_controls(g: &mut dyn Game, item: &StackItem, n: u32) {
     let Some(defender) = g.defending_player(item.object) else { return };
     damage_each_creature_that_player_controls(g, item, defender, n);
+}
+
+/// "[This] deals `N` damage to each creature defending player controls" as the whole of an ability
+/// (`damage_each_creature_defending_player_controls`); nothing happens with no defending player. Gouged Zealot and Swathcutter
+/// Giant (1 each) print it.
+pub fn this_damages_each_creature_defending_player_controls<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    damage_each_creature_defending_player_controls(g, item, N);
+    Ok(())
 }
 
 /// "[This] deals `n` damage to each creature that player controls" (CR 120.2, 608.2h): one damage event for every creature `player`

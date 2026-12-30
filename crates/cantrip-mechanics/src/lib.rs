@@ -890,6 +890,13 @@ pub fn delirium(q: &dyn Query, player: PlayerId) -> bool {
     card_types_in_graveyard(q, player) >= 4
 }
 
+/// "This spell costs {2} less to cast if there are four or more card types among cards in your graveyard" (CR 601.2f, 118.7a), for a
+/// card's `own_cost_changes`: the caster's graveyard is read as the total cost is determined, and only generic mana is taken off. Drag to
+/// the Roots, Dusk Feaster and Scour the Laboratory print it.
+pub fn two_less_with_delirium(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    if delirium(q, player) { CostDelta::less(2) } else { CostDelta::NONE }
+}
+
 /// Spell mastery (an ability word, CR 207.2c): two or more instant and/or sorcery cards in `player`'s graveyard. Fiery Impulse reads
 /// it as it resolves; Ghitu Lavarunner's static ability asks the same of a `LayerQuery` with `statics::spell_mastery`.
 pub fn spell_mastery(q: &dyn Query, player: PlayerId) -> bool {
