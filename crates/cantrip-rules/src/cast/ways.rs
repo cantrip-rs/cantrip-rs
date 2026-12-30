@@ -11,7 +11,7 @@ use crate::actions::has_split_second;
 use crate::cast::CastBy;
 use crate::cast::announce::x_only_zero;
 use crate::cast::as_cast::{
-    AnnouncedX, AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast, legal_with_some_x,
+    AnnouncedX, AsFace, AsSpell, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast, legal_with_some_x,
     back_face_of, mutating_face_of, spell_chars, terms_announce_x,
 };
 use crate::cast::cost::granted_way_cost;
@@ -436,8 +436,15 @@ impl<'a> Ways<'a> {
             if route.terms.flashback && !instant_or_sorcery(face) {
                 continue;
             }
-            // Judged as the face cast (CR 601.3e); the card itself is read as it is.
-            let allowed = if way == 0 || matches!(route.allows, Allows::Any) {
+            // Judged as the face cast (CR 601.3e); the card itself is read as it is, but for a permission to cast "spells with"
+            // a quality from the top of the library, which asks it of the spell the card would be with the effects that apply to
+            // it there (Errant and Giada's flash, which Colossal Rattlewurm has on the stack while its caster controls a Desert).
+            let allowed = if way == 0 && matches!(route.allows, Allows::Top(..)) {
+                match spell_chars(cx, card, None) {
+                    Some(chars) => route.allows.face(&AsSpell { q: cx, spell: card, chars }, card, player),
+                    None => route.allows.face(cx, card, player),
+                }
+            } else if way == 0 || matches!(route.allows, Allows::Any) {
                 route.allows.face(cx, card, player)
             } else {
                 route.allows.face(&AsFace { cx, spell: card, face: cx.card_id(face) }, card, player)
