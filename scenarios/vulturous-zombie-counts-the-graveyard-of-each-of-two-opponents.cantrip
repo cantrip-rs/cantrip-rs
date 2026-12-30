@@ -1,0 +1,52 @@
+# Vulturous Zombie: "an opponent's graveyard" is any opponent's. In a game of three, Bot2 on turn 2 and Bot3 on turn 3 each cast Lightning Bolt at
+# Bot1: each Bolt goes to its owner's graveyard, and the Zombie gets a counter for each, a 5/5.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gleemox
+Vulturous Zombie
+Plains x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vulturous Zombie.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Vulturous Zombie.Counters.PlusOnePlusOne = 1
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 14
+Bot1.Battlefield.Vulturous Zombie.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Vulturous Zombie.Power = 5
