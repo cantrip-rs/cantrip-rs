@@ -1,0 +1,55 @@
+# Jeweled Torque's payment is {2}: when Bot1 casts Pack's Disdain, a black spell, only a Plains is left untapped, and with
+# its one mana in the pool Bot1 isn't offered the payment (CR 118.12). Bot1 stays at 20.
+
+[Bot1 Deck]
+Jeweled Torque
+Pack's Disdain
+Mox Jet
+Mox Pearl
+Swamp
+Plains x17
+
+[Bot2 Deck]
+Memnite
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jeweled Torque.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Pack's Disdain.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Plains#2.Activate
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Modes(Dwarf)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

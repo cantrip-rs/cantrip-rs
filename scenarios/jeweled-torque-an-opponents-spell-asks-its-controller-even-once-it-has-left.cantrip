@@ -1,0 +1,55 @@
+# Bot2 casts Dark Ritual, a black spell, and Bot1's Jeweled Torque, with Black chosen, triggers for its controller (CR
+# 603.2). Bot2 destroys the Torque with Disenchant in response; the ability is still on the stack (CR 113.7a) and Bot1 pays
+# {2} and gains 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Jeweled Torque
+Mox Jet
+Mox Pearl
+Plains x16
+
+[Bot2 Deck]
+Swamp
+Mox Pearl
+Mox Ruby
+Dark Ritual
+Disenchant
+Swamp x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jeweled Torque.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Jeweled Torque)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Jeweled Torque; Black Lotus
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 22
+Bot2.Life = 20
