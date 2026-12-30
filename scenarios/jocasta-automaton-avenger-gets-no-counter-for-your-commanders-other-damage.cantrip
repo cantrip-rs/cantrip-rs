@@ -1,0 +1,50 @@
+# Jocasta, Automaton Avenger: Bot1's commander Prodigal Sorcerer deals 1 damage to Bot2 with its ability, not combat damage: no counter. On
+# turn 5 it attacks and deals combat damage: one counter.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Prodigal Sorcerer
+
+[Bot1 Deck]
+Gleemox x6
+Jocasta, Automaton Avenger
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Command.Prodigal Sorcerer.Cast
+Bot1.Hand.Jocasta, Automaton Avenger.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 39
+? Stack.Count = 0
+? Bot1.Battlefield.Jocasta, Automaton Avenger.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Prodigal Sorcerer)
+[T5 Bot1.Main2]
+? Turn = 5
+? Bot2.Life = 38
+? Bot1.Battlefield.Jocasta, Automaton Avenger.Power = 3
+
+[Expect]
+Turn = 5
+Bot2.Life = 38
+Bot1.Battlefield.Jocasta, Automaton Avenger.Power = 3

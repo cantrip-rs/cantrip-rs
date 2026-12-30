@@ -1,0 +1,48 @@
+# Jocasta, Automaton Avenger cast from the command zone: her own combat damage to a player is your commander's, so she gets a counter.
+# Blocked by Bot2's Ornithopter on turn 5 she deals none to a player and gets none.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 3; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Commander]
+Jocasta, Automaton Avenger
+
+[Bot1 Deck]
+Gleemox x3
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Jocasta, Automaton Avenger.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jocasta, Automaton Avenger)
+[T3 Bot1.Main2]
+? Bot2.Life = 38
+? Bot1.Battlefield.Jocasta, Automaton Avenger.Power = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Jocasta, Automaton Avenger)
+Bot2.Block(Ornithopter > Jocasta, Automaton Avenger)
+[T5 Bot1.Main2]
+? Turn = 5
+? Bot2.Graveyard.Count = 1
+? Bot1.Battlefield.Jocasta, Automaton Avenger.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Turn = 5
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Jocasta, Automaton Avenger.Counters.PlusOnePlusOne = 1
