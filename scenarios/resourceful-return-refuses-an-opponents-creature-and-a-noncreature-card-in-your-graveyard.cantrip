@@ -1,0 +1,51 @@
+# Resourceful Return: "from your graveyard" and "creature card". Bot1 Memnite dies to its first Lightning Bolt on turn 1. On turn 3 Bot1 Bolts
+# Bot2's Memnite (cast on turn 2), so Bot2's creature card is in Bot2's graveyard. On turn 5, with Bot1's own Memnite and Lightning Bolt both
+# in its graveyard, casting Resourceful Return at Bot2's Memnite and at Bot1's Lightning Bolt is refused; at Bot1's Memnite it is accepted.
+# The Mountain is not an artifact, so the draw does not happen: Bot1 hand ends with Plains, Forest and the Memnite.
+
+[Bot1 Deck]
+Memnite
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island
+Swamp
+Resourceful Return
+Plains
+Forest
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Resourceful Return.Cast(Bot2.Graveyard.Memnite)
+! Bot1.Hand.Resourceful Return.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Hand.Resourceful Return.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 1
