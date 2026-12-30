@@ -1,0 +1,43 @@
+# Artificial Evolution changes "Citizen" in Mobilized District's text to "Goblin": the ability makes it a Goblin (CR 612.1).
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Mobilized District
+Gleemox x6
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mobilized District.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Mobilized District)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Citizen)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mobilized District.Activate(Ability: 3/3)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Battlefield.Mobilized District.Subtypes = Goblin
+? Bot1.Battlefield.Mobilized District.Power = 3
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Mobilized District.Subtypes = Goblin
+Bot1.Battlefield.Mobilized District.Power = 3

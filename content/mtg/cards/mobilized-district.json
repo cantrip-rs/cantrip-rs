@@ -1,0 +1,5 @@
+{
+  "name": "Mobilized District",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{4}: This land becomes a 3/3 Citizen creature with vigilance until end of turn. It's still a land. This ability costs {1} less to activate for each legendary creature and planeswalker you control."
+}

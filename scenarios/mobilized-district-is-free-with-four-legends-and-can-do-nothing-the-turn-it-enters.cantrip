@@ -1,0 +1,73 @@
+# With four legendary creatures and planeswalkers Mobilized District's last ability costs no mana (the 2019-05-03 rulings).
+# A creature the turn it entered, it can neither attack (a Raging Goblin can) nor tap for mana. Activated again after Titan's Strength it is still
+# 6/4: base power and toughness are overwritten, the bonus stays.
+
+[Variant]
+Bot1: hand 14; maximum 20
+
+[Bot1 Deck]
+Mobilized District
+Gleemox x7
+Isamaru, Hound of Konda
+Kytheon, Hero of Akros
+Rograkh, Son of Rohgahh
+Liliana of the Veil
+Titan's Strength
+Raging Goblin
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Kytheon, Hero of Akros.Cast
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mobilized District.Play
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mobilized District.Activate(Ability: Citizen)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mobilized District.Activate(Ability: Add)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Titan's Strength.Cast(Mobilized District)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mobilized District.Power = 6
+Bot1.Battlefield.Mobilized District.Activate(Ability: Citizen)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mobilized District.Power = 6
+? Bot1.Battlefield.Mobilized District.Toughness = 4
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack(Mobilized District > Bot2)
+Bot1.Attack(Raging Goblin)
+[T1 Bot1.Main2]
+? Turn = 1
+? Bot2.Life = 19
+? Bot1.Battlefield.Mobilized District.Tapped = false
+
+[Expect]
+Turn = 1
+Bot2.Life = 19
+Bot1.Battlefield.Mobilized District.Tapped = false
