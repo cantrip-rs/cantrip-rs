@@ -1,0 +1,46 @@
+# Harried Artisan: "{3}{W/P}: Transform this creature. Activate only as a sorcery." Turn 1 Bot1 casts it from five Moxen (3 of 5 mana).
+# On turn 3 (sorcery, empty stack) Bot1 pays {W/P} with the W from Mox Pearl plus three generic: no life is lost (Bot1.Life stays 20).
+# The back face, Phyrexian Skyflayer, is 3/4 with Flying and Haste.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Harried Artisan
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Harried Artisan.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Harried Artisan.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Skyflayer.Power = 3
+Bot1.Battlefield.Phyrexian Skyflayer.Toughness = 4
+Bot1.Battlefield.Phyrexian Skyflayer.Keywords = Flying; Haste
+Bot1.Battlefield.Harried Artisan = (absent)
+Bot1.Life = 20
