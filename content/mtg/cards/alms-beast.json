@@ -1,0 +1,8 @@
+{
+  "name": "Alms Beast",
+  "manaCost": "{2}{W}{B}",
+  "type": "Creature — Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Creatures blocking or blocked by this creature have lifelink."
+}
