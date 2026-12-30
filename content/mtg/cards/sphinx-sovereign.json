@@ -1,0 +1,11 @@
+{
+  "name": "Sphinx Sovereign",
+  "manaCost": "{4}{W}{U}{U}{B}",
+  "type": "Artifact Creature — Sphinx",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nAt the beginning of your end step, you gain 3 life if this creature is untapped. Otherwise, each opponent loses 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

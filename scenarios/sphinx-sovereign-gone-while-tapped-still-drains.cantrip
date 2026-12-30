@@ -1,0 +1,56 @@
+# Sphinx Sovereign uses last-known information (CR 608.2h). It attacks on turn 3 (20 to 14) and is tapped at the end step, where Bot2
+# answers the trigger with Unsummon. The Sphinx last existed on the battlefield tapped, so Bot2 still loses 3 life (14 to 11). Bot1's
+# 23 life is from the turn-1 end step, when it was untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sphinx Sovereign
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sphinx Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sphinx Sovereign > Bot2)
+[T3 Bot1.End]
+? Bot2.Life = 14
+? Bot1.Battlefield.Sphinx Sovereign.Tapped = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Sphinx Sovereign)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sphinx Sovereign = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 11
