@@ -1,0 +1,30 @@
+# Molten Rain destroys Bot2's Forest, a basic land, so no damage is dealt to its controller (Oracle text, CR 608.2h).
+[Bot1 Deck]
+Molten Rain
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Rain.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Forest
