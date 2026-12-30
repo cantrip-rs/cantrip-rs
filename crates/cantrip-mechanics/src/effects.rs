@@ -8722,6 +8722,18 @@ pub fn switch_power_toughness_this_turn(g: &mut dyn Game, source: ObjectId, crea
     g.add_effect(source, creature, EffectKind::SwitchPt, Duration::EndOfTurn);
 }
 
+/// "Switch the power and toughness of each of up to two target creatures until end of turn", or of any number of them (CR 613.4d,
+/// 611.2a): each still a legal target as it resolves is switched, all of them in one instruction (`Game::one_instruction`), so the
+/// state triggers judge it whole; one that has become illegal is skipped (CR 608.2b). Inversion Behemoth and Invert print it.
+pub fn switch_power_toughness_of_each_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.one_instruction(&mut |g| {
+        for creature in crate::targets::legal_objects(g, item) {
+            switch_power_toughness_this_turn(g, item.object, creature);
+        }
+        Ok(())
+    })
+}
+
 /// Triskelion and Walking Ballista both remove a +1/+1 counter to deal one damage to any target (CR 602.2, 115.4).
 pub const REMOVE_PLUS_ONE_TO_DEAL_ONE: AbilityDef = ability(
     remove_counters(CounterKind::PlusOne, 1),
