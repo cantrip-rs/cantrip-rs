@@ -1,0 +1,39 @@
+# Imagecrafter makes Savannah Lions an Elf in layer 4, so in layer 7c Elvish Champion's "Other Elf creatures get +1/+1"
+# reaches it (CR 613.1): a 3/2 with forestwalk until end of turn.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Elvish Champion
+Savannah Lions
+Imagecrafter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Champion.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Imagecrafter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Imagecrafter.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+? Bot1.Battlefield.Savannah Lions.Keywords = Forestwalk
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Subtypes = Cat
