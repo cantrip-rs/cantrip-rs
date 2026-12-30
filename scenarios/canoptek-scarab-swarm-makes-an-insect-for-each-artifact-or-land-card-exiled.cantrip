@@ -1,0 +1,51 @@
+# Canoptek Scarab Swarm: "When this creature enters, exile target player's graveyard. For each artifact or land card exiled this
+# way, create a 1/1 colorless Insect artifact creature token with flying." Bot2's graveyard holds Seat of the Synod, an artifact
+# land that counts once, Island, the artifact creature Memnite, and two Lightning Bolts and Tome Scour, which don't count: three
+# Insects. Bot1's own graveyard stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Canoptek Scarab Swarm
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Tome Scour
+Island x6
+Seat of the Synod
+Island
+Memnite
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tome Scour.Cast(Bot2)
+[T3 Bot1.Main1]
+? Bot2.Graveyard.Count = 6
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Canoptek Scarab Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Exile.Count = 6
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Insect Token#3.Power = 1
+Bot1.Battlefield.Insect Token#3.Toughness = 1
+Bot1.Battlefield.Insect Token#3.Colors = (absent)
+Bot1.Battlefield.Insect Token#3.Types = Artifact; Creature
+Bot1.Battlefield.Insect Token#3.Subtypes = Insect
+Bot1.Battlefield.Insect Token#3.Keywords = Flying
+Bot1.Battlefield.Insect Token#4 = (absent)
+Bot1.Battlefield.Canoptek Scarab Swarm.Keywords = Flying
