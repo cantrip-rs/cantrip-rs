@@ -1,0 +1,6 @@
+{
+  "name": "Roar of the Crowd",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose a creature type. Roar of the Crowd deals damage to any target equal to the number of permanents you control of the chosen type."
+}
