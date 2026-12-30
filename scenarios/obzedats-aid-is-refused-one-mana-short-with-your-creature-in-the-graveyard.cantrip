@@ -1,0 +1,53 @@
+# Obzedat's Aid ({3}{W}{B}, CR 115.1, 400.3): Bot1's Ornithopter is in its graveyard, but on turn 7 it has four lands, one short of the
+# five mana the sorcery costs, so it is not castable and the Ornithopter stays where it is.
+
+[Bot1 Deck]
+Plains
+Mountain
+Ornithopter
+Lightning Bolt
+Obzedat's Aid
+Swamp
+Plains
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Obzedat's Aid.Cast(Bot1.Graveyard.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 3
