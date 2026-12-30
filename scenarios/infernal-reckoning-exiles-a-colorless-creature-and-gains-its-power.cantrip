@@ -1,0 +1,61 @@
+# Infernal Reckoning exiles Wurmcoil Engine, a colorless 6/6 that Bot2 casts on turn six, and Bot1 gains 6 life, its power.
+
+[Bot1 Deck]
+Infernal Reckoning
+Swamp
+Island x20
+
+[Bot2 Deck]
+Wurmcoil Engine
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Plains
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Hand.Wurmcoil Engine.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Infernal Reckoning.Cast(Bot2.Battlefield.Wurmcoil Engine)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Wurmcoil Engine
+Bot1.Life = 26
+Bot1.Graveyard = Infernal Reckoning
