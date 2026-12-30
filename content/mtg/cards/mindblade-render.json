@@ -1,0 +1,8 @@
+{
+  "name": "Mindblade Render",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Azra Warrior",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever your opponents are dealt combat damage, if any of that damage was dealt by a Warrior, you draw a card and you lose 1 life."
+}
