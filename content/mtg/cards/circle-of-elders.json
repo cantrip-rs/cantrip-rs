@@ -1,0 +1,11 @@
+{
+  "name": "Circle of Elders",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Vigilance\nFormidable — {T}: Add {C}{C}{C}. Activate only if creatures you control have total power 8 or greater.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

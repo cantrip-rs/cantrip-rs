@@ -1,0 +1,58 @@
+# Ruling 2015-02-25: a creature with power less than 0 counts with its actual power. Circle (2), Ammit Eternal (5) and Memnite (1) would be eight, but
+# Char-Rumbler (-1) makes it seven, and the ability is refused. A second Memnite makes eight, and the Circle taps for {C}{C}{C}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Ammit Eternal
+Memnite
+Mox Ruby
+Mox Emerald
+Circle of Elders
+Forest
+Mountain
+Char-Rumbler
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ammit Eternal.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Circle of Elders.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Char-Rumbler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Char-Rumbler.Power = -1
+? Bot1.Battlefield.Ammit Eternal.Power = 5
+! Bot1.Battlefield.Circle of Elders.Activate
+[T9 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Circle of Elders.Activate
+? Bot1.Mana = {C}{C}{C}
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Circle of Elders.Tapped = true
