@@ -1,0 +1,8 @@
+{
+  "name": "Fiddlehead Kami",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, regenerate this creature."
+}

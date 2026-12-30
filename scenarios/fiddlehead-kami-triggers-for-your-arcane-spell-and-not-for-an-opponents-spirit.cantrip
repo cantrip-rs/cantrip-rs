@@ -1,0 +1,59 @@
+# Fiddlehead Kami's "Whenever you cast a Spirit or Arcane spell": Bot2's Hana Kami, a Spirit, gives nothing; Bot1's Reach Through Mists, an
+# Arcane spell, gives the trigger (CR 603.2). The shield saves the Kami from Lightning Bolt once, and the second Bolt destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Fiddlehead Kami
+Mox Sapphire
+Reach Through Mists
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Hana Kami
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fiddlehead Kami.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hana Kami.Cast
+? Stack.Count = 1
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reach Through Mists.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fiddlehead Kami)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fiddlehead Kami.Tapped = true
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fiddlehead Kami)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Fiddlehead Kami = (absent)
