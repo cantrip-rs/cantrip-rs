@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::replacements;
 use cantrip_oracle as oracle;
 
 /// "If an opponent would lose life during your turn" (CR 614.1a): a loss of life by an opponent of Bloodletter's
@@ -11,14 +12,12 @@ fn opponent_loses_life_during_your_turn(q: &dyn Query, asker: &Asker, proposal: 
     l.amount < 0 && state.turn.active == asker.controller && state.opponents(asker.controller).any(|p| p == l.player)
 }
 
-/// "... they lose twice that much life instead."
-fn twice_that_much(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
-    if let Proposal::LifeChange(l) = proposal {
-        l.amount = l.amount.saturating_mul(2);
-    }
-}
-
 pub static CARD: CardDef = CardDef {
-    replacements: &[replacement(ReplacementKind::LifeChange, opponent_loses_life_during_your_turn, twice_that_much, "you lose twice that much life")],
+    replacements: &[replacement(
+        ReplacementKind::LifeChange,
+        opponent_loses_life_during_your_turn,
+        replacements::twice_that_much_life,
+        "you lose twice that much life",
+    )],
     ..oracle::BLOODLETTER_OF_ACLAZOTZ
 };

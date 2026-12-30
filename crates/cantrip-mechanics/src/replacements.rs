@@ -632,7 +632,9 @@ fn you_would_gain_life(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> boo
     matches!(proposal, Proposal::LifeChange(l) if l.player == asker.controller && l.amount > 0)
 }
 
-fn twice_that_much_life(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+/// "... twice that much life instead": the change of life, a gain or a loss, is twice as much. Bloodletter of Aclazotz and Selenia's
+/// Curse print it of a loss.
+pub fn twice_that_much_life(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::LifeChange(l) = proposal {
         l.amount = l.amount.saturating_mul(2);
     }
