@@ -1,0 +1,52 @@
+# Five permanents were sacrificed this turn, four Lotus Petals and a Treasure token, so The Balrog costs {B}{R} (CR 118.7a) and
+# two of the four mana stay in the pool: a token is a permanent too. It dies while Bot2 controls no artifact or creature:
+# its ability has no target and is removed (CR 603.3d), though Bot1 controls a Mox Jet.
+[Bot1 Deck]
+Lotus Petal
+Lotus Petal
+Lotus Petal
+Lotus Petal
+Strike It Rich
+Mox Jet
+The Balrog, Durin's Bane
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x14
+
+[Actions]
+Bot1.Hand.Lotus Petal#1.Cast
+Bot1.Hand.Lotus Petal#1.Cast
+Bot1.Hand.Lotus Petal#1.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal#1.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+Bot1.Battlefield.Lotus Petal#1.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal#1.Activate(Color: Blue)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot1.Hand.The Balrog, Durin's Bane.Cast
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.The Balrog, Durin's Bane)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The Balrog, Durin's Bane = (absent)
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Mox Jet

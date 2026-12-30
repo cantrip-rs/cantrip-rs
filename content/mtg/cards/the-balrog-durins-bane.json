@@ -1,0 +1,11 @@
+{
+  "name": "The Balrog, Durin's Bane",
+  "manaCost": "{5}{B}{R}",
+  "type": "Legendary Creature — Avatar Demon",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "This spell costs {1} less to cast for each permanent sacrificed this turn.\nHaste\nThe Balrog can't be blocked except by legendary creatures.\nWhen The Balrog dies, destroy target artifact or creature an opponent controls.",
+  "keywords": [
+    "Haste"
+  ]
+}
