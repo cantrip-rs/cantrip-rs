@@ -1,0 +1,36 @@
+# "From your graveyard": the cards needn't be the ones just milled. Tome Scour put Grizzly Bears into Bot1's graveyard
+# earlier in the turn; Sudden Reclamation mills three Shocks and a Forest, and returns the Bears and the Forest.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Tome Scour
+Sudden Reclamation
+Island x2
+Grizzly Bears
+Shock x7
+Forest
+Island x5
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sudden Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Forest)
+
+[Expect]
+Bot1.Hand = Forest; Grizzly Bears; Island; Island
+Bot1.Graveyard.Count = 10

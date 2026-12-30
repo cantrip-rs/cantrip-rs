@@ -1,0 +1,32 @@
+# "A creature card and a land card": with two creature cards in the graveyard and no land card, one creature card is all there is to return
+# (CR 609.3). Both creature cards and none are refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Sudden Reclamation
+Island x4
+Shock
+Grizzly Bears
+Walking Corpse
+Shock
+Island x5
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sudden Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears; Walking Corpse)
+! Bot1.Choose()
+Bot1.Choose(Walking Corpse)
+
+[Expect]
+Bot1.Graveyard = Sudden Reclamation; Shock; Grizzly Bears; Shock; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Walking Corpse

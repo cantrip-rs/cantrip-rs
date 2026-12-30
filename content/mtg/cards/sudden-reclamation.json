@@ -1,0 +1,6 @@
+{
+  "name": "Sudden Reclamation",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "Mill four cards, then return a creature card and a land card from your graveyard to your hand."
+}
