@@ -1,0 +1,89 @@
+# Aura of Silence: Bot1's own Mox is cast free with the Aura out. Bot2's Spear of Heliod, an artifact enchantment, costs {2}
+# more once (five mana, CR 118.7), its {0} Ornithopter costs two, its Holy Strength three, and its
+# Savannah Lions costs what is printed. Then Bot1
+# sacrifices the Aura to destroy the Spear.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Mox Sapphire
+Aura of Silence
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Spear of Heliod
+Ornithopter
+Savannah Lions
+Plains
+Holy Strength
+Plains x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aura of Silence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Spear of Heliod.Cast
+? Bot2.Mana =
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Ornithopter.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Hand.Holy Strength.Cast(Ornithopter)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Aura of Silence.Activate(Spear of Heliod)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Graveyard = Spear of Heliod
+Bot1.Graveyard = Aura of Silence; Black Lotus
