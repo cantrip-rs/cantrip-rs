@@ -1,0 +1,36 @@
+# Traverse the Ulvenwald with four card types among cards in the graveyard (artifact Black Lotus, instant Entomb, creature
+# Grizzly Bears, land Forest): delirium is on, so the search may take Memnite, a creature card, not only a basic land. It is
+# revealed, and the Forest-only search does not also happen.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Entomb
+Traverse the Ulvenwald
+Forest
+Forest
+Forest
+Grizzly Bears
+Memnite
+Forest x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb#1.Cast
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Forest)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Traverse the Ulvenwald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Revealed = Memnite
