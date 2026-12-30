@@ -1,0 +1,37 @@
+# Shape Anew on Bot2's Ornithopter: Bot2 sacrifices it, reveals to Sol Ring, puts that onto the battlefield, and shuffles. Bot1's
+# library is neither revealed nor shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Shape Anew
+Island x17
+
+[Bot2 Deck]
+Ornithopter
+Island x7
+Island
+Sol Ring
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shape Anew.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Sol Ring
+Bot2.Graveyard = Ornithopter
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot2.Library.Count = 11
