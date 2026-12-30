@@ -1,0 +1,8 @@
+{
+  "name": "Mossdog",
+  "manaCost": "{G}",
+  "type": "Creature — Plant Dog",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes the target of a spell or ability an opponent controls, put a +1/+1 counter on this creature."
+}
