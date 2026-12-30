@@ -674,6 +674,12 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   controls, after the printed ones, only while one might have been given (`layers::play_rules_given_possible`: an effect
   gave one, or a source whose card lists one to give functions), and names it by its `AbilityRef::delayed` (`Grant`,
   `play_rule_at`); a maximum hand size it sets has the later of its permanent's timestamp and its giver's (613.7a).
+- **Cost changes given to objects (613.1f, 601.2f)** are `granted_cost_change` entries (`AbilityDef::CostChange`) of a card's
+  `delayed` list, given the same two ways ("Commander creatures you own have 'The first Dragon spell you cast each turn costs {2}
+  less to cast'", Acolyte of Bahamut). A permanent that has one is among the sources of cost changes (`cast::cost::cost_changers`),
+  and `given_cost_changes` reads each instance off its abilities beside its printed ones, in the giving text's words (612.3), only
+  while one might have been given (`layers::cost_changes_given_possible`). One given after a "loses all abilities" applies; the
+  printed ones stay lost (613.7).
 - **Replacement effects given to objects (613.1f, 614.1)** are `given_replacement` entries (`AbilityDef::Replacement`) of a card's
   `delayed` list, given with `EffectKind::AddAbility` or by a static ability, one that reaches a graveyard included ("land cards in
   your graveyard have dredge 2", `dredge::ability`). `replace::given_replacements` reads them off an object's abilities, so

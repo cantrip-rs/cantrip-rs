@@ -362,6 +362,8 @@ mod trigger_on_stack_tests;
 #[cfg(test)]
 mod given_play_rule_tests;
 #[cfg(test)]
+mod given_cost_change_tests;
+#[cfg(test)]
 mod given_replacement_tests;
 #[cfg(test)]
 mod given_way_tests;

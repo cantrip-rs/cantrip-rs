@@ -61,8 +61,9 @@ pub(crate) fn at_least(mut cost: ManaCost, least: u8) -> ManaCost {
 /// The objects whose static abilities change costs where they are (CR 601.2f, 113.6): the permanents on the battlefield
 /// whose cards have such abilities there, then the objects in the command zone that have them there - an emblem, all of
 /// whose abilities function there (CR 113.6p), or a card (a commander) whose cost changes say they function there (CR
-/// 113.6b: eminence, `CardDef::cost_changes_function_in`). Found from the board and the command zone, not from the card
-/// table (which holds every card), and empty, so unallocated, in nearly every game.
+/// 113.6b: eminence, `CardDef::cost_changes_function_in`). A permanent that was given a cost change as an ability
+/// (`AbilityDef::CostChange`, CR 613.1f) is one of them, whatever its card prints. Found from the board and the command zone, not
+/// from the card table (which holds every card), and empty, so unallocated, in nearly every game.
 pub(crate) fn cost_change_sources(cx: &Cx) -> Vec<ObjectId> {
     cost_changers(cx.cards(), cx).collect()
 }
@@ -70,26 +71,49 @@ pub(crate) fn cost_change_sources(cx: &Cx) -> Vec<ObjectId> {
 /// `cost_change_sources`, asked of any view of the game.
 pub(crate) fn cost_changers<'a>(cards: &'a CardTable, q: &'a dyn Query) -> impl Iterator<Item = ObjectId> + 'a {
     let s = q.state();
-    let on_battlefield = s.battlefield().iter().copied().filter(move |&id| cards.texts(s, s.obj(id)).any(|c| cards.cost_changes[c.0 as usize]));
+    let given = layers::cost_changes_given_possible(cards, s);
+    let prints = move |id: ObjectId| cards.texts(s, s.obj(id)).any(|c| cards.cost_changes[c.0 as usize]) && !q.lost_all_abilities(id);
+    let on_battlefield = s.battlefield().iter().copied().filter(move |&id| prints(id) || given && was_given_a_cost_change(cards, q, id));
     let in_command_zone = s.zone(Zone::COMMAND).iter().copied().filter(move |&id| {
         let obj = s.obj(id);
         let emblem = cards.is_emblem(obj);
-        cards.texts(s, obj).any(|c| cards.command_cost_changes[c.0 as usize] || (emblem && cards.cost_changes[c.0 as usize]))
+        cards.texts(s, obj).any(|c| cards.command_cost_changes[c.0 as usize] || (emblem && cards.cost_changes[c.0 as usize])) && !q.lost_all_abilities(id)
     });
-    on_battlefield.chain(in_command_zone).filter(move |&id| !q.lost_all_abilities(id))
+    on_battlefield.chain(in_command_zone)
 }
 
-/// Whether the cost changes and additions of `card`, one of the texts of `source` (a source `cost_changers` found), function
-/// where `source` is: the command zone for a card there that says so, or for an emblem (CR 113.6b, 113.6p); else the
-/// battlefield.
-fn cost_changes_function(cx: &Cx, source: ObjectId, card: CardId) -> bool {
+/// Whether `id` has among its abilities a cost change it was given (`AbilityDef::CostChange`, CR 613.1f).
+fn was_given_a_cost_change(cards: &CardTable, q: &dyn Query, id: ObjectId) -> bool {
+    q.chars(id).abilities().any(|a| a.is_delayed() && matches!(cards.ability(a), AbilityDef::CostChange(_)))
+}
+
+/// The cost changes `source` was given as abilities (`AbilityDef::CostChange`, CR 613.1f), each instance (CR 113.2c), with the
+/// words of the text that gave it (CR 612.3, `static_rules::granted_text`). None, unallocated, where none could have been given
+/// (`given` false, `layers::cost_changes_given_possible`).
+pub(crate) fn given_cost_changes(cx: &Cx, source: ObjectId, given: bool) -> Vec<(CostChange, Option<(ObjectId, Words)>)> {
+    if !given || !cx.s().obj(source).zone.is(ZoneKind::Battlefield) {
+        return Vec::new();
+    }
+    let chars = cx.chars(source);
+    let slots = chars.abilities.iter().enumerate().filter_map(|(slot, a)| a.filter(|a| a.is_delayed()).map(|a| (slot, a)));
+    slots
+        .filter_map(|(slot, ability)| match cx.cards().ability(ability) {
+            AbilityDef::CostChange(given) => Some((given.change, crate::static_rules::granted_text(cx, cx.cards(), source, &chars, slot))),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The texts of `source`, one `cost_changers` found, whose cost changes, additions and options function where `source` is, each
+/// with its link (`CardTable::texts_linked`): in the command zone those of a card there that says so, or of an emblem (CR 113.6b,
+/// 113.6p); else those that function on the battlefield. None of one that lost its abilities, which is a source for a cost
+/// change it was given since (CR 613.7): asked only where one could have been (`given`).
+fn cost_change_texts<'a>(cx: &'a Cx, source: ObjectId, given: bool) -> impl Iterator<Item = (CardId, Option<Linked>)> + 'a {
     let obj = cx.s().obj(source);
-    let zone = match obj.zone.is(ZoneKind::Command) {
-        true if cx.cards().is_emblem(obj) => return true,
-        true => ZoneKind::Command,
-        false => ZoneKind::Battlefield,
-    };
-    cx.card(card).cost_changes_function_in.contains(zone)
+    let emblem = cx.cards().is_emblem(obj);
+    let zone = if obj.zone.is(ZoneKind::Command) { ZoneKind::Command } else { ZoneKind::Battlefield };
+    let lost = given && cx.lost_all_abilities(source);
+    cx.cards().texts_linked(cx.s(), source).filter(move |&(card, _)| !lost && (emblem || cx.card(card).cost_changes_function_in.contains(zone)))
 }
 
 /// Whether a cost change of `source` is asked about `costed`: never about the spell `source` is itself as it is cast,
@@ -126,9 +150,10 @@ pub(crate) fn cost_addition_sources(cx: &Cx) -> Vec<ObjectId> {
 pub(crate) fn cost_additions_as(cx: &Cx, sources: &[ObjectId], q: &dyn Query, player: PlayerId, costed: Costed) -> Vec<(Asker, Cost)> {
     let _others = (!sources.is_empty()).then(|| cx.others_text());
     let mut added = Vec::new();
+    let given = !sources.is_empty() && layers::cost_changes_given_possible(cx.cards(), cx.s());
     for &source in sources.iter().filter(|&&source| changes_cost_of(source, costed)) {
         // A merged permanent's other components' are its own (CR 702.140e), each read as its own card's.
-        for (card, link) in cx.cards().texts_linked(cx.s(), source).filter(|&(card, _)| cost_changes_function(cx, source, card)) {
+        for (card, link) in cost_change_texts(cx, source, given) {
             for (k, addition) in cx.card(card).cost_additions.iter().enumerate() {
                 let permanents = match link {
                     Some(link) => addition(&crate::merge::AsText { q, source, link }, source, player, costed),
@@ -149,9 +174,10 @@ pub(crate) fn cost_additions_as(cx: &Cx, sources: &[ObjectId], q: &dyn Query, pl
 pub(super) fn cost_options(cx: &Cx, sources: &[ObjectId], q: &dyn Query, player: PlayerId, spell: ObjectId) -> Vec<(Asker, CardId, &'static CostOption)> {
     let _others = (!sources.is_empty()).then(|| cx.others_text());
     let mut options = Vec::new();
+    let given = !sources.is_empty() && layers::cost_changes_given_possible(cx.cards(), cx.s());
     for &source in sources.iter().filter(|&&source| changes_cost_of(source, Costed::Spell(spell))) {
         // A merged permanent's other components' are its own (CR 702.140e), each read as its own card's.
-        for (card, link) in cx.cards().texts_linked(cx.s(), source).filter(|&(card, _)| cost_changes_function(cx, source, card)) {
+        for (card, link) in cost_change_texts(cx, source, given) {
             for (k, option) in cx.card(card).cost_options.iter().enumerate() {
                 let applies = match link {
                     Some(link) => (option.applies)(&crate::merge::AsText { q, source, link }, source, player, spell),
@@ -874,15 +900,20 @@ fn deltas_each(
     }
     // Every other static ability's change, read in its own text (`Query::others_text`).
     let _others = (!sources.is_empty() || lasting).then(|| cx.others_text());
+    let given = !sources.is_empty() && layers::cost_changes_given_possible(cx.cards(), cx.s());
     for &source in sources.iter().filter(|&&source| changes_cost_of(source, costed)) {
         // A merged permanent's other components' cost changes are its own (CR 702.140e), each read as its own card's.
-        for (card, link) in cx.cards().texts_linked(cx.s(), source).filter(|&(card, _)| cost_changes_function(cx, source, card)) {
+        for (card, link) in cost_change_texts(cx, source, given) {
             for change in cx.card(card).cost_changes {
                 match link {
                     Some(link) => add(change(&crate::merge::AsText { q, source, link }, source, player, costed, targets)),
                     None => add(change(q, source, player, costed, targets)),
                 }
             }
+        }
+        // Those it was given as abilities (CR 613.1f), each in the words of the text that gave it (CR 612.3).
+        for (change, text) in given_cost_changes(cx, source, given) {
+            add(change(&crate::resolve::Given::worded(q, text), source, player, costed, targets));
         }
     }
     // "[Kind of] spells you cast this turn cost {1} less" (CR 611.2c, 601.2f): each such effect about the caster, whatever has

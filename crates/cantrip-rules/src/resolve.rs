@@ -116,7 +116,7 @@ fn target_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> &'sta
         _ => match cards.ability(item.ability) {
             AbilityDef::Activated(a) => a.targets,
             AbilityDef::Triggered(t) => t.targets,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => &[],
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::CostChange(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => &[],
         },
     }
 }
@@ -128,11 +128,11 @@ pub fn modal_of(cards: &CardTable, state: &GameState, item: &StackItem) -> Optio
         StackKind::Spell => cards.get(face(cards, state, item.object)).modal,
         StackKind::Activated => match cards.ability(item.ability) {
             AbilityDef::Activated(a) => a.modal,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => None,
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::CostChange(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => None,
         },
         StackKind::Triggered => match cards.ability(item.ability) {
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => None,
+            AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::CostChange(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => None,
         },
     }
 }
@@ -1226,7 +1226,7 @@ fn resolve_checked(cx: &mut Cx, item: StackItem, mut fizzles: bool, summarize_te
                     AbilityDef::Activated(a) => (a.effect)(cx, &item),
                     AbilityDef::Triggered(TriggeredDef { modal: Some(modal), .. }) => run_modes(cx, &item, modal),
                     AbilityDef::Triggered(t) => triggered_effect(cx, &item, t, summarize_terminal_mana),
-                    AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => unreachable!("a static ability is never on the stack"),
+                    AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::CostChange(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => unreachable!("a static ability is never on the stack"),
                 });
                 crate::pay::window::noting_mana_added(cx, item.object, |cx| {
                     let done = instructions(cx);

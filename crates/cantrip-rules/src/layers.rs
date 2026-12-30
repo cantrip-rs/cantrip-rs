@@ -3909,6 +3909,12 @@ pub(crate) fn game_end_given_possible(cards: &CardTable, state: &GameState) -> b
     given_possible(cards, state, |c| cards.grants_game_end[c.0 as usize], |a| matches!(a, AbilityDef::GameEnd(_)))
 }
 
+/// Whether an object could now have a cost change it was given (`AbilityDef::CostChange`, CR 601.2f, 613.1f). The guard of
+/// `cast::cost`'s look at what each permanent has: with none, only printed cost changes are read.
+pub(crate) fn cost_changes_given_possible(cards: &CardTable, state: &GameState) -> bool {
+    given_possible(cards, state, |c| cards.grants_cost_changes[c.0 as usize], |a| matches!(a, AbilityDef::CostChange(_)))
+}
+
 /// Whether an object could now have a way of casting cards it was given (`AbilityDef::GrantedWay`, CR 613.1f). The guard of
 /// `permissions::granted_ways_of`'s look at what each permanent has: with none, only printed ways are read.
 pub(crate) fn ways_given_possible(cards: &CardTable, state: &GameState) -> bool {
@@ -4016,7 +4022,7 @@ fn listener_given_possible(cards: &CardTable, state: &GameState, of: &Listeners,
 }
 
 /// Whether an object could now have one of the abilities of kind `kind` that only a card's list to give has (`CardDef::delayed`,
-/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, absorb, a replacement effect, none
+/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, a cost change, absorb, a replacement effect, none
 /// of which a card prints among its `abilities`: a resolved effect gave one, or a static ability whose card lists one (`lists`)
 /// to give functions, or a granted static ability could give one. A static ability that lends another object's abilities lends activated and triggered ones
 /// (Koh, the Face Stealer, Marvin, Murderous Mimic), never one of these; a triggered one is `listened`'s.

@@ -9,7 +9,7 @@
 use cantrip_api::*;
 use crate::Cx;
 use crate::activate::{activated, activations_left};
-use crate::cast::cost::{cost_additions_as, mana_activation_cost};
+use crate::cast::cost::{cost_additions_as, given_cost_changes, mana_activation_cost};
 use crate::layers;
 use crate::mana::available::{Alternative, Available};
 use crate::pay::offer::{activation_takes_a_permanent, imposed_any, imposed_takes, takes_a_permanent};
@@ -128,10 +128,12 @@ fn lasted_for(cx: &Cx) -> Vec<ObjectId> {
     exiled.chain(phased).chain(effects.map(|e| e.source)).collect()
 }
 
-/// Whether the static abilities of `id` change what a mana ability of `player`'s costs, or add to it (CR 601.2f, 118.8): one
-/// that only makes spells cheaper holds no mana back.
+/// Whether the static abilities of `id`, printed or given, change what a mana ability of `player`'s costs, or add to it (CR 601.2f,
+/// 118.8): one that only makes spells cheaper holds no mana back.
 fn changes_mana_abilities(cx: &Cx, player: PlayerId, id: ObjectId) -> bool {
-    if !cx.cards().texts(cx.s(), cx.s().obj(id)).any(|c| !cx.card(c).cost_changes.is_empty() || !cx.card(c).cost_additions.is_empty()) {
+    let prints = |c: CardId| !cx.card(c).cost_changes.is_empty() || !cx.card(c).cost_additions.is_empty();
+    let printed = cx.cards().texts(cx.s(), cx.s().obj(id)).any(prints) && !cx.lost_all_abilities(id);
+    if !printed && given_cost_changes(cx, id, layers::cost_changes_given_possible(cx.cards(), cx.s())).is_empty() {
         return false;
     }
     let given = layers::acquisition_possible(cx.cards(), cx.s());
@@ -159,8 +161,8 @@ fn holds_back(cx: &Cx, player: PlayerId, id: ObjectId, lasting: &[ObjectId], unm
     let texts = || cx.cards().texts(cx.s(), cx.s().obj(id));
     let affects_others = |c: CardId| cx.card(c).statics.iter().any(|s| s.from == ZoneKind::Battlefield && !s.own);
     let bit = |bits: &[bool]| texts().any(|c| bits[c.0 as usize]);
-    (bit(&cx.cards().holds_mana_back) || moves && bit(&cx.cards().changes_moves) || unmet && texts().any(affects_others) || changes_mana_abilities(cx, player, id))
-        && !cx.lost_all_abilities(id)
+    (bit(&cx.cards().holds_mana_back) || moves && bit(&cx.cards().changes_moves) || unmet && texts().any(affects_others)) && !cx.lost_all_abilities(id)
+        || changes_mana_abilities(cx, player, id)
 }
 
 /// Whether the card of `id` in its owner's graveyard may let mana be made that could not be: a card with a static ability that
