@@ -1,0 +1,11 @@
+{
+  "name": "Silent Sentinel",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Archon",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Flying\nWhenever this creature attacks, you may return target enchantment card from your graveyard to the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}
