@@ -1,0 +1,69 @@
+# Moonveil Dragon ({3}{R}{R}{R}) is cast on turn 5: Black Lotus (three red) and three Mountains. On turn 7 its {R} ability (paid by a Mountain)
+# gives each creature Bot1 controls +1/+0: the Dragon 6/5 and Memnite 2/1, while Bot2's Ornithopter stays 0/2. On turn 8 they are back.
+
+[Bot1 Deck]
+Black Lotus
+Moonveil Dragon
+Memnite
+Mountain
+Mountain
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Moonveil Dragon.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Moonveil Dragon.Power = 5
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Moonveil Dragon.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Moonveil Dragon.Power = 6
+? Bot1.Battlefield.Moonveil Dragon.Toughness = 5
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Moonveil Dragon.Power = 5
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Moonveil Dragon.Power = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
