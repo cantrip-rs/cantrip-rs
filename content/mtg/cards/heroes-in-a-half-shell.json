@@ -1,0 +1,14 @@
+{
+  "name": "Heroes in a Half Shell",
+  "manaCost": "{W}{U}{B}{R}{G}",
+  "type": "Legendary Creature — Mutant Ninja Turtle",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance, menace, trample, haste\nWhenever one or more Mutants, Ninjas, and/or Turtles you control deal combat damage to a player, put a +1/+1 counter on each of those creatures and draw a card.",
+  "keywords": [
+    "Vigilance",
+    "Menace",
+    "Trample",
+    "Haste"
+  ]
+}
