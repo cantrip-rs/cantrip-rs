@@ -1,0 +1,66 @@
+# Locket of Yesterdays: a split card in Bot1's graveyard has both its names, so the Ice half of a second Fire // Ice costs
+# {U} (CR 709.4a). Think Twice flashed back from the graveyard does not count itself (ruling 2006-09-25): its flashback
+# cost of {2}{U} is paid in full.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Locket of Yesterdays
+Fire // Ice
+Fire // Ice
+Think Twice
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Locket of Yesterdays.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Fire // Ice.Cast(Ability: Fire)
+Bot1.Divide(Bot2: 2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Fire // Ice.Cast(Ability: Ice; Bot1.Battlefield.Gleemox#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Think Twice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Think Twice.Cast(Ability: Flashback; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Think Twice
