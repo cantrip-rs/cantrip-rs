@@ -1,0 +1,46 @@
+# Broodbirth Viper (3/3) with myriad (CR 702.116a): three players. Bot1 attacks Bot2 with the Viper; myriad makes a tapped and attacking
+# token copy aimed at Bot3. Both hit for 3 and both triggers ask "you may draw", so Bot1 accepts twice: library 23 - 7 - 1 (turn 1 draw: no first-turn draw is skipped in a three-player game) - 1 (turn 4
+# draw) - 2 = 12, and the hand holds 4 + 1 + 2 = 7. Bot2 and Bot3 each drop to 17.
+[Bot1 Deck]
+Broodbirth Viper
+Black Lotus
+Mox Pearl
+Island x20
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Broodbirth Viper.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Broodbirth Viper > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Accept
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 7
+Bot1.Battlefield = Island; Mox Pearl; Broodbirth Viper
