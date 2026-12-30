@@ -1,0 +1,62 @@
+# Cormela's dies trigger (CR 700.4, 603.10a): on turn 10 Bot2's Go for the Throat destroys Cormela, and her trigger returns Shock, the instant
+# in Bot1's graveyard from turn 9, to Bot1's hand. Only Cormela is left in the graveyard.
+
+[Bot1 Deck]
+Cormela, Glamour Thief
+Island
+Swamp
+Mountain
+Forest
+Grizzly Bears
+Shock
+Island x14
+
+[Bot2 Deck]
+Swamp
+Swamp
+Go for the Throat
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cormela, Glamour Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Cormela, Glamour Thief.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Cormela, Glamour Thief)
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Shock)
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Cormela, Glamour Thief
+Bot1.Battlefield.Count = 5
