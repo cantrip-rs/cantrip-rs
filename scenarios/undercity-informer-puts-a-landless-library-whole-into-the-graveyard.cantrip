@@ -1,0 +1,30 @@
+# Undercity Informer sacrificing itself and targeting a player with no land card left: the whole library is revealed and put
+# into the graveyard (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Undercity Informer
+Swamp x17
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Undercity Informer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Undercity Informer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Undercity Informer; Black Lotus
+Bot2.Graveyard.Count = 13
+Bot2.Library.Count = 0
