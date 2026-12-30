@@ -1,0 +1,12 @@
+{
+  "name": "Gomazoa",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Jellyfish",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender, flying\n{T}: Put this creature and each creature it's blocking on top of their owners' libraries, then those players shuffle.",
+  "keywords": [
+    "Defender",
+    "Flying"
+  ]
+}
