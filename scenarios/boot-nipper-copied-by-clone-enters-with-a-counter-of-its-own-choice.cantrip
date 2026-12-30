@@ -1,0 +1,45 @@
+# Clone enters as a copy of Boot Nipper, so it enters with a deathtouch or lifelink counter of its controller's choice
+# (CR 707.5). The original's deathtouch counter is not copied (CR 707.2): the copy has the lifelink counter chosen for
+# it alone.
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Boot Nipper
+Clone
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Boot Nipper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(deathtouch counter)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(lifelink counter)
+? Bot1.Battlefield.Boot Nipper#1.Keywords = Deathtouch
+? Bot1.Battlefield.Boot Nipper#2.Keywords = Lifelink
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Boot Nipper#2.Counters.Lifelink = 1
+Bot1.Battlefield.Boot Nipper#2.Counters.Deathtouch = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Boot Nipper",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature enters with your choice of a deathtouch counter or a lifelink counter on it."
+}
