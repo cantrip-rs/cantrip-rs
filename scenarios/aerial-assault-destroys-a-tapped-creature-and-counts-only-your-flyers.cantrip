@@ -1,0 +1,45 @@
+# Bot2's Memnite attacks on turn 4 (20 to 19) and stays tapped. On turn 5 Aerial Assault is refused on Bot2's untapped Ornithopter and destroys
+# the Memnite. Bot1 gains 2 for its own two Ornithopters (19 to 21); its own Memnite, which does
+# not fly, and Bot2's Ornithopter do not count.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter x2
+Memnite
+Aerial Assault
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Aerial Assault.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Aerial Assault.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter
