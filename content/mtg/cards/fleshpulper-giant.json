@@ -1,0 +1,8 @@
+{
+  "name": "Fleshpulper Giant",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Giant",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may destroy target creature with toughness 2 or less."
+}
