@@ -1,0 +1,70 @@
+# Omnath, Locus of All: Black Lotus's {R}{R}{R} is not lost as turn 1's steps end: it becomes black, and is there on turn 3. In the
+# first main phase the ability looks at Unmake, {W/B}{W/B}{W/B}: three colored mana symbols. Revealed, it adds three mana of its
+# colors, chosen {W}{W}{B}, and is put into the hand. On turn 5 the card is Counterspell, with two symbols: it is not revealed,
+# adds nothing and is put into the hand. Bot2's unspent {U} is lost as its phase ends.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Omnath, Locus of All
+Black Lotus
+Plains
+Unmake
+Plains
+Counterspell
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Omnath, Locus of All.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}
+[T1 Bot1.Main2]
+? Bot1.Mana = {B}{B}{B}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+? Bot2.Mana = {U}
+[T2 Bot2.Main2]
+? Bot2.Mana =
+[T3 Bot1.Main1]
+? Bot1.Mana = {B}{B}{B}
+? Stack = Omnath, Locus of All
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Unmake
+Bot1.Accept
+! Bot1.Colors(Red)
+Bot1.Colors(White; White; Black)
+? Bot1.Mana = {W}{W}{B}{B}{B}{B}
+? Bot1.Revealed = Unmake
+? Bot1.Hand = Plains; Unmake
+[T5 Bot1.Main1]
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}
+
+[Expect]
+Turn = 5
+Bot1.Hand = Plains; Unmake; Plains; Counterspell

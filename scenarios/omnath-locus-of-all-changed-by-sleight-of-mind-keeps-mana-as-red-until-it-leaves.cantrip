@@ -1,0 +1,64 @@
+# Sleight of Mind changes "black" in Omnath's text to red (CR 612.2): the unspent {U}{U} becomes red. On turn 3 the ability finds Unmake,
+# which Bot1 doesn't reveal: no mana, and the card is put into the hand all the same. Once Unsummon has returned Omnath the mana is
+# lost as the phase ends (the ruling).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Omnath, Locus of All
+Black Lotus
+Sleight of Mind
+Unmake
+Plains x10
+
+[Bot2 Deck]
+Black Lotus
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Omnath, Locus of All.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana =
+? Bot1.Hand = Black Lotus; Sleight of Mind; Unmake
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Omnath, Locus of All)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+? Bot1.Mana = {U}{U}
+[T4 Bot2.Main1]
+? Bot1.Mana = {R}{R}
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Omnath, Locus of All)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana = {R}{R}
+[T4 Bot2.Main2]
+? Bot1.Mana =
+
+[Expect]
+Turn = 4
+Bot1.Mana =
+Bot1.Hand = Unmake; Omnath, Locus of All
