@@ -1,0 +1,28 @@
+# Flicker: "Exile target nontoken permanent, then return it to the battlefield under its owner's control" (CR 400.7). Bot1 taps Plains and
+# Mountain to pay {1}{W}, then Flicker targets the tapped Mountain. Mountain returns as a new object, untapped, and Flicker goes to the graveyard.
+
+[Bot1 Deck]
+Plains
+Mountain
+Flicker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flicker.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Graveyard = Flicker
+Bot1.Life = 20
+Bot2.Life = 20
