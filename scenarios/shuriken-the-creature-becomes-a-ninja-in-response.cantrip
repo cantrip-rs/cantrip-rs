@@ -1,0 +1,59 @@
+# Shuriken: "unless it was unattached from a Ninja" looks back at the unattaching, a cost (CR 602.2b, 608.2i). Memnite is no Ninja as
+# Bot1 pays it. In response Unnatural Selection makes Memnite a Ninja: that is too late, and Bot2, who controlled Grizzly Bears, gets
+# the Shuriken.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Shuriken
+Mox Jet
+Mox Pearl
+Mox Ruby
+Unnatural Selection
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shuriken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Unnatural Selection.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shuriken.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Memnite.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Unnatural Selection.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ninja)
+? Bot1.Battlefield.Memnite.Subtypes = Ninja
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot2.Battlefield = Shuriken
+Bot1.Battlefield = Island; Memnite; Mox Jet; Mox Pearl; Mox Ruby; Unnatural Selection
