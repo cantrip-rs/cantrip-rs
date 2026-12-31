@@ -1,0 +1,42 @@
+# Artificial Evolution changes "Werewolf" to "Bear" on Werewolf Pack Leader (CR 612.2): activated, it is a Bear and nothing
+# else.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Werewolf Pack Leader
+Artificial Evolution
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Werewolf Pack Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Werewolf Pack Leader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Werewolf)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Werewolf Pack Leader.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Werewolf Pack Leader.Subtypes = Bear
+Bot1.Battlefield.Werewolf Pack Leader.Power = 5

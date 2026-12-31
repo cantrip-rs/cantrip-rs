@@ -1,0 +1,82 @@
+# Spinning Darkness: with two black cards in the graveyard the alternative cost isn't offered. The graveyard, bottom to top, is
+# Dark Ritual, Duress, Night's Whisper, Lightning Bolt, Dark Ritual: the cost takes the three black cards nearest the top (the
+# red Bolt is skipped, the bottom Ritual stays), with no choice. The black Bog Imp can't be the target; the
+# Giant Spider (2/4) is dealt 3 and Bot1 gains 3.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Dark Ritual x2
+Duress
+Night's Whisper
+Lightning Bolt
+Spinning Darkness
+Island x20
+
+[Bot2 Deck]
+Gleemox x6
+Giant Spider
+Bog Imp
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Bog Imp.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Spinning Darkness.Cast(Bot2.Battlefield.Giant Spider; Ability: Exile; Cost: short)
+Bot1.Hand.Night's Whisper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Spinning Darkness.Cast(Bot2.Battlefield.Bog Imp; Ability: Exile)
+Bot1.Hand.Spinning Darkness.Cast(Bot2.Battlefield.Giant Spider; Ability: Exile)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dark Ritual; Duress; Night's Whisper
+Bot1.Graveyard = Spinning Darkness; Lightning Bolt; Dark Ritual
+Bot2.Battlefield.Giant Spider.Damage = 3
+Bot1.Life = 21
+Bot2.Life = 17

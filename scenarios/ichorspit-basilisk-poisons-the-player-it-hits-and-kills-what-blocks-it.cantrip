@@ -1,0 +1,49 @@
+# Ichorspit Basilisk: unblocked it deals 1 damage and gives 1 poison counter; blocked by Craw Wurm, its deathtouch kills the
+# Wurm and no further poison is given.
+
+[Bot1 Deck]
+Black Lotus
+Ichorspit Basilisk
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Craw Wurm
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ichorspit Basilisk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ichorspit Basilisk > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Poison = 1
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ichorspit Basilisk > Bot2)
+Bot2.Block(Craw Wurm > Ichorspit Basilisk)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 19
+Bot2.Graveyard = Craw Wurm; Black Lotus; Black Lotus

@@ -1,0 +1,5 @@
+{
+  "name": "Corrupted Crossroads",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}. ({C} represents colorless mana.)\n{T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast a spell with devoid."
+}

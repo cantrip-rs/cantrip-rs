@@ -1,0 +1,67 @@
+# Mirkwood Spider attacks: only a legendary creature Bot1 controls may be chosen (not Memnite, not Bot2's Isamaru); Isamaru
+# gains deathtouch until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mirkwood Spider
+Isamaru, Hound of Konda
+Thalia, Guardian of Thraben
+Memnite
+Mox Pearl
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Isamaru, Hound of Konda
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Mirkwood Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mirkwood Spider > Bot2)
+! Bot1.Target(Memnite)
+! Bot1.Target(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Target(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Deathtouch
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Battlefield.Mirkwood Spider.Keywords = Deathtouch

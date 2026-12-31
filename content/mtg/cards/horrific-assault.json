@@ -1,0 +1,6 @@
+{
+  "name": "Horrific Assault",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control. If you control an Eldrazi, you gain 3 life."
+}

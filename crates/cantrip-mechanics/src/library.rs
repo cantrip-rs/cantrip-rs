@@ -2223,7 +2223,7 @@ pub fn mill_a_card_and_play_it_this_turn(g: &mut dyn Game, item: &StackItem) -> 
 /// and it ends as `player`'s next end step begins (CR 500.4). The cards still in exile. Dragonhawk, Fate's Tempest (X cards),
 /// Inti, Seneschal of the Sun (one) and Questing Druid's Seek the Beast (two) print it.
 pub fn exile_top_play_until_your_next_end_step(g: &mut dyn Game, player: PlayerId, count: usize) -> Vec<ObjectId> {
-    let grant = PlayGrant { lands: true, expiry: Expiry::UntilYourNextEndStep, ..PlayGrant::CAST };
+    let grant = PlayGrant { lands: true, expiry: Expiry::UntilNextEndStepOf(player), ..PlayGrant::CAST };
     exile_top_may_play(g, player, count, player, grant)
 }
 

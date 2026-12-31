@@ -1,0 +1,40 @@
+# Corrupted Crossroads: "{T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast a spell with devoid" pays the {R} of
+# Kozilek's Sentinel (devoid, {1}{R}; CR 702.114a), whose {1} Mox Jet pays. On turn 3 its "{T}: Add {C}" costs no life and is for
+# anything: it casts Sol Ring.
+
+[Bot1 Deck]
+Corrupted Crossroads
+Mox Jet
+Kozilek's Sentinel
+Sol Ring
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Corrupted Crossroads.Play
+Bot1.Battlefield.Corrupted Crossroads.Activate(Ability: Add one mana of any color; Color: Red)
+? Bot1.Life = 19
+? Bot1.Hand.Kozilek's Sentinel.Colors =
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kozilek's Sentinel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Corrupted Crossroads.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Kozilek's Sentinel.Devoid = true
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Corrupted Crossroads.Tapped = true

@@ -1,0 +1,8 @@
+{
+  "name": "Lena, Selfless Champion",
+  "manaCost": "{4}{W}{W}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Lena enters, create a 1/1 white Soldier creature token for each nontoken creature you control.\nSacrifice Lena: Creatures you control with power less than Lena's power gain indestructible until end of turn."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Soulherder",
+  "manaCost": "{1}{W}{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a creature is exiled from the battlefield, put a +1/+1 counter on this creature.\nAt the beginning of your end step, you may exile another target creature you control, then return that card to the battlefield under its owner's control."
+}

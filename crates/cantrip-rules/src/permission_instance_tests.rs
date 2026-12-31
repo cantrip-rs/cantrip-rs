@@ -48,13 +48,33 @@ static LISTENER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn yours(_: &dyn Query, asker: &Asker, _: ObjectId, player: PlayerId) -> bool {
+    player == asker.controller
+}
+/// "Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast."
+static FOUNT: CardDef = CardDef {
+    name: "Once Test Fount",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    spell_alternatives: &[SpellAlternative { text: "Once each turn", applies: yours, once_each_turn: true, cost: InsteadOfManaCost::Mana(ManaCost::ZERO), ..SpellAlternative::PLAIN }],
+    ..CardDef::BLANK
+};
+/// Two such abilities, alike in all.
+static GEYSERS: CardDef = CardDef { name: "Once Test Geysers", spell_alternatives: &[FOUNT.spell_alternatives[0], FOUNT.spell_alternatives[0]], ..FOUNT };
+/// "You may pay {0} rather than pay the mana cost for spells you cast."
+static RIVER: CardDef = CardDef {
+    name: "Once Test River",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    spell_alternatives: &[SpellAlternative { text: "Always", applies: yours, cost: InsteadOfManaCost::Mana(ManaCost::ZERO), ..SpellAlternative::PLAIN }],
+    ..CardDef::BLANK
+};
+
 fn cx(game: &mut Game) -> Cx<'_> {
     Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 
 /// Your main phase with priority and an empty stack.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &INSTANT, &WELL, &SPRING, &LENDER, &BODY, &LEVER, &LISTENER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &INSTANT, &WELL, &SPRING, &LENDER, &BODY, &LEVER, &LISTENER, &FOUNT, &GEYSERS, &RIVER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -222,4 +242,84 @@ fn an_activation_another_ability_triggers_on_is_still_its_instances() {
     take(&mut g, |o| o.kind == ActionKind::ActivateAbility && o.source == Some(lever));
     assert!(g.log.iter().any(|r| matches!(r.event, Event::Triggered { .. })), "the listener triggered on it");
     assert!(!offered(&mut g), "activated this turn");
+}
+
+/// The permanents whose alternative cost `card` may be cast for, a row each.
+fn payers(g: &mut Game, card: ObjectId) -> Vec<ObjectId> {
+    crate::actions::priority_options(&mut cx(g), YOU)
+        .into_iter()
+        .filter(|o| o.kind == ActionKind::CastSpell && o.source == Some(card))
+        .filter_map(|o| o.paid_by.map(|by| by.object))
+        .collect()
+}
+
+/// An alternative cost to be paid once each turn is each permanent's own (CR 113.2c, 601.2b; As Foretold's ruling, 2017-04-18, and
+/// One with the Multiverse's, 2022-10-14): two alike in all are two choices, the one paid is used up and the other is not.
+#[test]
+fn each_permanents_once_each_turn_cost_is_a_choice() {
+    let mut g = game();
+    let [one, other] = [(); 2].map(|()| put(&mut g, &FOUNT, Zone::BATTLEFIELD));
+    let [first, second, third] = [(); 3].map(|()| put(&mut g, &INSTANT, Zone::hand(YOU)));
+
+    assert_eq!(payers(&mut g, first), [one, other]);
+    take(&mut g, |o| o.kind == ActionKind::CastSpell && o.source == Some(first) && o.paid_by.is_some_and(|by| by.object == other));
+    assert_eq!(payers(&mut g, second), [one], "the second's use is spent, not the first's");
+    take(&mut g, |o| o.kind == ActionKind::CastSpell && o.source == Some(second) && o.paid_by.is_some_and(|by| by.object == one));
+    assert!(payers(&mut g, third).is_empty(), "once each turn each");
+    g.state.update_turn(|t| t.number += 2);
+    assert_eq!(payers(&mut g, third), [one, other]);
+}
+
+/// Each instance of the ability is its own (CR 113.2c): one permanent's two are two uses, one that becomes a copy of another has the
+/// copy's unused, and once it is itself again its own is still the one it used.
+#[test]
+fn each_instance_of_a_once_each_turn_cost_is_its_own() {
+    let mut g = game();
+    let geysers = put(&mut g, &GEYSERS, Zone::BATTLEFIELD);
+    let [first, second, third] = [(); 3].map(|()| put(&mut g, &INSTANT, Zone::hand(YOU)));
+    assert_eq!(payers(&mut g, first), [geysers; 2]);
+    take(&mut g, |o| o.source == Some(first) && o.paid_by.is_some_and(|by| by.ability.as_spell_alternative() == Some(1)));
+    take(&mut g, |o| o.source == Some(second) && o.paid_by.is_some_and(|by| by.ability.as_spell_alternative() == Some(0)));
+    assert!(payers(&mut g, third).is_empty());
+
+    let mut g = game();
+    let [fount, geysers] = [&FOUNT, &GEYSERS].map(|def| put(&mut g, def, Zone::BATTLEFIELD));
+    let [first, second] = [(); 2].map(|()| put(&mut g, &INSTANT, Zone::hand(YOU)));
+    take(&mut g, |o| o.source == Some(first) && o.paid_by.is_some_and(|by| by.object == fount));
+    assert_eq!(payers(&mut g, second), [geysers; 2]);
+    become_copy(&mut g, fount, geysers);
+    assert_eq!(payers(&mut g, second), [fount, fount, geysers, geysers]);
+    g.state.effects_retain(|_| false);
+    assert_eq!(payers(&mut g, second), [geysers; 2]);
+}
+
+/// One that may be paid for every spell is one choice however many permanents give it.
+#[test]
+fn an_unlimited_cost_two_permanents_give_is_offered_once() {
+    let mut g = game();
+    let [one, _] = [(); 2].map(|()| put(&mut g, &RIVER, Zone::BATTLEFIELD));
+    let card = put(&mut g, &INSTANT, Zone::hand(YOU));
+    assert_eq!(payers(&mut g, card), [one]);
+}
+
+/// The choice of cost as an effect has the card cast (CR 608.2g) says whose each is, where two permanents give the same.
+#[test]
+fn a_choice_of_cost_at_a_resolution_names_the_giver_of_two_alike() {
+    let mut g = game();
+    let one = put(&mut g, &FOUNT, Zone::BATTLEFIELD);
+    let card = put(&mut g, &INSTANT, Zone::hand(YOU));
+    let paid = Label::AlternativeCost(g.cards.id_of(&FOUNT), 0);
+    // A spell of yours is resolving, which may let you cast the card.
+    let caster = put(&mut g, &INSTANT, Zone::STACK);
+    let ability = AbilityRef { card: g.cards.id_of(&INSTANT), index: 0 };
+    g.state.stack_push(crate::actions::stack_item(StackKind::Spell, caster, ability, YOU, &[]));
+    let serial = g.state.stack.last().expect("the caster").serial;
+    g.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
+    let labels = |g: &mut Game| {
+        let frame = g.state.agenda.len() - 1;
+        crate::cast::ways::face_cost_labels(&mut Cx { frame, ..cx(g) }, card, YOU, 0)
+    };
+    assert_eq!(labels(&mut g), [Label::ManaCost, paid.clone()]);
+    let other = put(&mut g, &FOUNT, Zone::BATTLEFIELD);
+    assert_eq!(labels(&mut g), [Label::ManaCost, Label::GivenBy(one, Box::new(paid.clone())), Label::GivenBy(other, Box::new(paid))]);
 }

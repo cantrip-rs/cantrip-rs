@@ -1,0 +1,40 @@
+# Acclaimed Contender with another Knight: it looks at the top five and may take a Knight, Aura, Equipment or legendary artifact card. Sol
+# Ring (a nonlegendary artifact) and Memnite can't be taken; Mox Opal, a legendary artifact, is.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+White Knight
+Acclaimed Contender
+Plains
+Plains
+Plains
+Sol Ring
+Memnite
+Mox Opal
+Grizzly Bears
+Forest
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Acclaimed Contender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Sol Ring | Memnite; Mox Opal; Grizzly Bears; Forest)
+Bot1.Arrange(Mox Opal | Sol Ring; Memnite; Grizzly Bears; Forest)
+
+[Expect]
+Bot1.Hand = Mox Opal; Plains; Plains
+Bot1.Library.Count = 24

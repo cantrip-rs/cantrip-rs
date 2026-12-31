@@ -1,0 +1,36 @@
+# Fade Away counts Bot2's creatures as it begins to resolve: Blood Pet and Memnite, two. Bot2 sacrifices the Blood Pet for {B}
+# and pays {1} with it, and still owes a payment or a sacrifice for the other: it pays no more and sacrifices its Island.
+
+[Bot1 Deck]
+Black Lotus
+Fade Away
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Blood Pet
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Blood Pet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fade Away.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Blood Pet.Activate
+Bot2.PayCost
+Bot2.Decline
+Bot2.Choose(Island)
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Memnite
+Bot2.Graveyard = Island; Blood Pet

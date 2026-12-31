@@ -5,12 +5,13 @@ use cantrip_oracle as oracle;
 const EQUIPPED: &str = "Equipped creature gets +2/+2 and has vigilance.";
 
 /// "Return target creature card with mana value 3 or less from your graveyard to the battlefield and attach this Equipment to
-/// it": the card enters under the ability's controller's control (CR 110.2a). The target is checked on resolution, so a card that
-/// has left the graveyard returns nothing (CR 608.2b); the Equipment is attached to the card it returned (CR 701.3a).
+/// it" (CR 608.2b, 701.3b): the card returns even if this Equipment has left the battlefield, and it stays unattached where it
+/// can't be attached to what returned (the 2024-03-08 ruling).
 fn return_and_attach(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    let returned = g.put_onto_battlefield(card, item.controller, false)?;
-    g.attach(item.object, returned);
+    if let Some(&creature) = g.put_all_onto_battlefield(&[(card, item.controller)])?.first() {
+        g.attach(item.object, creature);
+    }
     Ok(())
 }
 

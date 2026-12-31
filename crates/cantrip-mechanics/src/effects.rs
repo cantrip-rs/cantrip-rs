@@ -6361,6 +6361,21 @@ pub fn return_first_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "Return target creature card from your graveyard to your hand. [This source] deals damage equal to that card's power to
+/// [the second target]" (CR 608.2b, 208.1, 120.3). The power is the card's as it sits in the graveyard, read before it moves
+/// (the rulings of both). A card that is no longer a legal target is not returned and gives no information, so no damage is
+/// dealt; a damage target that is gone still lets the card return. A card sent elsewhere instead (a commander, CR 903.9b)
+/// still gives its power, as `moved_this_way` says of a "returned this way" that names no zone. A power of 0 or
+/// less is no damage (CR 120.8). Lie in Wait (target creature) and Morgue Burst ("the card returned this way", any target)
+/// print it.
+pub fn return_first_target_to_hand_then_its_power_damages_second_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let power = g.chars(card).power.unwrap_or(0).max(0) as u32;
+    g.return_to_hand(&[card]);
+    crate::damage_target(g, item, 1, power);
+    Ok(())
+}
+
 /// "Return target permanent to its owner's hand. Then that player discards a card" (CR 701.9a, 608.2c): the owner of the permanent, as
 /// it was when the spell resolved, chooses and discards a card once the permanent is in their hand. Nothing happens if the target is
 /// no longer a legal one (CR 608.2b). Recoil and Dinrova Horror print it.
@@ -7634,6 +7649,17 @@ pub fn exile_all_graveyards(g: &mut dyn Game) {
         cards.extend(g.state().graveyard_cards(owner));
     }
     g.exile_all(&cards);
+}
+
+/// "Target player exiles a card from their graveyard" (CR 608.2b, 608.2d, 701.13a): the first target, if still legal, chooses
+/// exactly one card of their own graveyard as the ability resolves - the chooser is that player, not the controller - and it is
+/// exiled; with an empty graveyard nothing is. Merrow Bonegnawer and Relic of Progenitus print it.
+pub fn target_player_exiles_a_card_from_their_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let graveyard = g.state().graveyard_cards(player).collect();
+    let chosen = crate::choose::select(g, player, item.object, Purpose::Exile, graveyard, crate::select::cards(crate::select::exactly(1)))?;
+    g.exile_all(&chosen);
+    Ok(())
 }
 
 /// "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn." (CR 613.1b,

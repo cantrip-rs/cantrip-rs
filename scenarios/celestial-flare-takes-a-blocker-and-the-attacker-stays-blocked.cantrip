@@ -1,0 +1,42 @@
+# Bot1's Grizzly Bears is blocked by Bot2's Hill Giant (Memnite stays back). Celestial Flare on Bot2: the only attacking or
+# blocking creature it has is the Giant, which goes, and the Bears stay blocked (the 2013-07-01 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Celestial Flare
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Hill Giant > Bot1.Battlefield.Grizzly Bears)
+Bot1.Hand.Celestial Flare.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Grizzly Bears
+Bot2.Life = 20

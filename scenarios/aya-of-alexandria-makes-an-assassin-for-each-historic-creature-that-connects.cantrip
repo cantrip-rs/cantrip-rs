@@ -1,0 +1,50 @@
+# Aya of Alexandria: "Whenever a historic creature you control deals combat damage to a player, create a 1/1 black Assassin
+# creature token with menace." Aya (legendary) and Memnite (artifact) connect: two tokens; Muck Rats (not historic) makes none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Muck Rats
+Aya of Alexandria
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Aya of Alexandria.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Muck Rats.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Aya of Alexandria > Bot2; Memnite > Bot2; Muck Rats > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+
+[Expect]
+Bot1.Battlefield.Assassin Token#1.Keywords = Menace
+Bot1.Battlefield.Assassin Token#2.Power = 1
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Aya of Alexandria.Keywords = Lifelink; Menace
+Bot1.Life = 24

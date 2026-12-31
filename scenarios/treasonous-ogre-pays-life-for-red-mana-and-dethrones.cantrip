@@ -1,0 +1,50 @@
+# Treasonous Ogre (CR 702.105a, 605.1a, 119.4). Turn 3: Ogre attacks Bot2, who has the most life, and gets a +1/+1 counter.
+# Bot1, at 8 life, pays 3 life twice for {R}{R} (with no tap symbol, again at once) and casts Lightning Bolts with it; at 2
+# life it can't pay again.
+
+[Bot1 Deck]
+Black Lotus
+Treasonous Ogre
+Lightning Bolt x3
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Treasonous Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Treasonous Ogre > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Treasonous Ogre.Power = 3
+Bot1.Battlefield.Treasonous Ogre.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasonous Ogre.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 2
+! Bot1.Battlefield.Treasonous Ogre.Activate
+
+[Expect]
+Bot1.Life = 2
+Bot2.Life = 11
+Bot1.Battlefield.Treasonous Ogre.Counters.PlusOnePlusOne = 1

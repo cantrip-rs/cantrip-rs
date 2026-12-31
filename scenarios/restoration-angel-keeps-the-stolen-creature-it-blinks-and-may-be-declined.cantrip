@@ -1,0 +1,67 @@
+# "Return that card ... under your control" (CR 110.2a): Bot1 borrows Bot2's Grizzly Bears with Act of Treason and blinks it, keeping it
+# after the turn ends. A second Restoration Angel is declined: Memnite stays the object it
+# was, under Bot1's control since turn 3 and so not summoning sick.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Sol Ring
+Act of Treason
+Restoration Angel
+Memnite
+Black Lotus
+Restoration Angel
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Act of Treason.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Restoration Angel.Cast
+Bot1.Accept
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Restoration Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.SummoningSick = false
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield = Forest; Mox Emerald
+Bot1.Battlefield.Memnite.Power = 1
+Exile =

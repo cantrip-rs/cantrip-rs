@@ -1,0 +1,61 @@
+# At Bot1's end step Eggman draws a card; Bot2 discards one, Bot3 lets Bot1 put a Construct onto the battlefield (CR 701.55a).
+# At the next, Bot2 lets Bot1 put a Vehicle, and Bot1 declines the one Bot3 offers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Dr. Eggman
+Memnite
+Smuggler's Copter
+Grizzly Bears
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dr. Eggman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(Discard a card)
+Bot2.Choose(Island)
+Bot3.Modes(Dr. Eggman's controller may put a Construct, Robot, or Vehicle card onto the battlefield)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Memnite)
+[T4 Bot1.Main1]
+? Bot2.Graveyard = Island
+? Bot1.Battlefield = Dr. Eggman; Memnite; Mox Jet; Mox Ruby
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(Dr. Eggman's controller may put a Construct, Robot, or Vehicle card onto the battlefield)
+Bot1.Choose(Smuggler's Copter)
+Bot3.Modes(Dr. Eggman's controller may put a Construct, Robot, or Vehicle card onto the battlefield)
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield = Dr. Eggman; Memnite; Mox Jet; Mox Ruby; Smuggler's Copter

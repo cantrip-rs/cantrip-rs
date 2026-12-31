@@ -18,16 +18,6 @@ fn caster_creates_a_treasure(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     tokens::create_treasure(g, caster)
 }
 
-/// "Whenever an artifact an opponent controls is put into a graveyard from the battlefield" (CR 603.10a): an artifact as it last
-/// was on the battlefield, under the controller it last had. An artifact under this permanent's controller's own control is
-/// not one of them. Only Pain Distributor prints it, so the opponent check is card-local.
-fn artifact_an_opponent_controls_goes_to_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, .. } if q.controller(*old) == me.controller => None,
-        _ => triggers::of_types_dies::<{ triggers::types::ARTIFACT }>(q, me.source, event),
-    }
-}
-
 /// "This creature deals 1 damage to that player" (CR 120.3a): the source is Pain Distributor itself, and the damage goes to the
 /// player the ability is about, the artifact's controller.
 fn one_damage_to_that_player(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -44,7 +34,7 @@ pub static CARD: CardDef = CardDef {
             "Whenever a player casts their first spell each turn, they create a Treasure token.",
         ),
         triggered(
-            when_asked(EventMask::ZONE_CHANGE, artifact_an_opponent_controls_goes_to_graveyard),
+            triggers::AN_ARTIFACT_AN_OPPONENT_CONTROLS_IS_PUT_INTO_A_GRAVEYARD,
             one_damage_to_that_player,
             "Whenever an artifact an opponent controls is put into a graveyard from the battlefield, this creature deals 1 damage to that player.",
         ),

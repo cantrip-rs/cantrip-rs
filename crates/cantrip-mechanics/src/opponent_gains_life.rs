@@ -1,4 +1,4 @@
-//! "Have an opponent gain N life" as a cost (CR 118.3, 119.7).
+//! "Have an opponent gain N life" and "have each other player gain N life" as costs (CR 118.3, 119.7).
 
 use cantrip_api::*;
 
@@ -32,3 +32,19 @@ pub const fn an_opponent_gains_life<const LIFE: i32>() -> pay::PayRule {
         ..pay::PayRule::NOTHING
     }
 }
+
+/// "You may have each other player gain N life" as a cost (CR 118.9, 119.7), N the part's number: every one of them must be able to
+/// gain life (one who can't means the cost can't be paid), and they gain it at once. Skyshroud Cutter (5) and Reverent Silence (6)
+/// print it.
+pub static EACH_OTHER_PLAYER_GAINS_LIFE: pay::PayRule = pay::PayRule {
+    does: pay::Does::NOTHING.adding(),
+    able: |q, p| q.state().opponents(p.asker.controller).all(|other| q.can_gain_life(other)),
+    pay: |g, p, _| {
+        let gains: Vec<Together> =
+            g.state().opponents(p.asker.controller).map(|player| Together::Life { player, amount: p.n as i32 }).collect();
+        g.together(&gains);
+        Ok(Some(Vec::new()))
+    },
+    words: |_, p| format!("Each other player gains {} life", p.n),
+    ..pay::PayRule::NOTHING
+};

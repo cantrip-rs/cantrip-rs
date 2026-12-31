@@ -1,0 +1,61 @@
+# Arno Dorian: "Disguise {B}{R}", cast face down for {3} (CR 702.168a): a nameless 2/2 with none of his abilities, so Hired Poisoner
+# stays 1/1. Turned face up for exactly {B}{R}, "Other Assassins you control get +2/+0" makes the Poisoner 3/1; Arno is no other
+# to himself (3/3), and Bot2's Assassin is not yours.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Hired Poisoner
+Arno Dorian
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Hired Poisoner
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Hired Poisoner.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Arno Dorian.Cast(Ability: Disguise)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hired Poisoner.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.#1.Activate(Ability: disguise cost)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Arno Dorian.Power = 3
+Bot1.Battlefield.Arno Dorian.Keywords = Deathtouch; Disguise
+Bot1.Battlefield.Hired Poisoner.Power = 3
+Bot1.Battlefield.Hired Poisoner.Toughness = 1
+Bot2.Battlefield.Hired Poisoner.Power = 1

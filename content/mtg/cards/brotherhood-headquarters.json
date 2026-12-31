@@ -1,0 +1,5 @@
+{
+  "name": "Brotherhood Headquarters",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast an Assassin spell or a spell that has freerunning, or to activate an ability of an Assassin source."
+}

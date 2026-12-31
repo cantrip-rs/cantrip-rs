@@ -145,3 +145,34 @@ fn a_land_whose_text_is_lost_makes_no_land_a_swamp_while_they_are_found() {
     assert!(!game.chars(peak).subtypes.has(Subtype::Swamp));
     assert_eq!(game.chars(bear).power, Some(3));
 }
+
+/// CR 305.7, 613.3, 702.114a: devoid applies in layer 5, so a land creature that loses its rules text in layer 4 has its mana cost's color,
+/// and so has one with a devoid component under it (CR 702.140e).
+#[test]
+fn a_land_whose_text_is_lost_has_no_devoid_and_its_own_color() {
+    static DRONE: CardDef = CardDef {
+        name: "Land Text Drone",
+        cost: mana("{G}"),
+        types: TypeSet::of(&[CardType::Land, CardType::Creature]),
+        devoid: true,
+        oracle: true,
+        ..BEAR
+    };
+    static BLUE: CardDef = CardDef { name: "Land Text Blue Drone", cost: mana("{U}"), devoid: false, ..DRONE };
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&MOON, &DRONE, &BLUE])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let put = |game: &mut Game, def: &'static CardDef| {
+        let id = game.state.push_obj(Obj::new(table.id_of(def), PlayerId(0), Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, id);
+        game.state.see_statics();
+        id
+    };
+    let (drone, pile) = (put(&mut game, &DRONE), put(&mut game, &BLUE));
+    let merged = game.state.merged_sources_push(&[Copiable::of(table.id_of(&DRONE))]);
+    game.state.update_obj(pile, |o| o.copy = Some(Copiable { merged, ..Copiable::of(table.id_of(&BLUE)) }));
+    let seen = |game: &Game, id| (game.chars(id).colors, game.chars(id).has(Keyword::Devoid));
+    assert_eq!((seen(&game, drone), seen(&game, pile)), ((ColorSet::NONE, true), (ColorSet::NONE, true)));
+    put(&mut game, &MOON);
+    assert_eq!(seen(&game, drone), (ColorSet::of(Color::Green), false));
+    assert_eq!(seen(&game, pile), (ColorSet::of(Color::Blue), false));
+}

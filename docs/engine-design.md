@@ -3339,7 +3339,8 @@ sent elsewhere or under another player's control, and which is what Torpor Orb s
 
 **The history records provenance.** `Cast::by` (read with `Cast::granted_by()`) and `Event::LandPlayed { land, player, way, granted_by }` keep what
 each cast and land play was made by, so "once during each of your turns" is a history question
-(`cantrip_mechanics::history::permission_used_this_turn`, which Lurrus and Serra Paragon share) and "if you cast it this
+(`cantrip_api::history::permission_used_this_turn`, which Lurrus and Serra Paragon share, and which the core asks for an
+alternative cost that says `once_each_turn`) and "if you cast it this
 way" can be one. The question is asked of the ability, not of its object (CR 113.2c): the core asks a static ability that
 lets cards be cast, or gives a cost for them, with an `Asker` whose `instance` names it, and a record of what an ability did
 (`AbilityActivated`, `Resolved`, `ModesChosen`, `Done`, `Cast`, `LandPlayed`, `PaidAlternative`) is followed by an
@@ -3441,7 +3442,9 @@ not have it. `Query::has_granted_way` is the question (Jasmine Boreal of the Sev
 Yawgmoth's Will, is a spell without it. So while a cast is judged before it is made (`judging_cast`, the offer's and a
 resolving effect's), the question is answered for the spell that cast would make, not for the card where it is. Web-slinging a
 permanent gives the spells its controller casts is an ability of each of them, whatever it is cast for (CR 113.6d,
-`SpellAlternative::kind`), judged on the face it is cast as: a legendary card cast face down is no legendary spell.
+`SpellAlternative::kind`), judged on the face it is cast as: a legendary card cast face down is no legendary spell. So is prowl or
+freerunning it gives, whether or not that cost may be paid now: `SpellAlternative::applies` says which spells have it, and
+`SpellAlternative::condition` when its cost may be paid.
 
 A way a permanent is given rather than prints is a `GrantedWay` held as an ability: `AbilityDef::GrantedWay` in its card's
 `delayed` list (`granted_way`), given by a static ability or an `EffectKind::AddAbility` as any ability is, as a given play
@@ -3490,7 +3493,7 @@ mana cost for spells that you cast" (Jodah, Archmage Eternal; Fist of Suns), "yo
 Zombie creature spells you cast" (Rooftop Storm), "you may cast spells from your hand without paying their mana costs"
 (Omniscience) and "you may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If
 you cast a spell this way, you may cast it as though it had flash" (Primal Prayers) are `CardDef::spell_alternatives`
-(`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
+(`SpellAlternative`: `applies(q, asker, spell, player)`, `condition`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
 107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4), an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat) or the mana cost itself (`ItsManaCost`, below), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
 cast the player may already make of a face for that face's mana cost - from a hand, a graveyard (Yawgmoth's Will, the card's
 own say-so, aftermath, retrace, Lurrus), exile (an Adventure, `ExileCast`, a `PlayPermission`), a library's top - as an
@@ -4168,7 +4171,8 @@ spells from your hand", Mm'menon's "only to cast a spell from anywhere other tha
 `FlashbackSpellsFromGraveyards` only for casting a spell whose card had flashback in the graveyard it was cast from
 (`ManaPayment::Spell::flashback`, read as the cast begins: Altar of the Lost),
 `KickedSpells` only for casting a spell a printed kicker was paid for (`ManaPayment::Spell::kicked`, CR 702.33d: Elfhame Druid; `Obj::kicked`
-counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `MulticoloredSpells` only for one of two or more
+counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `DevoidSpells` only for a spell with devoid (`Keyword::Devoid` of its
+characteristics, from the card's text by `CardDef::devoid`; never its lack of colors: Corrupted Crossroads), `MulticoloredSpells` only for one of two or more
 colors (CR 105.2b: Pillar of the Paruns), `PowerUpAbilities` only for a power-up ability (`ActivatedDef::power_up`: Quinjet Technician),
 `NotSpells` for anything but casting a spell (Thran Turbine),
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
@@ -4179,7 +4183,10 @@ CR 105.2c: Eldrazi Temple's "colorless Eldrazi"; `ManaPayment::Spell` and `ManaP
 the spell's on the stack - a devoid card's none, an effect's color counted - and the source's as the ability is activated),
 and where it says so also for a spell of some card types, legendary ones only if it says so, whatever its subtypes
 (`SubtypeSpells::or_spells`, a set of types in one byte: Séance Board's instants and sorceries, The Ringhart Crest's legendary
-creatures, which are paid for though no type was chosen)
+creatures, which are paid for though no type was chosen),
+and where it says so also for a spell that has freerunning, whatever it is cast for (`SubtypeSpells::freerunning`, CR 702.173a:
+Brotherhood Headquarters' Assassins; `ManaPayment::Spell::freerunning`, printed on the face or given to the spell, worked out only
+where some mana at hand asks it, `ManaRestriction::reads_freerunning`)
 (Desolation of Smaug and Sarkhan, Fireblood's Dragon spells, Maelstrom of the Spirit
 Dragon's Dragon or Omen spells, Unclaimed Territory, Pillar of Origins and Cavern of Souls' creature spell of the chosen
 type), `NonSpells(types)` only for casting a spell with none of the card types (Chandra, Chill of Compliance and Narset
@@ -4253,6 +4260,11 @@ type for a player who would lose some mana (`GameState::would_lose_mana`), the p
 choice exists. That frame asks each such player in APNAP order before any pool empties, empties the pools, and moves the game
 on to the next step. Without a choice the pools empty with no frame, as before. An explicit loss asks from the frame resolving
 it, and is replayed with the answer (`Cx::ask_core`).
+
+Losing unspent mana may cost its player that much life (Yurlok of Scorch Thrash: `CardDef::lost_mana_costs_life`), however many
+permanents say so. It is part of losing the mana: `Game::empty_mana_pool` has the player lose the life as the pool empties, and as
+a step or phase ends the `FrameKind::EmptyMana` frame, pushed whenever some player has mana to lose, takes every player's life
+in one event (`ops::lose_life_together`). Mana that is kept or becomes other mana costs none.
 
 A mana ability without {T} may be activated again for as long as its cost can be paid (CR 602.2, 605): where that cost is
 one permanent sacrificed (`mana::available::Repeat`), the advice counts it once for each permanent it could sacrifice. One that
@@ -4853,7 +4865,8 @@ Requirements on a declaration of attackers are counted as CR 508.1d says, as blo
 one `RequiredAttack` per source in the question's `AttackRules` - each instance of "attacks each combat if able"
 (`Chars::must_attack` counts them, printed or gained in layer 6), one for each static ability of another permanent that says so
 of the creature and gives it no ability (CR 613.11, `CardDef::attack_requirements`, read by `static_rules::attack_requirements`
-only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature), two for each player who goaded the creature (attack; attack
+only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature; one that names whom to attack, `CardDef::attack_requirements_on_players`, is one
+requirement an attack on any of those players obeys, `AttackAim::AnyPlayerOf`: Galactus, Devourer of Worlds), two for each player who goaded the creature (attack; attack
 a player other than that one, CR 701.15b-d - goad is an effect, read from the effects, so losing abilities keeps it), and one
 per "attacks [that player or permanent] if able" (`LastingRuleKind::MustAttackThis`, a rule about all of a player's creatures:
 Gideon Jura; `EffectKind::MustAttackAt`: Ursine Monstrosity's player this combat,

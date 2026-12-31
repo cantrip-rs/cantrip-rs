@@ -1,0 +1,12 @@
+{
+  "name": "Storm, Force of Nature",
+  "manaCost": "{1}{G}{U}{R}",
+  "type": "Legendary Creature — Mutant Hero",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying, vigilance\nCeaseless Tempest — Whenever Storm deals combat damage to a player, the next instant or sorcery spell you cast this turn has storm. (When you cast it, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

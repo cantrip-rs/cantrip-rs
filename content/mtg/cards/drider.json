@@ -1,0 +1,11 @@
+{
+  "name": "Drider",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Elf Spider",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Reach\nWhenever this creature deals combat damage to a player, create a 2/1 black Spider creature token with reach and menace.",
+  "keywords": [
+    "Reach"
+  ]
+}

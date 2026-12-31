@@ -1,0 +1,43 @@
+# Kinsbaile Cavalier: Knight creatures Bot1 controls have double strike, itself included; not Memnite, not Bot2's White Knight.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Kinsbaile Cavalier
+White Knight
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+White Knight
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kinsbaile Cavalier.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.White Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kinsbaile Cavalier.Keywords = DoubleStrike
+Bot1.Battlefield.White Knight.Keywords = DoubleStrike; FirstStrike
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.White Knight.Keywords = FirstStrike
