@@ -1,0 +1,58 @@
+# Pyromancer's Gauntlet: Bot1's red planeswalker Jaya deals 2 with her −2, and the Gauntlet makes it 4 (Jaya adds only to other red
+# sources). Raging Goblin, a red creature, deals 1 and Jaya's 1: nothing from the Gauntlet. On turn 5 Shock kills her in answer to her −2:
+# as she last was on the battlefield she is a red planeswalker still (CR 608.2h), and the 2 is 4 again.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Ruby
+Jaya, Venerated Firemage
+Pyromancer's Gauntlet
+Raging Goblin
+Island
+Shock
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyromancer's Gauntlet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jaya, Venerated Firemage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jaya, Venerated Firemage.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+Bot1.Battlefield.Jaya, Venerated Firemage.Activate(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Jaya, Venerated Firemage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Pyromancer's Gauntlet)
+? Bot1.Battlefield.Jaya, Venerated Firemage = (absent)
+? Bot2.Life = 14
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
