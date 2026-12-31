@@ -1,0 +1,63 @@
+# Kothophed, Soul Hoarder ({4}{B}{B}, 6/6, flying): "Whenever a permanent owned by another player is put into a graveyard from the
+# battlefield, you draw a card and you lose 1 life." Turn 1 Bot1 casts Kothophed with four Moxen and its Black Lotus (B). On turn 2 Bot2
+# casts its own Black Lotus and sacrifices it for mana: a permanent Bot2 owns goes to Bot2's graveyard, so Bot1 draws a card (the Island
+# on top of its library) and loses 1 life (CR 700.4, 108.3, 603.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Kothophed, Soul Hoarder
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kothophed, Soul Hoarder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Bot2.Graveyard = Black Lotus
+? Bot1.Battlefield.Kothophed, Soul Hoarder.Power = 6
+
+[Expect]
+Bot1.Life = 19
+Bot2.Graveyard = Black Lotus
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Kothophed, Soul Hoarder.Power = 6
