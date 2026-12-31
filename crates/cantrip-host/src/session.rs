@@ -1224,6 +1224,43 @@ mod tests {
         }
     }
 
+    /// Targets an effect demands a Flagbearer among (CR 601.2c), at the host's boundary: the prompt says so, `check` judges any
+    /// part of a choice, players by seat among them, an answer without one is refused, and the default answer has one.
+    #[test]
+    fn targets_with_a_flagbearer_demanded_are_checked_as_they_are_picked() {
+        let original = include_str!("../../../scenarios/coalition-honor-guard-any-players-will-do-and-a-copys-new-target-is-free.cantrip");
+        let prefix = original.split("! Bot1.Divide").next().unwrap();
+        let scripted = Session::scenario(&format!("{prefix}[Handover Bot1.Divide]\n"), "divide", Vec::new(), &[]).ok().unwrap();
+        let mut session = Session::of_game(scripted.game);
+        session.step();
+        let request = session.pending().unwrap();
+        let (p, _) = prompt(&session.game, &request, &mut session.handles[0]).ok().unwrap();
+        let PromptPayload::ChooseDividedTargetsPromptMessage(p) = p else { panic!("the division, not {p:?}") };
+        assert_eq!(p.words, ["with at least one Flagbearer"]);
+        // Two players, and each one's Guard.
+        assert_eq!((p.candidates.iter().filter(|c| c.player != 0).count(), p.candidates.len()), (2, 4));
+        let guards: Vec<ViewHandle> = p.candidates.iter().filter(|c| c.player == 0).map(|c| c.object).collect();
+        let first = p.verdict.expect("judged");
+        assert!(!first.complete && first.addable == guards && first.addable_players.len() == 2);
+
+        let mut check = |selected: &[ViewHandle], players: &[i32]| {
+            let verdict = session.check(request.id, 1, selected, players).ok().expect("a verdict");
+            (verdict["Complete"] == true, verdict["Addable"].as_array().unwrap().len(), verdict["AddablePlayers"].as_array().unwrap().len())
+        };
+        assert_eq!(check(&[], &[2]), (false, 2, 0), "beside a player only a Guard");
+        assert_eq!(check(&guards[..1], &[]), (true, 1, 2));
+        assert_eq!(check(&guards[..1], &[2]), (true, 0, 0));
+        assert_eq!(check(&[], &[1, 2]), (false, 0, 0));
+
+        let shares = |targets: Vec<TargetMessage>| {
+            let amount = 2 / targets.len() as i32;
+            AnswerPayload::TargetsDividedAnswer(TargetsDividedAnswer { shares: targets.into_iter().map(|target| TargetShareMessage { target, amount }).collect() })
+        };
+        assert!(session.answer(request.id, 1, &shares(vec![TargetMessage::player(1), TargetMessage::player(2)])).is_err());
+        let default = session.default_payload().expect("an answer");
+        assert!(session.answer(request.id, 1, &default).is_ok(), "{default:?}");
+    }
+
     /// Plays the scenario `text` at a table with a public view, Bot1 driven by the answers the steps say the script means:
     /// every step the table made, the last with the verdict.
     fn steps_at_a_table(text: &str) -> Vec<Value> {
