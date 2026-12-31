@@ -1,0 +1,31 @@
+# Commune with Lava ({X}{R}{R}): X = 1 costs three mana (Black Lotus for RRR). It exiles only the top card, an Island, which is
+# playable from exile on turn 3 (a land grant, not only a spell), so Bot1 plays it and the exile empties.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Commune with Lava
+Island x4
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Commune with Lava.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Exile.Island.Play
+
+[Expect]
+Exile.Count = 0
+Bot1.Library.Count = 12

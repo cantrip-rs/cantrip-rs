@@ -1,0 +1,36 @@
+# Commune with Lava ({X}{R}{R}): X = 2 on turn 1 costs four mana (Black Lotus for RRR, Mox Ruby for R). It exiles the top two cards,
+# Lightning Bolt and an Island, and the Bolt is still castable on turn 3 with Mox Ruby: Bot2 goes 20 -> 17. The Island stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Commune with Lava
+Island x4
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Commune with Lava.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 1
+Bot1.Library.Count = 11
