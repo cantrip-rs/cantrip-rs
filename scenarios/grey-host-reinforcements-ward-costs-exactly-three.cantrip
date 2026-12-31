@@ -1,0 +1,43 @@
+# Grey Host Reinforcements: Bot2 bolts it with four Moxen tapped for mana, one for the Bolt and exactly three for ward {3}. Bot2 pays, has no
+# mana left, and the 1/1 Grey Host dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Grey Host Reinforcements
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grey Host Reinforcements.Cast
+Bot1.Target(Bot2)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grey Host Reinforcements.Keywords = Flying
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grey Host Reinforcements)
+Bot2.PayCost
+? Bot2.Mana =
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Grey Host Reinforcements; Black Lotus
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,11 @@
+{
+  "name": "Grey Host Reinforcements",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Spirit Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying, ward {3}\nWhen this creature enters, exile target player's graveyard. Put a number of +1/+1 counters on this creature equal to the number of creature cards exiled this way.",
+  "keywords": [
+    "Flying"
+  ]
+}
