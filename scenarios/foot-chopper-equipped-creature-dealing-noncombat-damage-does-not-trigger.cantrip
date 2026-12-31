@@ -1,0 +1,44 @@
+# Foot Chopper is moved to Prodigal Sorcerer, which taps to deal 1 damage to Bot2 (20 -> 19). That isn't combat damage, so the ability
+# doesn't trigger: the stack is empty once the damage is dealt, and the Sorcerer stays equipped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Foot Chopper
+Island
+Prodigal Sorcerer
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Foot Chopper.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Foot Chopper.Activate(Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Foot Chopper.AttachedTo = Prodigal Sorcerer

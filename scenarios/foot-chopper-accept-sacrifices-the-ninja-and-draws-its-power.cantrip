@@ -1,0 +1,51 @@
+# Foot Chopper (Equipment, {1}{B}): on entry a 1/1 black Ninja is created and the Equipment attached to it (CR 701.3a); the equipped
+# creature has flying; "whenever equipped creature deals combat damage to a player, you may sacrifice it. If you do, draw cards equal to
+# its power" (CR 510.2, 701.21a, 121.1). Bot1 pays {1}{B} with Mox Jet and Mox Sapphire on turn 1. On turn 3 the Ninja (power 1) hits
+# Bot2 for 1 (20 -> 19); Bot1 accepts, the Ninja is sacrificed and Bot1 draws one card. Hand: 7 - 3 casts = 4, +1 turn-3 draw = 5, +1 = 6.
+# Library 10 -> 9 -> 8. Battlefield: Mox Jet, Mox Sapphire, Foot Chopper.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Foot Chopper
+Forest
+Grizzly Bears
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Foot Chopper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ninja Token.Power = 1
+? Bot1.Battlefield.Ninja Token.Keywords = Flying
+? Bot1.Battlefield.Foot Chopper.AttachedTo = Ninja Token
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ninja Token > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 8
+Bot1.Battlefield.Count = 3

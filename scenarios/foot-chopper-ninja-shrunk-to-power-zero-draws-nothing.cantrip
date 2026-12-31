@@ -1,0 +1,47 @@
+# Foot Chopper: the Ninja hits Bot2 (20 -> 19), and Bot2 gives it -1/-0 with Fleeting Distraction with the ability on the stack. Bot1
+# sacrifices the Ninja, and its power as it left was 0, so Bot1 draws nothing. Hand: 7 - 3 cast + 1 drawn on turn 3 = 5.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Foot Chopper
+Forest
+Grizzly Bears
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Fleeting Distraction
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Foot Chopper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ninja Token > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Fleeting Distraction.Cast(Bot1.Battlefield.Ninja Token)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ninja Token.Power = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 9
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Foot Chopper
