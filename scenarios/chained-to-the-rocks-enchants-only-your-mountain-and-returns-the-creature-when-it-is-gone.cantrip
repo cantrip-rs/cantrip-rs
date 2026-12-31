@@ -1,0 +1,54 @@
+# Chained to the Rocks (CR 702.5a, 610.3, 704.5m): the Aura enchants only a Mountain Bot1 controls; its trigger exiles Bot2's creature
+# and can't target Bot1's Memnite. When Bot1 gives the Mountain to Bot2 with Harmless Offering, the Aura goes to the graveyard (the ruling)
+# and the exiled creature returns under its owner's control.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Mox Pearl
+Chained to the Rocks
+Mox Ruby
+Mox Jet
+Harmless Offering
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Grizzly Bears
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Chained to the Rocks.Cast(Bot2.Battlefield.Mountain)
+Bot1.Hand.Chained to the Rocks.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+? Attached = Chained to the Rocks > Mountain
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Mountain#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Chained to the Rocks.Colors = White
+Bot2.Battlefield.Ornithopter.Power = 0
+Exile =

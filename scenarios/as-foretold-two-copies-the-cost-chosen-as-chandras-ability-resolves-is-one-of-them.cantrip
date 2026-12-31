@@ -1,0 +1,57 @@
+# The top card Chandra, Torch of Defiance exiles is cast as her ability resolves, for a cost its caster chooses (CR 608.2g, 118.9):
+# two As Foretolds each give {0}, and the use of the one with one time counter is spent on Llanowar Elves, so the one with three
+# still pays for a Grizzly Bears (CR 113.2c).
+
+[Bot1 Deck]
+Gleemox x4
+As Foretold
+Island x2
+Chandra, Torch of Defiance
+As Foretold
+Grizzly Bears
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.As Foretold.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Chandra, Torch of Defiance.Cast(Ability: #1)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+[T5 Bot1.Main1]
+Bot1.Hand.As Foretold.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.As Foretold#1.Counters.Time = 3
+? Bot1.Battlefield.As Foretold#2.Counters.Time = 1
+Bot1.Battlefield.Chandra, Torch of Defiance.Activate(Ability: Exile the top)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Once each turn; By: As Foretold#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Once each turn; By: As Foretold#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Tapped = false

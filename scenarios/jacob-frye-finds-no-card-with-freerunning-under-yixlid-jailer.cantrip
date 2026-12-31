@@ -1,0 +1,55 @@
+# Yixlid Jailer: "Cards in graveyards lose all abilities", freerunning among them (CR 613.1f, 702.173a). Jacob Frye deals combat
+# damage to Bot2: Eagle Vision, no Assassin, is no "card with freerunning" while the Jailer is there and can't be the target.
+# Hired Poisoner, which has lost its deathtouch and not its creature types, is an Assassin card and can. The copy is declined.
+
+[Bot1 Deck]
+Black Lotus
+Jacob Frye
+Mox Ruby
+Mox Jet
+Faithless Looting
+Yixlid Jailer
+Swamp
+Eagle Vision
+Hired Poisoner
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Jacob Frye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Eagle Vision; Hired Poisoner)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Jacob Frye > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot1.Graveyard.Eagle Vision)
+Bot1.Target(Bot1.Graveyard.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Exile = Hired Poisoner
+Bot1.Graveyard = Faithless Looting; Eagle Vision; Black Lotus

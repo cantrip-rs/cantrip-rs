@@ -156,8 +156,8 @@ pub const LABEL_DASH: &str = " \u{2014} ";
 /// a word of the object's text the dependency system judges text changes on (`scan`, `words_of`): an ability word (CR
 /// 207.2c: "Landfall", "Descend 4"), a flavor word (CR 207.2d: "Rat Tail", "Blue Magic"), a mode's name ("• Hire a
 /// Mercenary") and a chapter's name ("I, II — Rising Flames"). The content marks none of them, so they are told by their
-/// place, as Oracle text writes them: a label is a name ending at the spaced dash after it (" — ") - no sentence (no period,
-/// colon or semicolon), on one line and outside any quotation - where an ability or a mode starts: at a paragraph's start,
+/// place, as Oracle text writes them: a label is a name ending at the spaced dash after it (" — ") - no sentence (no period
+/// but an ellipsis, "Throw ... —", colon or semicolon), on one line and outside any quotation - where an ability or a mode starts: at a paragraph's start,
 /// in quotation marks (a granted ability), after an inline bullet or "; or " (a mode, as a card's own ability text runs its
 /// modes together), after a Saga's chapter numerals ("I, II — ", themselves a label: the chapter's name), or after a modal
 /// instruction (the first mode's name, "choose one — Repair — ..."). An instruction, where an ability starts and ends at such
@@ -204,7 +204,7 @@ pub fn labels(text: &str) -> Vec<std::ops::Range<usize>> {
                     break;
                 }
                 before = Before::Instruction;
-            } else if segment.contains(['.', ':', ';']) || before == Before::Label {
+            } else if segment.split("...").any(|part| part.contains(['.', ':', ';'])) || before == Before::Label {
                 // A sentence, or what follows a label's dash: rules text.
                 break;
             } else {

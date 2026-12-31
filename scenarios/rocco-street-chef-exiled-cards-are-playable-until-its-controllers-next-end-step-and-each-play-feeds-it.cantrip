@@ -1,0 +1,88 @@
+# Rocco, Street Chef. Bot1's end step on turn 1 exiles the top card of each library, which its owner may play until Bot1's next end
+# step (CR 500.4). Bot2's own end step on turn 2 doesn't end it: Bot2 casts its Lightning Bolt from exile in turn 3's upkeep. Rocco's
+# other ability triggers and resolves first (ruling 2023-05-12): a counter on Rocco and a Food for Bot1. Bot1's land played from hand
+# does nothing. Turn 3's end step exiles the next cards: Bot2's Swamp played from exile on turn 4 triggers it for Bot1 again, who
+# puts the counter on Bot2's Ornithopter. On turn 5 Bot1's Island of turn 1 can't be played any more, and the Forest of turn 3 can.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Rocco, Street Chef
+Mountain x3
+Island
+Mountain
+Forest
+Mountain x15
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Mountain x5
+Lightning Bolt
+Mountain
+Swamp
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rocco, Street Chef.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Exile = Island; Lightning Bolt
+[T2 Bot2.Main1]
+! Bot2.Exile.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Exile.Lightning Bolt.Cast(Bot1)
+? Turn = 3
+? Step = Upkeep
+Bot1.Target(Bot1.Battlefield.Rocco, Street Chef)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Life = 20
+? Bot1.Battlefield.Rocco, Street Chef.Power = 3
+? Bot1.Battlefield = Food Token; Mox Emerald; Mox Pearl; Mox Ruby; Rocco, Street Chef
+[T3 Bot1.Main1]
+? Bot1.Life = 17
+Bot1.Hand.Mountain.Play
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Exile.Swamp.Play
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+! Bot1.Exile.Island.Play
+Bot1.Exile.Forest.Play
+Bot1.Target(Bot1.Battlefield.Rocco, Street Chef)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Rocco, Street Chef.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield = Food Token; Food Token; Food Token; Forest; Mountain; Mox Emerald; Mox Pearl; Mox Ruby; Rocco, Street Chef
+Bot2.Battlefield = Mox Ruby; Ornithopter; Swamp
+Exile = Island

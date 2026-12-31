@@ -424,10 +424,10 @@ fn printed_toxic(card: &Card) -> u16 {
     text.split('\n').flat_map(|line| line.split([',', ';'])).filter_map(|part| toxic_n(&part.to_lowercase())).sum()
 }
 
-/// Whether its Oracle text prints riot (CR 702.136a): a keyword part of a line, alone or in a keyword list ("Riot, trample").
-fn prints_riot(card: &Card) -> bool {
+/// Whether its Oracle text prints the keyword ability `keyword`: a part of a line, alone or in a keyword list ("Riot, trample").
+fn prints_keyword(card: &Card, keyword: &str) -> bool {
     let text = without_reminder(&str_of(card, "oracleText"));
-    text.split('\n').flat_map(|line| line.split([',', ';'])).any(|part| part.trim().eq_ignore_ascii_case("riot"))
+    text.split('\n').flat_map(|line| line.split([',', ';'])).any(|part| part.trim().eq_ignore_ascii_case(keyword))
 }
 
 /// The N of a toxic N (CR 702.164a), as content's `keywords` ("Toxic 2") or Oracle text ("toxic 2") words it.
@@ -551,11 +551,15 @@ fn face_fields(card: &Card, is_back: bool, source: &str, known: &HashSet<String>
     // Riot (CR 702.136a), "Riot" in `keywords`. A content file that leaves out the riot its text prints would build the card
     // without it.
     let riot = card.get("keywords").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).any(|k| k == "Riot");
-    if riot != prints_riot(card) {
+    if riot != prints_keyword(card, "riot") {
         panic!("{source}: {name}'s Oracle text and its `keywords` disagree on riot: list \"Riot\" in `keywords` exactly when the text prints it (CR 702.136a)");
     }
     if riot {
         fields.push("    riot: true,".into());
+    }
+    // Devoid (CR 702.114a), read from the text alone: "Ghostfire is colorless" is another ability.
+    if prints_keyword(card, "devoid") {
+        fields.push("    devoid: true,".into());
     }
     // Convoke, delve and improvise (CR 702.51, 702.66, 702.126): what else may pay the total cost.
     let flag = |k: &str| card.get(k) == Some(&Value::Bool(true));
@@ -697,6 +701,13 @@ mod keyword_list_tests {
         assert!(fields.contains(&"    keywords: Keywords::of(&[Keyword::Flying, Keyword::CantBeBlocked]),".into()), "{fields:?}");
         assert!(fields_of(json!(["Toxic 2", "Riot"]), "Riot\nToxic 2").unwrap().contains(&"    toxic: 2,".into()));
         assert!(fields_of(json!(["Landwalk"]), "Swampwalk").is_ok());
+    }
+
+    #[test]
+    fn devoid_is_read_from_the_text_as_the_ability_alone() {
+        let devoid = |text: &str| fields_of(json!([]), text).unwrap().contains(&"    devoid: true,".into());
+        assert!(devoid("Devoid (This card has no color.)\nFlying") && devoid("Flying, devoid"));
+        assert!(!devoid("Probe is colorless.") && !devoid("{T}: Add {C}. Spend this mana only to cast a spell with devoid."));
     }
 
     #[test]

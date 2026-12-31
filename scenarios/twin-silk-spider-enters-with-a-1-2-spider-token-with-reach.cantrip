@@ -1,0 +1,28 @@
+# Twin-Silk Spider's enters trigger makes a 1/2 green Spider token with reach.
+
+[Bot1 Deck]
+Black Lotus
+Twin-Silk Spider
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Twin-Silk Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Spider Token; Twin-Silk Spider
+Bot1.Battlefield.Spider Token.Power = 1
+Bot1.Battlefield.Spider Token.Toughness = 2
+Bot1.Battlefield.Spider Token.Colors = Green
+Bot1.Battlefield.Spider Token.Keywords = Reach
+Bot1.Battlefield.Twin-Silk Spider.Keywords = Reach

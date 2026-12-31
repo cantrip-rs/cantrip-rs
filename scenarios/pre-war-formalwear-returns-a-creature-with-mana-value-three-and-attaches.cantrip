@@ -1,0 +1,68 @@
+# Pre-War Formalwear: "return target creature card with mana value 3 or less from your graveyard to the battlefield and attach
+# this Equipment to it." Buried Alive puts Trained Armodon (mana value 3), Hill Giant (mana value 4) and Grizzly Bears into
+# Bot1's graveyard; Bot2 discards a Memnite into its own. Hill Giant and Bot2's card are no targets. The Armodon returns a 5/5
+# with vigilance, then equip {3} moves the Formalwear to a Memnite of Bot1's for exactly three.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Mox Pearl
+Buried Alive
+Pre-War Formalwear
+Memnite
+Island
+Island x8
+Trained Armodon
+Hill Giant
+Grizzly Bears
+Island x8
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Trained Armodon; Hill Giant; Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Discard(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Pre-War Formalwear.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Hill Giant)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Trained Armodon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pre-War Formalwear.AttachedTo = Trained Armodon
+? Bot1.Battlefield.Trained Armodon.Power = 5
+? Bot1.Battlefield.Trained Armodon.Toughness = 5
+? Bot1.Battlefield.Trained Armodon.Keywords = Vigilance
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pre-War Formalwear.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pre-War Formalwear.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Trained Armodon.Power = 3
+Bot2.Graveyard.Memnite.Colors =

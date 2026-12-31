@@ -1060,11 +1060,15 @@ impl StateDump {
                         colors.sort();
                         d.list(&format!("{key}.Colors"), colors, true);
                     }
-                    let mut keywords: Vec<String> =
-                        (0..128u8).filter(|&k| c.keywords.0 & (1u128 << k) != 0).map(|k| keyword_name(k).to_string()).collect();
+                    // Devoid has a key of its own, beside the colors it defines (CR 702.114a).
+                    let listed = c.keywords.0 & !Keywords::of(&[Keyword::Devoid]).0;
+                    let mut keywords: Vec<String> = (0..128u8).filter(|&k| listed & (1u128 << k) != 0).map(|k| keyword_name(k).to_string()).collect();
                     if !keywords.is_empty() {
                         keywords.sort();
                         d.list(&format!("{key}.Keywords"), keywords, true);
+                    }
+                    if c.keywords.has(Keyword::Devoid) {
+                        d.set(format!("{key}.Devoid"), "true".to_string());
                     }
                     // Its total toxic value (CR 702.164b).
                     if c.toxic > 0 {
@@ -1377,7 +1381,7 @@ const PLAYER_KEYS: &[&str] = &[
 /// The keys the dump writes of a permanent, after `BotN.Battlefield.<name>.` (or `.PhasedOut.`), beside `Counters.<Kind>`.
 const PERMANENT_KEYS: &[&str] = &[
     "Flipped",
-    "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
+    "Tapped", "Toxic", "Riot", "Devoid", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
     "Solved", "Renowned", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "CantBlockAttacker", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "FirstChosenPlayer", "SecondChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject", "TextBox",
     "ProtectionFromMulticolored",
     "ProtectionFromMonocolored",

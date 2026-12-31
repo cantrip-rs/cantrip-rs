@@ -1,0 +1,11 @@
+{
+  "name": "Mirkwood Spider",
+  "manaCost": "{G}",
+  "type": "Creature — Spider",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nWhenever this creature attacks, target legendary creature you control gains deathtouch until end of turn.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

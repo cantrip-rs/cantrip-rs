@@ -1,0 +1,33 @@
+# Soulcage Fiend dies (Lightning Bolt): each player loses 3 life, its controller too.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Soulcage Fiend
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Soulcage Fiend.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soulcage Fiend.Power = 3
+? Bot1.Battlefield.Soulcage Fiend.Toughness = 2
+? Bot1.Battlefield.Soulcage Fiend.Subtypes = Demon
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soulcage Fiend)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Graveyard.Count = 4

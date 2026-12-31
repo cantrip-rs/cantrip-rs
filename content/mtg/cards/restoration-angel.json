@@ -1,0 +1,12 @@
+{
+  "name": "Restoration Angel",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, you may exile target non-Angel creature you control, then return that card to the battlefield under your control.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

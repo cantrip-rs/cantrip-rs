@@ -1,0 +1,60 @@
+# Ratonhnhaké:ton has hexproof and can't be blocked until it deals damage: Willow Elf can't block it. It connects and makes an
+# Assassin token; the reflexive trigger targets an Equipment card (Bonesplitter, over Bone Saw), which enters and is attached to
+# that token, 3/1. Once it has dealt damage the hexproof and unblockability are gone.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ratonhnhaké꞉ton
+Careful Study
+Bonesplitter
+Bone Saw
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Willow Elf
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ratonhnhaké꞉ton.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Willow Elf.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ratonhnhaké꞉ton.Keywords = CantBeBlocked; Hexproof
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonesplitter; Bone Saw)
+Bot1.Attack(Ratonhnhaké꞉ton > Bot2)
+! Bot2.Block(Willow Elf > Ratonhnhaké꞉ton)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bonesplitter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ratonhnhaké꞉ton.Keywords = (absent)
+Bot1.Battlefield.Assassin Token.Power = 3
+Bot1.Battlefield.Assassin Token.Keywords = Menace
+Bot1.Battlefield.Bonesplitter.Power = (absent)

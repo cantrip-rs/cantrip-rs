@@ -1,0 +1,50 @@
+# Overabundance: Bot1's Forest makes two green and deals 1 to Bot1; Bot2's Island does the same to Bot2; a Mox (no land) does
+# neither, and Bot2's Tolarian Academy, with no artifacts, makes no mana and so triggers nothing (CR 106.12a).
+
+[Bot1 Deck]
+Black Lotus
+Overabundance
+Forest
+Mox Emerald
+Island x16
+
+[Bot2 Deck]
+Island
+Tolarian Academy
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Overabundance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+? Bot2.Mana = {U}{U}
+? Bot2.Life = 19
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {G}
+? Bot1.Life = 20
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}{G}
+? Bot1.Life = 19
+[T4 Bot2.Main1]
+Bot2.Hand.Tolarian Academy.Play
+Bot2.Battlefield.Tolarian Academy.Activate
+? Bot2.Mana =
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Stack.Count = 0

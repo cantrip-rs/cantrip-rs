@@ -1,0 +1,6 @@
+{
+  "name": "Feed the Clan",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "You gain 5 life.\nFerocious — You gain 10 life instead if you control a creature with power 4 or greater."
+}

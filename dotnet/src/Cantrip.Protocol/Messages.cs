@@ -1084,6 +1084,13 @@ public sealed class ChooseModesPromptMessage : PromptPayload
     [Key(14)]
     public List<int> Pawprints { get; set; } = [];
 
+    /// <summary>
+    /// The permanent that gives each mode, index for index, where another gives the same one and it matters which is used
+    /// (<see cref="ActionOptionMessage.Givers"/>); none for a mode not told apart so. Empty where none is.
+    /// </summary>
+    [Key(15)]
+    public List<ViewHandle> Givers { get; set; } = [];
+
     /// <summary>What choosing <paramref name="mode"/> once takes of <see cref="Most"/>: its pawprints, or one mode.</summary>
     public int Weight(int mode) => Pawprints.Count > 0 ? Math.Max(1, mode < Pawprints.Count ? Pawprints[mode] : 1) : 1;
 
@@ -2835,6 +2842,13 @@ public sealed class ActionOptionMessage
     [Key(41)]
     public OptionCostView Cost { get; set; } = new();
 
+    /// <summary>
+    /// For a cast or a land play: the permanents whose permission it is made by and whose alternative cost it pays, where it
+    /// matters which of several alike is used - each As Foretold's "once each turn" is its own (CR 113.2c). Two options that
+    /// differ only in these are two choices.
+    /// </summary>
+    [Key(42)]
+    public List<ViewHandle> Givers { get; set; } = [];
 
 }
 

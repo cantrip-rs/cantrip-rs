@@ -1,0 +1,43 @@
+# Toxicrene: every land, both players', has "{T}: Add one mana of any color" and nothing else (CR 613.1f). Bot1's Forest keeps its
+# type but loses its {G} ability (CR 305.6) and adds {U}; Bot2's Bloodstained Mire can't search and adds {R}.
+
+[Bot1 Deck]
+Mox Emerald x4
+Toxicrene
+Forest
+Island x20
+
+[Bot2 Deck]
+Bloodstained Mire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Toxicrene.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Bloodstained Mire.Play
+! Bot2.Battlefield.Bloodstained Mire.Activate(Ability: Search)
+Bot2.Battlefield.Bloodstained Mire.Activate(Color: Red)
+? Bot2.Mana = {R}
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Forest.Subtypes = Forest
+! Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Forest.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Toxicrene.Keywords = Deathtouch; Reach
+Bot1.Battlefield.Toxicrene.Power = 2
+Bot1.Battlefield.Toxicrene.Toughness = 4

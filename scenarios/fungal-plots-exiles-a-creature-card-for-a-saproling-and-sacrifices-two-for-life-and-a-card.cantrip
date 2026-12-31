@@ -1,0 +1,62 @@
+# Fungal Plots: a Memnite is bolted, then {1}{G} and exiling its card makes a Saproling (the Bolt, not a creature card,
+# can't pay). With one Saproling the second ability isn't offered; after Saproling Migration it sacrifices two: 2 life and a card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Fungal Plots
+Memnite
+Lightning Bolt
+Saproling Migration
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fungal Plots.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Fungal Plots.Activate(Ability: Exile)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Battlefield.Saproling Token.Power = 1
+! Bot1.Battlefield.Fungal Plots.Activate(Ability: Sacrifice; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Saproling Migration.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Fungal Plots.Activate(Ability: Sacrifice)
+Bot1.Choose(Saproling Token#1; Saproling Token#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Fungal Plots; Saproling Token
+Bot1.Life = 22

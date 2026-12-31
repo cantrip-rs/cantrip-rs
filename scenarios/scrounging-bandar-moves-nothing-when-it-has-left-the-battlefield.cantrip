@@ -1,0 +1,38 @@
+# Scrounging Bandar is bolted with its upkeep ability on the stack: no number is asked and the target gets no counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Scrounging Bandar
+Lightning Bolt
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Scrounging Bandar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Scrounging Bandar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number
+
+[Expect]
+Bot1.Graveyard = Scrounging Bandar; Lightning Bolt; Black Lotus; Black Lotus
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,38 @@
+# Shroofus, pumped by Giant Growth to 4 power, deals 4 and makes 4 Saprolings; Memnite, no Saproling, makes none (CR 510.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Shroofus Sproutsire
+Memnite
+Giant Growth
+Plains x15
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shroofus Sproutsire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Shroofus Sproutsire > Bot2; Memnite > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Shroofus Sproutsire)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield = Memnite; Mox Emerald; Saproling Token; Saproling Token; Saproling Token; Saproling Token; Shroofus Sproutsire

@@ -1,0 +1,117 @@
+# Horrific Assault: Bot2's Prophet of Distortion (an Eldrazi) doesn't count for Bot1. Bot1's Hill Giant deals 3 to the Prophet,
+# which dies, and Bot1 gains nothing. With Bot1's own Prophet on the battlefield, the second Assault has the Giant deal 3 to Bot2's
+# Craw Wurm, and Bot1 gains 3. Then Bot1 Bolts the third's target, Grizzly Bears, in response: the Giant deals no damage, and
+# Bot1 still gains 3 (the ruling).
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: hand 10; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x4
+Mox Emerald x2
+Mox Sapphire
+Hill Giant
+Prophet of Distortion
+Horrific Assault x3
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Emerald x6
+Prophet of Distortion
+Craw Wurm
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Prophet of Distortion.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Horrific Assault.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 1
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Battlefield.Mox Emerald#3.Activate
+Bot2.Battlefield.Mox Emerald#4.Activate
+Bot2.Battlefield.Mox Emerald#5.Activate
+Bot2.Battlefield.Mox Emerald#6.Activate
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prophet of Distortion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Horrific Assault.Cast
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Damage = 3
+? Bot1.Life = 23
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Horrific Assault.Cast
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Hill Giant.Damage = 0

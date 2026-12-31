@@ -1,0 +1,73 @@
+# Shelob, a Spider herself, kills the Grizzly Bears that blocked her, and the Food token copy is sacrificed for 3 life ({2}, {T}).
+# Memnite dies to Bot2's Giant Spider, a Spider Bot1 didn't control, so there is no copy of it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Shelob, Child of Ungoliant
+Memnite
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Mox Emerald
+Giant Spider
+Plains x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shelob, Child of Ungoliant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Shelob, Child of Ungoliant > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Grizzly Bears > Shelob, Child of Ungoliant; Giant Spider > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Grizzly Bears; Shelob, Child of Ungoliant
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Grizzly Bears.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Battlefield.Grizzly Bears = (absent)
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus

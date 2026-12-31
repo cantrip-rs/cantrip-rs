@@ -1,0 +1,33 @@
+# A Metallic Mimic naming Vampire has the Duelist enter with an additional +1/+1 counter: counters are put on it (CR 122.6), so
+# Bot1 draws.
+
+[Bot1 Deck]
+Black Lotus x2
+Metallic Mimic
+Dusk Legion Duelist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Dusk Legion Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dusk Legion Duelist.Power = 3
+Bot1.Hand.Count = 4

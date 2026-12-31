@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::history;
 use cantrip_mechanics::statics::have_hexproof;
 use cantrip_oracle as oracle;
 
@@ -8,8 +9,7 @@ use cantrip_oracle as oracle;
 /// a new one with none dealt (CR 400.7). The layers ask again whenever characteristics are computed, so the hexproof stops the
 /// moment the damage is dealt.
 fn itself_while_it_has_dealt_no_damage(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
-    source == affected
-        && !view.history().all().iter().any(|r| matches!(r.event, Event::Damage { source: dealer, .. } if dealer == source))
+    source == affected && !history::has_dealt_damage(view.history(), source)
 }
 
 pub static CARD: CardDef = CardDef {

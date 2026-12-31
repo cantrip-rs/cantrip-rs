@@ -1052,16 +1052,14 @@ fn aura_judged(cards: &CardTable, obj: &Obj, judged_as: Option<CardId>) -> Optio
 /// and every ability of each of its other components, `sources` - each instance its own (CR 113.2c), as many as an object
 /// holds (`MAX_ABILITIES`): the abilities its text lists, its keywords (toxic adding up, CR 702.164c), its protections and
 /// hexproofs from qualities. A characteristic-defining ability among them defines what it defines (CR 604.3, 613.3: the
-/// release notes' Boneyard Mycodrax), as a static ability of the permanent's (`texts`); changeling is applied again. A flip card
+/// release notes' Boneyard Mycodrax), as a static ability of the permanent's (`texts`); changeling and devoid are applied again. A flip card
 /// among them gives its flipped half's while the permanent is flipped (CR 731.2h). A copy of one that "loses soulbond"
 /// (`no_soulbond`) loses it of every component.
 fn merged_abilities(cards: &CardTable, sources: &[Copiable], flipped: bool, excluded: CdaExclusions, no_soulbond: bool, chars: &mut Chars) {
     let mut n = chars.abilities.iter().take_while(|a| a.is_some()).count();
     for values in sources {
         let mut other = initial(cards, cards.half_up(values.card, flipped), Some(values));
-        if excluded.contains(CdaExclusions::TYPES) {
-            other.keywords.0 &= !Keywords::of(&[Keyword::Changeling]).0;
-        }
+        other.keywords.0 &= !excluded.keywords().0;
         chars.keywords = Keywords(chars.keywords.0 | other.keywords.0);
         chars.toxic += other.toxic;
         chars.riot += other.riot;
@@ -1078,6 +1076,7 @@ fn merged_abilities(cards: &CardTable, sources: &[Copiable], flipped: bool, excl
         }
     }
     changeling(chars);
+    devoid(chars);
 }
 
 fn object<'a>(cards: &CardTable, state: &'a GameState, id: ObjectId) -> Object<'a> {
@@ -1542,6 +1541,11 @@ fn starting(cx: &Ctx, o: &ObjCtx, li: usize, snap: &mut Snap) {
             change_text(&words, chars);
         }
     }
+    // CR 305.7, 613.3: devoid defines colors in layer 5, so a land another's effect took its rules text from in layer 4 has none
+    // there, and the colors it would have without it (Blood Moon on a creature Ashaya makes a land). A loss in layer 6 comes too late.
+    if layer == Layer::Color && chars.text_lost {
+        chars.colors = colors_without_devoid(cx.cards, o);
+    }
     // CR 305.6: the abilities a basic land type carries follow from the types layer 4 settled, as the object's
     // own from the start of layer 6.
     if layer == Layer::Ability && chars.is(CardType::Land) {
@@ -1598,12 +1602,10 @@ fn exchange_text(cards: &CardTable, o: &ObjCtx, values: &Copiable, others: &[Cop
     if chars.keywords.has(Keyword::Changeling) {
         chars.subtypes = cantrip_api::copiable_subtypes(o.def, o.copy);
     }
-    // Devoid, a card's `colors` over those of its mana cost (`cantrip_mechanics::devoid`).
-    let devoid = |def: &CardDef| def.oracle && def.colors == Some(ColorSet::NONE) && def.cost.colors() != ColorSet::NONE;
-    if devoid(o.def) && o.copy.is_none_or(|c| c.colors.is_none()) && o.kept_colors.is_none() {
-        chars.colors = o.def.cost.colors();
+    if chars.keywords.has(Keyword::Devoid) {
+        chars.colors = colors_without_devoid(cards, o);
     }
-    if devoid(cards.get(values.card)) && !excludes(Some(values), CdaExclusions::COLOR) {
+    if text.keywords.has(Keyword::Devoid) {
         chars.colors = ColorSet::NONE;
     }
     if !excludes(o.copy, CdaExclusions::PT)
@@ -2007,36 +2009,22 @@ fn is_soulbond(ability: &AbilityDef) -> bool {
 /// (`copy`), with the abilities the card prints.
 fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
     let def = cards.get(card);
-    let (extra_keywords, colors, pt, no_cost, copy_name, words) = match copy {
-        Some(c) => (c.extra_keywords, c.colors, c.pt(), c.has_no_cost(), c.name, c.words),
-        None => (Keywords::NONE, None, None, false, None, Words::NONE),
+    let (extra_keywords, pt, no_cost, copy_name, words) = match copy {
+        Some(c) => (c.extra_keywords, c.pt(), c.has_no_cost(), c.name, c.words),
+        None => (Keywords::NONE, None, false, None, Words::NONE),
     };
     // "Except it's legendary" or "except it isn't legendary" (CR 707.9b).
     let legendary = copy.and_then(|c| c.legendary_stated()).unwrap_or(def.supertypes.legendary);
     // "Except it's ... snow in addition to its other types" (CR 707.9b).
     let snow = def.supertypes.snow || copy.is_some_and(Copiable::snow_stated);
-    // "Except it's red in addition to its other colors" (CR 707.9d, `Copiable::with_color`): a card's other colors are its mana
-    // cost's, its color indicator and color-defining abilities left behind; a token's are what the text that made it gave it
-    // (CR 111.4, 707.2), no indicator.
-    let colors = match copy {
-        Some(c) if c.colors_added() => {
-            let others = if !def.oracle { words.colors(def.colors()) } else if no_cost { ColorSet::NONE } else { def.cost.colors() };
-            c.colors.map(|added| ColorSet(others.0 | added.0))
-        }
-        _ => colors,
-    };
     // "Except it's a 6/6 green Dinosaur creature" (CR 707.9b, 205.1a): the types and subtypes the exception states, instead of
     // the card's; an instant or sorcery stays one, with its spell types. "Except it's a 4/4 black Zombie": the creature types
-    // alone. Changeling, which defines the subtypes it replaced, is not copied (CR 707.9d), though an exception may give it again.
+    // alone. Changeling, which defines the subtypes it replaced, is not copied (CR 707.9d), nor is devoid where an exception says the
+    // colors, though an exception may give it again.
     let types = cantrip_api::copiable_types(def, copy);
     // The type line its copiable values give it, the one its text changes are judged on (`cantrip_api::text_changes`).
     let subtypes = cantrip_api::copiable_subtypes(def, copy);
-    let printed_keywords = def.printed_keywords();
-    let printed_keywords = if copy.is_some_and(|c| c.excluded_cdas().contains(CdaExclusions::TYPES)) {
-        Keywords(printed_keywords.0 & !Keywords::of(&[Keyword::Changeling]).0)
-    } else {
-        printed_keywords
-    };
+    let printed_keywords = Keywords(def.printed_keywords().0 & !copy.map_or(Keywords::NONE, |c| c.excluded_cdas().keywords()).0);
     let mut abilities = [None; MAX_ABILITIES];
     let mut n = 0;
     // "Except it ... loses soulbond" (CR 707.9b): the copy's text is without its two abilities.
@@ -2066,9 +2054,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         supertypes: Supertypes { legendary, snow, ..def.supertypes },
         // CR 612.4: a token's subtypes are what the text that made it named.
         subtypes,
-        // CR 707.9b: a copy that says what it is gets that, not what the card it copies is (707.9d). A token's color
-        // words are its text's (CR 612.4).
-        colors: colors.unwrap_or_else(|| words.colors(def.colors())),
+        colors: stated_colors(def, copy),
         power: pt.map(|(p, _)| p).or(def.power),
         toughness: pt.map(|(_, t)| t).or(def.toughness),
         // Until layer 7c notes what 7a and 7b made it (`starting`), and for good on an object nothing acts on (`bare`).
@@ -2111,7 +2097,38 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         cant_have: Keywords::NONE,
     };
     changeling(&mut chars);
+    devoid(&mut chars);
     chars
+}
+
+/// The colors the object's copiable values give it, devoid's effect apart (`devoid`): what it has as layer 5 begins once the text box
+/// with devoid was exchanged (CR 612.5) or lost (CR 305.7).
+fn colors_without_devoid(cards: &CardTable, o: &ObjCtx) -> ColorSet {
+    if let Some(colors) = o.kept_colors {
+        return colors;
+    }
+    if o.room {
+        let mut chars = initial(cards, o.card, o.copy);
+        doors(cards, o.card, o.obj.marks.doors, o.copy, &mut chars);
+        return chars.colors;
+    }
+    stated_colors(o.def, o.copy)
+}
+
+/// The colors `def` gives as `copy` has it, devoid apart (`devoid`): those a copy effect's exception says, not what the card it copies is
+/// (CR 707.9b, 707.9d); else the card's own, a token's color words its text's (CR 612.4).
+fn stated_colors(def: &CardDef, copy: Option<&Copiable>) -> ColorSet {
+    let no_cost = copy.is_some_and(Copiable::has_no_cost);
+    let of_cost = || if no_cost { ColorSet::NONE } else { def.cost.colors() };
+    let own = || if def.devoid { of_cost() } else { copy.map_or(Words::NONE, |c| c.words).colors(def.colors()) };
+    match copy {
+        // "Except it's red in addition to its other colors" (CR 707.9d, `Copiable::with_color`): a card's other colors are its mana
+        // cost's, its color indicator and color-defining abilities left behind; a token's are what the text that made it gave it
+        // (CR 111.4, 707.2), no indicator.
+        Some(c) if c.colors_added() => ColorSet(if def.oracle { of_cost() } else { own() }.0 | c.colors.unwrap_or(ColorSet::NONE).0),
+        Some(Copiable { colors: Some(colors), .. }) => *colors,
+        _ => own(),
+    }
 }
 
 /// Printed "hexproof from [quality]" with the color words of its text as `words` has them (CR 612.2).
@@ -2130,6 +2147,15 @@ fn worded_hexproof(printed: HexproofFrom, words: Words) -> HexproofFrom {
 fn changeling(chars: &mut Chars) {
     if chars.keywords.has(Keyword::Changeling) && (chars.is(CardType::Creature) || chars.is(CardType::Kindred)) {
         chars.subtypes = chars.subtypes.union(SubtypeSet::CREATURE_TYPES);
+    }
+}
+
+/// Devoid (CR 702.114a): "This object is colorless", a characteristic-defining ability that works in every zone (CR 604.3) and applies
+/// first in layer 5 (CR 613.3), over the colors its other copiable values give it. No effect gives an object devoid but a copy effect,
+/// or merging with a card that has it (CR 702.140e), and both make it characteristic-defining (CR 604.3a).
+fn devoid(chars: &mut Chars) {
+    if chars.keywords.has(Keyword::Devoid) {
+        chars.colors = ColorSet::NONE;
     }
 }
 
@@ -6491,6 +6517,44 @@ mod tests {
         // An in-addition exception keeps the original changeling instead of excluding it.
         state.update_obj(ids[2], |o| o.copy = Some(Copiable::of(cards.id_of(&IDOL)).with_subtype(Subtype::Rogue)));
         assert!(chars(&cards, &state, &[], ids[2]).has(Keyword::Changeling));
+    }
+
+    /// CR 702.114a, 604.3, 707.9d: devoid makes its card colorless, and is an ability of it: a loss of all abilities takes it and leaves
+    /// the object colorless (layer 5 before 6), a copy whose colors an exception says doesn't have it, and a merged permanent has a lower
+    /// component's (CR 702.140e). A card its own text makes colorless has no devoid.
+    #[test]
+    fn devoid_is_an_ability_and_not_a_lack_of_colors() {
+        static DRONE: CardDef = CardDef { name: "Devoid Test Drone", oracle: true, cost: mana("{1}{G}"), types: TypeSet::of(&[CardType::Creature]), devoid: true, ..CardDef::BLANK };
+        static COLORLESS: CardDef = CardDef { name: "Devoid Test Colorless", colors: Some(ColorSet::NONE), devoid: false, ..DRONE };
+        static BLUE: CardDef = CardDef { name: "Devoid Test Blue", cost: mana("{U}"), devoid: false, ..DRONE };
+        let cards = CardTable::new([&DRONE, &COLORLESS, &BLUE]);
+        let (mut state, ids) = battlefield(&cards, &[DRONE.name, COLORLESS.name, DRONE.name, BLUE.name]);
+        let seen = |state: &GameState, id| {
+            let c = chars(&cards, state, &[], id);
+            (c.colors, c.has(Keyword::Devoid))
+        };
+        assert_eq!(seen(&state, ids[0]), (ColorSet::NONE, true));
+        assert_eq!(seen(&state, ids[1]), (ColorSet::NONE, false));
+        state.effect_push(ContinuousEffect { source: ids[2], controller: PlayerId(0), affected: ids[2], timestamp: 100, kind: EffectKind::LoseAllAbilities, duration: Duration::Indefinite, words: Words::NONE });
+        assert_eq!(seen(&state, ids[2]), (ColorSet::NONE, false));
+        let drone = Copiable::of(cards.id_of(&DRONE));
+        let (red, green) = (ColorSet::of(Color::Red), ColorSet::of(Color::Green));
+        for (values, expected) in [
+            (drone, (ColorSet::NONE, true)),
+            (drone.colored(red), (red, false)),
+            (drone.with_color(Color::Red), (green.with(Color::Red), false)),
+            (drone.uncopied_color(), (ColorSet::of(Color::Blue), false)),
+            (drone.costless(), (ColorSet::NONE, true)),
+        ] {
+            state.update_obj(ids[3], |o| o.copy = Some(values));
+            assert_eq!(seen(&state, ids[3]), expected, "{values:?}");
+        }
+        let merged = state.merged_sources_push(&[drone]);
+        let pile = Copiable { merged, ..Copiable::of(cards.id_of(&BLUE)) };
+        for (values, expected) in [(pile, (ColorSet::NONE, true)), (pile.colored(red), (red, false))] {
+            state.update_obj(ids[3], |o| o.copy = Some(values));
+            assert_eq!(seen(&state, ids[3]), expected, "{values:?}");
+        }
     }
 
     /// CR 205.1a: "an object with either the instant or sorcery card type retains that type", and its spell type with it.

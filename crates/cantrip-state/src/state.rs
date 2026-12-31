@@ -1030,14 +1030,21 @@ impl GameState {
     /// `empty_mana_keeping` empties or turns into other mana. An effect that would turn the mana lost into other mana
     /// (CR 614.1a) has nothing to replace, and no one is asked which applies (CR 616.1), when this is false.
     pub fn would_lose_mana(&self, player: PlayerId, ending: ManaLasts, kept: [bool; 6]) -> bool {
-        let pool = &self.players[player.index()].pool;
-        let lasting = if pool.is_empty() { ManaPool::default() } else { self.mana_lasting_past(player, None, ending) };
-        let ordinary = (0..6).any(|m| !kept[m] && pool.0[m] > lasting.0[m]);
-        ordinary
-            || self.restricted_mana.iter().filter(|r| r.player == player).any(|r| {
-                let lasting = self.mana_lasting_past(player, Some(r.restriction), ending);
-                (0..6).any(|m| !kept[m] && r.pool.0[m] > lasting.0[m])
-            })
+        self.mana_to_lose(player, ending, kept) > 0
+    }
+
+    /// How much unspent mana `player` would lose as `ending` ends, restricted or not, but for the types `kept` names (CR 106.4,
+    /// 500.5): what `empty_mana_keeping` empties or turns into other mana.
+    pub fn mana_to_lose(&self, player: PlayerId, ending: ManaLasts, kept: [bool; 6]) -> u32 {
+        let beyond = |pool: &ManaPool, restriction| {
+            if pool.is_empty() {
+                return 0;
+            }
+            let lasting = self.mana_lasting_past(player, restriction, ending);
+            (0..6).filter(|&m| !kept[m]).map(|m| pool.0[m].saturating_sub(lasting.0[m])).sum::<u32>()
+        };
+        beyond(&self.players[player.index()].pool, None)
+            + self.restricted_mana.iter().filter(|r| r.player == player).map(|r| beyond(&r.pool, Some(r.restriction))).sum::<u32>()
     }
 
     /// `empty_mana`, except for the types of mana `kept` names (indexed by `Mana`). A static ability says the player doesn't

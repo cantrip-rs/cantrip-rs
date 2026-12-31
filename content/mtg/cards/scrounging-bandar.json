@@ -1,0 +1,8 @@
+{
+  "name": "Scrounging Bandar",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Cat Monkey",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with two +1/+1 counters on it.\nAt the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto another target creature."
+}

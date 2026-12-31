@@ -1,0 +1,8 @@
+{
+  "name": "Tajuru Preserver",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Spells and abilities your opponents control can't cause you to sacrifice permanents."
+}

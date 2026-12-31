@@ -538,6 +538,13 @@ pub(crate) enum Divided {
     Impossible,
 }
 
+/// The total `item`, a spell or activated ability being announced, divides (CR 601.2d): from the X announced or the game
+/// (`Divide::total_for`), or what its cost takes set it to (`PayRule::divides`), which it was announced with (`StackItem::counted`).
+pub(crate) fn divided_total(q: &dyn Query, divide: Divide, asker: &Asker, item: &StackItem) -> u32 {
+    let by_cost = item.kind == StackKind::Activated && matches!(q.card_table().ability(item.ability), AbilityDef::Activated(def) if def.cost.parts.sets_division());
+    divide.total_for(q, asker, if by_cost { item.counted } else { item.x })
+}
+
 /// The targets of a spell or activated ability being announced (the top of the stack) whose first slot divides a total
 /// (CR 601.2c-d, 602.2b): the total read as the division is announced, the slot's targets and their shares in one question,
 /// then the slots after it, which keep their own numbers and may reuse a target of the divided slot (CR 115.3). Set on the
@@ -546,7 +553,7 @@ pub(crate) enum Divided {
 pub(crate) fn announce_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, divide: Divide, specs: &[TargetSpec], item: &StackItem, counted: u32, by: Option<Linked>) -> R<(Vec<Target>, Vec<u8>)> {
     let x = announced_x(item);
     let ability = (!spell).then_some(AbilityInstance { ability: item.ability, acquisition: item.instance });
-    let total = divide.total_for(&*cx, &Asker::asking(source, player, ability.map_or(Asking::Spell, Asking::Ability), by), item.x);
+    let total = divided_total(&*cx, divide, &Asker::asking(source, player, ability.map_or(Asking::Spell, Asking::Ability), by), item);
     let mut targets = Vec::new();
     match ask_divided(cx, player, source, ability, &specs[0], total, false, x, true, by, None)? {
         Divided::Chosen(chosen, shares) => {
@@ -582,8 +589,12 @@ pub(crate) fn divided_slots(specs: &[TargetSpec], total: u32) -> Option<Vec<Targ
 
 /// Whether activating an ability that divides a total could be announced (CR 601.2c-d by way of 602.2b): its required slots
 /// have targets, and, where the total is read now and not from an X yet to be announced, it has something to give a target
-/// its slot requires. An X that comes to too little is taken back as it is announced.
+/// its slot requires, or its cost could set one that has (`PayRule::divides`). An X, or a choice of what pays the cost, that comes
+/// to too little is taken back as it is announced.
 pub(crate) fn divided_activation_possible(cx: &Cx, asker: &Asker, def: &ActivatedDef, divide: Divide) -> bool {
+    if def.cost.parts.sets_division() {
+        return slots_satisfiable(cx, asker, def.targets) && crate::cast::cost::can_set_division(cx, *asker, &def.cost);
+    }
     let announces_x = def.cost.mana.x > 0 || def.cost.parts.has_x() || !def.cost_choice.is_empty();
     slots_satisfiable(cx, asker, def.targets)
         && (announces_x || !def.targets.first().is_some_and(TargetSpec::required) || divide.total_for(cx, asker, 0) > 0)
