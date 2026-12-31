@@ -1,0 +1,6 @@
+{
+  "name": "Dawnglow Infusion",
+  "manaCost": "{X}{G/W}",
+  "type": "Sorcery",
+  "oracleText": "You gain X life if {G} was spent to cast this spell and X life if {W} was spent to cast this spell. (Do both if {G}{W} was spent.)"
+}
