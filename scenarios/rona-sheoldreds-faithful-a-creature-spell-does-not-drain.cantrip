@@ -1,0 +1,62 @@
+# Rona, Sheoldred's Faithful: "Whenever you cast an instant or sorcery spell, each opponent loses 1 life." (CR 603.2).
+# Rona is on the battlefield from turn 5. On turn 7 Ornithopter (a creature spell, {0}) is cast: the trigger does not fire (Stack.Count 1, not 2), and Bot2 keeps 20 life.
+
+[Bot1 Deck]
+Mox Ruby
+Swamp
+Island
+Swamp
+Rona, Sheoldred's Faithful
+Ornithopter
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Rona, Sheoldred's Faithful.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Rona, Sheoldred's Faithful.Power = 3
