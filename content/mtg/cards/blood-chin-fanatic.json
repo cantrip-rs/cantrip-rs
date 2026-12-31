@@ -1,0 +1,8 @@
+{
+  "name": "Blood-Chin Fanatic",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Orc Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}{B}, Sacrifice another Warrior creature: Target player loses X life and you gain X life, where X is the sacrificed creature's power."
+}

@@ -1,0 +1,39 @@
+# Blood-Chin Fanatic needs another Warrior creature its controller has. Bot1 has two untapped Swamps, the Fanatic itself and a Memnite,
+# which is no Warrior; Elvish Warrior is Bot2's. The mana is there and the sacrifice is not, so the ability is refused.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Blood-Chin Fanatic
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Elvish Warrior
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood-Chin Fanatic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Warrior.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Blood-Chin Fanatic.Activate(Bot2; Cost: short)
+? Turn = 3
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Blood-Chin Fanatic.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Elvish Warrior.Power = 2
