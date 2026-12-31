@@ -1,0 +1,11 @@
+{
+  "name": "Sky Swallower",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Leviathan",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Flying\nWhen this creature enters, target opponent gains control of all other permanents you control.",
+  "keywords": [
+    "Flying"
+  ]
+}
