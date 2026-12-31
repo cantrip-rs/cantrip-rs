@@ -1,0 +1,43 @@
+# Six Gleemox make six mana on turn 1 (all white), which casts Harmonious Archon (4/5 flying). Its two 1/1 Human tokens are non-Archon
+# creatures, so they have base power and toughness 3/3; the Archon itself is an Archon and stays 4/5.
+[Bot1 Deck]
+Gleemox x6
+Harmonious Archon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Harmonious Archon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Harmonious Archon.Power = 4
+Bot1.Battlefield.Harmonious Archon.Toughness = 5
+Bot1.Battlefield.Human Token#1.Power = 3
+Bot1.Battlefield.Human Token#1.Toughness = 3
+Bot1.Battlefield.Human Token#2.Power = 3
+Bot1.Battlefield.Human Token#2.Toughness = 3
+Bot1.Battlefield.Count = 9
