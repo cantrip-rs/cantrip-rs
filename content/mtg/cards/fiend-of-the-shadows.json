@@ -1,0 +1,11 @@
+{
+  "name": "Fiend of the Shadows",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Vampire Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, that player exiles a card from their hand. You may play that card for as long as it remains exiled.\nSacrifice a Human: Regenerate this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
