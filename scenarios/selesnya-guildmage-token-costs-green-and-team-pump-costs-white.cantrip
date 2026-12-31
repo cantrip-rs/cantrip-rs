@@ -1,0 +1,83 @@
+# Selesnya Guildmage ({G/W}{G/W}): {3}{G} makes a 1/1 green Saproling and {3}{W} gives +1/+1 to your creatures until end of turn
+# (CR 602.2, 111.1, 611.2). With four green mana the pump is refused (no white to pay it, CR 106.1); the Saproling ability
+# then pays from the same pool. On turn 7 the pump is paid with white, so Bears and Guildmage become 3/3 and the Saproling
+# 2/2 while Bot2's Ornithopter stays 0/2 (not Bot1's creature); on turn 8 all of them are back to printed size.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Selesnya Guildmage
+Grizzly Bears
+Forest
+Forest
+Plains
+Forest x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Selesnya Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}{G}{G}
+! Bot1.Battlefield.Selesnya Guildmage.Activate(Ability: +1/+1; Mana: short)
+Bot1.Battlefield.Selesnya Guildmage.Activate(Ability: Saproling)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Power = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Selesnya Guildmage.Activate(Ability: +1/+1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Selesnya Guildmage.Toughness = 3
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Battlefield.Selesnya Guildmage.Power = 2
+Bot1.Battlefield.Selesnya Guildmage.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Toughness = 1
+Bot1.Battlefield.Saproling Token.Colors = Green
+Bot1.Battlefield.Saproling Token.Token = true
+Bot1.Battlefield.Saproling Token.Subtypes = Saproling
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Count = 8
