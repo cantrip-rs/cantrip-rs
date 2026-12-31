@@ -1,0 +1,8 @@
+{
+  "name": "Cybernetica Datasmith",
+  "manaCost": "{1}{U}{B}",
+  "type": "Artifact Creature — Human Artificer",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Protection from Robots\nField Reprogramming — {U}, {T}: Target player draws a card. Another target player creates a 4/4 colorless Robot artifact creature token with \"This token can't block.\""
+}

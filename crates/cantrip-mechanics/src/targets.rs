@@ -758,9 +758,9 @@ fn player_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Target
     player_filter(q, asker, t) && !q.chosen_targets().contains(&t)
 }
 
-/// "Target player" of a mode after the first, where "each mode must target a different player" (CR 601.2c, 700.2): none of the
-/// players the modes before it target. `two_players_can_be_targeted` says whether two such modes can be chosen at all (CR
-/// 700.2a). Casey & Raph, Hotheads and Shadrix Silverquill print it.
+/// "Another target player" (CR 115.3, 601.2c), and "target player" of a mode after the first, where "each mode must target a different
+/// player" (CR 700.2): none of the players already chosen as targets. `two_players_can_be_targeted` says whether two such modes can be
+/// chosen at all (CR 700.2a). Cybernetica Datasmith prints the first, Casey & Raph, Hotheads and Shadrix Silverquill the second.
 pub const PLAYER_OTHER_THAN_THOSE_CHOSEN: TargetSpec = target(player_other_than_those_chosen_filter);
 
 /// Whether two modes that "must target a different player" each could both be chosen (CR 700.2a): two players the asker can target.

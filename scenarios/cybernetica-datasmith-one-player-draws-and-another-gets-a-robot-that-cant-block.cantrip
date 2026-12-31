@@ -1,0 +1,50 @@
+# Cybernetica Datasmith: "{U}, {T}: Target player draws a card. Another target player creates a 4/4 colorless Robot artifact creature
+# token with 'This token can't block.'" One player can't be both targets (CR 115.3). Bot1 draws, Bot2 gets the Robot, which can't
+# block Memnite (CR 509.1b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Cybernetica Datasmith
+Memnite
+Island x3
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cybernetica Datasmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Island; Plains
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cybernetica Datasmith.Activate
+Bot1.Target(Bot1)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Plains; Swamp
+? Bot1.Battlefield.Cybernetica Datasmith.Tapped = true
+? Bot2.Battlefield.Robot Token.Power = 4
+? Bot2.Battlefield.Robot Token.Toughness = 4
+? Bot2.Battlefield.Robot Token.Types = Artifact; Creature
+? Bot2.Battlefield.Robot Token.Colors = (absent)
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Robot Token > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Robot Token = (absent)
+Bot2.Battlefield = Robot Token
+Bot2.Life = 19

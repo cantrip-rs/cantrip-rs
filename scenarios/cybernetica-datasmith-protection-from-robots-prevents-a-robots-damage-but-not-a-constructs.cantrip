@@ -1,0 +1,46 @@
+# Cybernetica Datasmith (0/1) has protection from Robots (CR 702.16e). Turn 4: it blocks Clockwork Droid (3/1, a Robot) and takes no
+# damage. Turn 6: it blocks Memnite, a Construct, and dies.
+
+[Bot1 Deck]
+Black Lotus
+Cybernetica Datasmith
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Ruby
+Clockwork Droid
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cybernetica Datasmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Clockwork Droid.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Clockwork Droid > Bot1)
+Bot1.Block(Cybernetica Datasmith > Clockwork Droid)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Cybernetica Datasmith.Damage = 0
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Cybernetica Datasmith > Memnite)
+[T6 Bot2.Main2]
+? Bot1.Battlefield.Cybernetica Datasmith = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Cybernetica Datasmith; Black Lotus
