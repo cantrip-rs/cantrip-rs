@@ -1,0 +1,58 @@
+# Timely Reinforcements ({2}{W}): "If you control fewer creatures than an opponent, create three 1/1 white Soldier creature tokens."
+# Bot2 controls a Grizzly Bears (a creature that is not an artifact) and Bot1 controls none, so Bot1 creates three Soldiers.
+# Both players are on 20, so the life clause does nothing. Counting artifacts instead would give 0 to 0 and no tokens.
+
+[Bot1 Deck]
+Plains x3
+Timely Reinforcements
+Island x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Timely Reinforcements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Plains; Plains; Plains; Soldier Token; Soldier Token; Soldier Token
