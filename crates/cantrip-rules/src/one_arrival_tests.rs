@@ -151,7 +151,7 @@ fn answer(g: &RulesGame, asked: &Request, declines: bool) -> Option<Answer> {
             answers.extend([declines.then(|| last.copied().collect()), Some(eligible[..usize::from(*count).min(eligible.len())].to_vec())].into_iter().flatten().map(Answer::Modes));
         }
         RequestKind::ChooseName { .. } => {
-            answers.extend(["Memnite", "Forest", "Lightning Bolt", "Grizzly Bears"].map(|name| Answer::Name(g.cards.find(name))));
+            answers.extend(["Memnite", "Forest", "Lightning Bolt", "Grizzly Bears", "Wasteland"].map(|name| Answer::Name(g.cards.find(name))));
         }
         _ => {}
     }
