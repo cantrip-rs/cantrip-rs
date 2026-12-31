@@ -1,0 +1,48 @@
+# Bot1 bolts Bot2's Grizzly Bears on turn 3, then Vile Rebirth exiles the Bears from Bot2's graveyard and creates a 2/2 black Zombie for Bot1.
+# Bot1 keeps Black Lotus on the battlefield, so the battlefield is Swamp, Mountain, Black Lotus and one Zombie Token.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Black Lotus
+Vile Rebirth
+Vile Rebirth
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vile Rebirth.Cast(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield = Swamp; Mountain; Black Lotus; Zombie Token
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Graveyard = Vile Rebirth; Lightning Bolt
