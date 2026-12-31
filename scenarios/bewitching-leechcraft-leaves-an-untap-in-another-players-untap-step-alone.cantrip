@@ -1,0 +1,47 @@
+# Seedborn Muse untaps Bot1's permanents during Bot2's untap step, which is not "your untap step" for Bot1's enchanted Muse
+# (CR 502.3): it untaps there and its +1/+1 counter stays on it.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Emerald
+Seedborn Muse
+Battlegrowth
+Bewitching Leechcraft
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seedborn Muse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Seedborn Muse)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bewitching Leechcraft.Cast(Bot1.Battlefield.Seedborn Muse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Seedborn Muse.Tapped = true
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Seedborn Muse.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Seedborn Muse.Counters.PlusOnePlusOne = 1
