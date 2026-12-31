@@ -1,0 +1,43 @@
+# Essence Symbiote: "Whenever a creature you control mutates". Bot2's Gemrazer mutates onto Bot2's Memnite, which Bot1 does not
+# control: Gemrazer stays 4/4 with no counter, and both players stay at 20.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Essence Symbiote
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Memnite
+Gemrazer
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Essence Symbiote.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gemrazer.Cast(Memnite; Ability: Mutate)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Gemrazer.Power = 4
+Bot2.Battlefield.Memnite = (absent)

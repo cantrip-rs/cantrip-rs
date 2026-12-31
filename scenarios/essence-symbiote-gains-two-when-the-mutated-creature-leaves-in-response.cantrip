@@ -1,0 +1,53 @@
+# Essence Symbiote: Gemrazer mutates onto it, and with the trigger on the stack Bot2's Unsummon returns the mutated creature to its
+# owner's hand. There is nothing left to put the counter on, and Bot1 still gains 2 life (20 to 22).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Essence Symbiote
+Gemrazer
+Forest
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Essence Symbiote.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gemrazer.Cast(Essence Symbiote; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Gemrazer)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gemrazer = (absent)
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Hand.Essence Symbiote.Power = 2
+Bot1.Hand.Gemrazer.Power = 4

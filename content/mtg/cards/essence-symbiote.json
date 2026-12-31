@@ -1,0 +1,8 @@
+{
+  "name": "Essence Symbiote",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a creature you control mutates, put a +1/+1 counter on that creature and you gain 2 life."
+}
