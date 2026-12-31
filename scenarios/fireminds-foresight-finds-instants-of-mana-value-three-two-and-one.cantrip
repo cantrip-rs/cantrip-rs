@@ -1,0 +1,54 @@
+# Firemind's Foresight searches three times, for an instant card with mana value 3, then 2, then 1, revealing each and putting
+# it into the hand, and shuffles once (CR 701.23, 701.23h). Stroke of Genius costs {X}{2}{U}, so its mana value is 3 in the
+# library (the ruling). Lightning Bolt can't be the card of mana value 3 or 2, and Fire // Ice, 4 in the library (CR 709.4b),
+# can't be the one of 2. Bot2's library isn't searched.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Firemind's Foresight
+Swamp
+Lightning Bolt
+Think Twice
+Fire // Ice
+Stroke of Genius
+Swamp x20
+
+[Bot2 Deck]
+Think Twice x10
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firemind's Foresight.Cast
+? Bot1.Mana =
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Stroke of Genius)
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Fire // Ice)
+Bot1.Search(Think Twice)
+Bot1.Search(Lightning Bolt)
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Stroke of Genius; Swamp; Think Twice
+Bot1.Revealed = Lightning Bolt; Stroke of Genius; Think Twice
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Searches = 0
+Bot2.Shuffles = 0

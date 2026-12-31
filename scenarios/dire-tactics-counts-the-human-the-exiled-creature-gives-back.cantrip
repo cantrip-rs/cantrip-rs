@@ -1,0 +1,52 @@
+# Dire Tactics exiles Bot2's Brutal Cathar, which had exiled Bot1's only Human, Alaborn Trooper, until it left the battlefield. The
+# Trooper is back before Bot1 looks for a Human (CR 610.3, the 2020-04-17 ruling), so Bot1 loses no life.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Jet x2
+Alaborn Trooper
+Dire Tactics
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Brutal Cathar
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Alaborn Trooper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Brutal Cathar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Alaborn Trooper
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dire Tactics.Cast(Bot2.Battlefield.Brutal Cathar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Brutal Cathar
+Bot1.Battlefield.Alaborn Trooper.Power = 2
+Bot1.Life = 20

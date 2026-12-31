@@ -1,0 +1,50 @@
+# Clever Lumimancer: magecraft, "+2/+2 until end of turn". Bot1's Lightning Bolt gives it; Bot2's Bolt at Bot1 and Bot1's
+# Memnite do not. The turn over, it is a 0/1 again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Clever Lumimancer
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clever Lumimancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Clever Lumimancer.Power = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clever Lumimancer.Power = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clever Lumimancer.Power = 2
+? Bot1.Battlefield.Clever Lumimancer.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Clever Lumimancer.Power = 0
+Bot1.Battlefield.Clever Lumimancer.Toughness = 1

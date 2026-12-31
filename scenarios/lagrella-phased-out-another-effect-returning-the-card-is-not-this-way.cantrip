@@ -1,0 +1,78 @@
+# "This way" is the return Lagrella leaving makes (the 2022-04-29 ruling). She exiles Bot2's animated Mishra's Factory; Reality
+# Ripple phases her out, which is no leaving (CR 702.26d), so it stays exiled. Oblivion Sower's trigger then puts it onto the
+# battlefield under Bot1's control: nothing triggers and it gets no counters.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Emerald
+Mox Pearl
+Lagrella, the Magpie
+Oblivion Sower
+Mox Sapphire
+Reality Ripple
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mishra's Factory
+Mox Ruby
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mishra's Factory.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lagrella, the Magpie.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mishra's Factory.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mishra's Factory)
+Bot1.Pass
+Bot2.Pass
+? Exile = Mishra's Factory
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Reality Ripple.Cast(Lagrella, the Magpie)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Lagrella, the Magpie
+? Exile = Mishra's Factory
+[T5 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Oblivion Sower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mishra's Factory)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mishra's Factory.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Oblivion Sower.Power = 5
+Bot1.PhasedOut = Lagrella, the Magpie

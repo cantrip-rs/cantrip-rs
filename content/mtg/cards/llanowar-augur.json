@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Augur",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Sacrifice this creature: Target creature gets +3/+3 and gains trample until end of turn. Activate only during your upkeep."
+}

@@ -1,0 +1,49 @@
+# Bot1 enchants Bot2's Grizzly Bears with Bequeathal; when the Bears dies to Lightning Bolt, Bot1, who controls the Aura,
+# draws two cards and Bot2 draws none (CR 603.10a).
+
+[Bot1 Deck]
+Bequeathal
+Mox Emerald
+Mox Ruby
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Mox Emerald
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bequeathal.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 5
+Bot1.Graveyard = Bequeathal; Lightning Bolt

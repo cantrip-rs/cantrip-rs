@@ -481,6 +481,7 @@ pub enum Undo {
     PermissionPushed,
     PermissionRemoved(u32, Box<PlayPermission>),
     PermissionInserted(u32),
+    PermissionSet(u32, Box<PlayPermission>),
     TriggerPushed,
     TriggerRemoved(u32, Box<PendingTrigger>),
     TriggerInserted(u32),
@@ -590,6 +591,7 @@ impl Undo {
                 | Undo::PermissionPushed
                 | Undo::PermissionRemoved(..)
                 | Undo::PermissionInserted(_)
+                | Undo::PermissionSet(..)
         )
     }
 }
@@ -1524,6 +1526,22 @@ impl GameState {
     pub fn permission_push(&mut self, permission: PlayPermission) {
         self.permissions.push(permission);
         self.log(Undo::PermissionPushed);
+    }
+
+    /// One card has been played by the group `among` of `player`'s permissions (`PlayGrant::among`): each says there is one less
+    /// left to play. The last one ends the group, but for the permission for `card`, the card played, which ends as it moves.
+    pub fn permission_group_played(&mut self, among: Among, player: PlayerId, card: ObjectId) {
+        let Some(left) = among.one_played() else {
+            self.permissions_retain(|p| p.grant.among != Some(among) || p.player != player || p.what == Playable::Card(card));
+            return;
+        };
+        for at in 0..self.permissions.len() {
+            let old = self.permissions[at];
+            if old.grant.among == Some(among) && old.player == player {
+                self.permissions[at].grant.among = Some(left);
+                self.log(Undo::PermissionSet(at as u32, Box::new(old)));
+            }
+        }
     }
 
     /// Whether `p` lets `card` be played from where it is now, as far as what it covers goes (`Playable`): the card it was
@@ -2749,6 +2767,10 @@ impl GameState {
                 Undo::PermissionInserted(at)
             }
             Undo::PermissionInserted(at) => Undo::PermissionRemoved(at, Box::new(self.permissions.remove(at as usize))),
+            Undo::PermissionSet(at, mut old) => {
+                swap(&mut self.permissions[at as usize], &mut *old);
+                Undo::PermissionSet(at, old)
+            }
             Undo::TriggerPushed => {
                 let trigger = self.triggers.pop().expect("a trigger");
                 Undo::TriggerRemoved(self.triggers.len() as u32, Box::new(trigger))
@@ -2979,6 +3001,7 @@ impl GameState {
             Undo::PermissionInserted(at) => {
                 self.permissions.remove(at as usize);
             }
+            Undo::PermissionSet(at, old) => self.permissions[at as usize] = *old,
             Undo::TriggerPushed => {
                 self.triggers.pop();
             }
@@ -3115,6 +3138,7 @@ impl GameState {
             }
             Undo::PermissionRemoved(at, _) => Undo::PermissionInserted(*at),
             Undo::PermissionInserted(at) => Undo::PermissionRemoved(*at, Box::new(self.permissions[*at as usize])),
+            Undo::PermissionSet(at, _) => Undo::PermissionSet(*at, Box::new(self.permissions[*at as usize])),
             Undo::TriggerPushed => Undo::TriggerRemoved(self.triggers.len() as u32 - 1, Box::new(*self.triggers.last().expect("a trigger"))),
             Undo::TriggerRemoved(at, _) => Undo::TriggerInserted(*at),
             Undo::TriggerInserted(at) => Undo::TriggerRemoved(*at, Box::new(self.triggers[*at as usize])),
@@ -3253,6 +3277,13 @@ mod tests {
         s.frame_pop();
         s.random(100);
         s.timestamp();
+        let grant = PlayGrant { among: Some(Among::up_to_two(a)), ..PlayGrant::CAST };
+        for card in [a, b] {
+            s.permission_push(PlayPermission { what: Playable::Card(card), player: PlayerId(0), grant, by: Grant::NONE, turn: 1, timestamp: 0 });
+        }
+        s.permission_group_played(Among::up_to_two(a), PlayerId(0), a);
+        s.permission_group_played(Among::one(a), PlayerId(0), a);
+        assert_eq!(s.permissions.len(), 1);
         s.members_push(&[a, b]);
         s.cost_receipt_push(CostReceiptDetails { origin: None, part: CostPart(2) });
         s.set_blockers(vec![b]);
