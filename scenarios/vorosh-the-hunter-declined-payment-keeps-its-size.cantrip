@@ -1,0 +1,62 @@
+# Vorosh, the Hunter: the "you may" of its combat-damage trigger (CR 603.5, 118.12). The same turn 1 and turn 3 as the paying scenario,
+# but Bot1 declines the {2}{G} payment: Bot2 still takes 6 (to 14), Vorosh stays 6/6 with no counters, and the untapped Mox Emerald
+# shows that nothing was paid.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Vorosh, the Hunter
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vorosh, the Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vorosh, the Hunter.Power = 6
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vorosh, the Hunter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Vorosh, the Hunter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vorosh, the Hunter.Power = 6
+Bot1.Battlefield.Vorosh, the Hunter.Toughness = 6
+Bot1.Battlefield.Mox Emerald.Tapped = false

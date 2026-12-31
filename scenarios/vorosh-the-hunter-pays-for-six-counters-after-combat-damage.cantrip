@@ -1,0 +1,66 @@
+# Vorosh, the Hunter: "Whenever Vorosh deals combat damage to a player, you may pay {2}{G}. If you do, put six +1/+1 counters on Vorosh"
+# (CR 603.2, 118.12, 122.1). Turn 1, Black Lotus (black) and Mox Pearl, Mox Emerald, Mox Sapphire pay {3}{B}{G}{U} exactly. Vorosh has
+# flying and is unblocked on turn 3; the trigger resolves after the damage, Bot1 pays with Mox Emerald (the green), Mox Pearl and Mox
+# Sapphire, and Vorosh becomes 12/12. Bot2 takes 6 first, so it is at 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Vorosh, the Hunter
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vorosh, the Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vorosh, the Hunter.Power = 6
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vorosh, the Hunter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Vorosh, the Hunter.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Vorosh, the Hunter.Power = 12
+Bot1.Battlefield.Vorosh, the Hunter.Toughness = 12
+Bot1.Battlefield.Vorosh, the Hunter.Keywords = Flying
