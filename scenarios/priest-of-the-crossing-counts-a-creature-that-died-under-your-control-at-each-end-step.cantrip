@@ -1,0 +1,71 @@
+# Priest of the Crossing (3/3 flying) is cast on turn 1 with Black Lotus (WWW) and a Plains. On turn 3 Bot1 casts Grizzly Bears, and on
+# turn 4 Bot2's Lightning Bolt kills it. At the beginning of Bot2's end step on turn 4, X is 1 (the Bears died under Bot1's control this
+# turn), so the Priest gets one +1/+1 counter and is a 4/4. The end steps on turns 1 to 3 have X = 0 and put nothing.
+
+[Bot1 Deck]
+Black Lotus
+Priest of the Crossing
+Grizzly Bears
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Priest of the Crossing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Priest of the Crossing.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Priest of the Crossing.Power = 4
+Bot1.Battlefield.Priest of the Crossing.Toughness = 4
+Bot1.Battlefield.Priest of the Crossing.Keywords = Flying
