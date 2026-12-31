@@ -1,0 +1,8 @@
+{
+  "name": "Leitmotif Composer",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Bard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals combat damage to a player, draw a card.\nWhenever you cast an instant or sorcery spell with mana value 5 or greater, create a token that's a copy of this creature.\n{2}{U}: Creatures named Leitmotif Composer can't be blocked this turn."
+}

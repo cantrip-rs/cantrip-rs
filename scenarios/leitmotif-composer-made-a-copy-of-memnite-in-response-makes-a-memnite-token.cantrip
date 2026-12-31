@@ -1,0 +1,62 @@
+# Leitmotif Composer: if it becomes a copy of something else while its trigger is on the stack, the token is a copy of what it is copying
+# (Scryfall ruling, 2026-03-20; CR 707.2). On turn 3 Aetherspouts triggers it, and Bot2 answers with Mirrorweave on Memnite: the Composer
+# is a Memnite until end of turn, and the token is one for good. On turn 4 the Composer is itself again and the token is still a Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Leitmotif Composer
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Aetherspouts
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Mirrorweave
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Leitmotif Composer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aetherspouts.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mirrorweave.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite#1.Power = 1
+? Bot1.Battlefield.Memnite#2.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Leitmotif Composer.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Count = 7
