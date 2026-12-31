@@ -1,0 +1,41 @@
+# Retriever Phoenix, cast, has its learn trigger on the stack as Lightning Bolt kills it: it may return instead of that learning (the
+# 2021-04-16 ruling, CR 614.1a). Bot1 is asked nothing more: no card is discarded, and, not cast, the Phoenix doesn't learn again.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Retriever Phoenix
+Lightning Bolt
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Retriever Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Retriever Phoenix)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Retriever Phoenix; Lightning Bolt; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield = Mountain; Mox Ruby; Retriever Phoenix
+? Bot1.Graveyard = Lightning Bolt; Black Lotus
+? Bot1.Battlefield.Retriever Phoenix.Tapped = false
+? Bot1.Battlefield.Retriever Phoenix.Keywords = Flying; Haste
+? Bot1.Hand = Forest; Forest
+
+[Expect]
+Stack =

@@ -1,0 +1,71 @@
+# The first Phoenix's learn discards the second from Bot1's hand to draw: it was not in the graveyard as Bot1 was told to learn, so
+# it was no choice then (the 2021-04-16 ruling). Bot2's Academic Dispute is Bot2's learning, which it doesn't replace. Bot1's own
+# is: declined, Bot1 learns as usual, here discarding a Forest to draw, and the Phoenix stays. The next brings it back, and nothing is drawn.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Retriever Phoenix
+Retriever Phoenix
+Forest
+Academic Dispute
+Academic Dispute
+Swamp
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain
+Academic Dispute
+Memnite
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Retriever Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Retriever Phoenix)
+? Bot1.Hand = Academic Dispute; Academic Dispute; Forest; Mox Ruby
+? Bot1.Graveyard = Retriever Phoenix; Black Lotus
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Academic Dispute.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Choose(Forest)
+? Bot1.Graveyard = Retriever Phoenix; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Academic Dispute.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+Bot1.Choose(Forest)
+? Bot1.Hand = Academic Dispute; Plains; Swamp
+? Bot1.Battlefield = Mountain; Mox Ruby; Retriever Phoenix
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Academic Dispute.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Accept
+? Bot1.Battlefield = Mountain; Mox Ruby; Retriever Phoenix; Retriever Phoenix
+? Bot1.Hand = Plains; Swamp
+
+[Expect]
+Bot1.Graveyard = Academic Dispute; Academic Dispute; Forest; Black Lotus

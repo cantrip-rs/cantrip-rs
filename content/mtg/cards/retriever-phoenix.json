@@ -1,0 +1,12 @@
+{
+  "name": "Retriever Phoenix",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Phoenix",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, haste\nWhen this creature enters, if you cast it, learn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)\nAs long as this card is in your graveyard, if you would learn, you may instead return this card to the battlefield.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
