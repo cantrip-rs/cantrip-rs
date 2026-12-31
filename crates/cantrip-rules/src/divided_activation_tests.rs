@@ -6,6 +6,8 @@
 //! cases are Vivien, Arkbow Ranger, Arc Mage, Living Inferno, Lukka, Bound to Ruin and Captain America's Throw.
 use crate::actions::priority_options;
 use crate::{Cx, Game, Setup};
+use cantrip_api::pay::{Act, Does, PayParts, PayRule, Take, Zones};
+use cantrip_api::select::{Count, Selection};
 use cantrip_api::*;
 use cantrip_state::{Frame, FrameKind};
 
@@ -103,6 +105,39 @@ static DAWN: CardDef = CardDef {
     ..BEAR
 };
 
+/// "Tap an untapped creature you control", whose power sets the total the ability divides (CR 601.5), as Captain America's is the mana value of the Equipment unattached.
+static TAP_ITS_POWER: PayRule = PayRule {
+    does: Does::new(Act::Tap, Zones::BATTLEFIELD, Zones::NONE),
+    takes: |q, p| {
+        let from = q.permanents_of(p.asker.controller).into_iter().filter(|&id| q.chars(id).is(CardType::Creature) && !q.obj(id).tapped && p.passes(q, id)).collect();
+        Take { from, rule: Selection::new(Count::Exactly(1)), slots: Vec::new() }
+    },
+    pay: |g, _, chosen| {
+        for &id in chosen {
+            g.tap(id);
+        }
+        Ok(Some(chosen.to_vec()))
+    },
+    words: |_, _| String::from("Tap an untapped creature you control"),
+    divides: Some(|q, _, chosen| chosen.iter().map(|&id| u32::try_from(q.chars(id).power.unwrap_or(0)).unwrap_or(0)).sum()),
+    ..PayRule::NOTHING
+};
+
+/// "{1}, Tap an untapped creature you control: This artifact deals damage equal to that creature's power divided as you choose among
+/// one, two, or three targets."
+static SLING: CardDef = CardDef {
+    name: "Divide Test Sling",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(
+        Cost { parts: PayParts::one(&TAP_ITS_POWER, 1), ..cost("{1}") },
+        damage_divided,
+        "{1}, Tap an untapped creature you control: This artifact deals damage equal to that creature's power divided as you choose among one, two, or three targets.",
+    )
+    .targets(&[cantrip_mechanics::targets::ANY.between(1, 3)])
+    .divide(Divide { total: TargetSpec::COUNTED, reads: None })],
+    ..CardDef::BLANK
+};
+
 fn ability_on_stack(_: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Ability(_))
 }
@@ -124,7 +159,7 @@ static ECHO: CardDef = CardDef {
 
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &RANGER, &ARC, &INFERNO, &EMBER, &ECHO, &DAWN])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &RANGER, &ARC, &INFERNO, &EMBER, &ECHO, &DAWN, &SLING])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -409,4 +444,58 @@ fn a_copy_keeps_the_division_and_its_new_targets_take_the_shares_in_turn() {
     assert!(!g.state.battlefield().contains(&yours), "the copy's 2 went to the new first target");
     assert!(!g.state.battlefield().contains(&theirs), "the original's 2 to its own");
     assert_eq!(g.state.player(THEM).life, life - 2);
+}
+
+/// What pays the cost is chosen before the division it sets (CR 601.5), and paid after it (CR 601.2h): the total
+/// is the chosen one's; what becomes of it then changes nothing (CR 608.2d).
+#[test]
+fn a_cost_that_sets_the_total_is_chosen_before_the_division_and_paid_after() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD);
+    let inferno = put(&mut g, &INFERNO, YOU, Zone::BATTLEFIELD);
+    let sling = put(&mut g, &SLING, YOU, Zone::BATTLEFIELD);
+    g.state.add_mana(YOU, Mana::C, 1, ObjectId(0), None, ManaLasts::Step, false);
+    let life = g.state.player(THEM).life;
+    let chooses = activate(&mut g, sling);
+    let before = g.at;
+    for (pays, total) in [(bear, 2), (inferno, 3)] {
+        g.goto(before);
+        let r = g.pending().cloned().unwrap();
+        assert_eq!(r.id, chooses.id);
+        answer(&mut g, &r, Answer::Cards(vec![pays]));
+        let divide = next(&mut g);
+        let RequestKind::ChooseDividedTargets { total: asked, max_targets, optional, .. } = &divide.kind else { panic!("{:?}", divide.kind) };
+        assert_eq!((*asked, *max_targets, *optional), (total, 3, false));
+        let by_three = vec![(Target::Player(THEM), 1), (Target::Player(YOU), 1), (Target::Object(bear), 1)];
+        if total == 2 {
+            assert!(g.answer(divide.id, divide.player, Answer::Divided(by_three)).is_err(), "2 among three targets");
+        }
+        assert!(!g.state.obj(pays).tapped, "paid after the division (CR 601.2h)");
+        assert_eq!(g.state.player(YOU).pool.total(), 1);
+        answer(&mut g, &divide, Answer::Divided(vec![(Target::Player(THEM), total - 1), (Target::Player(YOU), 1)]));
+        let r = next(&mut g);
+        assert!(g.state.obj(pays).tapped, "the one chosen, not asked again");
+        assert_eq!(g.state.battlefield().iter().filter(|&&id| g.state.obj(id).tapped).count(), 1);
+        crate::ops::move_to(&mut cx(&mut g), pays, Zone::graveyard(YOU));
+        pay_and_resolve(&mut g, r);
+        assert_eq!(g.state.player(THEM).life, life - (total as i32 - 1));
+    }
+}
+
+/// Each target gets at least one (CR 601.2d): with nothing that would set a total the ability isn't offered, and a choice that sets
+/// none is taken back, nothing paid (CR 734.1).
+#[test]
+fn a_cost_that_sets_a_total_of_nothing_cannot_be_chosen() {
+    let mut g = game();
+    let ember = put(&mut g, &EMBER, YOU, Zone::BATTLEFIELD);
+    let sling = put(&mut g, &SLING, YOU, Zone::BATTLEFIELD);
+    g.state.add_mana(YOU, Mana::C, 1, ObjectId(0), None, ManaLasts::Step, false);
+    assert!(offered(&mut g, sling).is_none(), "power 0 is all that could pay");
+    put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD);
+    let r = activate(&mut g, sling);
+    answer(&mut g, &r, Answer::Cards(vec![ember]));
+    let r = next(&mut g);
+    assert!(matches!(r.kind, RequestKind::Priority { .. }), "taken back: {:?}", r.kind);
+    assert!(g.state.stack.is_empty() && !g.state.obj(ember).tapped);
+    assert_eq!(g.state.player(YOU).pool.total(), 1);
 }

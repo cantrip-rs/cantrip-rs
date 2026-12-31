@@ -193,3 +193,80 @@ fn an_explicit_loss_with_two_types_asks_and_is_replayed_with_the_answer() {
     assert!(g.pending().is_none());let pool=g.state.player(YOU).pool;assert_eq!((pool.get(Mana::C),pool.total()),(3,3));
 }
 fn cx_at(g:&mut Game)->Cx<'_>{Cx {g,frame:0,cursor:0,mana_source:None,entering:None,lineage:Vec::new(),damage:None,asked_at:None,doer:None,producing:None, reached:None}}
+// "A player losing unspent mana causes that player to lose that much life" (Yurlok of Scorch Thrash; CR 106.4, 119.3, 500.5).
+static COSTS_LIFE:CardDef=CardDef {name:"Mana-loss life probe",types:TypeSet::of(&[CardType::Enchantment]),lost_mana_costs_life:true,..CardDef::BLANK};
+fn any_life_loss(_: &dyn Query,_:&Asker,proposal:&Proposal)->bool {matches!(proposal,Proposal::LifeChange(l) if l.amount<0)}
+static DOUBLES:CardDef=CardDef {name:"Life-loss doubling probe",types:TypeSet::of(&[CardType::Enchantment]),
+    replacements:&[replacement(ReplacementKind::LifeChange,any_life_loss,cantrip_mechanics::replacements::twice_that_much_life,"you lose twice that much life")],..CardDef::BLANK};
+/// `two_becomes`'s position over `defs`, with no mana in any pool.
+fn life_board(defs:&[&'static CardDef])->(Game,ObjectId) {
+    let cards=Box::leak(Box::new(CardTable::new([&COSTS_LIFE,&DOUBLES,&HOLDER,&OZAI,&STONE,&BARE])));
+    let mut g=Game::new(cards,&Setup {decks:vec![vec![],vec![]],..Default::default()});
+    while !g.state.agenda.is_empty(){g.state.frame_remove(0);}
+    g.state.update_turn(|t|{t.number=1;t.active=YOU;t.priority=YOU;t.set_step(Step::PrecombatMain);});
+    for d in defs {let id=g.state.push_obj(Obj::new(cards.id_of(d),YOU,Zone::BATTLEFIELD));g.state.zone_push(Zone::BATTLEFIELD,id);}
+    g.state.see_statics();g.verify=true;let source=g.state.battlefield()[0];(g,source)
+}
+fn lives(g:&Game)->(i32,i32) {(g.state.player(YOU).life,g.state.player(THEM).life)}
+fn life_events(g:&Game)->Vec<(PlayerId,i32)> {
+    g.history().select(EventQuery::kind(EventMask::LIFE_CHANGE)).filter_map(|r|match r.event {Event::LifeChange {player,delta,..}=>Some((player,delta)),_=>None}).collect()
+}
+#[test]
+fn a_step_that_ends_costs_each_player_the_life_of_the_mana_they_lose() {
+    // One source or two: each would have them lose the same life, once (ruling 2020-11-10).
+    for defs in [&[&COSTS_LIFE][..],&[&COSTS_LIFE,&COSTS_LIFE][..]] {
+        let (mut g,source)=life_board(defs);
+        g.state.add_mana(YOU,Mana::U,3,source,None,ManaLasts::Step,false);
+        g.state.add_mana(YOU,Mana::B,2,source,Some(ManaRestriction::Spells(TypeSet::of(&[CardType::Creature]))),ManaLasts::Step,false);
+        g.state.add_mana(YOU,Mana::G,4,source,None,ManaLasts::Turn,false);
+        g.state.add_mana(THEM,Mana::R,1,source,None,ManaLasts::Step,false);
+        crate::turn::next_step(&mut g);
+        assert_eq!(lives(&g),(20,20),"an event of its own, before the next step");
+        g.run();
+        assert_eq!(g.state.turn.step(),Step::BeginCombat);assert!(g.state.stack.is_empty());
+        assert_eq!(lives(&g),(15,19),"restricted mana is lost too, the {{G}} that lasts the turn is not");
+        assert_eq!(life_events(&g),vec![(YOU,-5),(THEM,-1)]);
+        assert_eq!(g.state.player(YOU).pool.total(),4);assert!(g.state.player(THEM).pool.is_empty());
+    }
+}
+#[test]
+fn mana_that_is_kept_or_becomes_other_mana_costs_no_life() {
+    for (defs,left) in [(&[&COSTS_LIFE,&HOLDER][..],3),(&[&COSTS_LIFE,&OZAI][..],3),(&[&COSTS_LIFE,&BARE][..],0)] {
+        let (mut g,source)=life_board(defs);
+        g.state.add_mana(YOU,Mana::U,3,source,None,ManaLasts::Step,false);
+        crate::turn::next_step(&mut g);g.run();
+        assert_eq!(g.state.turn.step(),Step::BeginCombat);
+        assert_eq!(g.state.player(YOU).pool.total(),left);
+        assert_eq!(lives(&g),(17+left as i32,20));
+    }
+}
+#[test]
+fn a_choice_of_what_the_mana_becomes_and_the_others_loss_are_one_step_end() {
+    let (mut g,source)=life_board(&[&COSTS_LIFE,&OZAI,&STONE]);
+    g.state.add_mana(YOU,Mana::U,3,source,None,ManaLasts::Step,false);g.state.add_mana(THEM,Mana::U,2,source,None,ManaLasts::Step,false);
+    let (id,..)=ends_asking(&mut g);let asked=g.at;
+    assert_eq!(lives(&g),(20,20),"nothing is lost before the choice");
+    for pick in [0u8,1] {
+        g.goto(asked);assert_eq!(lives(&g),(20,20));
+        g.answer(id,YOU,Answer::Index(pick)).unwrap();
+        assert_eq!(g.state.turn.step(),Step::BeginCombat);
+        assert_eq!(lives(&g),(20,18));assert_eq!(g.state.player(YOU).pool.total(),3);
+    }
+}
+#[test]
+fn the_life_lost_with_mana_is_replaced_like_any_other() {
+    let (mut g,source)=life_board(&[&COSTS_LIFE,&DOUBLES]);
+    g.state.add_mana(YOU,Mana::U,3,source,None,ManaLasts::Step,false);
+    crate::turn::next_step(&mut g);g.run();
+    assert_eq!(lives(&g),(14,20));
+}
+#[test]
+fn an_explicit_loss_of_unspent_mana_costs_life_at_once_and_is_undone_whole() {
+    let (mut g,source)=life_board(&[&COSTS_LIFE]);
+    g.state.add_mana(THEM,Mana::U,3,source,None,ManaLasts::Step,false);g.state.add_mana(THEM,Mana::G,2,source,None,ManaLasts::Turn,false);
+    let mark=g.state.mark();let log=g.log.len();
+    assert_eq!(cx(&mut g).empty_mana_pool(THEM).total(),5);assert_eq!(lives(&g),(20,15),"mana that would have lasted the turn is lost too");
+    assert!(cx(&mut g).empty_mana_pool(THEM).is_empty());assert_eq!(lives(&g),(20,15),"no mana, no life");
+    g.state.rollback(mark);g.log.truncate(log);
+    assert_eq!(lives(&g),(20,20));assert_eq!(g.state.player(THEM).pool.total(),5);
+}

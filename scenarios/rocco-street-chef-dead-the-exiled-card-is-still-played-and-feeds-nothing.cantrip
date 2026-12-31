@@ -1,0 +1,58 @@
+# Rocco, Street Chef dies on turn 2 before Bot2 plays the card it exiled: a player may play it even if Rocco has left the battlefield
+# (ruling 2023-05-12), and with Rocco gone nothing triggers. Bot1's library is empty as the end step comes, so only Bot2 exiles one.
+
+[Variant]
+Bot1: hand 7
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Rocco, Street Chef
+Ornithopter
+Mountain x2
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Shock
+Mountain x3
+Swamp
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rocco, Street Chef.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Exile = Swamp
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby#1.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rocco, Street Chef)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Rocco, Street Chef)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Rocco, Street Chef
+Bot2.Exile.Swamp.Play
+! Bot1.Target
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby; Ornithopter
+Bot2.Battlefield = Mox Ruby; Mox Ruby; Swamp

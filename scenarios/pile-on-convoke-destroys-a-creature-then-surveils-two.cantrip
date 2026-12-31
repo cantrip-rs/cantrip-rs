@@ -1,0 +1,48 @@
+# Pile On (CR 702.51a convoke, 701.25a surveil). Bot2's turn: three Ornithopters convoke the generic {3} and a Mox Jet pays {B};
+# Bot2's Memnite is destroyed, then Bot1 surveils the top two, keeping one on top and binning the other.
+
+[Bot1 Deck]
+Ornithopter x3
+Mox Jet
+Pile On
+Island x2
+Forest
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pile On.Cast(Bot2.Battlefield.Memnite; Convoke: Ornithopter#1, Ornithopter#2, Ornithopter#3)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Arrange(Swamp | Forest)
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Pile On; Forest
+Bot1.Library.Count = 22
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#3.Tapped = true

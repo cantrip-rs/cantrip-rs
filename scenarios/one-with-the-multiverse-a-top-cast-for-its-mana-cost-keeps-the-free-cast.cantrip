@@ -1,0 +1,46 @@
+# One with the Multiverse: a spell cast off the top by the card's middle ability, for its mana cost (a Memnite's {0}), is not
+# the once-a-turn free cast, which then takes a Serra Angel off the top the same turn.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mox Jet
+One with the Multiverse
+Island x2
+Memnite
+Serra Angel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with the Multiverse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Memnite.Cast(Ability: One with the Multiverse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Serra Angel.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Serra Angel.Tapped = false

@@ -1,0 +1,39 @@
+# Hagra Mauling (CR 601.2f, 118.7a). Bot2 controls only a nonbasic land, so it costs {1}{B}{B}: three black mana from Black
+# Lotus pay it exactly. Bot1 has a basic Swamp of its own, which does not count (only opponents' lands).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Hagra Mauling
+Island x20
+
+[Bot2 Deck]
+Tundra
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hagra Mauling.Cast(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield.Swamp.Tapped = false

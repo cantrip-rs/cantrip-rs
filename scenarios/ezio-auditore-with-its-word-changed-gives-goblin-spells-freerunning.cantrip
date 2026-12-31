@@ -1,0 +1,55 @@
+# Ezio Auditore under Artificial Evolution (Assassin to Goblin, CR 612): Swab Goblin is cast for {B}{B} freerunning and Hired Blade
+# is not. The freerunning condition itself is the keyword's (CR 702.173a): an Assassin connecting still turns it on.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Jet
+Ezio Auditore da Firenze
+Hired Poisoner
+Mox Sapphire
+Swab Goblin
+Artificial Evolution
+Hired Blade
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ezio Auditore da Firenze.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Ezio Auditore da Firenze)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Goblin)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T5 Bot1.Main2]
+! Bot1.Hand.Hired Blade.Cast(Ability: Freerunning)
+Bot1.Hand.Swab Goblin.Cast(Ability: Freerunning)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Swab Goblin.Power = 2

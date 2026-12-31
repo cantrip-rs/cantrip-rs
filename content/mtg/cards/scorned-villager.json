@@ -1,0 +1,21 @@
+{
+  "name": "Scorned Villager",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Werewolf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G}.\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "backFace": {
+    "name": "Moonscarred Werewolf",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 2,
+    "toughness": 2,
+    "oracleText": "Vigilance\n{T}: Add {G}{G}.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "keywords": [
+      "Vigilance"
+    ]
+  }
+}

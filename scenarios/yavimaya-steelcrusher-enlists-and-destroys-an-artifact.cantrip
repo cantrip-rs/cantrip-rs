@@ -1,0 +1,49 @@
+# Yavimaya Steelcrusher attacks and enlists a Hill Giant (+3/+0): Bot2 takes 5. Then {1}, sacrifice it: Bot2's Ornithopter
+# (an artifact) is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Yavimaya Steelcrusher
+Hill Giant
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Yavimaya Steelcrusher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yavimaya Steelcrusher > Bot2)
+Bot1.Choose(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yavimaya Steelcrusher.Power = 5
+[T3 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Yavimaya Steelcrusher.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Yavimaya Steelcrusher; Black Lotus; Black Lotus

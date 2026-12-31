@@ -1,0 +1,69 @@
+# The 2022-10-07 ruling: with Ashaya making Toxicrene a Forest land, layer 4 applies before layer 6, so Toxicrene has only the
+# any-color mana ability - reach and deathtouch gone - and its effect still applies to every land, Bot2's Mire included. Glorious
+# Anthem keeps Ashaya, who loses her power-defining ability with the rest, alive.
+
+[Variant]
+Bot1: hand 17; maximum 30
+
+[Bot1 Deck]
+Mox Emerald x9
+Mox Pearl x3
+Glorious Anthem
+Toxicrene
+Ashaya, Soul of the Wild
+Island x20
+
+[Bot2 Deck]
+Bloodstained Mire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Toxicrene.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#5.Activate
+Bot1.Battlefield.Mox Emerald#6.Activate
+Bot1.Battlefield.Mox Emerald#7.Activate
+Bot1.Battlefield.Mox Emerald#8.Activate
+Bot1.Battlefield.Mox Emerald#9.Activate
+Bot1.Hand.Ashaya, Soul of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Bloodstained Mire.Play
+! Bot2.Battlefield.Bloodstained Mire.Activate(Ability: Search)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Toxicrene.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Toxicrene.Keywords = (absent)
+Bot1.Battlefield.Toxicrene.Types = Creature; Land
+Bot1.Battlefield.Toxicrene.Power = 3
+Bot1.Battlefield.Ashaya, Soul of the Wild.Power = 1

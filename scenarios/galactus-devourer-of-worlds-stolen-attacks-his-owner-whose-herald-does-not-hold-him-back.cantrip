@@ -1,0 +1,81 @@
+# Galactus, reanimated, exiles an opponent's land. Bot2 takes him with Act of Treason: "you" is now Bot2, whose one opponent is Bot1,
+# so he must attack Bot1 - Bot1's own Silver Surfer is not Bot2's (CR 508.1d). Silver Surfer blocks him, and 12 trample damage less
+# its toughness of 5 gets through (CR 702.19b), from 10 to 3. Back with Bot1 on turn 5, the Surfer dead, he must attack
+# Bot2, and on turn 6 he lives through Murder, being indestructible (CR 702.12b).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Black Lotus
+Mox Jet
+Silver Surfer, Galactus's Herald
+Entomb
+Reanimate
+Swamp x5
+Galactus, Devourer of Worlds
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Swamp
+Swamp
+Memnite
+Black Lotus
+Act of Treason
+Mox Jet
+Murder
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Silver Surfer, Galactus's Herald.Cast
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Entomb.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Search(Galactus, Devourer of Worlds)
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Galactus, Devourer of Worlds)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Target(Bot2.Battlefield.Mountain)
+[T3 Bot1.Main2]
+? Exile = Mountain
+? Bot1.Life = 10
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Galactus, Devourer of Worlds)
+! Bot2.Attack()
+Bot2.Attack(Galactus, Devourer of Worlds > Bot1)
+Bot1.Block(Silver Surfer, Galactus's Herald > Galactus, Devourer of Worlds)
+[T4 Bot2.Main2]
+? Bot1.Life = 3
+? Bot1.Graveyard.Count = 4
+[T5 Bot1.Main1]
+! Bot1.Attack()
+Bot1.Attack(Galactus, Devourer of Worlds > Bot2)
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Galactus, Devourer of Worlds)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Murder; Act of Treason; Black Lotus
+Bot2.Life = 8
+Bot1.Battlefield.Galactus, Devourer of Worlds.Toughness = 12

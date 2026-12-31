@@ -1,0 +1,74 @@
+# Reverent Silence in a three-player game: without a Forest the alternative cost isn't offered. With one, but while Bot1's Knight
+# of Dusk's Shadow keeps its opponents from gaining life (CR 119.7), it isn't either. Once the Knight is gone, Bot2 and Bot3 each
+# gain 6, Bot1 doesn't, and every enchantment is destroyed, Bot2's and Bot1's.
+
+[Bot1 Deck]
+Black Lotus x3
+Knight of Dusk's Shadow
+Howlpack Resurgence
+Reverent Silence
+Lightning Bolt
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Abiding Grace
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Knight of Dusk's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Abiding Grace.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howlpack Resurgence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Reverent Silence.Cast(Ability: Have)
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Reverent Silence.Cast(Ability: Have; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Knight of Dusk's Shadow)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Reverent Silence.Cast(Ability: Have)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 26
+Bot3.Life = 26
+Bot1.Battlefield.Howlpack Resurgence = (absent)
+Bot2.Battlefield.Abiding Grace = (absent)

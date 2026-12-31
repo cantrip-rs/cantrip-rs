@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// mana cost" (CR 118.9, 601.3, 305.1): the permission is that player's, whose turns and land plays it waits for.
 fn exile_and_play_for_free(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(player) = targets::player(g, item, 0) {
-        let grant = PlayGrant { instead: Some(ManaCost::ZERO), lands: true, expiry: Expiry::UntilYourNextEndStep, ..PlayGrant::CAST };
+        let grant = PlayGrant { instead: Some(ManaCost::ZERO), lands: true, expiry: Expiry::UntilNextEndStepOf(player), ..PlayGrant::CAST };
         library::exile_top_may_play(g, player, 1, player, grant);
     }
     Ok(())

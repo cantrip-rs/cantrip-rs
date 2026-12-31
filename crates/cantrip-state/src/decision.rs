@@ -2306,9 +2306,20 @@ pub enum Label {
     /// An `Option` in its captured words, including the prospective copy's
     /// words for a choice made before a permanent enters (CR 614.12).
     WordedOption(CardId, u8, Words),
+    /// The option inside as that permanent gives it, where another permanent gives the same one and it matters which is used: an
+    /// alternative cost of two As Foretolds, each once each turn (CR 113.2c, 601.2b).
+    GivenBy(ObjectId, Box<Label>),
 }
 
 impl Label {
+    /// What is offered, whichever permanent gives it (`GivenBy`).
+    pub fn offered(&self) -> &Label {
+        match self {
+            Label::GivenBy(_, offered) => offered,
+            other => other,
+        }
+    }
+
     /// Capture the text offering a printed label. An already captured label
     /// keeps its own context; names, modes and other typed choices are unchanged.
     pub fn with_words(self, words: Words) -> Self {

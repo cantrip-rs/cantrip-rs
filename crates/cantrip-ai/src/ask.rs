@@ -128,6 +128,7 @@ fn label_name(game: &Game, l: &Label) -> String {
         Label::Face(c) => format!("Face:{}", name(c)),
         Label::Miracle(m) => format!("Miracle:{}:{}:{}", name(m.card), name(m.granter), m.index),
         Label::TargetSlot(text, held, c, words) => format!("TargetSlot:{text}:{held:?}:{}:{words:?}", name(c)),
+        Label::GivenBy(_, ref offered) => label_name(game, offered),
         ref other => format!("{other:?}"),
     }
 }

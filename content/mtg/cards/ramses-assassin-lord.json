@@ -1,0 +1,11 @@
+{
+  "name": "Ramses, Assassin Lord",
+  "manaCost": "{2}{U}{B}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Deathtouch\nOther Assassins you control get +1/+1.\nWhenever a player loses the game, if they were attacked this turn by an Assassin you controlled, you win the game.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

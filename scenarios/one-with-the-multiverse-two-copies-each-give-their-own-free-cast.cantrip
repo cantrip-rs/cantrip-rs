@@ -1,0 +1,41 @@
+# Two copies of One with the Multiverse: each one's permission is used once a turn (the ruling; CR 400.7). The second copy is
+# cast from the hand with the first one's free cast; then the second's own free cast takes a Serra Angel off the top of the
+# library, and no third is free.
+
+[Bot1 Deck]
+Black Lotus x3
+One with the Multiverse x2
+Island x2
+Serra Angel x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.One with the Multiverse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.One with the Multiverse.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Serra Angel.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Library.Serra Angel.Cast(Ability: Once during each of your turns)
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Tapped = false
+Bot1.Library.Count = 21

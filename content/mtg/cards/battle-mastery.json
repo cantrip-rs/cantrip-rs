@@ -1,0 +1,6 @@
+{
+  "name": "Battle Mastery",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has double strike. (It deals both first-strike and regular combat damage.)"
+}

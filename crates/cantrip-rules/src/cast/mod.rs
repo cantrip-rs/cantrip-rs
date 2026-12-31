@@ -25,7 +25,7 @@ use crate::cast::cost::{
 };
 use crate::cast::payable::{pay_with, pay_with_grantors};
 use crate::cast::ways::{
-    By, cost_label, could_cast_face_down_during_resolution, could_cast_transformed_during_resolution, pays_its_own_costs,
+    By, cost_labels, could_cast_face_down_during_resolution, could_cast_transformed_during_resolution, pays_its_own_costs,
     resolution_ways,
 };
 use crate::pay::executor::{Bill, commit, Deferred, Paid, pay_scheduled_costs, PaymentScope};
@@ -1469,7 +1469,7 @@ fn cast_during_resolution_inner(cx: &mut Cx, card: ObjectId, terms: CastTerms) -
                 let ask = RequestKind::ChooseModes {
                     source: card,
                     eligible: (0..choices.len() as u8).collect(),
-                    modes: choices.iter().map(|w| cost_label(cx, card, player, w)).collect(),
+                    modes: cost_labels(cx, card, player, &choices),
                     count: 1,
                     at_most: 0,
                     affordable: Vec::new(),

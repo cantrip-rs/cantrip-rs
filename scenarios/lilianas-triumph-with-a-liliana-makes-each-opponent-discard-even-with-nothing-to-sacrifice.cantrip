@@ -1,0 +1,34 @@
+# Liliana's Triumph with Liliana of the Veil (the ruling): Bot2 has no creature to sacrifice and still discards a card of its
+# choice.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Liliana of the Veil
+Liliana's Triumph
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana's Triumph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest)
+
+[Expect]
+Bot2.Graveyard = Forest
+Bot2.Hand.Count = 6

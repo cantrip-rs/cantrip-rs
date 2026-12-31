@@ -1,0 +1,63 @@
+# Two Wedding Invitations, each drawing a card. One is sacrificed for Bot1's Barony Vampire (3/2): it can't be blocked and has
+# lifelink. The other for Grizzly Bears, which can't be blocked and has no lifelink. Both attack past Bot2's Ornithopter:
+# Bot2 takes 5 and Bot1 gains 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Barony Vampire
+Grizzly Bears
+Wedding Invitation
+Wedding Invitation
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Barony Vampire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Wedding Invitation.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Wedding Invitation.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wedding Invitation.Activate(Bot1.Battlefield.Barony Vampire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wedding Invitation.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Barony Vampire.Keywords = Lifelink
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Attack(Barony Vampire > Bot2; Grizzly Bears > Bot2)
+! Bot2.Block(Ornithopter > Bot1.Battlefield.Barony Vampire)
+! Bot2.Block(Ornithopter > Bot1.Battlefield.Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 23

@@ -1,0 +1,6 @@
+{
+  "name": "Displacement Wave",
+  "manaCost": "{X}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return all nonland permanents with mana value X or less to their owners' hands."
+}

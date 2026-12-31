@@ -1,0 +1,54 @@
+# Artificial Evolution makes "Construct" read "Bear": Grizzly Bears can be put onto the battlefield and Memnite can't (CR 612.2).
+# At the next end step a Robot, Hullcarver, can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Dr. Eggman
+Artificial Evolution
+Grizzly Bears
+Memnite
+Hullcarver
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dr. Eggman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Dr. Eggman)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Dr. Eggman's controller may put a Bear, Robot, or Vehicle card onto the battlefield)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Dr. Eggman's controller may put a Bear, Robot, or Vehicle card onto the battlefield)
+Bot1.Choose(Hullcarver)
+
+[Expect]
+Bot1.Battlefield = Dr. Eggman; Grizzly Bears; Hullcarver; Mox Jet; Mox Ruby; Mox Sapphire

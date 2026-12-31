@@ -1,0 +1,78 @@
+# Yurlok of Scorch Thrash: "{1}, {T}: Each player adds {B}{R}{G}", a mana ability, and "A player losing unspent mana causes that
+# player to lose that much life" (CR 106.4, 500.5; ruling 2020-11-10). Bot1 and Bot2 each control a Yurlok, which adds nothing.
+# On turn 4 Bot1's attacks (vigilance), then makes {B}{R}{G} for all three players, off a {U} of exactly {1}. Bot1 spends the {R} and
+# loses 2 life as the main phase ends, Bot2 and Bot3 lose 3 each, with nothing on the stack.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Yurlok of Scorch Thrash
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Yurlok of Scorch Thrash
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yurlok of Scorch Thrash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Yurlok of Scorch Thrash.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Yurlok of Scorch Thrash > Bot3)
+[T4 Bot1.Main2]
+? Bot3.Life = 16
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Yurlok of Scorch Thrash.Activate
+? Stack.Count = 0
+? Bot1.Mana = {B}{R}{G}
+? Bot2.Mana = {B}{R}{G}
+? Bot3.Mana = {B}{R}{G}
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 13
+? Bot1.Life = 20
+[T4 Bot1.End]
+? Stack.Count = 0
+? Bot1.Mana =
+? Bot1.Life = 18
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Life = 17
+Bot3.Life = 10

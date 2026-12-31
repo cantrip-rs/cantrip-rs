@@ -1,0 +1,12 @@
+{
+  "name": "Hagra Mauling",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "This spell costs {1} less to cast if an opponent controls no basic lands.\nDestroy target creature.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Hagra Broodpit",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {B}."
+  }
+}

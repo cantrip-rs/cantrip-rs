@@ -1119,7 +1119,7 @@ fn a_card_cast_face_down_by_an_effect_is_cast_for_no_other_alternative_cost() {
         let mut g = game();
         put(&mut g, &PRAYERS, Zone::BATTLEFIELD);
         let card = put(&mut g, def, Zone::exile(YOU));
-        let labels = crate::cast::ways::cost_labels(&mut resolving(&mut g), card, YOU, way);
+        let labels = crate::cast::ways::face_cost_labels(&mut resolving(&mut g), card, YOU, way);
         assert_eq!(labels.iter().any(|l| matches!(l, Label::AlternativeCost(..))), alternative, "{} by way {way}: {labels:?}", def.name);
         assert!(!labels.is_empty(), "{} by way {way}", def.name);
     }

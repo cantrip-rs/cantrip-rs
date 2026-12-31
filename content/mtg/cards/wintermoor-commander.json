@@ -1,0 +1,11 @@
+{
+  "name": "Wintermoor Commander",
+  "manaCost": "{W}{B}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": "*",
+  "oracleText": "Deathtouch\nWintermoor Commander's toughness is equal to the number of Knights you control.\nWhenever this creature attacks, another target Knight you control gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
