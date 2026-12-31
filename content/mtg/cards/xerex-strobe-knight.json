@@ -1,0 +1,12 @@
+{
+  "name": "Xerex Strobe-Knight",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, vigilance\n{T}: Create a 2/2 white and blue Knight creature token with vigilance. Activate only if you've cast two or more spells this turn.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
