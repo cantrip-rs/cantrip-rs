@@ -1564,7 +1564,8 @@ pub fn reveal_top_take_one_rest_to_graveyard(
     count: usize,
     wanted: fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
-    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, 1), wanted)
+    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, 1), wanted)?;
+    Ok(())
 }
 
 /// "Reveal the top `count` cards of your library. You may put any number of `wanted` cards from among them into your hand. Put the
@@ -1579,7 +1580,8 @@ pub fn reveal_top_take_any_rest_to_graveyard(
     most: u32,
     wanted: fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
-    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, most), wanted)
+    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, most), wanted)?;
+    Ok(())
 }
 
 /// "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library"
@@ -1682,7 +1684,8 @@ pub fn look_at_top_put_back_in_any_order(g: &mut dyn Game, looker: PlayerId, own
 /// what it has and one is taken (CR 609.3 for a short library); the rest go together, in the order their owner arranges them
 /// (CR 404.3). Stirring Honormancer prints it, as do Forbidden Alchemy, Glimpse the Future and Professor Onyx.
 pub fn look_at_top_take_one_rest_to_graveyard(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize) -> Result<(), Suspend> {
-    top_take_one_rest_to_graveyard(g, player, source, count, false, (1, 1), |_| true)
+    top_take_one_rest_to_graveyard(g, player, source, count, false, (1, 1), |_| true)?;
+    Ok(())
 }
 
 /// "Look at the top `count` cards of your library. Put `take` of them into your hand and the rest into your graveyard"
@@ -1691,7 +1694,8 @@ pub fn look_at_top_take_one_rest_to_graveyard(g: &mut dyn Game, player: PlayerId
 /// the rest go together, in the order their owner arranges them (CR 404.3). Rakshasa's Bargain (two of four) and Underrealm
 /// Lich (one of three, in place of a draw) print it.
 pub fn look_at_top_take_some_rest_to_graveyard(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize, take: u32) -> Result<(), Suspend> {
-    top_take_one_rest_to_graveyard(g, player, source, count, false, (take, take), |_| true)
+    top_take_one_rest_to_graveyard(g, player, source, count, false, (take, take), |_| true)?;
+    Ok(())
 }
 
 /// "Look at the top `N` cards of your library. Put up to `BACK` of them back on top of your library in any order and the rest into
@@ -1743,7 +1747,8 @@ fn look_at_top_put_up_to_back(g: &mut dyn Game, item: &StackItem, count: usize, 
 /// "Reveal the top `count` cards of your library. Put a [wanted] card from among them into your hand and the rest into your
 /// graveyard" (CR 701.20a, 404.3), or, not `reveal`, the same of cards looked at: between `min` and `max` of the cards that pass
 /// `wanted` are taken, fewer when fewer pass (CR 609.3). The wrappers above fix the shapes several cards print; Tracker's
-/// Instincts reveals four and must take a creature card if there is one.
+/// Instincts reveals four and must take a creature card if there is one. The cards taken that arrived in the hand, as they are
+/// there (a replacement may send one elsewhere), for a "for each card you put into your hand this way" (Search for Blex).
 pub fn top_take_one_rest_to_graveyard(
     g: &mut dyn Game,
     player: PlayerId,
@@ -1752,10 +1757,10 @@ pub fn top_take_one_rest_to_graveyard(
     reveal: bool,
     (min, max): (u32, u32),
     wanted: fn(&Chars) -> bool,
-) -> Result<(), Suspend> {
+) -> Result<Vec<ObjectId>, Suspend> {
     let revealed = top_of_library(g, player, count);
     if revealed.is_empty() {
-        return Ok(());
+        return Ok(Vec::new());
     }
     if reveal {
         g.reveal(player, &revealed);
@@ -1780,14 +1785,10 @@ pub fn top_take_one_rest_to_graveyard(
             taken = placements[0].clone();
         }
     }
-    if reveal {
-        g.return_to_hand_revealed(&taken);
-    } else {
-        g.return_to_hand(&taken);
-    }
+    let arrived = if reveal { g.return_to_hand_revealed(&taken) } else { g.return_to_hand(&taken) };
     let rest: Vec<ObjectId> = revealed.into_iter().filter(|c| !taken.contains(c)).collect();
     g.put_into_graveyard(&rest);
-    Ok(())
+    Ok(arrived)
 }
 
 /// "If two cards that share [a quality] were milled this way" (CR 608.2c): whether any two of `milled`, every card milled
