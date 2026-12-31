@@ -1,0 +1,52 @@
+# Locthwain Lancer is a nontoken Knight itself. The Knight token of Battle Menu dies to Lightning Bolt and nothing happens: Bot2 stays at
+# 20. Then the Lancer dies to Murder, Bot2 loses 1 life and Bot1 draws a card.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Battle Menu
+Lightning Bolt
+Murder
+Locthwain Lancer
+Plains
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Locthwain Lancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Battle Menu.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight Token.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Knight Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight Token = (absent)
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Locthwain Lancer)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Hand = Plains; Swamp
+Bot1.Battlefield.Count = 0
