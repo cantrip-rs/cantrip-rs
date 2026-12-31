@@ -1,0 +1,51 @@
+# Vigor's prevention is for another creature you control only. On turn 4 Bot2 Lightning Bolts Vigor itself (6/6): the three damage is
+# dealt, Vigor keeps it marked, and no +1/+1 counter goes on Vigor. Bot1's Llanowar Elves is not hit, so it stays a 1/1.
+[Bot1 Deck]
+Vigor
+Llanowar Elves
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Vigor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vigor)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Vigor.Damage = 3
+Bot1.Battlefield.Vigor.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1

@@ -1,0 +1,11 @@
+{
+  "name": "Vigor",
+  "manaCost": "{3}{G}{G}{G}",
+  "type": "Creature — Elemental Incarnation",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nIf damage would be dealt to another creature you control, prevent that damage. Put a +1/+1 counter on that creature for each 1 damage prevented this way.\nWhen Vigor is put into a graveyard from anywhere, shuffle it into its owner's library.",
+  "keywords": [
+    "Trample"
+  ]
+}
