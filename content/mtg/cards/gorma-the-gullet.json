@@ -1,0 +1,11 @@
+{
+  "name": "Gorma, the Gullet",
+  "manaCost": "{1}{B}{G}",
+  "type": "Legendary Creature — Pest Frog",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Lifelink\nWhenever another creature you control dies, put a +1/+1 counter on Gorma.\nNontoken creatures you control enter with an additional +1/+1 counter on them for each creature that died under your control this turn.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
