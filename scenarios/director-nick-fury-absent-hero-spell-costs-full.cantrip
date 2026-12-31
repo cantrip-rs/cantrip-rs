@@ -1,0 +1,26 @@
+# Without Director Nick Fury in play, Agent Phil Coulson ({1}{W}) costs its full two mana: with one Plains on turn 1 it is refused (CR 601.2f, 118.3),
+# and after Bot1 plays its Island on turn 3 it is cast. Director Nick Fury is in the deck but at the bottom, never drawn, so the check counts this scenario.
+
+[Bot1 Deck]
+Agent Phil Coulson
+Plains
+Island
+Plains x5
+Plains x40
+Director Nick Fury
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Agent Phil Coulson.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Agent Phil Coulson.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Agent Phil Coulson; Island; Plains
