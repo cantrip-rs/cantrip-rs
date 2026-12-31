@@ -1,0 +1,54 @@
+# Bess, Soul Nourisher: Raise the Alarm makes two 1/1 Soldiers at once, "one or more other creatures", so Bess gets one counter, not
+# two (CR 603.2c). Bess attacks and dies to Lightning Bolt with the attack trigger on the stack. X is the one counter Bess last had
+# (CR 608.2h), so each Soldier is a 2/2 until end of turn.
+
+[Bot1 Deck]
+Gleemox x3
+Bess, Soul Nourisher
+Raise the Alarm
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Bess, Soul Nourisher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Bess, Soul Nourisher.Counters.PlusOnePlusOne = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bess, Soul Nourisher > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bess, Soul Nourisher)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Bess, Soul Nourisher = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Power = 2
+Bot1.Battlefield.Soldier Token#1.Toughness = 2
+Bot1.Battlefield.Soldier Token#2.Power = 2
+Bot1.Battlefield.Soldier Token#2.Toughness = 2
