@@ -1,0 +1,11 @@
+{
+  "name": "Prismari Pledgemage",
+  "manaCost": "{U/R}{U/R}",
+  "type": "Creature — Orc Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Defender\nMagecraft — Whenever you cast or copy an instant or sorcery spell, this creature can attack this turn as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}
