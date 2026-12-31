@@ -1,0 +1,80 @@
+# Adéwalé, Breaker of Chains: on entering, the top six are revealed and one Assassin, Pirate or Vehicle card goes to hand (Sleek
+# Schooner chosen; an Island is not offered). Lightning Bolt puts him in the graveyard; when the Schooner deals combat damage, he
+# may return: declined the first time, accepted the second.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Adéwalé, Breaker of Chains
+Hired Poisoner
+Lightning Bolt
+Sleek Schooner
+Hired Poisoner
+Island
+Goblin Piker
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Adéwalé, Breaker of Chains.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Sleek Schooner)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Adéwalé, Breaker of Chains)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sleek Schooner.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sleek Schooner.Activate(Ability: Crew)
+Bot1.Choose(Hired Poisoner)
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Sleek Schooner > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard = Adéwalé, Breaker of Chains; Lightning Bolt
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sleek Schooner.Activate(Ability: Crew)
+Bot1.Choose(Hired Poisoner)
+[T7 Bot1.BeginCombat]
+Bot1.Attack(Sleek Schooner > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 12
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand.Adéwalé, Breaker of Chains.Power = 4

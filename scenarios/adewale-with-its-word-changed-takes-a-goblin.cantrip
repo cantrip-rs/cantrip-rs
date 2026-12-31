@@ -1,0 +1,46 @@
+# Adéwalé under Artificial Evolution (Assassin to Goblin) while still a spell (CR 612, 400.7a): the enters trigger takes Goblin
+# Piker from the top six, not Hired Poisoner.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Adéwalé, Breaker of Chains
+Artificial Evolution
+Island
+Hired Poisoner
+Island
+Goblin Piker
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Adéwalé, Breaker of Chains.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Adéwalé, Breaker of Chains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Goblin Piker.Power = 2
+Bot1.Hand.Hired Poisoner = (absent)
