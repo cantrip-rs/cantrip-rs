@@ -1,0 +1,36 @@
+# Malanthrope: the enters trigger targets Bot2's graveyard, which holds no creature card, so nothing is exiled and no counter is put on
+# it: it stays a 2/2 flyer (CR 122.1). Forest, Mox Sapphire and Mox Jet pay {1}{G}{U}.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Jet
+Malanthrope
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Malanthrope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Malanthrope.Power = 2
+Bot1.Battlefield.Malanthrope.Toughness = 2

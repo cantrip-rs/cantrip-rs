@@ -1,0 +1,54 @@
+# Malanthrope: "Scavenge the Dead — When this creature enters, exile target player's graveyard. Put a +1/+1 counter on this creature for
+# each creature card exiled this way." Turn 1 Bot1 casts Ornithopter (0/2) and bolts it with Lightning Bolt paid by Mox Ruby, then casts
+# Malanthrope ({1}{G}{U}: Forest, Mox Sapphire, Mox Jet) and targets its own graveyard: the Ornithopter and the Bolt are exiled and
+# Malanthrope gets one +1/+1 counter, for the creature card, so it is a 3/3 flyer.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Ornithopter
+Lightning Bolt
+Malanthrope
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Malanthrope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt; Ornithopter
+Bot1.Graveyard =
+Bot1.Battlefield.Malanthrope.Power = 3
+Bot1.Battlefield.Malanthrope.Toughness = 3
+Bot1.Battlefield.Malanthrope.Keywords = Flying
