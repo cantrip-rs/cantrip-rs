@@ -1,0 +1,6 @@
+{
+  "name": "First Family",
+  "manaCost": "{2}{G}{U}",
+  "type": "Instant",
+  "oracleText": "You draw X cards and gain X life, where X is the number of colors among permanents you control and spells you've cast this turn."
+}
