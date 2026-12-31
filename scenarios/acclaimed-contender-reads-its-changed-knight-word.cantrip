@@ -1,0 +1,46 @@
+# CR 612.2: Artificial Evolution changes Acclaimed Contender's "Knight" to "Human" with its spell on the stack. White Knight is another
+# Human, so the "if" still holds; Elite Vanguard (a Human) can be taken and Leonin Skyhunter (a Cat Knight) can't.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Plains
+White Knight
+Acclaimed Contender
+Artificial Evolution
+Elite Vanguard
+Leonin Skyhunter
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Acclaimed Contender.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Acclaimed Contender)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Human)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Leonin Skyhunter | Elite Vanguard; Plains; Plains; Plains)
+Bot1.Arrange(Elite Vanguard | Leonin Skyhunter; Plains; Plains; Plains)
+
+[Expect]
+Bot1.Hand = Elite Vanguard
