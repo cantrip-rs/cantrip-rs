@@ -1,0 +1,31 @@
+# Jinxed Choker with three players: "target opponent gains control of this artifact and puts a charge counter on it." Bot1 targets Bot3,
+# so Bot2's upkeep on turn 2 is quiet and Bot3's on turn 3 deals 1 damage to Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Jinxed Choker
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jinxed Choker.Cast
+[T1 Bot1.End]
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield.Jinxed Choker.Counters.Charge = 1
+[T3 Bot3.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 19
+Bot3.Battlefield.Jinxed Choker.Counters.Charge = 1
