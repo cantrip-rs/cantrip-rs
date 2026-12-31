@@ -1,0 +1,6 @@
+{
+  "name": "Harsh Sustenance",
+  "manaCost": "{1}{W}{B}",
+  "type": "Instant",
+  "oracleText": "Harsh Sustenance deals X damage to any target and you gain X life, where X is the number of creatures you control."
+}
