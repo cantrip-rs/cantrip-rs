@@ -1,0 +1,60 @@
+# Animal Friend ({1}{G} Aura, enchant creature) gives the enchanted Grizzly Bears "Whenever this creature attacks, create a 1/1 green
+# Squirrel creature token. Put a +1/+1 counter on that token for each Aura and Equipment attached to this creature other than Animal
+# Friend." The Aura is the only one attached to the Bears, so it is not counted: the Squirrel is a plain 1/1 and the Bears (2/2) hits for 2.
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Animal Friend
+Forest
+Mox Pearl
+Mox Ruby
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Animal Friend.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Animal Friend.AttachedTo = Grizzly Bears
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Squirrel Token.Power = 1
+Bot1.Battlefield.Squirrel Token.Toughness = 1
+Bot1.Battlefield.Animal Friend.AttachedTo = Grizzly Bears
+Bot2.Life = 18
