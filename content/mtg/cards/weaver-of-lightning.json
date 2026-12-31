@@ -1,0 +1,11 @@
+{
+  "name": "Weaver of Lightning",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nWhenever you cast an instant or sorcery spell, this creature deals 1 damage to target creature an opponent controls.",
+  "keywords": [
+    "Reach"
+  ]
+}
