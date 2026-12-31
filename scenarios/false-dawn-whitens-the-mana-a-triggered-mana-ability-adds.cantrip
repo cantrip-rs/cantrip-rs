@@ -1,0 +1,36 @@
+# Utopia Sprawl's triggered mana ability is an ability its controller controls, so the {R} it adds becomes {W} like the Forest's own {G}
+# (CR 605.1b, 614.1a). The two are separate events: each is replaced.
+
+[Bot1 Deck]
+Forest
+Utopia Sprawl
+False Dawn
+Mox Pearl
+Mox Jet
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Utopia Sprawl.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.False Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {W}{W}
+
+[Expect]
+Bot1.Hand.Count = 4
