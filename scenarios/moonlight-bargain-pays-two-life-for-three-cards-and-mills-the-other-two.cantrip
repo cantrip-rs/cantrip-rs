@@ -1,0 +1,39 @@
+# Moonlight Bargain ({3}{B}{B}, CR 118.1, 119.4): the top five cards of Bot1's library are Lightning Bolt, Memnite, Island, Mountain and
+# Island. Bot1 pays 2 life for the Bolt, the Island and the other Island, and declines to pay for Memnite and Mountain, which go to its
+# graveyard. The three kept cards go to its hand with the four Islands already there (7 cards). Bot1 pays 6 life (20 -> 14). The two
+# Black Lotuses it sacrificed for the mana and the Bargain itself are in the graveyard too, with the declined Memnite and Mountain: five cards.
+
+[Bot1 Deck]
+Black Lotus x2
+Moonlight Bargain
+Island x4
+Lightning Bolt
+Memnite
+Island
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Moonlight Bargain.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Accept
+Bot1.Decline
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 14
+Bot1.Hand.Count = 7
+Bot1.Graveyard.Count = 5
