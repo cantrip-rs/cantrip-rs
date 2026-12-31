@@ -1,0 +1,34 @@
+# Stardew Valley with three players: "another player of your choice may gain control of that permanent." Bot1 targets Memnite, draws,
+# then chooses: not itself, but Bot3. The choice to take it is Bot3's, and Bot3 does.
+
+[Bot1 Deck]
+Stardew Valley
+Black Lotus
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Stardew Valley.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Stardew Valley.Activate(Ability: Draw a card; Target: Memnite)
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 6
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Accept
+
+[Expect]
+Bot1.Battlefield = Stardew Valley
+Bot2.Battlefield =
+Bot3.Battlefield = Memnite
