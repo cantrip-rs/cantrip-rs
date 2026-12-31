@@ -1,0 +1,42 @@
+# Jinxed Ring: "Whenever a nontoken permanent is put into your graveyard from the battlefield, this artifact deals 1 damage to you."
+# Bot1 casts Memnite for {0}, then the Ring for two Mountains, and sacrifices Memnite to the Ring's ability aimed at Bot2. Memnite
+# goes from the battlefield to Bot1's graveyard, so the Ring deals 1 damage to Bot1 (its controller then). The ability then gives
+# the Ring to Bot2.
+
+[Bot1 Deck]
+Jinxed Ring
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Jinxed Ring.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jinxed Ring.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+
+[Expect]
+Bot2.Battlefield = Jinxed Ring;
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Count = 1
+Bot1.Life = 19
+Bot2.Battlefield.Count = 1
