@@ -1,0 +1,35 @@
+# Deus of Calamity (6/6 trample, paid {G}{G}{G}{R}{G} for its {R/G} symbols) attacks unblocked and deals 6 damage to Bot2: its trigger destroys
+# target land that player controls (CR 603.2). Bot1's own Mountain is refused, and of Bot2's two lands the Swamp is chosen.
+[Bot1 Deck]
+Deus of Calamity
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mountain x16
+[Bot2 Deck]
+Island
+Swamp x19
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deus of Calamity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Deus of Calamity > Bot2)
+[T5 Bot1.CombatDamage]
+! Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Target(Bot2.Battlefield.Swamp)
+[T5 Bot1.Main2]
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot2.Graveyard = Swamp
+Bot2.Battlefield = Island

@@ -1,0 +1,32 @@
+# Deus of Calamity (6/6 trample) is blocked by Bot2's Memnite (1/1): 1 damage is assigned to Memnite and 5 to Bot2 (CR 702.19b). Five is less
+# than "6 or more damage to an opponent", though the creature dealt 6 in all, so nothing triggers and Bot2 keeps its Island.
+[Bot1 Deck]
+Deus of Calamity
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mountain x16
+[Bot2 Deck]
+Island
+Memnite
+Swamp x18
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deus of Calamity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deus of Calamity > Bot2)
+Bot2.Block(Memnite > Deus of Calamity)
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Island
