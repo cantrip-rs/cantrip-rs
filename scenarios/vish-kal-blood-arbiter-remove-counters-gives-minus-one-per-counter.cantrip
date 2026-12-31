@@ -1,0 +1,78 @@
+# Vish Kal, Blood Arbiter's second ability: "Remove all +1/+1 counters from Vish Kal: Target creature gets -1/-1 until end of turn for each
+# +1/+1 counter removed this way." Vish Kal gets two counters from two sacrificed Memnites on turn 9. On turn 11 it removes both and
+# Bot2's Ornithopter (0/2) gets -2/-2: it dies. One counter would leave it a 0/1, so the death shows the count was two. Vish Kal is 5/5
+# again with no counters.
+[Bot1 Deck]
+Vish Kal, Blood Arbiter
+Memnite
+Memnite
+Memnite
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vish Kal, Blood Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Activate(Ability: #1)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Activate(Ability: #1)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Activate(Ability: #2; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Power = 5
