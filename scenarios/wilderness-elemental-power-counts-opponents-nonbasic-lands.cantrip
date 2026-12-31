@@ -1,0 +1,54 @@
+# Wilderness Elemental's power is the number of nonbasic lands its opponents control (CR 604.3, 613.4a). Bot2 plays two Opulent Palaces
+# (nonbasic); Bot1's own Mossfire Valley is nonbasic too and does not count. On turn 7 the Elemental is 2/3.
+
+[Bot1 Deck]
+Mossfire Valley
+Mountain
+Forest x3
+Wilderness Elemental
+Forest x14
+
+[Bot2 Deck]
+Opulent Palace x2
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mossfire Valley.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Opulent Palace.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Opulent Palace.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wilderness Elemental.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wilderness Elemental.Power = 2
+Bot1.Battlefield.Wilderness Elemental.Toughness = 3
+Bot1.Battlefield.Wilderness Elemental.Keywords = Trample

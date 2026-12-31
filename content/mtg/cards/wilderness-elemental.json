@@ -1,0 +1,11 @@
+{
+  "name": "Wilderness Elemental",
+  "manaCost": "{1}{R}{G}",
+  "type": "Creature — Elemental",
+  "power": "*",
+  "toughness": 3,
+  "oracleText": "Trample\nWilderness Elemental's power is equal to the number of nonbasic lands your opponents control.",
+  "keywords": [
+    "Trample"
+  ]
+}
