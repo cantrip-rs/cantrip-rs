@@ -1,0 +1,68 @@
+# Kenessos's ability costs {3}{G/U}: six red mana don't pay it, three and a green do. The card on top, Acquisition Octopus, an
+# artifact creature, is put onto the battlefield, and nothing more is asked. The next looked at, Grizzly Bears, is none of the four
+# types: accepted, it still doesn't enter, and is put on the bottom. Shock is then left on top (the 2022-12-02 ruling).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Kenessos, Priest of Thassa
+Acquisition Octopus
+Island
+Grizzly Bears
+Island
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kenessos, Priest of Thassa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Kenessos, Priest of Thassa.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Kenessos, Priest of Thassa.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield = Acquisition Octopus; Island; Kenessos, Priest of Thassa; Mox Emerald; Mox Sapphire
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Grizzly Bears
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Kenessos, Priest of Thassa.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+? Bot1.Library.Top = Island
+? Bot1.Battlefield = Acquisition Octopus; Island; Kenessos, Priest of Thassa; Mox Emerald; Mox Sapphire
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Kenessos, Priest of Thassa.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+
+[Expect]
+Bot1.Library.Top = Shock
