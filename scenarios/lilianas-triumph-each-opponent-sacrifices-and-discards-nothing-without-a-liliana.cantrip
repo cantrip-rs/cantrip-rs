@@ -1,0 +1,55 @@
+# Liliana's Triumph with three players and no Liliana: each opponent sacrifices a creature of their choice (Bot2 has two and
+# picks the Ornithopter), Bot3 the only one it has; nobody discards, and Bot1's own creature stays.
+
+[Bot1 Deck]
+Black Lotus
+Liliana's Triumph
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana's Triumph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot3.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Hand.Count = 6
