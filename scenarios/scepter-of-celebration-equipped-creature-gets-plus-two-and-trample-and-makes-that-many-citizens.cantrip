@@ -1,0 +1,64 @@
+# Scepter of Celebration: cast on turn 1 ({2}{G}) and Grizzly Bears cast in the same turn ({1}{G}) off Black Lotus (GGG), Mox Emerald,
+# Mox Jet and a Forest (6 mana, 5 spent). On turn 3 the Scepter is equipped for {3} exactly (Forest, Mox Emerald, Mox Jet; pool empty).
+# The equipped Bears is 4/2 with trample (CR 613.1f, 604.1): unblocked, it deals 4 combat damage to Bot2 (20 to 16), so "create that many"
+# makes four 1/1 green and white Citizen tokens (CR 111.4, 510.2) and no fifth. Bot1's library top is an Island drawn on turn 3.
+
+[Bot1 Deck]
+Scepter of Celebration
+Grizzly Bears
+Black Lotus
+Mox Emerald
+Mox Jet
+Forest
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scepter of Celebration.Cast
+Bot1.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Scepter of Celebration.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+Bot1.Battlefield.Scepter of Celebration.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Citizen Token#4.Power = 1
+Bot1.Battlefield.Citizen Token#5 = (absent)
+Bot1.Hand = Island
+Bot1.Library.Count = 12
