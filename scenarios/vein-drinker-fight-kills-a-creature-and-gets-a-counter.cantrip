@@ -1,0 +1,61 @@
+# Vein Drinker, "{R}, {T}: ... deals damage equal to its power to target creature. That creature deals damage equal to its power to
+# this creature." Bot1 casts Vein Drinker ({4}{B}{B}) on turn 3 from six Gleemox. On turn 5 it bites Bot2's Memnite (1/1) for {R}:
+# Vein Drinker deals 4 and the Memnite dies; the Memnite then deals 1 back, so Vein Drinker has 1 damage. Vein Drinker dealt damage
+# to the Memnite this turn, so it gets a +1/+1 counter and is a 5/5. Vein Drinker is tapped afterwards. Bot2, a
+# player, is refused as the target.
+
+[Bot1 Deck]
+Vein Drinker
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vein Drinker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Vein Drinker.Activate(Bot2)
+Bot1.Battlefield.Vein Drinker.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Vein Drinker.Damage = 1
+Bot1.Battlefield.Vein Drinker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vein Drinker.Power = 5
+Bot1.Battlefield.Vein Drinker.Tapped = True
+Bot1.Battlefield.Vein Drinker.Keywords = Flying
