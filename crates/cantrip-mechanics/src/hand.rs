@@ -291,11 +291,7 @@ pub fn reveal_and_may_choose_discard(g: &mut dyn Game, item: &StackItem, player:
 /// cast." (CR 400.7, 601.2f): the permission is for the card's owner and lasts while it stays in exile; nothing if it did not reach
 /// exile (a replacement sent it elsewhere) or is a token. Elite Spellbinder and Invasion of Gobakhan print it.
 pub fn exile_owner_may_play_for_two_more(g: &mut dyn Game, card: ObjectId) {
-    let owner = g.obj(card).owner;
-    let exiled = g.exile(card);
-    if g.obj(exiled).zone.is(ZoneKind::Exile) && !g.obj(exiled).token {
-        g.allow_play(exiled, owner, PlayGrant { lands: true, more: 2, ..PlayGrant::CAST });
-    }
+    crate::effects::exile_and_owners_may_play(g, &[card], PlayGrant { lands: true, more: 2, ..PlayGrant::CAST });
 }
 
 /// "You may put a creature card from your hand onto the battlefield" as an ability's whole effect (CR 608.2d):

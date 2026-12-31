@@ -8352,6 +8352,21 @@ pub fn exile_first_target_and_may_cast_it_this_turn(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// "Exile [those objects]. For as long as that card remains exiled, its owner may [cast or play] it" (CR 406.2, 400.7, 601.3): they
+/// leave together, and each card that reached exile gives `grant` to that card's own owner, whoever controlled it. A merged permanent
+/// is every card it became (CR 731.3c); a token is no card (CR 111.7), and a card sent elsewhere instead is not exiled. Release to
+/// the Wind, Aerial Extortionist, Extraordinary Journey, Suspend Aggression and Elite Spellbinder print it, each on its own terms.
+pub fn exile_and_owners_may_play(g: &mut dyn Game, objects: &[ObjectId], grant: PlayGrant) {
+    let exiled = g.exile_all(objects);
+    g.end_sentence();
+    for card in exiled {
+        let (owner, in_exile) = (g.obj(card).owner, g.obj(card).zone.is(ZoneKind::Exile));
+        if in_exile && !g.obj(card).token {
+            g.allow_play(card, owner, grant);
+        }
+    }
+}
+
 /// "You may cast [the target card]" as the ability resolves, whatever the timing restrictions of its types (CR 608.2g): the
 /// first target is cast if its controller says yes, asked about that card by name, and it can be cast; the way is chosen for a card that has several (CR 716.3,
 /// 721.3), and a cast that cannot be paid for is given up (CR 734.1). `instead` is the cost paid in place of its own (`None`:
