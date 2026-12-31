@@ -1,0 +1,35 @@
+# Deathgorge Scavenger enters and exiles Grizzly Bears, a creature card, from Bot1's own graveyard: Bot1 gains 2 life and the Scavenger stays
+# a 3/2. The other cards stay in the graveyard.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Deathgorge Scavenger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deathgorge Scavenger.Cast
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Life = 22
+Exile = Grizzly Bears
+Bot1.Graveyard = Black Lotus; Lightning Bolt; Black Lotus
+Bot1.Battlefield.Deathgorge Scavenger.Power = 3
+Bot1.Battlefield.Deathgorge Scavenger.Toughness = 2
