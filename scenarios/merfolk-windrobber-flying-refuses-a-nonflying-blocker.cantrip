@@ -1,0 +1,39 @@
+# Merfolk Windrobber has flying (CR 702.9b): on turn 3 Bot2's Memnite (1/1, no flying) cannot block it, so the block is refused and the
+# Windrobber's 1 damage goes through (20 -> 19). Bot2 mills its top card, Lightning Bolt, which is drawn on turn 2 for the Forest
+# and so is the top card on turn 3. The Memnite is cast on turn 2 for no mana.
+
+[Bot1 Deck]
+Island
+Merfolk Windrobber
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x6
+Forest
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Merfolk Windrobber.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Merfolk Windrobber)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Lightning Bolt
