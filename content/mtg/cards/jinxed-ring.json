@@ -1,0 +1,6 @@
+{
+  "name": "Jinxed Ring",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a nontoken permanent is put into your graveyard from the battlefield, this artifact deals 1 damage to you.\nSacrifice a creature: Target opponent gains control of this artifact. (This effect lasts indefinitely.)"
+}
