@@ -1,0 +1,49 @@
+# Zealous Conscripts targeting the caster's own Mox Ruby: "gain control" of a permanent it already controls changes nothing, but
+# the untap still happens (CR 701.26b). The Mox is tapped for the Conscripts' mana and comes back untapped; it stays Bot1's.
+
+[Bot1 Deck]
+Mox Ruby
+Zealous Conscripts
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Zealous Conscripts.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield = Mox Ruby; Zealous Conscripts; Mountain; Mountain; Mountain; Mountain; Mountain

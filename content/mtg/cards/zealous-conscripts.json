@@ -1,0 +1,11 @@
+{
+  "name": "Zealous Conscripts",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\nWhen this creature enters, gain control of target permanent until end of turn. Untap that permanent. It gains haste until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}
