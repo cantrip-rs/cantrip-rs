@@ -1,0 +1,8 @@
+{
+  "name": "Starke of Rath",
+  "manaCost": "{1}{R}{R}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Destroy target artifact or creature. That permanent's controller gains control of Starke. (This effect lasts indefinitely.)"
+}
