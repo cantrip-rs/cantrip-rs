@@ -1,0 +1,90 @@
+# Mortivore ({2}{B}{B}): power and toughness are each the number of creature cards in all graveyards (CR 604.3). Bot1's Ornithopter
+# dies to Bot2's Lightning Bolt on turn 2, so Mortivore cast on turn 7 is 1/1. On turn 10 Bot2's second Bolt (3 damage) is answered by
+# {B}: Regenerate from the fifth Swamp, so Mortivore survives tapped with power 1 and toughness 1.
+[Bot1 Deck]
+Ornithopter
+Swamp
+Swamp
+Swamp
+Swamp
+Mortivore
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mortivore.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mortivore.Power = 1
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mortivore)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Mortivore.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mortivore.Power = 1
+Bot1.Battlefield.Mortivore.Toughness = 1
+Bot1.Battlefield.Mortivore.Tapped = true
+Bot1.Graveyard = Ornithopter
+Bot2.Life = 20
