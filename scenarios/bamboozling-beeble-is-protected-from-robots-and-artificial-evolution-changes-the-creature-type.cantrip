@@ -1,0 +1,46 @@
+# "Protection from Robots" (CR 702.16f): Zookeeper Mechan, a Robot, can't block the Beeble, and Ornithopter, a Thopter, can. Artificial
+# Evolution changes the word: with protection from Thopters it is Ornithopter that can't block it and Zookeeper Mechan that can.
+
+[Bot1 Deck]
+Island
+Bamboozling Beeble
+Mox Sapphire
+Artificial Evolution
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Zookeeper Mechan
+Ornithopter
+Swamp x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bamboozling Beeble.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Zookeeper Mechan.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Bamboozling Beeble.ProtectionFromSubtypes = Robot
+Bot1.Attack(Bamboozling Beeble > Bot2)
+! Bot2.Block(Zookeeper Mechan > Bamboozling Beeble)
+Bot2.Block(Ornithopter > Bamboozling Beeble)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Bamboozling Beeble)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Robot)
+Bot1.Modes(Thopter)
+? Bot1.Battlefield.Bamboozling Beeble.ProtectionFromSubtypes = Thopter
+Bot1.Attack(Bamboozling Beeble > Bot2)
+! Bot2.Block(Ornithopter > Bamboozling Beeble)
+Bot2.Block(Zookeeper Mechan > Bamboozling Beeble)
+? Combat.Blockers = Zookeeper Mechan
+
+[Expect]
+Bot2.Life = 20

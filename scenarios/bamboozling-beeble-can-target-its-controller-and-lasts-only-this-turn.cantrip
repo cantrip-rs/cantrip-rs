@@ -1,0 +1,59 @@
+# "Target player" may be the Beeble's controller: Contact Other Plane's d20 shows 20 and 3, and Bot1 ignores the 3, so Bot1 scries 3
+# and draws three cards. On Bot1's next turn Bot2 is the target and rolls nothing: on Bot2's own turn after it the effect is over,
+# and Bot2's Six-Sided Die is the one die that falls, a 6.
+
+[Dice]
+20
+3
+6
+
+[Bot1 Deck]
+Island
+Bamboozling Beeble
+Mox Sapphire
+Black Lotus
+Contact Other Plane
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Six-Sided Die
+Swamp x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bamboozling Beeble.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Bamboozling Beeble.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Contact Other Plane.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ignore the 3)
+? Bot1.DiceRolled = d20: 20
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Hand.Count = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Bamboozling Beeble.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Six-Sided Die.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Exile = Ornithopter
+? Bot2.DiceRolled = d6: 6
+
+[Expect]
+Bot1.Battlefield.Count = 3
