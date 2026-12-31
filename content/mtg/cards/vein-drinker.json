@@ -1,0 +1,11 @@
+{
+  "name": "Vein Drinker",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\n{R}, {T}: This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature.\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

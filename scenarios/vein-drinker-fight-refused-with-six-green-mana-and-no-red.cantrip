@@ -1,0 +1,60 @@
+# Vein Drinker's fight costs {R}. On turn 5 Bot1 taps all six Gleemox for green, so the pool holds six green mana and no red: the
+# ability is refused, Vein Drinker stays untapped, Bot2's Memnite takes no damage, and Vein Drinker gets no counter. The pool
+# empties at the end of the main phase.
+
+[Bot1 Deck]
+Vein Drinker
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vein Drinker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Battlefield.Vein Drinker.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Vein Drinker.Tapped = False
+Bot1.Battlefield.Vein Drinker.Damage = 0
+Bot1.Battlefield.Vein Drinker.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vein Drinker.Power = 4
