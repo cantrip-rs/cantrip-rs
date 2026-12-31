@@ -1,0 +1,51 @@
+# Umaro, Raging Yeti has trample: cast on turn 1 for {5}{R} with three Moxen and Black Lotus (red). On turn 3 Umaro (6/6) attacks and
+# Bot2's Memnite (1/1) blocks. Trample assigns 1 damage to the Memnite and the other 5 to Bot2 (20 -> 15). Without trample all 6
+# would go to the Memnite and Bot2 would stay at 20. The die shows 1 on both combats (mode one, which pumps no other creature here).
+
+[Dice]
+1
+1
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Umaro, Raging Yeti
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Umaro, Raging Yeti.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Umaro, Raging Yeti > Bot2)
+Bot2.Block(Memnite > Umaro, Raging Yeti)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Umaro, Raging Yeti.Power = 6
