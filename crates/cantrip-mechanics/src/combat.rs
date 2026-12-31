@@ -873,6 +873,17 @@ pub fn compel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+/// "At the beginning of combat on your turn, choose an opponent at random. This creature attacks that player this combat if able"
+/// (CR 508.1d): the opponent is chosen as the trigger resolves, and the forced attack lasts for this combat only. With no
+/// opponent there is nothing to choose. Knight Rampager and Ruhan of the Fomori print it.
+pub fn attack_a_random_opponent_this_combat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    if let Some(chosen) = crate::library::random_of(g, &opponents) {
+        g.add_effect(item.object, item.object, EffectKind::MustAttackAt(Target::Player(chosen)), Duration::EndOfCombat);
+    }
+    Ok(())
+}
+
 /// The creatures of the player whose turn it is, as the `applies` of a `CantAttackYou` or `CantAttackYourPermanentsOfType` rule: "they can't attack you" about that
 /// player (CR 508.1c), whose attack it is, so a rule that ends with their combat or their turn is about nobody else.
 /// Champions of Minas Tirith, Unstable Glyphbridge's Sandswirl Wanderglyph and Willie Lumpkin, Postman print it, and Jace, Multiverse
