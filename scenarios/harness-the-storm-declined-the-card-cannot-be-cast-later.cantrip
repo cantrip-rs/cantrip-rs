@@ -1,0 +1,44 @@
+# Harness the Storm: whether to cast the card is chosen as the trigger resolves, and it can't be cast later in the turn (Scryfall ruling,
+# 2016-04-08). Bot1 says no on turn 3; the first Lightning Bolt stays in the graveyard and is refused a moment later, with {R} still in
+# the pool. The Bolt from the hand resolves alone (17 to 14).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Harness the Storm
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harness the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana = {R}
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 14
+Bot1.Graveyard = Lightning Bolt; Black Lotus; Lightning Bolt

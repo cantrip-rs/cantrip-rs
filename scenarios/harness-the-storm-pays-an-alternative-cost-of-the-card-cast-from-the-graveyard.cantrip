@@ -1,0 +1,60 @@
+# Harness the Storm: an alternative cost of the card cast from the graveyard may be paid (Scryfall ruling, 2016-04-08; CR 118.9). On turn 7
+# Fireblast is cast from the hand by sacrificing two Mountains, and the Fireblast that Faithless Looting discarded is cast from the
+# graveyard by sacrificing the other two. No mana is spent, and each deals 4: 20 - 8 = 12.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Faithless Looting
+Fireblast
+Fireblast
+Harness the Storm
+Mountain
+Plains
+Mountain
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fireblast; Plains)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harness the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Fireblast.Cast(Bot2; Ability: Sacrifice)
+Bot1.Choose(Mountain; Mountain)
+? Bot1.Battlefield = Harness the Storm; Mountain; Mountain; Mox Ruby
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Sacrifice)
+Bot1.Target(Bot2)
+Bot1.Choose(Mountain; Mountain)
+? Stack.Count = 2
+? Bot1.Battlefield = Harness the Storm; Mox Ruby
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Stack.Count = 0
+Bot1.Mana =

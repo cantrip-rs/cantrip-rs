@@ -1,0 +1,58 @@
+# Harness the Storm: the costs of the card cast from the graveyard are paid, so an additional cost may be paid too (Scryfall ruling,
+# 2016-04-08; CR 118.8). On turn 5 Burst Lightning is cast from the hand unkicked, and the one in the graveyard kicked, for {R} and
+# {4}: it deals 4, then the one from the hand 2. With the 2 of turn 1, 20 - 2 - 4 - 2 = 12.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Sol Ring
+Black Lotus
+Burst Lightning
+Burst Lightning
+Harness the Storm
+Mountain
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Burst Lightning.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harness the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Burst Lightning.Cast(Bot2)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept(X: 1)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Stack.Count = 0
