@@ -1,0 +1,44 @@
+# Bazaar Trader's second target must be a permanent its controller controls (CR 115.1).
+# Bot2's Memnite is refused as the object; the legal target (Bot1's Mountain) is accepted, so Bot2 gets only the Mountain.
+[Bot1 Deck]
+Bazaar Trader
+Mountain x20
+[Bot2 Deck]
+Memnite
+Swamp x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Bazaar Trader.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Bazaar Trader.Activate
+Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bazaar Trader.Tapped = true
+[T7 Bot1.Main1]
+[Expect]
+Bot2.Battlefield = Memnite; Mountain
+Bot1.Battlefield.Count = 3
+Bot1.Life = 20
+Bot2.Life = 20

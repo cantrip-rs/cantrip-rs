@@ -1,0 +1,44 @@
+# Bazaar Trader: "{T}: Target player gains control of target artifact, creature, or land you control." Bot1 taps it on turn 5 to give one
+# of its own Mountains to Bot2. Bot2 gets the Mountain with no duration, Bot1 keeps the Trader (now tapped) and its other two Mountains.
+
+[Bot1 Deck]
+Bazaar Trader
+Mountain x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Bazaar Trader.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Bazaar Trader.Activate
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bazaar Trader.Tapped = true
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield = Mountain
+Bot1.Battlefield.Count = 3
+Bot1.Life = 20
+Bot2.Life = 20
