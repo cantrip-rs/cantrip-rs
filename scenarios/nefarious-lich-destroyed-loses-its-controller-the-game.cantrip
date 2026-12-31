@@ -1,0 +1,40 @@
+# Nefarious Lich: "When this enchantment leaves the battlefield, you lose the game." Bot2's Disenchant destroys it, and the trigger
+# waits on the stack before Bot1 loses.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nefarious Lich
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nefarious Lich.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Nefarious Lich)
+Bot2.Pass
+Bot1.Pass
+? Result = InProgress
+? Stack = Nefarious Lich
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Result = Bot2 won
+Bot1.LostTo = Effect

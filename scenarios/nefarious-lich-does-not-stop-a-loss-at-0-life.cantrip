@@ -1,0 +1,36 @@
+# Nefarious Lich "will not prevent you from losing the game due to zero or less life" (the ruling): loss of life is no damage, and
+# Bump in the Night takes Bot1 from 3 life to 0.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nefarious Lich
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Bump in the Night
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nefarious Lich.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bump in the Night.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Result = Bot2 won
+Bot1.LostTo = Life
+Bot1.Graveyard = Black Lotus
