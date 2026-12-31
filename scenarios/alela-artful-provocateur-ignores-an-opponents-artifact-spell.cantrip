@@ -1,0 +1,51 @@
+# Alela is cast on turn 1 as in the other scenario (four Moxen). On turn 2 Bot2, who has no Alela, casts Mox Emerald: Alela's
+# trigger is for "you" only, so Bot1 gets no Faerie, and Bot2's Mox resolves onto its battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Alela, Artful Provocateur
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alela, Artful Provocateur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 1
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Faerie Token = (absent)
+Bot1.Battlefield.Alela, Artful Provocateur.Power = 2
+Bot2.Battlefield.Count = 1
