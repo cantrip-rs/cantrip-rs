@@ -1,0 +1,43 @@
+# Casting Shock triggers magecraft, which resolves first: Memnite would die to the Shock and is exiled instead, which makes the 4/4.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Elemental Expressionist
+Memnite
+Shock
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Elemental Expressionist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 4
+? Bot1.Battlefield.Elemental Token.Colors = Blue; Red
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Elemental Token.Toughness = 4
