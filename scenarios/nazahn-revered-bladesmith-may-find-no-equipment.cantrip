@@ -1,0 +1,45 @@
+# Nazahn, Revered Bladesmith: Bot1 may leave the Bonesplitter in the library unfound (CR 701.23b); an Island can't be found. Nothing is
+# revealed, and nothing goes to the hand or the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Forest
+Nazahn, Revered Bladesmith
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nazahn, Revered Bladesmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+Bot1.Search()
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Revealed = (absent)
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 21
+Bot1.Battlefield.Count = 7
