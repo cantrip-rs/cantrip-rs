@@ -1,0 +1,6 @@
+{
+  "name": "Midnight Haunting",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Create two 1/1 white Spirit creature tokens with flying."
+}
