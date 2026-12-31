@@ -1,0 +1,43 @@
+# Hero is a creature type word in Fury's text (CR 612.2). Changed to Goblin, his attack finds Goblin Piker among the top four, and Agent Maria
+# Hill, a Hero, is no answer.
+
+[Bot1 Deck]
+Gleemox x4
+Director Nick Fury
+Artificial Evolution
+Island
+Island
+Agent Maria Hill
+Goblin Piker
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Director Nick Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Director Nick Fury)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Hero)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Attack(Director Nick Fury > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Agent Maria Hill | Goblin Piker; Island; Island)
+Bot1.Arrange(Goblin Piker | Agent Maria Hill; Island; Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Goblin Piker; Island; Island

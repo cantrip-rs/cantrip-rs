@@ -1,0 +1,8 @@
+{
+  "name": "Director Nick Fury",
+  "manaCost": "{U}{R}{W}",
+  "type": "Legendary Creature — Human Spy Hero",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Hero spells you cast cost {1} less to cast.\nWhenever you attack, look at the top four cards of your library. You may reveal a Hero card from among them and put that card into your hand. Put the rest on the bottom of your library in a random order."
+}
