@@ -1,0 +1,54 @@
+# Wild Mammoth: at the beginning of its controller's upkeep, if one player controls more creatures than each other player, that
+# player gains control of it (CR 603.4, CR 611.2a). Bot2 casts two Llanowar Elves on turns 2 and 4; Bot1 has only the Mammoth,
+# so on Bot1's turn 7 upkeep Bot2 (two creatures) gains control of it.
+
+[Bot1 Deck]
+Wild Mammoth
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Wild Mammoth.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Wild Mammoth.Power = 3
+Bot1.Life = 20
