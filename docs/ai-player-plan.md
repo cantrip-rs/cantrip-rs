@@ -834,6 +834,8 @@ parity and gate runs.
   - a cast whose payment or cost the seat cancelled was chosen again forever. `net::Payment` now filters a cancelled
     cast or activation out of the AI's choices while the board before it stands (`cancel::board_hash`), so it is
     not re-offered after the undo; a new board offers it again (KI-79, now fixed generally, not by a per-card cap);
+  - a free equip was moved back and forth between two creatures forever, each one resolving and nothing gained. An
+    activation a seat makes twice in one position in a turn is not offered again that turn (`cancel::Repeats`);
   - an empty card name read back as a nameless token's card (`crates/cantrip-host/src/answer.rs`).
 - **Gate result** (2026-10-19). Generation 0, network only, Full mode, ort CPU, `Choice::Best`, against the tactical
   bot. 400 games, seats swapped every other game, `--parallel 14`; every game finished. Generation 0 won **184 of

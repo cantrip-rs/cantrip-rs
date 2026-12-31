@@ -19,7 +19,7 @@ use cantrip_obs::InfoMode;
 use cantrip_obs::encode;
 use cantrip_obs::factor::{FactoredAnswer, Machine, Tok, Token};
 
-use crate::cancel::{CancelGuard, board_hash};
+use crate::cancel::{Activation, CancelGuard, Repeats, board_hash};
 use crate::eval::{EvalError, Evaluator, FeatureBatch, MASKED};
 use crate::{Answering, Knowledge, Rejection, CardIndex, observe_indexed};
 
@@ -65,6 +65,8 @@ pub struct Decision {
 /// not offered again while the board it was given up on stands. The guard learns only the answers actually given
 /// (`played`), never what was decided: a decision the table answers differently (a person, or another player for the
 /// seat), or one decided again before any answer, is not a play.
+///
+/// An activation it makes over and over in one position, getting nowhere, is counted there too (`crate::cancel::Repeats`).
 #[derive(Clone, Debug)]
 pub struct Payment {
     run: Option<(PlayerId, u8, ObjectId, ObjectId, bool)>,
@@ -72,6 +74,9 @@ pub struct Payment {
     guard: CancelGuard,
     /// The request last decided and the answer decided: a payment run is kept to only if that is the answer given.
     proposed: Option<(u32, Answer)>,
+    /// The activation that answer makes, if it is one, in the position it was decided in.
+    activation: Option<Activation>,
+    repeats: Repeats,
     /// Whether the seat's requests are made atomic before it decides (`crate::atomic`); the caller sets it.
     pub atomic: bool,
     /// What the seat's last searched priority wanted to do besides what it did (`pay::FollowUps`): its other options that
@@ -87,7 +92,7 @@ pub struct Payment {
 impl Default for Payment {
     /// Atomic, as the AI plays (`crate::atomic`).
     fn default() -> Payment {
-        Payment { run: None, decided: None, guard: CancelGuard::default(), proposed: None, atomic: true, follow: Vec::new(), keep: Vec::new(), classic: false }
+        Payment { run: None, decided: None, guard: CancelGuard::default(), proposed: None, activation: None, repeats: Repeats::default(), atomic: true, follow: Vec::new(), keep: Vec::new(), classic: false }
     }
 }
 
@@ -140,6 +145,7 @@ impl Payment {
                 self.decided = None;
             }
             self.proposed = Some((request.id, answer.clone()));
+            self.activation = None;
             return Ok(Decision {
                 answer,
                 factored,
@@ -180,6 +186,7 @@ impl Payment {
             _ => None,
         };
         self.proposed = decided.as_ref().ok().map(|d| (request.id, d.answer.clone()));
+        self.activation = decided.as_ref().ok().and_then(|d| Activation::of(game, request, &d.answer));
         decided
     }
 
@@ -193,9 +200,12 @@ impl Payment {
     /// Notes the answer the seat actually gave to `request`, `board` the board before it (`cancel::board_hash`): what
     /// the cancel guard learns from. A payment run decided for another answer is not kept to.
     pub fn played(&mut self, game: &Game, board: u64, request: &Request, answer: &Answer) {
+        let activation = self.activation.take();
         if self.proposed.take().is_none_or(|(id, a)| id != request.id || a != *answer) {
             self.run = None;
             self.decided = None;
+        } else if let Some(activation) = activation {
+            self.repeats.note(activation, &mut self.guard);
         }
         self.guard.note(game, board, request, answer);
     }

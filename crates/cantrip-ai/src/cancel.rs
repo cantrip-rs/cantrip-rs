@@ -17,6 +17,11 @@
 //! - An action whose payment was cancelled is not offered again until the turn changes or a land is played: the same
 //!   unpayable equip, with no change to the mana, would otherwise be chosen, cancelled and chosen again.
 //!
+//! An activation that resolves can lead nowhere too: a free equip moved from one creature to another and back. No cancel
+//! ends that loop, and the engine leaves it to the player (`docs/rules-exceptions.md`, RX-4). `Repeats` counts the
+//! activations a seat makes in one position in a turn, and an ability that goes round in circles is not offered again that
+//! turn (`CancelGuard::circling`).
+//!
 //! The network's `Payment` uses the guard around each answer, and the search keeps one per line and per seat, filtering
 //! the requests it plays as the real game would (`crate::search`).
 
@@ -162,6 +167,9 @@ pub struct CancelGuard {
     /// Actions an unpayable payment cancelled this turn, by card name: not offered again until the turn changes or
     /// a land is played.
     pub(crate) turn_cancelled: Option<(u32, Vec<&'static str>)>,
+    /// The abilities that went round in circles this turn (`Repeats`), by source and index: not offered again until the
+    /// turn changes.
+    pub(crate) circling: Option<(u32, Vec<Ability>)>,
 }
 
 /// A guard with its boards named by place (`CancelGuard::canonical`).
@@ -172,6 +180,7 @@ pub(crate) struct Canonical {
     resolution: Option<(ObjectId, Vec<&'static str>, u32)>,
     casting: Option<&'static str>,
     turn_cancelled: Option<(u32, Vec<&'static str>)>,
+    circling: Option<(u32, Vec<Ability>)>,
 }
 
 /// A cancel a search is about to play: what to record once the game has undone the action.
@@ -188,6 +197,7 @@ impl CancelGuard {
             && self.pending.is_none()
             && self.resolution.is_none()
             && self.turn_cancelled.is_none()
+            && self.circling.is_none()
     }
 
     /// `request` with the actions cancelled on the game's present board filtered out, after the turn and priority
@@ -228,6 +238,9 @@ impl CancelGuard {
         {
             self.turn_cancelled = None;
         }
+        if self.circling.as_ref().is_some_and(|(turn, _)| *turn != game.state.turn.number) {
+            self.circling = None;
+        }
         if matches!(request.kind, RequestKind::Priority { .. }) {
             // An action begun on this board and a priority on it again was undone (a cost could not be paid, for
             // instance): it is not offered again here, even though no answer said "cancel".
@@ -266,7 +279,11 @@ impl CancelGuard {
             Some((turn, names)) if *turn == game.state.turn.number => names,
             _ => &[],
         };
-        if board_names.is_empty() && resolution_names.is_empty() && turn_names.is_empty() {
+        let circling: &[Ability] = match &self.circling {
+            Some((turn, abilities)) if *turn == game.state.turn.number => abilities,
+            _ => &[],
+        };
+        if board_names.is_empty() && resolution_names.is_empty() && turn_names.is_empty() && circling.is_empty() {
             return request.clone();
         }
         let cancelled = |name: &str| {
@@ -278,6 +295,7 @@ impl CancelGuard {
         match &mut request.kind {
             RequestKind::Priority { options } => {
                 options.retain(|o| o.source.is_none_or(|source| !cancelled(game.name(source))));
+                options.retain(|o| ability_of(o.kind, o.source, o.index).is_none_or(|a| !circling.contains(&a)));
             }
             RequestKind::ChooseCards {
                 purpose,
@@ -412,6 +430,19 @@ impl CancelGuard {
             resolution: self.resolution.clone(),
             casting: self.casting,
             turn_cancelled: self.turn_cancelled.clone(),
+            circling: self.circling.clone(),
+        }
+    }
+
+    /// Keeps `ability` out of the offers until the turn changes: it goes round in circles (`Repeats`).
+    pub(crate) fn note_circling(&mut self, turn: u32, ability: Ability) {
+        match &mut self.circling {
+            Some((held, abilities)) if *held == turn => {
+                if !abilities.contains(&ability) {
+                    abilities.push(ability);
+                }
+            }
+            _ => self.circling = Some((turn, vec![ability])),
         }
     }
 
@@ -548,6 +579,89 @@ impl CancelGuard {
             }
         }
     }
+}
+
+/// An activated ability: its source, and which of the source's it is (`ActionOption::index`).
+pub(crate) type Ability = (ObjectId, u8);
+
+fn ability_of(kind: ActionKind, source: Option<ObjectId>, index: u8) -> Option<Ability> {
+    source.filter(|_| kind == ActionKind::ActivateAbility).map(|source| (source, index))
+}
+
+/// How many times a seat may make one activation in one position in a turn. More than one: a policy that samples can come
+/// back to a position by chance and leave it another way.
+const ROUNDS: u32 = 2;
+
+/// The activations a seat has made this turn, each with the position it was made in, for one that keeps leading back to
+/// where it was: Lightning Greaves ("Equip {0}") moved to one creature, then another, then the first. The network answers
+/// each position on its own, so it makes the same choice there every time, and the turn never ends. A loop that gains
+/// something each round (life, mana, a counter, a token) never comes back to the same position, so it is never counted.
+///
+/// Only the real game's answers are counted (`crate::net::Payment`), not a search's lines, which end on their own.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Repeats {
+    turn: u32,
+    made: Vec<(u64, u32)>,
+}
+
+/// An activation decided on: its ability, and a hash of it with the position it is made in.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Activation {
+    turn: u32,
+    ability: Ability,
+    key: u64,
+}
+
+impl Activation {
+    /// The activation `answer` makes of `request` in `game`, which still stands where it was asked.
+    pub(crate) fn of(game: &Game, request: &Request, answer: &Answer) -> Option<Activation> {
+        let (RequestKind::Priority { .. }, Answer::Act(action)) = (&request.kind, answer) else {
+            return None;
+        };
+        let ability = ability_of(action.kind, action.source, action.index)?;
+        let mut h = foldhash::fast::FixedState::with_seed(2).build_hasher();
+        (position_hash(&game.state), action).hash(&mut h);
+        Some(Activation { turn: game.state.turn.number, ability, key: h.finish() })
+    }
+}
+
+impl Repeats {
+    /// Counts an activation made. One made in the same position for the `ROUNDS`th time this turn is of an ability that
+    /// goes round in circles: `guard` stops offering it.
+    pub(crate) fn note(&mut self, made: Activation, guard: &mut CancelGuard) {
+        if self.turn != made.turn {
+            *self = Repeats { turn: made.turn, made: Vec::new() };
+        }
+        let at = self.made.iter().position(|(key, _)| *key == made.key).unwrap_or_else(|| {
+            self.made.push((made.key, 0));
+            self.made.len() - 1
+        });
+        self.made[at].1 += 1;
+        if self.made[at].1 >= ROUNDS {
+            guard.note_circling(made.turn, made.ability);
+        }
+    }
+}
+
+/// A hash of the position as a player would tell it from another: `board_hash` tells an Equipment attached again from the
+/// same one attached there before, by its new timestamp (CR 613.7e) and by the ability that left the stack. This leaves
+/// out the timestamps of objects and effects, and the objects that are in no zone.
+fn position_hash(state: &GameState) -> u64 {
+    let mut h = foldhash::fast::FixedState::with_seed(3).build_hasher();
+    (&state.players, &state.restricted_mana, &state.mana_from, &state.noted, &state.zones, &state.turn).hash(&mut h);
+    for &id in state.zones.iter().flatten() {
+        let mut object = state.obj(id).clone();
+        object.timestamp = 0;
+        object.hash(&mut h);
+    }
+    for effect in &state.effects {
+        let mut effect = effect.clone();
+        effect.timestamp = 0;
+        effect.hash(&mut h);
+    }
+    (&state.stack, &state.triggers, &state.delayed, &state.permissions).hash(&mut h);
+    (&state.attackers, &state.blocks, &state.extra_turns).hash(&mut h);
+    h.finish()
 }
 
 #[cfg(test)]

@@ -4190,6 +4190,10 @@ pub fn search_valued(
     let mut deals: Vec<WorldReport> = Vec::new();
     let mut reused: Option<Reused> = None;
     let mut pre_rows = 0usize;
+    // A tree grown before an ability was found to go round in circles still plays it.
+    if kept.as_ref().is_some_and(|k| k.worlds.iter().any(|w| w.positions.get(w.root_pos).is_some_and(|p| p.guards[seat.index()].circling != root_guard.circling))) {
+        *kept = None;
+    }
     if matches!(config.reuse, Reuse::TopUp | Reuse::Add)
         && config.root_shortcut
         && let Some(k) = kept.take()
