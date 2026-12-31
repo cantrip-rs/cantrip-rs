@@ -1,0 +1,8 @@
+{
+  "name": "Powerstone Engineer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")"
+}
