@@ -2772,6 +2772,34 @@ pub fn you_cast_a_historic_spell(q: &dyn Query, me: &Asker, event: &Event) -> Op
     }
 }
 
+/// "Whenever you cast an Aura or Equipment spell" (CR 603.2, 601.2i): a spell its controller casts that is an Aura or an
+/// Equipment as it stands on the stack; a copy is not cast (CR 707.10). Armory Paladin and Mister Gutsy print it.
+pub fn you_cast_an_aura_or_equipment_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. }
+            if *player == me.controller && (q.chars(*spell).has_subtype(Subtype::Aura) || q.chars(*spell).has_subtype(Subtype::Equipment)) =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
+pub const YOU_CAST_AN_AURA_OR_EQUIPMENT_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_an_aura_or_equipment_spell);
+
+/// "Whenever an equipped creature you control attacks" (CR 508.1m, 301.5): the attacking creature, when its controller is you
+/// and it is equipped; the attacker is the subject. Swordsman, Sharp Scoundrel and Nazahn, Revered Bladesmith print it.
+pub fn equipped_creature_you_control_attacks(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, .. } if q.controller(*attacker) == me.controller && crate::attach::is_equipped(q, *attacker) => {
+            Fired::about(Target::Object(*attacker))
+        }
+        _ => None,
+    }
+}
+
+pub const EQUIPPED_CREATURE_YOU_CONTROL_ATTACKS: Trigger = when_asked(EventMask::ATTACKS, equipped_creature_you_control_attacks);
+
 /// "Whenever [a player] plays [a land]" (CR 305.1, 116.2a, 603.2): the land `player` played, for the card to judge what it names
 /// of it - where it was played from (`history::land_played_from`), what it is (`Query::chars`). The trigger event is the play
 /// (`Event::LandPlayed`), never the land entering (a `ZoneChange`), which is another event and may come out otherwise:
