@@ -1,0 +1,6 @@
+{
+  "name": "Divest",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player reveals their hand. You choose an artifact or creature card from it. That player discards that card."
+}
