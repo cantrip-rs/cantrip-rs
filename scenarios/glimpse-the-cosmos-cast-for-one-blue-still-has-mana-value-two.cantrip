@@ -1,0 +1,51 @@
+# "Glimpse the Cosmos has mana value 2, no matter what you actually paid to cast it" (the ruling; CR 118.9c): cast from the graveyard for {U},
+# it can be the target of Spell Snare. Countered, it would be put into the graveyard and is exiled instead.
+
+[Bot1 Deck]
+Glimpse the Cosmos
+Mox Sapphire
+Island
+Black Lotus
+Bonecrusher Giant
+Memnite
+Memnite
+Shock
+Plains
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Spell Snare
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glimpse the Cosmos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock | Plains; Swamp)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bonecrusher Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Glimpse the Cosmos.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spell Snare.Cast(Stack.Glimpse the Cosmos)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack =
+Exile = Glimpse the Cosmos
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Spell Snare
