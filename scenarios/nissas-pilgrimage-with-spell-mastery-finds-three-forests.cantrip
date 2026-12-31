@@ -1,0 +1,54 @@
+# Nissa's Pilgrimage with two instants in the graveyard (Lightning Bolts): up to three basic Forest cards, one onto the
+# battlefield tapped and the other two into the hand (the 2015-06-22 ruling). Its Forest is read through a changed land type
+# word (CR 612.2): Magical Hack on the spell makes it search for Mountain cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Lightning Bolt
+Nissa's Pilgrimage
+Magical Hack
+Island
+Mountain
+Mountain
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Nissa's Pilgrimage.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Nissa's Pilgrimage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain; Mountain; Mountain)
+
+[Expect]
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Hand = Island; Mountain; Mountain

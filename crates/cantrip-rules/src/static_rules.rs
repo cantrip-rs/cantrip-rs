@@ -2220,6 +2220,12 @@ pub fn land_play_barred(cx: &Cx, player: PlayerId, land: ObjectId, face: CardId)
         .any(|e| lasting_rule_takes_in(&QueryAsFace { q: cx, cards: cx.cards(), spell: land, face }, cx.cards(), e, land))
 }
 
+/// Whether a resolved rule forbids `player` to search libraries now (CR 101.2, 701.23; `LastingRuleKind::CantSearch`), whichever
+/// library it is and whatever has them search it. One look at the effects, which is all it costs where none is such a rule.
+pub(crate) fn search_barred(cx: &Cx, player: PlayerId) -> bool {
+    lasting_rules_binding(cx, cx.cards(), player, LastingRuleKind::CantSearch).any(|e| !waits(cx, e))
+}
+
 /// Who asks a rule a resolved spell or ability made for a duration (CR 611.2a): the `k`th of `kind` that `card`, the card whose
 /// spell or ability made `effect`, lists, as the effect's source and controller. Named by its place in that card's text, which
 /// is the text the effect was made by whatever its source is now, so no object's acquisition of it (`Acquired::OWN`).

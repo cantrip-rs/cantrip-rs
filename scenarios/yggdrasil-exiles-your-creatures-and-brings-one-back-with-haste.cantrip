@@ -1,0 +1,76 @@
+# Yggdrasil, Rebirth Engine: entering exiles all creature cards from Bot1's graveyard (not its Lightning Bolt, not Bot2's
+# Craw Wurm); "{T}: Exile the top three" exiles more, one of them a creature card; "{4}, {T}", only as a sorcery, puts one of
+# those creature cards onto the battlefield with haste until end of turn, so the Craw Wurm attacks that turn.
+
+[Bot1 Deck]
+Mox Jet
+One with Nothing
+Grizzly Bears
+Lightning Bolt
+Black Lotus
+Black Lotus
+Island
+Yggdrasil, Rebirth Engine
+Island
+Craw Wurm
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Craw Wurm
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Yggdrasil, Rebirth Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+Bot1.Battlefield.Yggdrasil, Rebirth Engine.Activate(Ability: top three)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 4
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Yggdrasil, Rebirth Engine.Activate(Ability: Put a creature)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Yggdrasil, Rebirth Engine.Activate(Ability: Put a creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Craw Wurm)
+? Bot1.Battlefield.Craw Wurm.Keywords = Haste
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Craw Wurm > Bot2)
+Bot1.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Craw Wurm.Keywords = (absent)
+Bot1.Graveyard.Lightning Bolt.Colors = Red
+Bot2.Graveyard.Craw Wurm.Power = 6
+Exile.Count = 3

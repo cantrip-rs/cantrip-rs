@@ -1,0 +1,6 @@
+{
+  "name": "Oath of Chandra",
+  "manaCost": "{1}{R}",
+  "type": "Legendary Enchantment",
+  "oracleText": "When Oath of Chandra enters, it deals 3 damage to target creature an opponent controls.\nAt the beginning of each end step, if a planeswalker entered the battlefield under your control this turn, Oath of Chandra deals 2 damage to each opponent."
+}
