@@ -1,0 +1,77 @@
+# Forum Filibuster: the reflexive "when you do" trigger (CR 603.12) returns the targeted Equipment to the battlefield attached to the
+# Inkling only if the Inkling is still there to attach to (CR 303.4f, 301.5c). Turn 1: Bonesplitter is cast and Disenchant destroys it,
+# so it is in the graveyard. Turn 3: Plains and the four Moxes pay for Forum Filibuster. Turn 2: Bot2 plays its Mountain and holds Shock.
+# Turn 5 upkeep: the first trigger makes the Inkling, Bot1 targets Bonesplitter with the reflexive trigger, and Bot2 answers it with Shock,
+# which kills the 2/1 Inkling before the reflexive trigger resolves. Bonesplitter cannot attach to it, so it stays in the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bonesplitter
+Disenchant
+Forum Filibuster
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Disenchant; Bonesplitter
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Forum Filibuster.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Bonesplitter)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Inkling Token)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Inkling Token = (absent)
+Bot1.Battlefield.Bonesplitter = (absent)
+Bot1.Graveyard = Disenchant; Bonesplitter

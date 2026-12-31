@@ -1,0 +1,70 @@
+# Forum Filibuster (enchantment, {3}{W}{W}): at the beginning of Bot1's upkeep a 2/1 white and black Inkling with flying is created
+# (CR 111.4), and the reflexive "when you do" (CR 603.12) returns the Aura or Equipment card Bot1 targets from their graveyard to the
+# battlefield attached to that token (CR 303.4i). Turn 1: Bonesplitter is cast and Disenchant destroys it, so it is in the graveyard.
+# Turn 3: Plains and the four Moxes pay {3}{W}{W}. Turn 5 upkeep: the Inkling is 2/1 and Bonesplitter (+2/+0) comes back attached to it,
+# so the Inkling is 4/1. Hand at turn 5 main: Plains drawn; library 10 -> 9 (turn 3) -> 8 (turn 5).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bonesplitter
+Disenchant
+Forum Filibuster
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Disenchant; Bonesplitter
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Forum Filibuster.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Inkling Token.Power = 4
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Inkling Token
+
+[Expect]
+Bot1.Battlefield.Inkling Token.Power = 4
+Bot1.Battlefield.Inkling Token.Toughness = 1
+Bot1.Battlefield.Inkling Token.Keywords = Flying
+Bot1.Battlefield.Bonesplitter.AttachedTo = Inkling Token
+Bot1.Graveyard = Disenchant
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 8
+Bot1.Battlefield.Count = 8
