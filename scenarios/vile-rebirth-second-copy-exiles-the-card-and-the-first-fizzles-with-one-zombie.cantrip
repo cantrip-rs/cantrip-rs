@@ -1,0 +1,51 @@
+# Bot1 casts Vile Rebirth on Bot2's graveyard Grizzly Bears (after Lightning Bolt put it there), then responds with a second Vile Rebirth at the
+# same Bears. The second resolves first: it exiles the Bears and makes one Zombie. The first has no legal target and does nothing (CR 608.2b),
+# so the battlefield holds exactly one Zombie Token.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Black Lotus
+Vile Rebirth
+Vile Rebirth
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vile Rebirth.Cast(Bot2.Graveyard.Grizzly Bears)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vile Rebirth.Cast(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield = Swamp; Mountain; Zombie Token
+Bot1.Graveyard = Vile Rebirth; Vile Rebirth; Black Lotus; Lightning Bolt
+Stack.Count = 0

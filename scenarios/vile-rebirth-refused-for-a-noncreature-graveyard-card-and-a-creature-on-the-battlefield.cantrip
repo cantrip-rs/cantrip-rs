@@ -1,0 +1,42 @@
+# Vile Rebirth targets a creature card in a graveyard only. Bot2's Black Lotus in its graveyard is a noncreature card, and Bot2's Grizzly Bears
+# is a creature on the battlefield: both casts are refused, so Bot2 keeps the Bears and nothing is exiled and no Zombie appears.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Black Lotus
+Vile Rebirth
+Vile Rebirth
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Vile Rebirth.Cast(Bot2.Graveyard.Black Lotus)
+! Bot1.Hand.Vile Rebirth.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Forest; Grizzly Bears
+Bot2.Graveyard = Black Lotus
+Bot1.Life = 20
