@@ -1,0 +1,33 @@
+# White Orchid Phantom destroys its controller's own nonbasic land, and that player declines to search (CR 608.2d): nothing is
+# searched or shuffled.
+
+[Bot1 Deck]
+Black Lotus
+White Orchid Phantom
+Underground Sea
+Plains x14
+
+[Bot2 Deck]
+Tundra
+Island x19
+
+[Actions]
+Bot1.Hand.Underground Sea.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.White Orchid Phantom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Underground Sea)
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Underground Sea; Black Lotus
+Bot2.Battlefield = Tundra
+Bot1.Searches = 0
+Bot1.Shuffles = 0
