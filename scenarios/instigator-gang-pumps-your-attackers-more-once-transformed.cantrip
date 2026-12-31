@@ -1,0 +1,57 @@
+# Instigator Gang: Bot2 casts a Memnite on turn 2, so on turn 3 it is still the Gang, and your attacking creatures get
+# +1/+0 (the Memnite too). No spell is cast in turn 3, so at turn 4's upkeep it is Wildblood Pack: trample, and +3/+0 for
+# your attackers on turn 5. Bot2's attacker gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Instigator Gang
+Memnite
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Instigator Gang.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Attack(Memnite > Bot2; Instigator Gang > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Instigator Gang.Power = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Wildblood Pack.Keywords = Trample
+? Bot1.Battlefield.Wildblood Pack.Power = 5
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Wildblood Pack > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wildblood Pack.Power = 8
+? Bot1.Battlefield.Memnite.Power = 4
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 3
+Bot1.Life = 19
