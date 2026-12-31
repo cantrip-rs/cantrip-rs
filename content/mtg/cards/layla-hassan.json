@@ -1,0 +1,11 @@
+{
+  "name": "Layla Hassan",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "First strike\nWhen Layla Hassan enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
