@@ -1,0 +1,39 @@
+# Smelt-Ward Ignus: "Gain control of target creature with power 3 or less" has no word of an opponent, so your own creature is a legal
+# target. Bot1's Memnite has attacked on turn 3; in the second main phase the Ignus is sacrificed, and the Memnite is untapped with haste.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Smelt-Ward Ignus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Smelt-Ward Ignus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Smelt-Ward Ignus.Activate(Target: Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Graveyard = Smelt-Ward Ignus; Black Lotus
+Bot2.Life = 19
