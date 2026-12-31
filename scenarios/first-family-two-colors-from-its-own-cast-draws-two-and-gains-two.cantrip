@@ -1,0 +1,31 @@
+# First Family alone this turn: the only colors are its own (green from Forest, blue from Mox Sapphire / Black Lotus), so X = 2.
+# Bot1 draws 2 and gains 2 (20 -> 22). Hand: Island, Plains, Swamp + 2 drawn = 5; library 13 -> 11.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Black Lotus
+First Family
+Island
+Plains
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.First Family.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 11
