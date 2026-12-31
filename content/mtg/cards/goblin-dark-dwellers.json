@@ -1,0 +1,11 @@
+{
+  "name": "Goblin Dark-Dwellers",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Goblin",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, you may cast target instant or sorcery card with mana value 3 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.",
+  "keywords": [
+    "Menace"
+  ]
+}
