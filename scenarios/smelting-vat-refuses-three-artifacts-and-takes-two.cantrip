@@ -1,0 +1,56 @@
+# Smelting Vat ({4}, {1}, {T}, sacrifice another artifact): Black Lotus pays three of the {4} cast, Mox Sapphire the fourth, and Forest the
+# {1} of the ability. Black Lotus sacrifices itself for its mana, so Bot1 sacrifices Mox Ruby (mana value 0) instead. Top eight: Mox Pearl,
+# Mox Jet and Mox Opal (noncreature artifacts, value 0), Memnite and Ornithopter (artifact creatures, not offered) and three Islands.
+# Choosing all three Moxen is refused (up to two, CR 107.1c): then Bot1 chooses Jet and Opal. The six others go to the bottom:
+# library 18 -> 10 -> 16. Graveyard: Black Lotus and Mox Ruby.
+
+[Bot1 Deck]
+Smelting Vat
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Forest
+Lightning Bolt
+Mox Pearl
+Mox Jet
+Mox Opal
+Memnite
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Smelting Vat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Smelting Vat.Activate
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Pearl; Mox Jet; Mox Opal)
+Bot1.Choose(Mox Jet; Mox Opal)
+
+[Expect]
+Bot1.Library.Count = 16
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Count = 6
+Bot1.Hand = Lightning Bolt
