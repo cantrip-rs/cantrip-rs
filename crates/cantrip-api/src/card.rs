@@ -5681,6 +5681,10 @@ pub struct CardDef {
     /// Its static abilities that turn the unspent mana a player would lose, as steps and phases end or to an effect, into mana
     /// of one type that stays (CR 106.4, 614.1a), while it is on the battlefield with its abilities.
     pub mana_lost_becomes: &'static [ManaLostBecomesRule],
+    /// "A player losing unspent mana causes that player to lose that much life" (CR 106.4, 119.3), while it is on the battlefield
+    /// with its abilities: any player, as a step or phase ends or to an effect, the life lost as the mana is. Several such
+    /// permanents say the same of one loss, and add nothing (Yurlok of Scorch Thrash's rulings).
+    pub lost_mana_costs_life: bool,
     /// Its static abilities that stop players from gaining life (CR 119.7), while it is on the battlefield: the gain, the
     /// part of an exchange or a new life total that would raise the total, does not happen (CR 119.5).
     pub cant_gain_life: &'static [LifeGainRule],
@@ -6087,6 +6091,7 @@ impl CardDef {
         uncounterable_if: &[],
         mana_kept: &[],
         mana_lost_becomes: &[],
+        lost_mana_costs_life: false,
         cant_gain_life: &[],
         control_bans: &[],
         cant_lose_life: &[],
@@ -6542,6 +6547,7 @@ rule_lists! {
     sourced {
         ManaKept => |d| d.mana_kept.len(),
         ManaLostBecomes => |d| d.mana_lost_becomes.len(),
+        LostManaCostsLife => |d| usize::from(d.lost_mana_costs_life),
         CastRules => |d| d.cast_rules.len(),
         SpellRules => |d| d.spell_rules.len(),
         EnterRules => |d| d.enter_rules.len(),

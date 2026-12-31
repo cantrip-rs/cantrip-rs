@@ -5620,6 +5620,10 @@ impl cantrip_api::Game for Cx<'_> {
         if becomes.is_some() {
             lost = ManaPool::default();
         }
+        // "A player losing unspent mana causes that player to lose that much life" (CR 119.3), as part of losing it.
+        if !lost.is_empty() && static_rules::lost_mana_costs_life(self) {
+            ops::change_life(self, player, -i64::from(lost.total()));
+        }
         lost
     }
 

@@ -4261,6 +4261,11 @@ choice exists. That frame asks each such player in APNAP order before any pool e
 on to the next step. Without a choice the pools empty with no frame, as before. An explicit loss asks from the frame resolving
 it, and is replayed with the answer (`Cx::ask_core`).
 
+Losing unspent mana may cost its player that much life (Yurlok of Scorch Thrash: `CardDef::lost_mana_costs_life`), however many
+permanents say so. It is part of losing the mana: `Game::empty_mana_pool` has the player lose the life as the pool empties, and as
+a step or phase ends the `FrameKind::EmptyMana` frame, pushed whenever some player has mana to lose, takes every player's life
+in one event (`ops::lose_life_together`). Mana that is kept or becomes other mana costs none.
+
 A mana ability without {T} may be activated again for as long as its cost can be paid (CR 602.2, 605): where that cost is
 one permanent sacrificed (`mana::available::Repeat`), the advice counts it once for each permanent it could sacrifice. One that
 leaves its source and every other permanent as they are - it costs mana, life, counters from its source (Cryptic Trilobite)

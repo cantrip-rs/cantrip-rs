@@ -134,6 +134,16 @@ fn empty_pools(s: &mut GameState, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])
     s.drop_spent_mana_riders();
 }
 
+/// Whether some player loses life with the mana they lose as the step ends (`static_rules::lost_mana_costs_life`), asked only where
+/// there is mana to lose.
+fn lost_mana_costs_life(game: &mut Game, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])]) -> bool {
+    if !game.state.apnap().any(|p| game.state.would_lose_mana(p, ends, kept_of(kept, p))) {
+        return false;
+    }
+    let cx = Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    crate::static_rules::lost_mana_costs_life(&cx)
+}
+
 /// The players who choose which of several effects turns the mana they would lose as the step ends into other mana (CR
 /// 616.1), in APNAP order (CR 101.4): those still in the game with more than one such type and some mana to lose.
 fn mana_choosers(s: &GameState, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])], becomes: &[(PlayerId, Mana, ObjectId)]) -> Vec<PlayerId> {
@@ -144,12 +154,12 @@ fn mana_choosers(s: &GameState, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])],
 }
 
 /// Moves the game on to its next step, or its first turn, and puts that step's work on the agenda. Mana empties as the step
-/// ends (CR 500.5); where a player chooses what their lost mana becomes (CR 616.1), that is a frame of its own
-/// (`FrameKind::EmptyMana`, `empty_mana_step`), which then moves the game on.
+/// ends (CR 500.5); where a player chooses what their lost mana becomes, or loses life with it, which effects may replace (CR
+/// 616.1), that is a frame of its own (`FrameKind::EmptyMana`, `empty_mana_step`), which then moves the game on.
 pub fn next_step(game: &mut Game) {
     if game.state.turn.number > 0 {
         let (ends, kept, becomes) = mana_emptying(game);
-        if !mana_choosers(&game.state, ends, &kept, &becomes).is_empty() {
+        if !mana_choosers(&game.state, ends, &kept, &becomes).is_empty() || lost_mana_costs_life(game, ends, &kept) {
             game.state.frame_push(Frame::new(FrameKind::EmptyMana));
             return;
         }
@@ -160,7 +170,9 @@ pub fn next_step(game: &mut Game) {
 
 /// The pools empty as the step ends (CR 500.5), each player who has more than one effect that would turn the mana they lose
 /// into other mana choosing which applies (CR 616.1), in APNAP order (CR 101.4); then the game moves on to the next step.
-/// Every question is asked before any pool empties, so a run replayed with its answers does the same.
+/// Every such question is asked before any pool empties, so a run replayed with its answers does the same. The life lost with the
+/// mana (`static_rules::lost_mana_costs_life`) is one loss of every player's at once (CR 500.5, 119.3), without the stack; what it
+/// triggers and the state-based actions wait for the next time a player would get priority (CR 603.3, 704.3).
 pub(crate) fn empty_mana_step(cx: &mut Cx) -> R<Flow> {
     cx.at_once(empty_mana)
 }
@@ -180,9 +192,14 @@ fn empty_mana(cx: &mut Cx) -> R<Flow> {
             chosen.push((p, mana));
         }
     }
-    empty_pools(cx.st(), ends, &kept, |p| {
-        chosen.iter().find(|&&(q, _)| q == p).map(|&(_, m)| m).or_else(|| crate::static_rules::only_mana_lost_becomes(&becomes, p))
-    });
+    let becomes = |p| chosen.iter().find(|&&(q, _)| q == p).map(|&(_, m)| m).or_else(|| crate::static_rules::only_mana_lost_becomes(&becomes, p));
+    let losses: Vec<(PlayerId, i32)> = if crate::static_rules::lost_mana_costs_life(cx) {
+        cx.s().apnap().filter(|&p| becomes(p).is_none()).map(|p| (p, cx.s().mana_to_lose(p, ends, kept_of(&kept, p)) as i32)).collect()
+    } else {
+        Vec::new()
+    };
+    empty_pools(cx.st(), ends, &kept, becomes);
+    ops::lose_life_together(cx, &losses);
     advance(cx.g);
     Ok(Flow::Done)
 }

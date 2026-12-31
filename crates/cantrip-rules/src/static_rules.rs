@@ -206,6 +206,12 @@ pub fn mana_lost_becomes(cx: &Cx) -> Vec<(PlayerId, Mana, ObjectId)> {
     becomes
 }
 
+/// Whether a player losing unspent mana loses that much life with it (`CardDef::lost_mana_costs_life`): one permanent that says so
+/// is as good as several.
+pub(crate) fn lost_mana_costs_life(cx: &Cx) -> bool {
+    sources(cx, &[RuleList::LostManaCostsLife]).next().is_some()
+}
+
 /// The one type `player`'s mana would become where `becomes` (`mana_lost_becomes`) names only one for them, None where it
 /// names none or more than one (`choose_mana_lost_becomes` asks then).
 pub(crate) fn only_mana_lost_becomes(becomes: &[(PlayerId, Mana, ObjectId)], player: PlayerId) -> Option<Mana> {
