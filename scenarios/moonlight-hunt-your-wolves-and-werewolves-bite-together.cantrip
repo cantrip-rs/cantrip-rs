@@ -1,0 +1,71 @@
+# Moonlight Hunt: each creature you control that's a Wolf or a Werewolf deals damage equal to its power to the target (CR
+# 608.2c, 120.2). Tundra Wolves (1) and Woodland Changeling (2), which is both and bites once, deal 3 to Bot2's Wall of
+# Stone; Grizzly Bears (2) and Bot2's own Young Wolf deal nothing. A creature you control can't be targeted.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Tundra Wolves
+Woodland Changeling
+Grizzly Bears
+Moonlight Hunt
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Wall of Stone
+Young Wolf
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tundra Wolves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Young Wolf.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Moonlight Hunt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Moonlight Hunt.Cast(Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 3
+Bot2.Battlefield.Young Wolf.Damage = 0
+Stack.Count = 0
