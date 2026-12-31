@@ -1,0 +1,51 @@
+# Hexavus: "{1}, Remove a +1/+1 counter from this creature: Put a flying counter on another target creature." The Hexavus cannot target
+# itself (the refusal), and paying {1} with an Island and one counter leaves 5 +1/+1 counters and a flying counter on the Ornithopter.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Hexavus
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hexavus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Hexavus.Activate(Ability: flying counter; Bot1.Battlefield.Hexavus)
+Bot1.Battlefield.Hexavus.Activate(Ability: flying counter; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hexavus.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Hexavus.Power = 5
+Bot1.Battlefield.Ornithopter.Counters.Flying = 1
+Bot1.Battlefield.Ornithopter.Power = 0

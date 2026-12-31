@@ -1,0 +1,40 @@
+# Hexavus {6} 0/0 Flying artifact creature "enters with six +1/+1 counters": Bot1 pays six with Black Lotus (3) and three moxen, and the
+# Hexavus is a 6/6 with six counters on it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Hexavus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hexavus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hexavus.Power = 6
+Bot1.Battlefield.Hexavus.Toughness = 6
+Bot1.Battlefield.Hexavus.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Hexavus.Keywords = Flying
