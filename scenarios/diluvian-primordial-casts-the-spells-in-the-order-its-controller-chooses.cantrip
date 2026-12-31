@@ -1,0 +1,54 @@
+# Diluvian Primordial in a game of three: the caster chooses the order (CR 608.2g). Bot2's Counterspell and
+# Bot3's Lightning Bolt are the targets. Bot1 casts the Bolt first, at Bot3, though Bot2's card was targeted first, and then Counterspell at that
+# Bolt. Bot3 stays at 20, and the countered Bolt is exiled too (the ruling).
+
+[Bot1 Deck]
+Black Lotus x2
+Island
+Diluvian Primordial
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Counterspell
+Island x20
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Counterspell.Cast(Ornithopter)
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Diluvian Primordial.Cast
+Bot1.Target(Bot2.Graveyard.Counterspell)
+Bot1.Target(Bot3.Graveyard.Lightning Bolt)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot3)
+Bot1.Choose(Counterspell)
+Bot1.Target(Lightning Bolt)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 17
+Bot3.Life = 20
+Exile = Counterspell; Lightning Bolt
+Bot2.Graveyard = Ornithopter; Black Lotus
+Bot3.Graveyard =

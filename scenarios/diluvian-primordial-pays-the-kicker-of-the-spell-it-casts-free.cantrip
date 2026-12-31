@@ -1,0 +1,48 @@
+# Diluvian Primordial: a spell cast "without paying its mana cost" can still be kicked, for its kicker's mana (CR 118.9d, the ruling). Bot2's
+# Burst Lightning deals Bot1 2 (20 to 18). Bot1 casts it from Bot2's graveyard with {4} from Black Lotus and Mox Jet for the kicker: 4
+# damage to Bot2 (20 to 16), not 2, and the card is exiled.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Mox Jet
+Diluvian Primordial
+Island x20
+
+[Bot2 Deck]
+Mountain
+Burst Lightning
+Mountain x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Burst Lightning.Cast(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Diluvian Primordial.Cast
+Bot1.Target(Bot2.Graveyard.Burst Lightning)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Choose(Burst Lightning; Kicked: 1)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 18
+Bot2.Life = 16
+Exile = Burst Lightning
