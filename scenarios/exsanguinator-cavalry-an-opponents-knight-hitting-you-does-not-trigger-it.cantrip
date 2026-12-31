@@ -1,0 +1,52 @@
+# Exsanguinator Cavalry's trigger is for "a Knight YOU control" (CR 603.2, 109.5): Bot2 has its own Cavalry, a Knight that its
+# controller owns. On turn 4 Bot2's Cavalry (2/3 menace) attacks Bot1 unblocked, so it deals 2 combat damage to Bot1 (20 -> 18)
+# and gains Bot2 2 (lifelink). Bot2's Cavalry is the one that grows and makes a Blood token; Bot1's own Cavalry, which
+# would trigger on a Knight you control only, stays a 2/3 with no Blood token.
+
+[Bot1 Deck]
+Black Lotus
+Exsanguinator Cavalry
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Exsanguinator Cavalry
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Exsanguinator Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Exsanguinator Cavalry.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Exsanguinator Cavalry > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 22
+Bot1.Battlefield = Exsanguinator Cavalry
+Bot1.Battlefield.Exsanguinator Cavalry.Power = 2
+Bot2.Battlefield = Exsanguinator Cavalry; Blood Token
+Bot2.Battlefield.Exsanguinator Cavalry.Power = 3

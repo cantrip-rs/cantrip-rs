@@ -1,0 +1,49 @@
+# Exsanguinator Cavalry: a Knight you control that deals combat damage to a player triggers it, however little damage it deals
+# (CR 603.2, 120.3). Bot1 casts the Cavalry (2/3, {2}{B}, paid by Black Lotus) and Foulmire Knight (Zombie Knight 1/1, {B}, paid by
+# a Swamp). On turn 3 only the 1/1 Knight attacks; Bot2 has no creature, so it deals 1 combat damage to Bot2 (20 -> 19).
+# The Cavalry's trigger puts a +1/+1 counter on that Knight (1/1 -> 2/2) and makes a Blood token for Bot1. The Cavalry stays
+# home and does not attack, so Bot1 keeps its life total and the Cavalry gets no counter.
+
+[Bot1 Deck]
+Black Lotus
+Exsanguinator Cavalry
+Foulmire Knight
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Exsanguinator Cavalry.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Foulmire Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Foulmire Knight > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Battlefield = Exsanguinator Cavalry; Foulmire Knight; Blood Token; Swamp
+Bot1.Battlefield.Foulmire Knight.Power = 2
+Bot1.Battlefield.Foulmire Knight.Toughness = 2
+Bot1.Battlefield.Exsanguinator Cavalry.Power = 2
+Bot1.Battlefield.Exsanguinator Cavalry.Toughness = 3
