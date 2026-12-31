@@ -6,18 +6,9 @@ use cantrip_oracle as oracle;
 /// on the battlefield, counters and effects included (CR 608.2h, 603.10a). The token is made with `create_sized` (CR 707.2).
 fn horror_of_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let x = targets::power_or_last_known(g, item.object);
-    tokens::create_sized(g, item.object, item.controller, &HORROR, (x, x), 1)?;
+    tokens::create_sized(g, item.object, item.controller, &tokens::BLACK_HORROR_0_0, (x, x), 1)?;
     Ok(())
 }
-
-/// The X/X black Horror creature token (CR 111.1), 0/0 as defined.
-static HORROR: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(0),
-    toughness: Some(0),
-    ..token!(Horror)
-};
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
@@ -35,4 +26,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::FLESH_CARVER
 };
 
-pub static EXTRA: &[&CardDef] = &[&HORROR];
+pub static EXTRA: &[&CardDef] = &[&tokens::BLACK_HORROR_0_0];
