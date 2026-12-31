@@ -2171,6 +2171,17 @@ pub fn create_black_green_insects<const COUNT: u32>(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// The 1/1 green Insect creature token with flying and deathtouch (CR 111.4, 702.2, 702.9). Hornet Queen and Hornet Nest make it.
+pub static INSECT_GREEN_FLYING_DEATHTOUCH: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying, Keyword::Deathtouch]),
+    text: "Flying\nDeathtouch",
+    ..token!(Insect)
+};
+
 /// The 1/1 black Insect creature token with flying (CR 111.4): black alone, not the black and green one. Xira, the Golden Sting
 /// and Eumidian Hatchery make it.
 pub static BLACK_FLYING_INSECT: CardDef = CardDef {
@@ -3688,6 +3699,16 @@ pub static ELEMENTAL_1_1_RED: CardDef = CardDef {
     ..token!(Elemental)
 };
 
+/// The 1/1 blue and red Elemental creature token (CR 111.4). Invasion of Mercadia (Kyren Flamewright) and Joyful Stormsculptor
+/// make it.
+pub static ELEMENTAL_1_1_BLUE_RED: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Blue).0 | ColorSet::of(Color::Red).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Elemental)
+};
+
 /// The 3/1 red Elemental creature token with haste (CR 111.1, 111.4). Lightning Coils and Chandra, Flamecaller make it.
 pub static ELEMENTAL_3_1_RED_HASTE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
@@ -4127,3 +4148,15 @@ pub fn create_an_elemental_sized_by_creatures_you_control(g: &mut dyn Game, item
     create(g, item.controller, &ELEMENTAL_SIZED_BY_CREATURES_YOU_CONTROL, 1)?;
     Ok(())
 }
+
+/// The 1/1 black Vampire Knight creature token with lifelink (CR 111.1, 111.4, 702.15): the text "Lifelink" is printed on it.
+/// Sorin, Grim Nemesis and Elenda and Azor make it.
+pub static VAMPIRE_KNIGHT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Lifelink]),
+    text: "Lifelink",
+    ..token!(Vampire Knight)
+};
