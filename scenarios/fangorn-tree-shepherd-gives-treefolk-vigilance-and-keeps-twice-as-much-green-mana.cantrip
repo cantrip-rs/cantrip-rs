@@ -1,0 +1,82 @@
+# Fangorn and a Rowan Treefolk attack together with Grizzly Bears: one trigger for the two Treefolk adds {G}{G}{G}{G}, not for the
+# Bears. Bot1's Treefolk have vigilance, Bot2's doesn't. The green mana stays through later steps and turns; the red from Mox Ruby
+# is lost.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Black Lotus
+Fangorn, Tree Shepherd
+Rowan Treefolk
+Grizzly Bears
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Gleemox x4
+Rowan Treefolk
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Fangorn, Tree Shepherd.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Hand.Rowan Treefolk.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Rowan Treefolk.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Rowan Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rowan Treefolk.Keywords = Vigilance
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Fangorn, Tree Shepherd > Bot2; Rowan Treefolk > Bot2; Grizzly Bears > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}{G}{G}
+? Bot1.Battlefield.Fangorn, Tree Shepherd.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}{G}{G}{G}{G}
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Mana = {G}{G}{G}{G}
