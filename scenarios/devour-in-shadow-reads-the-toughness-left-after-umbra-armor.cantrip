@@ -1,0 +1,35 @@
+# Devour in Shadow on Bot2's Savannah Lions (2/1) under Hyena Umbra (+1/+1): umbra armor destroys the Umbra instead (CR 702.89a). "You lose life equal to
+# that creature's toughness" comes after that, when the Lions have toughness 1 again, so Bot1 loses 1 life, not 2 (CR 608.2c, 608.2h).
+[Bot1 Deck]
+Devour in Shadow
+Mox Jet
+Swamp x18
+[Bot2 Deck]
+Savannah Lions
+Hyena Umbra
+Mox Pearl
+Plains x17
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hyena Umbra.Cast(Bot2.Battlefield.Savannah Lions)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Devour in Shadow.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot2.Graveyard = Hyena Umbra
+Bot2.Battlefield.Savannah Lions.Toughness = 1
