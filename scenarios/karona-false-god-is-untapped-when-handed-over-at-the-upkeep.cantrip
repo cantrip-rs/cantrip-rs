@@ -1,0 +1,78 @@
+# Karona's upkeep trigger gives it to Bot2 and untaps it (CR 701.26, 613.1b): Karona attacked tapped on T9, and at Bot2's T10 upkeep it is untapped.
+[Bot1 Deck]
+Karona, False God
+Black Lotus
+Plains
+Island
+Swamp
+Mountain
+Forest
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Karona, False God.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Karona, False God > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Avatar)
+? Bot1.Battlefield.Karona, False God.Power = 8
+? Bot1.Battlefield.Karona, False God.Toughness = 8
+[T10 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Karona, False God.Power = 5
+? Bot2.Battlefield.Karona, False God.Tapped = false
+? Bot1.Battlefield.Count = 5
+? Bot2.Battlefield.Count = 1
+[T11 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot2.Battlefield.Karona, False God.Power = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Karona, False God.Power = 5
+? Bot2.Battlefield.Count = 0
+[Expect]
+Turn = 11
+Bot1.Life = 20
+Bot2.Life = 12
+Bot1.Battlefield.Karona, False God.Power = 5
+Bot2.Battlefield.Count = 0
