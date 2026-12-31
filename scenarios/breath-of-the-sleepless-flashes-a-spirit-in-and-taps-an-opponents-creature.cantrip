@@ -1,0 +1,42 @@
+# Breath of the Sleepless ({3}{U} enchantment): "You may cast Spirit spells as though they had flash" (CR 601.3b) and "Whenever you
+# cast a creature spell during an opponent's turn, tap up to one target creature" (CR 603.2, 115.1d). Black Lotus and an Island pay
+# for Breath on turn 1. On turn 4, Bot2's turn, Bot1 casts Lantern Bearer (a Spirit, {U}) at instant speed; the trigger taps Bot2's
+# Memnite, which stays tapped through Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Island x3
+Breath of the Sleepless
+Lantern Bearer
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Breath of the Sleepless.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Lantern Bearer.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Lantern Bearer.Subtypes = Spirit
+? Stack.Count = 0
