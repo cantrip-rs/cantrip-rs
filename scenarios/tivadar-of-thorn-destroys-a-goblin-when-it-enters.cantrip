@@ -1,0 +1,43 @@
+# Tivadar of Thorn: when it enters, it destroys target Goblin. Bot2's Akki Raider (a Goblin Warrior) is the only Goblin, so the trigger takes it and it is destroyed.
+
+[Bot1 Deck]
+Tivadar of Thorn
+Plains
+Plains
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Akki Raider
+Mountain
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Akki Raider.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tivadar of Thorn.Cast
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Tivadar of Thorn.Power = 2
+Bot1.Battlefield.Tivadar of Thorn.Keywords = FirstStrike
+Bot2.Graveyard = Akki Raider
+Bot2.Battlefield.Count = 2
+Stack.Count = 0

@@ -1,0 +1,11 @@
+{
+  "name": "Tivadar of Thorn",
+  "manaCost": "{1}{W}{W}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike, protection from red\nWhen Tivadar enters, destroy target Goblin.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
