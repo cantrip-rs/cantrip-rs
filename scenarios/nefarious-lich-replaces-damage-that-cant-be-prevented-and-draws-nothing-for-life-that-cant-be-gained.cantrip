@@ -1,0 +1,63 @@
+# Skullcrack: "Players can't gain life this turn. Damage can't be prevented this turn." Nefarious Lich prevents nothing: it replaces the 3
+# damage, and Bot1 exiles its three graveyard cards. A Healing Salve that turn would gain no life (CR 119.7), so there is nothing to
+# replace and nothing is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nefarious Lich
+Mox Pearl
+Healing Salve
+Shock
+Mox Ruby
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Skullcrack
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nefarious Lich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Skullcrack.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Exile = Shock; Black Lotus; Black Lotus
+? Bot1.Library.Count = 20
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Result = InProgress
+Bot1.Life = 20
+Bot1.Library.Count = 20
+Bot1.Graveyard = Healing Salve

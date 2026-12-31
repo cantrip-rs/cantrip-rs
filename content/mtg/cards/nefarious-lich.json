@@ -1,0 +1,6 @@
+{
+  "name": "Nefarious Lich",
+  "manaCost": "{B}{B}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "If damage would be dealt to you, exile that many cards from your graveyard instead. If you can't, you lose the game.\nIf you would gain life, draw that many cards instead.\nWhen this enchantment leaves the battlefield, you lose the game."
+}
