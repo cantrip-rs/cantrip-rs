@@ -1,0 +1,8 @@
+{
+  "name": "Capashen Unicorn",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Unicorn",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}{W}, {T}, Sacrifice this creature: Destroy target artifact or enchantment."
+}
