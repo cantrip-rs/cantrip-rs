@@ -1,0 +1,11 @@
+{
+  "name": "Armory Paladin",
+  "manaCost": "{1}{R}{W}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nWhenever you cast an Aura or Equipment spell, exile the top card of your library. You may play that card until the end of your next turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
