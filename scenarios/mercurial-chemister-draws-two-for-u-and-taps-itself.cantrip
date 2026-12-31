@@ -1,0 +1,59 @@
+# Mercurial Chemister ({3}{U}{R}, 2/3): five Moxen make exactly five mana (R, U and three generic), so it is cast on turn 1.
+# On Bot1's turn 3 a Mox Sapphire pays {U} and the Chemister's {U}, {T} draws two cards. The turn 3 draw step takes Kodama's
+# Reach (the top card), so the hand holds the Bolt and the Reach from the start, and the two draws add two Islands. It taps itself.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mercurial Chemister
+Lightning Bolt
+Kodama's Reach
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mercurial Chemister.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mercurial Chemister.Activate(Ability: {U})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mercurial Chemister.Tapped = true
+Bot1.Hand = Lightning Bolt; Kodama's Reach; Island; Island
+Bot2.Battlefield.Ornithopter.Toughness = 2

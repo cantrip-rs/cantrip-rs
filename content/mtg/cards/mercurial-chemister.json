@@ -1,0 +1,8 @@
+{
+  "name": "Mercurial Chemister",
+  "manaCost": "{3}{U}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{U}, {T}: Draw two cards.\n{R}, {T}, Discard a card: This creature deals damage to target creature equal to the discarded card's mana value."
+}
