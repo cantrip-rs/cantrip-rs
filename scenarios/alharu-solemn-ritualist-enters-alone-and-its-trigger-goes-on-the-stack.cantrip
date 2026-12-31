@@ -1,0 +1,46 @@
+# Alharu, Solemn Ritualist (CR 601.2c, 115.1): "put a +1/+1 counter on each of up to two other target creatures" - "up to" allows zero,
+# so with no other creature out the trigger still goes on the stack (Stack.Count 1) and does nothing when it resolves. Turn 1 Bot1 casts
+# Alharu for five mana (Plains and four Moxen); no creature other than Alharu exists, so it has no targets to choose.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Alharu, Solemn Ritualist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alharu, Solemn Ritualist.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Alharu, Solemn Ritualist.Power = 3
+Bot1.Battlefield.Spirit Token = (absent)
