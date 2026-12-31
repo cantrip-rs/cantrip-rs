@@ -1,0 +1,64 @@
+# Moira Brown, Guide Author: "When Moira Brown enters, create a colorless Book Equipment artifact token named Wasteland Survival
+# Guide ... and equip {1}" (CR 111.1, 301.5), and "Whenever you attack, put a quest counter on target nonland permanent you
+# control" (CR 603.2, 122.1). Turn 1: Moira is cast for {1}{R}{W} from three Moxen; the Guide is made unattached and
+# equipped to Memnite with the Island (equip {1}). Turn 3: Memnite attacks and the attack trigger puts a quest counter on Moira,
+# not on the equipped creature; Bot2's Mox and Bot1's own Island, a land, can't be the target. The Guide counts quest counters among permanents you control, so Memnite gets +1/+1 for it:
+# a 1/1 becomes 2/2, and it deals two to Bot2 (20 -> 18).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Moira Brown, Guide Author
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Moira Brown, Guide Author.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Wasteland Survival Guide.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Target(Bot2.Battlefield.Mox Emerald)
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Moira Brown, Guide Author)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Wasteland Survival Guide.AttachedTo = Memnite
+Bot1.Battlefield.Moira Brown, Guide Author.Counters.Quest = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Life = 18
+Bot1.Battlefield.Wasteland Survival Guide.Types = Artifact
+Bot1.Battlefield.Wasteland Survival Guide.Subtypes = Book; Equipment
