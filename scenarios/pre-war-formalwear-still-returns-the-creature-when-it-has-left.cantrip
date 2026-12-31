@@ -1,0 +1,54 @@
+# Pre-War Formalwear destroyed by Disenchant with its enters trigger on the stack: the creature returns all the same and nothing
+# attaches to it (CR 608.2b, 701.3b).
+
+[Bot1 Deck]
+Mox Emerald
+Sol Ring
+Mox Pearl
+Collateral Damage
+Mox Ruby
+Grizzly Bears
+Pre-War Formalwear
+Island x8
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Collateral Damage.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Pre-War Formalwear.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Pre-War Formalwear)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Pre-War Formalwear; Collateral Damage
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 17
