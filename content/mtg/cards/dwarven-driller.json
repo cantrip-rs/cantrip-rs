@@ -1,0 +1,8 @@
+{
+  "name": "Dwarven Driller",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Dwarf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Destroy target land unless its controller has this creature deal 2 damage to them."
+}
