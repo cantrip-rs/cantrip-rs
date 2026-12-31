@@ -1,0 +1,39 @@
+# Omnath changed by Sleight of Mind, green to red (CR 612.2): red mana is now kept and counted, green empties.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Omnath, Locus of Mana
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Omnath, Locus of Mana.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Omnath, Locus of Mana)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Battlefield.Omnath, Locus of Mana.Power = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Omnath, Locus of Mana.Power = 2

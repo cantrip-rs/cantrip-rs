@@ -728,6 +728,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the unspent mana of its controller, and no synthetic player has any; its scenario shows +1/+1 for each, restricted mana included, as it is added and kept",
     ),
     (
+        "Omnath, Locus of Mana",
+        "its effect counts its controller's unspent green mana, and no synthetic player has any; its scenarios show +1/+1 for each, restricted mana included",
+    ),
+    (
         "Minthara, Merciless Soul",
         "its effect counts its controller's experience counters, and no synthetic player has any; its scenario shows +1/+0 for each",
     ),
