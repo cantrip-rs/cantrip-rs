@@ -1,0 +1,87 @@
+# Deekah, Fractal Theorist ({3}{U}: Target creature token can't be blocked this turn). The Fractal made by Divination on turn 5 is a 3/3
+# token. On turn 7 exactly four mana pays for Deekah's ability, which targets the Fractal, and Bot2's Grizzly Bears may not block it (refused, CR 509.1b), so 3 damage goes
+# through and Bot2 is at 17. On turn 5, after Divination resolves, only three mana is untapped, so the {3}{U} ability is refused. Deekah attacks too, and Grizzly Bears blocks it (the control: a blockable attacker can be blocked). Targeting Deekah itself, which is not a token, is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Deekah, Fractal Theorist
+Divination
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Island
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Deekah, Fractal Theorist.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Deekah, Fractal Theorist.Activate(Bot1.Battlefield.Fractal Token; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Battlefield.Deekah, Fractal Theorist.Activate(Bot1.Battlefield.Deekah, Fractal Theorist)
+Bot1.Battlefield.Deekah, Fractal Theorist.Activate(Bot1.Battlefield.Fractal Token)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Fractal Token > Bot2; Deekah, Fractal Theorist > Bot2)
+! Bot2.Block(Grizzly Bears > Fractal Token)
+Bot2.Block(Grizzly Bears > Deekah, Fractal Theorist)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Battlefield.Fractal Token.Tapped = true
