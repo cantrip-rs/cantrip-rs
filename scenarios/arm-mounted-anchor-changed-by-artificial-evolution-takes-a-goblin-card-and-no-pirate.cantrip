@@ -1,0 +1,57 @@
+# "Pirate" is a creature type word of Arm-Mounted Anchor's text (CR 612.2). Changed to Goblin, the one card that saves Bot1 a second discard is
+# the Goblin Piker it drew; Cloud Pirates is refused for it.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Arm-Mounted Anchor
+Grizzly Bears
+Forest
+Forest
+Forest
+Artificial Evolution
+Cloud Pirates
+Goblin Piker
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arm-Mounted Anchor.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Arm-Mounted Anchor.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Arm-Mounted Anchor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pirate)
+Bot1.Modes(Goblin)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard a Goblin card)
+! Bot1.Choose(Cloud Pirates)
+Bot1.Choose(Goblin Piker)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Goblin Piker; Artificial Evolution
+Bot1.Hand = Cloud Pirates; Forest
