@@ -1,0 +1,44 @@
+# Stern Lesson {2}{U} instant: "Draw two cards, then discard a card. Create a tapped Powerstone token." Bot1 casts it on its turn 3
+# paid by a Black Lotus (UUU). Turn 3's draw is Mountain; Stern Lesson draws Forest and Swamp, and Bot1 discards Swamp. The Powerstone
+# is tapped.
+
+[Bot1 Deck]
+Stern Lesson
+Black Lotus
+Island
+Island
+Island
+Island
+Grizzly Bears
+Mountain
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Stern Lesson.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Island; Island; Powerstone Token
+Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot1.Hand = Island; Island; Grizzly Bears; Mountain; Forest
+Bot1.Graveyard = Stern Lesson; Swamp; Black Lotus
+? Stack.Count = 0
