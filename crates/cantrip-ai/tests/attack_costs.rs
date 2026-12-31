@@ -4,7 +4,8 @@
 //! declaration taken back (CR 508.1h-j, `turn.rs`) and is asked again - the same answer forever.
 
 use cantrip_ai::eval::{Evaluator, FeatureBatch, Outputs};
-use cantrip_ai::net::{self, Choice};
+use cantrip_ai::cancel::board_hash;
+use cantrip_ai::net::{self, Choice, Payment};
 use cantrip_ai::record::table;
 use cantrip_ai::{EvalError, Knowledge};
 use cantrip_engine::*;
@@ -352,4 +353,78 @@ fn a_cost_to_attack_whose_x_the_text_defines_is_asked_as_what_it_comes_to() {
     let request = game.pending().cloned().expect("the payment");
     let RequestKind::PayCosts { total, remaining, .. } = &request.kind else { panic!("not the payment: {request:?}") };
     assert_eq!((*total, *remaining), (one, one), "{{1}}, no {{X}} left on it");
+}
+
+/// Bot1 can pay Ghostly Prison's {2} for its Memnite and gives the payment up each time it is asked.
+const GIVEN_UP: &str = "\
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Island x16
+
+[Bot2 Deck]
+Plains
+Ghostly Prison
+Mox Pearl
+Mox Jet
+Plains x14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ghostly Prison.Cast
+[T3 Bot1.Main1]
+[Handover Bot1.Attack]
+
+[Expect]
+Turn = 3
+Step = Attackers
+";
+
+/// A declaration whose payment the seat gave up is taken back and asked again (CR 508.1j, 734.1), and the seat then declares
+/// only attacks that cost nothing (`AttackRules::taken_back`): it would otherwise give up the same one forever.
+#[test]
+fn a_seat_that_gives_up_paying_to_attack_does_not_declare_the_same_attack_again() {
+    let script = GameScript::parse(GIVEN_UP, "attack-cost-given-up").expect("the script parses");
+    let result = cantrip_script::run(&script).unwrap_or_else(|f| panic!("{}\n{}", f.message, f.report));
+    assert!(result.handed_over, "handed over at the declaration of attackers");
+    let mut game = result.game;
+    let mut seats = [Payment::default(), Payment::default()];
+    let (mut attacked, mut given_up) = (Vec::new(), 0);
+    for _ in 0..200 {
+        if game.state.turn.number > 3 {
+            break;
+        }
+        let request = game.pending().cloned().expect("a request");
+        let seat = &mut seats[request.player.index()];
+        let board = board_hash(&game.state);
+        // The payment of the attack just declared: every one is given up.
+        if attacked.len() > given_up && game.answer(request.id, request.player, Answer::Cancel).is_ok() {
+            seat.played(&game, board, &request, &Answer::Cancel);
+            game.run();
+            given_up += 1;
+            continue;
+        }
+        let knowledge = Knowledge::of(&game, request.player);
+        let decision = seat.answer_by(&game, &request, &knowledge, InfoMode::Full, table(), &Eager, Choice::Best, None).expect("an answer");
+        if let Answer::Attack(attacks) = &decision.answer
+            && !attacks.is_empty()
+        {
+            attacked.push(attacks.len());
+        }
+        seat.played(&game, board, &request, &decision.answer);
+        game.answer(request.id, request.player, decision.answer).expect("the answer is taken");
+        game.run();
+    }
+    assert!(game.state.turn.number > 3, "Bot1's turn never ended: attacked {attacked:?}, gave up {given_up}");
+    assert_eq!((attacked, given_up), (vec![1], 1));
 }

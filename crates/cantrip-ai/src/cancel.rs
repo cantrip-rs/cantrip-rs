@@ -143,6 +143,42 @@ fn cancels(answer: &Answer) -> bool {
     }
 }
 
+/// `request` without the attacks or blocks that cost something, where it asks again for a declaration taken back because its
+/// costs were not paid (`AttackRules::taken_back`, `BlockRequirements::taken_back`): a seat that answers alike each time
+/// would declare the same creatures, give up the same payment and be asked again forever. A cost is never a requirement
+/// (CR 508.1d, 509.1c), so a declaration that pays nothing is always legal. `None` for any other request.
+fn without_costs(request: &Request) -> Option<Request> {
+    match &request.kind {
+        RequestKind::DeclareAttackers { requirements, costs, .. } if requirements.taken_back => {
+            let priced = costs
+                .iter()
+                .map(|c| (c.attacker, c.target))
+                .chain(requirements.sacrifices.iter().map(|s| (s.attacker, s.target)))
+                .chain(requirements.life.iter().map(|l| (l.0, l.1)));
+            let mut barred = requirements.barred.clone();
+            for attack in priced {
+                if !barred.contains(&attack) {
+                    barred.push(attack);
+                }
+            }
+            let mut free = request.clone();
+            if let RequestKind::DeclareAttackers { requirements, .. } = &mut free.kind {
+                requirements.barred = barred;
+            }
+            Some(free)
+        }
+        RequestKind::DeclareBlockers { requirements, .. } if requirements.taken_back => {
+            let mut free = request.clone();
+            if let RequestKind::DeclareBlockers { allowed, requirements, .. } = &mut free.kind {
+                let priced = |&(blocker, attacker): &(ObjectId, ObjectId)| requirements.costs.iter().any(|c| c.blocker == blocker && c.attacker == attacker);
+                allowed.retain(|block| !priced(block));
+            }
+            Some(free)
+        }
+        _ => None,
+    }
+}
+
 /// A seat's cancelled actions and what it is in the middle of (docs/ai-player-plan.md, "Answers"). The network keeps
 /// one around each answer (`crate::net::Payment`); the search keeps one per line and per seat (`crate::search`).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -194,7 +230,7 @@ impl CancelGuard {
     /// rollovers that make the guard current for this request.
     pub fn filtered(&mut self, game: &Game, request: &Request) -> Request {
         if self.is_empty() {
-            return request.clone();
+            return without_costs(request).unwrap_or_else(|| request.clone());
         }
         // The board is hashed only where a board the guard holds could be this one: `filtered_on` compares it with the
         // boards cancelled on, and at a priority with the board the pending action began on, and a board of another
@@ -249,6 +285,9 @@ impl CancelGuard {
 
     /// `request` with the actions cancelled on `board` filtered out, without changing the guard.
     pub(crate) fn filtered_at(&self, game: &Game, request: &Request, board: u64) -> Request {
+        if let Some(free) = without_costs(request) {
+            return free;
+        }
         let board_names: &[&str] = self
             .cancelled
             .iter()
