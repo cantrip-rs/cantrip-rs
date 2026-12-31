@@ -1,0 +1,77 @@
+# Geth's Summons with Bot2 at exactly three poison counters, one from Ichor Rats and two from its infect damage (CR 702.90b): a creature card in
+# Bot2's graveyard may be chosen (CR 601.2c), Divination may not. Bot1's Grizzly Bears and Bot2's Vampire Nighthawk enter under Bot1's
+# control (CR 110.2a).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Thought Scour
+Black Lotus
+Ichor Rats
+Black Lotus
+Swamp
+Mox Jet
+Grizzly Bears
+Swamp
+Geth's Summons
+Swamp x20
+
+[Bot2 Deck]
+Island x7
+Vampire Nighthawk
+Divination
+Island x20
+
+[Bot3 Deck]
+Island x7
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot3)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Poison = 1
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Ichor Rats > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Poison = 3
+? Bot3.Poison = 1
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Geth's Summons.Cast
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot2.Graveyard.Divination)
+Bot1.Target(Bot2.Graveyard.Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Vampire Nighthawk.Tapped = false

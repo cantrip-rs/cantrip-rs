@@ -1,0 +1,93 @@
+# Geth's Summons, three players: "For each opponent who has three or more poison counters as you cast this spell" (CR 601.2c). Two Ichor Rats
+# gave every player two poison counters, and the first one's infect damage (CR 702.90b) gave Bot3 two more. Bot2, one short of three, is
+# passed over: its Vampire Nighthawk, which would be asked for first, is no target. Bot3's Hill Giant is. Bot1's own Soul Warden
+# returns first, so it sees the Hill Giant enter and Bot1 gains 1 life (CR 608.2c).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Thought Scour
+Black Lotus
+Ichor Rats
+Black Lotus
+Swamp
+Mox Jet
+Soul Warden
+Swamp
+Geth's Summons
+Ichor Rats
+Swamp x20
+
+[Bot2 Deck]
+Island x7
+Vampire Nighthawk
+Island x20
+
+[Bot3 Deck]
+Island x7
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot3)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Ichor Rats > Bot3)
+[T4 Bot1.Main2]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Poison = 2
+? Bot3.Poison = 4
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Geth's Summons.Cast
+Bot1.Target(Bot1.Graveyard.Soul Warden)
+! Bot1.Target(Bot2.Graveyard.Vampire Nighthawk)
+Bot1.Target(Bot3.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Soul Warden.Tapped = false
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Life = 21
+Bot1.Battlefield.Vampire Nighthawk = (absent)
