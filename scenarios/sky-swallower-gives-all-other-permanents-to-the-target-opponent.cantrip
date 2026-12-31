@@ -1,0 +1,50 @@
+# Sky Swallower: when it enters, target opponent gains control of all other permanents its controller controls (CR 611.2a, indefinitely).
+# Bot1 plays five Islands and casts the 8/8 with them on turn 9; the five Islands go to Bot2, and the Swallower itself stays with Bot1.
+# Bot2's own Mox Ruby is not one of Bot1's permanents, so Bot2 keeps it.
+
+[Bot1 Deck]
+Sky Swallower
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Sky Swallower.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Sky Swallower
+Bot1.Battlefield.Sky Swallower.Keywords = Flying
+Bot2.Battlefield = Mox Ruby; Island; Island; Island; Island; Island
