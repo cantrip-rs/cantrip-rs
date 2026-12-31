@@ -1,0 +1,39 @@
+# Sunset Revelry: Bot2 casts Phyrexian Walker (0/3) on turn 2, so an opponent controls more creatures than Bot1 (none): Bot1 creates
+# two 1/1 white Humans. Life is level (20 each), so no life. Bot2 holds 7 cards against Bot1's 5 as it resolves, so Bot1 draws one.
+# (Library: 10 - the turn-3 draw - the Revelry draw - the turn-5 draw = 7; hand 7 after the turn-5 draw.)
+
+[Bot1 Deck]
+Plains
+Sunset Revelry
+Island x5
+Island x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Sunset Revelry.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 7
+Bot2.Battlefield = Phyrexian Walker
+Bot1.Battlefield = Plains; Island; Human Token; Human Token
