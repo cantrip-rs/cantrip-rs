@@ -1,0 +1,12 @@
+{
+  "name": "Llanowar Greenwidow",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Spider",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Reach, trample\nDomain — {7}{G}: Return this card from your graveyard to the battlefield tapped. It gains \"If this permanent would leave the battlefield, exile it instead of putting it anywhere else.\" This ability costs {1} less to activate for each basic land type among lands you control.",
+  "keywords": [
+    "Reach",
+    "Trample"
+  ]
+}
