@@ -1,0 +1,43 @@
+# Spectral Procession ({2/W}{2/W}{2/W}): "Create three 1/1 white Spirit creature tokens with flying" (CR 111.1, 111.4). Paid with
+# three Plains (one {W} for each hybrid symbol, CR 107.4f) on turn 5; six permanents at the end.
+
+[Bot1 Deck]
+Spectral Procession
+Plains x6
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{W}{W}
+Bot1.Hand.Spectral Procession.Cast(Spend: W, W, W)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Spectral Procession = (absent)
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#1.Toughness = 1
+Bot1.Battlefield.Spirit Token#1.Colors = White
+Bot1.Battlefield.Spirit Token#1.Token = true
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+Bot1.Battlefield.Spirit Token#3.Keywords = Flying
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Spirit Token = (absent)
