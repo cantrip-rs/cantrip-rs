@@ -1,0 +1,70 @@
+# Devout Chaplain (2/2, Human Cleric) with Anointed Chorister and Elite Vanguard, both Humans, untapped on turn 7. The ability taps the Chaplain
+# itself ({T}) and the two Humans, then exiles Bot2's Aegis of Honor, an enchantment (CR 118.3, 115.1, 608.2c). A Plains is refused as the
+# target, since it is neither an artifact nor an enchantment.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Anointed Chorister
+Elite Vanguard
+Devout Chaplain
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Aegis of Honor
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Anointed Chorister.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Aegis of Honor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Devout Chaplain.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Devout Chaplain.Activate(Bot2.Battlefield.Plains)
+Bot1.Battlefield.Devout Chaplain.Activate(Bot2.Battlefield.Aegis of Honor)
+Bot1.Choose(Anointed Chorister; Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Aegis of Honor
+Exile.Count = 1
+Bot1.Battlefield.Devout Chaplain.Tapped = true
+Bot1.Battlefield.Anointed Chorister.Tapped = true
+Bot1.Battlefield.Elite Vanguard.Tapped = true
+Stack.Count = 0
