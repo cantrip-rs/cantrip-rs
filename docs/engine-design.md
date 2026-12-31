@@ -2895,7 +2895,7 @@ scenario's `[Auto Mana]`) and by an action the seat takes with priority that say
 client's setting with each action), written in that action's run, so that the game-log tree, every replay of the run and a
 take-back carry it as they carry the action; it then holds for every payment of the seat's until another action says
 otherwise, a cost to attack or block and a cast an effect makes included. A window is asked only where a mana ability can
-be activated in it, one that works from the hand included (Simian Spirit Guide's), and closes by itself where none can;
+be activated in it, one that works from the hand or the graveyard included (Simian Spirit Guide's), and closes by itself where none can;
 the owner ruled on 2026-12-06 that asking only when a mana ability is available, hand included, is not treated as a leak
 of the hand. An "unless pays" payment (`RequestKind::UnlessPays`) offers its mana abilities beside `PayCost`, the
 payer paying when they are done.
@@ -4299,9 +4299,12 @@ the other's mana: where the helper's could take a permanent, the caster's cost i
 pay is judged as the caster may be told it (CR 400.2): a face-down permanent of theirs that a mana ability could take leaves it
 unknown, whatever its card is.
 
-The mana abilities of the cards in a player's hand (Elvish Spirit Guide) are sources as permanents are (`hand_sources`), each
-used once, and not for that card itself being cast, which has left the hand (CR 601.2a). Another player's are told to nobody
-(CR 400.2): where one could pay with assist, each card of their hand counts as a mana, whatever it is (`assist_could_pay`).
+The mana abilities of the cards in a player's hand (Elvish Spirit Guide) and graveyard (Jack-o'-Lantern) are sources as permanents
+are (`card_sources`, over `card_mana_abilities`, which the menu of mana abilities reads too), each used once, and not for that card
+itself being cast, which has left its zone (CR 601.2a). Those of another player's hand are told to nobody (CR 400.2): where one
+could pay with assist, each card of their hand counts as a mana, whatever it is (`assist_could_pay`); a graveyard is public. No
+seat pays with one by itself: the engine's automatic payment spends the pool alone, and the AI player's (`cantrip_ai::pay`) leaves a
+card in a graveyard out of the sources it picks from.
 
 A mana ability whose whole cost is one permanent taken (`Repeat::Take`: sacrificed to Ashnod's Altar, exiled for Food Chain) is
 activated once for each there is. Each permanent is one source with its own uses and those of the abilities that could take it, each

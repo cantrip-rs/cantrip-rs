@@ -126,6 +126,8 @@ mod library_visibility_tests;
 mod mana_under_way_tests;
 #[cfg(test)]
 mod covered_window_tests;
+#[cfg(test)]
+mod graveyard_mana_tests;
 mod hand_visibility;
 #[cfg(test)]
 mod hand_visibility_tests;
