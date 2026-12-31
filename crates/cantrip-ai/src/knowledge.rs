@@ -235,7 +235,7 @@ impl Knowledge {
     }
 
     /// The seat was shown this card: it knows it where it is hidden, and has seen it.
-    fn learn(&mut self, game: &Game, id: ObjectId) {
+    pub(crate) fn learn(&mut self, game: &Game, id: ObjectId) {
         let zone = game.state.zone_as_it_ended(id);
         if !self.looks_into(zone) && zone.kind().is_hidden() {
             self.known.insert(id, zone.is(ZoneKind::Library));

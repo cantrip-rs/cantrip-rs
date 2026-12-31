@@ -67,6 +67,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-71](#ki-71-the-tactical-bots-combat-planning-ignores-bands) | The tactical bot's combat planning ignores bands | Pri-3 | Open |
 | [KI-78](#ki-78-the-tactical-bot-attacks-a-player-whom-protection-keeps-from-being-dealt-damage) | The tactical bot attacks a player whom protection keeps from being dealt damage | Pri-3 | Open |
 | [KI-117](#ki-117-a-searchs-world-keeps-what-the-real-game-did-with-hidden-cards-it-cannot-resample) | A search's world keeps what the real game did with hidden cards it cannot resample | Pri-3 | Open |
+| [KI-766](#ki-766-the-ai-player-can-activate-a-free-ability-forever-where-each-activation-leaves-something-behind) | The AI player can activate a free ability forever where each activation leaves something behind | Pri-3 | Open |
 | [KI-118](#ki-118-a-fix-agents-report-can-be-empty-or-claim-work-its-commit-does-not-hold) | A fix agent's report can be empty or claim work its commit does not hold | Pri-3 | Open |
 | [KI-119](#ki-119-a-triggered-abilitys-text-in-a-card-file-is-not-always-its-oracle-text) | A triggered ability's text in a card file is not always its Oracle text | Pri-2 | Open |
 | [KI-121](#ki-121-the-host-never-marks-a-kicker-x-as-variable) | The host never marks a kicker {X} as variable | Pri-2 | Open |
@@ -1092,6 +1093,25 @@ in the world, and a seat's search could read them:
 
 **Scenarios.** none: these are properties of a search's world, checked by `crates/cantrip-ai/tests/redaction.rs`.
 
+
+### KI-766: The AI player can activate a free ability forever where each activation leaves something behind
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-3 | Open | harness | 2027-01-02, review of pull request 5280 |
+
+**Notes.** The engine leaves such a loop to its player (RX-4 in `docs/rules-exceptions.md`), and a person just stops. The AI
+seat is no longer offered an ability it has activated twice in one position in a turn (`cancel::Repeats`), which ends a free
+equip moved back and forth. That does not end a loop that adds something the position counts, though it is worth nothing:
+- an effect for each activation: Wandering Fumarole's "{0}: Switch this creature's power and toughness until end of turn",
+  Mist Dragon's "{0}: This creature gains flying";
+- an ability activated in response to itself: the stack grows each time.
+
+The network answers each position on its own, so a seat that likes the activation makes it until its clock runs out. Leaving
+the effects out of the position is no fix: an ability that prevents the next 1 damage gains only such an effect. A fix judges
+what the effects come to (the characteristics of the permanents, and the effects that are not in them).
+
+**Scenarios.** none yet: a scenario plays no AI seat. Wandering Fumarole and Mist Dragon could reach it.
 
 ### KI-118: A fix agent's report can be empty or claim work its commit does not hold
 
