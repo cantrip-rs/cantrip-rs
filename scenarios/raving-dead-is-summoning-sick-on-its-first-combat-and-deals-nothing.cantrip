@@ -1,0 +1,29 @@
+# Raving Dead cast on turn 1 has summoning sickness: its beginning-of-combat choice of an opponent does not make it attack that
+# turn, so no combat damage is dealt and Bot2 keeps its life total into its own turn.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Raving Dead
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Raving Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 20
+[Expect]
+Turn = 2
+Bot2.Life = 20
+Bot1.Battlefield.Raving Dead.Power = 2
