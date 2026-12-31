@@ -1,0 +1,37 @@
+# Silverquill Apprentice: the opponent's Opt does not trigger it, so it stays 2/2.
+[Bot1 Deck]
+Silverquill Apprentice
+Opt
+Plains
+Swamp
+Island x3
+Island x20
+[Bot2 Deck]
+Opt
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Silverquill Apprentice.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Opt.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island |)
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Silverquill Apprentice.Power = 2
+Bot1.Battlefield.Silverquill Apprentice.Toughness = 2
