@@ -862,6 +862,29 @@ pub fn copy_that_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
+/// "Copy that spell and you may choose new targets for the copy. If the copy is a permanent spell, it gains haste and
+/// \"[`gained`]\"" (CR 707.10, 707.10c): the copy gains both by an effect, which goes on applying to the token it becomes
+/// (CR 400.7a, 611.2a); neither is part of its copiable values, so a copy of the token has neither. Mizzix, Replica Rider and
+/// Nalfeshnee print it.
+pub fn copy_spell_whose_permanent_copy_gains_haste_and(
+    g: &mut dyn Game,
+    source: ObjectId,
+    spell: ObjectId,
+    copier: PlayerId,
+    gained: AbilityRef,
+) -> Result<(), Suspend> {
+    let copies = g.copy_spell_times(spell, copier, true, 1)?;
+    g.one_instruction(&mut |g| {
+        for &copy in &copies {
+            if crate::targets::is_permanent_card(&g.chars(copy)) {
+                effects::gain_haste(g, source, copy);
+                g.add_effect(source, copy, EffectKind::AddAbility(gained), Duration::Indefinite);
+            }
+        }
+        Ok(())
+    })
+}
+
 /// What `each_may_copy_the_spell` asks each player.
 const COPY_THAT_SPELL: Question =
     Question::new("CopySpell", "copy that spell?", "You may choose new targets for the copy you control", "Copy it", "Don't copy");
