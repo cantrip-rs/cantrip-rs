@@ -1,0 +1,11 @@
+{
+  "name": "Rogue Skycaptain",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Rogue Mercenary",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your upkeep, put a wage counter on this creature. You may pay {2} for each wage counter on it. If you don't, remove all wage counters from this creature and an opponent gains control of it.",
+  "keywords": [
+    "Flying"
+  ]
+}
