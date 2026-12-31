@@ -1,0 +1,21 @@
+{
+  "name": "Geier Reach Bandit",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Rogue Werewolf",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Haste\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "keywords": [
+    "Haste"
+  ],
+  "backFace": {
+    "name": "Vildin-Pack Alpha",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 4,
+    "toughness": 3,
+    "oracleText": "Whenever a Werewolf you control enters, you may transform it.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+  }
+}
