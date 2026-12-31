@@ -5361,6 +5361,48 @@ pub fn you_discard(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
 
 pub const YOU_DISCARD: Trigger = when_asked(EventMask::DISCARDED, you_discard);
 
+/// "[Subtype]s you control deal damage to your opponents" (CR 120.3, 109.2): the opponent of `you` damaged by a permanent of `you` that
+/// had the subtype as it dealt it, combat or not. A spell or a card in another zone is no "[subtype] you control", and damage to a
+/// permanent is not dealt to a player. The type is read through the words of the source's text (CR 612.2).
+fn opponent_damaged_by_your<const SUBTYPE: u16>(q: &dyn Query, source: ObjectId, you: PlayerId, dealt: &cantrip_api::history::DamageDealt) -> Option<PlayerId> {
+    match dealt.target {
+        Target::Player(p)
+            if dealt.amount > 0
+                && p != you
+                && dealt.controller == you
+                && q.obj(dealt.source).zone.is(ZoneKind::Battlefield)
+                && dealt.chars(q).has_subtype(crate::lands::word(q, source, SUBTYPE)) =>
+        {
+            Some(p)
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever one or more [subtype]s you control deal damage to your opponents" (CR 603.2c). The game records each one's damage to each
+/// player as an event of its own; with `Ability::sums_per_subject` this is one trigger for all dealt at once, counting them in `data[0]`,
+/// with `data[1]` the place in the history where they begin (the events are recorded after the triggers are found).
+/// `opponents_dealt_that_damage` reads both as the ability resolves. Malcolm, Keen-Eyed Navigator and Breeches, Brazen Plunderer
+/// (Pirates) print it.
+pub fn subtype_you_control_deal_damage_to_opponents<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    opponent_damaged_by_your::<SUBTYPE>(q, me.source, me.controller, &cantrip_api::history::DamageDealt::of(event)?)?;
+    Some(Fired { subject: Target::None, data: [1, q.history().head()] })
+}
+
+/// "Each opponent dealt damage", "each of those opponents" of `subtype_you_control_deal_damage_to_opponents`: each opponent once, however
+/// many of the permanents hit that player, and only the damage that triggered the ability, not what has been dealt since.
+pub fn opponents_dealt_that_damage<const SUBTYPE: u16>(q: &dyn Query, item: &StackItem) -> Vec<PlayerId> {
+    let [hits, first] = item.data;
+    let mut damaged: Vec<PlayerId> = Vec::new();
+    let dealt = q.history().all().iter().skip(first as usize).filter_map(|r| cantrip_api::history::DamageDealt::of(&r.event));
+    for p in dealt.filter_map(|d| opponent_damaged_by_your::<SUBTYPE>(q, item.object, item.controller, &d)).take(hits as usize) {
+        if !damaged.contains(&p) {
+            damaged.push(p);
+        }
+    }
+    damaged
+}
+
 /// "Whenever an opponent discards a card" (CR 701.9a, 603.2): each card of a discard is its own event, so the ability triggers once
 /// for each card an opponent of its controller discards, cleanup-step discards too. The opponent who discarded is what it is about
 /// ("that player", "they"), not the card. Liliana's Caress, Quest for the Nihil Stone and Entropic Battlecruiser print it.
