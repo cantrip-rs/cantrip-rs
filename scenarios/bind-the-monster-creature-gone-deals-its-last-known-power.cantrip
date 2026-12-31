@@ -1,0 +1,46 @@
+# With the trigger on the stack, Bot2 pumps Grizzly Bears to 5 power and then destroys it: the Bears and the Aura are gone,
+# and the damage is still 5, its power as it last existed.
+
+[Bot1 Deck]
+Mox Sapphire
+Bind the Monster
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Giant Growth
+Doom Blade
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bind the Monster.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Bind the Monster

@@ -1,0 +1,47 @@
+# CR 118.9, 302.6: without a Plains the alternative way is not offered. With one, Bot1 taps the Savannah Lions that just
+# came in (summoning sickness does not stop a tap that is no {T} ability) instead of paying {3}{W}, and every creature Bot1
+# controls gets +1/+1 until end of turn, Bot2's none.
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Ramosian Rally
+Plains
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ramosian Rally.Cast(Ability: Tap an untapped creature)
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Rally.Cast(Ability: Tap an untapped creature; Tap: Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Tapped = true
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Plains.Tapped = false
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Graveyard = Ramosian Rally

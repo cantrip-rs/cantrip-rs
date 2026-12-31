@@ -1,0 +1,6 @@
+{
+  "name": "Run Afoul",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Target opponent sacrifices a creature of their choice with flying."
+}

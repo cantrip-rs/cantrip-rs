@@ -1,0 +1,38 @@
+# Sand Scout's "if" is asked again as the ability resolves (CR 603.4): Bot2 has one land and Bot1 none as it enters, so it
+# triggers, and in response Bot2's Strip Mine is sacrificed. Nobody has more lands then: Bot1 neither searches nor shuffles.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Sand Scout
+Desert x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sand Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Target: Bot2.Battlefield.Strip Mine; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Shuffles = 0
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Sand Scout

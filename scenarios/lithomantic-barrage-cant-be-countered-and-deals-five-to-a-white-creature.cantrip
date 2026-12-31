@@ -1,0 +1,40 @@
+# Lithomantic Barrage on Serra Angel: Counterspell targets it but can't counter it, and the white Angel takes 5.
+
+[Bot1 Deck]
+Mox Ruby
+Lithomantic Barrage
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Serra Angel
+Counterspell
+Mox Sapphire
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lithomantic Barrage.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Lithomantic Barrage)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Serra Angel = (absent)
+Bot2.Graveyard = Serra Angel; Counterspell; Black Lotus; Black Lotus

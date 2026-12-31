@@ -1,0 +1,62 @@
+# Archon of Absolution (CR 508.1d, 508.1h, 702.16): Bot2's two attackers, one on Bot1 and one on Jace, cost {1} each; its
+# white Swords to Plowshares can't target the Archon.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Archon of Absolution
+Mox Sapphire
+Mox Sapphire
+Jace Beleren
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Swords to Plowshares
+Plains
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archon of Absolution.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+! Bot2.Hand.Swords to Plowshares.Cast(Archon of Absolution)
+Bot2.Attack(Grizzly Bears > Bot1; Llanowar Elves > Jace Beleren)
+? Combat.AttackCost = {2}
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Plains.Activate
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2
+Bot1.Battlefield.Archon of Absolution.Keywords = Flying
+Bot2.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Plains.Tapped = true

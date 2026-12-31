@@ -1,0 +1,29 @@
+# Stronghold Gambit: both players choose Grizzly Bears, tied for the lowest mana value: each owner puts their own onto the
+# battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Stronghold Gambit
+Grizzly Bears
+Island x16
+
+[Bot2 Deck]
+Grizzly Bears
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stronghold Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot2.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Jet; Mox Ruby
+Bot2.Battlefield = Grizzly Bears
+Stack.Count = 0

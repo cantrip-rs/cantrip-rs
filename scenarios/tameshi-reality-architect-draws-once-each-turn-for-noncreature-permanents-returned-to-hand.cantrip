@@ -1,0 +1,84 @@
+# Tameshi: Bot2's Mox returned by Boomerang draws Bot1 a card; a creature returned (Unsummon) draws nothing; a second noncreature
+# permanent the same turn draws nothing (once each turn). A card returned from a graveyard (Regrowth on the used Black Lotus) is no
+# permanent returned (ruling 2022-02-18). On a later turn Hurkyl's Recall returns Bot1's four Moxen at once: one card. Four turn
+# draws and two triggers leave eighteen cards in Bot1's library.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Black Lotus
+Tameshi, Reality Architect
+Unsummon
+Boomerang
+Boomerang
+Mox Emerald
+Regrowth
+Hurkyl's Recall
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Tameshi, Reality Architect.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Stack = Tameshi, Reality Architect
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Boomerang.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Regrowth.Cast(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Hurkyl's Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack = Tameshi, Reality Architect
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Tameshi, Reality Architect
+Bot1.Library.Count = 18

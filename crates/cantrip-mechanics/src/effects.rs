@@ -7917,16 +7917,45 @@ pub fn loses_all_abilities_and_becomes_a_creature_for_good(
     toughness: i32,
 ) {
     let Some(target) = crate::targets::object(g, item, slot) else { return };
+    loses_all_abilities_and_becomes_a_creature(g, item, target, color, kind, power, toughness, Duration::Indefinite);
+}
+
+/// `loses_all_abilities_and_becomes_a_creature_for_good` until end of turn (CR 514.2), for the target in `slot`: "Until end of
+/// turn, target nonland permanent loses all abilities and becomes your choice of a blue Frog creature ... or a blue Octopus
+/// creature ..." (Mercurial Transformation, which chooses as it resolves).
+pub fn loses_all_abilities_and_becomes_a_creature_until_end_of_turn(
+    g: &mut dyn Game,
+    item: &StackItem,
+    slot: usize,
+    color: Color,
+    kind: Subtype,
+    power: i32,
+    toughness: i32,
+) {
+    let Some(target) = crate::targets::object(g, item, slot) else { return };
+    loses_all_abilities_and_becomes_a_creature(g, item, target, color, kind, power, toughness, Duration::EndOfTurn);
+}
+
+fn loses_all_abilities_and_becomes_a_creature(
+    g: &mut dyn Game,
+    item: &StackItem,
+    target: ObjectId,
+    color: Color,
+    kind: Subtype,
+    power: i32,
+    toughness: i32,
+    duration: Duration,
+) {
     let source = item.object;
     let words = g.words(source);
     // One instruction (CR 608.2c): the state triggers see it all done.
     instruction(g, |g| {
-        g.add_effect(source, target, EffectKind::LoseAllAbilities, Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])), Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::LoseAllCreatureTypes, Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::AddSubtype(words.subtype(kind)), Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::SetColors(words.colors(ColorSet::of(color))), Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::SetPt(power, toughness), Duration::Indefinite);
+        g.add_effect(source, target, EffectKind::LoseAllAbilities, duration);
+        g.add_effect(source, target, EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])), duration);
+        g.add_effect(source, target, EffectKind::LoseAllCreatureTypes, duration);
+        g.add_effect(source, target, EffectKind::AddSubtype(words.subtype(kind)), duration);
+        g.add_effect(source, target, EffectKind::SetColors(words.colors(ColorSet::of(color))), duration);
+        g.add_effect(source, target, EffectKind::SetPt(power, toughness), duration);
     });
 }
 
@@ -8156,12 +8185,13 @@ pub fn may_put_a_plus_one_counter_on_target(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
-/// "Destroy each nonland permanent with mana value equal to the number of charge counters on this [permanent]" (CR 608.2h,
+/// "Destroy each nonland permanent with mana value equal to the number of [kind] counters on this [permanent]" (CR 608.2h,
 /// 701.8a, 202.3): the counters are those the source has, or had as it last existed when it was sacrificed as a cost; every
 /// nonland permanent with that mana value (a token that copies nothing has 0, CR 202.3b) is destroyed together, and a land is
-/// none even if it is a creature. Engineered Explosives and Blast Zone print it.
-pub fn destroy_each_nonland_permanent_with_mana_value_of_charge_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let counters = g.obj(item.object).counters(CounterKind::Charge).max(0) as u32;
+/// none even if it is a creature. `KIND` is the counter's place in `CounterKind::ALL`. Engineered Explosives and Blast Zone
+/// (charge) and The Filigree Sylex (oil) print it.
+pub fn destroy_each_nonland_permanent_with_mana_value_of_counters<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::ALL[KIND]).max(0) as u32;
     let doomed: Vec<ObjectId> = g
         .state()
         .battlefield()
@@ -8320,6 +8350,21 @@ pub fn exile_first_target_and_may_cast_it_this_turn(g: &mut dyn Game, item: &Sta
     g.end_sentence();
     g.allow_play(exiled, item.controller, PlayGrant { expiry: Expiry::EndOfTurn, any_type: true, exile_instead: ExileInstead::Spell, ..PlayGrant::CAST });
     Ok(())
+}
+
+/// "Exile [those objects]. For as long as that card remains exiled, its owner may [cast or play] it" (CR 406.2, 400.7, 601.3): they
+/// leave together, and each card that reached exile gives `grant` to that card's own owner, whoever controlled it. A merged permanent
+/// is every card it became (CR 731.3c); a token is no card (CR 111.7), and a card sent elsewhere instead is not exiled. Release to
+/// the Wind, Aerial Extortionist, Extraordinary Journey, Suspend Aggression and Elite Spellbinder print it, each on its own terms.
+pub fn exile_and_owners_may_play(g: &mut dyn Game, objects: &[ObjectId], grant: PlayGrant) {
+    let exiled = g.exile_all(objects);
+    g.end_sentence();
+    for card in exiled {
+        let (owner, in_exile) = (g.obj(card).owner, g.obj(card).zone.is(ZoneKind::Exile));
+        if in_exile && !g.obj(card).token {
+            g.allow_play(card, owner, grant);
+        }
+    }
 }
 
 /// "You may cast [the target card]" as the ability resolves, whatever the timing restrictions of its types (CR 608.2g): the

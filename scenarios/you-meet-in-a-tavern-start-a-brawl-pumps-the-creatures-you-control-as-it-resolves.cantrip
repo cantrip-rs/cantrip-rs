@@ -1,0 +1,44 @@
+# You Meet in a Tavern, "Start a Brawl": creatures you control get +2/+2 until end of turn. Bot1's Memnite becomes 3/3; the
+# Ornithopter cast afterwards stays 0/2, and so does Bot2's Memnite. It ends at end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Memnite
+You Meet in a Tavern
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.You Meet in a Tavern.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

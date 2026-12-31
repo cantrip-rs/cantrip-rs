@@ -1,0 +1,35 @@
+# Martyr of Sands: X = 2 white cards revealed from hand, sacrificed, Bot1 gains 6. A colorless Memnite in hand is no white card, and
+# the Martyr itself is on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Martyr of Sands
+Savannah Lions
+Healing Salve
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Martyr of Sands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Martyr of Sands.Activate(X: 2)
+! Bot1.Choose(Memnite; Island)
+Bot1.Choose(Savannah Lions; Healing Salve)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 26
+Bot1.Graveyard = Martyr of Sands
+Bot1.Hand = Healing Salve; Island; Memnite; Savannah Lions

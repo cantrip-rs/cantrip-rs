@@ -45,5 +45,5 @@ Bot2.Pass
 
 [Expect]
 Bot2.Graveyard = Memnite
-Bot1.Graveyard = Sandstone Deadfall; Plains; Plains
+Bot1.Graveyard = Plains; Plains; Sandstone Deadfall
 Bot2.Battlefield.Count = 4

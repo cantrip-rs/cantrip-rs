@@ -2431,15 +2431,34 @@ pub fn reveal_until_n(
 
 /// "Reveal cards from the top of your library until you reveal a card that `qualifies`. Put that card into your hand and exile
 /// all other cards revealed this way" (CR 701.20a): two actions in the order written (CR 608.2c), the others going to exile
-/// together. A miss reveals and exiles the whole library. Sacred Guide (a white card), and Demonic Consultation and Divining
-/// Witch (the named card), print it.
-pub fn reveal_until_to_hand_rest_exiled(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool) {
+/// together. A miss reveals and exiles the whole library. The cards that did reach exile, for "lose 1 life for each of the
+/// exiled cards" (one a replacement sends elsewhere is not an exiled card). Sacred Guide (a white card), Demonic Consultation
+/// and Divining Witch (the named card), and Spoils of the Vault (the named card, with that life) print it.
+pub fn reveal_until_to_hand_rest_exiled(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool) -> Vec<ObjectId> {
     let (found, rest) = reveal_until(g, player, qualifies);
     if let Some(card) = found {
         g.return_to_hand_revealed(&[card]);
     }
     let moves: Vec<(ObjectId, Zone)> = rest.into_iter().map(|card| (card, Zone::exile(player))).collect();
-    g.move_together_revealed(&moves, MoveReason::Other);
+    let mut exiled = g.move_together_revealed(&moves, MoveReason::Other);
+    exiled.retain(|&card| g.obj(card).zone.is(ZoneKind::Exile));
+    exiled
+}
+
+/// "Reveal cards from the top of your library until you reveal an artifact card. Put that card onto the battlefield and the rest
+/// on the bottom of your library in a random order. [This] deals damage to you equal to the number of cards revealed this way"
+/// (CR 701.20a, 401.4, 120.3a): the artifact card is one of the cards counted, one that can't enter among them, and with no
+/// artifact card in the library every card is. Audacious Reshapers and Madcap Experiment print it.
+pub fn reveal_until_artifact_onto_battlefield_rest_to_bottom_then_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let (artifact, others) = reveal_until(g, you, &|q, card| q.chars(card).is(CardType::Artifact));
+    if let Some(card) = artifact {
+        g.put_onto_battlefield(card, you, false)?;
+    }
+    rest_to_bottom_in_random_order(g, you, &others);
+    let revealed = artifact.iter().count() + others.len();
+    g.damage(item.object, Target::Player(you), revealed as u32);
+    Ok(())
 }
 
 /// "Exile target [permanent]. Reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that
@@ -3009,10 +3028,26 @@ pub const fn exile_top_cost(n: u32) -> Cost {
 /// but not both, so the land is chosen from the rest. The cards taken go to the hand revealed; the others go to the graveyard
 /// together. In the Presence of Ages, Relentless Pursuit and Kiora, Master of the Depths print it.
 pub fn reveal_four_and_take_a_creature_and_or_a_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creature = crate::select::creature_cards(crate::select::up_to(1));
+    reveal_top_take_a_card_and_or_a_card(g, item, 4, creature, crate::select::land_cards(crate::select::up_to(1)))
+}
+
+/// "Reveal the top `count` cards of your library. You may put a [first] card and/or a [second] card from among them into your
+/// hand. Put the rest into your graveyard." (CR 701.20a, 608.2d, 404.3): up to one of each, both chosen with every card in view
+/// before either moves (`choose::a_card_and_or_a_card`: a card that is both kinds is one or the other), the cards taken moved to
+/// the hand revealed and the rest to the graveyard together. A short library shows what it has (CR 609.3). Benefaction of Rhonas
+/// (five, a creature and an enchantment) and `reveal_four_and_take_a_creature_and_or_a_land`'s cards print it.
+pub fn reveal_top_take_a_card_and_or_a_card(
+    g: &mut dyn Game,
+    item: &StackItem,
+    count: usize,
+    first: Selection,
+    second: Selection,
+) -> Result<(), Suspend> {
     let you = item.controller;
-    let revealed = top_of_library(g, you, 4);
+    let revealed = top_of_library(g, you, count);
     g.reveal(you, &revealed);
-    let taken = crate::choose::a_creature_card_and_or_a_land_card(g, you, item.object, Purpose::PutIntoHand, revealed.clone())?;
+    let taken = crate::choose::a_card_and_or_a_card(g, you, item.object, Purpose::PutIntoHand, revealed.clone(), first, second)?;
     g.return_to_hand_revealed(&taken);
     let rest: Vec<ObjectId> = revealed.into_iter().filter(|card| !taken.contains(card)).collect();
     g.put_into_graveyard(&rest);

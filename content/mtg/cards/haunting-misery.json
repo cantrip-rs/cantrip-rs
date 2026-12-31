@@ -1,0 +1,6 @@
+{
+  "name": "Haunting Misery",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, exile X creature cards from your graveyard.\nHaunting Misery deals X damage to target player or planeswalker."
+}

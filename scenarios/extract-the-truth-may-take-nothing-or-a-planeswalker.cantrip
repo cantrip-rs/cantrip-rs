@@ -1,0 +1,39 @@
+# Extract the Truth, first mode, twice: the first copy takes nothing though a creature is there (the ruling), the second takes
+# the planeswalker card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Extract the Truth x2
+Island x15
+
+[Bot2 Deck]
+Hill Giant
+Jace Beleren
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Extract the Truth.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot2.Graveyard =
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Extract the Truth.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Jace Beleren)
+
+[Expect]
+Bot2.Graveyard = Jace Beleren
+Stack.Count = 0

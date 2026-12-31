@@ -11,6 +11,8 @@ pub enum ProtectionQuality {
     Player(PlayerId),
     Color(Color),
     Colorless,
+    Monocolored,
+    Multicolored,
     Name,
     Type(u8),
     Subtype(Subtype),
@@ -18,7 +20,6 @@ pub enum ProtectionQuality {
     ManaValue,
     ColoredSpells,
     SpellType(u8),
-    Multicolored,
     Snow,
     Corrupted,
     RingBearers,
@@ -58,8 +59,9 @@ pub struct Chars {
     /// Spectra Ward's "doesn't remove Auras". Protection in every other respect (`protected_from`); only the Aura state-based
     /// action, and for `Spares::Already` the Equipment one, reads what it spares (`protection_removes`).
     pub protection_spared: SparedProtection,
-    /// Protection from colorless (CR 702.16a).
-    pub protection_colorless: bool,
+    /// Protection from objects of these numbers of colors (CR 702.16a, 105.2a-c): "protection from colorless", "from
+    /// monocolored", "from multicolored", each a quality of its own (`protections_from`).
+    pub protection_color_counts: ColorCounts,
     /// Protection from players (CR 702.16a): a bit per seat, every seat a game deals (`MAX_SEATS`).
     pub protection_players: u8,
     /// Protection from objects of these card types (CR 702.16a): "protection from creatures", "protection from instants".
@@ -81,9 +83,6 @@ pub struct Chars {
     /// Protection from spells of these card types (CR 702.16a, 112.1): "protection from instant spells and from sorcery spells". An
     /// ability of such a card, which is no spell, is not covered.
     pub protection_spell_types: TypeSet,
-    /// Protection from multicolored (CR 702.16a): from objects that are two or more colors (CR 105.2b), which `has_protection`
-    /// and `protected_from` read like the others.
-    pub protection_multicolored: bool,
     /// Protection from snow (CR 702.16a, 205.4a): from every source that has the snow supertype, permanent, spell or card.
     pub protection_snow: bool,
     /// A permanent with a corruption counter on it (CR 122.1), or one that had one as it last was: what Geyadrone Dihada's protection
@@ -496,7 +495,7 @@ impl Chars {
         keywords: Keywords::NONE,
         protection: ColorSet::NONE,
         protection_spared: SparedProtection::NONE,
-        protection_colorless: false,
+        protection_color_counts: ColorCounts::NONE,
         protection_players: 0,
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
@@ -505,7 +504,6 @@ impl Chars {
         spell: false,
         protection_colored_spells: false,
         protection_spell_types: TypeSet::NONE,
-        protection_multicolored: false,
         protection_snow: false,
         corrupted: false,
         protection_corrupted: false,
@@ -563,7 +561,7 @@ impl Chars {
         // protection is every quality it had (`ops::last_known_from`).
         self.protection = last.protection;
         self.protection_spared = SparedProtection::NONE;
-        self.protection_colorless = last.protection_colorless;
+        self.protection_color_counts = last.protection_color_counts;
         self.protection_players = last.protection_players;
         self.protection_types = last.protection_types;
         self.protection_subtypes = last.protection_subtypes;
@@ -572,7 +570,6 @@ impl Chars {
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
         self.protection_spell_types = last.protection_spell_types;
-        self.protection_multicolored = last.protection_multicolored;
         self.protection_snow = last.protection_snow;
         self.corrupted = last.corrupted;
         self.protection_corrupted = last.protection_corrupted;
@@ -635,7 +632,7 @@ impl Chars {
     }
 
     /// Whether it has any protection (CR 702.16a) - a quality `protected_from` or `protected_from_by` reads: from a color,
-    /// colorless, a player, a card type, a subtype, creatures without one, a mana value, snow, corruption counters, Ring-bearers, colored spells or everything.
+    /// a number of colors, a player, a card type, a subtype, creatures without one, a mana value, snow, corruption counters, Ring-bearers, colored spells or everything.
     pub fn has_protection(&self) -> bool {
         self.protection_reads_source() || self.protection_players != 0 || self.protection_everything
     }
@@ -645,7 +642,7 @@ impl Chars {
     pub fn protection_reads_source(&self) -> bool {
         !self.protection.is_empty()
             || !self.protection_spared.is_empty()
-            || self.protection_colorless
+            || !self.protection_color_counts.is_empty()
             || self.protection_name.is_some()
             || self.protection_types != TypeSet::NONE
             || self.protection_subtypes != SubtypeSet::NONE
@@ -653,7 +650,6 @@ impl Chars {
             || !self.protection_mana_values.is_empty()
             || self.protection_colored_spells
             || self.protection_spell_types != TypeSet::NONE
-            || self.protection_multicolored
             || self.protection_snow
             || self.protection_corrupted
             || self.protection_ring_bearers
@@ -668,7 +664,7 @@ impl Chars {
     }
 
     /// Whether its protection covers a source with these characteristics (CR 702.16a): a color it is protected
-    /// from, colorless, a card type, a subtype, creatures without one, a mana value, snow, corruption counters, or being a Ring-bearer. `mana_value` is the source's,
+    /// from, its number of colors, a card type, a subtype, creatures without one, a mana value, snow, corruption counters, or being a Ring-bearer. `mana_value` is the source's,
     /// worked out only when the protection reads it.
     pub fn protected_from(&self, source: &Chars, mana_value: impl FnOnce() -> u32) -> bool {
         self.covers(self.protection_colors(), self.protection_card_types(), source, mana_value)
@@ -678,7 +674,7 @@ impl Chars {
     fn covers(&self, colors: ColorSet, types: TypeSet, source: &Chars, mana_value: impl FnOnce() -> u32) -> bool {
         self.protection_everything
             || colors.intersects(source.colors)
-            || (self.protection_colorless && source.colors.is_empty())
+            || self.protection_color_counts.has(source.colors)
             || self.protection_name.is_some_and(|name| source.is_named(name))
             || types.0 & source.types.0 != 0
             || self.protection_subtypes.intersects(source.subtypes)
@@ -686,7 +682,6 @@ impl Chars {
             || (!self.protection_mana_values.is_empty() && self.protection_mana_values.has(mana_value()))
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
             || (source.spell && source.types.0 & self.protection_spell_types.0 != 0)
-            || (self.protection_multicolored && source.colors.iter().count() >= 2)
             || (self.protection_snow && source.supertypes.snow)
             || (self.protection_corrupted && source.corrupted)
             || (self.protection_ring_bearers && source.ring_bearer)
@@ -694,7 +689,7 @@ impl Chars {
     }
 
     /// Whether its protection covers a source with these characteristics controlled by `controller` (CR 702.16a):
-    /// its colors, colorless, or the player controlling it.
+    /// its colors, how many they are, or the player controlling it.
     pub fn protected_from_by(&self, source: &Chars, mana_value: impl FnOnce() -> u32, controller: PlayerId) -> bool {
         self.protected_from(source, mana_value) || self.protection_players & (1 << controller.0) != 0
     }
@@ -715,7 +710,12 @@ impl Chars {
         for color in source.colors.iter() {
             covers(self.protection_colors().has(color), Q::Color(color));
         }
-        covers(self.protection_colorless && source.colors.is_empty(), Q::Colorless);
+        let counted = match source.colors.iter().count() {
+            0 => Q::Colorless,
+            1 => Q::Monocolored,
+            _ => Q::Multicolored,
+        };
+        covers(self.protection_color_counts.has(source.colors), counted);
         covers(self.protection_name.is_some_and(|name| source.is_named(name)), Q::Name);
         let types = self.protection_card_types();
         for t in CardType::ALL {
@@ -734,7 +734,6 @@ impl Chars {
         for t in CardType::ALL {
             covers(source.spell && self.protection_spell_types.has(t) && source.types.has(t), Q::SpellType(t as u8));
         }
-        covers(self.protection_multicolored && source.colors.iter().count() >= 2, Q::Multicolored);
         covers(self.protection_snow && source.supertypes.snow, Q::Snow);
         covers(self.protection_corrupted && source.corrupted, Q::Corrupted);
         covers(self.protection_ring_bearers && source.ring_bearer, Q::RingBearers);
@@ -790,7 +789,7 @@ impl Chars {
     pub fn lose_protection(&mut self) {
         self.protection = ColorSet::NONE;
         self.protection_spared = SparedProtection::NONE;
-        self.protection_colorless = false;
+        self.protection_color_counts = ColorCounts::NONE;
         self.protection_players = 0;
         self.protection_types = TypeSet::NONE;
         self.protection_subtypes = SubtypeSet::NONE;
@@ -798,7 +797,6 @@ impl Chars {
         self.protection_mana_values = ManaValueSet::NONE;
         self.protection_colored_spells = false;
         self.protection_spell_types = TypeSet::NONE;
-        self.protection_multicolored = false;
         self.protection_snow = false;
         self.protection_corrupted = false;
         self.protection_ring_bearers = false;

@@ -1,0 +1,25 @@
+# Spoils of the Vault naming a card that isn't in the deck: the whole library is revealed and exiled, and Bot1 loses 1 life for
+# each card (the ruling).
+
+[Bot1 Deck]
+Mox Jet
+Spoils of the Vault
+Island x5
+Forest x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spoils of the Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Sol Ring)
+
+[Expect]
+Bot1.Life = 17
+Exile.Count = 3
+Bot1.Library.Count = 0
+Bot1.Hand.Count = 5

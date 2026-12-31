@@ -208,7 +208,8 @@ repeated, so the shuffle cannot matter.
 | --- | --- |
 | `Bot1.PlayFirst` · `Bot1.DrawFirst` | who takes the first turn, asked of the chooser (default: play first); `DrawFirst` hands it to the next seat, which in a duel is the other player |
 | `Bot1.Keep` · `Bot1.Mulligan` | keep the hand or take a mulligan (default: keep) |
-| `Bot1.Choose(Island)` | after keeping with mulligans taken, the cards put on the bottom, the last named lowest (default: the first in hand) |
+| `Bot1.Accept` · `Bot1.Decline` | before each time they keep or mulligan, whether to use a card of the hand that may be used any time they could mulligan (CR 103.5b, Serum Powder; default: decline) |
+| `Bot1.Choose(Island)` | the cards a mulligan puts on the bottom, the last named lowest (default: the first in hand): asked as the mulligan is taken, once every player has declared and the new hands are drawn, and before that player next keeps or mulligans |
 
 `[Handover Bot1.PlayFirst]` and `[Handover Bot1.Mulligan]` stop on those questions for the web client.
 
@@ -906,7 +907,7 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   of its "protection from [type] spells" (Devoted Caretaker), absent when it has none
 - `BotN.Battlefield.<Name>.Monstrous`, `true` for a monstrous permanent (CR 701.37b) and absent otherwise
 - `BotN.Battlefield.<Name>.ProtectionFromMulticolored`, `true` for protection from multicolored (Soldier of the Pantheon) and
-  absent otherwise; `ProtectionFromSpells` and `ProtectionFromCastThisTurn`, `true` for protection from spells and from permanents
+  absent otherwise; `ProtectionFromMonocolored`, the same for protection from monocolored (Guardian of the Guildpact); `ProtectionFromSpells` and `ProtectionFromCastThisTurn`, `true` for protection from spells and from permanents
   that were cast this turn (Emrakul, the World Anew)
 - `BotN.Battlefield.<Name>.Solved`, `true` for a solved permanent (a Case, CR 720.3b) and absent otherwise
 - `BotN.Battlefield.<Name>.Renowned`, `true` for a renowned permanent (CR 702.112b) and absent otherwise

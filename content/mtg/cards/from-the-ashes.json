@@ -1,0 +1,6 @@
+{
+  "name": "From the Ashes",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all nonbasic lands. For each land destroyed this way, its controller may search their library for a basic land card and put it onto the battlefield. Then each player who searched their library this way shuffles."
+}

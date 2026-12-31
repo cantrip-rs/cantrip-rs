@@ -1,0 +1,70 @@
+# Blood Fountain: entering makes a Blood token; "{3}{B}, {T}, Sacrifice this artifact: Return up to two target creature cards from
+# your graveyard to your hand." Each player's Careful Study puts creature cards into its own graveyard. The ability refuses Bot1's
+# Careful Study and Bot2's Memnite, and returns both of Bot1's Memnites; the paid mana is exactly {3}{B} and the Fountain is
+# sacrificed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Blood Fountain
+Careful Study
+Memnite x2
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mox Sapphire
+Careful Study
+Memnite
+Island x4
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Fountain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blood Token.Types = Artifact
+? Bot1.Battlefield.Blood Fountain.Types = Artifact
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+? Bot1.Mana = {U}{B}{B}{B}
+Bot1.Battlefield.Blood Fountain.Activate
+! Bot1.Target(Careful Study)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Memnite#1; Memnite#2)
+? Bot1.Mana =
+? Bot1.Battlefield.Blood Fountain = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Memnite#2.Power = 1
+Bot1.Graveyard = Blood Fountain; Careful Study
+Bot2.Graveyard.Count = 3

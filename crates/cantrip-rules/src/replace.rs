@@ -3436,7 +3436,7 @@ fn chosen_for(cx: &mut Cx, c: Candidate, part: &Proposal) -> Option<(Asker, cant
         optional: false,
         least: 1,
         count: 1,
-        any_number: false,
+        any_number: false, obliged: None,
     };
     let publishes = if cx.publishes_choices() { crate::publishes(cx.s(), &ask) } else { None };
     let object = match cx.ask_publishing(you, ask, publishes) {

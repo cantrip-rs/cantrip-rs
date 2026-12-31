@@ -1,0 +1,9 @@
+{
+  "name": "Lithomantic Barrage",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "This spell can't be countered.\nLithomantic Barrage deals 1 damage to target creature or planeswalker. It deals 5 damage instead if that target is white and/or blue.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}

@@ -1,0 +1,76 @@
+# Jack-o'-Lantern: "{1}, {T}, Sacrifice this artifact: Exile up to one target card from a graveyard. Draw a card." Bot1's first one
+# exiles a card from Bot2's graveyard and draws; the second has no target and still draws (CR 115.6); the third's target, exiled in
+# response by the fourth, is gone, so it does nothing at all and draws no card (CR 608.2b).
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Jack-o'-Lantern
+Jack-o'-Lantern
+Jack-o'-Lantern
+Jack-o'-Lantern
+Black Lotus
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Sol Ring
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Jack-o'-Lantern.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jack-o'-Lantern.Cast
+Bot1.Hand.Jack-o'-Lantern.Cast
+Bot1.Hand.Jack-o'-Lantern.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jack-o'-Lantern.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Jack-o'-Lantern#1.Types = Artifact
+Bot1.Battlefield.Jack-o'-Lantern.Activate(Bot2.Graveyard.Black Lotus)
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Exile = Black Lotus
+? Bot2.Graveyard =
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Jack-o'-Lantern.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Jack-o'-Lantern.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Battlefield.Jack-o'-Lantern.Activate(Bot1.Graveyard.Black Lotus)
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 7
+Exile = Black Lotus; Black Lotus
+Bot1.Battlefield = Black Lotus; Plains; Plains

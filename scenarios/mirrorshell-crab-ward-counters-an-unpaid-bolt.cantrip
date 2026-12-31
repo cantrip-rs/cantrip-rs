@@ -1,0 +1,41 @@
+# Mirrorshell Crab's ward {3}: Bot2's Lightning Bolt targets the Crab and Bot2 declines to pay, so it is countered.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mirrorshell Crab
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Mirrorshell Crab.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mirrorshell Crab)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Bot1.Battlefield.Mirrorshell Crab.Damage = 0
+Bot2.Graveyard = Lightning Bolt

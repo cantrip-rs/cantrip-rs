@@ -1,0 +1,25 @@
+# Soul Spike (CR 118.9, its rulings): cast for two black cards from the hand, with no mana. A white card isn't black, and Soul
+# Spike can't pay for itself. It deals 4 to Bot2 and Bot1 gains 4.
+
+[Bot1 Deck]
+Soul Spike
+Doom Blade
+Terror
+Pacifism
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Soul Spike.Cast(Bot2; Ability: Exile two black)
+! Bot1.Choose(Pacifism)
+Bot1.Choose(Doom Blade; Terror)
+? Exile = Doom Blade; Terror
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Graveyard = Soul Spike

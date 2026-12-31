@@ -1,0 +1,45 @@
+# Craft (CR 702.167a): "Exile this permanent" and "Exile [materials]" are two costs, paid one after the other (CR 601.2h: "in any
+# order"), so two events: Nefarious Imp's "whenever one or more permanents you control leave the battlefield" triggers for Tithing
+# Blade and again for Memnite. Both triggers are above the craft ability. The Imp could itself be the material, and would then see the Blade go
+# or not, so the order of the two costs is asked.
+
+[Bot1 Deck]
+Black Lotus x4
+Tithing Blade
+Nefarious Imp
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tithing Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nefarious Imp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tithing Blade.Activate
+Bot1.Choose(Exile Tithing Blade)
+Bot1.Choose(Memnite)
+Bot1.Triggers(Nefarious Imp; Nefarious Imp)
+? Stack.Count = 3
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Consuming Sepulcher; Nefarious Imp
+Exile = Memnite

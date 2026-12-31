@@ -255,10 +255,11 @@ public sealed class NativeRulesHost : IRulesHost
         return step;
     }
 
-    public SelectionVerdictView CheckSelection(int requestId, int seat, IReadOnlyList<ViewHandle> selected)
+    public SelectionVerdictView CheckSelection(int requestId, int seat, IReadOnlyList<ViewHandle> selected, IReadOnlyList<int> players)
     {
         ArgumentNullException.ThrowIfNull(selected);
-        return Send<SelectionVerdictView>(new { Cmd = "Check", GameId, RequestId = requestId, Seat = seat, Selected = selected });
+        ArgumentNullException.ThrowIfNull(players);
+        return Send<SelectionVerdictView>(new { Cmd = "Check", GameId, RequestId = requestId, Seat = seat, Selected = selected, Players = players });
     }
 
     public BlockVerdictView CheckBlocks(int requestId, int seat, IReadOnlyList<BlockMessage> blocks)

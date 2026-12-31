@@ -1,0 +1,60 @@
+# Massacre: "If an opponent controls a Plains and you control a Swamp, you may cast this spell without paying its mana cost.
+# All creatures get -2/-2 until end of turn." On turn 3 Bot1 has a Swamp and a Plains of its own and Bot2 has no Plains, so the
+# free cast is not offered. From turn 4 Bot2 has a Plains. On turn 5 Massacre is cast for nothing: both players' small creatures
+# die, having been refused at instant speed on turn 4 (CR 307.1); Wall of Wood (0/3) is left at 0/1 (CR 704.5f) and is a 0/3 again on turn 6 (CR 514.2).
+
+[Bot1 Deck]
+Plains
+Massacre
+Swamp
+Memnite
+Island x3
+Island x10
+
+[Bot2 Deck]
+Mox Emerald x2
+Wall of Wood
+Grizzly Bears
+Forest
+Plains
+Forest x2
+Forest x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Massacre.Cast(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+! Bot1.Hand.Massacre.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Massacre.Cast(Ability: Without)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Wood.Toughness = 1
+? Bot2.Battlefield.Wall of Wood.Power = -2
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Grizzly Bears = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Wall of Wood.Toughness = 3
+Bot2.Battlefield.Wall of Wood.Power = 0

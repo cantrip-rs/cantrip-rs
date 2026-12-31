@@ -1,0 +1,6 @@
+{
+  "name": "Void Mirror",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts a spell, if no colored mana was spent to cast it, counter that spell."
+}

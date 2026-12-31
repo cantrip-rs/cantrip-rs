@@ -1,0 +1,8 @@
+{
+  "name": "Tameshi, Reality Architect",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Moonfolk Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever one or more noncreature permanents are returned to hand, draw a card. This ability triggers only once each turn.\n{X}{W}, Return a land you control to its owner's hand: Return target artifact or enchantment card with mana value X or less from your graveyard to the battlefield. Activate only as a sorcery."
+}

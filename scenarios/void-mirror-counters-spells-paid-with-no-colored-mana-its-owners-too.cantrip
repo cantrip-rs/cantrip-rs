@@ -1,0 +1,53 @@
+# Void Mirror (CR 603.4, 601.2h): Bot1's own free Ornithopter is countered; Bot2's Mind Stone paid with colorless is
+# countered, and the next one, with a green mana spent on its generic cost, resolves.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Void Mirror
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Wastes
+Wastes
+Forest
+Mind Stone
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Void Mirror.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Wastes.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Wastes.Play
+Bot2.Battlefield.Wastes#1.Activate
+Bot2.Battlefield.Wastes#2.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Wastes#1.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot2.Graveyard = Mind Stone
+Bot2.Battlefield.Mind Stone.Tapped = false
+Bot1.Battlefield.Void Mirror.Tapped = false

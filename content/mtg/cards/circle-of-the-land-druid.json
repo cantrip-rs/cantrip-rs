@@ -1,0 +1,8 @@
+{
+  "name": "Circle of the Land Druid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Gnome Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may mill four cards. (You may put the top four cards of your library into your graveyard.)\nNatural Recovery — When this creature dies, return target land card from your graveyard to your hand."
+}

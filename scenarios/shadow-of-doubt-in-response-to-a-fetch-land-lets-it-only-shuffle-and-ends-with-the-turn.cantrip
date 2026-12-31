@@ -1,0 +1,61 @@
+# Shadow of Doubt: "Players can't search libraries this turn. Draw a card." (CR 101.2, 611.2a). On Bot2's turn Bot1 casts it
+# with {U}{B} in response to Polluted Delta's ability, already on the stack: the ability finds no Swamp, no search is recorded, and
+# Bot2 still shuffles (the 2005-10-01 ruling). Bot1 draws the Mountain. On the next turn Bot1's Demonic Tutor finds its Memnite.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Shadow of Doubt
+Demonic Tutor
+Swamp
+Island x2
+Mountain
+Forest
+Memnite
+Island x10
+
+[Bot2 Deck]
+Polluted Delta
+Plains x7
+Swamp
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Polluted Delta.Play
+Bot2.Battlefield.Polluted Delta.Activate
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadow of Doubt.Cast
+? Stack.Count = 2
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand = Demonic Tutor; Island; Island; Mountain; Swamp
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 0
+? Bot2.Graveyard = Polluted Delta
+? Bot2.Life = 19
+? Bot2.Searches = 0
+? Bot2.Shuffles = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Demonic Tutor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest; Island; Island; Memnite; Mountain
+Bot1.Searches = 1
+Bot1.Shuffles = 1

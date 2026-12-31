@@ -1248,6 +1248,7 @@ impl<'a> Projector<'a> {
                     format!("{} life total can't change", if p == self.viewer { "Your" } else { "Their" })
                 }
                 EffectKind::CantBecomeMonarch(q) if q == p => format!("{you} can't become the monarch"),
+                EffectKind::PlayerCantGetCounters(q) if q == p => format!("{you} can't get counters"),
                 // "That player can't activate abilities" (CR 602.5) and "you may play lands and cast spells from that player's hand"
                 // (CR 601.3): Sen Triplets.
                 EffectKind::PlayerCantActivate(q) if q == p => format!("{you} can't activate abilities"),
@@ -1344,7 +1345,8 @@ impl<'a> Projector<'a> {
         if game.damage_as_though_infect(p) {
             summary.pending_effects.push(format!("Damage is dealt to {them} as though its source had infect."));
         }
-        if game.player_counters_banned(p, PlayerCounter::Poison) {
+        // One that can't get counters of any kind is said to above.
+        if game.player_counters_banned(p, PlayerCounter::Poison) && !s.effects.iter().any(|e| e.kind == EffectKind::PlayerCantGetCounters(p)) {
             summary.pending_effects.push(format!("{they} can't get poison counters."));
         }
         if let Some((dungeon, room)) = game.cards.dungeon_and_room(&game.state, p) {
@@ -1649,14 +1651,13 @@ impl<'a> Projector<'a> {
             for e in self.game.state.effects.iter().filter(|e| e.affected == id) {
                 match e.kind {
                     EffectKind::Protection(colors) => given.protection = ColorSet(given.protection.0 | colors.0),
-                    EffectKind::ProtectionFromColorless => given.protection_colorless = true,
+                    EffectKind::ProtectionFromColorCounts(counts) => given.protection_color_counts = given.protection_color_counts.union(counts),
                     EffectKind::ProtectionFromTypes(types) => given.protection_types = TypeSet(given.protection_types.0 | types.0),
                     EffectKind::ProtectionFromSubtype(t) => given.protection_subtypes = given.protection_subtypes.with(t),
                     EffectKind::ProtectionFromCreaturesWithout(t) => given.protection_creatures_without = given.protection_creatures_without.with(t),
                     EffectKind::ProtectionFromManaValues(values) => given.protect_from_mana_values(values),
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
                     EffectKind::ProtectionFromSpellTypes(types) => given.protection_spell_types = TypeSet(given.protection_spell_types.0 | types.0),
-                    EffectKind::ProtectionFromMulticolored => given.protection_multicolored = true,
                     EffectKind::ProtectionFromSnow => given.protection_snow = true,
                     EffectKind::ProtectionFromCorrupted => given.protection_corrupted = true,
                     EffectKind::ProtectionFromRingBearers => given.protection_ring_bearers = true,
@@ -1820,9 +1821,11 @@ impl<'a> Projector<'a> {
             let name = self.game.cards.get(self.game.state.obj(by.object).card).name;
             text.push_str(&format!(", one card exiled with {name}"));
         }
-        // "One of those cards" (`PlayGrant::one_of`): the first of them played by it ends it for the rest.
-        if grant.one_of.is_some() {
-            text.push_str(", only one of the cards it was given for");
+        // "One of those cards", "up to two of those cards" (`PlayGrant::among`): how many of them may still be played by it.
+        match grant.among.map(|among| among.left.get()) {
+            None => {}
+            Some(1) => text.push_str(", only one of the cards it was given for"),
+            Some(left) => text.push_str(&format!(", up to {left} of the cards it was given for")),
         }
         if grant.adventure_only {
             text.push_str(", as an Adventure");
@@ -2391,6 +2394,7 @@ impl<'a> Projector<'a> {
                     EffectKind::CantBecomeUntapped => "Can't become untapped",
                     EffectKind::CantPhaseIn => "Can't phase in",
                     EffectKind::CantBeRegenerated => "Can't be regenerated",
+                    EffectKind::CantHaveCounters => "Can't have counters put on it",
                     EffectKind::RegenerationShield => "Regenerate instead of the next destruction",
                     // "Doesn't untap during its controller's next untap step." (CR 502.3); for another duration, "during its
                     // controller's untap step" and how long.
@@ -2593,11 +2597,10 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
         return Some("Protection from everything".to_string());
     }
     let mut words: Vec<String> = c.protection_colors().iter().map(|color| color.name().to_lowercase()).collect();
-    if c.protection_colorless {
-        words.push("colorless".to_string());
-    }
-    if c.protection_multicolored {
-        words.push("multicolored".to_string());
+    for (counts, word) in [(ColorCounts::COLORLESS, "colorless"), (ColorCounts::MONOCOLORED, "monocolored"), (ColorCounts::MULTICOLORED, "multicolored")] {
+        if c.protection_color_counts.0 & counts.0 != 0 {
+            words.push(word.to_string());
+        }
     }
     if c.protection_colored_spells {
         words.push("colored spells".to_string());
@@ -3636,21 +3639,22 @@ mod tests {
     }
 
     /// "You may cast a spell from among those cards" (`PlayGrant::one_of`) says that only one of them may be, where a permission
-    /// for each of them does not.
+    /// for each of them does not, and "up to two of those cards" how many are left.
     #[test]
     fn a_permission_for_one_of_several_cards_says_so() {
         let cards = cantrip_engine::cards();
         let you = PlayerId(0);
-        for grouped in [true, false] {
+        for (among, words) in [(Some(Among::one as fn(ObjectId) -> Among), ", only one of the cards"), (Some(Among::up_to_two), ", up to 2 of the cards"), (None, "")] {
             let mut game = cantrip_engine::Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
             let bolt = game.state.push_obj(Obj::new(cards.find("Lightning Bolt").expect("the card"), you, Zone::graveyard(you)));
             game.state.zone_push(Zone::graveyard(you), bolt);
-            let grant = PlayGrant { one_of: grouped.then_some(bolt), expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+            let grant = PlayGrant { among: among.map(|of| of(bolt)), expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
             game.state.permission_push(PlayPermission { what: Playable::Card(bolt), player: you, grant, by: Grant::new(bolt, AbilityRef::default()), turn: 0, timestamp: 0 });
             let mut handles = HandleSpace::new();
             let view = player_view(&game, you, &mut handles, &["Alice".into(), "Bob".into()], &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
             let seen = view.objects.iter().find(|o| o.handle == handles.handle(bolt)).expect("the Bolt");
-            assert_eq!(seen.play_permissions[0].text.contains("only one of the cards"), grouped, "{}", seen.play_permissions[0].text);
+            let text = &seen.play_permissions[0].text;
+            assert!(text.contains(words) && text.contains("of the cards") == among.is_some(), "{text}");
         }
     }
 

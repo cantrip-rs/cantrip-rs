@@ -1,0 +1,71 @@
+# CR 903.3, 903.9a-b, 701.24c: Bot1 has two commanders. Memnite dies and stays in the graveyard (the offer of the command zone
+# is declined), Ornithopter stays in the command zone. Campfire first gains 2 life, then, a turn later, puts both into the hand
+# (each offer of the command zone instead is declined) and shuffles the rest of the graveyard in. Bot2's commander and Bot2's
+# graveyard are left alone.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+Ornithopter
+
+[Bot2 Commander]
+Phyrexian Walker
+
+[Bot1 Deck]
+Campfire
+Lightning Bolt
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island x40
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Island x40
+
+[Actions]
+Bot1.Command.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Campfire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Campfire.Activate(Ability: You gain 2 life)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 42
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Campfire.Activate(Ability: Exile this artifact)
+? Bot1.Mana =
+? Exile = Campfire
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 39
+Bot1.Command =
+Bot1.Hand = Island; Island; Island; Memnite; Ornithopter
+Bot1.Library.Count = 38
+Bot1.Graveyard =
+Bot2.Command = Phyrexian Walker
+Bot2.Graveyard = Lightning Bolt

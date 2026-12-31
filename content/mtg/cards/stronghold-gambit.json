@@ -1,0 +1,6 @@
+{
+  "name": "Stronghold Gambit",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Each player chooses a card in their hand. Then each player reveals their chosen card. The owner of each creature card revealed this way with the lowest mana value puts it onto the battlefield."
+}

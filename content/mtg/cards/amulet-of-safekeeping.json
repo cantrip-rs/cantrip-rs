@@ -1,0 +1,6 @@
+{
+  "name": "Amulet of Safekeeping",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever you become the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.\nCreature tokens get -1/-0."
+}

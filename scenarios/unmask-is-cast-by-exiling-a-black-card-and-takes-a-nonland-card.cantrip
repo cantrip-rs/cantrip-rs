@@ -1,0 +1,32 @@
+# Unmask (CR 118.9, 701.9a): with no black card in hand the exile way is not offered (the Grizzly Bears is green); once Bot1
+# has drawn a Dark Ritual it is, with no mana at all. Bot2 reveals its hand, Bot1 takes the Bears - the Forest is a land.
+
+[Bot1 Deck]
+Unmask
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Dark Ritual
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+! Bot1.Hand.Unmask.Cast(Ability: Exile)
+[T3 Bot1.Main1]
+Bot1.Hand.Unmask.Cast(Bot2; Ability: Exile)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Exile = Dark Ritual
+Bot2.Graveyard = Grizzly Bears; Forest
+Bot1.Graveyard = Unmask
+Bot1.Mana =

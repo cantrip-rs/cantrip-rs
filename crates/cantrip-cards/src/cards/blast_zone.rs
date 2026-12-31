@@ -11,7 +11,7 @@ pub static CARD: CardDef = CardDef {
         ability(cost("{X}{X}, {T}"), effects::x_counters_on_self::<{ CounterKind::Charge as usize }>, "{X}{X}, {T}: Put X charge counters on this land."),
         ability(
             cost("{3}, {T}").and(SACRIFICE_THIS),
-            effects::destroy_each_nonland_permanent_with_mana_value_of_charge_counters,
+            effects::destroy_each_nonland_permanent_with_mana_value_of_counters::<{ CounterKind::Charge as usize }>,
             "{3}, {T}, Sacrifice this land: Destroy each nonland permanent with mana value equal to the number of charge counters on this land.",
         ),
     ],

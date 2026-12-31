@@ -2579,7 +2579,8 @@ pub trait Game: Query {
     fn reorder_graveyard_at_random(&mut self, player: PlayerId);
     /// Whether the spell or ability resolving may cause `searcher` to search the library of `library` (CR 701.23)
     /// now: false when a rule forbids it (CR 101.2: "can't" wins, `CardDef.cause_rules` with `CauseKind::Search`, as Ashiok,
-    /// Dream Render's "can't cause their controller to search their library"). A search that can't be made finds nothing
+    /// Dream Render's "can't cause their controller to search their library"; `LastingRuleKind::CantSearch`, a resolved spell's
+    /// "players can't search libraries this turn", Shadow of Doubt). A search that can't be made finds nothing
     /// and records no search, but a "then shuffle" still shuffles; a "you may search" is not offered (Ashiok's rulings).
     /// The library recipes ask it (`cantrip_mechanics::search_library`, `library::ask_may_search`): a card that picks
     /// cards out of a library some other way asks it itself (Doomsday).
@@ -2650,6 +2651,10 @@ pub trait Game: Query {
     /// (CR 701.3b) or already is. It becomes a new object with respect to what it is attached to (CR 701.3c, 613.7e).
     /// Returns whether it became attached (`Event::Attached`): "when one or more Equipment become attached this way".
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool;
+    /// `attach` of an Equipment to `host` "as though [it] were a creature" (equip planeswalker; Luxior, Giada's Gift's ruling): CR 301.5's
+    /// creature is not asked of it as it is attached, and everything else is. Whether the Equipment stays is judged as ever,
+    /// so it becomes unattached when `host` is no creature once it is (CR 301.5c, 704.5n).
+    fn attach_as_though_to_a_creature(&mut self, equipment: ObjectId, host: ObjectId) -> bool;
     /// `attach` of each of `attaching`, an attachment and its host, as one instruction does it (CR 701.3a, 608.2c): at once, so whether
     /// each may be attached is judged before any is - protection one of them gives a host keeps none of the others off it, though
     /// it may put them off as a state-based action (CR 702.16c-d). In the order of their new timestamps, `timestamp_order`'s.

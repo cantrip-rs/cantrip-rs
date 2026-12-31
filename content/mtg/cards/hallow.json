@@ -1,0 +1,6 @@
+{
+  "name": "Hallow",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Prevent all damage target spell would deal this turn. You gain life equal to the damage prevented this way."
+}

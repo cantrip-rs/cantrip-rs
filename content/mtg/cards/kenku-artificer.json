@@ -1,0 +1,8 @@
+{
+  "name": "Kenku Artificer",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Artificer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Homunculus Servant — When this creature enters, put three +1/+1 counters on up to one target noncreature artifact. That artifact becomes a 0/0 Homunculus artifact creature with flying."
+}

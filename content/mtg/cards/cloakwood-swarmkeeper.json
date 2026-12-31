@@ -1,0 +1,8 @@
+{
+  "name": "Cloakwood Swarmkeeper",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Ranger",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Gathered Swarm — Whenever one or more tokens you control enter, put a +1/+1 counter on this creature."
+}

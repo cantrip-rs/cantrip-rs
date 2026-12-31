@@ -1,0 +1,8 @@
+{
+  "name": "Martyr of Sands",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}, Reveal X white cards from your hand, Sacrifice this creature: You gain three times X life."
+}

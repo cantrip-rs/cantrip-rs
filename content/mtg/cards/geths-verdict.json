@@ -1,0 +1,6 @@
+{
+  "name": "Geth's Verdict",
+  "manaCost": "{B}{B}",
+  "type": "Instant",
+  "oracleText": "Target player sacrifices a creature of their choice and loses 1 life."
+}
