@@ -125,7 +125,18 @@ pub fn exile_chosen_nonland_from_revealed_hand(g: &mut dyn Game, item: &StackIte
 /// so {C} still needs colorless mana (CR 107.4c). An exile replaced to another zone gives no permission. Covetous Urge and Psychic
 /// Intrusion print it.
 pub fn exile_nonland_from_revealed_hand_or_graveyard_may_cast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(opponent) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    for card in exile_a_nonland_card_from_revealed_hand_or_graveyard(g, item)? {
+        g.allow_play(card, item.controller, PlayGrant { any_color: true, ..PlayGrant::CAST });
+    }
+    Ok(())
+}
+
+/// "Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand and exile it." (CR 701.20a,
+/// 701.13a, 608.2b, 608.2d): one choice over both zones, made if there is any nonland card in either, so an empty hand still
+/// leaves the graveyard. Nothing if the first target is no longer legal. The cards exiled, as the new objects. Memory Leak prints
+/// it, and Covetous Urge and Psychic Intrusion add a permission to cast the card.
+pub fn exile_a_nonland_card_from_revealed_hand_or_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<Vec<ObjectId>, Suspend> {
+    let Some(opponent) = crate::targets::player(g, item, 0) else { return Ok(Vec::new()) };
     let hand = g.state().zone(Zone::hand(opponent)).to_vec();
     if !hand.is_empty() {
         g.reveal(opponent, &hand);
@@ -134,10 +145,7 @@ pub fn exile_nonland_from_revealed_hand_or_graveyard_may_cast(g: &mut dyn Game, 
     let shown: Vec<ObjectId> = hand.into_iter().chain(g.state().graveyard_cards(opponent)).collect();
     let rule = Selection::of(crate::select::as_many_as_can(1), &[crate::select::NONLAND]).called("nonland");
     let chosen = crate::choose::select(g, item.controller, item.object, Purpose::Exile, shown, rule)?;
-    for card in g.exile_all(&chosen) {
-        g.allow_play(card, item.controller, PlayGrant { any_color: true, ..PlayGrant::CAST });
-    }
-    Ok(())
+    Ok(g.exile_all(&chosen))
 }
 
 /// "[Target opponent] reveals their hand. You choose [a card of `kind`] from it. Exile that card until [this creature] leaves the
