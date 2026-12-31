@@ -1,0 +1,48 @@
+# Talrand's Invocation ({2}{U}{U}): "Create two 2/2 blue Drake creature tokens with flying" (CR 111.1, 111.4). Cast with four Islands
+# on turn 7; two Drakes, Bot2 gets none, six permanents at the end.
+
+[Bot1 Deck]
+Talrand's Invocation
+Island x6
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Talrand's Invocation.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Talrand's Invocation = (absent)
+Bot1.Battlefield.Drake Token#1.Power = 2
+Bot1.Battlefield.Drake Token#1.Toughness = 2
+Bot1.Battlefield.Drake Token#1.Colors = Blue
+Bot1.Battlefield.Drake Token#1.Token = true
+Bot1.Battlefield.Drake Token#1.Keywords = Flying
+Bot1.Battlefield.Drake Token#2.Power = 2
+Bot1.Battlefield.Drake Token#2.Keywords = Flying
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Drake Token = (absent)
