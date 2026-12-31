@@ -1,0 +1,30 @@
+# Worm Harvest ({2}{B/G}{B/G}{B/G}) cast from hand on turn 1 with five green Gleemox; no land card is in Bot1's graveyard, so it
+# makes no Worm. It goes to the graveyard, and the Forest stays in hand.
+[Bot1 Deck]
+Gleemox x5
+Worm Harvest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Worm Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Worm Harvest
+Bot1.Hand = Forest
+Bot1.Battlefield.Count = 5
