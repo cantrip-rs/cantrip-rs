@@ -1,0 +1,11 @@
+{
+  "name": "Academy Wall",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Defender\nWhenever you cast an instant or sorcery spell, you may draw a card. If you do, discard a card. This ability triggers only once each turn.",
+  "keywords": [
+    "Defender"
+  ]
+}
