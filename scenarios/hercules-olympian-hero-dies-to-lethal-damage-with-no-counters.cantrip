@@ -1,0 +1,41 @@
+# Hercules, Olympian Hero: a 3/3 with no indestructible dies to Bot2's Lightning Bolt on turn 2. The damage trigger needs him on
+# the battlefield to put counters on him, so he goes to the graveyard and nothing is left on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Plains
+Hercules, Olympian Hero
+Plains
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hercules, Olympian Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hercules, Olympian Hero)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Hercules, Olympian Hero = (absent)
+Bot1.Graveyard.Count = 2
