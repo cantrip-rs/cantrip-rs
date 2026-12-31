@@ -1,0 +1,55 @@
+# Octavia, Living Thesis costs {8} less with eight or more instant and/or sorcery cards in the graveyard, and Sphere of Resistance makes it
+# cost {1} more: increases come first (CR 601.2f), so {9}{U}{U} becomes {1}{U}{U}. Two Tome Scours on Bot1 put twelve such cards into
+# the graveyard on turn 1. In turn 5's second main phase the Mox is tapped and two Islands do not pay for Octavia;
+# on turn 7 all three do.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Tome Scour
+Tome Scour
+Sphere of Resistance
+Octavia, Living Thesis
+Island
+Lightning Bolt x10
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 12
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sphere of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Octavia, Living Thesis.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main2]
+! Bot1.Hand.Octavia, Living Thesis.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Octavia, Living Thesis.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Octavia, Living Thesis.Power = 8
