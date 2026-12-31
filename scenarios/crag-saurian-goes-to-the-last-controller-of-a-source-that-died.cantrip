@@ -1,0 +1,33 @@
+# Crag Saurian: "that source's controller gains control of this creature." The source is Bot1's own Memnite, which Bot2 took with Act of
+# Treason. The Saurian blocks and kills it, so the trigger uses its last known information (CR 608.2h): Bot2 controlled it, and gets
+# the Saurian. Its owner, Bot1, has the Memnite in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Crag Saurian
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crag Saurian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Crag Saurian > Memnite)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Battlefield = Crag Saurian
