@@ -1,0 +1,56 @@
+# Gloom Sower blocked by two creatures triggers twice, once for each. Bot2 returns its blocking Memnite to hand with both triggers on
+# the stack; the Memnite's last controller still loses 2 life. Bot2 ends at 16 and Bot1 at 24, and no combat damage reaches a player.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Mox Jet
+Mox Sapphire
+Gloom Sower
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gloom Sower.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gloom Sower > Bot2)
+Bot2.Block(Memnite > Gloom Sower; Ornithopter > Gloom Sower)
+Bot1.Triggers(Gloom Sower; Gloom Sower)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 16
+Bot2.Hand.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter = (absent)
