@@ -1,0 +1,77 @@
+# Murder in response puts Kheru Lich Lord into the graveyard beside Memnite, and the random choice, made as the ability resolves, takes
+# it. Unsummon would return it to its owner's hand: it is exiled instead.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Kheru Lich Lord
+Mox Jet
+Mox Sapphire
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Black Lotus
+Murder
+Mox Sapphire
+Unsummon
+Island x30
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Kheru Lich Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Kheru Lich Lord)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Kheru Lich Lord; Memnite; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Kheru Lich Lord.Keywords = Flying; Haste; Trample
+? Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Kheru Lich Lord)
+Bot2.Pass
+Bot1.Pass
+? Exile = Kheru Lich Lord
+
+[Expect]
+Exile = Kheru Lich Lord
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus

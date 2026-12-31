@@ -1,0 +1,64 @@
+# Paid in the upkeep: Memnite, the only creature card in the graveyard, returns with the three keywords, attacks, and is exiled at the
+# beginning of Bot1's end step the same turn. Unpaid on the next upkeep, nothing returns.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Kheru Lich Lord
+Mox Jet
+Mox Sapphire
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Kheru Lich Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Memnite.Keywords = Flying; Haste; Trample
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Tapped = true
+[T4 Bot2.Upkeep]
+? Exile = Memnite
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Memnite = (absent)
