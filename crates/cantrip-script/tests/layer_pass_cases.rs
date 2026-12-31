@@ -464,6 +464,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives the activated abilities, mana abilities apart, of lands an opponent of its controller controls, and the synthetic boards hold no such land; its scenario shows Castle Ardenvale's ability on it, and neither that land's mana ability nor its controller's own land's; it reads them through the view and writes abilities only",
     ),
     (
+        "Manascape Refractor",
+        "its effect gives the activated abilities of every land on the battlefield, and the synthetic boards hold no land there beside the object asked about; its scenarios show the abilities of a Forest, a Strip Mine and a Shivan Gorge, those of both players' lands, and none with no land left; it reads them through the view and writes abilities only",
+    ),
+    (
         "Territory Forge",
         "its effect gives the activated abilities of the artifact or land card exiled with it, and the mana ability a basic land's subtype implies (CR 305.6), a link no synthetic state makes; it reads them through the view and writes abilities only",
     ),
@@ -682,6 +686,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Vishgraz, the Doomhive",
         "its effect adds the poison counters its controller's opponents have, and no synthetic player has any; its scenarios show +1/+1 for each counter of two opponents together and none for its controller's own",
+    ),
+    (
+        "Cairn Wanderer",
+        "its effect gives the listed keywords of the creature cards in every graveyard, and no creature card in the synthetic graveyards has one of them; its scenarios show the keywords of cards in an opponent's graveyard, haste lost with the card that had it, and nothing from a Vehicle card",
     ),
     (
         "Umbris, Fear Manifest",
