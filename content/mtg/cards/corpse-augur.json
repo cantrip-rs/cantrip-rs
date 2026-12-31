@@ -1,0 +1,8 @@
+{
+  "name": "Corpse Augur",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature dies, you draw X cards and you lose X life, where X is the number of creature cards in target player's graveyard."
+}
