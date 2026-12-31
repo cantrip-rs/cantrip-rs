@@ -1,0 +1,50 @@
+# Silas Renn's trigger takes only an artifact card in Bot1's graveyard. Black Lotus is the only artifact there, so it is the one chosen
+# (Bot1 is asked nothing); Lightning Bolt in the same graveyard is refused as a cast, so only the Lotus was granted.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Silas Renn, Seeker Adept
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silas Renn, Seeker Adept.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Silas Renn, Seeker Adept > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Graveyard.Lightning Bolt.Cast
+Bot1.Graveyard.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Lightning Bolt

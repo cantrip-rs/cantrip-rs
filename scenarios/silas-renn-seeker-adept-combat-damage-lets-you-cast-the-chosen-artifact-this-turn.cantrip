@@ -1,0 +1,51 @@
+# Silas Renn (2/2 deathtouch, {1}{U}{B}): turn 1 Lightning Bolt goes to the graveyard and three moxen pay for Silas; Black Lotus is sacrificed
+# to the graveyard too. Turn 3 Silas hits Bot2 for 2 (17 to 15). Its trigger asks for an artifact card in Bot1's graveyard and Black Lotus is
+# chosen; Bot1 may cast it this turn in main phase 2 and does, so the Lotus is on the battlefield and Lightning Bolt is still in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Silas Renn, Seeker Adept
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silas Renn, Seeker Adept.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Silas Renn, Seeker Adept > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Graveyard.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield = Mountain; Mox Pearl; Mox Sapphire; Mox Jet; Silas Renn, Seeker Adept; Black Lotus
