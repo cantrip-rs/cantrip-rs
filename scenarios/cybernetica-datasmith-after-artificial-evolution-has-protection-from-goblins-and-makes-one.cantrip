@@ -1,0 +1,42 @@
+# "Robot" is a word of Cybernetica Datasmith's text (CR 612.2). Artificial Evolution changes it to Goblin: protection from Goblins, and
+# the token its ability makes is a Goblin, still a 4/4 artifact that can't block (CR 111.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Cybernetica Datasmith
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cybernetica Datasmith.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cybernetica Datasmith.ProtectionFromSubtypes = Robot
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Cybernetica Datasmith)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Robot)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Cybernetica Datasmith.ProtectionFromSubtypes = Goblin
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Cybernetica Datasmith.Activate
+Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token.Power = 4
+Bot1.Battlefield.Goblin Token.Subtypes = Goblin
