@@ -1,0 +1,97 @@
+# Xerex Strobe-Knight's {T} ability is refused until Bot1 has cast two spells this turn: none, then one (on the stack too) are refused, and
+# with two cast this turn it makes a 2/2 white and blue Knight token with vigilance and taps Xerex. The Xerex cast on turn 5 does not count
+# on turn 11, so the two Divinations cast there are the two spells (CR 111.1, 702.20).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Xerex Strobe-Knight
+Divination
+Divination
+Island
+Island x12
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Xerex Strobe-Knight.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Xerex Strobe-Knight.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Xerex Strobe-Knight.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Stack.Count = 1
+! Bot1.Battlefield.Xerex Strobe-Knight.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Divination.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Stack.Count = 1
+Bot1.Battlefield.Xerex Strobe-Knight.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Xerex Strobe-Knight.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Knight Token.Power = 2
+Bot1.Battlefield.Knight Token.Toughness = 2
+Bot1.Battlefield.Knight Token.Colors = Blue; White
+Bot1.Battlefield.Knight Token.Keywords = Vigilance
+Bot1.Battlefield.Knight Token.Token = true
+Bot1.Battlefield.Xerex Strobe-Knight.Tapped = true
+Bot1.Battlefield.Xerex Strobe-Knight.Power = 2
+Bot1.Battlefield.Xerex Strobe-Knight.Keywords = Flying; Vigilance
+Bot1.Graveyard.Count = 2

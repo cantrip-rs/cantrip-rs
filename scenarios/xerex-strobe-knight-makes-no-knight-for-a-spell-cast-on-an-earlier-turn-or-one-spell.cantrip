@@ -1,0 +1,83 @@
+# Xerex Strobe-Knight's {T} ability is refused when Bot1 has cast fewer than two spells this turn: none on turn 9, one on turn 7 (which
+# does not count on turn 9), and only one spell on turn 9 itself. No Knight token is made and Xerex stays untapped (CR 111.1, 702.20).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Xerex Strobe-Knight
+Divination
+Divination
+Island
+Island x12
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Xerex Strobe-Knight.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divination.Cast
+? Stack.Count = 1
+! Bot1.Battlefield.Xerex Strobe-Knight.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Xerex Strobe-Knight.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Xerex Strobe-Knight.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divination.Cast
+? Stack.Count = 1
+! Bot1.Battlefield.Xerex Strobe-Knight.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Xerex Strobe-Knight.Activate
+
+[Expect]
+Bot1.Battlefield.Knight Token = (absent)
+Bot1.Battlefield.Xerex Strobe-Knight.Tapped = false
+Bot1.Battlefield.Xerex Strobe-Knight.Power = 2
+Bot1.Graveyard.Count = 2
