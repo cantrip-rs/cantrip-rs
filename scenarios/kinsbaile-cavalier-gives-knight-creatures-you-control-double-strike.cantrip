@@ -1,0 +1,41 @@
+# Kinsbaile Cavalier: "Knight creatures you control have double strike." Kinsbaile Cavalier is cast on turn 1 from two Black Lotus, and
+# Templar Knight cast on turn 3 gets double strike. Grizzly Bears (not a Knight) is cast the same turn and does not get it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Kinsbaile Cavalier
+Templar Knight
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kinsbaile Cavalier.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Kinsbaile Cavalier.Keywords = DoubleStrike
+? Bot1.Battlefield.Templar Knight.Keywords = DoubleStrike; Vigilance
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Count = 3
