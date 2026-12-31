@@ -1,0 +1,67 @@
+# Wedding Security {3}{B}{B} 4/4: on turn 3 Black Lotus (3 black) and two Swamps pay exactly 5, so the pool is empty. On turn 5
+# Blood Servitor (3 generic, three Swamps) makes a Blood token. Attacking, Bot1 sacrifices that token: the Security is 5/5 with
+# a +1/+1 counter, Bot1 draws one card (the Island on top after the opening hand), and Bot2 goes 20 to 15. The Blood token is gone.
+
+[Bot1 Deck]
+Wedding Security
+Blood Servitor
+Black Lotus
+Swamp x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Wedding Security.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Blood Servitor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wedding Security > Bot2)
+Bot1.Pass
+Bot1.Choose(Blood Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield = Swamp; Swamp; Swamp; Blood Servitor; Wedding Security
+Bot1.Battlefield.Wedding Security.Power = 5
+Bot1.Battlefield.Wedding Security.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0

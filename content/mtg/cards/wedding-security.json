@@ -1,0 +1,8 @@
+{
+  "name": "Wedding Security",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Vampire Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, you may sacrifice a Blood token. If you do, put a +1/+1 counter on this creature and draw a card."
+}
