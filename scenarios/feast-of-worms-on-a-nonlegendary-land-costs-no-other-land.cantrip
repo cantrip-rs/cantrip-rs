@@ -1,0 +1,29 @@
+# Feast of Worms destroys Bot2's Island. The Island was not legendary, so nothing is sacrificed: Bot2's Karakas, though legendary itself, stays.
+[Bot1 Deck]
+Feast of Worms
+Black Lotus
+Forest x18
+[Bot2 Deck]
+Karakas
+Island x19
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Karakas.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Feast of Worms.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Graveyard = Island
+Bot2.Battlefield = Karakas
