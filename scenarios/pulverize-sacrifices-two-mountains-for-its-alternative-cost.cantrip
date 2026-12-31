@@ -1,0 +1,38 @@
+# Pulverize (CR 118.9): "You may sacrifice two Mountains rather than pay this spell's mana cost." Bot1 has two Mountains on turn 3 and casts Pulverize
+# by that alternative cost with no mana. Both Mountains are sacrificed, and the two Moxen (Bot1's and Bot2's) are destroyed as artifacts.
+
+[Bot1 Deck]
+Pulverize
+Mox Pearl
+Mox Jet
+Mountain
+Mountain
+Island
+Island
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Pulverize.Cast(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Count = 5
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Mox Sapphire
+Stack.Count = 0
