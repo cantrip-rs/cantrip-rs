@@ -1,0 +1,35 @@
+# Muse Vortex cast for X = 2 (four mana, two Black Lotuses): the top two cards are Divination (a sorcery, mana value 3, more than X, not
+# castable) and Lightning Bolt. Choosing Divination is refused; Bot1 casts the Bolt at Bot2 (20 -> 17). Divination, a sorcery not cast, goes to hand.
+
+[Bot1 Deck]
+Black Lotus x2
+Muse Vortex
+Island x4
+Divination
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Muse Vortex.Cast(X: 2)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Divination)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 10
