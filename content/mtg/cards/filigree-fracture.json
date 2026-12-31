@@ -1,0 +1,6 @@
+{
+  "name": "Filigree Fracture",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment. If that permanent was blue or black, draw a card."
+}
