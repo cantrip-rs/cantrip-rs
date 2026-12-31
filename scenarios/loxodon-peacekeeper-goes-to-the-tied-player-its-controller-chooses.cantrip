@@ -1,0 +1,33 @@
+# Loxodon Peacekeeper: "If two or more players are tied for lowest life total, you choose one of them, and that player gains control of
+# this creature." Bot1 has gained 5 life, so Bot2 and Bot3 are tied at 20. Bot1, at 25, is not one of them and is refused as the
+# choice; Bot1 chooses Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Loxodon Peacekeeper
+Chaplain's Blessing
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chaplain's Blessing.Cast
+Bot1.Hand.Loxodon Peacekeeper.Cast
+[T4 Bot1.Upkeep]
+? Bot1.Life = 25
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+
+[Expect]
+Bot1.Battlefield =
+Bot2.Battlefield =
+Bot3.Battlefield = Loxodon Peacekeeper
