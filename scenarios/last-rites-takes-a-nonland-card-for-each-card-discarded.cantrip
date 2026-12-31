@@ -1,0 +1,41 @@
+# Last Rites: "Discard any number of cards. Target player reveals their hand, then you choose a nonland card from it for each
+# card discarded this way. That player discards those cards." Bot1 discards Shock and an Island and takes two of Bot2's
+# nonland cards: an Island can't be chosen, and the third nonland card stays.
+
+[Bot1 Deck]
+Gleemox x3
+Last Rites
+Shock
+Island
+Memnite
+Island x8
+
+[Bot2 Deck]
+Island
+Grizzly Bears
+Lightning Bolt
+Shock
+Island x3
+Island x8
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Last Rites.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock; Island)
+! Bot1.Choose(Island; Island)
+Bot1.Choose(Grizzly Bears; Lightning Bolt)
+
+[Expect]
+Bot1.Hand = Memnite
+Bot2.Graveyard.Count = 2
+Bot2.Hand = Shock; Island; Island; Island; Island

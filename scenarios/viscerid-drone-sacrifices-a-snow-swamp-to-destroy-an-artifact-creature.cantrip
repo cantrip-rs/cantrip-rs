@@ -34,9 +34,8 @@ Bot1.Hand.Swamp.Play
 [T5 Bot1.Main1]
 Bot1.Hand.Snow-Covered Swamp.Play
 Bot1.Battlefield.Viscerid Drone.Activate(Ability: #2; Target: Ornithopter)
-Bot1.Choose(Memnite)
 ! Bot1.Choose(Swamp)
-Bot1.Choose(Snow-Covered Swamp)
+Bot1.Choose(Memnite; Snow-Covered Swamp)
 
 [T5 Bot1.Main2]
 

@@ -1,5 +1,5 @@
-# CR 103.5 and RX-6 (docs/rules-exceptions.md): after seven mulligans the player keeps without being asked again, and
-# keeping puts seven cards - the whole hand - on the bottom of the library, as every keep puts one per mulligan. Bot1
+# CR 103.5 and RX-6 (docs/rules-exceptions.md): the seventh mulligan puts seven cards - the whole hand - on the bottom of
+# the library, as every one puts one per mulligan taken, and the player keeps without being asked again. Bot1
 # mulligans seven times in a duel and begins with no cards in hand. Each deck is a single card over and over, so the
 # shuffles cannot change what is expected.
 

@@ -1,0 +1,6 @@
+{
+  "name": "Damping Matrix",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Activated abilities of artifacts and creatures can't be activated unless they're mana abilities."
+}

@@ -10,7 +10,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     let colorless = g.ask(item.controller, RequestKind::May { source: item.object, purpose: Purpose::Ask(&ASK) })?;
     let kind = if colorless == Answer::Yes {
-        EffectKind::ProtectionFromColorless
+        EffectKind::ProtectionFromColorCounts(ColorCounts::COLORLESS)
     } else {
         EffectKind::Protection(ColorSet::of(choose_color(g, item.controller, item.object)?))
     };

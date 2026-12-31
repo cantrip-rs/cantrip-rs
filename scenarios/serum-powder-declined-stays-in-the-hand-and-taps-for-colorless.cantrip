@@ -1,0 +1,35 @@
+# "You may": Bot1, with two Serum Powders in hand, declines and keeps its seven
+# cards. On the battlefield it is an artifact for {3} with "{T}: Add {C}."
+
+[Opening]
+Chooser: Bot1
+
+[Bot1 Deck]
+Serum Powder x2
+Black Lotus
+Island x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.PlayFirst
+Bot1.Decline
+Bot1.Keep
+Bot2.Keep
+[T1 Bot1.Main1]
+? Bot1.Hand.Count = 7
+? Exile.Count = 0
+! Bot1.Hand.Serum Powder.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Serum Powder.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Serum Powder.Activate
+
+[Expect]
+Bot1.Battlefield = Serum Powder
+Bot1.Battlefield.Serum Powder.Tapped = true
+Bot1.Mana = {C}
+Bot1.Battlefield.Serum Powder.Types = Artifact
+Bot1.Hand.Count = 5

@@ -1,0 +1,38 @@
+# Sword of the Ages: "Sacrifice this artifact and any number of creatures you control" is one sacrifice (CR 701.21a, 603.2c):
+# Nefarious Imp's "whenever one or more permanents you control leave the battlefield" triggers once. Memnite's 1 power is the damage.
+
+[Bot1 Deck]
+Black Lotus x3
+Sword of the Ages
+Nefarious Imp
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Sword of the Ages.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nefarious Imp.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sword of the Ages.Activate(Bot2; X: 2)
+Bot1.Choose(Memnite; Ornithopter)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Exile = Memnite; Ornithopter; Sword of the Ages

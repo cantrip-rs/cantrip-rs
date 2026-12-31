@@ -41,7 +41,7 @@ fn object(handles: &HandleSpace, game: &Game, h: ViewHandle) -> Result<ObjectId,
     }
 }
 
-fn target(handles: &HandleSpace, game: &Game, t: &TargetMessage) -> Result<Target, Untranslatable> {
+pub(crate) fn target(handles: &HandleSpace, game: &Game, t: &TargetMessage) -> Result<Target, Untranslatable> {
     if t.is_player() {
         return player_at(t.player).map(Target::Player).ok_or_else(|| Untranslatable::Illegal("no such seat".into()));
     }

@@ -1,0 +1,61 @@
+# Bot1's Liliana of the Veil is given to Bot2 with Harmless Offering: Liliana's Defeat destroys her and Bot2, her controller and
+# not her owner, loses 3. The green Grizzly Bears is no target.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Liliana of the Veil
+Harmless Offering
+Liliana's Defeat
+Swamp x14
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Mox Sapphire
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot1.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Liliana's Defeat.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Liliana's Defeat.Cast(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Graveyard.Count = 5
+Bot2.Battlefield.Liliana of the Veil = (absent)

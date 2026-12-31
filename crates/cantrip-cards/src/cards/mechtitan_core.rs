@@ -59,7 +59,7 @@ fn return_the_exiled_cards(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
-            cost("{5}").and(EXILE_THIS).and(exile_permanents(4, other_artifact_creature_or_vehicle)),
+            cost("{5}").and(EXILE_THIS.along_with(exile_permanents(4, other_artifact_creature_or_vehicle))),
             create_mechtitan,
             "{5}, Exile this Vehicle and four other artifact creatures and/or Vehicles you control: Create Mechtitan, a legendary 10/10 Construct artifact creature token with flying, vigilance, trample, lifelink, and haste that's all colors. When that token leaves the battlefield, return all cards exiled with this Vehicle except this card to the battlefield tapped under their owners' control.",
         ),
